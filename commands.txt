@@ -1,4 +1,0 @@
-.\mapgen\.venv\Scripts\activate
-sources.py --update-manifest
-python .claude/skills/map-regen/regen_chain.py
-.\deploy.ps1

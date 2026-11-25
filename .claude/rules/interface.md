@@ -38,7 +38,7 @@ Authored files: `gfx/portraits/portrait_modifiers/01_{accessories,beards,clothes
 
 ### Currency textures
 
-Money shows as art, not text: every `@money!` in loc resolves (`gui/texticons.gui`) to `gfx/interface/icons/topbar/income_power_icon.dds`. The mod overrides four textures at their **vanilla paths** (no `gui/` or loc change; the mod has no `gui/` folder) so the vanilla £ is replaced by a gold crown:
+Money shows as art, not text: every `@money!` in loc resolves (`gui/texticons.gui`) to `gfx/interface/icons/topbar/income_power_icon.dds`. The mod overrides four textures at their **vanilla paths** (no `gui/` or loc change; the mod's only `gui/` file is an unrelated blank override, #10327) so the vanilla £ is replaced by a gold crown:
 
 - `gfx/interface/icons/topbar/income_power_icon.dds` (106x106, 7 mips) — the `@money!` icon, also used by topbar, treaty, ship and formation panels
 - `gfx/interface/icons/generic_icons/money.dds` (106x106, 7 mips, same image) — diplomatic overview, right-click menu, custom tooltips, ship designer, money map mode
