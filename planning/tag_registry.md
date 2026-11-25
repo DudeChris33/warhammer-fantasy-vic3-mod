@@ -974,12 +974,12 @@ placeholder land) and the two Black Peninsula outposts (see 05 Southern Realms).
 | YVR | `17_ulthuan` | Yvresse | start | `high_elf` | Tor Yvresse | the misty realm |
 | ELL | `17_ulthuan` | Ellyrion | start | `high_elf` | Tor Elyr | horse-country |
 | COT | `17_ulthuan` | Cothique | start | `high_elf` | — | eastern coastal realm |
-| CDU | `17_ulthuan` | Citadel of Dusk | start | `high_elf` | Citadel of Dusk | `principality`/`colonial`; High Elf outpost off southern Lustria, Lothern's colony; named on `High_Elf_Outposts.JPG` (#8444) |
-| FDW | `17_ulthuan` | Fortress of Dawn | start | `high_elf` | Fortress of Dawn | `principality`/`colonial`; High Elf outpost off the southern Southlands, Lothern's colony; named on `High_Elf_Outposts.JPG` (#8444) |
-| TEL | `17_ulthuan` | Tor Elasor | start | `high_elf` | Tor Elasor | `principality`/`colonial`; High Elf outpost in the southern ocean east of the Southlands, Lothern's colony; named on `High_Elf_Outposts.JPG` (#8444) |
-| TOS | `17_ulthuan` | Tower of the Stars | start | `high_elf` | Tower of the Stars | `principality`/`colonial`; High Elf outpost and its archipelago east of the Southlands, Lothern's colony; named on `High_Elf_Outposts.JPG` ("Tower of Stars", #8444) |
-| GCL | `17_ulthuan` | Gates of Calith | start | `high_elf` | Gates of Calith | `principality`/`colonial`; High Elf outpost on the southern cape of Khuresh, Lothern's colony; named on `High_Elf_Outposts.JPG` (#8444) |
-| TEH | `17_ulthuan` | Tor Elithis | start | `high_elf` | Tor Elithis | `principality`/`colonial`; High Elf outpost on the Lost Isles of Elithis, Lothern's colony; named on `High_Elf_Outposts.JPG` (#8444) |
+| CDU | `17_ulthuan` | Citadel of Dusk | start | `colonial_high_elf`, `high_elf` | Citadel of Dusk | `principality`/`colonial`; High Elf outpost off southern Lustria, Lothern's colony; named on `High_Elf_Outposts.JPG` (#8444) |
+| FDW | `17_ulthuan` | Fortress of Dawn | start | `colonial_high_elf`, `high_elf` | Fortress of Dawn | `principality`/`colonial`; High Elf outpost off the southern Southlands, Lothern's colony; named on `High_Elf_Outposts.JPG` (#8444) |
+| TEL | `17_ulthuan` | Tor Elasor | start | `colonial_high_elf`, `high_elf` | Tor Elasor | `principality`/`colonial`; High Elf outpost in the southern ocean east of the Southlands, Lothern's colony; named on `High_Elf_Outposts.JPG` (#8444) |
+| TOS | `17_ulthuan` | Tower of the Stars | start | `colonial_high_elf`, `high_elf` | Tower of the Stars | `principality`/`colonial`; High Elf outpost and its archipelago east of the Southlands, Lothern's colony; named on `High_Elf_Outposts.JPG` ("Tower of Stars", #8444) |
+| GCL | `17_ulthuan` | Gates of Calith | start | `colonial_high_elf`, `high_elf` | Gates of Calith | `principality`/`colonial`; High Elf outpost on the southern cape of Khuresh, Lothern's colony; named on `High_Elf_Outposts.JPG` (#8444) |
+| TEH | `17_ulthuan` | Tor Elithis | start | `colonial_high_elf`, `high_elf` | Tor Elithis | `principality`/`colonial`; High Elf outpost on the Lost Isles of Elithis, Lothern's colony; named on `High_Elf_Outposts.JPG` (#8444) |
 
 ### 18 NAGGAROTH (Dark Elves, PLACEHOLDER) — 7 tags; NAG formable
 
