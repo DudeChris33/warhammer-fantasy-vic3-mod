@@ -1289,19 +1289,19 @@
   },
   "STATE_LAND_367": {
    "area_px": 2949,
-   "arable_milli": 2640056,
+   "arable_milli": 2640057,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_368": {
-   "area_px": 110626,
-   "arable_milli": 8366298,
+   "area_px": 2993,
+   "arable_milli": 667061,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_369": {
    "area_px": 5768,
-   "arable_milli": 942415,
+   "arable_milli": 942413,
    "cities": 0,
    "canon_cities": []
   },
@@ -1367,13 +1367,13 @@
   },
   "STATE_LAND_677": {
    "area_px": 7590,
-   "arable_milli": 2837400,
+   "arable_milli": 2837399,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_678": {
    "area_px": 6578,
-   "arable_milli": 1150278,
+   "arable_milli": 1150279,
    "cities": 0,
    "canon_cities": []
   },
@@ -1435,6 +1435,96 @@
    "area_px": 9018,
    "arable_milli": 4836248,
    "cities": 1,
+   "canon_cities": []
+  },
+  "STATE_LAND_737": {
+   "area_px": 6128,
+   "arable_milli": 167059,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_738": {
+   "area_px": 9112,
+   "arable_milli": 228437,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_739": {
+   "area_px": 9046,
+   "arable_milli": 345210,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_740": {
+   "area_px": 3425,
+   "arable_milli": 426077,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_741": {
+   "area_px": 8603,
+   "arable_milli": 1124427,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_742": {
+   "area_px": 5629,
+   "arable_milli": 1468148,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_743": {
+   "area_px": 8072,
+   "arable_milli": 1033905,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_744": {
+   "area_px": 4904,
+   "arable_milli": 469938,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_745": {
+   "area_px": 9867,
+   "arable_milli": 640240,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_746": {
+   "area_px": 12366,
+   "arable_milli": 427200,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_747": {
+   "area_px": 3279,
+   "arable_milli": 264814,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_748": {
+   "area_px": 6502,
+   "arable_milli": 242047,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_749": {
+   "area_px": 6593,
+   "arable_milli": 250111,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_750": {
+   "area_px": 5103,
+   "arable_milli": 219089,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_751": {
+   "area_px": 9004,
+   "arable_milli": 392533,
+   "cities": 0,
    "canon_cities": []
   },
   "STATE_LAURELORN_FOREST": {
@@ -1927,7 +2017,7 @@
   },
   "STATE_PLAINS_OF_GRIEF": {
    "area_px": 5667,
-   "arable_milli": 1128453,
+   "arable_milli": 1128452,
    "cities": 1,
    "canon_cities": []
   },
@@ -2395,7 +2485,7 @@
   },
   "STATE_THE_SOUTHERN_SENTINELS": {
    "area_px": 15949,
-   "arable_milli": 455020,
+   "arable_milli": 455017,
    "cities": 1,
    "canon_cities": []
   },
