@@ -181,7 +181,7 @@ Established by #9411 for `common/coat_of_arms/coat_of_arms/17_ulthuan.txt` (besp
 
 ## Lizardmen house style
 
-Established by #10186 for `common/coat_of_arms/coat_of_arms/19_lustria.txt`; binding on later `lizardmen` tags (e.g. Southlands Zlatlan).
+Established by #10186 for `common/coat_of_arms/coat_of_arms/19_lustria.txt`; binding on later Lizardmen tags (any of the four species cultures `slann skink saurus kroxigor`, #8465; e.g. Southlands Zlatlan).
 
 1. **Fields** come from the green-teal family, one tincture per tag: the palette tincture nearest the tag's `state_ownership_legend.json` colour (`green_light`, `green`, `green_dark`, `teal`, `blue_light`, plus the mod-native `lustrian_jade` and `lustrian_turquoise` in `01_wh_coa_colors.txt`; vanilla's `pink` is really a cyan and is not used).
 2. **Family cue**: every temple-city and the `LUS` formable carries a `ce_border_thin.dds` frame in `golden` (1 slot, slot 2 = slot 1). It encodes no start status (arms outlive the start date and canon disagrees with the roster in places). The holdings `LZA`-`LZE` have no frame.
