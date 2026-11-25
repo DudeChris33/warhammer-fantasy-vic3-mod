@@ -5,7 +5,7 @@
 #   color        — { R G B } with 0-255 integers.
 #   country_type — recognized | unrecognized | colonial | company | decentralized
 #   tier         — city_state | principality | grand_principality | kingdom | hegemony | empire
-#   cultures     — culture ids from common/cultures/high_elf.txt (#8463; cross-file reference)
+#   cultures     — culture ids from common/cultures/high_elf.txt (#8463, #11938; cross-file reference)
 #   capital      — STATE_* key from map_data/state_regions/ (field order as vanilla: after cultures)
 #
 # COLOUR NOTE: every start tag below copies its colour EXACTLY from
@@ -24,6 +24,8 @@
 # colonial principalities, LOT's colonies at start (common/history/diplomacy/00_subject_relationships.txt).
 # The colonies take gov_principality: law_colonial_administration is not emitted (see
 # mapgen/config/country_history/README.md, Mechanics gaps).
+# The colonies list the colony-born culture (colonial_high_elf, "Uranai") first and the Asur
+# (high_elf) second (#11938).
 #
 # capital convention (#3658; full rule in .claude/rules/peoples.md). No Ulthuan or colony state has
 # a named hub, so C1 is read as the state judged to hold the canon seat from the state name and canon
@@ -159,7 +161,7 @@ CDU = {
 	color = { 81 75 250 }
 	country_type = colonial
 	tier = principality
-	cultures = { high_elf }
+	cultures = { colonial_high_elf high_elf }
 	capital = STATE_ISLES_OF_DUSK # the Citadel of Dusk (High_Elf_Outposts.JPG); seat inferred: no named hub
 }
 
@@ -169,7 +171,7 @@ FDW = {
 	color = { 63 81 212 }
 	country_type = colonial
 	tier = principality
-	cultures = { high_elf }
+	cultures = { colonial_high_elf high_elf }
 	capital = STATE_ISLE_OF_DAWN # the Fortress of Dawn (High_Elf_Outposts.JPG); seat inferred: no named hub
 }
 
@@ -179,7 +181,7 @@ TEL = {
 	color = { 54 82 181 }
 	country_type = colonial
 	tier = principality
-	cultures = { high_elf }
+	cultures = { colonial_high_elf high_elf }
 	capital = STATE_TOR_ELASOR # Tor Elasor (High_Elf_Outposts.JPG); seat inferred: no named hub
 }
 
@@ -189,7 +191,7 @@ TOS = {
 	color = { 146 141 204 }
 	country_type = colonial
 	tier = principality
-	cultures = { high_elf }
+	cultures = { colonial_high_elf high_elf }
 	capital = STATE_TOWER_OF_THE_STARS # the Tower of Stars (High_Elf_Outposts.JPG); seat inferred: no named hub
 }
 
@@ -199,7 +201,7 @@ GCL = {
 	color = { 110 97 250 }
 	country_type = colonial
 	tier = principality
-	cultures = { high_elf }
+	cultures = { colonial_high_elf high_elf }
 	capital = STATE_SOUTHERN_GATE_OF_CALITH # the Gates of Calith, both caps (High_Elf_Outposts.JPG); seat inferred: no named hub
 }
 
@@ -209,6 +211,6 @@ TEH = {
 	color = { 90 117 250 }
 	country_type = colonial
 	tier = principality
-	cultures = { high_elf }
+	cultures = { colonial_high_elf high_elf }
 	capital = STATE_TOR_ELITHIS # Tor Elithis (High_Elf_Outposts.JPG); seat inferred: no named hub
 }

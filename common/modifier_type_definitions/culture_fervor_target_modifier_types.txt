@@ -536,3 +536,13 @@ country_fervor_target_dawi_sotek_add={
 		ai_value=0
 	}
 }
+
+# ---- Board item #11938, colonial_high_elf ----
+
+country_fervor_target_colonial_high_elf_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}

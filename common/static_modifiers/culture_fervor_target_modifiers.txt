@@ -662,3 +662,15 @@ dawi_sotek_fervor_target_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	country_fervor_target_dawi_sotek_add = 1
 }
+
+# ---- Board item #11938, colonial_high_elf ----
+
+colonial_high_elf_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_colonial_high_elf_add = 1
+}
+
+colonial_high_elf_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_colonial_high_elf_add = 1
+}

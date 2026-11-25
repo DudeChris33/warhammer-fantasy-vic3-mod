@@ -662,3 +662,15 @@ dawi_sotek_cultural_acceptance_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	country_dawi_sotek_cultural_acceptance_add = 1
 }
+
+# ---- Board item #11938, colonial_high_elf ----
+
+colonial_high_elf_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_colonial_high_elf_cultural_acceptance_add = 1
+}
+
+colonial_high_elf_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_colonial_high_elf_cultural_acceptance_add = 1
+}

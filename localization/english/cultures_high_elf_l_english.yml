@@ -3,3 +3,5 @@
  # One loc file per culture script file (per-name display keys live in the shared
  # cultures_names_l_english.yml). Board item #8463 (epic #8462).
  high_elf:0 "Asur"
+ # Uranai: the Asur's word for elves living beyond Ulthuan (Lexicanum "Sea Elves", High Elf Players Guide p.56), narrowed to the colony-born (#11938)
+ colonial_high_elf:0 "Uranai"

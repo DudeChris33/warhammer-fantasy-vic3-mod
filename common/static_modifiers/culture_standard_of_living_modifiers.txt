@@ -662,3 +662,15 @@ dawi_sotek_standard_of_living_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	state_dawi_sotek_standard_of_living_add = 1
 }
+
+# ---- Board item #11938, colonial_high_elf ----
+
+colonial_high_elf_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_colonial_high_elf_standard_of_living_add = 1
+}
+
+colonial_high_elf_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_colonial_high_elf_standard_of_living_add = 1
+}

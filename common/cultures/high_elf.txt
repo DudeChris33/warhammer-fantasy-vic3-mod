@@ -1,5 +1,6 @@
-﻿# Old World cultures — the Asur, the high elves of Ulthuan and its colonies (Lustria, the Southlands, the
-# Gates of Calith, the Lost Isles of Elithis). Schema mirrors common/cultures/wood_elf.txt, the reference
+﻿# Old World cultures — the high elves: high_elf (the Asur of Ulthuan) and colonial_high_elf (the Uranai,
+# born in the colonies off Lustria and the Southlands, at the Gates of Calith and in the Lost Isles of
+# Elithis). Schema mirrors common/cultures/wood_elf.txt, the reference
 # elf entry. Each culture carries:
 #   color      — rgb{ R G B } with 0-255 integers. Cosmetic only. Copied from the Lothern (LOT) entry of
 #                mapgen/config/state_ownership_legend.json (still `proposed`): the Phoenix King's seat and
@@ -21,8 +22,9 @@
 # Every name string used below also needs a matching localization key unless vanilla already ships
 # one — see localization/english/cultures_names_l_english.yml. Every culture additionally needs its
 # six static modifier definitions — see common/static_modifiers/culture_*_modifiers.txt.
-# Culture display names live in localization/english/cultures_high_elf_l_english.yml.
-# Board item #8463 (epic #8462).
+# Culture display names (high_elf "Asur", colonial_high_elf "Uranai") live in
+# localization/english/cultures_high_elf_l_english.yml.
+# Board items #8463 (epic #8462) and #11938 (colonial_high_elf).
 
 ################ High elf (Asur) — the kingdoms of Ulthuan; Asuryan, the Phoenix King ################
 # Register: Eltharin — long, vowel-rich, with -ion, -ith, -iel, -ar, -elle endings and Tor-/Bel-
@@ -62,6 +64,66 @@ high_elf = {
 	common_last_names = {
 		Anar Seaguard Starwood Silverhelm Dawnspire Moonwhisper Sunwarden Tidecaller
 		Stormwatch Lightbearer Starweaver Whitetower Goldenwing Skyrender Dawnbringer Swanfeather
+	}
+
+	male_regal_first_names = {
+		Finubar Bel_Shanaar Caledor Tethlis Bel_Korhadris
+	}
+
+	female_regal_first_names = {
+		Alarielle Astarielle Eldyra Aelindra Mirithel
+	}
+
+	graphics = european
+	ethnicities = {
+		3 = caucasian_blond
+		1 = caucasian_dark_hair
+	}
+}
+
+################ Colonial high elf (Uranai) — the colony-born Asur of the six colonies ################
+# Uranai is the Asur's own, faintly disparaging word for elves who live beyond Ulthuan (Lexicanum
+# "Sea Elves", High Elf Players Guide p.56); here it is narrowed to the colony-born (Chris,
+# 2026-11-23/25).
+# heritage_asur and sphere_eltharin are reused from high_elf on purpose: under law_national_supremacy
+# a pop sharing the primary culture's heritage and language trait gets 40+30 acceptance, one sharing
+# only the trait group 20+15 (common/laws/00_citizenship.txt:290-301). Vanilla precedent: australian
+# reuses heritage_british and language_anglophone.
+# color is the Fortress of Dawn's (FDW) entry in mapgen/config/state_ownership_legend.json; it matches
+# no other culture colour.
+# Name lists, graphics and ethnicities are high_elf's, copied; common_last_names adds five canon
+# colony surnames at the end. Board item #11938.
+
+colonial_high_elf = {
+	color= rgb{ 63 81 212 }
+	religion = cult_of_asuryan
+	heritage = heritage_asur
+	language = sphere_eltharin
+
+	obsessions = { }
+
+	traditions = { }
+
+	male_common_first_names = {
+		Tyrion Teclis Eltharion Finubar Imrik Caradryan Korhil Alith Belannaer Imladrik
+		Caledor Tethlis Bel_Korhadris Bel_Shanaar Caradryel Bel_Hathor Morvael Aethis Aislinn Thalorien
+	}
+
+	female_common_first_names = {
+		Alarielle Astarielle Eldyra Aelindra Mirithel Sariel Lirael Nimriel Taliesse Ithrielle
+		Vaelyra Eluviel Thaluria Anariel Sylvanthe Meliath Ilyrielle Cyrandel Orieth Lathariel
+	}
+
+	noble_last_names = {
+		of_Eataine of_Caledor of_Saphery of_Nagarythe of_Tiranoc
+		of_Chrace of_Avelorn of_Yvresse of_Ellyrion of_Cothique
+	}
+
+	common_last_names = {
+		Anar Seaguard Starwood Silverhelm Dawnspire Moonwhisper Sunwarden Tidecaller
+		Stormwatch Lightbearer Starweaver Whitetower Goldenwing Skyrender Dawnbringer Swanfeather
+		# canon: Lexicanum "Citadel of Dusk" (WFRP Lustria pp.77-82)
+		Fallenstar Seagleam Whitesurf Greendale Seadrake
 	}
 
 	male_regal_first_names = {

@@ -580,6 +580,102 @@
      "why": "Dwarf settlers; their own culture, dawi_sotek (Chris, 2026-11-20)."
     }
    ]
+  },
+  "CDU": {
+   "mix": [
+    {
+     "culture": "colonial_high_elf",
+     "share": 80,
+     "source": "inferred: colony-born majority (Chris, 2026-11-23/25, #11938)",
+     "why": "Uranai, elves born in the colony, are most of its people."
+    },
+    {
+     "culture": "high_elf",
+     "share": 20,
+     "source": "canon: colonies garrisoned by the Lothern Sea Guard (Lexicanum \"Citadel of Dusk\")",
+     "why": "Ulthuan-born officials and garrison."
+    }
+   ]
+  },
+  "FDW": {
+   "mix": [
+    {
+     "culture": "colonial_high_elf",
+     "share": 80,
+     "source": "inferred: colony-born majority (Chris, 2026-11-23/25, #11938)",
+     "why": "Uranai, elves born in the colony, are most of its people."
+    },
+    {
+     "culture": "high_elf",
+     "share": 20,
+     "source": "canon: colonies garrisoned by the Lothern Sea Guard (Lexicanum \"Citadel of Dusk\")",
+     "why": "Ulthuan-born officials and garrison."
+    }
+   ]
+  },
+  "TEL": {
+   "mix": [
+    {
+     "culture": "colonial_high_elf",
+     "share": 80,
+     "source": "inferred: colony-born majority (Chris, 2026-11-23/25, #11938)",
+     "why": "Uranai, elves born in the colony, are most of its people."
+    },
+    {
+     "culture": "high_elf",
+     "share": 20,
+     "source": "canon: colonies garrisoned by the Lothern Sea Guard (Lexicanum \"Citadel of Dusk\")",
+     "why": "Ulthuan-born officials and garrison."
+    }
+   ]
+  },
+  "TOS": {
+   "mix": [
+    {
+     "culture": "colonial_high_elf",
+     "share": 80,
+     "source": "inferred: colony-born majority (Chris, 2026-11-23/25, #11938)",
+     "why": "Uranai, elves born in the colony, are most of its people."
+    },
+    {
+     "culture": "high_elf",
+     "share": 20,
+     "source": "canon: colonies garrisoned by the Lothern Sea Guard (Lexicanum \"Citadel of Dusk\")",
+     "why": "Ulthuan-born officials and garrison."
+    }
+   ]
+  },
+  "GCL": {
+   "mix": [
+    {
+     "culture": "colonial_high_elf",
+     "share": 80,
+     "source": "inferred: colony-born majority (Chris, 2026-11-23/25, #11938)",
+     "why": "Uranai, elves born in the colony, are most of its people."
+    },
+    {
+     "culture": "high_elf",
+     "share": 20,
+     "source": "canon: colonies garrisoned by the Lothern Sea Guard (Lexicanum \"Citadel of Dusk\")",
+     "why": "Ulthuan-born officials and garrison."
+    }
+   ]
+  },
+  "TEH": {
+   "mix": [
+    {
+     "culture": "colonial_high_elf",
+     "share": 80,
+     "source": "inferred: colony-born majority (Chris, 2026-11-23/25, #11938)",
+     "why": "Uranai, elves born in the colony, are most of its people."
+    },
+    {
+     "culture": "high_elf",
+     "share": 20,
+     "source": "canon: colonies garrisoned by the Lothern Sea Guard (Lexicanum \"Citadel of Dusk\")",
+     "why": "Ulthuan-born officials and garrison."
+    }
+   ]
   }
  },
  "states": [
@@ -1137,6 +1233,35 @@
      "share": 50,
      "source": "invented, not canon: Clan Skaar has no canon warren size; 50% is the recommended default, pending Chris's confirmation (#9026, #10199)",
      "why": "The ruling clan's own warren beneath the state."
+    }
+   ]
+  },
+  {
+   "key": "STATE_VOLCANIC_ISLANDS",
+   "tag": "LOT",
+   "anchor": [
+    2781,
+    2405
+   ],
+   "mode": "replace",
+   "mix": [
+    {
+     "culture": "colonial_high_elf",
+     "share": 54,
+     "source": "inferred: LOT's slice of the Volcanic Islands is colonial (Chris, 2026-11-25, #11938)",
+     "why": "Colony-born Uranai majority of the Asur holding."
+    },
+    {
+     "culture": "high_elf",
+     "share": 13,
+     "source": "canon: colonies garrisoned by the Lothern Sea Guard (Lexicanum \"Citadel of Dusk\")",
+     "why": "Ulthuan-born officials and garrison."
+    },
+    {
+     "culture": "estalian",
+     "share": 33,
+     "source": "inferred: keeps the third the default mix gave (homelands estalian + elf, owner culture counting double); the elf two thirds split 80/20 as the colonies (#11938)",
+     "why": "Estalian settlers on the Asur side of the island chain."
     }
    ]
   }
