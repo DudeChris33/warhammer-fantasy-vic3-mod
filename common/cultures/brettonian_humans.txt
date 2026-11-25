@@ -69,40 +69,4 @@ bretonnian = {
 	}
 }
 
-################ Mousillon — Bretonnia's rotten limb: the same tongue, archaic and grim ################
-# Deliberately NOT a foreign people: the register is French like bretonnian, skewed older and
-# funerary. A damned duchy under the Red Duke's shadow, so no regal or noble name lists.
-
-mousillon = {
-	color= rgb{ 46 58 46 }
-	religion = cult_of_nagash
-	heritage = heritage_mousillon
-	language = sphere_bretonnian
-
-	obsessions = { }
-
-	traditions = { }
-
-	male_common_first_names = {
-		Merovech Landuin Maldred Balduin Corbin Drogo Fulk Gerbold Hardouin Ithier
-		Jocelin Lothair Mauger Osmond Payen Raimbaut Sagremor Thibaut Vulmar Waleran
-		Gondemar Aymeric
-	}
-
-	female_common_first_names = {
-		Alix Berthe Clotilde Doucette Emmeline Fauvette Gisele Havoise Ismene Jourdaine
-		Liesse Mahaut Nicolette Orable Peronelle Richilde Sanchie Tiphaine Ursine Ysabeau
-		Melusine Aude
-	}
-
-	common_last_names = {
-		Corbeau Malfleur Sanglier Noirval Charnier Cendrier Tombelaine Rouille
-		Blanchemort Grisaille Lamproie Vaseux Sombreval Ossuaire Fangeux Linceul
-	}
-
-	graphics = european
-	ethnicities = {
-		2 = caucasian_northern_dark_hair
-		1 = caucasian_blond
-	}
-}
+# Mousillon (the Red Duke's damned duchy) is not human and lives in common/cultures/vampire.txt.
