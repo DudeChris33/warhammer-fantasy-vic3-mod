@@ -9,7 +9,8 @@
 # [#9046] Six national character triggers are live too: arabic_clothes_trigger (graphics = arabic),
 # indian_clothes_trigger (graphics = south_asian), chinese_court/chinese_imperial (cu:cathayan) and
 # japanese/japanese_imperial (cu:nipponese); european_clothes_trigger also takes khureshi, hobgoblin,
-# cathayan_orc, kurgan and lizardmen by culture id. Pins are tagged [#9046] in portrait_modifiers.
+# cathayan_orc and kurgan by culture id, and the four Lizardmen species by heritage group (#8465).
+# Pins are tagged [#9046] in portrait_modifiers.
 # Every other trigger stays an inert `always = no` stub with no reference to the blanked real-world
 # cultures, tags or heritages: pops fall through to default clothing.
 # Never overwrite this file with vanilla's. If vanilla's trigger set changes, add or remove names here.
@@ -154,8 +155,9 @@ ethiopian_clothes_trigger = { always = no }
 # culture declares graphics = european (monstrous cultures included; their portraits are human
 # placeholders). Other graphics families keep default clothing.
 # [#9046] Also true, by culture id, for the non-European-graphics cultures that have no restored
-# national dress of their own: khureshi, hobgoblin, cathayan_orc, kurgan (east_asian) and lizardmen
-# (decentralised_americas). Native-American and american_clothes triggers stay `no`.
+# national dress of their own: khureshi, hobgoblin, cathayan_orc, kurgan (east_asian) and the four
+# Lizardmen species (decentralised_americas; by heritage group since #8465). Native-American and
+# american_clothes triggers stay `no`.
 european_clothes_trigger = {
 	exists = scope:character
 	scope:character = {
@@ -165,7 +167,7 @@ european_clothes_trigger = {
 			culture = cu:hobgoblin
 			culture = cu:cathayan_orc
 			culture = cu:kurgan
-			culture = cu:lizardmen
+			culture = { has_discrimination_trait_group = heritage_group_lizardmen }  # [#8465] was: culture = cu:lizardmen
 		}
 	}
 }

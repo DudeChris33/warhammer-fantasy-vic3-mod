@@ -2446,34 +2446,40 @@
  Ironwhip:0 "Ironwhip"
  Duskfang:0 "Duskfang"
  Ashenheart:0 "Ashenheart"
- # ==== Board item #8465 — lizardmen ====
- # lizardmen — male common first names
+ # ==== Board item #8465 — lizardmen (slann, skink, saurus, kroxigor) ====
+ # slann — male common first names
  Mazdamundi:0 "Mazdamundi"
  Kroak:0 "Kroak"
- Kroq_Gar:0 "Kroq-Gar"
- Gor_Rok:0 "Gor-Rok"
- Chakax:0 "Chakax"
- Tiktaqto:0 "Tiktaq'to"
- Tehenhauin:0 "Tehenhauin"
- Tettoeko:0 "Tetto'eko"
- Oxyotl:0 "Oxyotl"
- Nakai:0 "Nakai"
- Tenehuini:0 "Tenehuini"
- Inxi_Huinzi:0 "Inxi-Huinzi"
  Xaltec:0 "Xaltec"
  Tlacoatl:0 "Tlacoatl"
  Itzahuan:0 "Itzahuan"
  Huiztec:0 "Huiztec"
+ # skink — male common first names
+ Tiktaqto:0 "Tiktaq'to"
+ Tehenhauin:0 "Tehenhauin"
+ Tettoeko:0 "Tetto'eko"
+ Oxyotl:0 "Oxyotl"
+ Inxi_Huinzi:0 "Inxi-Huinzi"
  Quexotl:0 "Quexotl"
  Tlazoc:0 "Tlazoc"
  Tizoqua:0 "Ti'zoqua"
  Xetlan:0 "Xe'tlan"
+ # saurus — male common first names
+ Kroq_Gar:0 "Kroq-Gar"
+ Gor_Rok:0 "Gor-Rok"
+ Chakax:0 "Chakax"
  Grakkor:0 "Grakkor"
  Toqrak:0 "Toqrak"
- Kroxal:0 "Kroxal"
  Zhaltok:0 "Zhaltok"
- # lizardmen — female common first names: reuses the male keys above, no new keys
- # lizardmen — noble last names
+ # kroxigor — male common first names
+ Nakai:0 "Nakai"
+ Kroxal:0 "Kroxal"
+ Grokxol:0 "Grokxol"
+ Zhurrak:0 "Zhurrak"
+ Hraxotl:0 "Hraxotl"
+ Kruthok:0 "Kruthok"
+ # all four species — female common first names: reuse the male keys above, no new keys
+ # all four species — noble last names
  of_Itza:0 "of Itza"
  of_Hexoatl:0 "of Hexoatl"
  of_Xlanhuapec:0 "of Xlanhuapec"
@@ -2483,7 +2489,7 @@
  of_Xhotl:0 "of Xhotl"
  of_Axlotl:0 "of Axlotl"
  of_Zlatlan:0 "of Zlatlan"
- # lizardmen — common last names
+ # all four species — common last names
  Sunscale:0 "Sunscale"
  Starmarked:0 "Starmarked"
  Jadeclaw:0 "Jadeclaw"

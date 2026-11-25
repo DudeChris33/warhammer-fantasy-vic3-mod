@@ -1,0 +1,5 @@
+﻿l_english:
+ # Pop-type qualification descs added by this mod. Board item #8465.
+ # The Lizardmen species bar: the last branch of a pop type's qualifications (common/pop_types/*.txt).
+ QUALIFICATIONS_WH_SPECIES:0 "from not being spawned for this work"
+ QUALIFICATIONS_WH_SPECIES_DESC:0 "Lizardmen pops gain [concept_pop_qualifications] only for the work their species was spawned for: Skinks for the civilian professions, Saurus for #v $officers$#!"

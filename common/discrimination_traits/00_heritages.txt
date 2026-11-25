@@ -43,8 +43,11 @@ heritage_asur = { type = heritage  trait_group = heritage_group_elf }
 # Elves — the Druchii (dark elves) of Naggaroth. Board item #8464.
 heritage_druchii = { type = heritage  trait_group = heritage_group_elf }
 
-# Lizardmen — Slann, Saurus, Skinks and Kroxigor are castes of one people. Board item #8465.
-heritage_lizardmen = { type = heritage  trait_group = heritage_group_lizardmen }
+# Lizardmen — the four spawned species, one heritage each in one group (kin to one another). Board item #8465.
+heritage_slann = { type = heritage  trait_group = heritage_group_lizardmen }
+heritage_skink = { type = heritage  trait_group = heritage_group_lizardmen }
+heritage_saurus = { type = heritage  trait_group = heritage_group_lizardmen }
+heritage_kroxigor = { type = heritage  trait_group = heritage_group_lizardmen }
 
 # Skaven. Board item #8466.
 heritage_skaven = { type = heritage  trait_group = heritage_group_skaven }

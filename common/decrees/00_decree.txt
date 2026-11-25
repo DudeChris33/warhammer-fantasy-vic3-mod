@@ -274,6 +274,15 @@ decree_promote_national_values = {
 			NOT = { always = no }  # [#10327] was: NOT = { has_variable = tsarpoints_upgraded_promote_national_values }
 		}
 		NOT = { has_law_or_variant = law_type:law_multicultural }
+		NOT = { any_primary_culture = { has_discrimination_trait_group = heritage_group_lizardmen } }  # [#8465]
+	}
+
+	# [#8465] A spawned species cannot be assimilated into another: no Lizardmen homeland takes this decree.
+	state_trigger = {
+		custom_tooltip = {
+			text = wh_decree_lizardmen_homeland_tt
+			NOT = { wh_state_is_lizardmen_homeland = yes }
+		}
 	}
 
 	modifier = {

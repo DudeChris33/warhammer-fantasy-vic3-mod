@@ -1,5 +1,8 @@
 ﻿l_english:
- # Culture display names for common/cultures/lizardmen.txt.
+ # Culture display names for common/cultures/lizardmen.txt: the four Lizardmen species.
  # One loc file per culture script file (per-name display keys live in the shared
  # cultures_names_l_english.yml). Board item #8465 (epic #8462).
- lizardmen:0 "Lizardmen"
+ slann:0 "Slann"
+ skink:0 "Skink"
+ saurus:0 "Saurus"
+ kroxigor:0 "Kroxigor"

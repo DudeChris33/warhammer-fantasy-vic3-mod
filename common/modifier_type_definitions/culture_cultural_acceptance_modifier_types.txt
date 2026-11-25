@@ -325,9 +325,33 @@ country_dark_elf_cultural_acceptance_add={
 	}
 }
 
-# ---- Board item #8465, lizardmen ----
+# ---- Board item #8465, lizardmen (four species: slann, skink, saurus, kroxigor) ----
 
-country_lizardmen_cultural_acceptance_add={
+country_slann_cultural_acceptance_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+country_skink_cultural_acceptance_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+country_saurus_cultural_acceptance_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+country_kroxigor_cultural_acceptance_add={
 	decimals=1
 	color=good
 	game_data={

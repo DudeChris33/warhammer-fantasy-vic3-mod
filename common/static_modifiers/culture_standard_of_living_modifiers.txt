@@ -405,16 +405,46 @@ dark_elf_standard_of_living_modifier_negative = {
 	state_dark_elf_standard_of_living_add = 1
 }
 
-# ---- Board item #8465, lizardmen ----
+# ---- Board item #8465, lizardmen (four species: slann, skink, saurus, kroxigor) ----
 
-lizardmen_standard_of_living_modifier_positive = {
+slann_standard_of_living_modifier_positive = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	state_lizardmen_standard_of_living_add = 1
+	state_slann_standard_of_living_add = 1
 }
 
-lizardmen_standard_of_living_modifier_negative = {
+slann_standard_of_living_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	state_lizardmen_standard_of_living_add = 1
+	state_slann_standard_of_living_add = 1
+}
+
+skink_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_skink_standard_of_living_add = 1
+}
+
+skink_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_skink_standard_of_living_add = 1
+}
+
+saurus_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_saurus_standard_of_living_add = 1
+}
+
+saurus_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_saurus_standard_of_living_add = 1
+}
+
+kroxigor_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_kroxigor_standard_of_living_add = 1
+}
+
+kroxigor_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_kroxigor_standard_of_living_add = 1
 }
 
 # ---- Board item #8466, skaven ----

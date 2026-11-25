@@ -1,21 +1,25 @@
-﻿# Old World cultures — the Lizardmen of Lustria: Slann, Saurus, Skinks and Kroxigor, spawned by the Old
+﻿# Old World cultures — the Lizardmen of Lustria: Slann, Skinks, Saurus and Kroxigor, spawned by the Old
 # Ones. Schema mirrors common/cultures/ogre.txt and common/cultures/greenskin.txt, the verified
 # non-human reference entries for this mod. Each culture carries:
-#   color      — rgb{ R G B } with 0-255 integers. Cosmetic only. Copied from the Itza (ITZ) entry of
-#                mapgen/config/state_ownership_legend.json (still `proposed`): the First City, Lord Kroak's
-#                seat and the capital of the LUS formable. No Lustria state is painted yet, so a "largest
-#                owner" rule cannot be computed. Re-sync this colour if ITZ's changes.
+#   color      — rgb{ R G B } with 0-255 integers. Cosmetic only. skink keeps the old single culture's
+#                colour, copied from the Itza (ITZ) entry of mapgen/config/state_ownership_legend.json;
+#                saurus and kroxigor are darker greens of it, slann a gold (#8465).
 #   religion   — the_old_ones, from common/religions/00_religions.txt (board item #8477).
 #   heritage   — a heritage discrimination-trait id from common/discrimination_traits/00_heritages.txt.
 #   language   — a language discrimination-trait id from common/discrimination_traits/01_languages.txt.
 #                heritage and language are SEPARATE top-level culture fields, each taking a single id.
 #   traditions — required field; an empty block is valid and is what this mod uses for now.
 #   obsessions — goods ids; empty until this mod authors common/goods/.
-# CASTES ARE ONE CULTURE: Slann, Saurus, Skinks, Kroxigor and Chameleon Skinks are castes spawned for
-#                roles inside one temple-city society, not peoples. If castes are ever modelled, pop types
-#                are the place, not cultures.
+# FOUR SPECIES, ONE PEOPLE (#8465, #10188): Slann, Skinks, Saurus and Kroxigor are spawned species, so
+#                each is its own culture. The four differ ONLY by heritage (heritage_slann, heritage_skink,
+#                heritage_saurus, heritage_kroxigor, all in heritage_group_lizardmen, so they accept one
+#                another as kin) and by first names; religion, language, graphics and surnames are shared.
+#                Which work a species does is pinned by pop-type qualifications, not by a law: the final
+#                branch of each pop type's qualifications multiplies by 0 for the species not spawned for
+#                it (triggers in common/scripted_triggers/05_wh_species_triggers.txt). There is no caste
+#                law. Chameleon Skinks are Skinks.
 # graphics/ethnicities — vanilla ships NO reptile portrait or unit set. The values used below are
-#                deliberate STAND-INS chosen only so the culture renders at all, pending custom art, and
+#                deliberate STAND-INS chosen only so the cultures render at all, pending custom art, and
 #                carry no lore claim about what Lizardmen look like. decentralised_americas matches their
 #                Mesoamerican register (as hobgoblin's east_asian does in greenskin.txt). Side effects: the
 #                mod disables native clothing, so portraits show Native American faces in generic
@@ -23,8 +27,8 @@
 #                gfx/map/front_entities files and vanilla's support entities), so Lizardmen infantry,
 #                cavalry and support units get the Native American irregular look.
 # FEMALE NAME LISTS: Lizardmen have no sexes in canon, but the engine generates female characters, so
-#                female_common_first_names is the male list minus the canon named characters (no female
-#                character gets a hero's name). An engine accommodation, not lore; it adds no new keys.
+#                each female_common_first_names is its species' male list minus the canon named characters
+#                (no female character gets a hero's name). An engine accommodation, not lore.
 # No regal lists: Slann rule by age and the Old Ones' plan, not dynasty (ogre/greenskin precedent).
 # Every name string used below also needs a matching localization key unless vanilla already ships
 # one — see localization/english/cultures_names_l_english.yml. Every culture additionally needs its
@@ -34,19 +38,20 @@
 
 ################ Lizardmen — the temple-cities of Lustria; the Old Ones' Great Plan ################
 # Register: Saurian — Mesoamerican, with tl-, x-, tz-, qu- clusters and hard -ok, -ak, -al endings for
-# the Saurus. Canon (army books, Total War lords): Mazdamundi, Kroak, Kroq-Gar, Gor-Rok, Chakax,
-# Tiktaq'to, Tehenhauin, Oxyotl, Nakai, Tetto'eko; Tenehuini and Inxi-Huinzi are canon from memory,
-# medium confidence. INVENTED in the same register (for Chris to review): the twelve Slann/Skink and
-# Saurus names Xaltec to Zhaltok, and every surname. Lizardmen have no surnames in canon: noble last
-# names read as the temple-city whose spawning pool or temple raised the bearer (of_<City>, nehekharan
-# precedent; living cities with a start tag only), and common last names are earned scale-and-crest
-# epithets (ogre precedent). Keys drop apostrophes and turn hyphens into underscores (Kroq_Gar,
-# Tizoqua); the loc value keeps the canon spelling.
+# the Saurus and Kroxigor. Canon (army books, Total War lords): Slann Mazdamundi, Kroak; Skinks
+# Tiktaq'to, Tehenhauin, Tetto'eko, Oxyotl, Inxi-Huinzi; Saurus Kroq-Gar, Gor-Rok, Chakax; Kroxigor
+# Nakai. INVENTED in the same register: Xaltec, Tlacoatl, Itzahuan, Huiztec (Slann); Quexotl, Tlazoc,
+# Tizoqua, Xetlan (Skink); Grakkor, Toqrak, Zhaltok (Saurus); Kroxal, Grokxol, Zhurrak, Hraxotl,
+# Kruthok (Kroxigor; Chris approved 2026-11-23); and every surname. Lizardmen have no surnames in
+# canon: noble last names read as the temple-city whose spawning pool or temple raised the bearer
+# (of_<City>, nehekharan precedent; living cities with a start tag only), and common last names are
+# earned scale-and-crest epithets (ogre precedent). Keys drop apostrophes and turn hyphens into
+# underscores (Kroq_Gar, Tizoqua); the loc value keeps the canon spelling.
 
-lizardmen = {
-	color= rgb{ 0 216 114 }
+slann = {
+	color= rgb{ 232 196 64 }
 	religion = the_old_ones
-	heritage = heritage_lizardmen
+	heritage = heritage_slann
 	language = sphere_saurian
 
 	obsessions = { }
@@ -54,14 +59,113 @@ lizardmen = {
 	traditions = { }
 
 	male_common_first_names = {
-		Mazdamundi Kroak Kroq_Gar Gor_Rok Chakax Tiktaqto Tehenhauin Tettoeko
-		Oxyotl Nakai Tenehuini Inxi_Huinzi Xaltec Tlacoatl Itzahuan Huiztec
-		Quexotl Tlazoc Tizoqua Xetlan Grakkor Toqrak Kroxal Zhaltok
+		Mazdamundi Kroak Xaltec Tlacoatl Itzahuan Huiztec
 	}
 
 	female_common_first_names = {
-		Xaltec Tlacoatl Itzahuan Huiztec Quexotl Tlazoc Tizoqua Xetlan
-		Grakkor Toqrak Kroxal Zhaltok
+		Xaltec Tlacoatl Itzahuan Huiztec
+	}
+
+	noble_last_names = {
+		of_Itza of_Hexoatl of_Xlanhuapec of_Tlaxtlan of_Chaqua
+		of_Pahuax of_Xhotl of_Axlotl of_Zlatlan
+	}
+
+	common_last_names = {
+		Sunscale Starmarked Jadeclaw Goldcrest Moonscale Coldblood Stonehide Mistcrest
+		Glyphkeeper Starwatcher Plumecrest Firecrest Swampstrider Jungleborn Serpentmark Obsidianfang
+	}
+
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = native_american
+	}
+}
+
+skink = {
+	color= rgb{ 0 216 114 }
+	religion = the_old_ones
+	heritage = heritage_skink
+	language = sphere_saurian
+
+	obsessions = { }
+
+	traditions = { }
+
+	male_common_first_names = {
+		Tiktaqto Tehenhauin Tettoeko Oxyotl Inxi_Huinzi Quexotl Tlazoc Tizoqua Xetlan
+	}
+
+	female_common_first_names = {
+		Quexotl Tlazoc Tizoqua Xetlan
+	}
+
+	noble_last_names = {
+		of_Itza of_Hexoatl of_Xlanhuapec of_Tlaxtlan of_Chaqua
+		of_Pahuax of_Xhotl of_Axlotl of_Zlatlan
+	}
+
+	common_last_names = {
+		Sunscale Starmarked Jadeclaw Goldcrest Moonscale Coldblood Stonehide Mistcrest
+		Glyphkeeper Starwatcher Plumecrest Firecrest Swampstrider Jungleborn Serpentmark Obsidianfang
+	}
+
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = native_american
+	}
+}
+
+saurus = {
+	color= rgb{ 0 160 88 }
+	religion = the_old_ones
+	heritage = heritage_saurus
+	language = sphere_saurian
+
+	obsessions = { }
+
+	traditions = { }
+
+	male_common_first_names = {
+		Kroq_Gar Gor_Rok Chakax Grakkor Toqrak Zhaltok
+	}
+
+	female_common_first_names = {
+		Grakkor Toqrak Zhaltok
+	}
+
+	noble_last_names = {
+		of_Itza of_Hexoatl of_Xlanhuapec of_Tlaxtlan of_Chaqua
+		of_Pahuax of_Xhotl of_Axlotl of_Zlatlan
+	}
+
+	common_last_names = {
+		Sunscale Starmarked Jadeclaw Goldcrest Moonscale Coldblood Stonehide Mistcrest
+		Glyphkeeper Starwatcher Plumecrest Firecrest Swampstrider Jungleborn Serpentmark Obsidianfang
+	}
+
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = native_american
+	}
+}
+
+kroxigor = {
+	color= rgb{ 0 96 64 }
+	religion = the_old_ones
+	heritage = heritage_kroxigor
+	language = sphere_saurian
+
+	obsessions = { }
+
+	traditions = { }
+
+	male_common_first_names = {
+		Nakai Kroxal Grokxol Zhurrak Hraxotl Kruthok
+	}
+
+	female_common_first_names = {
+		Kroxal Grokxol Zhurrak Hraxotl Kruthok
 	}
 
 	noble_last_names = {

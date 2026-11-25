@@ -405,16 +405,46 @@ dark_elf_fervor_target_modifier_negative = {
 	country_fervor_target_dark_elf_add = 1
 }
 
-# ---- Board item #8465, lizardmen ----
+# ---- Board item #8465, lizardmen (four species: slann, skink, saurus, kroxigor) ----
 
-lizardmen_fervor_target_modifier_positive = {
+slann_fervor_target_modifier_positive = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	country_fervor_target_lizardmen_add = 1
+	country_fervor_target_slann_add = 1
 }
 
-lizardmen_fervor_target_modifier_negative = {
+slann_fervor_target_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	country_fervor_target_lizardmen_add = 1
+	country_fervor_target_slann_add = 1
+}
+
+skink_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_skink_add = 1
+}
+
+skink_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_skink_add = 1
+}
+
+saurus_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_saurus_add = 1
+}
+
+saurus_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_saurus_add = 1
+}
+
+kroxigor_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_kroxigor_add = 1
+}
+
+kroxigor_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_kroxigor_add = 1
 }
 
 # ---- Board item #8466, skaven ----

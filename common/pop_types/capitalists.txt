@@ -94,6 +94,13 @@
 				value = -2
 			}
 		}
+		if = {  # [#8465] species bar: last branch, see common/scripted_triggers/05_wh_species_triggers.txt
+			limit = { wh_pop_lizardmen_not_skink = yes }
+			multiply = {
+				value = 0
+				desc = "QUALIFICATIONS_WH_SPECIES"
+			}
+		}
 	}
 
 	portrait_age = {

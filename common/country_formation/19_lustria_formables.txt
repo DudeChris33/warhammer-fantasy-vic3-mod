@@ -2,9 +2,9 @@
 # ONE formable in this region: LUS, the Old Ones' dominion united under a Slann-ruled realm.
 # Every other 19_lustria tag is a start tag. Shape copied from 17_ulthuan_formables.txt (minor/culture).
 # Triggers used (confirmed in docs/triggers.log, country scope): is_country_type, country_has_primary_culture.
-# Open: only HEX is recognized at start. Lustria's homelands are [] until #10180, so use_culture_states
-# may never reach the fraction, and whether it counts homelands or owned states is unverified: checked in
-# game (#10181 step 8). Likelier outcome is "never" rather than "day 1".
+# Any of the four Lizardmen species cultures (#8465) qualifies as primary culture.
+# Open: only HEX is recognized at start. Whether use_culture_states counts homelands or owned states, and
+# how it treats a country with four primary cultures, is unverified: checked in game (#10181 step 8).
 
 ################ LUS - Lustria ################
 
@@ -15,6 +15,11 @@ LUS = {
 
 	possible = {
 		is_country_type = recognized
-		country_has_primary_culture = cu:lizardmen
+		OR = {
+			country_has_primary_culture = cu:slann
+			country_has_primary_culture = cu:skink
+			country_has_primary_culture = cu:saurus
+			country_has_primary_culture = cu:kroxigor
+		}
 	}
 }

@@ -118,7 +118,7 @@ wh_pb_leader_ogre = {
 
 wh_pb_leader_lizardmen = {
 	any_primary_culture = {
-		has_discrimination_trait = heritage_lizardmen
+		has_discrimination_trait_group = heritage_group_lizardmen  # [#8465] all four species
 	}
 }
 

@@ -405,16 +405,46 @@ dark_elf_cultural_acceptance_modifier_negative = {
 	country_dark_elf_cultural_acceptance_add = 1
 }
 
-# ---- Board item #8465, lizardmen ----
+# ---- Board item #8465, lizardmen (four species: slann, skink, saurus, kroxigor) ----
 
-lizardmen_cultural_acceptance_modifier_positive = {
+slann_cultural_acceptance_modifier_positive = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	country_lizardmen_cultural_acceptance_add = 1
+	country_slann_cultural_acceptance_add = 1
 }
 
-lizardmen_cultural_acceptance_modifier_negative = {
+slann_cultural_acceptance_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	country_lizardmen_cultural_acceptance_add = 1
+	country_slann_cultural_acceptance_add = 1
+}
+
+skink_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_skink_cultural_acceptance_add = 1
+}
+
+skink_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_skink_cultural_acceptance_add = 1
+}
+
+saurus_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_saurus_cultural_acceptance_add = 1
+}
+
+saurus_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_saurus_cultural_acceptance_add = 1
+}
+
+kroxigor_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_kroxigor_cultural_acceptance_add = 1
+}
+
+kroxigor_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_kroxigor_cultural_acceptance_add = 1
 }
 
 # ---- Board item #8466, skaven ----

@@ -325,9 +325,33 @@ country_fervor_target_dark_elf_add={
 	}
 }
 
-# ---- Board item #8465, lizardmen ----
+# ---- Board item #8465, lizardmen (four species: slann, skink, saurus, kroxigor) ----
 
-country_fervor_target_lizardmen_add={
+country_fervor_target_slann_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+country_fervor_target_skink_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+country_fervor_target_saurus_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+country_fervor_target_kroxigor_add={
 	decimals=1
 	color=good
 	game_data={

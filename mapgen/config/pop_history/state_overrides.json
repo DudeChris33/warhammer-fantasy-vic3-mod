@@ -266,100 +266,220 @@
   "HEX": {
    "mix": [
     {
-     "culture": "lizardmen",
-     "share": 100,
-     "source": "canon: Lizardmen temple-cities (WFB Lizardmen); species split deferred to #8465",
-     "why": "Lizardmen population until the species split (#8465)."
+     "culture": "skink",
+     "share": 55,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Skinks: the most numerous species, the temple-cities' workers and priests (#8465)."
+    },
+    {
+     "culture": "saurus",
+     "share": 37,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Saurus: the warrior species (#8465)."
+    },
+    {
+     "culture": "kroxigor",
+     "share": 8,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
     }
    ]
   },
   "ITZ": {
    "mix": [
     {
-     "culture": "lizardmen",
-     "share": 100,
-     "source": "canon: Lizardmen temple-cities (WFB Lizardmen); species split deferred to #8465",
-     "why": "Lizardmen population until the species split (#8465)."
+     "culture": "skink",
+     "share": 55,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Skinks: the most numerous species, the temple-cities' workers and priests (#8465)."
+    },
+    {
+     "culture": "saurus",
+     "share": 37,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Saurus: the warrior species (#8465)."
+    },
+    {
+     "culture": "kroxigor",
+     "share": 8,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
     }
    ]
   },
   "XLA": {
    "mix": [
     {
-     "culture": "lizardmen",
-     "share": 100,
-     "source": "canon: Lizardmen temple-cities (WFB Lizardmen); species split deferred to #8465",
-     "why": "Lizardmen population until the species split (#8465)."
+     "culture": "skink",
+     "share": 55,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Skinks: the most numerous species, the temple-cities' workers and priests (#8465)."
+    },
+    {
+     "culture": "saurus",
+     "share": 37,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Saurus: the warrior species (#8465)."
+    },
+    {
+     "culture": "kroxigor",
+     "share": 8,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
     }
    ]
   },
   "TLX": {
    "mix": [
     {
-     "culture": "lizardmen",
-     "share": 100,
-     "source": "canon: Lizardmen temple-cities (WFB Lizardmen); species split deferred to #8465",
-     "why": "Lizardmen population until the species split (#8465)."
+     "culture": "skink",
+     "share": 55,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Skinks: the most numerous species, the temple-cities' workers and priests (#8465)."
+    },
+    {
+     "culture": "saurus",
+     "share": 37,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Saurus: the warrior species (#8465)."
+    },
+    {
+     "culture": "kroxigor",
+     "share": 8,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
     }
    ]
   },
   "PAH": {
    "mix": [
     {
-     "culture": "lizardmen",
-     "share": 100,
-     "source": "canon: Lizardmen temple-cities (WFB Lizardmen); species split deferred to #8465",
-     "why": "Lizardmen population until the species split (#8465)."
+     "culture": "skink",
+     "share": 55,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Skinks: the most numerous species, the temple-cities' workers and priests (#8465)."
+    },
+    {
+     "culture": "saurus",
+     "share": 37,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Saurus: the warrior species (#8465)."
+    },
+    {
+     "culture": "kroxigor",
+     "share": 8,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
     }
    ]
   },
   "LZA": {
    "mix": [
     {
-     "culture": "lizardmen",
-     "share": 100,
-     "source": "canon: Lizardmen temple-cities (WFB Lizardmen); species split deferred to #8465",
-     "why": "Lizardmen population until the species split (#8465)."
+     "culture": "skink",
+     "share": 70,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Skinks: the most numerous species, the temple-cities' workers and priests (#8465)."
+    },
+    {
+     "culture": "saurus",
+     "share": 22,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Saurus: the warrior species (#8465)."
+    },
+    {
+     "culture": "kroxigor",
+     "share": 8,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
     }
    ]
   },
   "LZB": {
    "mix": [
     {
-     "culture": "lizardmen",
-     "share": 100,
-     "source": "canon: Lizardmen temple-cities (WFB Lizardmen); species split deferred to #8465",
-     "why": "Lizardmen population until the species split (#8465)."
+     "culture": "skink",
+     "share": 70,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Skinks: the most numerous species, the temple-cities' workers and priests (#8465)."
+    },
+    {
+     "culture": "saurus",
+     "share": 22,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Saurus: the warrior species (#8465)."
+    },
+    {
+     "culture": "kroxigor",
+     "share": 8,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
     }
    ]
   },
   "LZC": {
    "mix": [
     {
-     "culture": "lizardmen",
-     "share": 100,
-     "source": "canon: Lizardmen temple-cities (WFB Lizardmen); species split deferred to #8465",
-     "why": "Lizardmen population until the species split (#8465)."
+     "culture": "skink",
+     "share": 70,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Skinks: the most numerous species, the temple-cities' workers and priests (#8465)."
+    },
+    {
+     "culture": "saurus",
+     "share": 22,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Saurus: the warrior species (#8465)."
+    },
+    {
+     "culture": "kroxigor",
+     "share": 8,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
     }
    ]
   },
   "LZD": {
    "mix": [
     {
-     "culture": "lizardmen",
-     "share": 100,
-     "source": "canon: Lizardmen temple-cities (WFB Lizardmen); species split deferred to #8465",
-     "why": "Lizardmen population until the species split (#8465)."
+     "culture": "skink",
+     "share": 70,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Skinks: the most numerous species, the temple-cities' workers and priests (#8465)."
+    },
+    {
+     "culture": "saurus",
+     "share": 22,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Saurus: the warrior species (#8465)."
+    },
+    {
+     "culture": "kroxigor",
+     "share": 8,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
     }
    ]
   },
   "LZE": {
    "mix": [
     {
-     "culture": "lizardmen",
-     "share": 100,
-     "source": "canon: Lizardmen temple-cities (WFB Lizardmen); species split deferred to #8465",
-     "why": "Lizardmen population until the species split (#8465)."
+     "culture": "skink",
+     "share": 70,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Skinks: the most numerous species, the temple-cities' workers and priests (#8465)."
+    },
+    {
+     "culture": "saurus",
+     "share": 22,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Saurus: the warrior species (#8465)."
+    },
+    {
+     "culture": "kroxigor",
+     "share": 8,
+     "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
     }
    ]
   },
@@ -413,11 +533,11 @@
      "why": "Captured colonists (Chris, 2026-11-06)."
     },
     {
-     "culture": "lizardmen",
+     "culture": "skink",
      "share": 5,
      "pop_type": "slaves",
      "source": "invented: no canon figure (#10183)",
-     "why": "Captured Lizardmen (Chris, 2026-11-06)."
+     "why": "Captured Skinks (Chris, 2026-11-06; species Chris, 2026-11-23, #8465)."
     }
    ]
   },

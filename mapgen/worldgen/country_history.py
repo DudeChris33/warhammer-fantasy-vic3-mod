@@ -103,7 +103,8 @@ CULTURE_TECH: dict[str, str | None] = {
     "amazon": "effect_starting_technology_wood_elf_tech",   # #10179: hand craft, no industry or gunpowder
     "high_elf": "effect_starting_technology_high_elf_tech",
     "dark_elf": "effect_starting_technology_dark_elf_tech",
-    "lizardmen": "effect_starting_technology_lizardmen_tech",
+    # #8465: the four Lizardmen species share one preset
+    **dict.fromkeys(("slann", "skink", "saurus", "kroxigor"), "effect_starting_technology_lizardmen_tech"),
     "skaven": "effect_starting_technology_skaven_tech",
     "beastmen": "effect_starting_technology_beastmen_tech",
     "kurgan": "effect_starting_technology_chaos_tech",

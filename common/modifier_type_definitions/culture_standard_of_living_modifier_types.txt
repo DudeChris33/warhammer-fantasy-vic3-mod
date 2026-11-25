@@ -325,9 +325,33 @@ state_dark_elf_standard_of_living_add={
 	}
 }
 
-# ---- Board item #8465, lizardmen ----
+# ---- Board item #8465, lizardmen (four species: slann, skink, saurus, kroxigor) ----
 
-state_lizardmen_standard_of_living_add={
+state_slann_standard_of_living_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+state_skink_standard_of_living_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+state_saurus_standard_of_living_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+state_kroxigor_standard_of_living_add={
 	decimals=1
 	color=good
 	game_data={
