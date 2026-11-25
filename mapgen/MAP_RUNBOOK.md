@@ -14,6 +14,19 @@ exactly what to click, which files the game writes, and which of those to commit
 > only the files the step says to, and only when the diff is the expected
 > regeneration.
 
+## Full regen by hand
+
+After re-exporting `full.ora`, from the repo root (the same chain `/map-regen`
+runs; its skill holds the stop-and-fix playbook):
+
+```powershell
+.\mapgen\.venv\Scripts\activate
+python mapgen/worldgen/sources.py --update-manifest
+python mapgen/worldgen/sources.py --verify
+python .claude/skills/map-regen/regen_chain.py
+.\deploy.ps1
+```
+
 > ## ⚠ The map editor writes into the BASE GAME folder
 >
 > **Observed 2026-07-25, during the S2 repack.** The editor did not confine its
