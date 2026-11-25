@@ -173,7 +173,12 @@ MERGE_FLOOR = 150
 #: 12039 + 4 + (12039 - 586) * 26878 / 2865015 = 12150.4. Chris's later Lustria redraws
 #: have since changed the region count, so read the next run's own log before trusting
 #: the density to the last province.
-PROVINCE_TARGET = 12150
+#: Raised 12150 -> 12623 (#11871) when Nippon came into scope: Chris's 16 states on the
+#: 110,626 px placeholder, plus 11 islet regions (4,705 px) that his state_merges lines
+#: join to Nippon's islands. Delta rule on the 2026-11-20 run: R = 586, A = 2,987,816 px,
+#: where A is the summed area of the regions subdivided at the province stage (not the
+#: log's "drawn zone" line): 12150 + 27 + (12150 - 586) * 115331 / 2987816 = 12623.4.
+PROVINCE_TARGET = 12623
 #: A province piece below this many px is swallowed into a same-region neighbour
 #: (never across a magenta boundary — the merge stays inside one region).
 MIN_PROVINCE_AREA = 120
