@@ -693,8 +693,8 @@ canal_rage_se = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x5342ED
-	second_land_endpoint = x542F5A
+	first_land_endpoint = x542F5A
+	second_land_endpoint = x85EF7A
 
 	first_sea_endpoint = x3D8476
 	second_sea_endpoint = x42F789
@@ -706,8 +706,8 @@ canal_rage_sw = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x912942
-	second_land_endpoint = x9ACB2A
+	first_land_endpoint = x3DA4F3
+	second_land_endpoint = xD2EF9D
 
 	first_sea_endpoint = x3D8476
 	second_sea_endpoint = x9108C5
@@ -732,8 +732,8 @@ canal_rising_sun = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x0C5D21
-	second_land_endpoint = x9ACB2A
+	first_land_endpoint = x5B7674
+	second_land_endpoint = xFBCBF0
 
 	first_sea_endpoint = x40E288
 	second_sea_endpoint = xA2AB0F

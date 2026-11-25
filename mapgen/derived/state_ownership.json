@@ -2029,8 +2029,8 @@
     7225,
     2258
    ],
-   "owner": "placeholder",
-   "scope": "placeholder"
+   "owner": "unowned",
+   "scope": "drawn"
   },
   "STATE_LAND_166": {
    "id": 166,
@@ -2038,8 +2038,8 @@
     6947,
     2493
    ],
-   "owner": "placeholder",
-   "scope": "placeholder"
+   "owner": "unowned",
+   "scope": "drawn"
   },
   "STATE_LAND_169": {
    "id": 169,
@@ -2092,8 +2092,8 @@
     7551,
     1044
    ],
-   "owner": "placeholder",
-   "scope": "placeholder"
+   "owner": "unowned",
+   "scope": "drawn"
   },
   "STATE_LAND_368": {
    "id": 368,
@@ -2101,8 +2101,8 @@
     7256,
     1553
    ],
-   "owner": "placeholder",
-   "scope": "placeholder"
+   "owner": "unowned",
+   "scope": "drawn"
   },
   "STATE_LAND_369": {
    "id": 369,
@@ -2119,8 +2119,8 @@
     7909,
     2255
    ],
-   "owner": "placeholder",
-   "scope": "placeholder"
+   "owner": "unowned",
+   "scope": "drawn"
   },
   "STATE_LAND_397": {
    "id": 397,
@@ -2269,6 +2269,96 @@
     3383,
     609
    ],
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_737": {
+   "id": 737,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_738": {
+   "id": 738,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_739": {
+   "id": 739,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_740": {
+   "id": 740,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_741": {
+   "id": 741,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_742": {
+   "id": 742,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_743": {
+   "id": 743,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_744": {
+   "id": 744,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_745": {
+   "id": 745,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_746": {
+   "id": 746,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_747": {
+   "id": 747,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_748": {
+   "id": 748,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_749": {
+   "id": 749,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_750": {
+   "id": 750,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_751": {
+   "id": 751,
+   "naming_anchor": null,
    "owner": "unowned",
    "scope": "drawn"
   },
