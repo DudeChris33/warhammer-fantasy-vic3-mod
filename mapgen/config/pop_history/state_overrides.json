@@ -1272,5 +1272,26 @@
    ]
   }
  ],
- "religion_splits": []
+ "religion_splits": [
+  {
+   "tags": [
+    "BJO"
+   ],
+   "culture": "norscan",
+   "religion": "cult_of_ulric",
+   "share": 20,
+   "source": "canon: WFRP4 Sea of Claws pp. 59-64 (Bjornling traders invoke Olric, the Norscan Ulric, beside the Chaos gods; least overtly Chaotic tribe; Marienburg, Erengrad and Nordland merchants in their ports); canon: WFRP4 Salzenmund p. 34 (Olric = the Norscan Ulric); share INVENTED",
+   "why": "The one Norscan tribe canon shows calling on Ulric; a fifth whose first god is Olric keeps the tribe Chaos-majority."
+  },
+  {
+   "tags": [
+    "SAR"
+   ],
+   "culture": "norscan",
+   "religion": "cult_of_ulric",
+   "share": 5,
+   "source": "inferred: Wulfrik (C.L. Werner) ch. 2 names Olric as a Norscan god, in a Sarl-centred story; WFRP4 Sea of Claws p. 36 (the Sarls' Troll Country kin trade and keep Chaos worship euphemistic); WFRP2 Tome of Salvation p. 70 (Order of the Winter Throne monasteries in southern Norsca); share INVENTED",
+   "why": "A southern trading tribe with only indirect Ulric ties; a token minority, a quarter of the Bjornlings' share."
+  }
+ ]
 }
