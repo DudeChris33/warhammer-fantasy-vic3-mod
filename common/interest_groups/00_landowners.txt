@@ -35,6 +35,23 @@
 				set_ig_trait = ig_trait:ig_trait_noblesse_oblige
 			# }
 		}
+
+		# FLAVOUR AND IDEOLOGIES GO HERE
+		# [#12101] Not a verbatim port: vanilla swaps in republican_paternalistic for released countries
+		# only through its culture and tag branches (00_landowners.txt:239-280), which are national
+		# flavour. This is the law-keyed equivalent of the game-start rule in global history.
+		if = { # Non-monarchies - for newly-released countries. For game-start, initialisation is handled in global history
+			limit = {
+				country_has_monarchy_law = no
+				ig:ig_landowners ?= {
+					has_ideology = ideology:ideology_paternalistic
+				}
+			}
+			ig:ig_landowners ?= {
+				remove_ideology = ideology_paternalistic
+				add_ideology = ideology_republican_paternalistic
+			}
+		}
 	}
 	on_disable = {}
 
