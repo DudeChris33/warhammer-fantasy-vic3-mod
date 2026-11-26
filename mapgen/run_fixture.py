@@ -3385,6 +3385,110 @@ def _selfcheck_stack_hubs() -> None:
     assert "port" not in landlocked, "a landlocked state must not get a port hub"
 
 
+def _selfcheck_city_dots() -> None:
+    """Canon-city-dot preference of the auto-picked city (#10764), in isolation.
+
+    ``worldgen.statefile._prefer_city_dot`` via ``pick_hubs`` and ``stack_hubs``:
+    no dots is byte-identical; an unpreassigned city moves onto a passable dot
+    province that no preassigned slot holds and that is not the port, preferring
+    one holding no hub, then the nearest to the state centroid, then the lowest
+    colour; an auto farm/mine/wood on the chosen province takes the old city
+    province (only the first of them); everything else stays put. Also
+    ``generate_land_regions._load_city_dots`` (absent file, skipped rows, a stale
+    colour is a hard error). Deterministic.
+    """
+    import json
+    import tempfile
+    from pathlib import Path
+    from types import SimpleNamespace
+    import generate_land_regions as glr
+
+    def prov(i, x, coastal=False, impassable=False, y=0.0):
+        return ProvinceInfo(color=(i, 0, 0), centroid=(float(x), y), area=10,
+                            coastal=coastal, impassable=impassable)
+
+    P = {i: (i, 0, 0) for i in range(1, 9)}
+    inland = SimpleNamespace(key="STATE_T", kind="land", coastal=False)
+    # Seven provinces on a line, centroid x=30: city P4, farm/mine/wood = pool [0, mid, last].
+    line = [prov(i, 10 * (i - 1)) for i in range(1, 8)]
+    w = 1000
+
+    def pick(dots, pre=None, provs=line, st=inland):
+        return pick_hubs(st, provs, w, False, preassigned=pre,
+                         city_dots=None if dots is None else frozenset(P[d] for d in dots))
+
+    base = pick(None)
+    assert base == {"city": P[4], "farm": P[1], "mine": P[5], "wood": P[7]}, base
+    assert pick([]) == base, "an empty dot set must be byte-identical"
+    assert pick([4]) == base, "a dot already under the city changes nothing"
+    assert pick([4, 2]) == base, "a city already on a dot is never moved to another dot"
+    assert pick([2]) == {**base, "city": P[2]}, "an unheld dot moves the city only"
+    assert pick([1]) == {**base, "city": P[1], "farm": P[4]}, "a dot on the farm swaps city and farm"
+    assert pick([5]) == {**base, "city": P[5], "mine": P[4]}, "a dot on the mine swaps city and mine"
+    assert pick([5, 6]) == {**base, "city": P[6]}, "of two dots the unheld one wins over a nearer held one"
+    assert pick([3, 6]) == {**base, "city": P[3]}, "of two unheld dots the nearer wins"
+    assert pick([6, 2]) == {**base, "city": P[2]}, "an exact distance tie goes to the lowest colour"
+    # An impassable dot province is never a candidate (and never shifts the centroid).
+    sealed = line + [prov(8, 30, impassable=True, y=1.0)]
+    assert pick(None, provs=sealed) == base
+    assert pick([8], provs=sealed) == base, "an impassable dot province is ignored"
+    from worldgen.statefile import _prefer_city_dot
+    assert _prefer_city_dot(base, sealed, {}, frozenset({P[8]}), lambda q: 0.0) == base,         "the helper itself skips an impassable dot province"
+    # Preassigned (worksheet) slots never move and are never taken.
+    assert pick([6], pre={"city": P[2]}) == pick(None, pre={"city": P[2]}),         "a preassigned city changes nothing"
+    pre_farm = pick(None, pre={"farm": P[6]})
+    assert pick([6], pre={"farm": P[6]}) == pre_farm, "a dot on a preassigned farm changes nothing"
+    assert pre_farm == {"farm": P[6], "city": P[4], "mine": P[1], "wood": P[7]}, pre_farm
+    got = pick([6, 1], pre={"farm": P[6]})
+    assert got == {**pre_farm, "city": P[1], "mine": P[4]},         ("the preassigned farm's dot is skipped; the auto mine on the other dot swaps", got)
+    # Ports never move: a dot only under the port changes nothing.
+    coast_st = SimpleNamespace(key="STATE_C", kind="land", coastal=True)
+    coast = [prov(1, 0, coastal=True)] + [prov(i, 10 * (i - 1)) for i in range(2, 8)]
+    cbase = pick(None, provs=coast, st=coast_st)
+    assert cbase["port"] == P[1] and cbase["city"] == P[4], cbase
+    assert pick([1], provs=coast, st=coast_st) == cbase, "a dot only under the port changes nothing"
+    moved = pick([1, 3], provs=coast, st=coast_st)
+    assert moved == {**cbase, "city": P[3]}, ("the port's dot is skipped, another dot still wins", moved)
+    # stack_hubs: two provinces cycle city/farm/mine/wood = Q1/Q2/Q1/Q2.
+    two = [prov(1, 0), prov(2, 10)]
+    sbase = stack_hubs(two, coastal=False)
+    assert sbase == {"city": P[1], "farm": P[2], "mine": P[1], "wood": P[2]}, sbase
+    assert stack_hubs(two, coastal=False, city_dots=None, width=w, wrap_x=False) == sbase
+    assert stack_hubs(two, coastal=False, city_dots=frozenset(), width=w, wrap_x=False) == sbase
+    sgot = stack_hubs(two, coastal=False, city_dots=frozenset({P[2]}), width=w, wrap_x=False)
+    assert sgot == {"city": P[2], "farm": P[1], "mine": P[1], "wood": P[2]},         ("a dot on a stacked farm+wood province swaps only the farm", sgot)
+    assert stack_hubs(two, coastal=False, city_dots=frozenset({P[2]})) == sgot, "no width: colour rank"
+    assert stack_hubs(two, coastal=False, preassigned={"city": P[1]},
+                      city_dots=frozenset({P[2]})) == stack_hubs(two, coastal=False, preassigned={"city": P[1]}),         "stack: a preassigned city changes nothing"
+    scoast = [prov(1, 0, coastal=True), prov(2, 10)]
+    sc = stack_hubs(scoast, coastal=True)
+    assert sc["port"] == P[1] and sc["city"] == P[1], sc
+    assert stack_hubs(scoast, coastal=True, city_dots=frozenset({P[1]})) == sc
+    assert stack_hubs(scoast, coastal=True, city_dots=frozenset({P[2]})) == {**sc, "city": P[2], "farm": P[1]},         "stack: city leaves the port's province for a dot"
+    # Deterministic.
+    for _ in range(2):
+        assert pick([5, 6]) == {**base, "city": P[6]}
+        assert stack_hubs(two, coastal=False, city_dots=frozenset({P[2]}), width=w, wrap_x=False) == sgot
+
+    # The index loader in generate_land_regions.
+    with tempfile.TemporaryDirectory() as td:
+        idx = Path(td) / "canon_city_provinces_index.json"
+        assert glr._load_city_dots(idx, {P[1]}) is None, "an absent index applies no dots"
+        rows = [{"name": "a", "province_hex": "x010000", "impassable": False},
+                {"name": "b", "province_hex": None, "impassable": False},
+                {"name": "c", "province_hex": "x020000", "impassable": True}]
+        idx.write_text(json.dumps({"cities": rows}), encoding="utf-8")
+        assert glr._load_city_dots(idx, {P[1]}) == frozenset({P[1]}), "null and impassable rows skipped"
+        rows.append({"name": "d", "province_hex": "x030000", "impassable": False})
+        idx.write_text(json.dumps({"cities": rows}), encoding="utf-8")
+        try:
+            glr._load_city_dots(idx, {P[1]})
+        except SystemExit as e:
+            assert "stale" in str(e) and "x030000" in str(e), e
+        else:
+            raise AssertionError("a dot on a colour that is not a land province must fail closed")
+
+
 def _selfcheck_economics() -> None:
     """Per-state land economics (worldgen.land_economics, board #3678), in isolation.
 
@@ -7832,6 +7936,10 @@ def run_check() -> int:
     _selfcheck_stack_hubs()
     print("statefile: hub-stacking fallback (single/few-province stacking, cycling, port "
           "preference) self-check passed.")
+    _selfcheck_city_dots()
+    print("statefile: canon city dots (#10764: no-dot byte identity, unheld move, farm/mine swap, "
+          "port and preassigned slots frozen, unheld-then-nearest-then-colour rank, impassable "
+          "ignored, stacked farm+wood swaps only the farm, index loader fails closed) self-check passed.")
     _selfcheck_economics()
     print("land_economics: worksheet loader (full/partial/empty rows, permuted header, BOM/CRLF, "
           "refuse unknown column/dup/negative/non-integer/lowercase key/missing identity/comma ids, "

@@ -50,6 +50,18 @@ colour authority ``mapgen/derived/provinces_index.json`` and the sea canon
   (#9823): the ``hub_worksheet.json`` name for a listed hub, else the provisional
   ``"<state name> (<slot>)"`` marked ``AUTOGEN_MARKER``, so no raw key renders.
 
+Hubs: a slot a ``hub_worksheet.json`` row names takes that row's seeded province
+(``hub_anchors_index.json``, #3665); every other slot is auto-picked by
+``worldgen.statefile.pick_hubs`` (or ``stack_hubs`` for a state with too few
+passable provinces). An auto-picked city prefers a province holding one of
+Chris's canon city dots (``mapgen/derived/canon_city_provinces_index.json``,
+written by ``generate_provinces.py``; #10764): it moves onto the best dot
+province that no worksheet slot holds and that is not the port, and an
+auto-picked farm/mine/wood that held it takes the old city province. Ports and
+worksheet slots never move. The index is optional (absent: logged, no
+preference); a dot naming a colour that is not a land province is a hard error
+(stale index). The run logs the moved, swapped and port-held counts per file.
+
 Every land state's ``subsistence_building`` / ``arable_land`` / ``arable_resources`` default comes
 from the hybrid climate model (board #3677, ``worldgen.climate_economics``): the committed terrain
 biome grid (``mapgen/derived/biome_grid.png``, written by ``generate_terrain_masks.py
@@ -129,6 +141,9 @@ HUB_ANCHORS_INDEX_PATH = DERIVED_DIR / "hub_anchors_index.json"
 #: Hand-authored floating hub names (#9823): name-only labels for auto-picked slots,
 #: keyed by a pixel inside the state (``schema.load_hub_names``). Optional.
 HUB_NAMES_PATH = TOOLS_DIR / "config" / "hub_names.json"
+#: Optional — Chris's canon city dots resolved to provinces, written by
+#: generate_provinces.py. An auto-picked city prefers a dot province (#10764).
+CANON_CITY_PROVINCES_INDEX_PATH = DERIVED_DIR / "canon_city_provinces_index.json"
 #: Committed STATE-number identity authority (board #4188, mirrors #3705's
 #: provinces_index.json): state_number -> stable province-id set + a monotonic
 #: state_number_high_water. Written here, read read-only by
@@ -236,6 +251,26 @@ def _write_bytes(path: Path, text: str, bom: bool = False) -> None:
         data = BOM + data
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
+
+
+def _load_city_dots(path: Path, land_colors: set) -> frozenset | None:
+    """The province colours holding a canon city dot (#10764), from
+    ``canon_city_provinces_index.json``; ``None`` when the file is absent. Rows
+    with no province or on impassable land are skipped; a colour that is not a
+    land province means a stale index and is a hard error."""
+    if not path.is_file():
+        return None
+    dots: set = set()
+    for c in json.loads(path.read_text(encoding="utf-8"))["cities"]:
+        if not c.get("province_hex") or c.get("impassable"):
+            continue
+        col = raster.hex_to_color(c["province_hex"])
+        if col not in land_colors:
+            raise SystemExit(
+                f"{path.name}: '{c.get('name')}' names {c['province_hex']}, which is not a land "
+                f"province - the index is stale; re-run generate_provinces.py")
+        dots.add(col)
+    return frozenset(dots)
 
 
 def _pretty_name(key: str) -> str:
@@ -997,6 +1032,14 @@ def main(argv: list[str] | None = None) -> int:
                     f"{HUB_ANCHORS_INDEX_PATH.name}: region {rid} has two '{h['hub']}' hubs "
                     f"('{slot[h['hub']][1]}' and '{h['name']}') — one worksheet row per (state, hub)")
             slot[h["hub"]] = (tuple(int(v) for v in h["province_color"]), h["name"])
+    # Canon city dots (#10764): an auto-picked city prefers a dot province.
+    city_dots = _load_city_dots(CANON_CITY_PROVINCES_INDEX_PATH,
+                                {info["color"] for info in province_info.values()})
+    if city_dots is None:
+        log(f"{CANON_CITY_PROVINCES_INDEX_PATH.name} not found: canon city dots not applied to the "
+            f"city hubs (#10764)", t0)
+    # Per state file: [moved, swapped, port_only] (#10764).
+    city_dot_stats: dict[str, list[int]] = {}
     floating_by_region: dict[int, dict[str, "schema.HubName"]] = {}
     if HUB_NAMES_PATH.is_file():
         try:
@@ -1104,12 +1147,28 @@ def main(argv: list[str] | None = None) -> int:
         anchor_hubs = hub_by_region.get(region_id, {})
         preassigned = {hub: col for hub, (col, _nm) in anchor_hubs.items()} or None
         if len(passable_infos) >= needed:
-            hubs = pick_hubs(state, infos, CANVAS_W, WRAP_X, preassigned=preassigned)
+            hubs = pick_hubs(state, infos, CANVAS_W, WRAP_X, preassigned=preassigned,
+                             city_dots=city_dots)
         else:
-            hubs = stack_hubs(passable_infos, coastal, preassigned=preassigned)
+            hubs = stack_hubs(passable_infos, coastal, preassigned=preassigned,
+                              city_dots=city_dots, width=CANVAS_W, wrap_x=WRAP_X)
             n_stacked += 1
             if len(infos) >= needed:
                 n_sealed_stacked += 1  # impassable paint, not size, forced the stacking
+        if city_dots and "city" not in anchor_hubs:
+            dots_here = {i.color for i in passable_infos if i.color in city_dots}
+            if dots_here:
+                if hubs["city"] not in dots_here:
+                    # Every dot sits under the port or a worksheet slot: reported, never moved.
+                    city_dot_stats.setdefault(file_stem, [0, 0, 0])[2] += 1
+                else:
+                    stat = city_dot_stats.setdefault(file_stem, [0, 0, 0])
+                    baseline = (pick_hubs(state, infos, CANVAS_W, WRAP_X, preassigned=preassigned)
+                                if len(passable_infos) >= needed
+                                else stack_hubs(passable_infos, coastal, preassigned=preassigned))
+                    if baseline["city"] != hubs["city"]:
+                        stat[0] += 1
+                        stat[1] += any(baseline[s] != hubs[s] for s in ("farm", "mine", "wood"))
         # HUB_NAME loc for every listed hub, keyed on the state's EMITTED key (never
         # a stored key — the emitted key is what actually ships).
         for hub, (_col, hubname) in anchor_hubs.items():
@@ -1175,6 +1234,13 @@ def main(argv: list[str] | None = None) -> int:
     n_blocks = sum(len(v) for v in blocks_by_file.values())
     log(f"{n_blocks} land states emitted ({n_stacked} hub-stacked placeholder/small regions"
         f"{f', {n_sealed_stacked} of them downgraded by impassable provinces' if n_sealed_stacked else ''})", t0)
+    if city_dots is not None:
+        tot = [sum(v[i] for v in city_dot_stats.values()) for i in range(3)]
+        log(f"city dots (#10764): {tot[0]} city hub(s) moved onto a dot ({tot[1]} swapped with a "
+            f"farm/mine/wood), {tot[2]} state(s) keep the city off a dot held by the port or a "
+            f"worksheet slot" + "".join(f"; {stem} {m}/{sw}/{po}" for stem, (m, sw, po)
+                                       in sorted(city_dot_stats.items()) if m or po)
+            + " (per file: moved/swapped/port-held)", t0)
     if n_sealed_coast:
         log(f"{n_sealed_coast} coastal state(s) emitted without a port: every coastal province "
             f"is impassable or borders only impassable sea ({', '.join(sealed_coast_keys)}) - paint a passable coastal "
