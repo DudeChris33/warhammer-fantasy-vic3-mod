@@ -145,6 +145,47 @@ def fill_nearest(labels: np.ndarray, within: np.ndarray, wrap_x: bool = True,
     return _unpad_x(out, pad) if wrap_x else out
 
 
+def grow_majority(labels: np.ndarray, within: np.ndarray) -> tuple[np.ndarray, int]:
+    """Grow labels into the unlabelled ``within`` pixels by 4-neighbour majority (#5684).
+
+    Every ``within`` pixel still at 0 that has at least one labelled (``> 0``)
+    orthogonal neighbour takes the label most of those neighbours hold, ties to the
+    lowest label. Rounds are simultaneous (each round reads only the previous
+    round's labels), so the result does not depend on scan order, and repeat until
+    no pixel changes. A pixel with no labelled neighbour waits for a later round; a
+    ``within`` pixel no labelled pixel can reach stays 0 (the caller fills it).
+
+    Not wrap-aware: it is meant for a region's own bounding box, where every
+    labelled pixel belongs to the one region. Pure numpy, no RNG.
+
+    Returns ``(grown, rounds)``: the grown label array (same dtype as ``labels``)
+    and the number of rounds that assigned at least one pixel.
+    """
+    lab = np.pad(labels, 1)
+    w2 = lab.shape[1]
+    flat = lab.ravel()
+    pend = np.flatnonzero(np.pad(within, 1).ravel() & (flat == 0))
+    offs = np.array([-1, 1, -w2, w2], dtype=np.int64)
+    rounds = 0
+    while pend.size:
+        nb = flat[pend[:, None] + offs]          # (n, 4) neighbour labels, read before any write
+        ok = nb > 0
+        best_c = np.zeros(pend.size, dtype=np.int8)
+        best_l = np.zeros(pend.size, dtype=nb.dtype)
+        for i in range(4):
+            c = (ok & (nb == nb[:, i:i + 1])).sum(axis=1).astype(np.int8)
+            t = ok[:, i] & ((c > best_c) | ((c == best_c) & (nb[:, i] < best_l)))
+            best_c[t] = c[t]
+            best_l[t] = nb[t, i]
+        take = best_c > 0
+        if not take.any():
+            break
+        flat[pend[take]] = best_l[take]
+        pend = pend[~take]
+        rounds += 1
+    return lab[1:-1, 1:-1], rounds
+
+
 # ---------------------------------------------------------------------------
 # Source cell layers
 # ---------------------------------------------------------------------------

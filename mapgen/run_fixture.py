@@ -2054,6 +2054,169 @@ def _selfcheck_seeded_cut() -> None:
     assert not iaw.any(), "seam-wrapping provinces are contiguous under wrap, never archipelago"
 
 
+def _selfcheck_deferred_band() -> None:
+    """Line band given to provinces last (#5684), synthetic arrays, no golden.
+
+    Pins: ``cells.grow_majority`` (ties to the lowest label, a one-neighbour front,
+    stops when stable, unreachable pixels left 0); ``_subdivide_cell(defer=)`` removes
+    the thin strip today's cut leaves in a band, tiles the region with one 4-connected
+    piece per province, keeps a band anchor's own (protected) province, merges a
+    sub-floor core offcut after growth, falls back on an all-band or band-free cell,
+    agrees between a row-cropped and a full frame and across the x seam, and is
+    deterministic; ``subdivide_ex(line_band=)`` labels every band pixel and leaves water
+    0 on all three cut paths, and ``line_band=None`` / ``defer=None`` are byte-identical.
+    """
+    from scipy import ndimage
+    from worldgen import land_provinces as lp
+    from worldgen import cells as C
+
+    # (10) grow_majority alone.
+    g = np.array([[1, 0, 2],
+                  [0, 0, 0],
+                  [0, 0, 0]], dtype=np.int32)
+    within = np.ones(g.shape, dtype=bool)
+    grown, rounds = C.grow_majority(g, within)
+    assert grown[0, 1] == 1, "a 1-1 tie goes to the lowest label"
+    assert grown[1, 0] == 1 and grown[1, 2] == 2, "a one-neighbour front pixel takes that neighbour"
+    assert (grown > 0).all() and rounds >= 2, "growth repeats ring by ring until every pixel is reached"
+    assert C.grow_majority(grown, within)[1] == 0, "a fully labelled array is stable at once"
+    g2 = np.array([[3, 0, 0, 0, 5]], dtype=np.int32)
+    w2 = np.array([[False, True, False, True, True]])
+    gr2, _ = C.grow_majority(g2, w2)
+    assert gr2.tolist() == [[3, 3, 0, 5, 5]], "only `within` pixels grow; others keep their value"
+    iso = np.zeros((3, 5), dtype=np.int32)
+    iso[1, 0] = 4
+    wi = np.zeros(iso.shape, dtype=bool)
+    wi[1, 0:2] = True
+    wi[1, 3:5] = True                  # cut off from every label by a non-`within` gap
+    gi, _ = C.grow_majority(iso, wi)
+    assert gi[1, 1] == 4 and gi[1, 3] == 0 and gi[1, 4] == 0, "an unreachable pixel stays 0"
+
+    def thin(lab, area, mask):
+        """Province pixels no 3x3 window of their province covers, on 3x3-thick land."""
+        thick = ndimage.binary_opening(mask, structure=np.ones((3, 3), dtype=bool))
+        t = np.zeros(lab.shape, dtype=bool)
+        for v in np.unique(lab[lab > 0]).tolist():
+            m = lab == v
+            t |= m & ~ndimage.binary_opening(m, structure=np.ones((3, 3), dtype=bool))
+        return int((t & area & thick).sum())
+
+    def one_piece_each(lab, wrap):
+        comp = C.components(lab, wrap)
+        for v in np.unique(lab[lab > 0]).tolist():
+            assert len(np.unique(comp[lab == v])) == 1, f"province {v} is in more than one piece"
+
+    # (1) A region with a notch drawn into it: the line band runs round the notch.
+    H, W = 40, 60
+    yy, xx = np.mgrid[0:H, 0:W]
+    mask = (yy > 2) & (yy < 37) & (xx > 2) & (xx < 57) & ~((xx > 25) & (xx < 32) & (yy < 25))
+    line = ((xx == 25) | (xx == 32)) & (yy < 25) | ((yy == 25) & (xx > 25) & (xx < 32))
+    band = ndimage.binary_dilation(line, iterations=2) & mask
+    today = lp._subdivide_cell(mask, 6, 20, False)
+    st = lp._new_defer_stats()
+    dfr = lp._subdivide_cell(mask, 6, 20, False, defer=band, stats=st)
+    assert thin(today, band, mask) >= 10, "the notch case must reproduce today's thin band strip"
+    # The strip is gone; one stair-corner pixel where two provinces meet the notch
+    # corner diagonally is all the 3x3 test still flags.
+    assert thin(dfr, band, mask) <= 1, "with the band deferred no province runs <= 2 px wide in it"
+    assert st["core_cut"] == 1 and st["grown_px"] > 0 and st["unreached_px"] == 0, st
+    # (2) every region pixel labelled, nothing outside it; (3) one 4-connected piece each.
+    assert ((dfr > 0) == mask).all(), "the deferred cut must tile the region exactly"
+    one_piece_each(dfr, False)
+    # (9) determinism.
+    assert np.array_equal(dfr, lp._subdivide_cell(mask, 6, 20, False, defer=band)), \
+        "two deferred cuts must be byte-identical"
+    # (8) defer=None is byte-identical to the call without it.
+    assert np.array_equal(today, lp._subdivide_cell(mask, 6, 20, False, defer=None))
+
+    # (4) A hub anchor on the band keeps its own province, protected below the floor.
+    anc = (27, 25)                                   # x, y: on the band under the notch
+    assert band[anc[1], anc[0]]
+    big = lp._subdivide_cell(mask, 4, 10_000, False, anchors=[anc, (50, 30)], defer=band)
+    pa = int(big[anc[1], anc[0]])
+    assert pa > 0 and int(big.max()) == 2 and pa != int(big[30, 50]), \
+        "both anchor provinces survive a floor above the region's area; every other piece merges"
+    box = np.zeros(mask.shape, dtype=bool)
+    box[anc[1] - 3:anc[1] + 4, anc[0] - 3:anc[0] + 4] = True
+    assert (big[box & mask] == pa).all(), "the 7x7 box about a band anchor is cut with the anchor"
+    two = lp._subdivide_cell(mask, 6, 1, False, anchors=[anc, (50, 30)], defer=band)
+    assert int(two[anc[1], anc[0]]) != int(two[30, 50]), "two anchors keep two provinces"
+
+    # (5) A core the band cuts in two: the sub-floor offcut merges after growth.
+    m5 = (yy > 2) & (yy < 37) & (xx > 2) & (xx < 57)
+    b5 = ndimage.binary_dilation((xx == 52), iterations=2) & m5   # leaves a 2-col core strip
+    st5 = lp._new_defer_stats()
+    c5 = lp._subdivide_cell(m5, 2, 200, False, defer=b5, stats=st5)
+    sizes = np.bincount(c5.ravel())[1:]
+    assert st5["core_cut"] == 1 and (sizes >= 200).all(), \
+        f"a sub-floor core offcut must merge after growth (sizes {sizes.tolist()})"
+    assert ((c5 > 0) == m5).all()
+    one_piece_each(c5, False)
+
+    # (6) An all-band cell and a band-free cell take today's path.
+    st6 = lp._new_defer_stats()
+    strip = (yy > 10) & (yy < 13) & (xx > 5) & (xx < 50)
+    assert np.array_equal(lp._subdivide_cell(strip, 3, 1, False, defer=strip, stats=st6),
+                          lp._subdivide_cell(strip, 3, 1, False)), "an all-band cell falls back"
+    assert np.array_equal(lp._subdivide_cell(mask, 6, 20, False, defer=np.zeros_like(mask), stats=st6),
+                          today), "a band-free cell falls back"
+    assert st6["no_core"] == 1 and st6["no_band"] == 1 and st6["core_cut"] == 0, st6
+
+    # (7) Row-cropped frame (the painted path's frame) = full frame; and across the seam.
+    rows = slice(2, 38)
+    crop = lp._subdivide_cell(mask[rows], 6, 20, True, defer=band[rows])
+    assert np.array_equal(crop, dfr[rows]), "a row-cropped frame must cut exactly as the full frame"
+    sh = 40                                           # roll the region across x = 0
+    rolled = lp._subdivide_cell(np.roll(mask, sh, axis=1), 6, 20, True,
+                                defer=np.roll(band, sh, axis=1))
+    assert np.array_equal(np.roll(rolled, -sh, axis=1), dfr), \
+        "a seam-straddling region must roll its band with it and cut the same"
+
+    # subdivide_ex end to end on all three cut paths: a connected region, a merge-fused
+    # (disconnected) region and a painted region, each with border and coast bands.
+    Hs, Ws = 48, 96
+    land = np.zeros((Hs, Ws), dtype=bool)
+    land[4:44, 4:44] = True                          # block A: west / east regions
+    land[4:20, 50:70] = True                         # block B, piece 1
+    land[26:44, 50:70] = True                        # block B, piece 2 (same label: fused)
+    land[4:44, 74:92] = True                         # block C: painted
+    drawn = np.zeros((Hs, Ws, 3), dtype=np.uint8)
+    drawn[4:44, 22] = (255, 0, 255)                  # interior border in block A
+    drawn[4, 4:44] = (255, 0, 255)                   # coast lines along the tops
+    drawn[4, 50:70] = (255, 0, 255)
+    drawn[4, 74:92] = (255, 0, 255)
+    drawn[30, 74:92] = (255, 0, 255)
+    reg = np.zeros((Hs, Ws), dtype=np.int32)
+    reg[4:44, 4:22] = 1
+    reg[4:44, 22:44] = 2
+    reg[4:20, 50:70] = 3
+    reg[26:44, 50:70] = 3
+    reg[4:44, 74:92] = 4
+    imp = np.zeros((Hs, Ws), dtype=bool)
+    imp[20:24, 74:92] = True                         # paint across block C
+    lb = lp.barrier_mask(drawn, land, 1)
+    kw = dict(wrap_x=False, min_area=20, impassable=imp, region_seeds={1: [(10, 5)]})
+    base = lp.subdivide_ex(reg, land, land, 14, **kw)
+    none = lp.subdivide_ex(reg, land, land, 14, line_band=None, **kw)
+    assert all(np.array_equal(a, b) for a, b in zip(base, none)), "line_band=None is byte-identical"
+    logged: list[str] = []
+    out = lp.subdivide_ex(reg, land, land, 14, log=logged.append, line_band=lb, **kw)
+    prov = out[0]
+    assert ((prov > 0) == land).all(), "every land pixel (band included) labelled, water 0"
+    one_piece_each(prov, False)
+    for v in range(1, int(prov.max()) + 1):
+        assert len(np.unique(reg[prov == v])) == 1, f"province {v} crosses a region border"
+    line = [s for s in logged if "deferred line band" in s]
+    assert len(line) == 1 and " 0 cell(s) cut on the core" not in line[0], line
+    n_cut = int(line[0].split("): ")[1].split(" cell")[0])
+    # 2 connected + 1 fused piece + 2 painted pieces on the core; the fused piece with
+    # no line on it takes today's path.
+    assert n_cut == 5 and "no-band 1" in line[0], \
+        f"connected, fused and painted cells must all be cut on the core ({line[0]})"
+    out2 = lp.subdivide_ex(reg, land, land, 14, line_band=lb, **kw)
+    assert all(np.array_equal(a, b) for a, b in zip(out, out2)), "two runs byte-identical"
+
+
 def _selfcheck_city_blobs() -> None:
     """City blobs kept whole in one province (board #5679), synthetic canvas."""
     import validate_map as vm
@@ -8529,6 +8692,9 @@ def run_check() -> int:
           "stateless checks + default.map lakes block + non-blocking oversized/junk-lake "
           "warnings self-check passed.")
     _selfcheck_seeded_cut()
+    _selfcheck_deferred_band()
+    print("land_provinces: deferred line band (#5684: core cut, 4-neighbour majority growth, "
+          "anchors kept, fallbacks, cropped/seam frames, None byte-identical) self-check passed.")
     _selfcheck_impassable_land()
     _selfcheck_city_blobs()
     _selfcheck_city_seeds()
