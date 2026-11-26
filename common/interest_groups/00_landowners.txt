@@ -39,10 +39,19 @@
 		# FLAVOUR AND IDEOLOGIES GO HERE
 		# [#12101] Not a verbatim port: vanilla swaps in republican_paternalistic for released countries
 		# only through its culture and tag branches (00_landowners.txt:239-280), which are national
-		# flavour. This is the law-keyed equivalent of the game-start rule in global history.
-		if = { # Non-monarchies - for newly-released countries. For game-start, initialisation is handled in global history
+		# flavour. This is the law-keyed equivalent of the game-start rule in global history: republic
+		# and theocracy laws only (the intelligentsia on_enable list), so law_chiefdom realms keep
+		# paternalistic landowners.
+		if = { # Republics - for newly-released countries. For game-start, initialisation is handled in global history
 			limit = {
-				country_has_monarchy_law = no
+				OR = {
+					has_law = law_type:law_colonial_administration
+					has_law_or_variant = law_type:law_presidential_republic
+					has_law_or_variant = law_type:law_parliamentary_republic
+					has_law_or_variant = law_type:law_corporate_state
+					has_law_or_variant = law_type:law_council_republic
+					has_law_or_variant = law_type:law_theocracy
+				}
 				ig:ig_landowners ?= {
 					has_ideology = ideology:ideology_paternalistic
 				}

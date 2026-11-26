@@ -37,7 +37,17 @@ GLOBAL = {
 
 	every_country = {
 		limit = {
-			country_has_monarchy_law = no
+			# [#12101] was: country_has_monarchy_law = no. Narrowed to the republic and theocracy laws
+			# (the list the intelligentsia on_enable uses), so law_chiefdom realms such as Norsca's
+			# jarls keep monarchist landowners.
+			OR = {
+				has_law = law_type:law_colonial_administration
+				has_law_or_variant = law_type:law_presidential_republic
+				has_law_or_variant = law_type:law_parliamentary_republic
+				has_law_or_variant = law_type:law_corporate_state
+				has_law_or_variant = law_type:law_council_republic
+				has_law_or_variant = law_type:law_theocracy
+			}
 			ig:ig_landowners ?= {
 				has_ideology = ideology:ideology_paternalistic
 			}
@@ -53,11 +63,19 @@ GLOBAL = {
 			OR = {
 				always = no  # [#12101] was: is_in_geographic_region = geographic_region_french_revolution_zone
 				AND = {
-					country_has_monarchy_law = no
+					has_law = law_type:law_colonial_administration
 					NOT = {
 						always = no  # [#12101] was: c:BIC ?= this
 					}
 				}
+				# [#12101] was: country_has_monarchy_law = no (inside the AND above). Narrowed to the
+				# republic and theocracy laws, matching the intelligentsia on_enable, so law_chiefdom
+				# realms keep a constitutionalist intelligentsia.
+				has_law_or_variant = law_type:law_presidential_republic
+				has_law_or_variant = law_type:law_parliamentary_republic
+				has_law_or_variant = law_type:law_corporate_state
+				has_law_or_variant = law_type:law_council_republic
+				has_law_or_variant = law_type:law_theocracy
 			}
 		}
 		ig:ig_intelligentsia ?= {
