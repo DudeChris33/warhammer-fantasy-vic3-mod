@@ -479,8 +479,7 @@ def write_preview(files: dict[Path, bytes], land: np.ndarray, game_dir: Path,
     rows, names = [], []
     globe = None
     if GLOBE_PREVIEW.exists():
-        with Image.open(GLOBE_PREVIEW) as im:
-            globe = np.asarray(im.convert("RGB"))
+        globe = raster.read_rgb_png(GLOBE_PREVIEW)
     else:
         log(f"globe reference skipped ({GLOBE_PREVIEW.name} absent: run generate_sea_depth.py --render)")
     for name, src, gain in (("before", before, 2.2), ("after", wc, 2.2), ("globe", globe, 1.0)):
