@@ -94,7 +94,11 @@ python mapgen/run_fixture.py --check          # determinism + goldens + validato
 > borders, impassable terrain) out of it by `stack.xml` layer name, via the ref
 > in `mapgen/config/source_layers.json`. The land/sea fill is the one exception —
 > export `land_sea_mask.png` as a flat PNG, run it through `binarize_cyan_mask.py`,
-> then `sources.py --update-manifest` to pin the new hash.
+> then `sources.py --update-manifest` to pin the new hash. Flat means no
+> transparency: land opaque, sea black, coast trace cyan. The tool refuses an
+> export with transparent pixels (alpha 0 is read as sea, so transparent land
+> binarizes to an all-black mask) and a result with no land or no sea, and
+> writes nothing in either case.
 
 > **Rivers are source-driven (board #3703), not heightmap drainage.**
 > `generate_rivers.py` reads the hand-traced pure-blue (`0,0,255`) river network
