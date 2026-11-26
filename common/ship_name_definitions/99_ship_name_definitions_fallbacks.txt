@@ -1,0 +1,397 @@
+﻿# [#12074] Partial port of vanilla common/ship_name_definitions/99_ship_name_definitions_fallbacks.txt (1.15).
+# common/ship_name_definitions is in replace_paths, so without this file the mod shipped no ship-name list at all
+# and the starting fleets of common/history/military_formations had no name to take.
+# Kept verbatim: the 18 shipname_fallback_* definitions (vanilla :310 to the end). Their loc keys
+# (shipname_default_format, shipname_fallback_*) load from vanilla localization/english/ship_names_l_english.yml.
+# Dropped:
+# - shipname_prefixes_clone_template (vanilla :2-308): all 31 of its PREFIX entries are gated on real-world tags
+#   (30 by quick_trigger_required_country = GBR, NET, ARG, ..., one by a c:GBR trigger); ARG would put Argentina's
+#   prefix on Argwylon.
+# - the 16 "clone_properties = shipname_prefixes_clone_template" lines that pulled the template into the fallbacks
+#   (vanilla's troopship and supply-ship fallbacks never had one).
+# Behaviour-neutral for every tag of this mod: a vanilla country that matches no prefix entry already renders an
+# empty $PREFIX$, which is what every ship here gets. Ships are named after the owner's states and hubs
+# (owned_states / owned_hubs), then its culture's surnames, then "<type> No. N".
+### Fallbacks
+
+# Generic, infinite fallbacks
+
+shipname_fallback_ordinal_battleship = {
+	name = "shipname_fallback_ordinal_battleship" # Battleship No. 1
+	selection_weight = 1
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_early_ironclad
+		ship_type_modern_ironclad
+		ship_type_pre_dreadnought
+		ship_type_dreadnought
+		ship_type_super_dreadnought
+	}
+
+	properties = {
+		{
+			type = ordinal_number
+			key = "NUM"
+		}
+	}
+}
+
+shipname_fallback_ordinal_cruiser = {
+	name = "shipname_fallback_ordinal_cruiser" # Cruiser No. 1
+	selection_weight = 1
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_protected_cruiser
+		ship_type_armored_cruiser
+		ship_type_light_cruiser
+	}
+
+	properties = {
+		{
+			type = ordinal_number
+			key = "NUM"
+		}
+	}
+}
+
+shipname_fallback_ordinal_frigate = {
+	name = "shipname_fallback_ordinal_frigate" # Frigate No. 1
+	selection_weight = 1
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_frigate
+		ship_type_iron_frigate
+	}
+
+	properties = {
+		{
+			type = ordinal_number
+			key = "NUM"
+		}
+	}
+}
+
+shipname_fallback_ordinal_monitor = {
+	name = "shipname_fallback_ordinal_monitor" # Monitor No. 1
+	selection_weight = 1
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_monitor
+		ship_type_coastal_defense_ship
+	}
+
+	properties = {
+		{
+			type = ordinal_number
+			key = "NUM"
+		}
+	}
+}
+
+shipname_fallback_ordinal_troopship = {
+	name = "shipname_fallback_ordinal_troopship" # Troopship No. 1
+	selection_weight = 1
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_early_troop_ship
+		ship_type_troop_ship
+	}
+
+	# Civilian ships should not use military prefixes (Fallback troopships are imagined as civilian transports pressed into military service )
+
+	properties = {
+		{
+			type = ordinal_number
+			key = "NUM"
+		}
+	}
+}
+
+
+shipname_fallback_ordinal_supply_ship = {
+	name = "shipname_fallback_ordinal_supply_ship" # Transport No. 1
+	selection_weight = 1
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_supply_ship
+	}
+
+	# Civilian ships should not use military prefixes (Fallback supply ships are imagined as civilian transports pressed into military service )
+
+	properties = {
+		{
+			type = ordinal_number
+			key = "NUM"
+		}
+	}
+}
+
+shipname_fallback_ordinal_torpedo_boat_flotilla = {
+	name = "shipname_fallback_ordinal_tb_flotilla" # 1st Torpedo Boat Flotilla
+	selection_weight = 1
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_torpedo_boat
+	}
+
+	properties = {
+		{
+			type = ordinal_number
+			key = "NUM"
+		}
+	}
+}
+
+
+shipname_fallback_ordinal_generic = {
+	name = "shipname_fallback_ordinal_generic" # SHIP_TYPE No. 1
+	selection_weight = 1
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_ship_of_the_line
+		ship_type_seaplane_tender
+		ship_type_aircraft_carrier
+		ship_type_torpedo_boat_destroyer
+		ship_type_destroyer
+	}
+
+	properties = {
+		{
+			type = ship_type
+			key = "SHIP_TYPE_NAME"
+		}
+		{
+			type = ordinal_number
+			key = "NUM"
+		}
+	}
+}
+
+shipname_fallback_ordinal_submarine = { # S-1
+	name = "shipname_fallback_submarine"
+	selection_weight = 1
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_submarine
+	}
+
+	properties = {
+		{
+			type = ordinal_number
+			key = "NUM"
+		}
+	}
+}
+
+# Higher priority fallbacks tied to gamestate
+# Arranged in high/med/low definitions to have capital ships prioritize state names, cruisers hubs, etc.
+
+shipname_fallback_torpedo_craft_high = { # Torpedo boats and destroyers derive their names from primary culture surnames
+	name = "shipname_default_format"
+	selection_weight = 5
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_torpedo_boat_destroyer
+		ship_type_destroyer
+	}
+
+	properties = {
+		{
+			type = culture_surnames
+			key = "SHIP_NAMESAKE"
+		}
+	}
+}
+
+shipname_fallback_capital_ships_high = { # Capital ships derive their names from state names
+	name = "shipname_default_format"
+	selection_weight = 5
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_ship_of_the_line
+		ship_type_early_ironclad
+		ship_type_monitor
+		ship_type_coastal_defense_ship
+		ship_type_modern_ironclad
+		ship_type_pre_dreadnought
+		ship_type_dreadnought
+		ship_type_super_dreadnought
+	}
+
+	properties = {
+		{
+			type = owned_states
+			key = "SHIP_NAMESAKE"
+		}
+	}
+}
+
+shipname_fallback_cruisers_high = { # Cruisers derive their names from Hub names
+	name = "shipname_default_format"
+	selection_weight = 5
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_frigate
+		ship_type_iron_frigate
+		ship_type_light_cruiser
+		ship_type_protected_cruiser
+		ship_type_armored_cruiser
+		ship_type_seaplane_tender
+		ship_type_aircraft_carrier
+		ship_type_early_troop_ship
+		ship_type_troop_ship
+	}
+
+	properties = {
+		{
+			type = owned_hubs
+			key = "SHIP_NAMESAKE"
+		}
+	}
+}
+
+shipname_fallback_torpedo_craft_medium = { # If surnames are exhaused, will be named after hub names
+	name = "shipname_default_format"
+	selection_weight = 4
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_torpedo_boat_destroyer
+		ship_type_destroyer
+	}
+
+	properties = {
+		{
+			type = owned_hubs
+			key = "SHIP_NAMESAKE"
+		}
+	}
+}
+
+shipname_fallback_capital_ships_medium = { # If state names are exhaused, will be named after hub names
+	name = "shipname_default_format"
+	selection_weight = 4
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_ship_of_the_line
+		ship_type_early_ironclad
+		ship_type_monitor
+		ship_type_coastal_defense_ship
+		ship_type_modern_ironclad
+		ship_type_pre_dreadnought
+		ship_type_dreadnought
+		ship_type_super_dreadnought
+	}
+
+	properties = {
+		{
+			type = owned_hubs
+			key = "SHIP_NAMESAKE"
+		}
+	}
+}
+
+shipname_fallback_cruisers_medium = { # If hub names are exhaused, will be named after states
+	name = "shipname_default_format"
+	selection_weight = 4
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_frigate
+		ship_type_iron_frigate
+		ship_type_light_cruiser
+		ship_type_protected_cruiser
+		ship_type_armored_cruiser
+		ship_type_seaplane_tender
+		ship_type_aircraft_carrier
+		ship_type_early_troop_ship
+		ship_type_troop_ship
+	}
+
+	properties = {
+		{
+			type = owned_states
+			key = "SHIP_NAMESAKE"
+		}
+	}
+}
+
+shipname_fallback_torpedo_craft_low = { # If surnames and  hub names are exhaused, will be named after states
+	name = "shipname_default_format"
+	selection_weight = 3
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_torpedo_boat_destroyer
+		ship_type_destroyer
+	}
+
+	properties = {
+		{
+			type = owned_states
+			key = "SHIP_NAMESAKE"
+		}
+	}
+}
+
+shipname_fallback_capital_ships_low = { # If state names and hub names are exhaused, will be named after surnames
+	name = "shipname_default_format"
+	selection_weight = 3
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_ship_of_the_line
+		ship_type_early_ironclad
+		ship_type_monitor
+		ship_type_coastal_defense_ship
+		ship_type_modern_ironclad
+		ship_type_pre_dreadnought
+		ship_type_dreadnought
+		ship_type_super_dreadnought
+	}
+
+	properties = {
+		{
+			type = culture_surnames
+			key = "SHIP_NAMESAKE"
+		}
+	}
+}
+
+shipname_fallback_cruisers_low = { # If hub names are exhaused and state names, will be named after surnames
+	name = "shipname_default_format"
+	selection_weight = 3
+	fallback = yes
+
+	allowed_ship_types = {
+		ship_type_frigate
+		ship_type_iron_frigate
+		ship_type_light_cruiser
+		ship_type_protected_cruiser
+		ship_type_armored_cruiser
+		ship_type_seaplane_tender
+		ship_type_aircraft_carrier
+		ship_type_early_troop_ship
+		ship_type_troop_ship
+	}
+
+	properties = {
+		{
+			type = culture_surnames
+			key = "SHIP_NAMESAKE"
+		}
+	}
+}
