@@ -7514,9 +7514,9 @@ def check_country_history() -> int:
 
 
 def _selfcheck_pop_history() -> None:
-    """Starting pops (#6375): golden output, determinism, exact sums, a split state, a skipped owner and
-    culture, a religion override, a dropped sub-minimum pop, and the hard-error refusals, on
-    ``mapgen/fixtures/pop_history/``."""
+    """Starting pops (#6375): golden output, determinism, exact sums, a split state (the co-owner culture
+    rule, #12075), a skipped owner and culture, a religion override, a dropped sub-minimum pop, and the
+    hard-error refusals, on ``mapgen/fixtures/pop_history/``."""
     import generate_pop_history
 
     generate_pop_history.run_fixture_check(TOOLS_DIR / "fixtures" / "pop_history")
@@ -7578,7 +7578,8 @@ def run_check() -> int:
     print("country_history: culture -> starting-technology blocks (UNO from the unowned/placeholder tokens, "
           "held-back tags, unmapped culture, CRLF compare, hand-broken history refusals) self-check passed.")
     _selfcheck_pop_history()
-    print("pop_history: pops/population emission (split state, skipped owner + culture, religion override, "
+    print("pop_history: pops/population emission (split state and its co-owner culture rule: fallback, add-row "
+          "base, UNO co-owner; skipped owner + culture, religion override, religion splits, "
           "exact-sum rounding, dropped small pop, UNO's fixed unclaimed pop, created pair without pops, "
           "hard errors) self-check passed.")
     _selfcheck_building_history()

@@ -34,6 +34,16 @@ Rules
   largest remainder (weights are integers / :class:`~fractions.Fraction`), each
   state's allotment over its mix likewise. ``emitted + skipped + dropped ==
   allotment`` for every state, and the allotments of a tag sum to its total.
+* The default mix of a (state, owner) is the state's homelands
+  (``common/history/states`` ``add_homeland``), the owner's primary cultures
+  counting double; a state with no homelands falls back to the owner's primary
+  cultures. **Split states (#12075):** in a state with two or more non-``UNO``
+  owners, each owner's homeland base drops the cultures that are a co-owner's
+  primary culture and not its own, so one owner's founding people never fill
+  another's slice; if nothing is left the slice falls back to the owner's primary
+  cultures. The rule covers the base of an ``add`` row too; a ``replace`` row and a
+  ``tags`` mix are taken as written, and ``UNO`` is never a co-owner. Real mixing
+  across the split is authored with an override row.
 * A culture, religion or pop type that does not resolve in this mod is skipped
   and reported (never emitted); ``slaves`` is emitted only where the owner's
   slavery law (``mapgen/config/country_history``) allows it and that data is
@@ -419,8 +429,25 @@ def _discover_units(world: World) -> tuple[list[Unit], list[tuple[str, str]], di
     return units, sorted(skipped), share
 
 
-def _mix_shares(unit: Unit, cfg: Config, world: World, override: dict | None) -> list[tuple[dict, Fraction]]:
-    """``[(entry, percent)]`` summing to exactly 100 for one (state, owner)."""
+def _co_owner_cultures(units: list[Unit], world: World) -> dict[tuple[str, str], frozenset[str]]:
+    """``{(state, owner): cultures}``: the primary cultures of the state's other
+    non-``UNO`` owners that are not this owner's own (the split-state rule, #12075)."""
+    owners: dict[str, list[str]] = {}
+    for u in units:
+        if u.tag != sh.UNO_TAG:
+            owners.setdefault(u.key, []).append(u.tag)
+    out: dict[tuple[str, str], frozenset[str]] = {}
+    for key, tags in owners.items():
+        for tag in tags:
+            others = {c for t in tags if t != tag for c in world.countries[t].cultures}
+            out[(key, tag)] = frozenset(others - set(world.countries[tag].cultures))
+    return out
+
+
+def _mix_shares(unit: Unit, cfg: Config, world: World, override: dict | None,
+                co_owner_cultures: frozenset[str] = frozenset()) -> list[tuple[dict, Fraction]]:
+    """``[(entry, percent)]`` summing to exactly 100 for one (state, owner).
+    ``co_owner_cultures`` are dropped from the homeland base (the split-state rule)."""
     where = f"{unit.key}/{unit.tag}"
     if unit.tag in cfg.tag_mixes:
         base_entries = cfg.tag_mixes[unit.tag]
@@ -430,7 +457,9 @@ def _mix_shares(unit: Unit, cfg: Config, world: World, override: dict | None) ->
                                   f"{float(sum(p for _, p in base))}, not 100")
     else:
         primary = world.countries[unit.tag].cultures
-        homes = world.homelands.get(unit.key) or list(primary)
+        # split state: a co-owner's founding people stay in its own slice; when nothing
+        # is left this slice falls back to the owner's primary cultures
+        homes = [c for c in world.homelands.get(unit.key) or [] if c not in co_owner_cultures] or list(primary)
         if not homes:
             raise PopHistoryError(f"c:{unit.tag} has no homelands or primary cultures and no tags.{unit.tag}.mix")
         # the state's homelands, the owner's primary cultures counting double
@@ -556,8 +585,9 @@ def plan(cfg: Config, world: World) -> Plan:
     split_moved = {(t, cu, r["religion"]): 0 for (t, cu), rs in cfg.religion_splits.items() for r in rs}
     split_pool: dict[tuple[str, str], int] = {}    # (tag, culture) -> default-faith people of a ruled culture
     slavery = world.slavery
+    co_owner = _co_owner_cultures(units, world)
     for u in units:
-        entries = _mix_shares(u, cfg, world, smix.get((u.key, u.tag)))
+        entries = _mix_shares(u, cfg, world, smix.get((u.key, u.tag)), co_owner.get((u.key, u.tag), frozenset()))
         sizes = largest_remainder(u.allot, [p for _, p in entries]) if u.allot else [0] * len(entries)
         # split after rounding, inside each entry's integer: other cultures never move
         parts: list[tuple[dict, int]] = []

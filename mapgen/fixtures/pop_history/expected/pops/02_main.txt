@@ -2,14 +2,12 @@
 POPS = {
 	s:STATE_GAMMA = {
 		region_state:MID = {
-			create_pop = { culture = middenlander size = 6752 }
-			create_pop = { culture = reiklander size = 4501 }
-			create_pop = { culture = middenlander religion = cult_of_sigmar size = 2251 }
+			create_pop = { culture = middenlander size = 10128 }
+			create_pop = { culture = middenlander religion = cult_of_sigmar size = 3376 }
 		}
 		region_state:REI = {
-			create_pop = { culture = reiklander size = 22223 }
-			create_pop = { culture = middenlander size = 8334 }
-			create_pop = { culture = middenlander religion = cult_of_sigmar size = 2778 }
+			create_pop = { culture = reiklander size = 25001 }
+			create_pop = { culture = reiklander religion = cult_of_ulric size = 8334 }
 		}
 	}
 	s:STATE_ZETA = {

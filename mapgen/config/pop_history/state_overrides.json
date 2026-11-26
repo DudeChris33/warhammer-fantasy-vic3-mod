@@ -1175,8 +1175,14 @@
     4037,
     810
    ],
-   "mode": "add",
+   "mode": "replace",
    "mix": [
+    {
+     "culture": "middenlander",
+     "share": 50,
+     "source": "carried from the homeland base; #12075 split-state rule",
+     "why": "carried from the homeland base; #12075 split-state rule"
+    },
     {
      "culture": "skaven",
      "share": 50,
