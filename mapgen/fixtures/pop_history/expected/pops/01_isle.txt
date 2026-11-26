@@ -3,7 +3,8 @@ POPS = {
 	s:STATE_ALPHA = {
 		region_state:REI = {
 			create_pop = { culture = halfling size = 22201 }
-			create_pop = { culture = reiklander size = 22201 }
+			create_pop = { culture = reiklander size = 16651 }
+			create_pop = { culture = reiklander religion = cult_of_ulric size = 5550 }
 		}
 	}
 	s:STATE_BETA = {

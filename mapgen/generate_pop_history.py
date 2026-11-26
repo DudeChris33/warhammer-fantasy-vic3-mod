@@ -191,6 +191,40 @@ def run_fixture_check(fixture: Path) -> None:
     by = {(u.key, u.tag): u for u in p.units}
     # split state: one region_state per owner
     assert {t for k, t in by if k == "STATE_GAMMA"} == {"MID", "REI"}
+    # split-state rule (#12075): GAMMA's homelands are [middenlander, reiklander]; each owner's
+    # slice drops the other's primary culture
+    def cultures(u: ph.Unit) -> set[str]:
+        return {x.culture for x in u.pops}
+
+    assert cultures(by[("STATE_GAMMA", "MID")]) == {"middenlander"}, by[("STATE_GAMMA", "MID")].pops
+    assert cultures(by[("STATE_GAMMA", "REI")]) == {"reiklander"}, by[("STATE_GAMMA", "REI")].pops
+
+    def replanned(homes: list[str], swap_rei_for_uno: bool = False, row: dict | None = None) -> dict:
+        w = copy.deepcopy(world)
+        w.homelands["STATE_GAMMA"] = homes
+        if swap_rei_for_uno:
+            w.history = {f: [(k, [(sh.UNO_TAG if (k, t) == ("STATE_GAMMA", "REI") else t, pv) for t, pv in cs])
+                             for k, cs in ents] for f, ents in w.history.items()}
+        c = ph.load_config(fixture / "config")
+        if row is not None:
+            c.state_mixes = c.state_mixes + [row]
+        return {(u.key, u.tag): u for u in ph.plan(c, w).units}
+
+    # every homeland a co-owner's primary: each slice falls back to its owner's primary cultures
+    fb = replanned(["reiklander"])
+    assert cultures(fb[("STATE_GAMMA", "MID")]) == {"middenlander"}, fb[("STATE_GAMMA", "MID")].pops
+    assert cultures(fb[("STATE_GAMMA", "REI")]) == {"reiklander"}, fb[("STATE_GAMMA", "REI")].pops
+    assert sum(x.size for x in fb[("STATE_GAMMA", "MID")].pops) == fb[("STATE_GAMMA", "MID")].allot
+    # an add row's base obeys the rule: MID's halfling minority on top of middenlanders, no reiklander
+    added = replanned(["middenlander", "reiklander"], row={
+        "key": "STATE_GAMMA", "tag": "MID", "anchor": [40, 10], "mode": "add",
+        "mix": [{"culture": "halfling", "share": 10, "source": "fixture", "why": "add row on a split slice"}]})
+    assert cultures(added[("STATE_GAMMA", "MID")]) == {"middenlander", "halfling"}, added[("STATE_GAMMA", "MID")].pops
+    # a UNO co-owner strips nothing: MID keeps the goblin natives UNO's primary culture would name
+    uno_split = replanned(["middenlander", "goblin"], swap_rei_for_uno=True)
+    assert ("STATE_GAMMA", "REI") not in uno_split and ("STATE_GAMMA", sh.UNO_TAG) in uno_split
+    assert cultures(uno_split[("STATE_GAMMA", "MID")]) == {"middenlander", "goblin"}, \
+        uno_split[("STATE_GAMMA", "MID")].pops
     # skipped owner (no definition), skipped culture, religion override, exact-sum rounding
     assert p.skipped_owners == [("STATE_EPSILON", "XXX")], p.skipped_owners
     assert any(s.culture == "high_elf" for u in p.units for s, _ in u.skipped)
@@ -249,29 +283,36 @@ def run_fixture_check(fixture: Path) -> None:
     def pops_of(u: ph.Unit) -> list[tuple]:
         return [(x.culture, x.religion, x.pop_type, x.size) for x in u.pops]
 
-    # homeland path: REI's 11,112 middenlanders in GAMMA split 8,334 / 2,778; the reiklanders do not move
+    # homeland path: REI's 33,335 reiklanders in GAMMA split 25,001 / 8,334 (the split-state rule
+    # leaves REI no middenlanders there); the replace row's 22,201 in ALPHA split 16,651 / 5,550
     assert pops_of(by[("STATE_GAMMA", "REI")]) == [
-        ("reiklander", None, None, 22223), ("middenlander", None, None, 8334),
-        ("middenlander", "cult_of_sigmar", None, 2778)], pops_of(by[("STATE_GAMMA", "REI")])
+        ("reiklander", None, None, 25001), ("reiklander", "cult_of_ulric", None, 8334)], \
+        pops_of(by[("STATE_GAMMA", "REI")])
+    assert pops_of(by[("STATE_ALPHA", "REI")]) == [
+        ("halfling", None, None, 22201), ("reiklander", None, None, 16651),
+        ("reiklander", "cult_of_ulric", None, 5550)], pops_of(by[("STATE_ALPHA", "REI")])
     # add-row path, explicit default-faith entry and merge: ZETA/MID base middenlander 968 -> 726/242, the
     # explicit cult_of_ulric (default) entry 75 -> 56/19, both Sigmar parts merge with the explicit 450
     assert pops_of(by[("STATE_ZETA", "MID")]) == [
         ("middenlander", None, None, 782), ("middenlander", "cult_of_sigmar", None, 711)], \
         pops_of(by[("STATE_ZETA", "MID")])
-    assert p.split_moved == {("REI", "middenlander", "cult_of_sigmar"): 2778,
-                             ("MID", "middenlander", "cult_of_sigmar"): 2251 + 242 + 19}, p.split_moved
-    assert not any("religion_splits" in w for w in p.warnings), p.warnings
-    # without the rule: every other pop identical, each unit's middenlander total equal
+    assert p.split_moved == {("REI", "reiklander", "cult_of_ulric"): 8334 + 5550,
+                             ("MID", "middenlander", "cult_of_sigmar"): 3376 + 242 + 19}, p.split_moved
+    # the one split warning: ZETA's sub-minimum reiklander add entry, which MID has no rule for
+    assert [w for w in p.warnings if "religion_splits" in w] == [
+        "religion_splits: c:MID has 8 reiklander people but no rule (all default faith)"], p.warnings
+    # without the rules: every other pop identical, each unit's total of a ruled culture equal
+    ruled = {cu for _, cu in cfg.religion_splits}
     plain = planned(edit("state_overrides.json", lambda d: d.pop("religion_splits")))
     assert not plain.split_moved
     plain_by = {(u.key, u.tag): u for u in plain.units}
     assert set(plain_by) == set(by)
     for k, u in by.items():
         v = plain_by[k]
-        assert [x for x in pops_of(u) if x[0] != "middenlander"] == \
-            [x for x in pops_of(v) if x[0] != "middenlander"], k
-        assert sum(x.size for x in u.pops if x.culture == "middenlander") == \
-            sum(x.size for x in v.pops if x.culture == "middenlander"), k
+        assert [x for x in pops_of(u) if x[0] not in ruled] == [x for x in pops_of(v) if x[0] not in ruled], k
+        for cu in ruled:
+            assert sum(x.size for x in u.pops if x.culture == cu) == \
+                sum(x.size for x in v.pops if x.culture == cu), (k, cu)
         assert (u.allot, u.skipped, u.dropped) == (v.allot, v.skipped, v.dropped), k
     # share 100 is allowed: the whole culture moves, no empty default pop is emitted
     whole = planned(edit("state_overrides.json", lambda d: d["religion_splits"][1].__setitem__("share", 100)))
@@ -291,7 +332,7 @@ def run_fixture_check(fixture: Path) -> None:
     refuses(edit("state_overrides.json", split_row(share=0)), "above 0")
     refuses(edit("state_overrides.json", lambda d: d["religion_splits"].append(
         {**d["religion_splits"][0], "religion": "old_faith", "share": 80})), "over 100")
-    refuses(edit("state_overrides.json", split_row(religion="cult_of_ulric")), "culture default")
+    refuses(edit("state_overrides.json", split_row(religion="cult_of_sigmar")), "culture default")
     refuses(edit("state_overrides.json", lambda d: d["religion_splits"].append(dict(d["religion_splits"][0]))),
             "twice")
     refuses(edit("state_overrides.json", split_row(religion="nowhere")), "not defined")

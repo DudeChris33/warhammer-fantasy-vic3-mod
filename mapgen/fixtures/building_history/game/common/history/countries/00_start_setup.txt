@@ -1,8 +1,11 @@
 COUNTRIES = {
 	c:AAA ?= {
+		set_next_election_date = 2503.4.1
+		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		effect_fixture_tier_5 = yes
 		set_tax_level = medium
 		add_taxed_goods = g:grain
+		set_institution_investment_level = { institution = institution_schools level = 1 }
 	}
 	c:BBB ?= {
 		effect_fixture_tier_6 = yes

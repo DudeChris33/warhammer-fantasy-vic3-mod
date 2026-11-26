@@ -1,0 +1,9 @@
+STATE_GAMMA = {
+    id = 4
+    provinces = { x000004 x000005 }
+    port = x000004
+}
+STATE_EPSILON = {
+    id = 5
+    provinces = { x000008 }
+}

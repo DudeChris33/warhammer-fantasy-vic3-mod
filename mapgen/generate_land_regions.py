@@ -50,6 +50,18 @@ colour authority ``mapgen/derived/provinces_index.json`` and the sea canon
   (#9823): the ``hub_worksheet.json`` name for a listed hub, else the provisional
   ``"<state name> (<slot>)"`` marked ``AUTOGEN_MARKER``, so no raw key renders.
 
+Hubs: a slot a ``hub_worksheet.json`` row names takes that row's seeded province
+(``hub_anchors_index.json``, #3665); every other slot is auto-picked by
+``worldgen.statefile.pick_hubs`` (or ``stack_hubs`` for a state with too few
+passable provinces). An auto-picked city prefers a province holding one of
+Chris's canon city dots (``mapgen/derived/canon_city_provinces_index.json``,
+written by ``generate_provinces.py``; #10764): it moves onto the best dot
+province that no worksheet slot holds and that is not the port, and an
+auto-picked farm/mine/wood that held it takes the old city province. Ports and
+worksheet slots never move. The index is optional (absent: logged, no
+preference); a dot naming a colour that is not a land province is a hard error
+(stale index). The run logs the moved, swapped and port-held counts per file.
+
 Every land state's ``subsistence_building`` / ``arable_land`` / ``arable_resources`` default comes
 from the hybrid climate model (board #3677, ``worldgen.climate_economics``): the committed terrain
 biome grid (``mapgen/derived/biome_grid.png``, written by ``generate_terrain_masks.py
@@ -67,6 +79,9 @@ real-world stand-ins (``worldgen.real_world_economics``, until #3684). The run w
 ``validate_map.py`` re-checks. ``--rekey-economics`` repairs stale key cells and re-anchors a row
 whose old anchor still lies inside its state. A worksheet edit, a new biome grid or a new wind
 layer forces this script and then ``generate_building_history.py`` (it reads the emitted fields).
+A drawn state listed in the hand-authored ``mapgen/config/state_traits.json`` (key plus naming
+anchor, ids defined in ``common/state_traits/``; ``worldgen.state_traits``, #10270) gets a
+``traits = { ... }`` line after ``provinces`` / ``impassable``; every other state emits none.
 
 Run ``mapgen/render_land_regions_preview.py`` afterwards for the numbered
 review render + CSV worksheet — the persisted naming input this script reads
@@ -106,7 +121,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import canvas_frame, map_config  # noqa: E402
 from worldgen import (climate_economics, land_economics, land_naming, land_state_numbering,  # noqa: E402
-                      raster, real_world_economics, schema, scope_additions, sources)
+                      raster, real_world_economics, schema, scope_additions, sources, state_traits)
 from worldgen.statefile import (  # noqa: E402
     ProvinceInfo,
     pick_hubs,
@@ -129,6 +144,9 @@ HUB_ANCHORS_INDEX_PATH = DERIVED_DIR / "hub_anchors_index.json"
 #: Hand-authored floating hub names (#9823): name-only labels for auto-picked slots,
 #: keyed by a pixel inside the state (``schema.load_hub_names``). Optional.
 HUB_NAMES_PATH = TOOLS_DIR / "config" / "hub_names.json"
+#: Optional — Chris's canon city dots resolved to provinces, written by
+#: generate_provinces.py. An auto-picked city prefers a dot province (#10764).
+CANON_CITY_PROVINCES_INDEX_PATH = DERIVED_DIR / "canon_city_provinces_index.json"
 #: Committed STATE-number identity authority (board #4188, mirrors #3705's
 #: provinces_index.json): state_number -> stable province-id set + a monotonic
 #: state_number_high_water. Written here, read read-only by
@@ -190,6 +208,11 @@ CLIMATE_OVERRIDES_PATH = TOOLS_DIR / "config" / "climate_overrides.json"
 #: What the emitted farmland was computed from (hashes of the worksheet, the two decoded rasters
 #: and the model); validate_map fails when any of them moved since (#3677).
 ECONOMICS_STAMP_PATH = DERIVED_DIR / "land_economics_stamp.json"
+#: Hand-authored per-state traits (#10270; worldgen.state_traits), keyed on the canon state key +
+#: naming anchor; optional (absent = no state carries a trait). Ids must be defined in this mod's
+#: common/state_traits/ (replace_paths-blanked, so vanilla's do not load).
+STATE_TRAITS_PATH = TOOLS_DIR / "config" / "state_traits.json"
+STATE_TRAITS_DIR = MOD_ROOT / "common" / "state_traits"
 
 BOM = b"\xef\xbb\xbf"
 INDENT = "\t"
@@ -236,6 +259,26 @@ def _write_bytes(path: Path, text: str, bom: bool = False) -> None:
         data = BOM + data
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
+
+
+def _load_city_dots(path: Path, land_colors: set) -> frozenset | None:
+    """The province colours holding a canon city dot (#10764), from
+    ``canon_city_provinces_index.json``; ``None`` when the file is absent. Rows
+    with no province or on impassable land are skipped; a colour that is not a
+    land province means a stale index and is a hard error."""
+    if not path.is_file():
+        return None
+    dots: set = set()
+    for c in json.loads(path.read_text(encoding="utf-8"))["cities"]:
+        if not c.get("province_hex") or c.get("impassable"):
+            continue
+        col = raster.hex_to_color(c["province_hex"])
+        if col not in land_colors:
+            raise SystemExit(
+                f"{path.name}: '{c.get('name')}' names {c['province_hex']}, which is not a land "
+                f"province - the index is stale; re-run generate_provinces.py")
+        dots.add(col)
+    return frozenset(dots)
 
 
 def _pretty_name(key: str) -> str:
@@ -911,6 +954,23 @@ def main(argv: list[str] | None = None) -> int:
         log(f"{len(rekeys)} row(s) rekeyed and {len(reanchors)} re-anchored in "
             f"{ECONOMICS_WORKSHEET_PATH.name}; nothing emitted", t0)
         return 0
+
+    # --- per-state traits (#10270; worldgen.state_traits) ------------------------
+    # Same identity as the economics worksheet (after --rekey-economics, which a stale trait row
+    # must not block); every error is reported before anything is written.
+    trait_rows: dict[str, state_traits.TraitRow] = {}
+    if STATE_TRAITS_PATH.is_file():
+        try:
+            trait_rows = state_traits.load_state_traits(STATE_TRAITS_PATH)
+        except schema.SchemaError as exc:
+            raise SystemExit(str(exc))
+        trait_errors = state_traits.check_state_traits(
+            trait_rows, econ_identity, sea_keys, state_traits.load_trait_ids(STATE_TRAITS_DIR))
+        if trait_errors:
+            raise SystemExit(f"{STATE_TRAITS_PATH.name}: {len(trait_errors)} error(s):\n"
+                             + "\n".join(f"  - {e}" for e in trait_errors))
+    n_traits_emitted = 0
+
     rw_model = real_world_economics.load(REAL_WORLD_CONFIG_PATH, REAL_WORLD_ZONES_PATH)
     rw_by_region: dict[int, dict] = {}
     if rw_model is not None:
@@ -1000,6 +1060,14 @@ def main(argv: list[str] | None = None) -> int:
                     f"{HUB_ANCHORS_INDEX_PATH.name}: region {rid} has two '{h['hub']}' hubs "
                     f"('{slot[h['hub']][1]}' and '{h['name']}') — one worksheet row per (state, hub)")
             slot[h["hub"]] = (tuple(int(v) for v in h["province_color"]), h["name"])
+    # Canon city dots (#10764): an auto-picked city prefers a dot province.
+    city_dots = _load_city_dots(CANON_CITY_PROVINCES_INDEX_PATH,
+                                {info["color"] for info in province_info.values()})
+    if city_dots is None:
+        log(f"{CANON_CITY_PROVINCES_INDEX_PATH.name} not found: canon city dots not applied to the "
+            f"city hubs (#10764)", t0)
+    # Per state file: [moved, swapped, port_only] (#10764).
+    city_dot_stats: dict[str, list[int]] = {}
     floating_by_region: dict[int, dict[str, "schema.HubName"]] = {}
     if HUB_NAMES_PATH.is_file():
         try:
@@ -1077,7 +1145,9 @@ def main(argv: list[str] | None = None) -> int:
             arable_land=farm_arable[region_id],
             arable_resources=list(climate_economics.CLASS_CROPS[farm_class]),
             capped_resources=dict(default_econ.capped_resources if rw is None else rw["capped_resources"]),
-            resources=default_econ.resources if rw is None else rw["resources"])
+            resources=default_econ.resources if rw is None else rw["resources"],
+            traits=trait_rows[key].traits if is_drawn and key in trait_rows else ())
+        n_traits_emitted += len(state_default.traits)
         econ = land_economics.resolve_economics(row, state_default)
         subsistence_counts[econ.subsistence_building] = subsistence_counts.get(econ.subsistence_building, 0) + 1
         arable_emitted += econ.arable_land
@@ -1107,12 +1177,28 @@ def main(argv: list[str] | None = None) -> int:
         anchor_hubs = hub_by_region.get(region_id, {})
         preassigned = {hub: col for hub, (col, _nm) in anchor_hubs.items()} or None
         if len(passable_infos) >= needed:
-            hubs = pick_hubs(state, infos, CANVAS_W, WRAP_X, preassigned=preassigned)
+            hubs = pick_hubs(state, infos, CANVAS_W, WRAP_X, preassigned=preassigned,
+                             city_dots=city_dots)
         else:
-            hubs = stack_hubs(passable_infos, coastal, preassigned=preassigned)
+            hubs = stack_hubs(passable_infos, coastal, preassigned=preassigned,
+                              city_dots=city_dots, width=CANVAS_W, wrap_x=WRAP_X)
             n_stacked += 1
             if len(infos) >= needed:
                 n_sealed_stacked += 1  # impassable paint, not size, forced the stacking
+        if city_dots and "city" not in anchor_hubs:
+            dots_here = {i.color for i in passable_infos if i.color in city_dots}
+            if dots_here:
+                if hubs["city"] not in dots_here:
+                    # Every dot sits under the port or a worksheet slot: reported, never moved.
+                    city_dot_stats.setdefault(file_stem, [0, 0, 0])[2] += 1
+                else:
+                    stat = city_dot_stats.setdefault(file_stem, [0, 0, 0])
+                    baseline = (pick_hubs(state, infos, CANVAS_W, WRAP_X, preassigned=preassigned)
+                                if len(passable_infos) >= needed
+                                else stack_hubs(passable_infos, coastal, preassigned=preassigned))
+                    if baseline["city"] != hubs["city"]:
+                        stat[0] += 1
+                        stat[1] += any(baseline[s] != hubs[s] for s in ("farm", "mine", "wood"))
         # HUB_NAME loc for every listed hub, keyed on the state's EMITTED key (never
         # a stored key — the emitted key is what actually ships).
         for hub, (_col, hubname) in anchor_hubs.items():
@@ -1178,6 +1264,13 @@ def main(argv: list[str] | None = None) -> int:
     n_blocks = sum(len(v) for v in blocks_by_file.values())
     log(f"{n_blocks} land states emitted ({n_stacked} hub-stacked placeholder/small regions"
         f"{f', {n_sealed_stacked} of them downgraded by impassable provinces' if n_sealed_stacked else ''})", t0)
+    if city_dots is not None:
+        tot = [sum(v[i] for v in city_dot_stats.values()) for i in range(3)]
+        log(f"city dots (#10764): {tot[0]} city hub(s) moved onto a dot ({tot[1]} swapped with a "
+            f"farm/mine/wood), {tot[2]} state(s) keep the city off a dot held by the port or a "
+            f"worksheet slot" + "".join(f"; {stem} {m}/{sw}/{po}" for stem, (m, sw, po)
+                                       in sorted(city_dot_stats.items()) if m or po)
+            + " (per file: moved/swapped/port-held)", t0)
     if n_sealed_coast:
         log(f"{n_sealed_coast} coastal state(s) emitted without a port: every coastal province "
             f"is impassable or borders only impassable sea ({', '.join(sealed_coast_keys)}) - paint a passable coastal "
@@ -1193,6 +1286,7 @@ def main(argv: list[str] | None = None) -> int:
     log(f"economics: {n_econ_sheet} drawn state(s) carry worksheet values, {n_econ_default} drawn state(s) "
         f"and {n_econ_placeholder} placeholder(s) are on the climate model alone; subsistence: "
         + ", ".join(f"{k[len('building_subsistence_'):]} {v}" for k, v in sorted(subsistence_counts.items())), t0)
+    log(f"state traits: {len(trait_rows)} row(s), {n_traits_emitted} trait(s) emitted", t0)
     if econ_errors:
         raise SystemExit(f"{len(econ_errors)} land economics error(s) in "
                          f"{ECONOMICS_WORKSHEET_PATH.name}:\n  " + "\n  ".join(econ_errors))

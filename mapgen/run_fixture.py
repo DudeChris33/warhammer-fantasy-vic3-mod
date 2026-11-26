@@ -3385,6 +3385,110 @@ def _selfcheck_stack_hubs() -> None:
     assert "port" not in landlocked, "a landlocked state must not get a port hub"
 
 
+def _selfcheck_city_dots() -> None:
+    """Canon-city-dot preference of the auto-picked city (#10764), in isolation.
+
+    ``worldgen.statefile._prefer_city_dot`` via ``pick_hubs`` and ``stack_hubs``:
+    no dots is byte-identical; an unpreassigned city moves onto a passable dot
+    province that no preassigned slot holds and that is not the port, preferring
+    one holding no hub, then the nearest to the state centroid, then the lowest
+    colour; an auto farm/mine/wood on the chosen province takes the old city
+    province (only the first of them); everything else stays put. Also
+    ``generate_land_regions._load_city_dots`` (absent file, skipped rows, a stale
+    colour is a hard error). Deterministic.
+    """
+    import json
+    import tempfile
+    from pathlib import Path
+    from types import SimpleNamespace
+    import generate_land_regions as glr
+
+    def prov(i, x, coastal=False, impassable=False, y=0.0):
+        return ProvinceInfo(color=(i, 0, 0), centroid=(float(x), y), area=10,
+                            coastal=coastal, impassable=impassable)
+
+    P = {i: (i, 0, 0) for i in range(1, 9)}
+    inland = SimpleNamespace(key="STATE_T", kind="land", coastal=False)
+    # Seven provinces on a line, centroid x=30: city P4, farm/mine/wood = pool [0, mid, last].
+    line = [prov(i, 10 * (i - 1)) for i in range(1, 8)]
+    w = 1000
+
+    def pick(dots, pre=None, provs=line, st=inland):
+        return pick_hubs(st, provs, w, False, preassigned=pre,
+                         city_dots=None if dots is None else frozenset(P[d] for d in dots))
+
+    base = pick(None)
+    assert base == {"city": P[4], "farm": P[1], "mine": P[5], "wood": P[7]}, base
+    assert pick([]) == base, "an empty dot set must be byte-identical"
+    assert pick([4]) == base, "a dot already under the city changes nothing"
+    assert pick([4, 2]) == base, "a city already on a dot is never moved to another dot"
+    assert pick([2]) == {**base, "city": P[2]}, "an unheld dot moves the city only"
+    assert pick([1]) == {**base, "city": P[1], "farm": P[4]}, "a dot on the farm swaps city and farm"
+    assert pick([5]) == {**base, "city": P[5], "mine": P[4]}, "a dot on the mine swaps city and mine"
+    assert pick([5, 6]) == {**base, "city": P[6]}, "of two dots the unheld one wins over a nearer held one"
+    assert pick([3, 6]) == {**base, "city": P[3]}, "of two unheld dots the nearer wins"
+    assert pick([6, 2]) == {**base, "city": P[2]}, "an exact distance tie goes to the lowest colour"
+    # An impassable dot province is never a candidate (and never shifts the centroid).
+    sealed = line + [prov(8, 30, impassable=True, y=1.0)]
+    assert pick(None, provs=sealed) == base
+    assert pick([8], provs=sealed) == base, "an impassable dot province is ignored"
+    from worldgen.statefile import _prefer_city_dot
+    assert _prefer_city_dot(base, sealed, {}, frozenset({P[8]}), lambda q: 0.0) == base,         "the helper itself skips an impassable dot province"
+    # Preassigned (worksheet) slots never move and are never taken.
+    assert pick([6], pre={"city": P[2]}) == pick(None, pre={"city": P[2]}),         "a preassigned city changes nothing"
+    pre_farm = pick(None, pre={"farm": P[6]})
+    assert pick([6], pre={"farm": P[6]}) == pre_farm, "a dot on a preassigned farm changes nothing"
+    assert pre_farm == {"farm": P[6], "city": P[4], "mine": P[1], "wood": P[7]}, pre_farm
+    got = pick([6, 1], pre={"farm": P[6]})
+    assert got == {**pre_farm, "city": P[1], "mine": P[4]},         ("the preassigned farm's dot is skipped; the auto mine on the other dot swaps", got)
+    # Ports never move: a dot only under the port changes nothing.
+    coast_st = SimpleNamespace(key="STATE_C", kind="land", coastal=True)
+    coast = [prov(1, 0, coastal=True)] + [prov(i, 10 * (i - 1)) for i in range(2, 8)]
+    cbase = pick(None, provs=coast, st=coast_st)
+    assert cbase["port"] == P[1] and cbase["city"] == P[4], cbase
+    assert pick([1], provs=coast, st=coast_st) == cbase, "a dot only under the port changes nothing"
+    moved = pick([1, 3], provs=coast, st=coast_st)
+    assert moved == {**cbase, "city": P[3]}, ("the port's dot is skipped, another dot still wins", moved)
+    # stack_hubs: two provinces cycle city/farm/mine/wood = Q1/Q2/Q1/Q2.
+    two = [prov(1, 0), prov(2, 10)]
+    sbase = stack_hubs(two, coastal=False)
+    assert sbase == {"city": P[1], "farm": P[2], "mine": P[1], "wood": P[2]}, sbase
+    assert stack_hubs(two, coastal=False, city_dots=None, width=w, wrap_x=False) == sbase
+    assert stack_hubs(two, coastal=False, city_dots=frozenset(), width=w, wrap_x=False) == sbase
+    sgot = stack_hubs(two, coastal=False, city_dots=frozenset({P[2]}), width=w, wrap_x=False)
+    assert sgot == {"city": P[2], "farm": P[1], "mine": P[1], "wood": P[2]},         ("a dot on a stacked farm+wood province swaps only the farm", sgot)
+    assert stack_hubs(two, coastal=False, city_dots=frozenset({P[2]})) == sgot, "no width: colour rank"
+    assert stack_hubs(two, coastal=False, preassigned={"city": P[1]},
+                      city_dots=frozenset({P[2]})) == stack_hubs(two, coastal=False, preassigned={"city": P[1]}),         "stack: a preassigned city changes nothing"
+    scoast = [prov(1, 0, coastal=True), prov(2, 10)]
+    sc = stack_hubs(scoast, coastal=True)
+    assert sc["port"] == P[1] and sc["city"] == P[1], sc
+    assert stack_hubs(scoast, coastal=True, city_dots=frozenset({P[1]})) == sc
+    assert stack_hubs(scoast, coastal=True, city_dots=frozenset({P[2]})) == {**sc, "city": P[2], "farm": P[1]},         "stack: city leaves the port's province for a dot"
+    # Deterministic.
+    for _ in range(2):
+        assert pick([5, 6]) == {**base, "city": P[6]}
+        assert stack_hubs(two, coastal=False, city_dots=frozenset({P[2]}), width=w, wrap_x=False) == sgot
+
+    # The index loader in generate_land_regions.
+    with tempfile.TemporaryDirectory() as td:
+        idx = Path(td) / "canon_city_provinces_index.json"
+        assert glr._load_city_dots(idx, {P[1]}) is None, "an absent index applies no dots"
+        rows = [{"name": "a", "province_hex": "x010000", "impassable": False},
+                {"name": "b", "province_hex": None, "impassable": False},
+                {"name": "c", "province_hex": "x020000", "impassable": True}]
+        idx.write_text(json.dumps({"cities": rows}), encoding="utf-8")
+        assert glr._load_city_dots(idx, {P[1]}) == frozenset({P[1]}), "null and impassable rows skipped"
+        rows.append({"name": "d", "province_hex": "x030000", "impassable": False})
+        idx.write_text(json.dumps({"cities": rows}), encoding="utf-8")
+        try:
+            glr._load_city_dots(idx, {P[1]})
+        except SystemExit as e:
+            assert "stale" in str(e) and "x030000" in str(e), e
+        else:
+            raise AssertionError("a dot on a colour that is not a land province must fail closed")
+
+
 def _selfcheck_economics() -> None:
     """Per-state land economics (worldgen.land_economics, board #3678), in isolation.
 
@@ -3785,6 +3889,190 @@ def _selfcheck_economics_validator() -> None:
         header_only.write_text("state_key,anchor_x,anchor_y\n", encoding="utf-8")
         errs = vm.validate(**golden, economics_worksheet=header_only, economics_derived_dir=empty)
         assert sum("land_economics_stamp.json: missing" in e for e in errs) == 1, errs
+
+
+def _selfcheck_state_traits() -> None:
+    """Per-state traits (``worldgen.state_traits``, board #10270): the ``state_traits.json`` loader
+    and each refusal, the trait-id reader on a BOM'd synthetic ``common/state_traits/``, the identity
+    and id check, the emission (vanilla's place after ``provinces`` / ``impassable`` and before the
+    hubs, ids quoted; no traits = byte-identical to an ``Economics`` built without the field),
+    ``resolve_economics`` and ``Economics.from_dict`` carrying traits, and the validator's parse and
+    its two checks (ids defined, emitted == config)."""
+    import validate_map as vm
+    from worldgen import land_economics as le
+    from worldgen import state_traits as stt
+    from worldgen.statefile import render_land_state
+
+    fever = "state_trait_lustrian_jungle_fevers"
+    good = {"state": "STATE_A", "anchor": [10, 20], "traits": [fever, "state_trait_natural_harbors"],
+            "source": "biome_grid jungle 0.97 (#10270)", "note": "n"}
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+
+        def write(obj, name: str = "state_traits.json") -> Path:
+            p = tmp / name
+            p.write_text(obj if isinstance(obj, str) else json.dumps(obj), encoding="utf-8")
+            return p
+
+        # (a) loader round-trip: file order, tuple traits, BOM tolerated, note optional
+        p = write({"_comment": "c", "states": [good, {**good, "state": "STATE_B", "anchor": [30, 40],
+                                                      "traits": [fever], "note": ""}]})
+        rows = stt.load_state_traits(p)
+        assert list(rows) == ["STATE_A", "STATE_B"], list(rows)
+        a = rows["STATE_A"]
+        assert a.anchor == (10, 20) and a.traits == (fever, "state_trait_natural_harbors") and a.index == 0, a
+        bom = tmp / "bom.json"
+        bom.write_bytes(b"\xef\xbb\xbf" + json.dumps({"states": [{k: v for k, v in good.items() if k != "note"}]})
+                        .replace("\n", "\r\n").encode("utf-8"))
+        assert stt.load_state_traits(bom)["STATE_A"].note == ""
+        assert stt.load_state_traits(write({"states": []}, "empty.json")) == {}
+        assert stt.load_state_traits(p) == rows, "deterministic"
+
+        # (b) refusals
+        def rejects(obj, what: str) -> None:
+            try:
+                stt.load_state_traits(write(obj, "bad.json"))
+            except schema.SchemaError as exc:
+                assert "bad.json" in str(exc), exc
+                return
+            raise AssertionError(f"loader accepted {what}")
+
+        rejects("{not json", "invalid JSON")
+        rejects({"_comment": "c"}, "a missing 'states'")
+        rejects({"states": {"STATE_A": good}}, "'states' not a list")
+        rejects({"states": ["STATE_A"]}, "a row that is not an object")
+        for bad_key in ("state_a", "MOOTLAND", "", None, 7):
+            rejects({"states": [{**good, "state": bad_key}]}, f"key {bad_key!r}")
+        for bad_anchor in ([10], [10, 20, 30], [10.0, 20], ["10", 20], [True, 20], None, "10,20"):
+            rejects({"states": [{**good, "anchor": bad_anchor}]}, f"anchor {bad_anchor!r}")
+        for bad_traits in ([], None, fever, [fever, 3], [""]):
+            rejects({"states": [{**good, "traits": bad_traits}]}, f"traits {bad_traits!r}")
+        rejects({"states": [{**good, "traits": [fever, fever]}]}, "a trait twice in one row")
+        rejects({"states": [good, {**good, "anchor": [1, 2]}]}, "a state twice")
+        for bad_source in ("", "  ", None):
+            rejects({"states": [{**good, "source": bad_source}]}, f"source {bad_source!r}")
+        rejects({"states": [{k: v for k, v in good.items() if k != "source"}]}, "a missing source")
+        rejects({"states": [{**good, "note": 5}]}, "a non-string note")
+
+        # (c) trait ids from a synthetic common/state_traits/ (BOM, CRLF, comments, nested blocks)
+        tdir = tmp / "state_traits"
+        tdir.mkdir()
+        (tdir / "00_x.txt").write_bytes(
+            ("﻿state_trait_malaria = {\r\n\tmodifier = {\r\n\t\tx = 1\r\n\t}\r\n}\r\n"
+             "# state_trait_commented = {\r\n"
+             f"{fever} = {{\r\n\tdisabling_technologies = {{ \"quinine\" }}\r\n}}\r\n").encode("utf-8"))
+        (tdir / "01_y.txt").write_text("state_trait_natural_harbors = {\n}\nnot_a_trait = {\n}\n", encoding="utf-8")
+        (tdir / "skip.md").write_text("state_trait_ignored = {\n}\n", encoding="utf-8")
+        ids = stt.load_trait_ids(tdir)
+        assert ids == {"state_trait_malaria", fever, "state_trait_natural_harbors"}, ids
+
+        # (d) identity + id check (shared by the generator and the validator)
+        ident = {"STATE_A": le.StateIdentity((10, 20), False), "STATE_B": le.StateIdentity((30, 40), False),
+                 "STATE_LAND_001": le.StateIdentity((50, 60), True)}
+
+        def row(key: str, x: int, y: int, traits=(fever,)) -> "stt.TraitRow":
+            return stt.TraitRow(key, (x, y), tuple(traits), "s", "", 0)
+
+        def check(*rs, sea=frozenset()) -> list[str]:
+            return stt.check_state_traits({r.state_key: r for r in rs}, ident, sea, ids)
+
+        assert check(row("STATE_A", 10, 20), row("STATE_B", 30, 40)) == []
+        for rs, needle in (((row("STATE_A", 10, 20, (fever, "state_trait_nope")),), "not defined"),
+                           ((row("STATE_A", 11, 20),), "naming anchor"),
+                           ((row("STATE_A", 30, 40),), "naming anchor"),
+                           ((row("STATE_LAND_001", 50, 60),), "placeholder"),
+                           ((row("STATE_GONE", 10, 20),), "not a state")):
+            errs = check(*rs)
+            assert len(errs) == 1 and needle in errs[0] and "edit state_traits.json by hand" in errs[0], (needle, errs)
+        errs = check(row("STATE_SEA", 1, 1), sea={"STATE_SEA"})
+        assert len(errs) == 1 and "sea state" in errs[0], errs
+        errs = check(row("STATE_GONE", 1, 1, ("state_trait_nope",)))
+        assert len(errs) == 2, "an unknown key and an unknown id are both reported"
+
+        # (e) emission: vanilla's place, quoted, row order; nothing when empty
+        d = le.default_economics()
+        with_traits = schema.Economics(d.subsistence_building, d.arable_land, list(d.arable_resources),
+                                       dict(d.capped_resources), traits=(fever, "state_trait_natural_harbors"))
+        assert schema.Economics(d.subsistence_building, d.arable_land, list(d.arable_resources),
+                                dict(d.capped_resources)).traits == ()
+
+        def emit(e: schema.Economics, impassable: list) -> list[str]:
+            st = schema.State(
+                key="STATE_SYNTH", kind="land", macro="x",
+                geometry=schema.StateGeometry(kind="seeds", polygon=None, holes=[], seeds=[(0.0, 0.0)]),
+                coastal=True, naval_exit=None, economics=e, impassable=None)
+            hubs = {h: (1, 2, 3) for h in ("city", "farm", "mine", "wood", "port")}
+            return render_land_state(st, 400, [(1, 2, 3), (4, 5, 6)], hubs, impassable, 7).splitlines()
+
+        want = f'    traits = {{ "{fever}" "state_trait_natural_harbors" }}'
+        for imp, prev in (([], "provinces"), ([(4, 5, 6)], "impassable")):
+            plain, traited = emit(d, imp), emit(with_traits, imp)
+            i = traited.index(want)
+            assert traited[i - 1].strip().startswith(prev + " =") and traited[i + 1].strip().startswith("city ="), traited
+            assert traited[:i] + traited[i + 1:] == plain, "the traits line is the only difference"
+            assert not any("traits" in ln for ln in plain), "no traits, no line"
+
+        # (f) the per-column fallback and from_dict carry traits
+        sheet_row = le.EconomicsRow("STATE_A", (10, 20), 25, None, None, "n", "s", 2)
+        assert le.resolve_economics(sheet_row, with_traits).traits == with_traits.traits
+        assert le.resolve_economics(None, with_traits).traits == with_traits.traits
+        assert le.resolve_economics(None, d).traits == ()
+        base = {"subsistence_building": "building_subsistence_farm", "arable_land": 1,
+                "arable_resources": ["building_wheat_farm"], "capped_resources": {}}
+        assert schema.Economics.from_dict(base, "c").traits == ()
+        assert schema.Economics.from_dict({**base, "traits": [fever]}, "c").traits == (fever,)
+        for bad in (fever, [3]):
+            try:
+                schema.Economics.from_dict({**base, "traits": bad}, "c")
+            except schema.SchemaError:
+                continue
+            raise AssertionError(f"from_dict accepted traits {bad!r}")
+
+        # (g) the validator: parse, ids defined, emitted == config
+        parsed = vm._parse_block("STATE_P", "\n".join(emit(with_traits, []))[len("STATE_SYNTH = {"):], "t.txt")
+        assert parsed.traits == [fever, "state_trait_natural_harbors"], parsed.traits
+        assert vm._parse_block("STATE_P", "\n".join(emit(d, []))[len("STATE_SYNTH = {"):], "t.txt").traits == []
+
+        def pst(key: str, traits: list[str]) -> "vm.ParsedState":
+            s = vm.ParsedState(key, "t.txt")
+            s.provinces, s.traits = [(1, 1, 1)], list(traits)
+            return s
+
+        cfg = write({"states": [{**good, "traits": [fever]}]}, "cfg.json")
+        own = {"STATE_A": {"naming_anchor": [10, 20], "scope": "drawn"},
+               "STATE_B": {"naming_anchor": [30, 40], "scope": "drawn"}}
+
+        def vcheck(states, ownership=own, seas=()) -> list[str]:
+            return vm._check_state_traits(states, list(seas), set(), cfg, tdir, ownership)
+
+        assert vcheck([pst("STATE_A", [fever]), pst("STATE_B", [])]) == []
+        assert vcheck([pst("STATE_A", [fever]), pst("STATE_B", [])], ownership=None) == []
+        errs = vcheck([pst("STATE_A", []), pst("STATE_B", [])])
+        assert len(errs) == 1 and "regenerate" in errs[0] and "STATE_A" in errs[0], errs
+        errs = vcheck([pst("STATE_A", [fever]), pst("STATE_B", [fever])])
+        assert len(errs) == 1 and "STATE_B" in errs[0] and "regenerate" in errs[0], errs
+        errs = vcheck([pst("STATE_A", [fever, "state_trait_malaria"]), pst("STATE_B", [])])
+        assert len(errs) == 1 and "regenerate" in errs[0], "order and extras count"
+        errs = vcheck([pst("STATE_A", [fever]), pst("STATE_B", ["state_trait_nope"])])
+        assert any("not defined" in e for e in errs) and any("regenerate" in e for e in errs), errs
+        errs = vcheck([pst("STATE_A", [fever])], ownership={"STATE_A": {"naming_anchor": [11, 20]}})
+        assert len(errs) == 1 and "naming anchor" in errs[0], errs
+        errs = vcheck([pst("STATE_B", [])], ownership=None)
+        assert any("not a land state" in e for e in errs), errs
+        errs = vcheck([pst("STATE_A", [fever])], seas=[pst("STATE_SEA", [fever])])
+        assert len(errs) == 1 and "sea state" in errs[0], errs
+        bad_cfg = write({"states": [{**good, "source": ""}]}, "cfg.json")
+        assert len(vm._check_state_traits([pst("STATE_A", [])], [], set(), bad_cfg, tdir, own)) == 1
+        # wiring: validate() skips the check when the config is absent (and under --fixture, None)
+        golden = dict(provinces_path=EXPECTED_DIR / "provinces.png", state_regions_dir=EXPECTED_DIR / "state_regions",
+                      default_map_path=EXPECTED_DIR / "default.map", loc_dir=EXPECTED_DIR / "loc",
+                      min_province_area=4, wrap_x=map_config.WRAP_X)
+        base_errs = vm.validate(**golden)
+        assert vm.validate(**golden, state_traits_path=tmp / "absent.json", state_traits_dir=tdir) == base_errs
+        write({"states": [{**good, "state": "STATE_NOT_IN_GOLDEN"}]}, "cfg.json")
+        errs = vm.validate(**golden, state_traits_path=cfg, state_traits_dir=tdir)
+        assert len(errs) == len(base_errs) + 1 and any("STATE_NOT_IN_GOLDEN" in e for e in errs), errs
 
 
 def _selfcheck_climate_economics() -> None:
@@ -7304,8 +7592,9 @@ def _selfcheck_country_history(ownership_doc: dict) -> None:
     refused({**texts, "zzz.txt": ch.render_file("ZZZ", [ch.POLITICS_EFFECT])},
             "has a country history block but owns no state", {**tiers, "ZZZ": ("reiklander",)})
 
-    # starting laws (#9028): one activate_law per listed law, after the politics effect; UNO gets the engine
-    # default written out; a defined owner missing from the map is an error; check() reads the lines back
+    # starting laws (#9028), in the politics=None shape (UNO's, and every tag's before #6638 phase B): one
+    # activate_law per listed law, after the politics effect; UNO gets the engine default written out; a defined
+    # owner missing from the map is an error; check() reads the lines back
     law_ids = {"law_slave_trade": "lawgroup_slavery", "law_slavery_banned": "lawgroup_slavery",
                "law_isolationism": "lawgroup_trade_policy"}
     laws = {"REI": ["law_slave_trade"], "MID": ["law_slavery_banned"]}
@@ -7358,17 +7647,23 @@ def _selfcheck_country_history(ownership_doc: dict) -> None:
     assert any("differs from what the generator emits" in e for e in gerrs), "a missing fallback line is stale"
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
-        (Path(tmp) / "01.txt").write_text("law_mercantilism = {\n\tunlocking_technologies = {\n\t\tinternational_trade\n\t}\n}\n",
-                                          encoding="utf-8")
+        def gate_file(merc: str, free: str | None) -> None:
+            text = f"law_mercantilism = {{\n\tunlocking_technologies = {{\n\t\t{merc}\n\t}}\n}}\n"
+            if free is not None:
+                text += f"law_free_trade = {{\n\tunlocking_technologies = {{ {free} }}\n}}\n"
+            (Path(tmp) / "01.txt").write_text(text, encoding="utf-8")
+        gate_file("international_trade", "international_trade")
         assert ch.load_trade_gate(Path(tmp)) == ch.TRADE_GATE_TECH
-        (Path(tmp) / "01.txt").write_text("law_mercantilism = {\n\tunlocking_technologies = {\n\t\tbanking\n\t}\n}\n",
-                                          encoding="utf-8")
-        try:
-            ch.load_trade_gate(Path(tmp))
-        except so.OwnershipError as exc:
-            assert "expected" in str(exc), exc
-        else:
-            raise AssertionError("a changed law_mercantilism gate must raise")
+        # #6638 phase B: law_free_trade must unlock on the same tech, since the fallback swaps it too
+        for merc, free, frag in (("banking", "international_trade", "expected"), ("international_trade", "banking", "expected"),
+                                 ("international_trade", None, "no law_free_trade")):
+            gate_file(merc, free)
+            try:
+                ch.load_trade_gate(Path(tmp))
+            except so.OwnershipError as exc:
+                assert frag in str(exc), exc
+            else:
+                raise AssertionError(f"a changed trade-law gate must raise ({merc}, {free})")
         (Path(tmp) / "02.txt").write_text("effect_starting_technology_x_tech = {\n\t# c\n\tadd_technology_researched = a\n"
                                           "\tadd_technology_researched = b\n}\nother = { }\n", encoding="utf-8")
         assert ch.load_preset_techs(Path(tmp)) == {"effect_starting_technology_x_tech": {"a", "b"}}
@@ -7426,8 +7721,139 @@ def _selfcheck_country_history(ownership_doc: dict) -> None:
                                   "\tdynamic_country_definition = yes\n\tcountry_type = decentralized\n}\n"
                                   "UNO = {\n\tcountry_type = decentralized\n}\n") \
         == {"REI": "recognized", "XXX": None, "UNO": "decentralized"}
+    _selfcheck_country_package(ownership_doc, tiers, effects, names, ltexts, laws, budget)
     _selfcheck_taxed_goods()
     _selfcheck_country_config()
+
+
+def _selfcheck_country_package(ownership_doc: dict, tiers: dict, effects: set, names: dict, ltexts: dict,
+                               old_laws: dict, budget: dict) -> None:
+    """The full country-history package (#6638 phase B), on the golden ownership of
+    :func:`_selfcheck_country_history`: election, ruling IGs, technology, tax, every law sorted by group and the
+    institutions replace the politics effect; UNO keeps the old shape byte for byte; the navy rule; the trade
+    fallback replacing in place; the new lines round-tripping through the parser and check()."""
+    import tempfile
+
+    from worldgen import country_config as cc
+    from worldgen import country_history as ch
+    from worldgen import state_ownership as so
+
+    full_ids = {"law_slave_trade": "lawgroup_slavery", "law_slavery_banned": "lawgroup_slavery",
+                "law_isolationism": "lawgroup_trade_policy", "law_mercantilism": "lawgroup_trade_policy",
+                "law_free_trade": "lawgroup_trade_policy", "law_merchant_navy": "lawgroup_navy_model",
+                "law_monarchy": "lawgroup_governance_principles"}
+    resolved = {
+        "REI": cc.Resolved(laws={"lawgroup_trade_policy": "law_mercantilism", "lawgroup_slavery": "law_slave_trade",
+                                 "lawgroup_navy_model": "law_merchant_navy",
+                                 "lawgroup_governance_principles": "law_monarchy"},
+                           package={"ruling_igs": ["ig_landowners", "ig_devout"], "next_election": "2503.4.1",
+                                    "institutions": {"institution_schools": 1, "institution_health_system": 2,
+                                                     "institution_police": 0}}),
+        "MID": cc.Resolved(laws={"lawgroup_slavery": "law_slavery_banned", "lawgroup_trade_policy": "law_free_trade",
+                                 "lawgroup_navy_model": "law_merchant_navy",
+                                 "lawgroup_governance_principles": "law_monarchy"},
+                           package={"ruling_igs": ["ig_armed_forces"]}),
+    }
+    laws = cc.starting_laws(resolved)
+    politics = cc.starting_politics(resolved)
+    assert laws["REI"] == ["law_monarchy", "law_merchant_navy", "law_slave_trade", "law_mercantilism"], \
+        "every law of the package, sorted by law group"
+    assert politics == {"MID": (["ig_armed_forces"], [], None),
+                        "REI": (["ig_landowners", "ig_devout"],
+                                [("institution_health_system", 2), ("institution_schools", 1)], "2503.4.1")}, \
+        "IGs in data order, institutions sorted by id with level 0 dropped, election or None"
+    law_lines = [f"activate_law = law_type:{x}" for x in laws["REI"]]
+    rei_ig = "ig:ig_landowners ?= { add_ruling_interest_group = yes }"
+
+    # (a) a package block, in vanilla's order, with no politics effect
+    pp = ch.plan(ownership_doc, tiers, None, laws, None, None, budget, politics=politics)
+    assert pp.blocks[1] == ("REI", ["set_next_election_date = 2503.4.1", rei_ig,
+                                    "ig:ig_devout ?= { add_ruling_interest_group = yes }",
+                                    "effect_starting_technology_empire_tech", "set_tax_level = high",
+                                    "add_taxed_goods = g:liquor", "add_taxed_goods = g:wine", *law_lines,
+                                    "set_institution_investment_level = { institution = institution_health_system level = 2 }",
+                                    "set_institution_investment_level = { institution = institution_schools level = 1 }"]), \
+        pp.blocks[1]
+    assert pp.blocks[0][1][0] == "ig:ig_armed_forces ?= { add_ruling_interest_group = yes }", "no election, no line"
+    assert all(ch.POLITICS_EFFECT not in e for t, e in pp.blocks if t != "UNO"), "the package replaces the politics effect"
+    # (b) UNO (no package) is byte-identical to the old shape
+    assert pp.blocks[2] == ("UNO", [ch.POLITICS_EFFECT, "activate_law = law_type:law_slavery_banned"]), pp.blocks[2]
+    ptexts = ch.render(pp.blocks, names)
+    assert ptexts["uno.txt"] == ltexts["uno.txt"], "UNO's file does not move"
+    # (f) a defined, non-UNO owner with no package still raises: no laws, or laws but no politics entry
+    for bad_laws, bad_pol, frag in (({"REI": laws["REI"]}, politics, "c:MID: no starting laws"),
+                                    (laws, {"REI": politics["REI"]}, "c:MID: starting laws but no politics package")):
+        try:
+            ch.plan(ownership_doc, tiers, None, bad_laws, politics=bad_pol)
+        except so.OwnershipError as exc:
+            assert frag in str(exc), exc
+        else:
+            raise AssertionError(f"plan() must raise: {frag}")
+
+    # (c) the navy rule: coast is a wholly owned state with naval_exit_id, or the port hub province of a split one
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        (d / "99_seas.txt").write_text("STATE_ALPHA = {\n\tnaval_exit_id = 1\n}\n", encoding="utf-8")   # skipped
+        (d / "01_x.txt").write_text("\ufeffSTATE_ALPHA = {\n\tid = 1\n\tport = x0A5AC8 # not a coast without naval_exit_id\n}\n"
+                                    "STATE_GAMMA = {\n\tid = 4\n\tport = x917ce4\n\tnaval_exit_id = 3021\n}\n"
+                                    "STATE_BETA = {\n\tid = 2\n\tnaval_exit_id = 3022\n}\n", encoding="utf-8")
+        assert ch.parse_coastal_states((d / "01_x.txt").read_text(encoding="utf-8")) == {"STATE_GAMMA": "x917CE4",
+                                                                                          "STATE_BETA": ""}
+        coastal = ch.load_coastal_owners(d, ownership_doc)
+        assert coastal == {"MID", "UNO"}, "MID holds GAMMA's port hub; REI holds coast there but not the hub"
+        (d / "01_x.txt").write_text("STATE_ALPHA = {\n\tid = 1\n\tnaval_exit_id = 3020\n}\n"
+                                    "STATE_GAMMA = {\n\tid = 4\n\tport = x0A5AC8\n\tnaval_exit_id = 3021\n}\n",
+                                    encoding="utf-8")
+        assert ch.load_coastal_owners(d, ownership_doc) == {"REI"}, "a whole coastal state, or the hub of a split one"
+    np_ = ch.plan(ownership_doc, tiers, None, laws, None, None, budget, politics=politics, coastal=coastal,
+                  law_ids=full_ids)
+    assert "activate_law = law_type:law_merchant_navy" not in np_.blocks[1][1], "landlocked REI: no navy line"
+    assert np_.blocks[1][1] == [e for e in pp.blocks[1][1] if e != "activate_law = law_type:law_merchant_navy"]
+    assert "activate_law = law_type:law_merchant_navy" in np_.blocks[0][1], "coastal MID keeps its navy law"
+    assert np_.navy_omitted == ["REI"] and pp.navy_omitted == [], np_.navy_omitted
+    assert laws["REI"][1] == "law_merchant_navy", "the input mapping is not mutated"
+    try:
+        ch.plan(ownership_doc, tiers, None, laws, politics=politics, coastal=coastal)
+    except so.OwnershipError as exc:
+        assert "law_ids" in str(exc), exc
+    else:
+        raise AssertionError("plan(coastal=...) without law_ids must raise")
+
+    # (d) the trade fallback replaces in place for a package tag (one trade-group line), appends only for UNO
+    presets = {"effect_starting_technology_empire_tech": {ch.TRADE_GATE_TECH},
+               "effect_starting_technology_goblin_tech": set()}
+    gcult = {"REI": ("reiklander",), "MID": ("goblin",), "UNO": ("goblin",)}
+    gp = ch.plan(ownership_doc, gcult, None, laws, presets, ch.TRADE_GATE_TECH, politics=politics)
+    mid = [e for e in gp.blocks[0][1] if e.startswith(ch.ACTIVATE_LAW)]
+    assert mid == ["activate_law = law_type:law_monarchy", "activate_law = law_type:law_merchant_navy",
+                   "activate_law = law_type:law_slavery_banned", "activate_law = law_type:law_isolationism"], mid
+    assert sum(full_ids[e[len(ch.ACTIVATE_LAW):]] == "lawgroup_trade_policy" for e in mid) == 1, "one trade-group line"
+    assert "activate_law = law_type:law_mercantilism" in gp.blocks[1][1], "a tag with the gate tech keeps its trade law"
+    assert gp.trade_swaps == [("MID", "law_free_trade")], gp.trade_swaps
+    assert laws["MID"][-1] == "law_free_trade", "the input mapping is not mutated"
+    assert gp.blocks[2][1][-1] == "activate_law = law_type:law_isolationism", "UNO keeps the appended fallback"
+
+    # (e) the new lines round-trip; check() is clean; a dropped IG line or a malformed block is stale
+    crlf = {n: "\ufeff" + t.replace("\n", "\r\n") for n, t in ch.render(np_.blocks, names).items()}
+    assert [b for f in sorted(crlf) for b in ch.parse_history_text(crlf[f])] == np_.blocks, "package lines round-trip"
+    loose = crlf["rei - reikland.txt"].replace(rei_ig, "ig:ig_landowners ?= {\r\n\t\t\tadd_ruling_interest_group = yes\r\n\t\t}")
+    assert ch.parse_history_text(loose) == [np_.blocks[1]], "the parser folds whitespace inside a block"
+
+    def errs(texts_: dict) -> list[str]:
+        return ch.check(texts_, ownership_doc, tiers, effects, names, None, None, laws, full_ids, None, None, budget,
+                        politics=politics, coastal=coastal)[0]
+    assert errs(crlf) == [], errs(crlf)
+    stale = "differs from what the generator emits"
+    for broken in (crlf["rei - reikland.txt"].replace(rei_ig + "\r\n", ""),
+                   crlf["rei - reikland.txt"].replace("add_ruling_interest_group = yes", "add_ruling_interest_group = no"),
+                   crlf["rei - reikland.txt"].replace("level = 2", "level = 3"),
+                   crlf["rei - reikland.txt"].replace("2503.4.1", "2504.4.1")):
+        assert any(stale in e for e in errs({**crlf, "rei - reikland.txt": broken})), "a changed package line is stale"
+    assert any(stale in e for e in errs(ltexts)), "the old politics-effect files are stale under the package"
+    assert any("not a scripted effect" in e for e in
+               errs({**crlf, "rei - reikland.txt": crlf["rei - reikland.txt"].replace(rei_ig, "add_ruling_interest_group = yes")})), \
+        "a bare add_ruling_interest_group outside an ig: block is not a scripted effect"
+    assert old_laws == {"REI": ["law_slave_trade"], "MID": ["law_slavery_banned"]}
 
 
 def _selfcheck_taxed_goods() -> None:
@@ -7495,11 +7921,12 @@ def _selfcheck_country_config() -> None:
         assert {t: cc.slavery_law(r, t) for t in sorted(r)} == {
             "AAA": "law_slavery_banned", "BBB": "law_debt_slavery", "CCC": "law_slave_trade", "DDD": "law_slavery_banned"}, r
         assert ph.load_slavery(d) == {t: cc.slavery_law(r, t) for t in r}, "pop gate and emitter share one resolver"
-        assert cc.starting_laws(r)["BBB"] == ["law_debt_slavery"]
+        assert cc.starting_laws(r)["BBB"] == ["law_debt_slavery", "law_t"], "#6638 phase B: every group, sorted by group"
+        assert cc.starting_politics(r)["BBB"] == ([], [], None), "no IGs, institutions or election in the data"
         # #9035: a tag whose data says law_isolationism emits it (closed market is policy, whatever it knows)
         (d / "03_c.json").write_text(json.dumps({"baseline": {"laws": {"lawgroup_trade_policy": "law_isolationism"}},
                                                   "tags": {"EEE": {}}}), encoding="utf-8")
-        assert cc.starting_laws(cc.load_resolved(d))["EEE"] == ["law_slavery_banned", "law_isolationism"]
+        assert cc.starting_laws(cc.load_resolved(d))["EEE"] == ["law_isolationism"], "no slavery group, no line"
         # #10182: native_conscription is a direct field (a tag value replaces the profile's), and a colonization law
         # other than law_no_colonial_affairs is emitted after the others
         (d / "04_d.json").write_text(json.dumps({"baseline": {"laws": {"lawgroup_colonization": "law_no_colonial_affairs"},
@@ -7510,8 +7937,8 @@ def _selfcheck_country_config() -> None:
         r4 = cc.load_resolved(d)
         assert cc.starting_conscription(r4) == {"FFF": 10, "GGG": 3, "HHH": 10}, cc.starting_conscription(r4)
         assert "native_conscription" not in r4["EEE"].package and "EEE" not in cc.starting_conscription(r4)
-        assert cc.starting_laws(r4)["FFF"] == ["law_slavery_banned"], "the default colonization law is not emitted"
-        assert cc.starting_laws(r4)["HHH"] == ["law_slavery_banned", "law_frontier_colonization"]
+        assert cc.starting_laws(r4)["FFF"] == ["law_no_colonial_affairs"], "#6638 phase B: the default is emitted too"
+        assert cc.starting_laws(r4)["HHH"] == ["law_frontier_colonization"]
         # a shared profile is a full package: it skips the region baseline (law_a) and reads the same in any region
         assert [r[t].laws["lawgroup_taxation"] for t in ("AAA", "BBB", "CCC")] == ["law_a", "law_t", "law_t"], r
         assert cc.slavery_law(r, "ZZZ") == cc.SLAVERY_BANNED
@@ -7607,9 +8034,9 @@ def check_country_history() -> int:
 
 
 def _selfcheck_pop_history() -> None:
-    """Starting pops (#6375): golden output, determinism, exact sums, a split state, a skipped owner and
-    culture, a religion override, a dropped sub-minimum pop, and the hard-error refusals, on
-    ``mapgen/fixtures/pop_history/``."""
+    """Starting pops (#6375): golden output, determinism, exact sums, a split state (the co-owner culture
+    rule, #12075), a skipped owner and culture, a religion override, a dropped sub-minimum pop, and the
+    hard-error refusals, on ``mapgen/fixtures/pop_history/``."""
     import generate_pop_history
 
     generate_pop_history.run_fixture_check(TOOLS_DIR / "fixtures" / "pop_history")
@@ -7623,6 +8050,16 @@ def _selfcheck_building_history() -> None:
     import generate_building_history
 
     generate_building_history.run_fixture_check(TOOLS_DIR / "fixtures" / "building_history")
+
+
+def _selfcheck_military_history() -> None:
+    """Starting armies and fleets (#12074): golden output, determinism, who is armed (UNO and decentralized tags
+    are not), sizes by pops x weight at exact totals, the unit-type tech gate (an unresolved tag fields irregulars
+    only), the small-region merge, the port rule for fleets, the hard errors and the text re-check catching
+    hand-broken output, on ``mapgen/fixtures/military_history/``."""
+    import generate_military_history
+
+    generate_military_history.run_fixture_check(TOOLS_DIR / "fixtures" / "military_history")
 
 
 def _selfcheck_smooth_cr_borders() -> None:
@@ -7669,15 +8106,22 @@ def run_check() -> int:
           "keep edits, add absent keys, unique-anchor rekey, null anchors) self-check passed.")
     _selfcheck_country_history(ownership_doc)
     print("country_history: culture -> starting-technology blocks (UNO from the unowned/placeholder tokens, "
-          "held-back tags, unmapped culture, CRLF compare, hand-broken history refusals) self-check passed.")
+          "held-back tags, unmapped culture, CRLF compare, hand-broken history refusals) and the full package "
+          "(#6638 phase B: election, ruling IGs, laws sorted by group, institutions, UNO unchanged, navy rule, "
+          "trade fallback in place) self-check passed.")
     _selfcheck_pop_history()
-    print("pop_history: pops/population emission (split state, skipped owner + culture, religion override, "
+    print("pop_history: pops/population emission (split state and its co-owner culture rule: fallback, add-row "
+          "base, UNO co-owner; skipped owner + culture, religion override, religion splits, "
           "exact-sum rounding, dropped small pop, UNO's fixed unclaimed pop, created pair without pops, "
           "hard errors) self-check passed.")
     _selfcheck_building_history()
     print("building_history: tech-gated building emission (railway without the tech refused, locked method "
           "never chosen, unresolved tech set -> tech-free only, resource/anchor/id/job-cap errors, "
           "independent verifier on hand-broken output and changed country history, port coverage of cut-off pieces) self-check passed.")
+    _selfcheck_military_history()
+    print("military_history: starting armies and fleets (exact world totals by pops x weight, tech-gated unit "
+          "types, small regions merged into the main one, fleets only at an owned port hub, hard errors, text "
+          "re-check on hand-broken output) self-check passed.")
     _selfcheck_smooth_cr_borders()
     print("smooth_cr_borders: deterministic label-field smoothing keeps states, coast ends and the seal "
           "self-check passed.")
@@ -7769,6 +8213,10 @@ def run_check() -> int:
     _selfcheck_stack_hubs()
     print("statefile: hub-stacking fallback (single/few-province stacking, cycling, port "
           "preference) self-check passed.")
+    _selfcheck_city_dots()
+    print("statefile: canon city dots (#10764: no-dot byte identity, unheld move, farm/mine swap, "
+          "port and preassigned slots frozen, unheld-then-nearest-then-colour rank, impassable "
+          "ignored, stacked farm+wood swaps only the farm, index loader fails closed) self-check passed.")
     _selfcheck_economics()
     print("land_economics: worksheet loader (full/partial/empty rows, permuted header, BOM/CRLF, "
           "refuse unknown column/dup/negative/non-integer/lowercase key/missing identity/comma ids, "
@@ -7781,6 +8229,12 @@ def run_check() -> int:
           "field, <10 warning (non-blocking), worksheet disagreement/anchor/dead-row/placeholder-row "
           "errors + block parser + farmland stamp (CRLF worksheet matches, each hash stale, stamp "
           "missing, skipped without a worksheet) self-check passed.")
+    _selfcheck_state_traits()
+    print("state_traits (#10270): loader and its refusals (JSON, key, anchor, traits, duplicates, source), "
+          "trait ids from a BOM'd common/state_traits/, identity + id check (anchor, placeholder, sea, unknown "
+          "key/id), emission after provinces/impassable and before the hubs (none = byte-identical), "
+          "resolve_economics + from_dict carry traits, validator parse + ids defined + emitted == config "
+          "self-check passed.")
     _selfcheck_climate_economics()
     print("climate_economics (#3677): class vocabulary and table 4.0/4.4 guards, canvas rows of the 60 and "
           "45 degree edges, BIOME_CLASS rows, rules R1-R5 on/off (no tropical override of island), "

@@ -1,0 +1,14 @@
+STATE_ALPHA = {
+    id = 1
+    provinces = { x000001 x000002 }
+    port = x000001
+}
+STATE_BETA = {
+    id = 2
+    provinces = { x000003 }
+}
+STATE_DELTA = {
+    id = 3
+    provinces = { x000006 x000007 }
+    port = x000006
+}

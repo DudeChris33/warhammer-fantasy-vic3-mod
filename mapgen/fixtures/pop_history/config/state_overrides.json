@@ -65,11 +65,11 @@
    "tags": [
     "REI"
    ],
-   "culture": "middenlander",
-   "religion": "cult_of_sigmar",
+   "culture": "reiklander",
+   "religion": "cult_of_ulric",
    "share": 25,
    "source": "fixture",
-   "why": "homeland path: REI's middenlanders in STATE_GAMMA"
+   "why": "homeland path: REI's reiklanders in STATE_GAMMA (and the replace row's in STATE_ALPHA)"
   },
   {
    "tags": [

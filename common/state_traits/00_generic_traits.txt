@@ -45,7 +45,7 @@ state_trait_good_soils = {
 # Lustrian jungle fevers (#10185): Old World colonists sicken and die in Lustria's jungles (Lexicanum: Lustria; WFRP Lustria).
 # Modelled on state_trait_malaria above (vanilla 00_generic_traits.txt): same icon, same disabling tech (quinine) and the same
 # colony-growth and mortality modifiers at malaria's magnitudes - the brake Chris asked for on Lustrian colonies (2026-11-06).
-# Not assigned to any state yet: mapgen has no input that emits `traits` into map_data/state_regions.
+# Assigned per state by mapgen/config/state_traits.json, which generate_land_regions.py emits into map_data/state_regions (#10270).
 state_trait_lustrian_jungle_fevers = {
 	icon = "gfx/interface/icons/state_trait_icons/malaria.dds"
 

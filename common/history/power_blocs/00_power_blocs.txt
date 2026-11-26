@@ -56,8 +56,8 @@
 	}
 
 	# Temple-Cities of Lustria: Hexoatl and the other living temple-cities serve the Great Plan of the Slann (Lexicanum: Great Plan, Hexoatl).
-	# Members, not subjects. identity_religious needs law_state_religion or law_freedom_of_conscience; effect_starting_politics_traditional
-	# (common/scripted_effects/00_political_setup.txt) activates law_state_religion for every tag, so HEX qualifies. Ruined cities and the
+	# Members, not subjects. identity_religious needs law_state_religion or law_freedom_of_conscience; HEX's starting laws
+	# (mapgen/config/country_history, emitted since #6638 phase B) include law_state_religion, so HEX qualifies. Ruined cities and the
 	# decentralized LZA-LZE holdings are left out. No leader-rank requirement is stated in docs/effects.log for create_power_bloc (HEX is a recognized kingdom,
 	# the members unrecognized principalities) - confirm in the in-game load (#10185).
 	c:HEX ?= {

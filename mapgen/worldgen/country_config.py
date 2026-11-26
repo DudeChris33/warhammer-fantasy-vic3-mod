@@ -2,9 +2,11 @@
 
 One merge (a shared profile from ``profiles.json`` or the region baseline, then the tag, per law group) serves every
 consumer, so they cannot disagree: the slave-pop gate (``pop_history.load_slavery``)
-and the law lines ``generate_country_history`` emits
-(``country_history.plan(laws=...)``). Neutral on purpose: the pop generator must not import the
-country emitter.
+and the package ``generate_country_history`` emits (#6638 phase B): every law group
+(``starting_laws``, ``country_history.plan(laws=...)``), the ruling IGs, institutions and next election
+(``starting_politics``, ``plan(politics=...)``), the tax lines (``starting_budget``) and the native
+conscription of a decentralized tag (``starting_conscription``). Neutral on purpose: the pop generator must
+not import the country emitter.
 
 Pure and deterministic: files are read in sorted order, no clock, no randomness.
 """
@@ -17,12 +19,6 @@ from pathlib import Path
 
 SLAVERY_BANNED = "law_slavery_banned"
 SLAVERY_GROUP = "lawgroup_slavery"
-GOVERNANCE_GROUP = "lawgroup_governance_principles"
-CHIEFDOM = "law_chiefdom"
-TRADE_GROUP = "lawgroup_trade_policy"
-ISOLATIONISM = "law_isolationism"
-COLONIZATION_GROUP = "lawgroup_colonization"
-NO_COLONIAL_AFFAIRS = "law_no_colonial_affairs"
 
 
 PROFILES_FILE = "profiles.json"
@@ -116,21 +112,19 @@ def starting_conscription(resolved: dict[str, Resolved]) -> dict[str, int]:
 
 
 def starting_laws(resolved: dict[str, Resolved]) -> dict[str, list[str]]:
-    """``{tag: [law id, ...]}`` the generator activates after the politics effect: the slavery law
-    (#9028) and, for a tag whose governance principle resolves to ``law_chiefdom``, that law (#9037;
-    the rest of the governance group waits for #6638) and, for a tag whose trade policy resolves to
-    ``law_isolationism``, that law (#9035: closed markets come from the data, not from missing tech) and, for a
-    tag whose colonization law is not ``law_no_colonial_affairs``, that law (#10182: a colony must be able to
-    colonize, and the group's default blocks it)."""
-    out: dict[str, list[str]] = {}
+    """``{tag: [law id, ...]}``: every law of the tag's resolved package, sorted by law group (#6638 phase B), so the
+    order does not depend on how the baseline, profile and tag merged. The generator activates them all in place of
+    ``effect_starting_politics_traditional``; the data covers all 24 groups (the validator's cardinality rule)."""
+    return {tag: [law for _, law in sorted(resolved[tag].laws.items())] for tag in sorted(resolved)}
+
+
+def starting_politics(resolved: dict[str, Resolved]) -> dict[str, tuple[list[str], list[tuple[str, int]], str | None]]:
+    """``{tag: (ruling IGs in file order, [(institution, level)] sorted by id with levels above 0 only, next election
+    date or None)}`` from the resolved packages (#6638 phase B). The IG order is the data's: the generator relies on
+    no meaning of the first ruling IG."""
+    out: dict[str, tuple[list[str], list[tuple[str, int]], str | None]] = {}
     for tag in sorted(resolved):
-        laws = [slavery_law(resolved, tag)]
-        if resolved[tag].laws.get(GOVERNANCE_GROUP) == CHIEFDOM:
-            laws.append(CHIEFDOM)
-        if resolved[tag].laws.get(TRADE_GROUP) == ISOLATIONISM:
-            laws.append(ISOLATIONISM)
-        colonial = resolved[tag].laws.get(COLONIZATION_GROUP)
-        if colonial not in (None, NO_COLONIAL_AFFAIRS):
-            laws.append(colonial)
-        out[tag] = laws
+        pkg = resolved[tag].package
+        inst = [(i, int(lvl)) for i, lvl in sorted(pkg.get("institutions", {}).items()) if int(lvl) > 0]
+        out[tag] = (list(pkg.get("ruling_igs", [])), inst, pkg.get("next_election"))
     return out

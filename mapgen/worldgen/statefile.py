@@ -6,7 +6,9 @@ Clausewitz text, in the vanilla / Exether format (verified against
 full-scale generator; P1 exercises them on the fixture.
 
 Hub auto-pick is deliberately simple and deterministic; hubs are one-line manual
-refinements later. Impassable provinces are never picked as hubs.
+refinements later. Impassable provinces are never picked as hubs. An auto-picked
+city prefers a province holding one of Chris's canon city dots (#10764,
+:func:`_prefer_city_dot`); ports and preassigned slots never move for it.
 """
 
 from __future__ import annotations
@@ -66,6 +68,7 @@ def pick_hubs(
     width: int,
     wrap_x: bool = True,
     preassigned: dict[str, Color] | None = None,
+    city_dots: frozenset[Color] | None = None,
 ) -> dict[str, Color]:
     """Auto-pick ``city``/``farm``/``mine``/``wood`` (+ ``port`` if coastal).
 
@@ -83,6 +86,11 @@ def pick_hubs(
     pool before the remaining slots are auto-picked, so a listed settlement always
     wins its slot and is never re-picked for another. ``preassigned=None`` is
     byte-identical to the original auto-pick.
+
+    ``city_dots`` (the province colours holding a canon city dot, #10764) then
+    moves an auto-picked city onto a dot province, ranked by distance to the
+    centroid of the state's passable provinces (:func:`_prefer_city_dot`).
+    ``city_dots=None`` is byte-identical to the pick without it.
     """
     pre = preassigned or {}
     candidates = sorted(
@@ -151,11 +159,18 @@ def pick_hubs(
             idx = [len(pool) // 2]
         for name, i in zip(remaining, idx):
             hubs[name] = pool[i].color
+    if city_dots:
+        centre = _state_centroid(candidates, width, wrap_x)
+        hubs = _prefer_city_dot(
+            hubs, candidates, pre, city_dots,
+            lambda p: _wrap_dist2(p.centroid, centre, width, wrap_x))
     return hubs
 
 
 def stack_hubs(provinces: list[ProvinceInfo], coastal: bool,
-               preassigned: dict[str, Color] | None = None) -> dict[str, Color]:
+               preassigned: dict[str, Color] | None = None,
+               city_dots: frozenset[Color] | None = None,
+               width: int | None = None, wrap_x: bool = True) -> dict[str, Color]:
     """Fallback hub placement for a state with fewer passable provinces than
     :func:`pick_hubs` needs (board #2930: every single-province placeholder
     state, and any small drawn region).
@@ -173,6 +188,11 @@ def stack_hubs(provinces: list[ProvinceInfo], coastal: bool,
     ``preassigned`` (a ``{hub: Color}`` map, #3665) fixes those slots to the
     listed settlement's province; the remaining slots cycle over the pool as
     before. ``preassigned=None`` is byte-identical to the original stacking.
+
+    ``city_dots`` (#10764) moves an unpreassigned city onto a canon city dot's
+    province as in :func:`pick_hubs`, ranked by distance to the state centroid
+    when ``width`` is given, else by colour alone. ``city_dots=None`` is
+    byte-identical to the stacking without it.
     """
     if not provinces:
         raise HubError("cannot stack hubs onto an empty province list")
@@ -193,7 +213,48 @@ def stack_hubs(provinces: list[ProvinceInfo], coastal: bool,
     remaining = [n for n in ("city", "farm", "mine", "wood") if n not in hubs]
     for i, name in enumerate(remaining):
         hubs[name] = ordered[i % k].color
+    if city_dots:
+        passable = [p for p in provinces if not p.impassable]
+        if width is not None and passable:
+            centre = _state_centroid(passable, width, wrap_x)
+            rank = lambda p: _wrap_dist2(p.centroid, centre, width, wrap_x)  # noqa: E731
+        else:
+            rank = lambda p: 0.0  # noqa: E731
+        hubs = _prefer_city_dot(hubs, provinces, pre, city_dots, rank)
     return hubs
+
+
+def _prefer_city_dot(hubs: dict[str, Color], provinces: list[ProvinceInfo],
+                     pre: dict[str, Color], city_dots: frozenset[Color] | None,
+                     rank) -> dict[str, Color]:
+    """Move an auto-picked city onto a canon city dot's province (#10764).
+
+    Returns ``hubs`` unchanged when the city is preassigned, already sits on a
+    dot, or no candidate exists. A candidate is a passable dot province that no
+    preassigned slot holds and that is not the port (ports never move, and the
+    city never stacks onto one). The best candidate holds no hub, then is
+    nearest by ``rank`` (a ``ProvinceInfo -> float`` key), then has the lowest
+    colour. If it held an auto-picked slot, the first of ``farm``, ``mine``,
+    ``wood`` that holds it takes the old city province; nothing else changes.
+    """
+    if not city_dots or "city" in pre or hubs["city"] in city_dots:
+        return hubs
+    held_pre = set(pre.values())
+    port = hubs.get("port")
+    cands = [p for p in provinces
+             if not p.impassable and p.color in city_dots
+             and p.color not in held_pre and p.color != port]
+    if not cands:
+        return hubs
+    held = set(hubs.values())
+    best = min(cands, key=lambda p: (p.color in held, rank(p), p.color))
+    new = dict(hubs)
+    for slot in ("farm", "mine", "wood"):
+        if slot not in pre and hubs.get(slot) == best.color:
+            new[slot] = hubs["city"]
+            break
+    new["city"] = best.color
+    return new
 
 
 def _state_centroid(provinces: list[ProvinceInfo], width: int, wrap_x: bool) -> Point:
@@ -237,6 +298,10 @@ def render_land_state(
     lines.append(f"{INDENT}provinces = {_hex_list(province_colors)}")
     if impassable_colors:
         lines.append(f"{INDENT}impassable = {_hex_list(impassable_colors)}")
+    if econ.traits:
+        # vanilla's place: after provinces/impassable, before the hubs (00_west_europe.txt) (#10270)
+        traits = " ".join(f'"{t}"' for t in econ.traits)
+        lines.append(f"{INDENT}traits = {{ {traits} }}")
     for hub in ("city", "farm", "mine", "wood"):
         lines.append(f"{INDENT}{hub} = {color_to_hex(hubs[hub])}")
     if state.coastal:

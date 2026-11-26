@@ -214,7 +214,8 @@ def load_economics_worksheet(path: Path) -> EconomicsWorksheet:
 
 def resolve_economics(row: EconomicsRow | None, default: schema.Economics) -> schema.Economics:
     """Per-column fallback: a ``None`` cell (or no row) takes ``default``'s value.
-    ``capped_resources`` always comes from ``default`` (#3688 replaces that line)."""
+    ``capped_resources``, ``resources`` and ``traits`` always come from ``default`` (#3688
+    replaces the first line; the traits are ``state_traits.json``'s, set by the caller, #10270)."""
     if row is None:
         row = EconomicsRow("", (0, 0), None, None, None, "", "", 0)
     return schema.Economics(
@@ -224,6 +225,7 @@ def resolve_economics(row: EconomicsRow | None, default: schema.Economics) -> sc
                               else row.arable_resources),
         capped_resources=dict(default.capped_resources),
         resources=default.resources,
+        traits=default.traits,
     )
 
 

@@ -25,7 +25,9 @@ starting tech and laws allow it, and every failure goes *closed*:
 * A tag's techs and laws come ONLY from what the files in ``common/history/countries/``
   runs for it: ``add_technology_researched`` lines and nested scripted effects
   (``common/scripted_effects``), ``activate_law`` (last law of a group wins) and
-  ``if``/``else`` on ``is_country_type``. Any construct it cannot evaluate, a missing tag
+  ``if``/``else`` on ``is_country_type``. The lines that gate nothing are skipped: tax and taxed goods,
+  ``add_modifier`` and the package's ruling IGs (``ig:<ig> ?= { ... }``), institution levels and next
+  election (#6638 phase B). Any other construct it cannot evaluate, a missing tag
   block or a duplicated block makes the tag **unresolved**: it then has no techs and no
   laws (so only tech-free buildings and law-free methods can be placed).
 * A building needs **every** tech in its ``unlocking_technologies``, and is skipped
@@ -320,8 +322,11 @@ def _run_effects(items, ctype, techs: set, laws: dict, defs, law_groups, stack: 
         prev, last_if = last_if, None
         if k == "add_technology_researched" and isinstance(v, str):
             techs.add(v)
-        elif k == "add_era_researched" or k in ("set_tax_level", "add_taxed_goods", "add_modifier"):
-            pass   # no effect on the techs or laws a building is gated on (add_modifier: effect_native_conscription_N)
+        elif (k == "add_era_researched" or k in ("set_tax_level", "add_taxed_goods", "add_modifier",
+                                                 "set_institution_investment_level", "set_next_election_date")
+              or (k or "").startswith("ig:")):
+            pass   # no effect on the techs or laws a building is gated on (add_modifier: effect_native_conscription_N;
+            # ig:/institutions/election: the country-history package, #6638 phase B)
         elif k == "activate_law" and isinstance(v, str) and v.startswith("law_type:"):
             law = v[len("law_type:"):]
             laws[law_groups.get(law, law)] = law

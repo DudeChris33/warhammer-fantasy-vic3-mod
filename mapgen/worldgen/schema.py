@@ -1581,8 +1581,10 @@ class Economics:
     """Per-state economics. ``subsistence_building``, ``arable_land`` and
     ``arable_resources`` come per state from the hand-authored worksheet through
     ``worldgen.land_economics`` (#3678), falling back per column to its defaults;
-    ``capped_resources`` remains the placeholder constant pending #3688, which adds
-    ``resources``/``traits`` fields here. Validated as present-and-parse-valid,
+    ``capped_resources`` remains the placeholder constant pending #3688.
+    ``traits`` are the state's ``state_trait_*`` ids in emission order, from the
+    hand-authored ``mapgen/config/state_traits.json`` (``worldgen.state_traits``,
+    #10270); empty emits no ``traits`` line. Validated as present-and-parse-valid,
     not balanced."""
 
     subsistence_building: str
@@ -1591,6 +1593,8 @@ class Economics:
     capped_resources: dict[str, int]
     #: ``resource = { ... }`` blocks as ``(type, depleted_type or "", discovered, undiscovered)``
     resources: tuple[tuple[str, str, int, int], ...] = ()
+    #: ``traits = { ... }`` ids, in order (#10270); last field so positional constructors stay valid
+    traits: tuple[str, ...] = ()
 
     @classmethod
     def from_dict(cls, d: dict, ctx: str) -> "Economics":
@@ -1611,7 +1615,11 @@ class Economics:
             if n < 0:
                 raise SchemaError(f"{ctx}.capped_resources.{k}: must be >= 0")
             capped[k] = n
-        return cls(subsistence, arable_land, arable_resources, capped)
+        traits_raw = d.get("traits", [])
+        if not isinstance(traits_raw, list):
+            raise SchemaError(f"{ctx}.traits: expected a list")
+        traits = tuple(_as_str(x, f"{ctx}.traits[{i}]") for i, x in enumerate(traits_raw))
+        return cls(subsistence, arable_land, arable_resources, capped, traits=traits)
 
 
 @dataclass(frozen=True)

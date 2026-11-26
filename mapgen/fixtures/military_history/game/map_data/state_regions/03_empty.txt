@@ -1,0 +1,9 @@
+STATE_ZETA = {
+    id = 6
+    provinces = { x000009 }
+    port = x000009
+}
+STATE_ETA = {
+    id = 7
+    provinces = { x00000A }
+}

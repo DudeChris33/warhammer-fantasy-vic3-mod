@@ -1,0 +1,41 @@
+POPS = {
+	s:STATE_ALPHA = {
+		region_state:BBB = {
+			create_pop = { culture = test size = 60000 }
+		}
+	}
+	s:STATE_BETA = {
+		region_state:AAA = {
+			create_pop = { culture = test size = 80000 }
+		}
+	}
+	s:STATE_DELTA = {
+		region_state:AAA = {
+			create_pop = { culture = test size = 150000 }
+			create_pop = { culture = test size = 50000 }
+		}
+	}
+	s:STATE_GAMMA = {
+		region_state:CCC = {
+			create_pop = { culture = test size = 220000 }
+		}
+		region_state:BBB = {
+			create_pop = { culture = test size = 50000 }
+		}
+	}
+	s:STATE_EPSILON = {
+		region_state:AAA = {
+			create_pop = { culture = test size = 20000 }
+		}
+	}
+	s:STATE_ZETA = {
+		region_state:DDD = {
+			create_pop = { culture = test size = 90000 }
+		}
+	}
+	s:STATE_ETA = {
+		region_state:UNO = {
+			create_pop = { culture = test size = 1000 }
+		}
+	}
+}
