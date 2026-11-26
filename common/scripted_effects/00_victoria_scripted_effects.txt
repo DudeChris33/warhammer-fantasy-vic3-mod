@@ -1,0 +1,32 @@
+﻿# Restored vanilla scripted effects, under vanilla's filename (#11809). common/scripted_effects/
+# stays in replace_paths (Chris, 2026-11-26), so only the entries live call sites need are here.
+
+# CLEAN PORT (#11809). vanilla: 00_victoria_scripted_effects.txt:3220
+# Called from events/law_events/single_party_state_laws.txt, which loads again under #11809
+# but stays unwired until the 1.15.2 single-party-state port. Its amendment_<party>_party_dominance
+# amendments ship in common/amendments/00_amendments_enactment_04.txt (#11808).
+set_sps_dominant_party_effect = {
+	scope:sps_$PARTY$_party = {
+		save_scope_as = sps_dominant_party
+	}
+	custom_tooltip = sps_dominant_party_tt
+	set_variable = {
+		name = sps_dominant_party_ig_var
+		value = scope:sps_$PARTY$_ig
+	}
+	currently_enacting_law = {
+		add_amendment = {
+			type = amendment_$PARTY$_party_dominance
+			sponsor = scope:sps_$PARTY$_ig
+			cooldown = 120
+		}
+	}
+	every_interest_group = {
+		limit = {
+			NOT = {
+				this.party ?= scope:sps_dominant_party
+			}
+		}
+		improve_stance = -1
+	}
+}
