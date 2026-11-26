@@ -46,10 +46,12 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import sys
 import time
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 
@@ -220,11 +222,90 @@ def region_names_from_worksheet(reg: np.ndarray, path: Path) -> dict[int, set[st
     return out
 
 
+def merge_groups(lab_reg: np.ndarray, lines: list, n_reg: int
+                 ) -> tuple[list[tuple[int, int]], np.ndarray, list[list[int]], list]:
+    """Resolve ``state_merges`` line ends (``land_provinces.state_merge_lines``) against
+    the region raster ``lab_reg`` and union them: ``(pairs, remap, groups, missed)``.
+    ``remap``/``groups`` are ``land_provinces.state_merge_groups(n_reg, pairs)``;
+    ``missed`` lists the lines with an end farther than ``STATE_MERGE_END_RADIUS`` from
+    any region (the caller stops on it). Run on the pre-cut ``reg`` for the hub slot
+    contest and on the finished cut, which stays the authority (#11763)."""
+    rad = land_provinces.STATE_MERGE_END_RADIUS
+    pairs, missed = [], []
+    for a, b in lines:
+        ra = land_provinces.resolve_anchor(lab_reg, a[0], a[1], rad)[0]
+        rb = land_provinces.resolve_anchor(lab_reg, b[0], b[1], rad)[0]
+        if ra <= 0 or rb <= 0:
+            missed.append((a, b))
+        elif ra != rb:
+            pairs.append((ra, rb))
+    remap, groups = land_provinces.state_merge_groups(n_reg, pairs)
+    return pairs, remap, groups, missed
+
+
+def check_merge_groups_agree(pre: list, post: list) -> None:
+    """Raise ``ValueError`` when the merge groups resolved before the cut (which the
+    hub slot contest used) differ from those resolved on the finished cut (#11763)."""
+    a = sorted(tuple(sorted(int(i) for i in g)) for g in pre)
+    b = sorted(tuple(sorted(int(i) for i in g)) for g in post)
+    if a != b:
+        diff = sorted(set(a) ^ set(b))
+        raise ValueError(
+            f"a merge line end resolves to a different region after the cut; move the end "
+            f"off the border (groups differing before/after the cut: {diff[:6]})")
+
+
+#: Why a worksheet row is not placed (#11763): ``slot_held`` — another row of the
+#: same kind won the final state's slot; ``host_lost`` — a stacked winner whose
+#: host lost and whose promoted replacement host failed ``min_sep``; ``min_sep`` —
+#: a stacked winner promoted to a seed would sit within ``MIN_ANCHOR_SEP`` of
+#: another seed of its region.
+UNPLACED_REASONS = ("slot_held", "host_lost", "min_sep")
+
+
+class UnplacedHub(NamedTuple):
+    """One worksheet row that is not placed (#11763): the row, its pre-merge region,
+    the final (post-``state_merges``) region whose slot it competed for, the reason
+    (one of :data:`UNPLACED_REASONS`) and the row that decided it (``None`` never
+    occurs today, but a reader must tolerate it)."""
+
+    row: object
+    region: int
+    final: int
+    reason: str
+    held_by: object | None
+
+
+def hub_slot_rank(row, order: int, member_area: int, on_city_dot: bool,
+                  native: bool) -> tuple:
+    """The slot-contest key (#11763), lowest wins. A total order (authored order
+    last), so the contest is deterministic: seeded before stacked; for a city, an
+    anchor on a canon city dot (#10764); a cited source before ``invented``; the
+    larger member region; native (the row's ``state`` label names the region);
+    authored order."""
+    return (bool(row.stack_on),
+            not (row.hub == "city" and on_city_dot),
+            row.source == "invented",
+            -int(member_area),
+            not native,
+            order)
+
+
+def _near_city_dot(dots: np.ndarray | None, x: int, y: int, sep: int) -> bool:
+    if dots is None or not len(dots):
+        return False
+    return bool((((dots[:, 0] - x) ** 2 + (dots[:, 1] - y) ** 2) < sep ** 2).any())
+
+
 def plan_hub_seeds(rows: list, reg: np.ndarray, keep_whole: set[int],
                    min_sep: int = MIN_ANCHOR_SEP,
                    land: np.ndarray | None = None,
                    region_names: dict[int, set[str]] | None = None,
-                   dropped: list | None = None
+                   unplaced: list | None = None,
+                   final_of: np.ndarray | None = None,
+                   member_area: np.ndarray | None = None,
+                   city_dots: list | None = None,
+                   promoted: dict | None = None,
                    ) -> tuple[dict[int, list[tuple[int, int]]], list]:
     """Resolve hub-worksheet rows (#3665) into the cut's ``region_seeds`` + the
     ``(row, region, (rx, ry))`` list the persisted index is built from.
@@ -243,17 +324,30 @@ def plan_hub_seeds(rows: list, reg: np.ndarray, keep_whole: set[int],
     ``run_fixture.py`` unit-test call sites) keeps the pre-existing strict
     Euclidean-only check.
 
-    A state holds one hub of each kind, and the anchors are resolved against the
-    *post-merge* regions, so two rows of the same kind can land in one region (a border
-    or merge put a neighbour's port inside this state). The extras are dropped, not
-    an error (Chris, 2026-09-29): the row whose ``state`` is one of the region's own
-    names (``region_names``) wins, else authored order; each dropped row — and any
-    ``stack_on`` rows riding its pixel — is appended to ``dropped`` and logged by the
-    caller. ``region_names=None`` keeps first-in-order (the fixture call sites).
+    **Slot contest (#11763, equal join).** A state holds one hub of each kind. Rows
+    compete per ``(final_of[region], hub)``: ``final_of`` maps each region to its
+    ``state_merges`` group (identity when ``None``), so every member of a merge, and
+    every former state fused into a region at the border level, offers its rows on
+    equal footing (Chris, 2026-11-20). Seeded and stacked rows compete alike, ranked
+    by :func:`hub_slot_rank` (``member_area`` indexed by region, zeros when ``None``;
+    ``city_dots`` the canon city dot pixels; ``region_names`` the naming-worksheet
+    names per region). A row never moves to a slot of another kind. Each loser is
+    appended to ``unplaced`` as an :class:`UnplacedHub` (reason ``slot_held``) and
+    seeds nothing.
+
+    **Promotion.** A stacked winner whose host lost becomes a seeded row at its pixel
+    (``stack_on`` cleared; ``promoted[(anchor, hub)]`` records the old ``stack_on``).
+    Several such winners on one pixel: the port hosts, else the first in authored
+    order, and the others re-host on it (their ``stack_on`` becomes its hub). A
+    promoted seed within ``min_sep`` of another seed of its region (water waiver
+    kept) is not placed: it is ``unplaced`` with reason ``min_sep`` and the rows that
+    would have re-hosted on it with ``host_lost``. Authored seeded winners closer
+    than ``min_sep`` still raise, per pre-merge region, as before.
+
+    With an identity ``final_of`` and no two rows of one kind in a region, the
+    result equals the pre-#11763 call.
     """
     rad = land_provinces._MERGE_ANCHOR_SEARCH_RADIUS
-    region_seeds: dict[int, list[tuple[int, int]]] = {}
-    hub_rows: list = []
     resolved: list = []
     for r in rows:
         rid, (rx, ry) = land_provinces.resolve_anchor(reg, r.anchor[0], r.anchor[1], rad)
@@ -267,36 +361,51 @@ def plan_hub_seeds(rows: list, reg: np.ndarray, keep_whole: set[int],
                 f"archipelago region {rid} — it can never host a distinct hub province; "
                 f"move the anchor")
         resolved.append((r, rid, (rx, ry)))
-    winner: dict[tuple[int, str], int] = {}
+
+    def final(rid: int) -> int:
+        return int(final_of[rid]) if final_of is not None else int(rid)
+
+    dots = np.asarray(city_dots, dtype=np.int64).reshape(-1, 2) if city_dots else None
+    names = region_names or {}
+    slots: dict[tuple[int, str], list[int]] = {}
     for i, (r, rid, _p) in enumerate(resolved):
-        if r.stack_on:
-            continue
-        k = (rid, r.hub)
-        native = r.state in (region_names or {}).get(rid, ())
-        if k not in winner:
-            winner[k] = i
-        elif native and resolved[winner[k]][0].state not in (region_names or {}).get(rid, ()):
-            winner[k] = i
-    lost_px: set = set()
-    for i, (r, rid, p) in enumerate(resolved):
-        if not r.stack_on and winner[(rid, r.hub)] != i:
-            lost_px.add((r.anchor, r.hub))
-            if dropped is not None:
-                dropped.append((r, rid))
-    for r, rid, (rx, ry) in resolved:
-        if r.stack_on and (r.anchor, r.stack_on) in lost_px:
-            if dropped is not None:
-                dropped.append((r, rid))
-            continue
-        if not r.stack_on and (r.anchor, r.hub) in lost_px:
-            continue
-        if not r.stack_on:
-            region_seeds.setdefault(rid, []).append((rx, ry))
-        hub_rows.append((r, rid, (rx, ry)))
-    # Same-region anchors must clear min_sep (a drawn region is 1:1 with an emitted
-    # state today, so this is "same state"; anchors in different regions may be
+        slots.setdefault((final(rid), r.hub), []).append(i)
+
+    def rank(i: int) -> tuple:
+        r, rid, (rx, ry) = resolved[i]
+        area = int(member_area[rid]) if member_area is not None else 0
+        return hub_slot_rank(r, i, area, _near_city_dot(dots, rx, ry, min_sep),
+                             r.state in names.get(rid, ()))
+
+    win: dict[tuple[int, str], int] = {k: min(c, key=rank) for k, c in slots.items()}
+    winners = set(win.values())
+    lost: list[UnplacedHub] = []
+    for i, (r, rid, _p) in enumerate(resolved):
+        if i not in winners:
+            lost.append(UnplacedHub(r, rid, final(rid), "slot_held",
+                                    resolved[win[(final(rid), r.hub)]][0]))
+
+    # The seeded host of each stack row: same pixel, hub == stack_on (schema-checked).
+    seeded_at = {(r.anchor, r.hub): i for i, (r, _rid, _p) in enumerate(resolved) if not r.stack_on}
+    placed: dict[int, object] = {}   # resolved index -> the row as placed
+    orphans: dict[tuple[int, int], list[int]] = {}
+    for i in sorted(winners):
+        r = resolved[i][0]
+        if r.stack_on and seeded_at.get((r.anchor, r.stack_on)) not in winners:
+            orphans.setdefault(r.anchor, []).append(i)
+        else:
+            placed[i] = r
+
+    def seeds_by_region() -> dict[int, list[tuple[int, int]]]:
+        out: dict[int, list[tuple[int, int]]] = {}
+        for i in sorted(placed):
+            if not placed[i].stack_on:
+                out.setdefault(resolved[i][1], []).append(resolved[i][2])
+        return out
+
+    # Same-region anchors must clear min_sep (anchors in different regions may be
     # arbitrarily close) — unless they're on opposite shores of water, see above.
-    for rid, pts in region_seeds.items():
+    for rid, pts in seeds_by_region().items():
         for a in range(len(pts)):
             for b in range(a + 1, len(pts)):
                 (x1, y1), (x2, y2) = pts[a], pts[b]
@@ -308,18 +417,55 @@ def plan_hub_seeds(rows: list, reg: np.ndarray, keep_whole: set[int],
                         f"two hub anchors of region {rid} are {d2 ** 0.5:.1f}px apart "
                         f"(< {min_sep}) at {list(pts[a])} / {list(pts[b])} — they may "
                         f"collapse into one province; separate them (or stack_on)")
-    return region_seeds, hub_rows
+
+    # Promotion: orphaned stacked winners, one pixel at a time in authored order.
+    for px in sorted(orphans, key=lambda p: orphans[p][0]):
+        group = orphans[px]
+        host_i = min(group, key=lambda i: (resolved[i][0].hub != "port", i))
+        host = resolved[host_i][0]
+        rid, (hx, hy) = resolved[host_i][1], resolved[host_i][2]
+        clash = None
+        for j in sorted(placed):
+            if placed[j].stack_on or resolved[j][1] != rid:
+                continue
+            (x2, y2) = resolved[j][2]
+            if (hx - x2) ** 2 + (hy - y2) ** 2 < min_sep ** 2 and not (
+                    land is not None and _segment_crosses_water(land, hx, hy, x2, y2)):
+                clash = placed[j]
+                break
+        if clash is not None:
+            lost.append(UnplacedHub(host, rid, final(rid), "min_sep", clash))
+            for i in group:
+                if i != host_i:
+                    r = resolved[i][0]
+                    lost.append(UnplacedHub(r, resolved[i][1], final(resolved[i][1]),
+                                            "host_lost", host))
+            continue
+        placed[host_i] = dataclasses.replace(host, stack_on="")
+        if promoted is not None:
+            promoted[(host.anchor, host.hub)] = host.stack_on
+        for i in group:
+            if i != host_i:
+                placed[i] = dataclasses.replace(resolved[i][0], stack_on=host.hub)
+
+    hub_rows = [(placed[i], resolved[i][1], resolved[i][2]) for i in sorted(placed)]
+    if unplaced is not None:
+        order = {id(r): i for i, (r, _rid, _p) in enumerate(resolved)}
+        unplaced.extend(sorted(lost, key=lambda u: (u.final, u.row.hub, order[id(u.row)])))
+    return seeds_by_region(), hub_rows
 
 
 def hub_index_entries(hub_rows: list, land_lab: np.ndarray, reg_of: np.ndarray,
-                      palette: np.ndarray) -> list[dict]:
-    """``hub_anchors_index.json`` rows, one per worksheet row.
+                      palette: np.ndarray, promoted: dict | None = None) -> list[dict]:
+    """``hub_anchors_index.json`` rows, one per placed worksheet row.
 
     ``region`` is the **post-cut** owner of the anchor's province,
     ``reg_of[province_label]`` (board #3666): the city-blob pass (#5679) can move a
     province into a neighbouring region after the anchor was resolved, and the hub
     pick (``generate_land_regions.py``) must key on the region that actually owns
-    the province. ``stack_on`` is written only for stack rows.
+    the province. ``stack_on`` is written only for stack rows; ``promoted`` (the
+    worksheet ``stack_on`` of a stacked row promoted to a seed, #11763) only for
+    promoted rows, keyed ``(anchor, hub)`` in ``promoted``.
     """
     out: list[dict] = []
     for r, _rid, (rx, ry) in hub_rows:
@@ -339,6 +485,37 @@ def hub_index_entries(hub_rows: list, land_lab: np.ndarray, reg_of: np.ndarray,
         }
         if r.stack_on:
             entry["stack_on"] = r.stack_on
+        if promoted and (r.anchor, r.hub) in promoted:
+            entry["promoted"] = promoted[(r.anchor, r.hub)]
+        out.append(entry)
+    return out
+
+
+def unplaced_index_entries(unplaced: list) -> list[dict]:
+    """``hub_anchors_index.json`` ``unplaced`` rows (#11763), one per worksheet row the
+    slot contest did not place, in :func:`plan_hub_seeds` order (final region, hub,
+    authored order). ``region`` is the final (post-merge) region whose slot the row
+    competed for, ``member_region`` the pre-merge region its anchor resolved to;
+    ``held_by`` names the row that decided it."""
+    out: list[dict] = []
+    for u in unplaced:
+        r = u.row
+        entry = {
+            "state": r.state,
+            "hub": r.hub,
+            "name": r.name,
+            "source": r.source,
+            "anchor": [int(r.anchor[0]), int(r.anchor[1])],
+        }
+        if r.stack_on:
+            entry["stack_on"] = r.stack_on
+        entry["region"] = int(u.final)
+        entry["member_region"] = int(u.region)
+        entry["reason"] = u.reason
+        h = u.held_by
+        entry["held_by"] = None if h is None else {
+            "state": h.state, "hub": h.hub, "name": h.name,
+            "anchor": [int(h.anchor[0]), int(h.anchor[1])]}
         out.append(entry)
     return out
 
@@ -440,28 +617,20 @@ def main(argv: list[str] | None = None) -> int:
     # disconnected). A disconnected drawn region NOT in this set is cut per
     # connected piece by subdivide (the #3664 fix).
     keep_whole = land_provinces.override_fused_labels(reg, land, province_merges)
+    n_reg = int(reg.max())
 
-    # Hub worksheet (#3665): resolve each settlement anchor to a state region and
-    # seed a distinct province there. Guarded — absent,
-    # region_seeds stays empty and the cut is byte-identical to a no-worksheet run.
-    hub_rows: list = []  # (HubRow, region_label, (rx, ry)) for the persisted index
-    region_seeds: dict[int, list[tuple[int, int]]] = {}
-    if HUB_WORKSHEET_CONFIG.is_file():
-        rows = schema.load_hub_worksheet(HUB_WORKSHEET_CONFIG, canvas=(CANVAS_W, CANVAS_H))
-        try:
-            dropped: list = []
-            names = region_names_from_worksheet(
-                reg, TOOLS_DIR / "config" / "land_regions_worksheet.csv")
-            region_seeds, hub_rows = plan_hub_seeds(rows, reg, keep_whole, land=land,
-                                                    region_names=names, dropped=dropped)
-        except ValueError as e:
-            raise SystemExit(f"{HUB_WORKSHEET_CONFIG.name}: {e}")
-        for dr, drid in dropped:
-            log(f"hub '{dr.name}' ({dr.state}/{dr.stack_on or dr.hub}) dropped: region {drid} "
-                f"already has a {dr.stack_on or dr.hub} hub", t0)
-        n_stack = sum(1 for r, _rid, _p in hub_rows if r.stack_on)
-        log(f"hub worksheet: {len(rows)} settlement(s) ({n_stack} stacked) -> "
-            f"{len(region_seeds)} seeded region(s)", t0)
+    # State merges, resolved on the pre-cut regions (#11763) so the hub slot contest
+    # below sees each merged state as one; re-resolved on the finished cut further
+    # down, which stays the authority (a mismatch stops the run).
+    prune_rgba = sources.read_source_rgba(STATE_MERGES_SOURCE, allow_empty=True)
+    if prune_rgba is not None and prune_rgba.shape[:2] != (CANVAS_H, CANVAS_W):
+        raise SystemExit(f"{STATE_MERGES_SOURCE}: expected {CANVAS_W}x{CANVAS_H}")
+    merge_lines = land_provinces.state_merge_lines(prune_rgba) if prune_rgba is not None else []
+    del prune_rgba
+    _pairs_pre, remap_pre, groups_pre, missed_pre = merge_groups(reg, merge_lines, n_reg)
+    if missed_pre:
+        raise SystemExit(f"{STATE_MERGES_SOURCE}: {len(missed_pre)} prune line(s) have an end more "
+                         f"than {land_provinces.STATE_MERGE_END_RADIUS} px from land: {missed_pre[:6]}")
 
     # Impassable paint (#3704). Empty/absent layer -> None -> every path dormant.
     impassable = None
@@ -494,6 +663,50 @@ def main(argv: list[str] | None = None) -> int:
         city_blobs = land_provinces.city_blobs(cities_rgba, land)
         del cities_rgba
         log(f"city blobs: {len(city_blobs)}", t0)
+
+    # Hub worksheet (#3665): resolve each settlement anchor to a state region and
+    # seed a distinct province there. Rows compete for each merged state's five slots
+    # (#11763); the losers are listed, never seeded. Guarded — absent, region_seeds
+    # stays empty and the cut is byte-identical to a no-worksheet run.
+    hub_rows: list = []  # (HubRow, region_label, (rx, ry)) for the persisted index
+    unplaced: list = []  # UnplacedHub, for the persisted index
+    promoted: dict = {}  # (anchor, hub) -> the stack_on a promoted row had
+    region_seeds: dict[int, list[tuple[int, int]]] = {}
+    if HUB_WORKSHEET_CONFIG.is_file():
+        rows = schema.load_hub_worksheet(HUB_WORKSHEET_CONFIG, canvas=(CANVAS_W, CANVAS_H))
+        try:
+            names = region_names_from_worksheet(
+                reg, TOOLS_DIR / "config" / "land_regions_worksheet.csv")
+            region_seeds, hub_rows = plan_hub_seeds(
+                rows, reg, keep_whole, land=land, region_names=names, unplaced=unplaced,
+                final_of=remap_pre,
+                member_area=np.bincount(np.where(land, reg, 0).ravel(), minlength=n_reg + 1),
+                city_dots=city_dots, promoted=promoted)
+        except ValueError as e:
+            raise SystemExit(f"{HUB_WORKSHEET_CONFIG.name}: {e}")
+        for u in unplaced:
+            held = (f"; held by '{u.held_by.name}' ({u.held_by.state}) at {list(u.held_by.anchor)}"
+                    if u.held_by is not None else "")
+            log(f"hub '{u.row.name}' ({u.row.state}/{u.row.hub}"
+                f"{' on ' + u.row.stack_on if u.row.stack_on else ''}) at {list(u.row.anchor)} "
+                f"unplaced: {u.reason}, region {u.region} -> state {u.final}{held}", t0)
+        for r, _rid, _p in hub_rows:
+            if (r.anchor, r.hub) in promoted:
+                log(f"hub '{r.name}' ({r.state}/{r.hub}) promoted to a seed at {list(r.anchor)}: "
+                    f"its host '{promoted[(r.anchor, r.hub)]}' lost its slot", t0)
+        by_px = {(r.anchor, r.hub): r for r in rows}
+        for r, _rid, _p in hub_rows:
+            if r.stack_on and by_px[(r.anchor, r.hub)].stack_on != r.stack_on:
+                log(f"hub '{r.name}' ({r.state}/{r.hub}) re-hosted at {list(r.anchor)}: stack_on "
+                    f"{by_px[(r.anchor, r.hub)].stack_on} -> {r.stack_on} (#9786 worklist)", t0)
+        n_reason = {k: sum(1 for u in unplaced if u.reason == k) for k in UNPLACED_REASONS}
+        log(f"hub worksheet: {len(rows)} rows -> {len(hub_rows)} placed ({len(promoted)} promoted), "
+            f"{len(unplaced)} unplaced (slot held {n_reason['slot_held']} / host lost "
+            f"{n_reason['host_lost']} / min_sep {n_reason['min_sep']}); "
+            f"{len(region_seeds)} seeded region(s)", t0)
+        if len(hub_rows) + len(unplaced) != len(rows):
+            raise SystemExit(f"internal error: {len(rows)} worksheet rows but {len(hub_rows)} placed "
+                             f"+ {len(unplaced)} unplaced")
 
     log("subdividing the drawn regions into provinces ...", t0)
     try:
@@ -534,29 +747,19 @@ def main(argv: list[str] | None = None) -> int:
     # which state each belongs to changes. Merging before the cut would also turn a
     # mainland state joined to an island-override archipelago into one keep-whole
     # label, which the cut ships as a single province.
-    prune_rgba = sources.read_source_rgba(STATE_MERGES_SOURCE, allow_empty=True)
-    if prune_rgba is None:
-        log(f"state merges: {STATE_MERGES_SOURCE} not present locally - no merges", t0)
+    if not merge_lines:
+        log(f"state merges: {STATE_MERGES_SOURCE} not present locally or empty - no merges", t0)
     else:
-        if prune_rgba.shape[:2] != (CANVAS_H, CANVAS_W):
-            raise SystemExit(f"{STATE_MERGES_SOURCE}: expected {CANVAS_W}x{CANVAS_H}")
         post_reg = np.where(land_lab > 0, reg_of[land_lab], 0)   # city blobs can move a province
-        pairs, missed = [], []
-        for a, b in land_provinces.state_merge_lines(prune_rgba):
-            ra = land_provinces.resolve_anchor(post_reg, a[0], a[1], land_provinces.STATE_MERGE_END_RADIUS)[0]
-            rb = land_provinces.resolve_anchor(post_reg, b[0], b[1], land_provinces.STATE_MERGE_END_RADIUS)[0]
-            if ra <= 0 or rb <= 0:
-                missed.append((a, b))
-            elif ra != rb:
-                pairs.append((ra, rb))
-        del prune_rgba
+        pairs, remap, groups, missed = merge_groups(post_reg, merge_lines, n_reg)
         if missed:
             raise SystemExit(f"{STATE_MERGES_SOURCE}: {len(missed)} prune line(s) have an end more "
                              f"than {land_provinces.STATE_MERGE_END_RADIUS} px from land: {missed[:6]}")
-        n_reg = int(reg.max())
-        remap, groups = land_provinces.state_merge_groups(n_reg, pairs)
+        try:
+            check_merge_groups_agree(groups_pre, groups)
+        except ValueError as e:
+            raise SystemExit(f"{STATE_MERGES_SOURCE}: {e}")
         if groups:
-            old_areas = np.bincount(post_reg.ravel(), minlength=n_reg + 1)
             reg_ph = np.zeros(n_reg + 1, dtype=bool)
             reg_ph[reg_of[1:]] = is_placeholder[1:n_land + 1]
             mixed = [g for g in groups if len({bool(reg_ph[i]) for i in g}) > 1]
@@ -569,18 +772,8 @@ def main(argv: list[str] | None = None) -> int:
                 is_placeholder[1:n_land + 1] |= mixed_regs[reg_of[1:n_land + 1]]
                 log(f"state merges: {len(mixed)} merge(s) join in-scope land to out-of-scope land; "
                     f"both sides made out-of-scope (old region ids {mixed[:4]})", t0)
-            # The merged state keeps the hub rows of its largest member only: a state
-            # has one hub of each kind, and two members each brought their own set.
-            primary = {i: max(g, key=lambda j: (int(old_areas[j]), -j)) for g in groups for i in g}
-            kept_rows = []
-            for row in hub_rows:
-                owner = int(post_reg[row[2][1], row[2][0]])
-                if primary.get(owner, owner) == owner:
-                    kept_rows.append(row)
-            if len(kept_rows) != len(hub_rows):
-                log(f"state merges: {len(hub_rows) - len(kept_rows)} hub row(s) of absorbed "
-                    f"states dropped", t0)
-            hub_rows = kept_rows
+            # Every member's hub rows already competed for the merged state's slots
+            # before the cut (plan_hub_seeds, #11763): nothing is dropped here.
             reg = remap[reg]
             reg_of = remap[reg_of]
         log(f"state merges: {len(pairs)} line(s) merge {sum(len(g) for g in groups)} state(s) "
@@ -684,9 +877,11 @@ def main(argv: list[str] | None = None) -> int:
     # / provinces_index.json stay byte-identical to a no-worksheet run.
     if hub_rows:
         hub_index = {"canvas": [CANVAS_W, CANVAS_H], "source": HUB_WORKSHEET_CONFIG.name,
-                     "hubs": hub_index_entries(hub_rows, land_lab, reg_of, palette)}
+                     "hubs": hub_index_entries(hub_rows, land_lab, reg_of, palette, promoted),
+                     "unplaced": unplaced_index_entries(unplaced)}
         HUB_ANCHORS_INDEX_PATH.write_text(json.dumps(hub_index, indent=1) + "\n", encoding="utf-8")
-        log(f"wrote {HUB_ANCHORS_INDEX_PATH.relative_to(REPO_ROOT)}  ({len(hub_rows)} hub(s))", t0)
+        log(f"wrote {HUB_ANCHORS_INDEX_PATH.relative_to(REPO_ROOT)}  ({len(hub_rows)} hub(s), "
+            f"{len(unplaced)} unplaced)", t0)
 
     # Canon-city anchor -> province (#3704). Only written when paint exists; the
     # validator proves each city's province is passable and reachable.

@@ -2952,6 +2952,158 @@ def _selfcheck_hub_stack() -> None:
     print("hub stacking (#3666): worksheet binding, seeds, index, validator checks passed.")
 
 
+def _selfcheck_hub_equal_join() -> None:
+    """Board #11763: a ``state_merges`` group is one state for hub slots. Every member's
+    rows compete per (final state, kind) by the fixed rank (seeded > stacked, city on a
+    canon dot, cited > invented, larger member, native, authored order); losers are
+    listed with a reason, stacked winners whose host lost are promoted (port hosts),
+    a promotion under min-sep is reported, the index keeps worksheet = hubs + unplaced,
+    and the pre/post-cut merge groups must agree."""
+    import generate_provinces as gp
+    import validate_map as vm
+    from pathlib import Path
+    from worldgen import schema
+
+    def row(hub, name, anchor, stack_on="", state="S", source="invented"):
+        return schema.HubRow(state=state, hub=hub, name=name, anchor=anchor,
+                             source=source, note="", stack_on=stack_on)
+
+    # Regions 1 (x<40, 2400 px), 2 (40..59, 1200 px), 3 (x>=60); state_merges joins 1+2.
+    reg = np.zeros((60, 90), dtype=np.int32)
+    reg[:, :40] = 1
+    reg[:, 40:60] = 2
+    reg[:, 60:] = 3
+    final_of = np.array([0, 1, 1, 2], dtype=np.int32)
+    area = np.bincount(reg.ravel(), minlength=4)
+
+    def plan(rows, **kw):
+        unplaced, promoted = [], {}
+        seeds, placed = gp.plan_hub_seeds(rows, reg, set(), unplaced=unplaced, final_of=final_of,
+                                          member_area=area, promoted=promoted, **kw)
+        assert len(placed) + len(unplaced) == len(rows), \
+            f"every row is placed or unplaced: {len(rows)} rows, {len(placed)} + {len(unplaced)}"
+        assert all(u.reason in gp.UNPLACED_REASONS and u.held_by is not None for u in unplaced)
+        return seeds, {r.name: r for r, _rid, _p in placed}, {u.row.name: u for u in unplaced}, promoted
+
+    # a member's city fills a free slot of the merged state (the old filter dropped it)
+    seeds, placed, lost, _ = plan([row("port", "BigPort", (5, 5)), row("city", "SmallCity", (45, 5))])
+    assert set(placed) == {"BigPort", "SmallCity"} and not lost, (placed, lost)
+    assert seeds == {1: [(5, 5)], 2: [(45, 5)]}, seeds
+
+    def winner(rows, **kw):
+        _s, placed, lost, _p = plan(rows, **kw)
+        assert len(placed) == 1 and len(lost) == 1, (placed, lost)
+        (w,), (u,) = placed, lost.values()
+        assert u.reason == "slot_held" and u.held_by.name == w and u.final == 1, u
+        return w
+
+    big, small = (5, 5), (45, 5)
+    # dot beats size; canon beats invented; size beats native; native beats order; order last
+    assert winner([row("city", "Big", big), row("city", "Dot", small)], city_dots=[(46, 6)]) == "Dot"
+    assert winner([row("city", "Big", big), row("city", "Dot", small)], city_dots=[(80, 50)]) == "Big"
+    assert winner([row("city", "Big", big), row("city", "Cited", small, source="canon: x")]) == "Cited"
+    assert winner([row("farm", "Big", big), row("farm", "Dot", small)], city_dots=[(46, 6)]) == "Big", \
+        "the dot rank applies to cities only"
+    assert winner([row("city", "Big", big, state="X"), row("city", "Native", small, state="N2")],
+                  region_names={2: {"N2"}}) == "Big"
+    assert winner([row("city", "Other", (5, 5), state="X"), row("city", "Native", (5, 40), state="N1")],
+                  region_names={1: {"N1"}}) == "Native"
+    assert winner([row("city", "First", (5, 5)), row("city", "Second", (5, 40))]) == "First"
+    # seeded beats stacked of the same kind, even from the smaller member
+    _s, placed, lost, _p = plan([row("city", "C1", big), row("farm", "StackFarm", big, stack_on="city"),
+                                 row("farm", "SeededFarm", (45, 40))])
+    assert "SeededFarm" in placed and lost["StackFarm"].held_by.name == "SeededFarm", (placed, lost)
+    # host lost, two stacked winners: the port is promoted to a seed, the farm re-hosts on it
+    rows = [row("city", "BigCity", big, source="canon: x"), row("city", "LostCity", small),
+            row("farm", "F", small, stack_on="city"), row("port", "P", small, stack_on="city")]
+    seeds, placed, lost, promoted = plan(rows)
+    assert set(lost) == {"LostCity"} and lost["LostCity"].held_by.name == "BigCity", lost
+    assert placed["P"].stack_on == "" and placed["F"].stack_on == "port", placed
+    assert promoted == {(small, "port"): "city"}, promoted
+    assert seeds == {1: [big], 2: [small]}, seeds
+    land_lab = np.where(reg > 0, reg, 0)
+    reg_of = np.array([0, 1, 1, 2], dtype=np.int32)
+    palette = np.array([[0, 0, 0], [10, 20, 30], [40, 50, 60], [70, 80, 90]], dtype=np.uint8)
+    _s, hub_rows = gp.plan_hub_seeds(rows, reg, set(), final_of=final_of, member_area=area)
+    ents = {e["name"]: e for e in gp.hub_index_entries(hub_rows, land_lab, reg_of, palette, promoted)}
+    assert ents["P"].get("promoted") == "city" and "stack_on" not in ents["P"], ents["P"]
+    assert ents["F"]["stack_on"] == "port" and "promoted" not in ents["F"], ents["F"]
+    # a promotion under min-sep is reported, and its co-stacked winner loses its host
+    seeds, placed, lost, promoted = plan(rows + [row("mine", "Mine2", (45, 15))])
+    assert lost["P"].reason == "min_sep" and lost["P"].held_by.name == "Mine2", lost
+    assert lost["F"].reason == "host_lost" and lost["F"].held_by.name == "P", lost
+    assert not promoted and seeds == {1: [big], 2: [(45, 15)]}, (promoted, seeds)
+    # authored seeded winners under min-sep still raise
+    try:
+        plan([row("city", "A", (45, 5)), row("farm", "B", (45, 10))])
+        raise AssertionError("two seeded same-region winners < MIN_ANCHOR_SEP must raise")
+    except ValueError:
+        pass
+    # identity final_of, no collisions: equals the pre-#11763 call
+    base = [row("city", "Host", (5, 5)), row("farm", "Far", (5, 30)), row("city", "East", (70, 5)),
+            row("mine", "Pit", (5, 30), stack_on="farm")]
+    old = gp.plan_hub_seeds(base, reg, set())
+    new = gp.plan_hub_seeds(base, reg, set(), final_of=np.arange(4), member_area=area,
+                            city_dots=[(70, 6)], unplaced=[], promoted={})
+    assert old == new, (old, new)
+    # the index lists the losers in (final region, hub, authored order) with the deciding row
+    u_list: list = []
+    gp.plan_hub_seeds([row("wood", "W1", (5, 50)), row("city", "Big", big, source="canon: x"),
+                       row("city", "Small", small), row("wood", "W2", (45, 50)),
+                       row("city", "East", (70, 5)), row("city", "East2", (70, 40))],
+                      reg, set(), final_of=final_of, member_area=area, unplaced=u_list)
+    ue = gp.unplaced_index_entries(u_list)
+    assert [(e["name"], e["region"], e["member_region"]) for e in ue] == \
+        [("Small", 1, 2), ("W2", 1, 2), ("East2", 2, 3)], ue
+    assert ue[0]["reason"] == "slot_held" and ue[0]["held_by"]["name"] == "Big", ue[0]
+    assert json.dumps(ue) == json.dumps(gp.unplaced_index_entries(u_list)), "byte-identical"
+
+    # merge groups before/after the cut, and the guard
+    reg2 = reg.copy()
+    reg2[:, 70:] = 0                                  # water at the east edge
+    pairs, remap, groups, missed = gp.merge_groups(reg2, [((5, 5), (45, 5))], 3)
+    assert pairs == [(1, 2)] and groups == [[1, 2]] and list(remap) == [0, 1, 1, 2] and not missed
+    _p, _r, _g, missed = gp.merge_groups(reg2, [((5, 5), (89, 5))], 3)
+    assert missed == [((5, 5), (89, 5))], missed
+    gp.check_merge_groups_agree([[2, 1]], [[1, 2]])
+    gp.check_merge_groups_agree([], [])
+    try:
+        gp.check_merge_groups_agree([[1, 2]], [[1, 3]])
+        raise AssertionError("different pre/post-cut merge groups must stop the run")
+    except ValueError as e:
+        assert "different region after the cut" in str(e), e
+
+    # validator: worksheet rows = hubs + unplaced (#11763)
+    ws_rows = [{"state": "S", "hub": "city", "name": "A", "anchor": [1, 1], "source": "invented"},
+               {"state": "S", "hub": "city", "name": "B", "anchor": [2, 2], "source": "invented"}]
+
+    def h(name, xy, **extra):
+        return dict({"hub": "city", "name": name, "anchor": list(xy)}, **extra)
+
+    with tempfile.TemporaryDirectory() as td:
+        wp = Path(td) / "hub_worksheet.json"
+        wp.write_text(json.dumps({"hubs": ws_rows}), encoding="utf-8")
+        ok = {"hubs": [h("A", (1, 1))], "unplaced": [h("B", (2, 2), reason="slot_held")]}
+        assert vm._check_hub_accounting(wp, ok) == ([], []), vm._check_hub_accounting(wp, ok)
+        miss = {"hubs": [h("A", (1, 1))], "unplaced": []}
+        errs, _w = vm._check_hub_accounting(wp, miss)
+        assert len(errs) == 1 and "in neither" in errs[0], errs
+        both = {"hubs": [h("A", (1, 1)), h("B", (2, 2))], "unplaced": [h("B", (2, 2), reason="slot_held")]}
+        errs, _w = vm._check_hub_accounting(wp, both)
+        assert len(errs) == 1 and "both placed and unplaced" in errs[0], errs
+        extra = {"hubs": [h("A", (1, 1)), h("Z", (9, 9))], "unplaced": [h("B", (2, 2), reason="slot_held")]}
+        errs, _w = vm._check_hub_accounting(wp, extra)
+        assert len(errs) == 1 and "is no hub_worksheet.json row" in errs[0], errs
+        noreason = {"hubs": [h("A", (1, 1))], "unplaced": [h("B", (2, 2))]}
+        errs, _w = vm._check_hub_accounting(wp, noreason)
+        assert len(errs) == 1 and "no reason" in errs[0], errs
+        errs, warns = vm._check_hub_accounting(wp, {"hubs": [h("A", (1, 1))]})
+        assert errs == [] and len(warns) == 1 and "predates #11763" in warns[0], (errs, warns)
+        assert vm._check_hub_accounting(None, ok) == ([], []), "the fixture path skips"
+    print("hub equal join (#11763): slot rank, promotion (port host, min-sep report), unplaced "
+          "list + order, identity call, pre/post-cut merge guard, validator accounting checks passed.")
+
+
 def _selfcheck_adjacencies() -> None:
     """Board #5563: yellow line -> crossing extraction, worksheet matching, CSV
     emission (bottom-origin y, sorted, byte-identical) and the semantic validator."""
@@ -8200,6 +8352,7 @@ def run_check() -> int:
     print("hub names (#9823): every emitted slot keyed, provisional '<state> (<slot>)' "
           "# AUTOGEN lines, missing-key failures, per-file provisional count self-check passed.")
     _selfcheck_hub_stack()
+    _selfcheck_hub_equal_join()
     _selfcheck_adjacencies()
     print("adjacencies: line extraction (straight/bent/seam ok; T/loop/dot/touching/ambiguous/"
           "same-province skipped, pins), worksheet matching (tolerance, one-to-one, stale), "
