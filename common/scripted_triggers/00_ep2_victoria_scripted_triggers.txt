@@ -183,3 +183,25 @@ country_has_springtime_revolution = {
         }
     }
 }
+
+# PARTIAL PORT (#11809). vanilla: 00_ep2_victoria_scripted_triggers.txt:173
+# Called by the law events that load again under #11809. Dropped: the law_sakoku branch, because
+# common/laws defines no law_sakoku (Japan-specific). Prunes nothing in play: the trigger is true
+# exactly when the country has law_isolationism.
+country_has_isolationism_or_sakoku = {
+    OR = {
+        has_law = law_type:law_isolationism
+        always = no  # [#11809] was: has_law = law_type:law_sakoku
+    }
+}
+
+# PARTIAL PORT (#11809). vanilla: 00_ep2_victoria_scripted_triggers.txt:209
+# Called by the law events that load again under #11809. Two leaves neutralized, both true no-ops
+# (each sat under a NOT, so the trigger reduces to is_adult = yes):
+# the role leaf is force-neutralized (character_role_emperor_of_japan resolves but is real-world),
+# and golpista_var is never set in this mod (its setters are blanked, see [#6573]).
+character_is_valid_for_events = {
+   NOT = { always = no }  # [#11809] was: has_role = character_role_emperor_of_japan
+   NOT = { always = no }  # [#11809] was: has_variable = golpista_var
+   is_adult = yes
+}

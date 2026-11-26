@@ -1,0 +1,2 @@
+﻿# [#11809] Empty override of vanilla common/static_modifiers/10_culture_cultural_acceptance_modifiers.txt.
+# Every entry is dropped: one entry per real-world culture; this mod's culture_cultural_acceptance_modifiers.txt replaces it.

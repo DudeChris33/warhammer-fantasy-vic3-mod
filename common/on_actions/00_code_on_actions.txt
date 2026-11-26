@@ -76,10 +76,20 @@ on_yearly_pulse = {
 # Root = Country
 on_monthly_pulse_country = {
 	effect = {}
+	# [#11809] vanilla 00_code_on_actions.txt:243; the other vanilla monthly events stay unrestored.
+	events = {
+		unable_to_enact.1
+	}
 }
 
 on_yearly_pulse_country = {
 	effect = {}
+	# [#11809] the two law-event yearly lists (common/on_actions/00_on_actions_yearly.txt); vanilla calls
+	# on_yearly_events and slavery_abolition_yearly_events from here (00_code_on_actions.txt:457).
+	on_actions = {
+		law_yearly_events
+		slavery_abolition_yearly_events
+	}
 }
 
 on_half_yearly_pulse_country = {
@@ -133,19 +143,21 @@ on_monthly_pulse_character = {
 			set_variable = { name = monthly_cached_commander_coup_strength value = this.commander_coup_strength }
 		}
 
-		if = {
+		# [#11809] Restored to vanilla's text (was neutralized under [#6573]): the law events'
+		# set_temporary_event_immortality now sets temporary_immortality_var, and this counts it down.
+		if = { # Temporary Immortality
 			limit = {
 				is_immortal = yes
-				always = no  # [#6573] was: has_variable = temporary_immortality_var
-				always = no  # [#6573] was: var:temporary_immortality_var != 0
+				has_variable = temporary_immortality_var
+				var:temporary_immortality_var != 0
 			}
-			# [#6573] removed: change_variable = { name = temporary_immortality_var subtract = 1 }
+			change_variable = { name = temporary_immortality_var subtract = 1 }
 		}
 		else_if = {
 			limit = {
 				is_immortal = yes
-				always = no  # [#6573] was: has_variable = temporary_immortality_var
-				always = no  # [#6573] was: var:temporary_immortality_var = 0
+				has_variable = temporary_immortality_var
+				var:temporary_immortality_var = 0
 			}
 			set_character_immortal = no
 		}
@@ -1303,24 +1315,213 @@ on_law_enactment_started = {
 on_law_checkpoint_success = {
 	effect = {
 		add_enactment_phase = 1
-		# [#3410] dropped if = { limit = { enacting_any_law = yes } trigger_event = { id = law_notification.4 days = 0 } }
-		# — the law_notification namespace (vanilla events/law_events) is blanked via replace_paths and never restored.
+		# [#11809] restored (was dropped under [#3410]): events/law_events loads again.
+		if = {
+			limit = {
+				enacting_any_law = yes
+			}
+			trigger_event = { id = law_notification.4 days = 0 }
+		}
 	}
+	# [#11809] not restored: vanilla's events = { single_party_state.8 } and
+	# on_actions = { sps_law_checkpoint_cancellation }, unwired until the 1.15.2 single-party-state port.
 }
 
 # Root = owner Country of the Law
 # Executed when the end of a checkpoint is reached and the result is advance
+# PARTIAL PORT (#11809). vanilla: 00_code_on_actions.txt on_law_checkpoint_advance, weights verbatim. Kept: every
+# entry defined in the law events this mod loads (events/law_events). Dropped, as their events are
+# blanked, undefined or (single_party_state) unwired until the 1.15.2 single-party-state port:
+# 1848, meiji, agitators_law_events, agitator_legal_events, ig_petitions, land_ownership_law_events, luddite_law_events, nihilism, utilitarian, subjecthood_events, state_atheism, single_party_state; and vanilla's events = { single_party_state.8 } and on_actions = { sps_law_checkpoint_cancellation }. No N = 0 filler: the engine is believed to weigh only eligible events.
 on_law_checkpoint_advance = {
+	random_events = {
+		10 = laws.1
+		10 = children_rights_events.1
+		10 = free_speech_laws.1
+		10 = free_speech_laws.2
+		10 = labor_rights.1
+		10 = labor_rights.4
+		10 = children_rights_events.4
+		10 = welfare_laws.1
+		10 = welfare_laws.4
+		10 = welfare_laws.8
+		10 = migration_laws.1
+		10 = migration_laws.4
+		10 = bureaucracy.2
+		10 = colonization.1
+		10 = colonization.3
+		10 = rights_of_women_laws.1
+		10 = rights_of_women_laws.2
+		10 = internal_security_events.2
+		10 = slavery_law_events.1
+		10 = slavery_law_events.4
+		10 = laws_police.1
+		10 = anarchy.3
+		10 = tax.2
+		10 = tax.5
+		10 = theocracy.1
+		10 = citizenship_laws.1
+		10 = citizenship_laws.4
+		10 = education_laws.1
+		10 = education_laws.4
+		10 = distribution_of_power_laws.1
+		10 = council_republic_law_events.1
+		10 = distribution_of_power_laws.4
+		10 = monarchy_law_events.1
+		10 = monarchy_law_events.2
+		10 = economy_laws.1
+		10 = economy_laws.4
+		10 = conscription_laws.1
+		10 = republic_laws.1
+		10 = internal_security_events.4
+		10 = healthcare_laws.1
+		10 = healthcare_laws.4
+		10 = anti_state_religion.1
+		10 = distribution_of_power_laws.7
+		10 = distribution_of_power_laws.10
+		10 = rights_of_women_laws.5
+		2 = generic_laws.1
+		2 = generic_laws.4
+		2 = generic_laws.7
+		2 = generic_laws.10
+		1 = law_notification.1
+		10 = technocracy.2
+		10 = corporate_state.1
+		10 = corporate_state.4
+		10 = labour_associations_events.2
+		10 = labour_associations_events.8
+		10 = labour_associations_events.9
+	}
 }
 
 # Root = owner Country of the Law
 # Executed when the end of a checkpoint is reached and the result is debate
+# PARTIAL PORT (#11809). vanilla: 00_code_on_actions.txt on_law_checkpoint_debate, weights verbatim. Kept: every
+# entry defined in the law events this mod loads (events/law_events). Dropped, as their events are
+# blanked, undefined or (single_party_state) unwired until the 1.15.2 single-party-state port:
+# 1848, agitators_law_events, agitator_legal_events, ig_petitions, land_ownership_law_events, luddite_law_events, subjecthood_events, state_atheism, single_party_state; and vanilla's events = { single_party_state.8 tanzimat_events.* } and on_actions = { sps_law_checkpoint_cancellation }. No N = 0 filler: the engine is believed to weigh only eligible events.
 on_law_checkpoint_debate = {
+	random_events = {
+		10 = children_rights_events.2
+		10 = labor_rights.2
+		10 = labor_rights.5
+		10 = children_rights_events.6
+		10 = welfare_laws.2
+		10 = welfare_laws.5
+		10 = welfare_laws.9
+		10 = migration_laws.2
+		10 = migration_laws.5
+		10 = bureaucracy.3
+		10 = colonization.1
+		10 = free_speech_laws.5
+		10 = free_speech_laws.6
+		10 = internal_security_events.3
+		10 = slavery_law_events.2
+		10 = slavery_law_events.5
+		10 = laws_police.2
+		10 = anarchy.2
+		10 = tax.3
+		10 = tax.6
+		10 = theocracy.2
+		10 = citizenship_laws.2
+		10 = citizenship_laws.5
+		10 = education_laws.2
+		10 = education_laws.5
+		10 = distribution_of_power_laws.2
+		10 = council_republic_law_events.2
+		10 = distribution_of_power_laws.5
+		10 = monarchy_law_events.3
+		10 = economy_laws.2
+		10 = economy_laws.5
+		10 = isolation.2
+		10 = conscription_laws.2
+		10 = republic_laws.2
+		10 = internal_security_events.5
+		10 = healthcare_laws.2
+		10 = healthcare_laws.5
+		10 = anti_state_religion.2
+		10 = colonization.4
+		10 = distribution_of_power_laws.8
+		10 = distribution_of_power_laws.11
+		10 = rights_of_women_laws.4
+		10 = rights_of_women_laws.7
+		10 = law_events.1
+		2 = generic_laws.3
+		2 = generic_laws.6
+		2 = generic_laws.9
+		2 = generic_laws.12
+		1 = law_notification.2
+		10 = technocracy.3
+		10 = corporate_state.2
+		10 = corporate_state.5
+		10 = labour_associations_events.3
+		10 = labour_associations_events.6
+		10 = labour_associations_events.7
+	}
 }
 
 # Root = owner Country of the Law
 # Executed when the end of a checkpoint is reached and the result is stall
+# PARTIAL PORT (#11809). vanilla: 00_code_on_actions.txt on_law_checkpoint_stall, weights verbatim. Kept: every
+# entry defined in the law events this mod loads (events/law_events). Dropped, as their events are
+# blanked, undefined or (single_party_state) unwired until the 1.15.2 single-party-state port:
+# 1848, agitators_law_events, agitator_legal_events, exiles_more_events, land_ownership_law_events, luddite_law_events, subjecthood_events, state_atheism, single_party_state; and vanilla's on_actions = { sps_law_checkpoint_cancellation }. No N = 0 filler: the engine is believed to weigh only eligible events.
 on_law_checkpoint_stall = {
+	random_events = {
+		10 = children_rights_events.3
+		10 = free_speech_laws.3
+		10 = free_speech_laws.4
+		50 = labor_rights.3
+		10 = labor_rights.6
+		10 = children_rights_events.5
+		10 = welfare_laws.3
+		10 = welfare_laws.6
+		10 = welfare_laws.10
+		10 = migration_laws.3
+		10 = migration_laws.6
+		10 = bureaucracy.1
+		10 = colonization.1
+		10 = colonization.2
+		10 = rights_of_women_laws.3
+		10 = internal_security_events.1
+		10 = slavery_law_events.3
+		10 = slavery_law_events.6
+		10 = laws_police.3
+		10 = anarchy.1
+		10 = tax.1
+		10 = tax.4
+		10 = theocracy.3
+		10 = citizenship_laws.3
+		10 = citizenship_laws.6
+		10 = education_laws.3
+		10 = education_laws.6
+		10 = distribution_of_power_laws.3
+		10 = council_republic_law_events.3
+		10 = distribution_of_power_laws.6
+		10 = monarchy_law_events.4
+		10 = economy_laws.3
+		10 = economy_laws.6
+		10 = isolation.1
+		10 = conscription_laws.3
+		10 = republic_laws.3
+		10 = internal_security_events.6
+		10 = healthcare_laws.3
+		10 = healthcare_laws.6
+		10 = anti_state_religion.3
+		10 = distribution_of_power_laws.9
+		10 = distribution_of_power_laws.12
+		10 = rights_of_women_laws.6
+		2 = generic_laws.5
+		2 = generic_laws.8
+		2 = generic_laws.11
+		1 = law_notification.3
+		10 = technocracy.1
+		10 = corporate_state.3
+		10 = corporate_state.6
+		10 = labour_associations_events.1
+		10 = labour_associations_events.4
+		10 = labour_associations_events.5
+	}
 }
 
 # Root = owner Country of the Law
@@ -1963,6 +2164,10 @@ on_government_reformed = {
 	effect = {
 		# Government Petition
 		# [#6573] removed: set_variable = gov_petition_coin_toss
+	}
+	# [#11809] vanilla 00_code_on_actions.txt:4366
+	events = {
+		unable_to_enact.3
 	}
 }
 
