@@ -561,6 +561,9 @@ def main(argv: list[str] | None = None) -> int:
                              "exit without emitting. Never touches anchors or any other cell.")
     args = parser.parse_args(argv)
     t0 = time.time()
+    # Every mode reads full.ora#strategic_regions: refuse an unconfirmed source
+    # before anything else (board #12098).
+    sources.verify_or_refuse()
 
     for path in (LAND_REGIONS_INDEX_PATH, PROVINCES_INDEX_PATH, SEA_ZONES_INDEX_PATH, PROVINCES_PNG_PATH):
         if not path.is_file():

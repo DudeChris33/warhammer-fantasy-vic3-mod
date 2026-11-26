@@ -362,11 +362,7 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"{MASK_PATH} not found — run mapgen/generate_coastline_mask.py first")
     if not SEA_LABELS_PATH.is_file():
         raise SystemExit(f"{SEA_LABELS_PATH} not found — run mapgen/generate_sea_zones.py first")
-    errors = sources.verify()
-    if errors:
-        for e in errors:
-            print(f"  - {e}", file=sys.stderr)
-        raise SystemExit("source manifest verification failed — refusing to generate")
+    sources.verify_or_refuse()
 
     land = raster.read_mask_png(MASK_PATH)
     if land.shape != (CANVAS_H, CANVAS_W):
