@@ -133,19 +133,21 @@ on_monthly_pulse_character = {
 			set_variable = { name = monthly_cached_commander_coup_strength value = this.commander_coup_strength }
 		}
 
-		if = {
+		# [#11809] Restored to vanilla's text (was neutralized under [#6573]): the law events'
+		# set_temporary_event_immortality now sets temporary_immortality_var, and this counts it down.
+		if = { # Temporary Immortality
 			limit = {
 				is_immortal = yes
-				always = no  # [#6573] was: has_variable = temporary_immortality_var
-				always = no  # [#6573] was: var:temporary_immortality_var != 0
+				has_variable = temporary_immortality_var
+				var:temporary_immortality_var != 0
 			}
-			# [#6573] removed: change_variable = { name = temporary_immortality_var subtract = 1 }
+			change_variable = { name = temporary_immortality_var subtract = 1 }
 		}
 		else_if = {
 			limit = {
 				is_immortal = yes
-				always = no  # [#6573] was: has_variable = temporary_immortality_var
-				always = no  # [#6573] was: var:temporary_immortality_var = 0
+				has_variable = temporary_immortality_var
+				var:temporary_immortality_var = 0
 			}
 			set_character_immortal = no
 		}
