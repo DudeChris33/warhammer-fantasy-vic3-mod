@@ -2638,6 +2638,7 @@ def _selfcheck_hub_validator() -> None:
     st = vm.ParsedState("STATE_TEST", "02_empire.txt")
     st.provinces = [A, B]
     st.hubs = {"city": A, "port": B, "farm": A, "mine": A, "wood": A}
+    st.naval_exit_id = 3001   # a port row needs a naval exit (#9786)
     states = [st]
     loc_keys = {"HUB_NAME_STATE_TEST_port"}
 
@@ -2927,6 +2928,7 @@ def _selfcheck_hub_stack() -> None:
         bitmap = vm.ProvinceBitmap(png, wrap_x=False)
     st = vm.ParsedState("STATE_T", "02_empire.txt")
     st.provinces = [A, B]
+    st.naval_exit_id = 3001   # a port row needs a naval exit (#9786)
     loc = {f"HUB_NAME_STATE_T_{h}" for h in ("city", "port", "farm", "mine", "wood")}
 
     def idx(host_col, host_px, stack_col=None, stack_hub="port"):
@@ -3102,6 +3104,194 @@ def _selfcheck_hub_equal_join() -> None:
         assert vm._check_hub_accounting(None, ok) == ([], []), "the fixture path skips"
     print("hub equal join (#11763): slot rank, promotion (port host, min-sep report), unplaced "
           "list + order, identity call, pre/post-cut merge guard, validator accounting checks passed.")
+
+
+def _selfcheck_hub_unstack() -> None:
+    """Board #9786: a stack only where the count forces it. The validator rejects an
+    unjustified stack (an error once the index has #11763's ``unplaced``, a warning before)
+    and a port row in a state with no naval exit; ``worldgen.hub_placement`` releases in the
+    order farm, mine, wood, port and places each kind on its rule inside a clean province,
+    with the separation, margin, dot fallback and tie rules; ``propose_hub_anchors.apply_proposal``
+    edits only the targeted worksheet lines."""
+    import generate_provinces as gp
+    import propose_hub_anchors as pha
+    import validate_map as vm
+    from pathlib import Path
+    from worldgen import hub_placement as hp
+
+    assert hp.MIN_SEP == gp.MIN_ANCHOR_SEP, "placement separation must match the cut's"
+    # --- release planning and the allowed-stack count
+    assert hp.plan_releases(3, 5, 2, ["port", "wood", "farm"]) == (["farm"], ["wood", "port"])
+    assert hp.plan_releases(6, 5, 3, ["port", "mine"]) == (["mine", "port"], [])
+    assert hp.plan_releases(2, 4, 2, ["wood"]) == ([], ["wood"])
+    assert hp.allowed_stacks(3, 5) == 2 and hp.allowed_stacks(5, 4) == 0
+
+    # --- validator: unjustified stack, landlocked port
+    A, B, C, SEA = (10, 20, 30), (40, 50, 60), (70, 80, 90), (0, 0, 200)
+    rgb = np.zeros((10, 12, 3), dtype=np.uint8)
+    rgb[:, 0:4], rgb[:, 4:7], rgb[:, 7:10], rgb[:, 10:12] = A, B, C, SEA
+    with tempfile.TemporaryDirectory() as td:
+        png = Path(td) / "p.png"
+        write_rgb_png(png, rgb)
+        bitmap = vm.ProvinceBitmap(png, wrap_x=False)
+    st = vm.ParsedState("STATE_X", "02_empire.txt")
+    st.provinces = [A, B, C]
+    st.hubs = {"city": A, "farm": A, "port": C, "mine": B, "wood": B}
+    st.naval_exit_id = 3001
+    loc = {f"HUB_NAME_STATE_X_{h}" for h in ("city", "port", "farm", "mine", "wood")}
+
+    def ent(hub, col, px, stack_on=""):
+        e = {"name": hub.title(), "hub": hub, "anchor": list(px), "resolved": list(px),
+             "province_color": list(col), "province_label": 1}
+        if stack_on:
+            e["stack_on"] = stack_on
+        return e
+
+    stacked = [ent("city", A, (1, 5)), ent("farm", A, (1, 5), "city")]
+    errs = vm._check_hub_anchors(bitmap, [st], {SEA}, loc, {"hubs": stacked, "unplaced": []})
+    assert any("unstack" in e and "STATE_X" in e for e in errs), \
+        f"a stack in a state with 3 passable provinces for 2 slot rows must fail, got {errs}"
+    warns: list = []
+    old = vm._check_hub_anchors(bitmap, [st], {SEA}, loc, {"hubs": stacked}, warns)
+    assert not any("unstack" in e for e in old) and len(warns) == 1 and "#9786" in warns[0], \
+        f"an index older than #11763 only warns, got {old} / {warns}"
+    st.impassable = [B, C]
+    ok = vm._check_hub_anchors(bitmap, [st], {SEA}, loc, {"hubs": stacked, "unplaced": []})
+    assert not any("unstack" in e for e in ok), f"1 passable province for 2 slot rows may stack, got {ok}"
+    st.impassable = []
+    dup = stacked + [ent("farm", B, (5, 5))]                  # a seeded farm holds the slot
+    st.hubs["farm"] = B
+    assert not any("unstack" in e for e in vm._check_hub_anchors(
+        bitmap, [st], {SEA}, loc, {"hubs": dup, "unplaced": []})), "a seeded duplicate holds the slot"
+    st.hubs["farm"] = A
+    port = {"hubs": [ent("port", C, (8, 5))], "unplaced": []}
+    assert not any("naval exit" in e for e in vm._check_hub_anchors(bitmap, [st], {SEA}, loc, port))
+    st.naval_exit_id = None
+    errs = vm._check_hub_anchors(bitmap, [st], {SEA}, loc, port)
+    assert any("no naval exit" in e for e in errs), f"a port row in a landlocked state must fail, got {errs}"
+
+    # --- placement on a synthetic state: provinces 1 (x<20), 2 (20..39), 3 (40..54) are the
+    # state, 4 (x>=55) another state; an anchor at (5, 5) in province 1.
+    H = W = 60
+
+    def crop(**kw) -> hp.StateCrop:
+        prov = np.ones((H, W), dtype=np.int32)
+        prov[:, 20:40], prov[:, 40:55], prov[:, 55:] = 2, 3, 4
+        state = prov < 4
+        args = dict(y0=0, xs=np.arange(W, dtype=np.int64), width=1000, prov=prov, state=state,
+                    other=~state, eligible=state.copy(), impassable=np.zeros((H, W), bool), seas=[],
+                    arable=np.zeros((H, W), np.int64), height=np.zeros((H, W), np.int64),
+                    wood=np.zeros((H, W), np.int64), anchors=[(5, 5)], anchor_provs={1}, dots=[])
+        args.update(kw)
+        return hp.StateCrop(**args)
+
+    def peak(x, y):
+        """A cone (100 at the tip, 0 from 5 px Manhattan): its box sum peaks at the tip."""
+        yy, xx = np.mgrid[0:H, 0:W]
+        return np.maximum(0, 100 - 20 * (np.abs(xx - x) + np.abs(yy - y))).astype(np.int64)
+
+    (farm,) = hp.place_state(crop(arable=peak(30, 30)), ["farm"])
+    assert (farm.x, farm.y, farm.rule, farm.province) == (30, 30, "farm", 2), farm
+    # the peak sits in the anchor's province: never taken; a flat field ties to the lowest y, then x,
+    # at >= 16 px from the anchor
+    (farm,) = hp.place_state(crop(arable=peak(10, 50)), ["farm"])
+    assert (farm.x, farm.y) == (21, 0), farm
+    # >= 3 px from another state's land: the box still reaches the edge peak
+    (farm,) = hp.place_state(crop(arable=peak(54, 30)), ["farm"])
+    assert (farm.x, farm.y) == (52, 30), farm
+    # mine: highest ground, 4 px off impassable land
+    imp = np.zeros((H, W), bool)
+    imp[:, 45:47] = True
+    ramp = np.tile(100 - np.abs(np.arange(W) - 47), (H, 1)).astype(np.int64)
+    elig = (np.arange(W)[None, :] < 55) & ~imp
+    (mine,) = hp.place_state(crop(height=ramp, impassable=imp, eligible=np.broadcast_to(elig, (H, W)).copy()),
+                             ["mine"])
+    assert mine.x == 50 and mine.rule == "mine", mine
+    # an earlier proposal is kept clear of (the farm goes first: release order)
+    two = hp.place_state(crop(arable=peak(39, 30), height=peak(41, 30)), ["mine", "farm"])
+    assert [p.kind for p in two] == ["farm", "mine"], two
+    f_, m_ = two
+    assert (f_.x, f_.y) == (39, 30) and m_.province == 3 and (m_.x - 39) ** 2 + (m_.y - 30) ** 2 >= 256, two
+    # wood: woodland art, else the pole of inaccessibility, flagged
+    (wood,) = hp.place_state(crop(wood=peak(30, 40)), ["wood"])
+    assert (wood.x, wood.y, wood.rule, wood.flags) == (30, 40, "wood", ()), wood
+    (wood,) = hp.place_state(crop(), ["wood"])
+    assert wood.rule == "wood_pole" and wood.flags == ("no_forest_art",) and wood.x is not None, wood
+    (wood,) = hp.place_state(crop(wood=peak(10, 40)), ["wood"])
+    assert wood.flags == ("forest_not_free",), wood
+    # port: on the sea with the longest shared coast, farthest from the other anchors
+    bottom = np.zeros((H, W), bool)
+    bottom[H - 1, :55] = True
+    left = np.zeros((H, W), bool)
+    left[20:40, 20] = True
+    (port,) = hp.place_state(crop(seas=[(7, 55, bottom), (9, 20, left)]), ["port"])
+    assert (port.x, port.y, port.rule) == (52, H - 1, "port"), port
+    # capacity short: every province holds an anchor or a dot -> exactly on the hub-free dot
+    (farm,) = hp.place_state(crop(anchors=[(5, 5), (30, 5)], anchor_provs={1, 2},
+                                  dots=[(47, 30, 3)], arable=peak(47, 40)), ["farm"])
+    assert (farm.x, farm.y, farm.fallback) == (47, 30, "dot") and "city dot" in farm.note, farm
+    (farm,) = hp.place_state(crop(anchors=[(5, 5), (30, 5), (47, 5)], anchor_provs={1, 2, 3}), ["farm"])
+    assert farm.x is None and farm.fallback == "none", farm
+    # the order is retried when an earlier kind takes the only coastal free province
+    coast3 = np.zeros((H, W), bool)
+    coast3[H - 1, 40:55] = True
+    both = hp.place_state(crop(height=peak(47, 50), seas=[(7, 15, coast3)]), ["mine", "port"])
+    assert [p.kind for p in both] == ["mine", "port"] and both[1].province == 3 and both[0].province == 2, both
+    # deterministic
+    assert hp.place_state(crop(arable=peak(15, 50)), ["farm", "wood"]) == \
+        hp.place_state(crop(arable=peak(15, 50)), ["farm", "wood"])
+
+    # --- --apply on a temp worksheet: only the targeted lines change, CRLF kept
+    nl = "\r\n"
+    rows = [
+        {"state": "S", "hub": "city", "name": "Host", "anchor": [10, 10], "source": "invented"},
+        {"state": "S", "hub": "farm", "name": "Stäck", "anchor": [10, 10], "source": "invented",
+         "note": "Khazalid coinage; farm: highest arable; stacked, state too small for its own seed",
+         "stack_on": "city"},
+        {"state": "S", "hub": "wood", "name": "Kept", "anchor": [10, 10], "source": "invented",
+         "note": "stacked, one-seed state", "stack_on": "city"},
+        {"state": "T", "hub": "city", "name": "Other", "anchor": [50, 50], "source": "invented"}]
+    lines = ["{", ' "_comment": "test",', ' "hubs": [']
+    lines += ["  " + json.dumps(r, ensure_ascii=False) + ("," if i < len(rows) - 1 else "")
+              for i, r in enumerate(rows)]
+    lines += [" ]", "}", ""]
+    text = nl.join(lines)
+
+    def key(r):
+        return {k: r[k] for k in ("state", "hub", "name", "anchor")}
+
+    prop = {"index_mode": "unplaced",
+            "released": [{"row": key(rows[1]), "new_anchor": [30, 12],
+                          "note": "anchor: highest smoothed arable (#9786)"}],
+            "kept": [{"row": key(rows[2]), "note": pha.kept_note(1, 4)}], "no_site": []}
+    with tempfile.TemporaryDirectory() as td:
+        wp = Path(td) / "hub_worksheet.json"
+        wp.write_bytes(text.encode("utf-8"))
+        assert pha.apply_proposal(wp, prop) == {"released": 1, "kept": 1}
+        out = wp.read_bytes().decode("utf-8").split(nl)
+        src = text.split(nl)
+        changed = [i for i, (a, b) in enumerate(zip(src, out)) if a != b]
+        assert len(out) == len(src) and changed == [4, 5], changed
+        assert out[4] == ('  {"state": "S", "hub": "farm", "name": "Stäck", "anchor": [30, 12], '
+                          '"source": "invented", "note": "Khazalid coinage; anchor: highest smoothed '
+                          'arable (#9786)"},'), out[4]
+        assert out[5] == ('  {"state": "S", "hub": "wood", "name": "Kept", "anchor": [10, 10], '
+                          '"source": "invented", "note": "stacked: 1 passable province for 4 slots '
+                          '(#9786)", "stack_on": "city"},'), out[5]
+        for bad, frag in ((dict(prop, index_mode="pre-11763"), "older than #11763"),
+                          (dict(prop, released=[dict(prop["released"][0], new_anchor=[50, 50])]),
+                           "already a worksheet anchor")):
+            wp.write_bytes(text.encode("utf-8"))
+            try:
+                pha.apply_proposal(wp, bad)
+                raise AssertionError(f"--apply must refuse: {frag}")
+            except SystemExit as e:
+                assert frag in str(e), e
+            assert wp.read_bytes().decode("utf-8") == text, "a refused apply writes nothing"
+    print("hub unstack (#9786): release order + allowed stacks, validator (unjustified stack error/"
+          "warning, landlocked port), per-kind placement (clean province, separation, margin, "
+          "impassable margin, woodland pole flag, port sea, dot fallback, order retry, ties), "
+          "targeted --apply self-check passed.")
 
 
 def _selfcheck_adjacencies() -> None:
@@ -8353,6 +8543,7 @@ def run_check() -> int:
           "# AUTOGEN lines, missing-key failures, per-file provisional count self-check passed.")
     _selfcheck_hub_stack()
     _selfcheck_hub_equal_join()
+    _selfcheck_hub_unstack()
     _selfcheck_adjacencies()
     print("adjacencies: line extraction (straight/bent/seam ok; T/loop/dot/touching/ambiguous/"
           "same-province skipped, pins), worksheet matching (tolerance, one-to-one, stale), "

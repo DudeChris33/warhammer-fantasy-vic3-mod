@@ -433,7 +433,7 @@ def validate(
             for extra in extra_loc_dirs:
                 hub_loc_keys |= _parse_loc_keys(extra)
             errors += _check_hub_anchors(
-                bitmap, states, sea_colors, hub_loc_keys, hub_index)
+                bitmap, states, sea_colors, hub_loc_keys, hub_index, warnings)
             acc_errors, acc_warnings = _check_hub_accounting(hub_worksheet_path, hub_index)
             errors += acc_errors
             if warnings is not None:
@@ -928,7 +928,7 @@ def _check_hub_accounting(worksheet_path: Path | None, hub_index: dict | None
 
 def _check_hub_anchors(bitmap: "ProvinceBitmap", states: list[ParsedState],
                        sea_colors: set[Color], loc_keys: set[str],
-                       hub_index: dict) -> list[str]:
+                       hub_index: dict, warnings: list[str] | None = None) -> list[str]:
     """#3665 hub-anchor checks, straight off the bitmap so they can catch a
     disagreement between the seeded cut and the emitted state (they never re-read
     the derived index for the answer, only for which pixel to look at):
@@ -945,7 +945,12 @@ def _check_hub_anchors(bitmap: "ProvinceBitmap", states: list[ParsedState],
       legitimate small-state case; impassable provinces can never host a hub);
     * a ``stack_on`` entry (board #3666) resolves to exactly its host's colour —
       the host being the non-stack entry with the same anchor whose ``hub`` is the
-      stack's ``stack_on`` — and a stacked ``port`` needs a coastal host.
+      stack's ``stack_on`` — and a stacked ``port`` needs a coastal host;
+    * a ``port`` entry in a state with no ``naval_exit_id`` fails (#9786);
+    * a state stacks no more of its slot rows than its passable provinces force,
+      ``max(0, L - P)`` (#9786, ``hub_placement.allowed_stacks``): an error once the
+      index has #11763's ``unplaced`` list, before that one summary warning appended
+      to ``warnings`` (dropped when ``None``).
     """
     from worldgen.raster import color_to_hex
 
@@ -960,6 +965,7 @@ def _check_hub_anchors(bitmap: "ProvinceBitmap", states: list[ParsedState],
             owner[col] = st
     coastal = bitmap.coastal_colors(sea_colors)
     per_state: dict[str, list[tuple[str, Color, ParsedState]]] = {}
+    slot_rows: dict[str, tuple[ParsedState, list[tuple[str, bool, str]]]] = {}
 
     hosts: dict[tuple[tuple[int, int], str], Color] = {}
     for h in hub_index["hubs"]:
@@ -1010,6 +1016,11 @@ def _check_hub_anchors(bitmap: "ProvinceBitmap", states: list[ParsedState],
             continue
         if actual in dup:
             errors.append(f"hub '{name}': anchor province {color_to_hex(actual)} is claimed by multiple states")
+        slot_rows.setdefault(st.key, (st, []))[1].append((hub, bool(h.get("stack_on")), name))
+        if hub == "port" and st.naval_exit_id is None:
+            errors.append(
+                f"hub '{name}' ({st.key}): a port row in a state with no naval exit (landlocked); "
+                f"drop the row (#9786)")
         declared = st.hubs.get(hub)
         if declared != actual:
             errors.append(
@@ -1039,6 +1050,35 @@ def _check_hub_anchors(bitmap: "ProvinceBitmap", states: list[ParsedState],
                         f"but the state has {n_prov} passable provinces for {n_hubs} distinct "
                         f"non-stack anchor hub(s) — give them separate provinces or mark one "
                         f"stack_on")
+
+    # #9786: a stack is allowed only where the count forces it. Per state, one slot row per kind
+    # (a seeded row holds the slot before a stacked one); at most max(0, L - P) of the L slot rows
+    # may share a province, P the passable provinces.
+    from worldgen.hub_placement import allowed_stacks
+
+    strict = "unplaced" in hub_index
+    loose: list[str] = []
+    for skey, (st, items) in sorted(slot_rows.items()):
+        holders: dict[str, tuple[bool, str]] = {}
+        for hub, stacked, name in items:
+            if hub not in holders or (holders[hub][0] and not stacked):
+                holders[hub] = (stacked, name)
+        stacked_names = sorted(n for s, n in holders.values() if s)
+        n_prov = len(set(st.provinces) - set(st.impassable))
+        allowed = allowed_stacks(n_prov, len(holders))
+        if len(stacked_names) > allowed:
+            msg = (f"{skey}: {len(stacked_names)} stacked hub(s) {stacked_names} but the state has "
+                   f"{n_prov} passable provinces for {len(holders)} slot row(s), so at most {allowed} "
+                   f"may stack; unstack (propose_hub_anchors.py, #9786)")
+            if strict:
+                errors.append(msg)
+            else:
+                loose.append(skey)
+    if loose and warnings is not None:
+        warnings.append(f"{len(loose)} state(s) stack more hubs than their passable provinces force "
+                        f"({', '.join(loose[:5])}{', ...' if len(loose) > 5 else ''}); an error once "
+                        f"hub_anchors_index.json has #11763's 'unplaced' list - unstack with "
+                        f"propose_hub_anchors.py (#9786)")
     return errors
 
 
