@@ -79,6 +79,9 @@ real-world stand-ins (``worldgen.real_world_economics``, until #3684). The run w
 ``validate_map.py`` re-checks. ``--rekey-economics`` repairs stale key cells and re-anchors a row
 whose old anchor still lies inside its state. A worksheet edit, a new biome grid or a new wind
 layer forces this script and then ``generate_building_history.py`` (it reads the emitted fields).
+A drawn state listed in the hand-authored ``mapgen/config/state_traits.json`` (key plus naming
+anchor, ids defined in ``common/state_traits/``; ``worldgen.state_traits``, #10270) gets a
+``traits = { ... }`` line after ``provinces`` / ``impassable``; every other state emits none.
 
 Run ``mapgen/render_land_regions_preview.py`` afterwards for the numbered
 review render + CSV worksheet — the persisted naming input this script reads
@@ -118,7 +121,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import canvas_frame, map_config  # noqa: E402
 from worldgen import (climate_economics, land_economics, land_naming, land_state_numbering,  # noqa: E402
-                      raster, real_world_economics, schema, scope_additions, sources)
+                      raster, real_world_economics, schema, scope_additions, sources, state_traits)
 from worldgen.statefile import (  # noqa: E402
     ProvinceInfo,
     pick_hubs,
@@ -205,6 +208,11 @@ CLIMATE_OVERRIDES_PATH = TOOLS_DIR / "config" / "climate_overrides.json"
 #: What the emitted farmland was computed from (hashes of the worksheet, the two decoded rasters
 #: and the model); validate_map fails when any of them moved since (#3677).
 ECONOMICS_STAMP_PATH = DERIVED_DIR / "land_economics_stamp.json"
+#: Hand-authored per-state traits (#10270; worldgen.state_traits), keyed on the canon state key +
+#: naming anchor; optional (absent = no state carries a trait). Ids must be defined in this mod's
+#: common/state_traits/ (replace_paths-blanked, so vanilla's do not load).
+STATE_TRAITS_PATH = TOOLS_DIR / "config" / "state_traits.json"
+STATE_TRAITS_DIR = MOD_ROOT / "common" / "state_traits"
 
 BOM = b"\xef\xbb\xbf"
 INDENT = "\t"
@@ -943,6 +951,23 @@ def main(argv: list[str] | None = None) -> int:
         log(f"{len(rekeys)} row(s) rekeyed and {len(reanchors)} re-anchored in "
             f"{ECONOMICS_WORKSHEET_PATH.name}; nothing emitted", t0)
         return 0
+
+    # --- per-state traits (#10270; worldgen.state_traits) ------------------------
+    # Same identity as the economics worksheet (after --rekey-economics, which a stale trait row
+    # must not block); every error is reported before anything is written.
+    trait_rows: dict[str, state_traits.TraitRow] = {}
+    if STATE_TRAITS_PATH.is_file():
+        try:
+            trait_rows = state_traits.load_state_traits(STATE_TRAITS_PATH)
+        except schema.SchemaError as exc:
+            raise SystemExit(str(exc))
+        trait_errors = state_traits.check_state_traits(
+            trait_rows, econ_identity, sea_keys, state_traits.load_trait_ids(STATE_TRAITS_DIR))
+        if trait_errors:
+            raise SystemExit(f"{STATE_TRAITS_PATH.name}: {len(trait_errors)} error(s):\n"
+                             + "\n".join(f"  - {e}" for e in trait_errors))
+    n_traits_emitted = 0
+
     rw_model = real_world_economics.load(REAL_WORLD_CONFIG_PATH, REAL_WORLD_ZONES_PATH)
     rw_by_region: dict[int, dict] = {}
     if rw_model is not None:
@@ -1117,7 +1142,9 @@ def main(argv: list[str] | None = None) -> int:
             arable_land=farm_arable[region_id],
             arable_resources=list(climate_economics.CLASS_CROPS[farm_class]),
             capped_resources=dict(default_econ.capped_resources if rw is None else rw["capped_resources"]),
-            resources=default_econ.resources if rw is None else rw["resources"])
+            resources=default_econ.resources if rw is None else rw["resources"],
+            traits=trait_rows[key].traits if is_drawn and key in trait_rows else ())
+        n_traits_emitted += len(state_default.traits)
         econ = land_economics.resolve_economics(row, state_default)
         subsistence_counts[econ.subsistence_building] = subsistence_counts.get(econ.subsistence_building, 0) + 1
         arable_emitted += econ.arable_land
@@ -1256,6 +1283,7 @@ def main(argv: list[str] | None = None) -> int:
     log(f"economics: {n_econ_sheet} drawn state(s) carry worksheet values, {n_econ_default} drawn state(s) "
         f"and {n_econ_placeholder} placeholder(s) are on the climate model alone; subsistence: "
         + ", ".join(f"{k[len('building_subsistence_'):]} {v}" for k, v in sorted(subsistence_counts.items())), t0)
+    log(f"state traits: {len(trait_rows)} row(s), {n_traits_emitted} trait(s) emitted", t0)
     if econ_errors:
         raise SystemExit(f"{len(econ_errors)} land economics error(s) in "
                          f"{ECONOMICS_WORKSHEET_PATH.name}:\n  " + "\n  ".join(econ_errors))

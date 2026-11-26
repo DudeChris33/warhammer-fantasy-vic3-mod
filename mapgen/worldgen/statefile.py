@@ -298,6 +298,10 @@ def render_land_state(
     lines.append(f"{INDENT}provinces = {_hex_list(province_colors)}")
     if impassable_colors:
         lines.append(f"{INDENT}impassable = {_hex_list(impassable_colors)}")
+    if econ.traits:
+        # vanilla's place: after provinces/impassable, before the hubs (00_west_europe.txt) (#10270)
+        traits = " ".join(f'"{t}"' for t in econ.traits)
+        lines.append(f"{INDENT}traits = {{ {traits} }}")
     for hub in ("city", "farm", "mine", "wood"):
         lines.append(f"{INDENT}{hub} = {color_to_hex(hubs[hub])}")
     if state.coastal:
