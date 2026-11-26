@@ -1,0 +1,25 @@
+### Fixture subset of the mod's common/combat_unit_types (file order matters: the last unlocked type of a group wins)
+combat_unit_type_irregular_infantry = {
+	group = combat_unit_group_infantry
+	max_manpower = 1000
+}
+combat_unit_type_line_infantry = {
+	group = combat_unit_group_infantry
+	unlocking_technologies = { line_infantry }
+}
+combat_unit_type_cannon_artillery = {
+	group = combat_unit_group_artillery
+	unlocking_technologies = { artillery }
+}
+combat_unit_type_hussars = {
+	group = combat_unit_group_cavalry
+	unlocking_technologies = { standing_army }
+}
+combat_unit_type_cuirassiers = {
+	group = combat_unit_group_cavalry
+	unlocking_technologies = { line_infantry }
+}
+combat_unit_type_low_tier_marines = {
+	group = combat_unit_group_marines
+	unlocking_technologies = { line_infantry }
+}

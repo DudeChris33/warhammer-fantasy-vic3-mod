@@ -1,0 +1,12 @@
+region_west = {
+	capital_province = x000006
+	states = { STATE_ALPHA STATE_BETA STATE_DELTA }
+}
+region_east = {
+	capital_province = x000004
+	states = { STATE_GAMMA STATE_EPSILON }
+}
+region_north = {
+	capital_province = x000009
+	states = { STATE_ZETA STATE_ETA }
+}

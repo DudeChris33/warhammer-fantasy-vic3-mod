@@ -1,0 +1,5 @@
+# skipped by the generator: a land state named here would otherwise be in two regions
+region_sea = {
+	capital_province = x0000FF
+	states = { STATE_SEA STATE_ALPHA }
+}

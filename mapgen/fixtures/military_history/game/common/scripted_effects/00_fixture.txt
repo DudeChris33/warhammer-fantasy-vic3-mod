@@ -1,0 +1,9 @@
+effect_starting_technology_strong_tech = {
+	add_technology_researched = standing_army
+	add_technology_researched = line_infantry
+	add_technology_researched = artillery
+	add_technology_researched = drydocks
+}
+effect_starting_technology_plain_tech = {
+	add_technology_researched = standing_army
+}

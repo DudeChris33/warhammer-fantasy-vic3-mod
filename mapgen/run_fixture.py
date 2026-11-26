@@ -7671,6 +7671,16 @@ def _selfcheck_building_history() -> None:
     generate_building_history.run_fixture_check(TOOLS_DIR / "fixtures" / "building_history")
 
 
+def _selfcheck_military_history() -> None:
+    """Starting armies and fleets (#12074): golden output, determinism, who is armed (UNO and decentralized tags
+    are not), sizes by pops x weight at exact totals, the unit-type tech gate (an unresolved tag fields irregulars
+    only), the small-region merge, the port rule for fleets, the hard errors and the text re-check catching
+    hand-broken output, on ``mapgen/fixtures/military_history/``."""
+    import generate_military_history
+
+    generate_military_history.run_fixture_check(TOOLS_DIR / "fixtures" / "military_history")
+
+
 def _selfcheck_smooth_cr_borders() -> None:
     """smooth_cr_borders: a stair-stepped two-state boundary on a synthetic island is smoothed
     deterministically, keeps its states, ends on the coast and still seals every state."""
@@ -7727,6 +7737,10 @@ def run_check() -> int:
     print("building_history: tech-gated building emission (railway without the tech refused, locked method "
           "never chosen, unresolved tech set -> tech-free only, resource/anchor/id/job-cap errors, "
           "independent verifier on hand-broken output and changed country history, port coverage of cut-off pieces) self-check passed.")
+    _selfcheck_military_history()
+    print("military_history: starting armies and fleets (exact world totals by pops x weight, tech-gated unit "
+          "types, small regions merged into the main one, fleets only at an owned port hub, hard errors, text "
+          "re-check on hand-broken output) self-check passed.")
     _selfcheck_smooth_cr_borders()
     print("smooth_cr_borders: deterministic label-field smoothing keeps states, coast ends and the seal "
           "self-check passed.")

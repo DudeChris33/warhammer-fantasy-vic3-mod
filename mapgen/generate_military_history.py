@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Write starting armies and fleets into ``common/history/military_formations/NN_*.txt`` (#12074).
+
+Reads the hand-authored ``mapgen/config/military_history/formations.json`` (see its README), the emitted
+``common/history/{states,pops,countries}``, the state ports in ``map_data/state_regions``, the land strategic regions
+in ``common/strategic_regions`` and the unit types in ``common/combat_unit_types``; writes one file per land
+``map_data/state_regions/NN_*.txt`` (the same names), header-only where no tag is placed. Sizes, homes, unit types
+(the tech gate, failing closed), fleets and every hard error are documented in ``worldgen/military_history.py``.
+``--check`` regenerates in memory, re-reads the result through ``check_texts`` and compares it with the files on
+disk. Output is UTF-8 with a BOM and LF endings, like the sibling generated files; it is gitignored, so a clean
+clone runs this before ``deploy.ps1``. A generated file set: never hand-edit it. Run it after
+``generate_pop_history.py`` and ``generate_country_history.py``, and again after any change to ownership, pops or
+country history.
+
+Usage::
+
+    python mapgen/generate_military_history.py                   # write the files
+    python mapgen/generate_military_history.py --check           # exit 1 if stale or invalid
+    python mapgen/generate_military_history.py --report-md PATH  # also write the lore-review sheet
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from worldgen import military_history as mh  # noqa: E402
+from worldgen import state_history as sh  # noqa: E402
+
+MOD_ROOT = Path(__file__).resolve().parent.parent
+CONFIG_DIR = MOD_ROOT / "mapgen" / "config" / "military_history"
+OUT_REL = Path("common") / "history" / "military_formations"
+BOM = b"\xef\xbb\xbf"
+
+
+def build(root: Path, config_dir: Path):
+    cfg = mh.load_config(config_dir)
+    world = mh.load_world(root)
+    p = mh.plan(cfg, world)
+    return cfg, world, p, mh.render_all(p)
+
+
+def _read(path: Path) -> str | None:
+    return sh.normalize_text(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def run(root: Path, config_dir: Path, check: bool, report_md: Path | None = None) -> int:
+    cfg, world, p, texts = build(root, config_dir)
+    errors = mh.invariants(p, cfg, world) + mh.check_texts(texts, cfg, world)
+    print(mh.summary(p))
+    for w in p.warnings:
+        print(f"WARNING: {w}", file=sys.stderr)
+    if report_md is not None:
+        report_md.parent.mkdir(parents=True, exist_ok=True)
+        report_md.write_text(mh.markdown_report(cfg, world, p), encoding="utf-8")
+    out = root / OUT_REL
+    if check:
+        for name, text in sorted(texts.items()):
+            if _read(out / name) != text:
+                errors.append(f"{OUT_REL.as_posix()}/{name} is stale -- run generate_military_history.py")
+        if out.exists():
+            for f in sorted(out.glob("*.txt")):
+                if f.name not in texts:
+                    errors.append(f"{OUT_REL.as_posix()}/{f.name} is not a generated file -- run generate_military_history.py")
+    else:
+        if errors:
+            for e in errors:
+                print(f"ERROR: {e}", file=sys.stderr)
+            return 1
+        out.mkdir(parents=True, exist_ok=True)
+        for f in sorted(out.glob("*.txt")):
+            if f.name not in texts:
+                f.unlink()
+        for name, text in sorted(texts.items()):
+            (out / name).write_bytes(BOM + text.encode("utf-8"))
+        print(f"wrote {len(texts)} files")
+    for e in sorted(set(errors)):
+        print(f"ERROR: {e}", file=sys.stderr)
+    return 1 if errors else 0
+
+
+def update_fixture(fixture: Path) -> int:
+    _, _, _, texts = build(fixture / "game", fixture / "config")
+    exp = fixture / "expected"
+    exp.mkdir(parents=True, exist_ok=True)
+    for f in exp.glob("*.txt"):
+        f.unlink()
+    for name, text in texts.items():
+        (exp / name).write_bytes(BOM + text.encode("utf-8"))
+    print("fixture expected/ rewritten")
+    return 0
+
+
+def run_fixture_check(fixture: Path) -> None:
+    """Regression-check the generator on ``mapgen/fixtures/military_history/`` (see its README): golden output,
+    determinism, the tech gate, the region merge, the port rule and the hard errors."""
+    game, cfgdir = fixture / "game", fixture / "config"
+    cfg, world, p, texts = build(game, cfgdir)
+    names = sorted(f.name for f in (fixture / "expected").glob("*.txt"))
+    assert names == sorted(texts), f"military_history fixture: files {sorted(texts)} != expected/ {names}"
+    for name, text in texts.items():
+        golden = sh.normalize_text((fixture / "expected" / name).read_text(encoding="utf-8"))
+        assert golden == text, f"military_history fixture: {name} differs from expected/ (run --update-fixture)"
+    assert not mh.invariants(p, cfg, world), mh.invariants(p, cfg, world)
+    assert not mh.check_texts(texts, cfg, world), mh.check_texts(texts, cfg, world)
+    assert build(game, cfgdir)[3] == texts, "military_history output must be deterministic"
+    t = p.tags
+    # who is armed: UNO and the decentralized DDD field nothing; every other owner does
+    assert set(t) == {"AAA", "BBB", "CCC"}, sorted(t)
+    assert set(p.excluded) == {"DDD", "UNO"}, p.excluded
+    assert not any("c:DDD" in x or "c:UNO" in x for x in texts.values())
+    # totals exact; sizes by pops x weight (AAA is a weight-2 faction)
+    assert sum(tp.battalions for tp in t.values()) == cfg.target_battalions
+    assert sum(tp.ships for tp in t.values()) == cfg.target_ships
+    assert (t["AAA"].battalions, t["BBB"].battalions, t["CCC"].battalions) == (12, 3, 5), \
+        {k: v.battalions for k, v in t.items()}
+    # tech gate: AAA has every tech (last type of each group), BBB only standing_army (irregulars + hussars, artillery
+    # share to infantry), CCC is unresolved (no techs: irregular infantry only)
+    assert t["AAA"].types == {"infantry": "combat_unit_type_line_infantry", "cavalry": "combat_unit_type_cuirassiers",
+                              "artillery": "combat_unit_type_cannon_artillery"}, t["AAA"].types
+    assert t["BBB"].types == {"infantry": "combat_unit_type_irregular_infantry", "cavalry": "combat_unit_type_hussars"}, t["BBB"].types
+    assert not world.tags["CCC"].resolved and t["CCC"].types == {"infantry": "combat_unit_type_irregular_infantry"}
+    # region merge: AAA's lone battalion in region_east would be a token garrison, so it joins the capital's region
+    assert {a.region for a in t["AAA"].armies} == {"region_west"} and t["AAA"].merged == ["region_east"]
+    # chunking: AAA's 12 battalions exceed max_formation_battalions 8 -> two near-equal armies
+    assert [sum(k for _, _, k in a.units) for a in t["AAA"].armies] == [6, 6]
+    # split state GAMMA: units only for the owner that holds the slice, and pops keyed by (state, tag)
+    for tp in t.values():
+        for a in tp.armies:
+            for s, _, _ in a.units:
+                assert s in world.states_of[tp.tag]
+    # port rule: CCC owns GAMMA's port hub province, BBB holds a slice of GAMMA but not its hub; CCC's fleet sits
+    # in GAMMA's region; no drydocks -> no capital ships for CCC; AAA (drydocks) gets them
+    assert mh.port_states("BBB", world) == ["STATE_ALPHA"] and mh.port_states("CCC", world) == ["STATE_GAMMA"]
+    assert [f.region for f in t["CCC"].fleets] == ["region_east"]
+    assert all(s != "ship_type_ship_of_the_line" for f in t["CCC"].fleets for s, _ in f.ships)
+    assert any(s == "ship_type_ship_of_the_line" for f in t["AAA"].fleets for s, _ in f.ships)
+    # file placement: capital's file, else the most populous state's; the empty file is header-only
+    assert p.files == {"01_west.txt": ["AAA", "BBB"], "02_east.txt": ["CCC"], "03_empty.txt": []}, p.files
+    assert texts["03_empty.txt"] == mh.HEADER
+    # config rows for an unknown tag or one that fields no army warn and are ignored
+    assert any("ZZZ is not a defined country" in w for w in p.warnings), p.warnings
+    assert any("navies: DDD fields no army" in w for w in p.warnings), p.warnings
+
+    def refuses(mutate, needle: str, *, game_mutate=None) -> None:
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            shutil.copytree(cfgdir, tmp / "config")
+            shutil.copytree(game, tmp / "game")
+            if mutate:
+                mutate(tmp / "config")
+            if game_mutate:
+                game_mutate(tmp / "game")
+            mh.plan(mh.load_config(tmp / "config"), mh.load_world(tmp / "game"))
+        except mh.MilitaryHistoryError as exc:
+            assert needle in str(exc), f"expected {needle!r} in {exc}"
+        else:
+            raise AssertionError(f"expected a MilitaryHistoryError containing {needle!r}")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def edit(fn):
+        def go(d: Path) -> None:
+            doc = json.loads((d / "formations.json").read_text(encoding="utf-8"))
+            fn(doc)
+            (d / "formations.json").write_text(json.dumps(doc), encoding="utf-8")
+        return go
+
+    refuses(edit(lambda d: d["factions"].pop("plain")), "has no row in formations.json factions")
+    refuses(edit(lambda d: d["factions"]["plain"]["mix"].__setitem__("cavalry", 50)), "mix must sum to 100")
+    refuses(edit(lambda d: d["factions"]["plain"].pop("source")), "missing 'source'")
+    refuses(edit(lambda d: d["navies"].__setitem__("DDX", {"weight": 1})), "missing 'source'")
+    # a listed navy whose owner holds no port hub province (GAMMA's hub moves to BBB's slice: CCC is left portless)
+    refuses(None, "owns no port hub province",
+            game_mutate=lambda g: _replace(g / "map_data" / "state_regions" / "02_east.txt", "port = x000004", "port = x000005"))
+    # the recruitment cap: too few pops for the allocation
+    refuses(edit(lambda d: d["limits"].__setitem__("pops_per_battalion", 400000)), "exceed its recruitment cap")
+    # a config error in the ship roles
+    refuses(edit(lambda d: d["ship_types"]["ship_type_frigate"].__setitem__("techs", ["drydocks"])), "screen type")
+    # the text re-check catches hand-broken output
+    first = texts["01_west.txt"]
+
+    def broken(new: str, needle: str) -> None:
+        errs = mh.check_texts({**texts, "01_west.txt": new}, cfg, world)
+        assert any(needle in e for e in errs), f"check_texts missed {needle!r}: {errs}"
+
+    broken(first.replace("combat_unit_type_irregular_infantry", "combat_unit_type_line_infantry", 1), "needs tech line_infantry")
+    broken(first.replace("s:STATE_ALPHA", "s:STATE_DELTA", 1), "is not a state it owns")
+    broken(first.replace("hq_region = sr:region_west", "hq_region = sr:region_nowhere", 1), "not a land strategic region")
+    broken(first.replace("count = 1\n", "count = 2\n", 1), "target_battalions")
+    broken(first.rstrip("\n}\n") + "\n", "balance")
+
+
+def _replace(path: Path, old: str, new: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    assert old in text, (path, old)
+    path.write_text(text.replace(old, new, 1), encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="exit 1 if a generated file is stale or breaks a rule")
+    ap.add_argument("--update-fixture", action="store_true", help="rewrite mapgen/fixtures/military_history/expected/")
+    ap.add_argument("--report-md", type=Path, help="write the lore-review sheet (markdown) to this path")
+    args = ap.parse_args(argv)
+    try:
+        if args.update_fixture:
+            return update_fixture(MOD_ROOT / "mapgen" / "fixtures" / "military_history")
+        return run(MOD_ROOT, CONFIG_DIR, args.check, args.report_md)
+    except mh.MilitaryHistoryError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

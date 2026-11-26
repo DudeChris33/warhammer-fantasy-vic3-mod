@@ -1,0 +1,4 @@
+STATE_SEA = {
+    id = 8
+    provinces = { x0000FF }
+}

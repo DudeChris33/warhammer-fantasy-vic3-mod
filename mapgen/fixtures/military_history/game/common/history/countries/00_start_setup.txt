@@ -1,0 +1,15 @@
+COUNTRIES = {
+	c:AAA ?= {
+		effect_starting_technology_strong_tech = yes
+	}
+	c:BBB ?= {
+		effect_starting_technology_plain_tech = yes
+	}
+	c:CCC ?= {
+		effect_starting_technology_plain_tech = yes
+		mystery_effect = yes
+	}
+	c:DDD ?= {
+		effect_starting_technology_plain_tech = yes
+	}
+}
