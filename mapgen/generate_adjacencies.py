@@ -96,6 +96,9 @@ def _state_names() -> dict[adj.Color, str]:
 
 def derive(*, need_worksheet: bool, load_rows: bool = True, pins=None):
     """Shared pipeline: (crossings, skipped, lines, rows, code_map) or a SystemExit."""
+    # Every mode goes through here and reads full.ora#adjacencies: refuse an
+    # unconfirmed source first (board #12098).
+    sources.verify_or_refuse()
     for p in (PROVINCES_PNG, PROVINCES_INDEX):
         if not p.is_file():
             raise SystemExit(f"missing {p} - run generate_provinces.py first")

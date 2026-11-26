@@ -5843,6 +5843,99 @@ def _write_test_ora(path: Path, w: int, h: int, layers: list[dict]) -> None:
         zf.writestr("stack.xml", stack_xml)
 
 
+def _selfcheck_source_guard() -> None:
+    """Every generator that reads Chris's ``full.ora`` refuses an unconfirmed
+    source (board #12098: a land-regions run against an unmanifested re-export
+    once rewrote 11 files and dropped three realms with no warning).
+
+    (a) ``sources.verify_or_refuse`` passes a clean synthetic manifest and
+    refuses, with :data:`sources.REFUSE_MESSAGE` and the error on stderr, a
+    tampered ``.ora`` and one with no manifest row; (b) ``generate_land_regions``
+    and ``generate_adjacencies`` call it before any source read, in every mode
+    that reads one. Synthetic only: never touches ``sources/``."""
+    import contextlib
+    import io as _io
+    import tempfile
+
+    import numpy as np
+
+    import generate_adjacencies as gadj
+    import generate_land_regions as glr
+    from worldgen import sources as src_mod
+
+    def _refused(fn) -> str:
+        err = _io.StringIO()
+        try:
+            with contextlib.redirect_stderr(err):
+                fn()
+        except SystemExit as exc:
+            if str(exc) != src_mod.REFUSE_MESSAGE:
+                raise AssertionError(f"wrong refusal: {exc!r}") from None
+            return err.getvalue()
+        raise AssertionError("expected the manifest guard to refuse")
+
+    # --- (a) the guard itself, on a synthetic sources dir ---------------------
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        sdir = tmp / "sources"
+        sdir.mkdir()
+        rgba = np.zeros((4, 6, 4), dtype=np.uint8)
+        rgba[1, 2] = (255, 255, 0, 255)
+        ora = sdir / "full.ora"
+        _write_test_ora(ora, 6, 4, [{"name": "strategic_regions", "rgba": rgba},
+                                    {"name": "adjacencies", "rgba": rgba}])
+        other = sdir / "other.png"
+        other.write_bytes(b"not an image")
+        reg_dir = tmp / "registration"
+        reg_dir.mkdir()
+        layers = tmp / "source_layers.json"
+        layers.write_text(json.dumps({"strategic_regions": "full.ora#strategic_regions",
+                                      "adjacencies": "full.ora#adjacencies"}), encoding="utf-8")
+
+        def _manifest(rows) -> Path:
+            p = tmp / "SOURCES.md"
+            p.write_text(f"{src_mod.MANIFEST_BEGIN}\n{src_mod.render_table(rows)}\n"
+                         f"{src_mod.MANIFEST_END}\n", encoding="utf-8")
+            return p
+
+        def _row(path: Path) -> "src_mod.ManifestRow":
+            return src_mod.ManifestRow(path.name, src_mod.image_dims(path), str(path.stat().st_size),
+                                       src_mod.sha256_of(path), "test", "test", "no")
+
+        kw = dict(sources_dir=sdir, registration_dir=reg_dir, source_layers_path=layers)
+        manifest = _manifest([_row(ora)])
+        src_mod.verify_or_refuse(manifest_path=manifest, **kw)  # clean: no exit
+
+        with open(ora, "ab") as fh:
+            fh.write(b"\x00")  # an unconfirmed re-export
+        err = _refused(lambda: src_mod.verify_or_refuse(manifest_path=manifest, **kw))
+        assert "full.ora: SHA-256 mismatch" in err, err
+
+        manifest = _manifest([_row(other)])  # full.ora not in the manifest at all
+        err = _refused(lambda: src_mod.verify_or_refuse(manifest_path=manifest, **kw))
+        assert "full.ora has no row" in err, err
+
+    # --- (b) both generators refuse before their first source read ------------
+    def _no_read(*_a, **_k):
+        raise AssertionError("a source was read before the manifest guard ran")
+
+    saved = {n: getattr(src_mod, n) for n in
+             ("verify", "read_source_rgba", "load_source_image", "load_source_image_rgba")}
+    try:
+        src_mod.verify = lambda **_k: ["fixture: forced manifest mismatch"]
+        for n in ("read_source_rgba", "load_source_image", "load_source_image_rgba"):
+            setattr(src_mod, n, _no_read)
+        for argv in ([], ["--rekey-economics"]):
+            err = _refused(lambda: glr.main(argv))
+            assert "forced manifest mismatch" in err, (argv, err)
+        for argv in ([], ["--review"], ["--zoom", "1"], ["--sync"], ["--write"], ["--check"]):
+            err = _refused(lambda: gadj.main(argv))
+            assert "forced manifest mismatch" in err, (argv, err)
+    finally:
+        for n, fn in saved.items():
+            setattr(src_mod, n, fn)
+
+
 def _selfcheck_alpha_zero() -> None:
     """Nothing at alpha 0 is ever read as paint (Chris, 2026-10-15).
 
@@ -7753,6 +7846,10 @@ def run_check() -> int:
           "missing/duplicate-name and empty-layer refusals, malformed-archive errors, "
           "split_ref, image_dims, manifest SHA-256 guard, source_layers.json refusals + "
           "verify() step 4, flat-file alpha-0 zeroing, determinism) self-check passed.")
+    _selfcheck_source_guard()
+    print("source guard: verify_or_refuse passes a clean manifest and refuses a tampered or "
+          "unmanifested .ora; generate_land_regions and generate_adjacencies refuse before any "
+          "source read, every reading mode self-check passed.")
     world = schema.load_world(WORLD_DIR)
     width, height = FIXTURE_CANVAS
 

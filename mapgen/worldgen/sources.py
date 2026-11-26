@@ -567,6 +567,23 @@ def verify(
     return errors
 
 
+REFUSE_MESSAGE = "source manifest verification failed — refusing to generate"
+
+
+def verify_or_refuse(**kwargs) -> None:
+    """The generator-side guard: run :func:`verify` (same keyword arguments)
+    and, on any error, list them on stderr and ``raise SystemExit`` with
+    :data:`REFUSE_MESSAGE`. Every generator that reads Chris's sources calls
+    this before its first read (board #12098), so an unconfirmed re-export
+    can never silently feed generated files. There is no bypass: a change
+    to a source is pinned with ``--update-manifest`` after Chris confirms it."""
+    errors = verify(**kwargs)
+    if errors:
+        for e in errors:
+            print(f"  - {e}", file=sys.stderr)
+        raise SystemExit(REFUSE_MESSAGE)
+
+
 # ---------------------------------------------------------------------------
 # Verified image loader — the entry point the ingestion stage reads through
 # ---------------------------------------------------------------------------
