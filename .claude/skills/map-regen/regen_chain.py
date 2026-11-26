@@ -72,6 +72,7 @@ GATE = [
     "run_fixture.py --check",
     "validate_map.py",
     "generate_flatmap_textures.py --check",
+    "generate_sea_depth.py --check",          # reads sources/ (the globe); #11807
     "generate_sea_surface_textures.py --check",
     "generate_climate_zones.py --check",
     "generate_terrain_masks.py --biome-grid --check",
