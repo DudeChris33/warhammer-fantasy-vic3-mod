@@ -458,7 +458,9 @@ DEFER_ANCHOR_HALF = 3
 #: the committed source so the land province count stays within 1% of the cut
 #: without the deferred band (2026-11-25: 0.7 gave +4.4%, 0.9 +1.6%, 0.95 +0.5%,
 #: 1.0 -0.8%; the count is steep in this factor, so re-measure before moving it).
-DEFER_CORE_FLOOR_FACTOR = 0.95
+#: 1.0 is the one value that also keeps every tail piece of 5 px or more down by
+#: 30% (0.95: 29.4%).
+DEFER_CORE_FLOOR_FACTOR = 1.0
 
 
 def _new_defer_stats() -> dict[str, int]:
