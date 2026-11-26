@@ -1,0 +1,86 @@
+﻿# [#11809] Partial override of vanilla common/static_modifiers/00_ip5_06_modifiers.txt.
+# Vanilla's file loads again (static_modifiers left replace_paths under #11809); this
+# same-name copy is vanilla 1.15.2 minus the entries below, whose modifier types are
+# missing from docs/modifiers.log (real-world content the mod does not define).
+# Dropped:
+#   supreme_ruthenian_council
+#   ruthenian_representatives
+#   brotherhood_of_saints_cyril_and_methodius
+#   ukrainophile_intelligentsia
+#   hromada
+#   government_funded_prosvita
+#   self_funded_prosvita
+#   encouraged_chlopomania
+#   peasants_truth
+#   letters_from_gallows
+#   latin_alphabet_permitted
+#   hope_for_belarus
+#   homan
+
+#######################################
+# Cultural Renaissances (Ukraine and Belarus)
+#######################################
+
+# Supreme Ruthenian Council
+
+
+# Brotherhood of Saints Cyril and Methodius
+
+
+# Hromada
+
+# Prosvita
+
+
+# Chłopomania
+
+discouraged_chlopomania = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_ig_intelligentsia_approval_add = -2
+}
+
+# Cultural Renaissance
+cultural_renaissance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_pop_attraction_mult = 0.20
+	political_movement_activism_growth_mult = 0.5
+}
+
+# Peasants' Truth
+
+# Letters from Beneath the Gallows
+
+#
+
+latin_alphabet_banned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_education_access_add = -0.05
+	building_art_academy_throughput_add = -0.2
+}
+
+local_linguistics_research = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_society_tech_research_speed_mult = 0.025
+}
+
+restricted_linguistics_research = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+	country_society_tech_research_speed_mult = -0.05
+}
+
+
+
+cultural_foundation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 15
+	country_society_tech_research_speed_mult = 0.1
+	country_law_enactment_speed_mult = 0.3
+	country_law_enactment_success_add = 0.15
+	state_decree_cost_mult = -0.2
+}
+
+culture_suppressed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -15
+	country_society_tech_research_speed_mult = -0.1
+}

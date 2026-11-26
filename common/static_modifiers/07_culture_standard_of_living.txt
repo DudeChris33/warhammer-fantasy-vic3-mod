@@ -1,0 +1,2 @@
+﻿# [#11809] Empty override of vanilla common/static_modifiers/07_culture_standard_of_living.txt.
+# Every entry is dropped: one entry per real-world culture; this mod's culture_standard_of_living_modifiers.txt replaces it.

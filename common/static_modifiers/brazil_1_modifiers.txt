@@ -1,0 +1,3 @@
+﻿# [#11809] Empty override of vanilla common/static_modifiers/brazil_1_modifiers.txt.
+# The file is named for a real-world place, people or person, so the whole pack stays
+# out of the load. Nothing in this mod applies its entries.

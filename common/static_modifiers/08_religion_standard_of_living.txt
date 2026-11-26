@@ -1,0 +1,2 @@
+﻿# [#11809] Empty override of vanilla common/static_modifiers/08_religion_standard_of_living.txt.
+# Every entry is dropped: one entry per real-world religion; this mod's religion_standard_of_living_modifiers.txt replaces it.

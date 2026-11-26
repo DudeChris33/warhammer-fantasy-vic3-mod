@@ -1,0 +1,2 @@
+﻿# [#11809] Empty override of vanilla common/static_modifiers/00_rlit_static_modifiers.txt.
+# Every entry is dropped: 103 of its 164 entries use Russian-literature modifier types missing from docs/modifiers.log; the rest belong to the same blanked Russian-literature content.
