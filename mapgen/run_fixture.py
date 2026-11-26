@@ -3787,6 +3787,190 @@ def _selfcheck_economics_validator() -> None:
         assert sum("land_economics_stamp.json: missing" in e for e in errs) == 1, errs
 
 
+def _selfcheck_state_traits() -> None:
+    """Per-state traits (``worldgen.state_traits``, board #10270): the ``state_traits.json`` loader
+    and each refusal, the trait-id reader on a BOM'd synthetic ``common/state_traits/``, the identity
+    and id check, the emission (vanilla's place after ``provinces`` / ``impassable`` and before the
+    hubs, ids quoted; no traits = byte-identical to an ``Economics`` built without the field),
+    ``resolve_economics`` and ``Economics.from_dict`` carrying traits, and the validator's parse and
+    its two checks (ids defined, emitted == config)."""
+    import validate_map as vm
+    from worldgen import land_economics as le
+    from worldgen import state_traits as stt
+    from worldgen.statefile import render_land_state
+
+    fever = "state_trait_lustrian_jungle_fevers"
+    good = {"state": "STATE_A", "anchor": [10, 20], "traits": [fever, "state_trait_natural_harbors"],
+            "source": "biome_grid jungle 0.97 (#10270)", "note": "n"}
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+
+        def write(obj, name: str = "state_traits.json") -> Path:
+            p = tmp / name
+            p.write_text(obj if isinstance(obj, str) else json.dumps(obj), encoding="utf-8")
+            return p
+
+        # (a) loader round-trip: file order, tuple traits, BOM tolerated, note optional
+        p = write({"_comment": "c", "states": [good, {**good, "state": "STATE_B", "anchor": [30, 40],
+                                                      "traits": [fever], "note": ""}]})
+        rows = stt.load_state_traits(p)
+        assert list(rows) == ["STATE_A", "STATE_B"], list(rows)
+        a = rows["STATE_A"]
+        assert a.anchor == (10, 20) and a.traits == (fever, "state_trait_natural_harbors") and a.index == 0, a
+        bom = tmp / "bom.json"
+        bom.write_bytes(b"\xef\xbb\xbf" + json.dumps({"states": [{k: v for k, v in good.items() if k != "note"}]})
+                        .replace("\n", "\r\n").encode("utf-8"))
+        assert stt.load_state_traits(bom)["STATE_A"].note == ""
+        assert stt.load_state_traits(write({"states": []}, "empty.json")) == {}
+        assert stt.load_state_traits(p) == rows, "deterministic"
+
+        # (b) refusals
+        def rejects(obj, what: str) -> None:
+            try:
+                stt.load_state_traits(write(obj, "bad.json"))
+            except schema.SchemaError as exc:
+                assert "bad.json" in str(exc), exc
+                return
+            raise AssertionError(f"loader accepted {what}")
+
+        rejects("{not json", "invalid JSON")
+        rejects({"_comment": "c"}, "a missing 'states'")
+        rejects({"states": {"STATE_A": good}}, "'states' not a list")
+        rejects({"states": ["STATE_A"]}, "a row that is not an object")
+        for bad_key in ("state_a", "MOOTLAND", "", None, 7):
+            rejects({"states": [{**good, "state": bad_key}]}, f"key {bad_key!r}")
+        for bad_anchor in ([10], [10, 20, 30], [10.0, 20], ["10", 20], [True, 20], None, "10,20"):
+            rejects({"states": [{**good, "anchor": bad_anchor}]}, f"anchor {bad_anchor!r}")
+        for bad_traits in ([], None, fever, [fever, 3], [""]):
+            rejects({"states": [{**good, "traits": bad_traits}]}, f"traits {bad_traits!r}")
+        rejects({"states": [{**good, "traits": [fever, fever]}]}, "a trait twice in one row")
+        rejects({"states": [good, {**good, "anchor": [1, 2]}]}, "a state twice")
+        for bad_source in ("", "  ", None):
+            rejects({"states": [{**good, "source": bad_source}]}, f"source {bad_source!r}")
+        rejects({"states": [{k: v for k, v in good.items() if k != "source"}]}, "a missing source")
+        rejects({"states": [{**good, "note": 5}]}, "a non-string note")
+
+        # (c) trait ids from a synthetic common/state_traits/ (BOM, CRLF, comments, nested blocks)
+        tdir = tmp / "state_traits"
+        tdir.mkdir()
+        (tdir / "00_x.txt").write_bytes(
+            ("﻿state_trait_malaria = {\r\n\tmodifier = {\r\n\t\tx = 1\r\n\t}\r\n}\r\n"
+             "# state_trait_commented = {\r\n"
+             f"{fever} = {{\r\n\tdisabling_technologies = {{ \"quinine\" }}\r\n}}\r\n").encode("utf-8"))
+        (tdir / "01_y.txt").write_text("state_trait_natural_harbors = {\n}\nnot_a_trait = {\n}\n", encoding="utf-8")
+        (tdir / "skip.md").write_text("state_trait_ignored = {\n}\n", encoding="utf-8")
+        ids = stt.load_trait_ids(tdir)
+        assert ids == {"state_trait_malaria", fever, "state_trait_natural_harbors"}, ids
+
+        # (d) identity + id check (shared by the generator and the validator)
+        ident = {"STATE_A": le.StateIdentity((10, 20), False), "STATE_B": le.StateIdentity((30, 40), False),
+                 "STATE_LAND_001": le.StateIdentity((50, 60), True)}
+
+        def row(key: str, x: int, y: int, traits=(fever,)) -> "stt.TraitRow":
+            return stt.TraitRow(key, (x, y), tuple(traits), "s", "", 0)
+
+        def check(*rs, sea=frozenset()) -> list[str]:
+            return stt.check_state_traits({r.state_key: r for r in rs}, ident, sea, ids)
+
+        assert check(row("STATE_A", 10, 20), row("STATE_B", 30, 40)) == []
+        for rs, needle in (((row("STATE_A", 10, 20, (fever, "state_trait_nope")),), "not defined"),
+                           ((row("STATE_A", 11, 20),), "naming anchor"),
+                           ((row("STATE_A", 30, 40),), "naming anchor"),
+                           ((row("STATE_LAND_001", 50, 60),), "placeholder"),
+                           ((row("STATE_GONE", 10, 20),), "not a state")):
+            errs = check(*rs)
+            assert len(errs) == 1 and needle in errs[0] and "edit state_traits.json by hand" in errs[0], (needle, errs)
+        errs = check(row("STATE_SEA", 1, 1), sea={"STATE_SEA"})
+        assert len(errs) == 1 and "sea state" in errs[0], errs
+        errs = check(row("STATE_GONE", 1, 1, ("state_trait_nope",)))
+        assert len(errs) == 2, "an unknown key and an unknown id are both reported"
+
+        # (e) emission: vanilla's place, quoted, row order; nothing when empty
+        d = le.default_economics()
+        with_traits = schema.Economics(d.subsistence_building, d.arable_land, list(d.arable_resources),
+                                       dict(d.capped_resources), traits=(fever, "state_trait_natural_harbors"))
+        assert schema.Economics(d.subsistence_building, d.arable_land, list(d.arable_resources),
+                                dict(d.capped_resources)).traits == ()
+
+        def emit(e: schema.Economics, impassable: list) -> list[str]:
+            st = schema.State(
+                key="STATE_SYNTH", kind="land", macro="x",
+                geometry=schema.StateGeometry(kind="seeds", polygon=None, holes=[], seeds=[(0.0, 0.0)]),
+                coastal=True, naval_exit=None, economics=e, impassable=None)
+            hubs = {h: (1, 2, 3) for h in ("city", "farm", "mine", "wood", "port")}
+            return render_land_state(st, 400, [(1, 2, 3), (4, 5, 6)], hubs, impassable, 7).splitlines()
+
+        want = f'    traits = {{ "{fever}" "state_trait_natural_harbors" }}'
+        for imp, prev in (([], "provinces"), ([(4, 5, 6)], "impassable")):
+            plain, traited = emit(d, imp), emit(with_traits, imp)
+            i = traited.index(want)
+            assert traited[i - 1].strip().startswith(prev + " =") and traited[i + 1].strip().startswith("city ="), traited
+            assert traited[:i] + traited[i + 1:] == plain, "the traits line is the only difference"
+            assert not any("traits" in ln for ln in plain), "no traits, no line"
+
+        # (f) the per-column fallback and from_dict carry traits
+        sheet_row = le.EconomicsRow("STATE_A", (10, 20), 25, None, None, "n", "s", 2)
+        assert le.resolve_economics(sheet_row, with_traits).traits == with_traits.traits
+        assert le.resolve_economics(None, with_traits).traits == with_traits.traits
+        assert le.resolve_economics(None, d).traits == ()
+        base = {"subsistence_building": "building_subsistence_farm", "arable_land": 1,
+                "arable_resources": ["building_wheat_farm"], "capped_resources": {}}
+        assert schema.Economics.from_dict(base, "c").traits == ()
+        assert schema.Economics.from_dict({**base, "traits": [fever]}, "c").traits == (fever,)
+        for bad in (fever, [3]):
+            try:
+                schema.Economics.from_dict({**base, "traits": bad}, "c")
+            except schema.SchemaError:
+                continue
+            raise AssertionError(f"from_dict accepted traits {bad!r}")
+
+        # (g) the validator: parse, ids defined, emitted == config
+        parsed = vm._parse_block("STATE_P", "\n".join(emit(with_traits, []))[len("STATE_SYNTH = {"):], "t.txt")
+        assert parsed.traits == [fever, "state_trait_natural_harbors"], parsed.traits
+        assert vm._parse_block("STATE_P", "\n".join(emit(d, []))[len("STATE_SYNTH = {"):], "t.txt").traits == []
+
+        def pst(key: str, traits: list[str]) -> "vm.ParsedState":
+            s = vm.ParsedState(key, "t.txt")
+            s.provinces, s.traits = [(1, 1, 1)], list(traits)
+            return s
+
+        cfg = write({"states": [{**good, "traits": [fever]}]}, "cfg.json")
+        own = {"STATE_A": {"naming_anchor": [10, 20], "scope": "drawn"},
+               "STATE_B": {"naming_anchor": [30, 40], "scope": "drawn"}}
+
+        def vcheck(states, ownership=own, seas=()) -> list[str]:
+            return vm._check_state_traits(states, list(seas), set(), cfg, tdir, ownership)
+
+        assert vcheck([pst("STATE_A", [fever]), pst("STATE_B", [])]) == []
+        assert vcheck([pst("STATE_A", [fever]), pst("STATE_B", [])], ownership=None) == []
+        errs = vcheck([pst("STATE_A", []), pst("STATE_B", [])])
+        assert len(errs) == 1 and "regenerate" in errs[0] and "STATE_A" in errs[0], errs
+        errs = vcheck([pst("STATE_A", [fever]), pst("STATE_B", [fever])])
+        assert len(errs) == 1 and "STATE_B" in errs[0] and "regenerate" in errs[0], errs
+        errs = vcheck([pst("STATE_A", [fever, "state_trait_malaria"]), pst("STATE_B", [])])
+        assert len(errs) == 1 and "regenerate" in errs[0], "order and extras count"
+        errs = vcheck([pst("STATE_A", [fever]), pst("STATE_B", ["state_trait_nope"])])
+        assert any("not defined" in e for e in errs) and any("regenerate" in e for e in errs), errs
+        errs = vcheck([pst("STATE_A", [fever])], ownership={"STATE_A": {"naming_anchor": [11, 20]}})
+        assert len(errs) == 1 and "naming anchor" in errs[0], errs
+        errs = vcheck([pst("STATE_B", [])], ownership=None)
+        assert any("not a land state" in e for e in errs), errs
+        errs = vcheck([pst("STATE_A", [fever])], seas=[pst("STATE_SEA", [fever])])
+        assert len(errs) == 1 and "sea state" in errs[0], errs
+        bad_cfg = write({"states": [{**good, "source": ""}]}, "cfg.json")
+        assert len(vm._check_state_traits([pst("STATE_A", [])], [], set(), bad_cfg, tdir, own)) == 1
+        # wiring: validate() skips the check when the config is absent (and under --fixture, None)
+        golden = dict(provinces_path=EXPECTED_DIR / "provinces.png", state_regions_dir=EXPECTED_DIR / "state_regions",
+                      default_map_path=EXPECTED_DIR / "default.map", loc_dir=EXPECTED_DIR / "loc",
+                      min_province_area=4, wrap_x=map_config.WRAP_X)
+        base_errs = vm.validate(**golden)
+        assert vm.validate(**golden, state_traits_path=tmp / "absent.json", state_traits_dir=tdir) == base_errs
+        write({"states": [{**good, "state": "STATE_NOT_IN_GOLDEN"}]}, "cfg.json")
+        errs = vm.validate(**golden, state_traits_path=cfg, state_traits_dir=tdir)
+        assert len(errs) == len(base_errs) + 1 and any("STATE_NOT_IN_GOLDEN" in e for e in errs), errs
+
+
 def _selfcheck_climate_economics() -> None:
     """The hybrid-climate farmland model (``worldgen.climate_economics``, board #3677), in isolation.
 
@@ -7689,6 +7873,12 @@ def run_check() -> int:
           "field, <10 warning (non-blocking), worksheet disagreement/anchor/dead-row/placeholder-row "
           "errors + block parser + farmland stamp (CRLF worksheet matches, each hash stale, stamp "
           "missing, skipped without a worksheet) self-check passed.")
+    _selfcheck_state_traits()
+    print("state_traits (#10270): loader and its refusals (JSON, key, anchor, traits, duplicates, source), "
+          "trait ids from a BOM'd common/state_traits/, identity + id check (anchor, placeholder, sea, unknown "
+          "key/id), emission after provinces/impassable and before the hubs (none = byte-identical), "
+          "resolve_economics + from_dict carry traits, validator parse + ids defined + emitted == config "
+          "self-check passed.")
     _selfcheck_climate_economics()
     print("climate_economics (#3677): class vocabulary and table 4.0/4.4 guards, canvas rows of the 60 and "
           "45 degree edges, BIOME_CLASS rows, rules R1-R5 on/off (no tropical override of island), "

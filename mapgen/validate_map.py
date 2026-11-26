@@ -82,6 +82,8 @@ class ParsedState:
         self.subsistence_building: str | None = None
         self.arable_land: int | None = None
         self.arable_resources: list[str] = []
+        # ``traits = { ... }`` ids as emitted (#10270); [] when the block has none.
+        self.traits: list[str] = []
 
     # Classified against the sea colours from default.map.
     def is_sea(self, sea_colors: set[Color]) -> bool:
@@ -165,6 +167,9 @@ def _parse_block(key: str, body: str, filename: str) -> ParsedState:
     ar_block = _extract_block(body, "arable_resources")
     if ar_block is not None:
         st.arable_resources = [t.strip('"') for t in ar_block.split()]
+    tr_block = _extract_block(body, "traits")
+    if tr_block is not None:
+        st.traits = [t.strip('"') for t in tr_block.split()]
 
     return st
 
@@ -312,6 +317,8 @@ def validate(
     hub_loc_path: Path | None = None,
     hub_names_path: Path | None = None,
     economics_derived_dir: Path | None = None,
+    state_traits_path: Path | None = None,
+    state_traits_dir: Path | None = None,
 ) -> list[str]:
     """Run every check and return a flat list of error strings (empty == clean)."""
     errors: list[str] = []
@@ -526,6 +533,10 @@ def validate(
     # The farmland stamp (#3677): skipped when no worksheet is given (None under --fixture).
     if economics_worksheet is not None and economics_derived_dir is not None:
         errors += _check_economics_stamp(economics_worksheet, economics_derived_dir)
+    # State traits (#10270): None under --fixture; skipped when the config file is absent.
+    if state_traits_path is not None and state_traits_dir is not None and state_traits_path.is_file():
+        errors += _check_state_traits(land_states, sea_states, placeholder_colors, state_traits_path,
+                                      state_traits_dir, econ_ownership)
 
     # Starting ownership (#6372): None under --fixture (run_fixture self-checks it).
     if (state_history_dir is not None and state_ownership_path is not None
@@ -1488,6 +1499,56 @@ def _check_state_economics(land_states: list[ParsedState], sea_states: list[Pars
             warns.append(f"{n_on_default} drawn state(s) carry no worksheet lore row (climate model only)")
     if warnings is not None:
         warnings.extend(warns)
+    return errors
+
+
+def _check_state_traits(land_states: list[ParsedState], sea_states: list[ParsedState],
+                        placeholder_colors: set[Color], traits_path: Path, traits_dir: Path,
+                        state_ownership: dict | None) -> list[str]:
+    """State traits as emitted (#10270), against the hand-authored ``state_traits.json``: every
+    emitted id is defined under ``common/state_traits/``, and every land state's emitted traits
+    equal its row's, in order (a state with no row emits none). A state file stale against the
+    config fails here. With ``state_ownership`` the rows' keys and anchors are re-checked against
+    each state's ``naming_anchor`` too (``worldgen.state_traits.check_state_traits``)."""
+    from worldgen import schema, state_traits
+
+    name = traits_path.name
+    try:
+        rows = state_traits.load_state_traits(traits_path)
+    except schema.SchemaError as exc:
+        return [str(exc)]
+    trait_ids = state_traits.load_trait_ids(traits_dir)
+    errors: list[str] = []
+    if state_ownership is not None:
+        identity = {}
+        for st in land_states:
+            own = state_ownership.get(st.key, {})
+            anchor = own.get("naming_anchor")
+            placeholder = own.get("scope") == "placeholder" or (
+                bool(st.provinces) and all(c in placeholder_colors for c in st.provinces))
+            identity[st.key] = land_economics.StateIdentity(tuple(anchor) if anchor else None, placeholder)
+        errors += state_traits.check_state_traits(rows, identity, {st.key for st in sea_states}, trait_ids)
+    else:
+        known = {st.key for st in land_states}
+        for key, row in rows.items():
+            if key not in known:
+                errors.append(f"{name} states[{row.index}] {key}: not a land state of the current map")
+            unknown = [t for t in row.traits if t not in trait_ids]
+            if unknown:
+                errors.append(f"{name} states[{row.index}] {key}: trait(s) {unknown} are not defined "
+                              f"under common/state_traits/")
+    for st in sorted(sea_states, key=lambda s: s.key):
+        if st.traits:
+            errors.append(f"{st.filename}: {st.key}: a sea state carries traits {st.traits}")
+    for st in sorted(land_states, key=lambda s: s.key):
+        undefined = [t for t in st.traits if t not in trait_ids]
+        if undefined:
+            errors.append(f"{st.filename}: {st.key}: trait(s) {undefined} are not defined under "
+                          f"common/state_traits/")
+        want = list(rows[st.key].traits) if st.key in rows else []
+        if st.traits != want:
+            errors.append(f"{st.filename}: {st.key}: emits traits {st.traits} but {name} says {want} - "
+                          f"regenerate with generate_land_regions.py")
     return errors
 
 
@@ -2799,6 +2860,8 @@ def main(argv: list[str] | None = None) -> int:
         REPO_ROOT / "localization" / "replace" / "english" / "map" / "wh_hub_names_l_english.yml",
         hub_names_path=None if args.fixture else TOOLS_DIR / "config" / "hub_names.json",
         economics_derived_dir=None if args.fixture else TOOLS_DIR / "derived",
+        state_traits_path=None if args.fixture else TOOLS_DIR / "config" / "state_traits.json",
+        state_traits_dir=None if args.fixture else REPO_ROOT / "common" / "state_traits",
     )
     # Warnings are advisory (canon-city impassable collisions, #3789) — printed
     # whether the gate passes or fails, but never gating the exit code: a hold in
