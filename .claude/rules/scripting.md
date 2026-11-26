@@ -76,7 +76,9 @@ the loading-behaviour paragraph above).
 
 A folder's presence in `replace_paths` is enough: it does not need to exist in git, so no
 `.gitkeep` is required for it (Chris, 2026-10-23). That is also why generated, gitignored folders
-such as `common/history/{states,pops,population,countries,buildings}` carry none.
+such as `common/history/{states,pops,population,countries,buildings,military_formations}` carry none.
+
+`common/ship_name_definitions` carries only the cleaned vanilla fallbacks (`99_ship_name_definitions_fallbacks.txt`, a partial port without the real-world prefix template, #12074): ships are named after the owner's states and hubs, then culture surnames. A national name list is new content in that folder.
 
 ## Patterns
 
