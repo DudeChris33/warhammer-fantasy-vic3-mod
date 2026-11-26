@@ -45,6 +45,8 @@ Every culture additionally requires, elsewhere:
 
 These three modifier-type files and three static-modifier files are append-only — every later culture-authoring item adds its own entries to the existing files rather than creating new ones per culture.
 
+`common/static_modifiers` merges with vanilla (#11809), so vanilla's per-culture and per-religion files (`07_culture_standard_of_living.txt`, `08_religion_standard_of_living.txt`, `10_culture_cultural_acceptance_modifiers.txt`, `11_culture_fervor_target_modifiers.txt`) are kept out of the load by empty same-name overrides. The `culture_*`/`religion_*` files replace them; do not rename them onto vanilla's filenames.
+
 ### Species cultures and species-pinned professions (#8465, #10188)
 
 The Lizardmen are four cultures, `slann`, `skink`, `saurus`, `kroxigor` (`common/cultures/lizardmen.txt`), that differ only by heritage (`heritage_slann` … `heritage_kroxigor`, all in `heritage_group_lizardmen`) and first names. Match the people by the group (`has_discrimination_trait_group = heritage_group_lizardmen`), never by one culture id. Which work a species does is pinned by pop-type qualifications, not by a law (there is no caste law):

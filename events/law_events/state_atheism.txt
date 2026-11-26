@@ -1,0 +1,2 @@
+﻿# [#11809] Empty override of vanilla events/law_events/state_atheism.txt.
+# Every event there gates on law_type:law_state_atheism, which this mod does not define.

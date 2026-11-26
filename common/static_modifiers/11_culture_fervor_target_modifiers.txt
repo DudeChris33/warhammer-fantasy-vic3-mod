@@ -1,0 +1,2 @@
+﻿# [#11809] Empty override of vanilla common/static_modifiers/11_culture_fervor_target_modifiers.txt.
+# Every entry is dropped: one entry per real-world culture; this mod's culture_fervor_target_modifiers.txt replaces it.

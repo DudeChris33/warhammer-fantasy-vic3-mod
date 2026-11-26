@@ -5,12 +5,35 @@
 # portugal_single_fire_yearly_events, spain_single_fire_yearly_events,
 # springtime_of_peoples_yearly_events, bp1_misc_yearly_events, ep1_misc_yearly_events,
 # indochina_yearly_events, exiles_yearly_events, historical_agitators_yearly_events,
-# slavery_abolition_yearly_events, lobby_yearly_events, krakatoa_yearly_events,
+# lobby_yearly_events, krakatoa_yearly_events,
 # tunguska_yearly_events, british_dictate_yearly_events, ip2_misc_yearly_events,
 # famine_yearly_events, kamehameha_coin_toss, ryukyu_rivalry_coin_toss, japan_yearly_events,
 # japan_earthquake_events) referenced only real-world/DLC-specific events and characters and
 # are not restored. on_wounded is pure generic game-mechanic scaffolding with no real-world
 # references and is still called by common/on_actions/00_code_on_actions.txt.
+# #11809 restores slavery_abolition_yearly_events verbatim, and the two law events of
+# on_yearly_events as law_yearly_events (both called from on_yearly_pulse_country).
+
+# PARTIAL PORT (#11809). vanilla: 00_on_actions_yearly.txt:4 (on_yearly_events), weights verbatim.
+# Keeps only the two law events. The 2928 = 0 entry stands in for vanilla's other 157 entries
+# (total weight 3028), so law_events.5/.6 keep vanilla's odds instead of 30-60 times them.
+law_yearly_events = {
+	random_events = {
+		chance_to_happen = 65
+		2928 = 0
+		50 = law_events.5
+		50 = law_events.6
+	}
+}
+
+# CLEAN PORT (#11809). vanilla: 00_on_actions_yearly.txt:404
+# Slavery Abolition
+slavery_abolition_yearly_events = {
+	random_events = {
+		chance_to_happen = 20
+		1 = slavery_law_events.7
+	}
+}
 
 # On wounded
 on_wounded = {

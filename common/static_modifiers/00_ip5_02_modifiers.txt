@@ -1,7 +1,154 @@
-﻿# [#10567] Clean port of one generic entry from vanilla 1.15.1 common/static_modifiers/00_ip5_02_modifiers.txt:98, applied
-# by this mod's common/character_interactions/02_favorite_interactions.txt (appoint_favorite controversy penalty on
-# objecting interest groups). Nothing real-world in it.
+﻿# [#11809] Partial override of vanilla common/static_modifiers/00_ip5_02_modifiers.txt.
+# Vanilla's file loads again (static_modifiers left replace_paths under #11809); this
+# same-name copy is vanilla 1.15.2 minus the entries below, whose modifier types are
+# missing from docs/modifiers.log (real-world content the mod does not define).
+# Dropped:
+#   modifier_uniate_dioceses_converted
+#   modifier_ecumenical_primacy
+
+modifier_tsarpoints = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_authority_add = 2
+	country_prestige_add = 2
+}
+
+modifier_tsarpoints_legitimacy_boost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_authority_add = 50
+	country_legitimacy_base_add = 20
+	country_loyalists_from_legitimacy_mult = 0.10
+}
+
+modifier_tsarpoints_liberty_desire_boost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_influence_add = 50
+	country_liberty_desire_of_subjects_add = -0.1
+}
+
+modifier_tsarpoints_ig_boost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_approval_add = 2
+	interest_group_pol_str_mult = 0.4
+}
+
+
+modifier_crypto_catholic_communities = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+modifier_restoration_of_second_rome = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_pop_pol_str_mult = 0.50
+	state_conversion_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_radicals_from_political_movements_mult = 0.1
+	state_loyalists_from_political_movements_mult = 0.1
+}
+
+modifier_true_heir_of_rome = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	character_popularity_add = 40
+}
+
+modifier_orthodox_messianism = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_pop_attraction_mult = 0.1
+	interest_group_approval_add = 2
+}
+
+modifier_the_restorer = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	character_popularity_add = 40
+}
+
+modifier_model_governorate = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_migration_pull_mult = 0.2
+	state_pop_pol_str_mult = 0.1
+	state_assimilation_mult = 0.1
+}
+
+modifier_completed_parochial_objective = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 2
+	interest_group_pop_attraction_mult = 0.1
+}
+
+modifier_completed_law_objective = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 2
+	interest_group_pop_attraction_mult = 0.1
+}
+
+modifier_completed_industry_objective = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 2
+	interest_group_pop_attraction_mult = 0.1
+}
+
+modifier_favorite_rebuffed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	character_prominence_add = -10
+}
+
+modifier_favorite_boosted = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_prominence_add = 10
+	character_popularity_add = 10
+}
+
 modifier_controversial_favorite = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
 	interest_group_approval_add = -1
 }
+
+modifier_completed_bootlicker_objective = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 2
+	interest_group_pop_attraction_mult = 0.1
+}
+
+modifier_completed_privatization_objective = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 2
+	interest_group_pop_attraction_mult = 0.1
+}
+
+modifier_investment_flurry = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.15
+	state_radicals_from_political_movements_mult = 0.05
+}
+
+modifier_completed_war_objective = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 2
+	interest_group_pop_attraction_mult = 0.1
+}
+
+modifier_dirge_of_third_rome_bonus = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	interest_group_approval_add = 1
+	interest_group_pol_str_mult = 0.1
+}
+
+modifier_dirge_of_third_rome_penalty = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	interest_group_approval_add = -1
+	interest_group_pol_str_mult = -0.1
+}
+
+modifier_synodal_supremacy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_add = 50
+	country_prestige_mult = 0.05
+	state_assimilation_mult = 0.05
+}
+
+modifier_synodal_triumph = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 2
+	interest_group_pop_attraction_mult = 0.1
+}
+
