@@ -31,6 +31,8 @@ on_game_started_after_lobby = {
 				reset_hub_names = yes
 			}
 		}
+		# Electoral Confidence
+		on_game_started_after_lobby_electoral_confidence_effect = yes
 	}
 }
 
@@ -93,11 +95,12 @@ on_decade_pulse_country = {}
 # Dropped: the on_actions = { elections_monthly_events } child. events/ is blanked via
 # replace_paths and this mod defines no elections_monthly_events on_action, so it would
 # dangle. Prunes vanilla's random monthly election events.
-# Not ported: vanilla's electoral-confidence block in on_game_started_after_lobby (:38-78).
-# Its GBR/SWI/NOR/BEL/FRA/USA/NET/BRZ branches are real-world tags, and its else branch is
-# this hook one pulse earlier.
-# This hook initializes countries that start with a voting franchise; franchise laws adopted
-# mid-game initialize in their own on_activate (common/laws/00_distribution_of_power.txt).
+# Starting electoral confidence is set by on_game_started_after_lobby, which calls
+# on_game_started_after_lobby_electoral_confidence_effect (#9039; a partial port in
+# common/scripted_effects/00_victoria_on_actions_effects.txt with Warhammer branches in place
+# of vanilla's real-world tags). This hook stays vanilla's safety net: it initializes, from the
+# freedom index, any franchise country that effect did not. Franchise laws adopted mid-game
+# initialize in their own on_activate (common/laws/00_distribution_of_power.txt).
 on_monthly_pulse_country_elections = {
 	effect = {
 		if = {

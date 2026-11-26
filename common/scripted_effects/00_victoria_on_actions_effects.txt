@@ -1,0 +1,64 @@
+﻿# Restored/ported from vanilla common/scripted_effects/00_victoria_on_actions_effects.txt
+# Board item #9039: common/scripted_effects/ is listed in .metadata/metadata.json's
+# replace_paths, so vanilla's file for this folder is not loaded at all. Only the entry below
+# is restored; it is called from on_game_started_after_lobby in
+# common/on_actions/00_code_on_actions.txt.
+#
+# Each entry is labelled CLEAN PORT (vanilla body verbatim), PARTIAL PORT (vanilla body
+# with named branches dropped, and what that prunes disclosed) or INERT STUB (empty body,
+# with whether it is a true no-op disclosed). See .claude/rules/scripting.md.
+
+# PARTIAL PORT (#9039) - vanilla: 00_victoria_on_actions_effects.txt:40-85.
+# Kept verbatim: the every_country loop over country_has_voting_franchise = yes and the closing
+# else = { initialize_electoral_confidence = yes } (the freedom-index formula).
+# Dropped: vanilla's four per-tag branches - GBR/SWI/NOR/BEL (0.95), FRA/USA (0.80), NET (0.70)
+# and BRZ (0.5). They are real-world tags this mod does not define. In their place are three
+# Warhammer branches for the tags that start 2502 with a voting franchise. Every branch sets
+# electoral_confidence_initialized, or on_monthly_pulse_country_elections would overwrite the
+# value with the formula on the first pulse.
+# Values (all inferred - no source states a figure). The line that matters is the strict
+# electoral_confidence < 0.9 test in common/political_movements/00_ideological_movements.txt,
+# below which political movements gain low_electoral_confidence radicalism:
+# - MOO 0.95 (inferred): the Elder is chosen by consensus of the village elders; nobody doubts
+#   the outcome.
+# - MAR 0.90 (inferred): the Directorate is a long-standing, stable merchant-house republic but
+#   famously bought, so it sits right at the line; the test is strict, so no radicalism.
+# - REM, VER 0.75 (inferred): Tilean merchant republics (Remas: a merchant-family council and a
+#   triumvirate chosen by lot; Verezzo: a presidential republic of the propertied houses) in a
+#   world of intrigue and hired swords; mild radicalism. One shared value because the sources
+#   give no basis to tell the two apart.
+# Any other franchise country falls through to the vanilla else branch.
+on_game_started_after_lobby_electoral_confidence_effect = {
+	every_country = {
+		limit = {
+			country_has_voting_franchise = yes
+		}
+		if = {
+			limit = {
+				c:MOO ?= this
+			}
+			set_electoral_confidence = 0.95
+			set_variable = electoral_confidence_initialized
+		}
+		else_if = {
+			limit = {
+				c:MAR ?= this
+			}
+			set_electoral_confidence = 0.90
+			set_variable = electoral_confidence_initialized
+		}
+		else_if = {
+			limit = {
+				OR = {
+					c:REM ?= this
+					c:VER ?= this
+				}
+			}
+			set_electoral_confidence = 0.75
+			set_variable = electoral_confidence_initialized
+		}
+		else = {
+			initialize_electoral_confidence = yes
+		}
+	}
+}
