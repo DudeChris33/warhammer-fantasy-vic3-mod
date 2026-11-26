@@ -11,7 +11,8 @@ It parses the **emitted** building files and the **current** ``common/history/co
 and fails on:
 
 * a tag whose techs / laws cannot be fully resolved from its start-setup block and that
-  still has a building or method needing any tech or law (unresolved = no techs, no laws);
+  still has a building or method needing any tech or law (unresolved = no techs, no laws; the
+  tax, ruling-IG, institution and election lines are skipped, they gate nothing);
 * a building whose ``unlocking_technologies`` are not all researched by the owner, or that
   has a ``possible`` trigger;
 * a production method whose techs are not all researched, whose ``unlocking_laws`` are not
@@ -167,8 +168,11 @@ def _run(body: str, ctype, techs: set, laws: dict, effects, law_group, stack=())
         was, prev = prev, None
         if key == "add_technology_researched" and kind == "=":
             techs.add(val)
-        elif key == "add_era_researched" or key in ("set_tax_level", "add_taxed_goods", "add_modifier"):
-            pass   # effect_native_conscription_N adds a modifier; no effect on techs or laws
+        elif (key == "add_era_researched" or key.startswith("ig:")
+              or key in ("set_tax_level", "add_taxed_goods", "add_modifier", "set_institution_investment_level",
+                         "set_next_election_date")):
+            pass   # effect_native_conscription_N adds a modifier; ruling IGs, institutions and the election date
+            # (#6638 phase B); no effect on techs or laws
         elif key == "activate_law" and kind == "=" and val.startswith("law_type:"):
             law = val.split(":", 1)[1]
             laws[law_group.get(law, law)] = law

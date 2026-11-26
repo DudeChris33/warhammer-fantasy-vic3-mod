@@ -7211,8 +7211,9 @@ def _selfcheck_country_history(ownership_doc: dict) -> None:
     refused({**texts, "zzz.txt": ch.render_file("ZZZ", [ch.POLITICS_EFFECT])},
             "has a country history block but owns no state", {**tiers, "ZZZ": ("reiklander",)})
 
-    # starting laws (#9028): one activate_law per listed law, after the politics effect; UNO gets the engine
-    # default written out; a defined owner missing from the map is an error; check() reads the lines back
+    # starting laws (#9028), in the politics=None shape (UNO's, and every tag's before #6638 phase B): one
+    # activate_law per listed law, after the politics effect; UNO gets the engine default written out; a defined
+    # owner missing from the map is an error; check() reads the lines back
     law_ids = {"law_slave_trade": "lawgroup_slavery", "law_slavery_banned": "lawgroup_slavery",
                "law_isolationism": "lawgroup_trade_policy"}
     laws = {"REI": ["law_slave_trade"], "MID": ["law_slavery_banned"]}
@@ -7265,17 +7266,23 @@ def _selfcheck_country_history(ownership_doc: dict) -> None:
     assert any("differs from what the generator emits" in e for e in gerrs), "a missing fallback line is stale"
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
-        (Path(tmp) / "01.txt").write_text("law_mercantilism = {\n\tunlocking_technologies = {\n\t\tinternational_trade\n\t}\n}\n",
-                                          encoding="utf-8")
+        def gate_file(merc: str, free: str | None) -> None:
+            text = f"law_mercantilism = {{\n\tunlocking_technologies = {{\n\t\t{merc}\n\t}}\n}}\n"
+            if free is not None:
+                text += f"law_free_trade = {{\n\tunlocking_technologies = {{ {free} }}\n}}\n"
+            (Path(tmp) / "01.txt").write_text(text, encoding="utf-8")
+        gate_file("international_trade", "international_trade")
         assert ch.load_trade_gate(Path(tmp)) == ch.TRADE_GATE_TECH
-        (Path(tmp) / "01.txt").write_text("law_mercantilism = {\n\tunlocking_technologies = {\n\t\tbanking\n\t}\n}\n",
-                                          encoding="utf-8")
-        try:
-            ch.load_trade_gate(Path(tmp))
-        except so.OwnershipError as exc:
-            assert "expected" in str(exc), exc
-        else:
-            raise AssertionError("a changed law_mercantilism gate must raise")
+        # #6638 phase B: law_free_trade must unlock on the same tech, since the fallback swaps it too
+        for merc, free, frag in (("banking", "international_trade", "expected"), ("international_trade", "banking", "expected"),
+                                 ("international_trade", None, "no law_free_trade")):
+            gate_file(merc, free)
+            try:
+                ch.load_trade_gate(Path(tmp))
+            except so.OwnershipError as exc:
+                assert frag in str(exc), exc
+            else:
+                raise AssertionError(f"a changed trade-law gate must raise ({merc}, {free})")
         (Path(tmp) / "02.txt").write_text("effect_starting_technology_x_tech = {\n\t# c\n\tadd_technology_researched = a\n"
                                           "\tadd_technology_researched = b\n}\nother = { }\n", encoding="utf-8")
         assert ch.load_preset_techs(Path(tmp)) == {"effect_starting_technology_x_tech": {"a", "b"}}
@@ -7333,8 +7340,139 @@ def _selfcheck_country_history(ownership_doc: dict) -> None:
                                   "\tdynamic_country_definition = yes\n\tcountry_type = decentralized\n}\n"
                                   "UNO = {\n\tcountry_type = decentralized\n}\n") \
         == {"REI": "recognized", "XXX": None, "UNO": "decentralized"}
+    _selfcheck_country_package(ownership_doc, tiers, effects, names, ltexts, laws, budget)
     _selfcheck_taxed_goods()
     _selfcheck_country_config()
+
+
+def _selfcheck_country_package(ownership_doc: dict, tiers: dict, effects: set, names: dict, ltexts: dict,
+                               old_laws: dict, budget: dict) -> None:
+    """The full country-history package (#6638 phase B), on the golden ownership of
+    :func:`_selfcheck_country_history`: election, ruling IGs, technology, tax, every law sorted by group and the
+    institutions replace the politics effect; UNO keeps the old shape byte for byte; the navy rule; the trade
+    fallback replacing in place; the new lines round-tripping through the parser and check()."""
+    import tempfile
+
+    from worldgen import country_config as cc
+    from worldgen import country_history as ch
+    from worldgen import state_ownership as so
+
+    full_ids = {"law_slave_trade": "lawgroup_slavery", "law_slavery_banned": "lawgroup_slavery",
+                "law_isolationism": "lawgroup_trade_policy", "law_mercantilism": "lawgroup_trade_policy",
+                "law_free_trade": "lawgroup_trade_policy", "law_merchant_navy": "lawgroup_navy_model",
+                "law_monarchy": "lawgroup_governance_principles"}
+    resolved = {
+        "REI": cc.Resolved(laws={"lawgroup_trade_policy": "law_mercantilism", "lawgroup_slavery": "law_slave_trade",
+                                 "lawgroup_navy_model": "law_merchant_navy",
+                                 "lawgroup_governance_principles": "law_monarchy"},
+                           package={"ruling_igs": ["ig_landowners", "ig_devout"], "next_election": "2503.4.1",
+                                    "institutions": {"institution_schools": 1, "institution_health_system": 2,
+                                                     "institution_police": 0}}),
+        "MID": cc.Resolved(laws={"lawgroup_slavery": "law_slavery_banned", "lawgroup_trade_policy": "law_free_trade",
+                                 "lawgroup_navy_model": "law_merchant_navy",
+                                 "lawgroup_governance_principles": "law_monarchy"},
+                           package={"ruling_igs": ["ig_armed_forces"]}),
+    }
+    laws = cc.starting_laws(resolved)
+    politics = cc.starting_politics(resolved)
+    assert laws["REI"] == ["law_monarchy", "law_merchant_navy", "law_slave_trade", "law_mercantilism"], \
+        "every law of the package, sorted by law group"
+    assert politics == {"MID": (["ig_armed_forces"], [], None),
+                        "REI": (["ig_landowners", "ig_devout"],
+                                [("institution_health_system", 2), ("institution_schools", 1)], "2503.4.1")}, \
+        "IGs in data order, institutions sorted by id with level 0 dropped, election or None"
+    law_lines = [f"activate_law = law_type:{x}" for x in laws["REI"]]
+    rei_ig = "ig:ig_landowners ?= { add_ruling_interest_group = yes }"
+
+    # (a) a package block, in vanilla's order, with no politics effect
+    pp = ch.plan(ownership_doc, tiers, None, laws, None, None, budget, politics=politics)
+    assert pp.blocks[1] == ("REI", ["set_next_election_date = 2503.4.1", rei_ig,
+                                    "ig:ig_devout ?= { add_ruling_interest_group = yes }",
+                                    "effect_starting_technology_empire_tech", "set_tax_level = high",
+                                    "add_taxed_goods = g:liquor", "add_taxed_goods = g:wine", *law_lines,
+                                    "set_institution_investment_level = { institution = institution_health_system level = 2 }",
+                                    "set_institution_investment_level = { institution = institution_schools level = 1 }"]), \
+        pp.blocks[1]
+    assert pp.blocks[0][1][0] == "ig:ig_armed_forces ?= { add_ruling_interest_group = yes }", "no election, no line"
+    assert all(ch.POLITICS_EFFECT not in e for t, e in pp.blocks if t != "UNO"), "the package replaces the politics effect"
+    # (b) UNO (no package) is byte-identical to the old shape
+    assert pp.blocks[2] == ("UNO", [ch.POLITICS_EFFECT, "activate_law = law_type:law_slavery_banned"]), pp.blocks[2]
+    ptexts = ch.render(pp.blocks, names)
+    assert ptexts["uno.txt"] == ltexts["uno.txt"], "UNO's file does not move"
+    # (f) a defined, non-UNO owner with no package still raises: no laws, or laws but no politics entry
+    for bad_laws, bad_pol, frag in (({"REI": laws["REI"]}, politics, "c:MID: no starting laws"),
+                                    (laws, {"REI": politics["REI"]}, "c:MID: starting laws but no politics package")):
+        try:
+            ch.plan(ownership_doc, tiers, None, bad_laws, politics=bad_pol)
+        except so.OwnershipError as exc:
+            assert frag in str(exc), exc
+        else:
+            raise AssertionError(f"plan() must raise: {frag}")
+
+    # (c) the navy rule: coast is a wholly owned state with naval_exit_id, or the port hub province of a split one
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        (d / "99_seas.txt").write_text("STATE_ALPHA = {\n\tnaval_exit_id = 1\n}\n", encoding="utf-8")   # skipped
+        (d / "01_x.txt").write_text("\ufeffSTATE_ALPHA = {\n\tid = 1\n\tport = x0A5AC8 # not a coast without naval_exit_id\n}\n"
+                                    "STATE_GAMMA = {\n\tid = 4\n\tport = x917ce4\n\tnaval_exit_id = 3021\n}\n"
+                                    "STATE_BETA = {\n\tid = 2\n\tnaval_exit_id = 3022\n}\n", encoding="utf-8")
+        assert ch.parse_coastal_states((d / "01_x.txt").read_text(encoding="utf-8")) == {"STATE_GAMMA": "x917CE4",
+                                                                                          "STATE_BETA": ""}
+        coastal = ch.load_coastal_owners(d, ownership_doc)
+        assert coastal == {"MID", "UNO"}, "MID holds GAMMA's port hub; REI holds coast there but not the hub"
+        (d / "01_x.txt").write_text("STATE_ALPHA = {\n\tid = 1\n\tnaval_exit_id = 3020\n}\n"
+                                    "STATE_GAMMA = {\n\tid = 4\n\tport = x0A5AC8\n\tnaval_exit_id = 3021\n}\n",
+                                    encoding="utf-8")
+        assert ch.load_coastal_owners(d, ownership_doc) == {"REI"}, "a whole coastal state, or the hub of a split one"
+    np_ = ch.plan(ownership_doc, tiers, None, laws, None, None, budget, politics=politics, coastal=coastal,
+                  law_ids=full_ids)
+    assert "activate_law = law_type:law_merchant_navy" not in np_.blocks[1][1], "landlocked REI: no navy line"
+    assert np_.blocks[1][1] == [e for e in pp.blocks[1][1] if e != "activate_law = law_type:law_merchant_navy"]
+    assert "activate_law = law_type:law_merchant_navy" in np_.blocks[0][1], "coastal MID keeps its navy law"
+    assert np_.navy_omitted == ["REI"] and pp.navy_omitted == [], np_.navy_omitted
+    assert laws["REI"][1] == "law_merchant_navy", "the input mapping is not mutated"
+    try:
+        ch.plan(ownership_doc, tiers, None, laws, politics=politics, coastal=coastal)
+    except so.OwnershipError as exc:
+        assert "law_ids" in str(exc), exc
+    else:
+        raise AssertionError("plan(coastal=...) without law_ids must raise")
+
+    # (d) the trade fallback replaces in place for a package tag (one trade-group line), appends only for UNO
+    presets = {"effect_starting_technology_empire_tech": {ch.TRADE_GATE_TECH},
+               "effect_starting_technology_goblin_tech": set()}
+    gcult = {"REI": ("reiklander",), "MID": ("goblin",), "UNO": ("goblin",)}
+    gp = ch.plan(ownership_doc, gcult, None, laws, presets, ch.TRADE_GATE_TECH, politics=politics)
+    mid = [e for e in gp.blocks[0][1] if e.startswith(ch.ACTIVATE_LAW)]
+    assert mid == ["activate_law = law_type:law_monarchy", "activate_law = law_type:law_merchant_navy",
+                   "activate_law = law_type:law_slavery_banned", "activate_law = law_type:law_isolationism"], mid
+    assert sum(full_ids[e[len(ch.ACTIVATE_LAW):]] == "lawgroup_trade_policy" for e in mid) == 1, "one trade-group line"
+    assert "activate_law = law_type:law_mercantilism" in gp.blocks[1][1], "a tag with the gate tech keeps its trade law"
+    assert gp.trade_swaps == [("MID", "law_free_trade")], gp.trade_swaps
+    assert laws["MID"][-1] == "law_free_trade", "the input mapping is not mutated"
+    assert gp.blocks[2][1][-1] == "activate_law = law_type:law_isolationism", "UNO keeps the appended fallback"
+
+    # (e) the new lines round-trip; check() is clean; a dropped IG line or a malformed block is stale
+    crlf = {n: "\ufeff" + t.replace("\n", "\r\n") for n, t in ch.render(np_.blocks, names).items()}
+    assert [b for f in sorted(crlf) for b in ch.parse_history_text(crlf[f])] == np_.blocks, "package lines round-trip"
+    loose = crlf["rei - reikland.txt"].replace(rei_ig, "ig:ig_landowners ?= {\r\n\t\t\tadd_ruling_interest_group = yes\r\n\t\t}")
+    assert ch.parse_history_text(loose) == [np_.blocks[1]], "the parser folds whitespace inside a block"
+
+    def errs(texts_: dict) -> list[str]:
+        return ch.check(texts_, ownership_doc, tiers, effects, names, None, None, laws, full_ids, None, None, budget,
+                        politics=politics, coastal=coastal)[0]
+    assert errs(crlf) == [], errs(crlf)
+    stale = "differs from what the generator emits"
+    for broken in (crlf["rei - reikland.txt"].replace(rei_ig + "\r\n", ""),
+                   crlf["rei - reikland.txt"].replace("add_ruling_interest_group = yes", "add_ruling_interest_group = no"),
+                   crlf["rei - reikland.txt"].replace("level = 2", "level = 3"),
+                   crlf["rei - reikland.txt"].replace("2503.4.1", "2504.4.1")):
+        assert any(stale in e for e in errs({**crlf, "rei - reikland.txt": broken})), "a changed package line is stale"
+    assert any(stale in e for e in errs(ltexts)), "the old politics-effect files are stale under the package"
+    assert any("not a scripted effect" in e for e in
+               errs({**crlf, "rei - reikland.txt": crlf["rei - reikland.txt"].replace(rei_ig, "add_ruling_interest_group = yes")})), \
+        "a bare add_ruling_interest_group outside an ig: block is not a scripted effect"
+    assert old_laws == {"REI": ["law_slave_trade"], "MID": ["law_slavery_banned"]}
 
 
 def _selfcheck_taxed_goods() -> None:
@@ -7402,11 +7540,12 @@ def _selfcheck_country_config() -> None:
         assert {t: cc.slavery_law(r, t) for t in sorted(r)} == {
             "AAA": "law_slavery_banned", "BBB": "law_debt_slavery", "CCC": "law_slave_trade", "DDD": "law_slavery_banned"}, r
         assert ph.load_slavery(d) == {t: cc.slavery_law(r, t) for t in r}, "pop gate and emitter share one resolver"
-        assert cc.starting_laws(r)["BBB"] == ["law_debt_slavery"]
+        assert cc.starting_laws(r)["BBB"] == ["law_debt_slavery", "law_t"], "#6638 phase B: every group, sorted by group"
+        assert cc.starting_politics(r)["BBB"] == ([], [], None), "no IGs, institutions or election in the data"
         # #9035: a tag whose data says law_isolationism emits it (closed market is policy, whatever it knows)
         (d / "03_c.json").write_text(json.dumps({"baseline": {"laws": {"lawgroup_trade_policy": "law_isolationism"}},
                                                   "tags": {"EEE": {}}}), encoding="utf-8")
-        assert cc.starting_laws(cc.load_resolved(d))["EEE"] == ["law_slavery_banned", "law_isolationism"]
+        assert cc.starting_laws(cc.load_resolved(d))["EEE"] == ["law_isolationism"], "no slavery group, no line"
         # #10182: native_conscription is a direct field (a tag value replaces the profile's), and a colonization law
         # other than law_no_colonial_affairs is emitted after the others
         (d / "04_d.json").write_text(json.dumps({"baseline": {"laws": {"lawgroup_colonization": "law_no_colonial_affairs"},
@@ -7417,8 +7556,8 @@ def _selfcheck_country_config() -> None:
         r4 = cc.load_resolved(d)
         assert cc.starting_conscription(r4) == {"FFF": 10, "GGG": 3, "HHH": 10}, cc.starting_conscription(r4)
         assert "native_conscription" not in r4["EEE"].package and "EEE" not in cc.starting_conscription(r4)
-        assert cc.starting_laws(r4)["FFF"] == ["law_slavery_banned"], "the default colonization law is not emitted"
-        assert cc.starting_laws(r4)["HHH"] == ["law_slavery_banned", "law_frontier_colonization"]
+        assert cc.starting_laws(r4)["FFF"] == ["law_no_colonial_affairs"], "#6638 phase B: the default is emitted too"
+        assert cc.starting_laws(r4)["HHH"] == ["law_frontier_colonization"]
         # a shared profile is a full package: it skips the region baseline (law_a) and reads the same in any region
         assert [r[t].laws["lawgroup_taxation"] for t in ("AAA", "BBB", "CCC")] == ["law_a", "law_t", "law_t"], r
         assert cc.slavery_law(r, "ZZZ") == cc.SLAVERY_BANNED
@@ -7576,7 +7715,9 @@ def run_check() -> int:
           "keep edits, add absent keys, unique-anchor rekey, null anchors) self-check passed.")
     _selfcheck_country_history(ownership_doc)
     print("country_history: culture -> starting-technology blocks (UNO from the unowned/placeholder tokens, "
-          "held-back tags, unmapped culture, CRLF compare, hand-broken history refusals) self-check passed.")
+          "held-back tags, unmapped culture, CRLF compare, hand-broken history refusals) and the full package "
+          "(#6638 phase B: election, ruling IGs, laws sorted by group, institutions, UNO unchanged, navy rule, "
+          "trade fallback in place) self-check passed.")
     _selfcheck_pop_history()
     print("pop_history: pops/population emission (split state and its co-owner culture rule: fallback, add-row "
           "base, UNO co-owner; skipped owner + culture, religion override, religion splits, "

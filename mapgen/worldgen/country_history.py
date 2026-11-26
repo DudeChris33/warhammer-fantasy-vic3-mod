@@ -1,25 +1,30 @@
 """Starting country setup as game script: one file per tag in ``common/history/countries/``.
 
 Every tag that owns a state at the start date (``mapgen/derived/state_ownership.json``)
-needs a starting setup or its laws and technology are empty. This module writes
-the smallest setup vanilla itself uses for a minimal country, in vanilla's layout of
-one file per country (e.g. ``game/common/history/countries/dah - dahomey.txt``;
-named ``tag - country name.txt`` from the localized name; the engine reads every file name)::
+needs a starting setup or its laws and technology are empty. This module writes each owner's
+resolved ``mapgen/config/country_history`` package in vanilla's layout of one file per country
+(e.g. ``game/common/history/countries/gbr - great britain.txt``; named ``tag - country name.txt``
+from the localized name; the engine reads every file name), in vanilla's order (#6638 phase B)::
 
     COUNTRIES = {
     	c:TAG ?= {
+    		set_next_election_date = 2503.4.1
+    		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
     		effect_starting_technology_empire_tech = yes
     		add_technology_researched = mechanical_tools
-    		effect_starting_politics_traditional = yes
-    		activate_law = law_type:law_slavery_banned
+    		set_tax_level = medium
+    		add_taxed_goods = g:liquor
+    		activate_law = law_type:law_professional_army
+    		...                                   (one line per law group, sorted by group)
+    		set_institution_investment_level = { institution = institution_schools level = 1 }
     	}
     }
 
 The technology effect is one of this mod's per-culture-group presets in
-``common/scripted_effects/00_starting_inventions.txt``; the politics effect is
-the vanilla one restored in ``00_political_setup.txt``. The ``activate_law`` lines come from
+``common/scripted_effects/00_starting_inventions.txt``. Everything else comes from
 ``mapgen/config/country_history`` through ``country_config`` (the same resolver the slave-pop gate
-reads), and follow the politics effect so the data wins if a preset ever touches the group.
+reads). ``UNO`` (no package) is the one tag that still runs ``effect_starting_politics_traditional``,
+the vanilla effect restored in ``00_political_setup.txt``.
 
 Rules
 -----
@@ -40,17 +45,31 @@ Rules
   ``effect_native_conscription_<N> = yes``; on any other tag it is an error, because the effect is
   guarded by ``is_country_type = decentralized`` and would do nothing. A decentralized tag
   (``plan(country_types=...)``) gets no ``set_tax_level`` or ``add_taxed_goods`` (vanilla's decentralized
-  countries have no economy, so the lines are dead). Every tag gets
-  ``effect_starting_politics_traditional``, then the tag's ``laws`` (``plan(laws=...)``, one
-  ``activate_law = law_type:<id>`` each, in list order; today only the slavery law, #9028). With
-  ``laws`` given, a defined owner with no entry is an error (fail closed); ``UNO`` is the
-  exception and gets ``law_slavery_banned`` written out, the engine default. ``laws=None`` emits
-  none. A tag whose preset techs plus extras lack the tech that ``law_mercantilism`` unlocks
-  (``international_trade``, read from ``common/laws``; a changed gate is an error) also gets
-  ``law_isolationism``, because ``effect_starting_politics_traditional`` sets Mercantilism for
-  everyone and the engine refuses to keep a locked law (#9256); a tag whose resolved trade policy is
-  ``law_isolationism`` gets it too, tech or not (#9035, via ``country_config.starting_laws``: tech is
-  knowledge, laws are policy). The rest is placeholder-grade: it makes each country valid, not historically differentiated.
+  countries have no economy, so the lines are dead).
+* **The package** (``plan(politics=...)``, #6638 phase B): a tag with one gets, in order,
+  ``set_next_election_date`` (when its data sets ``next_election``), one
+  ``ig:<ig> ?= { add_ruling_interest_group = yes }`` per ruling IG (data order), the technology lines,
+  the conscription line, the tax lines, one ``activate_law = law_type:<id>`` per law group
+  (``plan(laws=...)``, sorted by group by ``country_config.starting_laws``) and one
+  ``set_institution_investment_level = { institution = <id> level = <n> }`` per institution above level 0
+  (sorted by id), and **no** politics effect: the data covers all 24 groups, the effect only 15. Blocks are one
+  line each, so the one-string-per-effect model, the parser and the byte compare need no nesting. Tariffs are
+  not emitted (no tag sets one).
+* **Navy rule**: ``lawgroup_navy_model`` is enabled only for a country with a coastal state
+  (``common/law_groups/00_laws.txt``), and vanilla never activates a navy law for a landlocked country. With
+  ``plan(coastal=..., law_ids=...)`` a package tag outside ``coastal`` (``load_coastal_owners``: no wholly owned
+  state with a ``naval_exit_id``, and no port hub province held in a split state) gets no navy line; the data
+  keeps the group so the validator stays uniform.
+* **Trade fallback** (#9256): ``law_mercantilism`` and ``law_free_trade`` unlock on ``international_trade``
+  (``load_trade_gate`` reads both from ``common/laws``; a changed gate is an error) and the engine refuses a
+  locked law, so a tag whose preset techs plus extras lack it has that law replaced **in place** by
+  ``law_isolationism`` (never a second trade-group line). Any other locked law is the validator's error, not
+  a silent swap (tech is knowledge, laws are policy, #9035).
+* ``UNO`` and the fixtures' ``politics=None`` mode keep the old shape: technology lines, conscription,
+  ``effect_starting_politics_traditional``, tax lines, then the laws (``UNO``: ``law_slavery_banned``, the
+  engine default written out), plus an appended ``law_isolationism`` when the gate tech is missing and no
+  gated trade law is listed, because the effect sets Mercantilism. With ``laws`` given, a defined owner with no
+  entry is an error (fail closed); ``UNO`` is the exception. ``laws=None`` emits none.
 * Ordering is stable (tags sorted), so an ownership repaint does not churn
   unrelated blocks.
 
@@ -135,25 +154,45 @@ POLITICS_EFFECT = "effect_starting_politics_traditional"
 _CULTURES = re.compile(r"\bcultures\s*=\s*\{([^}]*)\}")
 _COUNTRY_TYPE = re.compile(r"\bcountry_type\s*=\s*(\w+)")
 _BLOCK = re.compile(r"\bc:(\w+)\s*\?=\s*\{")
+#: One alternative per emitted line shape; the three package blocks come before the generic ``x = yes`` so an
+#: ``ig:`` block is not read as the scripted effect ``add_ruling_interest_group`` (#6638 phase B).
 _EFFECT_USE = re.compile(r"\badd_technology_researched\s*=\s*(\w+)|\bactivate_law\s*=\s*law_type:(\w+)"
-                         r"|\bset_tax_level\s*=\s*(\w+)|\badd_taxed_goods\s*=\s*g:(\w+)|\b(\w+)\s*=\s*yes\b")
+                         r"|\bset_tax_level\s*=\s*(\w+)|\badd_taxed_goods\s*=\s*g:(\w+)"
+                         r"|\big:(\w+)\s*\?=\s*\{\s*add_ruling_interest_group\s*=\s*yes\s*\}"
+                         r"|\bset_institution_investment_level\s*=\s*\{\s*institution\s*=\s*(\w+)\s*level\s*=\s*(\d+)\s*\}"
+                         r"|\bset_next_election_date\s*=\s*([\d.]+)"
+                         r"|\b(\w+)\s*=\s*yes\b")
 _EFFECT_DEF = re.compile(r"^(\w+)\s*=\s*\{", re.M)
 ADD_TECH = "add_technology_researched"
 ACTIVATE_LAW = "activate_law = law_type:"
 SET_TAX_LEVEL = "set_tax_level = "
 ADD_TAXED_GOODS = "add_taxed_goods = g:"
+RULING_IG = "ig:{} ?= {{ add_ruling_interest_group = yes }}"
+SET_INSTITUTION = "set_institution_investment_level = {{ institution = {} level = {} }}"
+SET_ELECTION = "set_next_election_date = "
+#: Prefixes of the package lines that ``check()`` byte-compares against the plan instead of looking up.
+PACKAGE_PREFIXES = ("ig:", "set_institution_investment_level = ", SET_ELECTION)
 CONSCRIPTION_EFFECT = "effect_native_conscription_"
 DECENTRALIZED = "decentralized"
 TAX_LEVELS = ("very_low", "low", "medium", "high", "very_high")
 ISOLATIONISM = "law_isolationism"
 TRADE_GATE_TECH = "international_trade"
+#: The trade laws that unlock on :data:`TRADE_GATE_TECH` (``common/laws/01_trade_policy.txt``; ``load_trade_gate``
+#: checks both), replaced in place by ``law_isolationism`` when a tag lacks the tech (#9256).
+TRADE_GATED_LAWS = ("law_mercantilism", "law_free_trade")
+NAVY_GROUP = "lawgroup_navy_model"
 _UNLOCKING = re.compile(r"\bunlocking_technologies\s*=\s*\{([^}]*)\}")
+_STATE_BLOCK = re.compile(r"^(STATE_\w+)\s*=\s*\{", re.M)
+_NAVAL_EXIT = re.compile(r"\bnaval_exit_id\s*=\s*\d+")
+_PORT = re.compile(r"\bport\s*=\s*(x[0-9A-Fa-f]{6})")
 
 
 @dataclass
 class Plan:
     blocks: list[tuple[str, list[str]]]   # (tag, [effect, ...]) sorted by tag
     held_back: list[str] = field(default_factory=list)   # owner tags with no definition
+    navy_omitted: list[str] = field(default_factory=list)   # package tags with no coastal state: no navy line
+    trade_swaps: list[tuple[str, str]] = field(default_factory=list)   # (tag, gated trade law replaced by isolationism)
 
 
 # ---------------------------------------------------------------------------
@@ -259,20 +298,66 @@ def load_preset_techs(scripted_effects_dir: Path) -> dict[str, set[str]]:
 
 
 def load_trade_gate(laws_dir: Path) -> str:
-    """The tech ``law_mercantilism`` unlocks on. Raises :class:`OwnershipError` unless it is exactly
-    :data:`TRADE_GATE_TECH`, so a changed gate fails loudly instead of drifting."""
+    """The tech the :data:`TRADE_GATED_LAWS` (``law_mercantilism``, ``law_free_trade``) unlock on. Raises
+    :class:`OwnershipError` unless each unlocks on exactly :data:`TRADE_GATE_TECH`, so a changed gate fails loudly
+    instead of drifting."""
+    found: set[str] = set()
     for path in sorted(Path(laws_dir).glob("*.txt")):
         text = sh._strip_comments(path.read_text(encoding="utf-8-sig"))
         for m in _EFFECT_DEF.finditer(text):
-            if m.group(1) == "law_mercantilism":
+            if m.group(1) in TRADE_GATED_LAWS:
                 open_idx = text.index("{", m.end() - 1)
                 um = _UNLOCKING.search(text[open_idx + 1:sh._match_brace(text, open_idx)])
                 techs = um.group(1).split() if um else []
                 if techs != [TRADE_GATE_TECH]:
-                    raise OwnershipError(f"law_mercantilism unlocks on {techs}, expected [{TRADE_GATE_TECH!r}]: "
+                    raise OwnershipError(f"{m.group(1)} unlocks on {techs}, expected [{TRADE_GATE_TECH!r}]: "
                                          f"update country_history.TRADE_GATE_TECH and the fallback rule (#9256)")
-                return TRADE_GATE_TECH
-    raise OwnershipError(f"no law_mercantilism in {laws_dir}")
+                found.add(m.group(1))
+    missing = [law for law in TRADE_GATED_LAWS if law not in found]
+    if missing:
+        raise OwnershipError(f"no {', '.join(missing)} in {laws_dir}")
+    return TRADE_GATE_TECH
+
+
+def parse_coastal_states(text: str) -> dict[str, str]:
+    """``{state key: port hub province ("" when none)}`` for the states of one state-region file that carry a
+    ``naval_exit_id`` (the engine's coastal states, ``generate_land_regions.py``)."""
+    text = sh._strip_comments(text.lstrip("﻿"))
+    out: dict[str, str] = {}
+    for m in _STATE_BLOCK.finditer(text):
+        open_idx = text.index("{", m.end() - 1)
+        body = text[open_idx + 1:sh._match_brace(text, open_idx)]
+        if _NAVAL_EXIT.search(body):
+            pm = _PORT.search(body)
+            out[m.group(1)] = sh._norm(pm.group(1)) if pm else ""
+    return out
+
+
+def load_coastal_owners(state_regions_dir: Path, ownership_doc: dict) -> set[str]:
+    """The tags that hold coast at the start (#6638 phase B, the navy rule): a tag that owns a whole state with a
+    ``naval_exit_id``, or that holds the ``port`` hub province of a split one -- the test building history's port
+    coverage uses (``building_history.port_pieces``). Reads the land files of ``map_data/state_regions`` (``99_seas``
+    skipped). A split-state owner holding coast but not the port hub counts as landlocked: it then takes the navy
+    group's default, never a law in a disabled group."""
+    coastal: dict[str, str] = {}
+    for path in sorted(Path(state_regions_dir).glob("*.txt")):
+        if not path.name.startswith("99_"):
+            coastal.update(parse_coastal_states(path.read_text(encoding="utf-8-sig")))
+    states = ownership_doc.get("states")
+    if not isinstance(states, dict):
+        raise OwnershipError("state_ownership.json has no 'states' object")
+    out: set[str] = set()
+    for key, rec in sorted(states.items()):
+        if key not in coastal or rec.get("scope") == "placeholder":
+            continue
+        if "owner" in rec:
+            out.add(sh.TOKEN_OWNER.get(rec["owner"], rec["owner"]))
+        else:
+            port = coastal[key]
+            for sl in rec.get("owners", []):
+                if port and port in {sh._norm(t) for t in sl["provinces"]}:
+                    out.add(sh.TOKEN_OWNER.get(sl["owner"], sl["owner"]))
+    return out
 
 
 def load_law_ids(laws_dir: Path) -> dict[str, str]:
@@ -335,31 +420,58 @@ def plan(ownership_doc: dict, cultures: dict[str, tuple[str, ...]],
          trade_gate: str | None = None,
          budget: dict[str, tuple[str, list[str]]] | None = None,
          country_types: dict[str, str | None] | None = None,
-         conscription: dict[str, int] | None = None) -> Plan:
+         conscription: dict[str, int] | None = None,
+         *,
+         politics: dict[str, tuple[list[str], list[tuple[str, int]], str | None]] | None = None,
+         coastal: set[str] | None = None,
+         law_ids: dict[str, str] | None = None) -> Plan:
     """What to emit. Raises :class:`OwnershipError` for a defined owner whose culture
     has no starting-technology preset, or (when ``laws`` is given) one with no entry in it, or a
-    ``conscription`` level on a tag that is not decentralized (or when ``country_types`` is not given)."""
+    ``conscription`` level on a tag that is not decentralized (or when ``country_types`` is not given).
+
+    ``politics`` (``country_config.starting_politics``) switches a tag with a package to the full layout (no politics
+    effect, #6638 phase B); a tag with starting laws but no package then raises. ``coastal``
+    (:func:`load_coastal_owners`) drops the navy line of a package tag outside it, and needs ``law_ids``
+    (``{law id: law group}``) to find that line. ``None`` keeps the old shape for every tag."""
     blocks: list[tuple[str, list[str]]] = []
     held: list[str] = []
+    navy_omitted: list[str] = []
+    swaps: list[tuple[str, str]] = []
+    if coastal is not None and law_ids is None:
+        raise OwnershipError("plan(coastal=...) needs law_ids to find the navy law line")
     for tag in sorted(owner_tags(ownership_doc)):
         if tag not in cultures:
             held.append(tag)
             continue
         tech = tech_effect(tag, cultures[tag])
         techs = [f"{ADD_TECH} = {x}" for x in (extras or {}).get(tag, [])]
+        package = politics is not None and tag in politics
         tag_laws: list[str] = []
         if laws is not None:
             if tag in laws:
-                tag_laws = laws[tag]
+                tag_laws = list(laws[tag])
             elif tag == "UNO":
                 tag_laws = [SLAVERY_BANNED]   # the engine default, written out
             else:
                 raise OwnershipError(f"c:{tag}: no starting laws in mapgen/config/country_history "
                                      f"(every defined owner needs an entry)")
+            if politics is not None and not package and tag != "UNO":
+                raise OwnershipError(f"c:{tag}: starting laws but no politics package (ruling IGs, institutions) "
+                                     f"in mapgen/config/country_history")
         if laws is not None and preset_techs is not None and trade_gate:
             have = (preset_techs.get(tech, set()) if tech else set()) | set((extras or {}).get(tag, []))
-            if trade_gate not in have and ISOLATIONISM not in tag_laws:
-                tag_laws = [*tag_laws, ISOLATIONISM]   # Mercantilism is locked without the gate tech
+            if trade_gate not in have:
+                gated = [law for law in tag_laws if law in TRADE_GATED_LAWS]
+                if gated:   # locked without the gate tech: replaced in place, never a second trade-group line
+                    tag_laws = [ISOLATIONISM if law in TRADE_GATED_LAWS else law for law in tag_laws]
+                    swaps += [(tag, law) for law in gated]
+                elif not package and ISOLATIONISM not in tag_laws:
+                    tag_laws = [*tag_laws, ISOLATIONISM]   # the politics effect sets Mercantilism, locked here
+        if package and coastal is not None and tag not in coastal:
+            kept = [law for law in tag_laws if law_ids.get(law) != NAVY_GROUP]
+            if len(kept) != len(tag_laws):
+                navy_omitted.append(tag)
+            tag_laws = kept
         decentralized = (country_types or {}).get(tag) == DECENTRALIZED
         conscript: list[str] = []
         if conscription and tag in conscription:
@@ -374,9 +486,16 @@ def plan(ownership_doc: dict, cultures: dict[str, tuple[str, ...]],
             if level not in TAX_LEVELS:
                 raise OwnershipError(f"c:{tag}: tax_level {level!r} is not one of {', '.join(TAX_LEVELS)}")
             tax = [f"{SET_TAX_LEVEL}{level}"] + [f"{ADD_TAXED_GOODS}{g}" for g in goods]
-        blocks.append((tag, ([tech] if tech else []) + techs + conscript + [POLITICS_EFFECT] + tax
-                       + [f"{ACTIVATE_LAW}{law}" for law in tag_laws]))
-    return Plan(blocks=blocks, held_back=held)
+        law_lines = [f"{ACTIVATE_LAW}{law}" for law in tag_laws]
+        tech_lines = ([tech] if tech else []) + techs + conscript
+        if package:
+            igs, institutions, election = politics[tag]
+            blocks.append((tag, ([f"{SET_ELECTION}{election}"] if election else [])
+                           + [RULING_IG.format(ig) for ig in igs] + tech_lines + tax + law_lines
+                           + [SET_INSTITUTION.format(i, lvl) for i, lvl in institutions]))
+        else:
+            blocks.append((tag, tech_lines + [POLITICS_EFFECT] + tax + law_lines))
+    return Plan(blocks=blocks, held_back=held, navy_omitted=navy_omitted, trade_swaps=swaps)
 
 
 _LOC_NAME = re.compile(r'^\s*([A-Z][A-Z0-9]{2}):\d*\s+"([^"]*)"', re.M)
@@ -418,6 +537,26 @@ def render(blocks: list[tuple[str, list[str]]], names: dict[str, str]) -> dict[s
 # Validate the emitted file
 # ---------------------------------------------------------------------------
 
+def _canonical(tech: str, law: str, lvl: str, good: str, ig: str, inst: str, inst_lvl: str, election: str,
+               eff: str) -> str:
+    """The plan's string for one :data:`_EFFECT_USE` match (whitespace folded to the emitted form)."""
+    if tech:
+        return f"{ADD_TECH} = {tech}"
+    if law:
+        return f"{ACTIVATE_LAW}{law}"
+    if lvl:
+        return f"{SET_TAX_LEVEL}{lvl}"
+    if good:
+        return f"{ADD_TAXED_GOODS}{good}"
+    if ig:
+        return RULING_IG.format(ig)
+    if inst:
+        return SET_INSTITUTION.format(inst, inst_lvl)
+    if election:
+        return f"{SET_ELECTION}{election}"
+    return eff
+
+
 def parse_history_text(text: str) -> list[tuple[str, list[str]]]:
     """``[(tag, [effect, ...])]`` in file order (duplicates kept). Comments ignored."""
     text = sh._strip_comments(text.lstrip("﻿"))
@@ -429,9 +568,7 @@ def parse_history_text(text: str) -> list[tuple[str, list[str]]]:
             break
         open_idx = text.index("{", m.end() - 1)
         close_idx = sh._match_brace(text, open_idx)
-        out.append((m.group(1), [f"{ADD_TECH} = {tech}" if tech else f"{ACTIVATE_LAW}{law}" if law
-                                 else f"{SET_TAX_LEVEL}{lvl}" if lvl else f"{ADD_TAXED_GOODS}{good}" if good else eff
-                                 for tech, law, lvl, good, eff in _EFFECT_USE.findall(text[open_idx + 1:close_idx])]))
+        out.append((m.group(1), [_canonical(*g) for g in _EFFECT_USE.findall(text[open_idx + 1:close_idx])]))
         idx = close_idx + 1
     return out
 
@@ -446,12 +583,16 @@ def check(texts: dict[str, str] | None, ownership_doc: dict, cultures: dict[str,
           trade_gate: str | None = None,
           budget: dict[str, tuple[str, list[str]]] | None = None,
           country_types: dict[str, str | None] | None = None,
-          conscription: dict[str, int] | None = None) -> tuple[list[str], list[str]]:
+          conscription: dict[str, int] | None = None,
+          *,
+          politics: dict[str, tuple[list[str], list[tuple[str, int]], str | None]] | None = None,
+          coastal: set[str] | None = None) -> tuple[list[str], list[str]]:
     """Validate the emitted files (``{file name: text}``). Returns ``(errors, held_back)``;
     ``held_back`` lists JSON owners with no definition (the caller decides whether that is
-    an error)."""
+    an error). ``politics`` and ``coastal`` are :func:`plan`'s (``coastal`` reuses ``law_ids``)."""
     try:
-        p = plan(ownership_doc, cultures, extras, laws, preset_techs, trade_gate, budget, country_types, conscription)
+        p = plan(ownership_doc, cultures, extras, laws, preset_techs, trade_gate, budget, country_types, conscription,
+                 politics=politics, coastal=coastal, law_ids=law_ids)
     except OwnershipError as exc:
         return [str(exc)], []
     if not texts:
@@ -482,7 +623,7 @@ def check(texts: dict[str, str] | None, ownership_doc: dict, cultures: dict[str,
                         errors.append(f"c:{tag}: {law} and {groups[law_ids[law]]} are both in {law_ids[law]}")
                     else:
                         groups[law_ids[law]] = law
-                elif e.startswith((SET_TAX_LEVEL, ADD_TAXED_GOODS)):
+                elif e.startswith((SET_TAX_LEVEL, ADD_TAXED_GOODS) + PACKAGE_PREFIXES):
                     continue   # compared byte for byte against the plan below
                 elif e.startswith(ADD_TECH + " = "):
                     if tech_ids is not None and e.split(" = ", 1)[1] not in tech_ids:

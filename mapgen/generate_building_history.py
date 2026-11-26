@@ -104,7 +104,8 @@ def run_fixture_check(fixture: Path) -> None:
     allp = [(u.tag, u.key, x) for u in p.units for x in u.placed]
     by = {(u.key, u.tag): u for u in p.units}
     ids = {(t, x.building) for t, _, x in allp}
-    # tech-free tags and tier gates
+    # tech-free tags and tier gates; AAA's ruling-IG, institution and election lines gate nothing (#6638 phase B)
+    assert world.tags["AAA"].resolved, "the country-history package lines must not make a tag unresolved"
     assert ("AAA", "building_government_administration") in ids, "AAA (tier-5 setup) must get its admin building"
     assert ("BBB", "building_government_administration") not in ids, "BBB lacks tech_bureaucracy"
     assert not any(b == "building_railway" for _, b in ids), "no fixture tag has railways"
