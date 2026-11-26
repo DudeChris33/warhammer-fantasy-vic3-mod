@@ -80,6 +80,8 @@ such as `common/history/{states,pops,population,countries,buildings,military_for
 
 `common/ship_name_definitions` carries only the cleaned vanilla fallbacks (`99_ship_name_definitions_fallbacks.txt`, a partial port without the real-world prefix template, #12074): ships are named after the owner's states and hubs, then culture surnames. A national name list is new content in that folder.
 
+`common/history/global` holds only `00_wh_global.txt`, the start-of-game interest-group ideology setup (a partial port of vanilla `00_global.txt`, #12101; global history runs after all other history, so laws are already set). The IG `on_enable` blocks carry the same law-keyed swaps for countries released later; change both together.
+
 ## Patterns
 
 - Validate every effect/trigger/modifier against `docs/effects.log`, `docs/triggers.log`, or `docs/modifiers.log` before use — these logs list the exact scope requirements.
