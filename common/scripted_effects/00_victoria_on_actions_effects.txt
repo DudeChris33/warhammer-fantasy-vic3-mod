@@ -16,13 +16,16 @@
 # Warhammer branches for the tags that start 2502 with a voting franchise. Every branch sets
 # electoral_confidence_initialized, or on_monthly_pulse_country_elections would overwrite the
 # value with the formula on the first pulse.
-# Values (all inferred - no source states a figure). The line that matters is the strict
+# Values (all inferred - no source states a figure). Two things read the value: the strict
 # electoral_confidence < 0.9 test in common/political_movements/00_ideological_movements.txt,
-# below which political movements gain low_electoral_confidence radicalism:
+# below which political movements gain low_electoral_confidence radicalism, and the
+# code-applied low_electoral_confidence static modifier
+# (common/static_modifiers/00_code_static_modifiers.txt), which the engine scales by the
+# missing confidence; its threshold is engine-side and not confirmed here (check in game):
 # - MOO 0.95 (inferred): the Elder is chosen by consensus of the village elders; nobody doubts
 #   the outcome.
 # - MAR 0.90 (inferred): the Directorate is a long-standing, stable merchant-house republic but
-#   famously bought, so it sits right at the line; the test is strict, so no radicalism.
+#   famously bought, so it sits right at the line; the radicalism test is strict, so none.
 # - REM, VER 0.75 (inferred): Tilean merchant republics (Remas: a merchant-family council and a
 #   triumvirate chosen by lot; Verezzo: a presidential republic of the propertied houses) in a
 #   world of intrigue and hired swords; mild radicalism. One shared value because the sources
