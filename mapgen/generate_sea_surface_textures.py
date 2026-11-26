@@ -14,16 +14,26 @@ Outputs (formats, mip counts, headers and total sizes match vanilla's files):
 ``gfx/map/water/watercolor_rgb_waterspec_a.dds`` (4096x1808, DXT5, 13 mips, 9,876,048 bytes)
     RGB is the water body colour (``GameCalcWater``, ``GameCalcRiver``, the
     refraction tint); A is glossiness (255). Rivers sample the same texture at the
-    same UV, so **land texels are river water colour**. Sea colour is a ramp over the
-    log of the distance to the nearest land through vanilla's own distance-bin means
-    (shallow turquoise at the shore to deep blue), read at a log distance displaced by
-    a seeded fractal warp (so the bands are not concentric with the coast; it fades out
-    within ``WARP_FADE_PX``), times a seeded multi-octave multiplicative mottling that
+    same UV, so **land texels are river water colour**. Sea colour follows the globe's
+    painted depth (#11807): ``mapgen/derived/sea_depth.png`` (``generate_sea_depth.py``,
+    8-bit grey at canvas resolution, ``level = value / 50``, 0 deepest .. 5 shelf) is
+    raised near our coast to a shelf rim ``S = 6 * (1 - clip(d_water / SHELF_PX, 0, 1))``
+    (``d_water`` in canvas px, the grid the ramp is evaluated on before the 2x2
+    reduction), and ``max(level, S)`` is read through ``BAND_RGB`` (knots 0..5) plus the
+    shore colour ``COAST_RGB`` at knot 6. So the coast is always the shelf turquoise
+    whatever the globe says under it, and the open sea shows the globe's ridges, basins
+    and shelves. Then a seeded multi-octave multiplicative mottling (``NOISE_AMP``) that
     fades out within ``NOISE_FADE_PX`` of the coast, plus a per-texel sea grain of
     +/- ``GRAIN`` levels that dithers the BC1 5:6:5 endpoint steps the DXT5 encoder
-    otherwise turns into visible bands. We have no bathymetry (vanilla's is hand-painted
-    from real ocean depths, and its heightmap is 0 below the shelf), so the open sea is
-    plainer than vanilla's.
+    otherwise turns into visible bands. ``BAND_RGB`` is calibrated on vanilla
+    (``--calibrate``, printed and committed, so a normal run reads no vanilla file):
+    vanilla's sea texels (foam R > 0) are sorted by luminance and cut into six slices
+    whose area shares equal our six depth levels' shares of our sea (darkest slice =
+    deepest level); each knot is the per-channel median of its slice. Knots outside
+    ``HUE_ANCHORS`` are then moved onto the polyline through the anchor knots and
+    ``COAST_RGB`` at their measured luminance: the two palest slices' measured hue
+    jumps (red 16 -> 35, bluer than both neighbours) and drew a lavender ring around
+    every shelf in the first preview; the fit keeps their brightness and drops the jump.
 ``gfx/map/water/flowmap.dds`` (1024x452, uncompressed BGRA8, 11 mips, 2,468,284 bytes)
     ``FlowDir = normalize(RG * 2 - 1)`` (R east, G north); B is flow strength; A is
     unread. Within ``COAST_BAND_PX`` of a coast the flow points toward the nearest
@@ -42,6 +52,13 @@ Outputs (formats, mip counts, headers and total sizes match vanilla's files):
     Read only by the sea-ice coast band (``seasons_ice.fxh``): 0 on land and
     ``clip(d / 200, 0, 1)`` on water, lakes included.
 
+Foam, flow and coast distance stay distance-based, not depth-based (#11807): in
+vanilla, foam and depth are uncorrelated within 128 px of the coast (rho about -0.02)
+and only moderately correlated beyond (-0.42 .. -0.45), where depth and distance are
+confounded; the foam field is blurred about 80 canvas px, so 30-50 km ridges would
+vanish in it anyway; a second depth-driven texture would add a second variable to the
+visual verdict; flow is out of scope by Chris; coast distance is about the coast.
+
 DDS container, mip chains and Pillow's DXT5 encoder come from ``worldgen/dds.py``.
 Distances are in canvas pixels and do not wrap in x (``should_wrap_x = no``, as in
 ``generate_flatmap_textures.py``). Deterministic: the only randomness is
@@ -54,10 +71,12 @@ Usage::
     python mapgen/generate_sea_surface_textures.py --render    # also write scratchpad/sea_surface_*.png (gitignored)
     python mapgen/generate_sea_surface_textures.py --check     # regenerate in memory, byte-compare with disk
     python mapgen/generate_sea_surface_textures.py --selftest  # synthetic data: headers, sizes, round trips, content
+    python mapgen/generate_sea_surface_textures.py --calibrate # re-measure BAND_RGB on vanilla and print it
 
-A coastline regen (``generate_coastline_mask.py``) makes these stale; ``--check``
-fails until this script is re-run. ``--render`` is the visual gate: send the PNGs and
-wait for Chris's verdict before committing the textures.
+Needs ``mapgen/derived/sea_depth.png`` (run ``python mapgen/generate_sea_depth.py``).
+A coastline regen (``generate_coastline_mask.py``) or a new depth layer makes these
+stale; ``--check`` fails until this script is re-run. ``--render`` is the visual gate:
+send the PNGs and wait for Chris's verdict before committing the textures.
 """
 from __future__ import annotations
 
@@ -76,6 +95,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import canvas_frame  # noqa: E402
 from measure_vanilla_frame import VANILLA_ROOT  # noqa: E402
 from worldgen import dds, raster  # noqa: E402
+from generate_sea_depth import LEVEL_SCALE as DEPTH_LEVEL_SCALE, OUT_PATH as DEPTH_PATH  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -89,6 +109,7 @@ OUT_FLOWMAP = REPO_DIR / "gfx" / "map" / "water" / "flowmap.dds"
 OUT_FOAM = REPO_DIR / "gfx" / "map" / "water" / "foam_map.dds"
 OUT_COAST = REPO_DIR / "gfx" / "map" / "masks" / "coast_distance.dds"
 VANILLA_WATERCOLOR_REL = Path("gfx") / "map" / "water" / "watercolor_rgb_waterspec_a.dds"
+VANILLA_FOAM_REL = Path("gfx") / "map" / "water" / "foam_map.dds"
 
 CANVAS_W, CANVAS_H = 8192, 3616
 SEED = 11533
@@ -99,26 +120,26 @@ FOAM_FACTOR, FOAM_MIPS, FOAM_BYTES = 4, 12, 2_470_480
 FLOW_FACTOR, FLOW_MIPS, FLOW_BYTES = 8, 11, 2_468_284
 COAST_FACTOR, COAST_MIPS, COAST_BYTES = 4, 12, 4_937_010
 
-# Sea colour (sRGB, no sRGB flag in the sampler) by distance to land in canvas px:
-# vanilla's own distance-bin means, recorded here so the script needs no vanilla file.
-SEA_KNOTS = [
-    (0, (53, 102, 105)), (1.5, (52, 101, 104)), (3, (42, 92, 97)), (6, (27, 74, 83)),
-    (12, (24, 68, 78)), (24, (20.5, 61, 70)), (48, (17, 52, 60)), (96, (12, 40, 47)),
-    (192, (10, 34, 40)), (384, (10, 32, 38)),
-]
+# Sea colour (sRGB, no sRGB flag in the sampler). COAST_RGB is vanilla's mean sea
+# colour at the coast (its 0 px distance bin, #11533), the shelf rim's top knot.
+COAST_RGB = (53, 102, 105)
+# Sea colour by depth level, deepest first (knots 0..5); knot 6 is COAST_RGB. Printed
+# by --calibrate on vanilla 1.15 (see the module docstring); knots 4 and 5 are
+# hue-fitted onto the anchors' polyline.
+BAND_RGB = [(8, 23, 27), (10, 32, 38), (13, 44, 51), (16, 55, 63), (31, 74, 80), (45, 92, 96)]
+HUE_ANCHORS = (0, 1, 2, 3)
+SHELF_PX = 12.0              # canvas px: the shelf rim forced at our coast fades out by here (vanilla's
+                             # distance-bin means fall from shore turquoise to (24, 68, 78) by 12 px)
 SHORE_RGB = (50, 99, 103)    # land halo at the coast and lake edge
 RIVER_RGB = (57, 97, 82)     # land interior = river water colour
 LAKE_RGB = (35, 85, 82)      # lake interior
 LAND_RAMP_PX = 16.0
 LAKE_RAMP_PX = 16.0
-NOISE_AMP = 0.10             # multiplicative mottling strength
+NOISE_AMP = 0.04             # multiplicative mottling strength (0.10 before #11807: the depth layer now
+                             # carries the open-sea structure, and at 0.08 the mottling muddied the ridges)
 NOISE_CELLS = (128, 64, 32, 16, 8)           # fractal mottling octaves, texels per cell
 NOISE_AMPS = (1.0, 0.6, 0.36, 0.22, 0.13)    # and their weights
 NOISE_FADE_PX = 16.0         # mottling fades to 0 at the coast
-WARP_CELLS = (256, 128, 64, 32)              # distance-warp octaves, half-resolution texels per cell
-WARP_AMPS = (1.0, 0.5, 0.25, 0.125)
-WARP_AMP = 0.6               # warp strength in log2(1 + distance) units
-WARP_FADE_PX = 24.0          # the warp fades to 0 at the coast so the shore band stays put
 GRAIN = 1.5                  # +/- levels of per-texel sea grain: dithers BC1 5:6:5 endpoint steps
 SPEC_ALPHA = 255
 FOAM_LO_PX = 32.0
@@ -200,34 +221,38 @@ def fractal_noise(rng: np.random.Generator, shape: tuple[int, int], cells, amps)
     return (total / max(float(total.std()), 1e-6)).astype(np.float32)
 
 
-def watercolor_level0(land: np.ndarray, lake: np.ndarray, d: dict[str, np.ndarray]) -> np.ndarray:
-    """(H/2, W/2, 4) RGBA: sea ramp + mottling, lake ramp, river-coloured land, A = 255.
+def sea_level_eff(depth: np.ndarray, d_water: np.ndarray) -> np.ndarray:
+    """``max(depth level, shelf rim)``: 6 at the coast, the globe's level from ``SHELF_PX`` out."""
+    rim = np.float32(6.0) * (np.float32(1.0) - np.clip(d_water / np.float32(SHELF_PX), 0.0, 1.0))
+    return np.maximum(depth, rim).astype(np.float32)
 
-    Draws from one ``PCG64(SEED)`` generator in a fixed order: the mottling field (at
-    texel resolution), then the distance-warp field (half-resolution grid, upsampled x2
-    bilinear to canvas pixels), then the sea grain. The warp displaces the log distance
-    the sea ramp is read at, so the colour bands are not concentric with the coast; it
-    fades to 0 within ``WARP_FADE_PX`` of land and touches sea pixels only.
+
+def watercolor_level0(land: np.ndarray, lake: np.ndarray, d: dict[str, np.ndarray],
+                      depth: np.ndarray) -> np.ndarray:
+    """(H/2, W/2, 4) RGBA: depth ramp + mottling, lake ramp, river-coloured land, A = 255.
+
+    ``depth`` is the float level (0 deepest .. 5 shelf) at canvas resolution. Draws from
+    one ``PCG64(SEED)`` generator in a fixed order: the mottling field (at texel
+    resolution), then the sea grain. Land and lake colours do not read ``depth``.
     """
     h, w = land.shape
+    if depth.shape != land.shape:
+        raise ValueError(f"depth {depth.shape} does not match the mask {land.shape}")
     h2, w2 = h // WATERCOLOR_FACTOR, w // WATERCOLOR_FACTOR
     d_water, d_land = d["d_water"], d["d_land"]
-    knot_x = np.log2(1.0 + np.array([k[0] for k in SEA_KNOTS], dtype=np.float64))
+    knot_x = np.arange(len(BAND_RGB) + 1, dtype=np.float64)
+    knot_rgb = list(BAND_RGB) + [COAST_RGB]
     lake_t = np.clip(d_water / LAKE_RAMP_PX, 0.0, 1.0)
     land_t = np.clip(d_land / LAND_RAMP_PX, 0.0, 1.0)
 
     rng = np.random.Generator(np.random.PCG64(SEED))
     noise = fractal_noise(rng, (h2, w2), NOISE_CELLS, NOISE_AMPS)
     fade = block_mean(np.clip(d_water / NOISE_FADE_PX, 0.0, 1.0), WATERCOLOR_FACTOR)
-    warp = fractal_noise(rng, (h2, w2), WARP_CELLS, WARP_AMPS)
-    warp = np.asarray(Image.fromarray(warp).resize((w, h), Image.BILINEAR), dtype=np.float32)
-    x = np.log2(1.0 + d_water) + np.float32(WARP_AMP) * warp * np.clip(d_water / WARP_FADE_PX, 0.0, 1.0)
-    x = np.maximum(x, 0.0).astype(np.float32)
-    del warp
+    x = sea_level_eff(depth, d_water)
 
     out = np.empty((h2, w2, 4), dtype=np.float32)
     for c in range(3):
-        knot_c = np.array([k[1][c] for k in SEA_KNOTS], dtype=np.float64)
+        knot_c = np.array([k[c] for k in knot_rgb], dtype=np.float64)
         sea_c = np.interp(x, knot_x, knot_c).astype(np.float32)
         lake_c = np.float32(SHORE_RGB[c]) + np.float32(LAKE_RGB[c] - SHORE_RGB[c]) * lake_t
         land_c = np.float32(SHORE_RGB[c]) + np.float32(RIVER_RGB[c] - SHORE_RGB[c]) * land_t
@@ -302,14 +327,17 @@ def flow_level0(land: np.ndarray, d: dict[str, np.ndarray]) -> np.ndarray:
     return out
 
 
-def make_levels(land: np.ndarray, lake: np.ndarray, t0: float | None = None) -> dict[str, np.ndarray]:
-    """Level-0 float arrays of the four textures; works on any mask with sides multiple of 8."""
+def make_levels(land: np.ndarray, lake: np.ndarray, depth: np.ndarray,
+                t0: float | None = None) -> dict[str, np.ndarray]:
+    """Level-0 float arrays of the four textures; works on any mask with sides multiple of 8.
+
+    ``depth`` (float level, mask-shaped) feeds the water colour only."""
     if land.shape[0] % 8 or land.shape[1] % 8:
         raise ValueError(f"mask {land.shape[1]}x{land.shape[0]}: sides must be multiples of 8")
     log("distance transforms ...", t0)
     d = distances(land, lake)
     log("watercolor level 0 ...", t0)
-    watercolor = watercolor_level0(land, lake, d)
+    watercolor = watercolor_level0(land, lake, d, depth)
     log("foam level 0 ...", t0)
     foam = foam_level0(d["d_sea"])
     log("coast distance level 0 ...", t0)
@@ -338,9 +366,9 @@ EXPECTED_BYTES = {
 }
 
 
-def build_all(land: np.ndarray, lake: np.ndarray, t0: float | None = None
+def build_all(land: np.ndarray, lake: np.ndarray, depth: np.ndarray, t0: float | None = None
               ) -> tuple[dict[Path, bytes], dict[str, np.ndarray]]:
-    levels = make_levels(land, lake, t0)
+    levels = make_levels(land, lake, depth, t0)
     files = encode_all(levels, t0)
     for path, data in files.items():
         want = EXPECTED_BYTES[path]
@@ -366,6 +394,19 @@ def load_masks() -> tuple[np.ndarray, np.ndarray]:
     return land, lake
 
 
+def load_depth() -> np.ndarray:
+    """The globe depth layer as a float level (0 deepest .. 5 shelf), canvas-sized."""
+    hint = "run `python mapgen/generate_sea_depth.py`"
+    if not DEPTH_PATH.exists():
+        raise SystemExit(f"{DEPTH_PATH}: missing; {hint}")
+    with Image.open(DEPTH_PATH) as im:
+        if im.mode != "L" or im.size != (CANVAS_W, CANVAS_H):
+            raise SystemExit(f"{DEPTH_PATH}: {im.mode} {im.size[0]}x{im.size[1]}, expected L "
+                             f"{CANVAS_W}x{CANVAS_H}; {hint}")
+        a = np.asarray(im)
+    return (a.astype(np.float32) / np.float32(DEPTH_LEVEL_SCALE)).astype(np.float32)
+
+
 # ---------------------------------------------------------------------------
 # Previews (gitignored, in scratchpad/)
 # ---------------------------------------------------------------------------
@@ -388,7 +429,24 @@ def _resized(a: np.ndarray, size: tuple[int, int]) -> np.ndarray:
     return np.asarray(Image.fromarray(a).resize(size, Image.LANCZOS))
 
 
-def write_preview(files: dict[Path, bytes], land: np.ndarray, game_dir: Path) -> None:
+#: Canvas boxes (x0, y0, x1, y1) of the vanilla | before | after crops.
+PREVIEW_CROPS = {
+    "bretonnia": (3300, 500, 4300, 1100),
+    "lustria": (1700, 1900, 2700, 2500),
+    "inner_sea": (2450, 950, 3250, 1650),
+    "southern_ridge": (2700, 2200, 3700, 3000),
+    "ocean_of_dread": (5000, 2400, 6000, 3000),
+}
+GLOBE_PREVIEW = SCRATCH_DIR / "sea_depth_globe.png"
+
+
+def write_preview(files: dict[Path, bytes], land: np.ndarray, game_dir: Path,
+                  before: np.ndarray | None = None) -> None:
+    """The four-panel preview, the before/after/globe sheet and the crops.
+
+    ``before`` is the level-0 RGBA of the watercolour that was on disk when the run
+    started (the approved texture), or None when there was none.
+    """
     SCRATCH_DIR.mkdir(parents=True, exist_ok=True)
     pw, ph = 1024, 452
     edge = _coast_edge(land)
@@ -415,29 +473,109 @@ def write_preview(files: dict[Path, bytes], land: np.ndarray, game_dir: Path) ->
     Image.fromarray(grid).save(path)
     log(f"preview: {path}")
 
+    # Before / after / globe, stacked, at half the texture size.
+    cw2, ch2 = 2048, 904
+    cs2 = _coast_at(edge, (cw2, ch2))
+    rows, names = [], []
+    globe = None
+    if GLOBE_PREVIEW.exists():
+        with Image.open(GLOBE_PREVIEW) as im:
+            globe = np.asarray(im.convert("RGB"))
+    else:
+        log(f"globe reference skipped ({GLOBE_PREVIEW.name} absent: run generate_sea_depth.py --render)")
+    for name, src, gain in (("before", before, 2.2), ("after", wc, 2.2), ("globe", globe, 1.0)):
+        if src is None:
+            continue
+        tile = _resized(_to_u8(src[:, :, :3].astype(np.float32) * gain), (cw2, ch2)).copy()
+        tile[cs2] = RED
+        rows.append(tile)
+        names.append(name)
+    path = SCRATCH_DIR / "sea_surface_depth_compare.png"
+    Image.fromarray(np.concatenate(rows, axis=0)).save(path)
+    log(f"preview: {path} (top to bottom: {', '.join(names)})")
+
     vanilla_path = game_dir / VANILLA_WATERCOLOR_REL
     vanilla0 = None
     if vanilla_path.exists():
         vanilla0 = dds.read_levels(vanilla_path.read_bytes())[0]
     else:
         log("vanilla panel skipped (vanilla watercolor not found)")
-    for name, (x0, y0, x1, y1) in (("bretonnia", (3300, 500, 4300, 1100)), ("lustria", (1700, 1900, 2700, 2500))):
+    for name, (x0, y0, x1, y1) in PREVIEW_CROPS.items():
         f = WATERCOLOR_FACTOR
         tx0, ty0, tx1, ty1 = x0 // f, y0 // f, x1 // f, y1 // f
         cs_crop = _coast_at(edge[y0:y1, x0:x1], (tx1 - tx0, ty1 - ty0))
         cs_crop = np.repeat(np.repeat(cs_crop, 2, axis=0), 2, axis=1)
-        tiles = []
-        for src in (vanilla0, wc):
+        tiles, labels = [], []
+        for label, src in (("vanilla", vanilla0), ("before", before), ("after", wc)):
             if src is None:
                 continue
             tile = _to_u8(src[ty0:ty1, tx0:tx1, :3].astype(np.float32) * 2.2)
             tile = np.repeat(np.repeat(tile, 2, axis=0), 2, axis=1)
             tile[cs_crop] = RED
             tiles.append(tile)
+            labels.append(label)
         sheet = np.concatenate(tiles, axis=1)
         path = SCRATCH_DIR / f"sea_surface_{name}.png"
         Image.fromarray(sheet).save(path)
-        log(f"preview: {path}" + (" (left: vanilla, right: ours)" if len(tiles) == 2 else " (ours only)"))
+        log(f"preview: {path} (left to right: {' | '.join(labels)})")
+
+
+# ---------------------------------------------------------------------------
+# Calibration against vanilla (dev-only; prints the constants to commit)
+# ---------------------------------------------------------------------------
+
+def calibrate(game_dir: Path, land: np.ndarray, lake: np.ndarray, depth: np.ndarray) -> int:
+    """Measure ``BAND_RGB`` on vanilla's watercolour and print it.
+
+    Our six depth levels' area shares of our sea (``round(level)`` per sea pixel) cut
+    vanilla's sea texels (foam R > 0, vanilla's own sea mask), sorted by luminance, into
+    six slices, darkest = deepest; each knot is the per-channel median of its slice.
+    Knots outside ``HUE_ANCHORS`` are then placed on the polyline through the anchors
+    and ``COAST_RGB`` at their measured luminance (module docstring). Reads the vanilla
+    install read-only.
+    """
+    wc_path, foam_path = game_dir / VANILLA_WATERCOLOR_REL, game_dir / VANILLA_FOAM_REL
+    for p in (wc_path, foam_path):
+        if not p.exists():
+            raise SystemExit(f"{p}: missing (vanilla install needed for --calibrate)")
+    wc = dds.read_levels(wc_path.read_bytes())[0][:, :, :3].astype(np.float32)
+    foam = dds.read_levels(foam_path.read_bytes())[0][:, :, 0]
+    k = wc.shape[0] // foam.shape[0]
+    vsea = np.repeat(np.repeat(foam > 0, k, axis=0), k, axis=1)[:wc.shape[0], :wc.shape[1]]
+    px = wc[vsea]
+    lum = 0.299 * px[:, 0] + 0.587 * px[:, 1] + 0.114 * px[:, 2]
+    px = px[np.argsort(lum, kind="stable")]
+
+    n = len(BAND_RGB)
+    lv = np.clip(np.rint(depth[~land & ~lake]), 0, n - 1).astype(np.int64)
+    share = np.bincount(lv, minlength=n)[:n] / lv.size
+    cuts = np.rint(np.concatenate([[0.0], np.cumsum(share)]) * len(px)).astype(np.int64)
+    measured = []
+    for i in range(n):
+        sl = px[cuts[i]:max(cuts[i + 1], cuts[i] + 1)]
+        measured.append(np.median(sl, axis=0))
+
+    def luma(c):
+        return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+
+    path = [np.asarray(measured[i], dtype=np.float64) for i in HUE_ANCHORS] + [np.asarray(COAST_RGB, np.float64)]
+    path_y = np.array([luma(c) for c in path])
+    if (np.diff(path_y) <= 0).any():
+        raise SystemExit(f"hue anchors are not increasing in luminance: {path_y.round(1)}")
+    out = []
+    for i, c in enumerate(measured):
+        if i not in HUE_ANCHORS:
+            c = np.array([np.interp(luma(c), path_y, [q[ch] for q in path]) for ch in range(3)])
+        out.append(tuple(int(v) for v in np.rint(c)))
+
+    def fmt(rows):
+        return "[" + ", ".join("(" + ", ".join(str(int(round(float(v)))) for v in r) + ")" for r in rows) + "]"
+
+    print(f"vanilla sea texels: {len(px):,}; our sea level shares (deepest first): "
+          + ", ".join(f"{100 * s:.1f}%" for s in share))
+    print(f"measured slice medians: {fmt(measured)}")
+    print(f"BAND_RGB = {fmt(out)}  # knots outside HUE_ANCHORS {HUE_ANCHORS} hue-fitted")
+    return 0
 
 
 # ---------------------------------------------------------------------------
@@ -510,8 +648,9 @@ def selftest() -> int:
     lake = np.zeros((h, w), dtype=bool)
     lake[56:72, 40:56] = True
     land[lake] = False
-    a = make_levels(land, lake)
-    b = make_levels(land, lake)
+    mid_depth = np.full((h, w), 2.5, dtype=np.float32)   # a constant mid-depth layer
+    a = make_levels(land, lake, mid_depth)
+    b = make_levels(land, lake, mid_depth)
     for name in a:
         assert a[name].tobytes() == b[name].tobytes(), f"{name} is not deterministic"
     fa, fb = encode_all(a), encode_all(b)
@@ -551,6 +690,27 @@ def selftest() -> int:
     assert (foam[:, :, 0][fblk + fblk_lake == 1.0] == 0).all(), "foam R is not 0 on texels with no sea"
     assert foam[:, -1, 0].max() > 50, "foam is not high in open sea"
     assert (foam[:, :, 3] == 255).all()
+
+    # 5. Depth (#11807): north half of the sea deep (level 0), south half shelf (level 5).
+    d = distances(land, lake)
+    depth = np.zeros((h, w), dtype=np.float32)
+    depth[h // 2:] = 5.0
+    wd = watercolor_level0(land, lake, d, depth)
+    assert wd.tobytes() == watercolor_level0(land, lake, d, depth).tobytes(), "depth colour not deterministic"
+    far = slice((128 + 72) // WATERCOLOR_FACTOR, (128 + 120) // WATERCOLOR_FACTOR)   # 72-120 px out
+    deep_rows, shelf_rows = slice(4, h // 4 - 4), slice(h // 4 + 4, h // 2 - 4)
+    deep_g = float(wd[deep_rows, far, 1].mean())
+    shelf_g = float(wd[shelf_rows, far, 1].mean())
+    assert shelf_g > deep_g + 20, f"far-out shelf G {shelf_g:.1f} not brighter than deep G {deep_g:.1f}"
+    lv = sea_level_eff(depth, d["d_water"])
+    assert (lv[:, 128:130] == lv[h - 1, 128:130]).all(), "shelf rim depends on depth at the coast"
+    coast_deep = wd[deep_rows, 128 // WATERCOLOR_FACTOR, :3].mean(axis=0)
+    coast_shelf = wd[shelf_rows, 128 // WATERCOLOR_FACTOR, :3].mean(axis=0)
+    assert np.abs(coast_deep - coast_shelf).max() < 3.0, f"coast colour depends on depth: {coast_deep} vs {coast_shelf}"
+    other = np.where(np.arange(w)[None, :] % 7 < 3, 0.0, 5.0).astype(np.float32) * np.ones((h, 1), np.float32)
+    wo = watercolor_level0(land, lake, d, other)
+    no_sea = block_mean((~land & ~lake).astype(np.float32), WATERCOLOR_FACTOR) == 0
+    assert no_sea.any() and (wo[no_sea] == wd[no_sea]).all(), "land or lake texels read the depth layer"
     log("selftest ok", t0)
     return 0
 
@@ -561,6 +721,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--render", action="store_true", help="also write the gitignored preview PNGs")
     p.add_argument("--check", action="store_true", help="regenerate in memory and byte-compare with disk")
     p.add_argument("--selftest", action="store_true", help="synthetic headers, sizes, round trips and content")
+    p.add_argument("--calibrate", action="store_true",
+                   help="measure BAND_RGB on the vanilla install and print it (writes nothing)")
     p.add_argument("--game", type=Path, default=VANILLA_ROOT,
                    help="vanilla game folder for the comparison panel (default: the Steam install)")
     args = p.parse_args(argv)
@@ -570,7 +732,13 @@ def main(argv: list[str] | None = None) -> int:
     t0 = time.time()
     land, lake = load_masks()
     log(f"masks: land {100 * land.mean():.2f}%, lake {int(lake.sum()):,} px", t0)
-    files, _ = build_all(land, lake, t0)
+    depth = load_depth()
+    if args.calibrate:
+        return calibrate(args.game, land, lake, depth)
+    before = None
+    if args.render and OUT_WATERCOLOR.exists():   # the texture on disk, read before any write
+        before = dds.read_levels(OUT_WATERCOLOR.read_bytes())[0]
+    files, _ = build_all(land, lake, depth, t0)
 
     if args.check:
         bad = []
@@ -593,7 +761,7 @@ def main(argv: list[str] | None = None) -> int:
             path.write_bytes(data)
             log(f"wrote {path.relative_to(REPO_DIR)} ({len(data):,} bytes)", t0)
     if args.render:
-        write_preview(files, land, args.game)
+        write_preview(files, land, args.game, before)
     return 0
 
 
