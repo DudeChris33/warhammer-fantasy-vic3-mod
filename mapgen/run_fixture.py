@@ -2058,7 +2058,11 @@ def _selfcheck_deferred_band() -> None:
     """Line band given to provinces last (#5684), synthetic arrays, no golden.
 
     Pins: ``cells.grow_majority`` (ties to the lowest label, a one-neighbour front,
-    stops when stable, unreachable pixels left 0); ``_subdivide_cell(defer=)`` removes
+    stops when stable, unreachable pixels left 0); ``cells.claim_rings`` (target labels
+    only, ties to the lowest, stops at its target and after ``max_rounds``, ``steal``
+    takes other labels' pixels but never a target's); a hub on a band-only tip keeps a
+    ``min_area`` province while the band elsewhere is grown as without the claim;
+    ``_unthin_claims`` gives a thin claimed strip back; ``_subdivide_cell(defer=)`` removes
     the thin strip today's cut leaves in a band, tiles the region with one 4-connected
     piece per province, keeps a band anchor's own (protected) province, merges a
     sub-floor core offcut after growth, falls back on an all-band or band-free cell,
@@ -2141,6 +2145,71 @@ def _selfcheck_deferred_band() -> None:
     assert (big[box & mask] == pa).all(), "the 7x7 box about a band anchor is cut with the anchor"
     two = lp._subdivide_cell(mask, 6, 1, False, anchors=[anc, (50, 30)], defer=band)
     assert int(two[anc[1], anc[0]]) != int(two[30, 50]), "two anchors keep two provinces"
+
+    # (11) claim_rings alone: only target labels claim, ties to the lowest, a label
+    # stops once at its target, and no more than max_rounds rings are claimed.
+    cr = np.zeros((1, 9), dtype=np.int32)
+    cr[0, 0], cr[0, 4], cr[0, 8] = 2, 1, 3
+    cw = np.ones(cr.shape, dtype=bool)
+    got, n = C.claim_rings(cr, cw, {1: 4, 2: 2}, 3)
+    assert got.tolist() == [[2, 2, 1, 1, 1, 1, 1, 0, 3]] and n == 5, \
+        f"label 1 grows both ways to its target, 2 stops at 2 px, 3 never claims ({got.tolist()})"
+    got2, _ = C.claim_rings(cr, cw, {1: 100}, 2)
+    assert got2.tolist() == [[2, 0, 1, 1, 1, 1, 1, 0, 3]], "at most max_rounds rings are claimed"
+    tie = np.array([[1, 0, 2]], dtype=np.int32)
+    assert C.claim_rings(tie, np.ones(tie.shape, bool), {1: 9, 2: 9}, 1)[0].tolist() == [[1, 1, 2]], \
+        "a pixel two active labels reach at once goes to the lowest"
+    assert np.array_equal(C.claim_rings(cr, cw, {}, 5)[0], cr), "no targets claims nothing"
+    st_in = np.array([[1, 4, 4, 4, 2, 0]], dtype=np.int32)
+    st_ok = np.ones(st_in.shape, dtype=bool)          # every pixel offered, targets too
+    got3, n3 = C.claim_rings(st_in, st_ok, {1: 3, 2: 9}, 9, steal=st_ok)
+    assert got3.tolist() == [[1, 1, 1, 2, 2, 2]] and n3 == 4, \
+        f"`steal` pixels of other labels are claimed like free ones; a target is never stolen ({got3.tolist()})"
+
+    # (12) A hub anchor on a band-only tip (#5684 follow-up, Naglvik / Quay of Phaa):
+    # with no claim the neighbouring core grows over the tip and the hub keeps little
+    # more than its anchor box; claiming first keeps it a province of min_area, and the
+    # band away from the tip still goes by majority exactly as without the claim.
+    tmask = np.zeros((H, 80), dtype=bool)
+    tmask[5:36, 10:51] = True                        # the region's body
+    tpen = np.zeros_like(tmask)
+    tpen[19:23, 51:67] = True                        # a 4 px tip, all of it band
+    tmask |= tpen
+    tband = tpen.copy()
+    tband[5:36, 28:33] = True                        # a line band across the body
+    tanc = (66, 20)
+    saved = lp.DEFER_ANCHOR_CLAIM_ROUNDS
+    try:
+        lp.DEFER_ANCHOR_CLAIM_ROUNDS = 0
+        noclaim = lp._subdivide_cell(tmask, 3, 50, False, anchors=[tanc], defer=tband)
+    finally:
+        lp.DEFER_ANCHOR_CLAIM_ROUNDS = saved
+    claim = lp._subdivide_cell(tmask, 3, 50, False, anchors=[tanc], defer=tband)
+    a_no = int((noclaim == noclaim[tanc[1], tanc[0]]).sum())
+    a_cl = int((claim == claim[tanc[1], tanc[0]]).sum())
+    assert a_no < 45, f"the band-only tip case must reproduce the shrunk hub ({a_no} px)"
+    assert a_cl >= 50, f"a hub on a band-only tip keeps a province of min_area ({a_cl} px)"
+    off_tip = tmask & ~tpen
+    assert np.array_equal(claim[off_tip], noclaim[off_tip]), \
+        "away from the hub's tip the band still follows the majority, unchanged by the claim"
+    assert ((claim > 0) == tmask).all()
+    one_piece_each(claim, False)
+    assert thin(claim, tband, tmask) <= thin(noclaim, tband, tmask), "the claim adds no thin tail"
+
+    # (13) _unthin_claims: a 1 px claimed strip along a neighbour, on thick land, goes
+    # to that neighbour; the hub's thick claim and an unclaimed thin pixel stay.
+    ul = np.ones((10, 12), dtype=bool)
+    uf = np.full(ul.shape, 2, dtype=np.int32)
+    uf[0:5, 0:5] = 1                                  # the hub, thick
+    uf[5, 0:9] = 1                                    # its 1 px strip along province 2
+    uf[0, 5] = 1                                      # a thin hub pixel it did not claim
+    ucl = np.zeros(ul.shape, dtype=bool)
+    ucl[3:6, 0:9] = True                              # claimed: the strip and part of the block
+    un = lp._unthin_claims(uf, ucl, ul, [(1, 1)], 1)
+    assert (un[5, 5:9] == un[9, 9]).all() and un[5, 5] != un[1, 1], \
+        f"the thin claimed strip goes to the neighbour ({un[5].tolist()})"
+    assert (un[0:5, 0:5] == un[1, 1]).all(), "the thick part of the claim stays with the hub"
+    assert un[0, 5] == un[1, 1], "only claimed pixels are given back"
 
     # (5) A core the band cuts in two: the sub-floor offcut merges after growth.
     m5 = (yy > 2) & (yy < 37) & (xx > 2) & (xx < 57)
@@ -8694,7 +8763,8 @@ def run_check() -> int:
     _selfcheck_seeded_cut()
     _selfcheck_deferred_band()
     print("land_provinces: deferred line band (#5684: core cut, 4-neighbour majority growth, "
-          "anchors kept, fallbacks, cropped/seam frames, None byte-identical) self-check passed.")
+          "anchors kept, hub claim before growth, fallbacks, cropped/seam frames, None "
+          "byte-identical) self-check passed.")
     _selfcheck_impassable_land()
     _selfcheck_city_blobs()
     _selfcheck_city_seeds()
