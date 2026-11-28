@@ -30,13 +30,21 @@ the placement's):
 * ``gfx/map/terrain/mask_{desert_01,03,04,05,06,savanna_01,03,woodlands_01,02,03}.png`` (``--terrain-dir``,
   #6617). A missing mask or a Git LFS pointer is a hard error naming #6617.
 * vanilla's ``season_settings.txt`` (``--game``) as the template. A missing curve key, ``snow_carve_strength``,
-  ``snow_height_lead`` or ``carve_mask_*`` key (or one we do not model) is a hard error: a game patch that
-  moves a knob must fail ``--check`` and be looked at.
+  ``snow_height_lead``, ``snow_edge_width``, ``frost_edge_width``, ``frost_margin`` or ``carve_mask_*`` key (or
+  one we do not model) is a hard error: a game patch that moves a knob must fail ``--check`` and be looked at.
+* Ulthuan's rule land (#11805, ``worldgen.ulthuan_climate`` over ``mapgen/config/ulthuan_climate.json``,
+  ``in_scope_additions.json``, ``map_data/provinces.png``, ``mapgen/derived/provinces_index.json`` and
+  ``land_regions_index.json``): a G2 cell more than half of whose land pixels are rule land, and not cold, is
+  **strict**.
 
 Method:
 
 1. **Snow target.** On G2, cold land should be snowed in deep winter and warm land should not; warm land
-   whose height lead exceeds :data:`MOUNTAIN_LEAD` is exempt (high ranges may carry snow anywhere).
+   whose height lead exceeds :data:`MOUNTAIN_LEAD` is exempt (high ranges may carry snow anywhere), except
+   strict cells, which must stay clear at any height and with the wider margin ``MARGIN + frost_margin +
+   frost_edge_width / 2`` (the template's knobs), so the shader's frost coverage on them is zero before its
+   noise (Chris 2026-11-20: Ulthuan has no winter outside its mountains and Nagarythe). The noise knobs are not
+   modelled offline; the in-game winter look is their check.
 2. **Curves.** Control point ``i`` sits at ``u = (i + 0.5) / 24`` and the engine interpolates linearly between
    neighbours, wrapping in x (:data:`CURVE_PHASE`; see below). Each point is fitted over the columns within
    half a segment: for a candidate line value the pixel's ``d`` (the line minus latitude minus the height
@@ -108,7 +116,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import canvas_frame, map_config  # noqa: E402
 from measure_vanilla_frame import VANILLA_ROOT  # noqa: E402
-from worldgen import raster  # noqa: E402
+from worldgen import raster, ulthuan_climate  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -201,6 +209,9 @@ class Template:
     carve_strength: float
     height_lead: float
     carve_weights: dict[str, float]
+    snow_edge_width: float          # the shader's snow and frost edges (vanilla 0.0816, 0.0884) and the frost
+    frost_edge_width: float         # line's push toward the equator (vanilla 0.0333); read, never written
+    frost_margin: float
 
 
 def _read_value(text: str, key: str) -> float:
@@ -224,7 +235,8 @@ def load_template(game: Path) -> Template:
         raise SystemExit(f"season_settings.txt template: carve_mask keys {sorted(found)} differ from the "
                          f"{sorted(CARVE_MASK_KEYS)} this script models")
     return Template(text, cn, cs, _read_value(text, "snow_carve_strength"), _read_value(text, "snow_height_lead"),
-                    weights)
+                    weights, _read_value(text, "snow_edge_width"), _read_value(text, "frost_edge_width"),
+                    _read_value(text, "frost_margin"))
 
 
 def world_extents_y(game: Path) -> float:
@@ -275,6 +287,7 @@ class Inputs:
     height4: np.ndarray | None
     wood4: np.ndarray        # float32 (3, 1808, 4096), 0..255, woodlands_01..03
     cold4: np.ndarray | None = None
+    strict2: np.ndarray | None = None   # bool, Ulthuan's rule land (#11805): over half the cell's land, not cold2; None = none
 
 
 def _down(a: np.ndarray, f: int, dtype=np.float32) -> np.ndarray:
@@ -312,6 +325,10 @@ def load_inputs(game: Path, terrain_dir: Path, template: Template, weights: dict
         if a.shape != (CH, CW):
             raise SystemExit(f"{name}.png: expected {CW}x{CH}, got {a.shape[1]}x{a.shape[0]}")
     land = land & ~lake
+    # Ulthuan's rule land (#11805): a G2 cell more than half of whose land pixels are rule land must stay clear
+    _ul_def, ul = ulthuan_climate.load_masks()
+    rule_n = (_down(ul.rule & land, 4) * 16).round().astype(np.int32)       # rule-land pixels per G2 cell of 16
+    del ul
     land4 = _down(land, 2) >= 0.5
     land4_sum = (_down(land, 2) * 4).round().astype(np.int32)       # land pixels per G4 cell (0..4)
     del lake
@@ -344,6 +361,8 @@ def load_inputs(game: Path, terrain_dir: Path, template: Template, weights: dict
     land2 = land_n >= 8
     cold_n = agg(cold4.astype(np.int32) * land4_sum)
     cold2 = land2 & (cold_n * 2 >= land_n)
+    strict2 = land2 & (rule_n * 2 > land_n) & ~cold2
+    log(f"  Ulthuan rule land: {int(strict2.sum()):,} strict G2 cells (#11805)")
 
     # height
     wey = world_extents_y(game)
@@ -362,7 +381,7 @@ def load_inputs(game: Path, terrain_dir: Path, template: Template, weights: dict
         desert += np.float32(weights[k]) * _down(m, 4) / 255.0
     wood = np.stack([_down(read_terrain_mask(terrain_dir, k), 2) for k in WOOD_KEYS])
     log(f"  masks read [{time.time() - t0:.0f}s]")
-    return Inputs(land2, cold2, height2, desert, land4, height4, wood, cold4)
+    return Inputs(land2, cold2, height2, desert, land4, height4, wood, cold4, strict2)
 
 
 # --------------------------------------------------------------------------- snow line model
@@ -392,7 +411,44 @@ def hemisphere_rows(h: int) -> int:
     return int((lat_of_rows(h) > equator_lat()).sum())
 
 
-def _point_costs(inp: Inputs, lead: np.ndarray, north: bool, cand: np.ndarray, strength: float, margin: float) -> tuple:
+def strict_cells(inp: Inputs) -> np.ndarray:
+    """Ulthuan's rule-land G2 cells (#11805), all False when the inputs carry none."""
+    return inp.strict2 if inp.strict2 is not None else np.zeros(inp.land2.shape, bool)
+
+
+def warm_cells(inp: Inputs, lead: np.ndarray) -> np.ndarray:
+    """Land that must stay snow-free: warm land at or below :data:`MOUNTAIN_LEAD`, plus every strict cell
+    whatever its height (Ulthuan's high outer coast is not its mountains, #11805). The one definition the
+    fit, the carve and :func:`unmet` share."""
+    return (inp.land2 & ~inp.cold2 & (lead <= MOUNTAIN_LEAD)) | strict_cells(inp)
+
+
+def warm_margins(inp: Inputs, template: Template, margin: float) -> np.ndarray:
+    """Per-cell margin a warm cell's line must fall short by: ``margin``, and on strict cells also the frost
+    line's push plus half its edge, so the shader's frost coverage there is zero before noise (#11805)."""
+    extra = template.frost_margin + 0.5 * template.frost_edge_width
+    return np.where(strict_cells(inp), margin + extra, margin)
+
+
+def warm_target(d: np.ndarray, wmargin: np.ndarray) -> np.ndarray:
+    """The carve a warm cell may carry at most (<= 0): its line must fall short by ``wmargin``. The fit's
+    need (``-target``), the carve's pre-blur value and the strict pin all use it."""
+    return np.minimum(d - wmargin, 0.0)
+
+
+def coverage(inp: Inputs, cn, cs, v, template: Template, strength: float) -> tuple[np.ndarray, np.ndarray]:
+    """``(snow, frost)`` deep-winter coverage on G2 as the shader computes it before noise, with the
+    template's edge widths and frost margin."""
+    h, w = inp.land2.shape
+    lead = height_lead(inp.height2, template.height_lead)
+    off = carve_offset(v, strength)
+    lat, x = lat_of_rows(h), cols_x(w)
+    return (snowed(cn, cs, off, lead, lat, x, edge=template.snow_edge_width),
+            snowed(cn, cs, off, lead, lat, x, edge=template.frost_edge_width, margin=template.frost_margin))
+
+
+def _point_costs(inp: Inputs, lead: np.ndarray, north: bool, cand: np.ndarray, strength: float, margin: float,
+                 wmargin: np.ndarray) -> tuple:
     """Per control point and candidate: ``(unfixable pixel count + summed need, constrained pixel counts)``."""
     h, w = inp.land2.shape
     lat = lat_of_rows(h)
@@ -402,9 +458,9 @@ def _point_costs(inp: Inputs, lead: np.ndarray, north: bool, cand: np.ndarray, s
     cost = np.zeros((POINTS, len(cand)))
     n_cold = np.zeros(POINTS, np.int64)
     n_con = np.zeros(POINTS, np.int64)
-    land = inp.land2[rows]
     cold = inp.cold2[rows]
-    warm = land & ~cold & (lead[rows] <= MOUNTAIN_LEAD)
+    warm = warm_cells(inp, lead)[rows]
+    wmarg = wmargin[rows]
     lat_r = lat[rows][:, None]
     for i in range(POINTS):
         centre = (i + CURVE_PHASE) / POINTS
@@ -414,6 +470,7 @@ def _point_costs(inp: Inputs, lead: np.ndarray, north: bool, cand: np.ndarray, s
         wm = warm[:, cols]
         lat_b = np.broadcast_to(lat_r, cm.shape)
         ld = lead[rows][:, cols]
+        mg = wmarg[:, cols]
         n_cold[i] = int(cm.sum())
         n_con[i] = int(cm.sum() + wm.sum())
         for sel, is_cold in ((cm, True), (wm, False)):
@@ -426,8 +483,9 @@ def _point_costs(inp: Inputs, lead: np.ndarray, north: bool, cand: np.ndarray, s
                 bad = (d + margin) > strength
                 need = np.maximum(d + margin, 0.0)
             else:
-                bad = (d - margin) < -strength
-                need = np.maximum(margin - d, 0.0)
+                t = warm_target(d, mg[sel][None, :])
+                bad = t < -strength
+                need = -t
             cost[i] += bad.sum(axis=1) * 1e6 + need.sum(axis=1)
     return cost, n_cold, n_con
 
@@ -470,7 +528,8 @@ def _circular_dp(cost: np.ndarray, step: int, pen_scale: float) -> np.ndarray:
     return path
 
 
-def fit_curve(inp: Inputs, lead: np.ndarray, north: bool, strength: float, margin: float) -> tuple:
+def fit_curve(inp: Inputs, lead: np.ndarray, north: bool, strength: float, margin: float,
+              wmargin: np.ndarray) -> tuple:
     """The 24 control points of one hemisphere: ``(values, info)``."""
     eq = equator_lat()
     if north:
@@ -484,7 +543,7 @@ def fit_curve(inp: Inputs, lead: np.ndarray, north: bool, strength: float, margi
     info = {"cold_px": cold_total, "candidates": len(cand), "fitted": cold_total > 0}
     if cold_total == 0:
         return np.full(POINTS, CURVE_CEIL if north else 1.0 - CURVE_CEIL), info
-    cost, n_cold, n_con = _point_costs(inp, lead, north, cand, strength, margin)
+    cost, n_cold, n_con = _point_costs(inp, lead, north, cand, strength, margin, wmargin)
     # poleward ties; windows with no constrained pixels cost nothing and so interpolate
     tie = 1e-8 * np.arange(len(cand))
     if north:
@@ -500,8 +559,9 @@ def fit_curve(inp: Inputs, lead: np.ndarray, north: bool, strength: float, margi
 
 def fit_curves(inp: Inputs, template: Template, strength: float = S, margin: float = MARGIN) -> tuple:
     lead = height_lead(inp.height2, template.height_lead)
-    cn, info_n = fit_curve(inp, lead, True, strength, margin)
-    cs, info_s = fit_curve(inp, lead, False, strength, margin)
+    wmargin = warm_margins(inp, template, margin)
+    cn, info_n = fit_curve(inp, lead, True, strength, margin, wmargin)
+    cs, info_s = fit_curve(inp, lead, False, strength, margin, wmargin)
     return cn, cs, {"north": info_n, "south": info_s}
 
 
@@ -528,15 +588,20 @@ def build_carve(inp: Inputs, cn: np.ndarray, cs: np.ndarray, template: Template,
     d[:r_eq] = (ln - lat[:r_eq] - lead[:r_eq])
     d[r_eq:] = (lat[r_eq:] - ls - lead[r_eq:])
     cold = inp.cold2
-    warm = inp.land2 & ~cold & (lead <= MOUNTAIN_LEAD)
+    warm = warm_cells(inp, lead)
     o = np.zeros((h, w))
     o = np.where(cold, np.maximum(d + margin, 0.0), o)
-    o = np.where(warm, np.minimum(d - margin, 0.0), o)
+    target = warm_target(d, warm_margins(inp, template, margin))
+    o = np.where(warm, target, o)
     if k_desert > 0.0:
         desert = ndimage.gaussian_filter(np.clip(inp.desert2, 0.0, 1.0), DESERT_SIGMA, mode=("nearest", "wrap"))
         o = o - strength * k_desert * desert * (~cold)      # cold land keeps the snow it needs
     o = np.clip(o, -strength, strength)
     o = _normalized_blur(o.astype(np.float32), inp.land2, CARVE_BLUR)
+    # strict cells (#11805) are pinned to their warm target after the blur, so a cold neighbour's carve cannot
+    # raise them; a target below -strength cannot be met and stays at -strength (unmet reports it)
+    strict = strict_cells(inp)
+    o = np.where(strict, np.minimum(o, np.maximum(target, -strength)), o)
     o = np.where(inp.land2, o, 0.0)
     v = np.rint(255.0 * (0.5 + o / (2.0 * strength)))
     return np.clip(v, 0, 255).astype(np.uint8)
@@ -569,7 +634,7 @@ def unmet(inp: Inputs, cn, cs, v, template: Template, strength: float) -> dict:
     lat = lat_of_rows(h)
     lead = height_lead(inp.height2, template.height_lead)
     snow = snowed(cn, cs, carve_offset(v, strength), lead, lat, cols_x(w))
-    warm = inp.land2 & ~inp.cold2 & (lead <= MOUNTAIN_LEAD)
+    warm = warm_cells(inp, lead)
     bad = (inp.cold2 & ~snow) | (warm & snow)
     r_eq = hemisphere_rows(h)
     out = {}
@@ -967,8 +1032,8 @@ def snow_picture(inp: Inputs, cn, cs, v, template: Template, strength: float, gr
     off_img = Image.fromarray(v, "L").resize((w, h), Image.BILINEAR) if grid == 4 else None
     off = carve_offset(np.asarray(off_img) if off_img is not None else v, strength)[y0:y1, x0:x1]
     lead = height_lead(height[y0:y1, x0:x1], template.height_lead)
-    snow = snowed(cn, cs, off, lead, lat, x, edge=0.0816)
-    frost = snowed(cn, cs, off, lead, lat, x, edge=0.0884, margin=0.0333)
+    snow = snowed(cn, cs, off, lead, lat, x, edge=template.snow_edge_width)
+    frost = snowed(cn, cs, off, lead, lat, x, edge=template.frost_edge_width, margin=template.frost_margin)
     lnd = land[y0:y1, x0:x1]
     cl = cold[y0:y1, x0:x1]
     hy = np.gradient(height[y0:y1, x0:x1].astype(np.float32), axis=0)
@@ -1080,7 +1145,7 @@ def synthetic_template() -> Template:
     cs = np.full(POINTS, 0.13)
     text = ('"a" = 1\n' + "".join(f'"snow_curve_{h}_{i:02d}" = 0.500000\n' for h in ("north", "south") for i in range(POINTS))
             + '"snow_carve_strength" = 0.100000\n"snow_height_lead" = 0.181900\n"ice_curve_north_00" = 0.5\n')
-    return Template(text, cn, cs, 0.1, 0.1819, {k: 1.0 for k in CARVE_MASK_KEYS})
+    return Template(text, cn, cs, 0.1, 0.1819, {k: 1.0 for k in CARVE_MASK_KEYS}, 0.0816, 0.0884, 0.0333)
 
 
 def selftest() -> int:
@@ -1154,6 +1219,42 @@ def selftest() -> int:
     changed = [i for i in range(len(a)) if a[i] != b[i]]
     assert len(a) == len(b) and len(changed) == 49 and out.endswith("\n") and b[-1] == a[-1] and b[0] == a[0], changed
     assert curve_at(np.arange(POINTS, dtype=float), np.array([(3 + CURVE_PHASE) / POINTS]))[0] == 3.0
+    # a high block south of the cold edge (#11805): as ordinary warm land it is mountain-exempt and snows;
+    # as strict (Ulthuan's rule land) it must carry neither snow nor frost (inside the carve blur's reach)
+    hb = (lat > 0.50) & (lat < 0.55)
+    block = np.zeros_like(inp.land2)
+    block[hb, w2 // 2: w2 // 2 + 16] = True
+    high = Inputs(inp.land2, inp.cold2, np.where(block, np.float32(11.0), inp.height2), inp.desert2, inp.land4, None,
+                  inp.wood4, None)
+    rh = build(high, tpl, t0=t0)
+    sn_h, _fr_h = coverage(high, rh.cn, rh.cs, rh.carve, tpl, S)
+    assert sn_h[block].max() > 0.5, "the high block does not snow as ordinary warm land: the strict test proves nothing"
+    strict = Inputs(high.land2, high.cold2, high.height2, high.desert2, high.land4, None, high.wood4, None, block)
+    rs = build(strict, tpl, t0=t0)
+    sn_s, fr_s = coverage(strict, rs.cn, rs.cs, rs.carve, tpl, S)
+    core = ndimage.binary_erosion(block, iterations=int(CARVE_BLUR) + 1)
+    assert core.any() and sn_s[core].max() == 0.0 and fr_s[core].max() == 0.0, \
+        f"strict block snowed/frosted: snow {sn_s[core].max():.3f}, frost {fr_s[core].max():.3f}"
+    assert rs.info["unmet"]["north"]["warm_snowed"] <= int((block & ~core).sum()), rs.info["unmet"]["north"]
+    log(f"  strict block: ordinary snow max {sn_h[block].max():.2f}; strict core snow 0, frost 0 "
+        f"({int(core.sum())} of {int(block.sum())} cells)")
+    # strict cells right beside a cold block: the blur would carry the cold block's snow onto them; the pin
+    # after the blur keeps every one of them at frost 0, edge cells included
+    cold_b = inp.cold2.copy()
+    cb = (lat > 0.56) & (lat < 0.62)
+    cold_b[cb, w2 // 4: w2 // 4 + 12] = True
+    beside = np.zeros_like(inp.land2)
+    beside[cb, w2 // 4 + 12: w2 // 4 + 20] = True
+    adj = Inputs(inp.land2, cold_b, inp.height2, inp.desert2, inp.land4, None, inp.wood4, None, beside)
+    ra = build(adj, tpl, t0=t0)
+    sn_a, fr_a = coverage(adj, ra.cn, ra.cs, ra.carve, tpl, S)
+    assert sn_a[beside].max() == 0.0 and fr_a[beside].max() == 0.0, \
+        f"strict cells beside a cold block: snow {sn_a[beside].max():.3f}, frost {fr_a[beside].max():.3f}"
+    loose = Inputs(adj.land2, adj.cold2, adj.height2, adj.desert2, adj.land4, None, adj.wood4, None)
+    rl = build(loose, tpl, t0=t0)
+    _sn_l, fr_l = coverage(loose, rl.cn, rl.cs, rl.carve, tpl, S)
+    assert fr_l[beside].max() > 0.0, "the same cells as ordinary warm land carry no frost: the pin test proves nothing"
+    log(f"  strict cells beside a cold block: frost 0 (ordinary warm land there: frost max {fr_l[beside].max():.2f})")
     log(f"selftest ok ({time.time() - t0:.1f}s)")
     return 0
 

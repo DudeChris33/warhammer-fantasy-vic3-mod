@@ -20,8 +20,8 @@
         0,
         255
       ],
-      "land_px": 502512,
-      "land_share": 0.04497
+      "land_px": 499233,
+      "land_share": 0.04468
     },
     {
       "id": 1,
@@ -44,8 +44,8 @@
         170,
         250
       ],
-      "land_px": 1218252,
-      "land_share": 0.10902
+      "land_px": 1208957,
+      "land_share": 0.10819
     },
     {
       "id": 3,
@@ -56,8 +56,8 @@
         0,
         0
       ],
-      "land_px": 858216,
-      "land_share": 0.0768
+      "land_px": 858149,
+      "land_share": 0.07679
     },
     {
       "id": 4,
@@ -80,8 +80,8 @@
         165,
         0
       ],
-      "land_px": 596230,
-      "land_share": 0.05336
+      "land_px": 592459,
+      "land_share": 0.05302
     },
     {
       "id": 6,
@@ -92,8 +92,8 @@
         220,
         100
       ],
-      "land_px": 726504,
-      "land_share": 0.06501
+      "land_px": 726132,
+      "land_share": 0.06498
     },
     {
       "id": 7,
@@ -104,8 +104,8 @@
         255,
         0
       ],
-      "land_px": 81446,
-      "land_share": 0.00729
+      "land_px": 73010,
+      "land_share": 0.00653
     },
     {
       "id": 8,
@@ -116,8 +116,8 @@
         255,
         80
       ],
-      "land_px": 560260,
-      "land_share": 0.05014
+      "land_px": 529921,
+      "land_share": 0.04742
     },
     {
       "id": 9,
@@ -128,8 +128,8 @@
         255,
         80
       ],
-      "land_px": 537441,
-      "land_share": 0.04809
+      "land_px": 603354,
+      "land_share": 0.05399
     },
     {
       "id": 10,
@@ -140,8 +140,8 @@
         255,
         255
       ],
-      "land_px": 915665,
-      "land_share": 0.08194
+      "land_px": 910991,
+      "land_share": 0.08152
     },
     {
       "id": 11,
@@ -152,8 +152,8 @@
         125,
         125
       ],
-      "land_px": 1563316,
-      "land_share": 0.1399
+      "land_px": 1560857,
+      "land_share": 0.13968
     },
     {
       "id": 12,
@@ -164,8 +164,8 @@
         178,
         178
       ],
-      "land_px": 1510755,
-      "land_share": 0.13519
+      "land_px": 1507534,
+      "land_share": 0.13491
     },
     {
       "id": 13,
@@ -185,7 +185,8 @@
     "heightmap.png": "23aa7c9f09d6d17ab6a2bfe8f70dbad0ad50ea4c91967bcb7a6cd16100116852",
     "winds_and_currents.png": "a19d25fd52da4ccde9a6126d4d81f1d2d70e22fa02d7a20b16b2c7589f2ea9bf",
     "climate_settings.json": "ac4e66705207cfe625cf14aee18085bd624e94aaa8b03f1c3191b81aa8d18796",
-    "climate_lore.json": "39624f927bade3ab680ffff1936c585c6a44c1a2474f4258a0f49b58ca77bc73"
+    "climate_lore.json": "39624f927bade3ab680ffff1936c585c6a44c1a2474f4258a0f49b58ca77bc73",
+    "ulthuan_climate.json": "52d7edc6159f3c32a9110eb10a2fba7147f0b6aa430e8f6816472f1a507438cd"
   },
   "lore_patches": [
     {
@@ -285,6 +286,12 @@
       "target_share": 0.8432
     }
   ],
+  "ulthuan": {
+    "zone": "Cfb",
+    "assigned_px": 87457,
+    "source": "mapgen/config/ulthuan_climate.json (Chris 2026-11-20, #11805)",
+    "rule_mask_sha256": "7638d3d5a95d459d5c430253c295d95b3316c05ca9dbfa0f7884fc112955e57e"
+  },
   "grid_sha256": "9ed69f9891d8bc74b45f64722187b661ef3cec4e6a184a5b5a71e68fee850e8b",
-  "layer_sha256": "2eccdb0cb0a2e2f7080bdff4dcc3cc38b0bd37be30306eeb47fadd9c2f7643fc"
+  "layer_sha256": "395946f14e2631da9ca679394c9b91816f7d08113152c510a388ca6ef0415506"
 }

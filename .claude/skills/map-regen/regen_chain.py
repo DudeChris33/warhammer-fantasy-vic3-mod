@@ -84,6 +84,7 @@ GATE = [
     "generate_vegetation.py --check",
     "generate_dynamic_masks.py --check",
     "generate_season_masks.py --check",
+    "validate_ulthuan_climate.py",            # Ulthuan's rule land stays temperate in every climate consumer (#11805)
     "generate_adjacencies.py --check",
 ]
 

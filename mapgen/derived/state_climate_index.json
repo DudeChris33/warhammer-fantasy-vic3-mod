@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "board": 8202,
-  "layer_grid_sha256": "26843dd4728489b0bb26fa68c0c4bfcebe34baad4c1f9c549f50a83e0c117f5c",
+  "layer_grid_sha256": "9ed69f9891d8bc74b45f64722187b661ef3cec4e6a184a5b5a71e68fee850e8b",
   "states": [
     {
       "state_key": "STATE_AGRILDRIN",
@@ -79,34 +79,32 @@
       "worksheet_name": "Angerrial",
       "name": "Angerrial",
       "land_px": 1717,
-      "dominant": "Cfa",
+      "dominant": "Cfb",
       "shares": {
-        "Af": 0.2819,
-        "Aw": 0.3489,
-        "Cfa": 0.3692
+        "Cfb": 1.0
       }
     },
     {
       "state_key": "STATE_ANMYR",
       "worksheet_name": "Anmyr",
       "name": "Anmyr",
-      "land_px": 1387,
+      "land_px": 1104,
       "dominant": "Cfb",
       "shares": {
-        "Cfb": 0.5869,
-        "Df": 0.4131
+        "Cfb": 0.6585,
+        "Df": 0.3415
       }
     },
     {
       "state_key": "STATE_APUCCINI_MOUNTAINS",
       "worksheet_name": "Apuccini Mountains",
       "name": "Apuccini Mountains",
-      "land_px": 1003,
+      "land_px": 1013,
       "dominant": "BSk",
       "shares": {
-        "BSk": 0.5842,
-        "Df": 0.1436,
-        "Dc": 0.2722
+        "BSk": 0.5785,
+        "Df": 0.1481,
+        "Dc": 0.2734
       }
     },
     {
@@ -188,11 +186,9 @@
       "worksheet_name": "Avelorn",
       "name": "Avelorn",
       "land_px": 8019,
-      "dominant": "Cfa",
+      "dominant": "Cfb",
       "shares": {
-        "Cs": 0.0258,
-        "Cfa": 0.6528,
-        "Cfb": 0.3214
+        "Cfb": 1.0
       }
     },
     {
@@ -583,12 +579,12 @@
       "state_key": "STATE_CARCASSONNE",
       "worksheet_name": "Carcassonne",
       "name": "Carcassonne",
-      "land_px": 2398,
+      "land_px": 2547,
       "dominant": "BSk",
       "shares": {
-        "BSk": 0.8841,
-        "Cfb": 0.0254,
-        "Df": 0.0905
+        "BSk": 0.8909,
+        "Cfb": 0.0239,
+        "Df": 0.0852
       }
     },
     {
@@ -628,13 +624,13 @@
       "state_key": "STATE_CAUSEWAY_OF_ZHARR",
       "worksheet_name": "Causeway of Zharr",
       "name": "Causeway of Zharr",
-      "land_px": 28573,
+      "land_px": 28802,
       "dominant": "Df",
       "shares": {
-        "BWk": 0.0848,
-        "BSk": 0.3124,
-        "Df": 0.5452,
-        "Dc": 0.0576
+        "BWk": 0.0841,
+        "BSk": 0.3099,
+        "Df": 0.5488,
+        "Dc": 0.0571
       }
     },
     {
@@ -666,20 +662,19 @@
       "land_px": 3352,
       "dominant": "Cfb",
       "shares": {
-        "Cfa": 0.4311,
-        "Cfb": 0.5689
+        "Cfb": 1.0
       }
     },
     {
       "state_key": "STATE_CENTRAL_MAGRITTA",
       "worksheet_name": "Central Magritta",
       "name": "Central Magritta",
-      "land_px": 3784,
+      "land_px": 3823,
       "dominant": "Cfa",
       "shares": {
-        "Cs": 0.1987,
-        "Cfa": 0.4926,
-        "Cfb": 0.3087
+        "Cs": 0.1967,
+        "Cfa": 0.4881,
+        "Cfb": 0.3152
       }
     },
     {
@@ -723,10 +718,7 @@
       "land_px": 5663,
       "dominant": "Cfb",
       "shares": {
-        "Cs": 0.0567,
-        "Cfb": 0.4213,
-        "Df": 0.1395,
-        "Dc": 0.3825
+        "Cfb": 1.0
       }
     },
     {
@@ -778,12 +770,9 @@
       "worksheet_name": "Clothique",
       "name": "Clothique",
       "land_px": 3989,
-      "dominant": "Df",
+      "dominant": "Cfb",
       "shares": {
-        "Cs": 0.0557,
-        "Cfb": 0.2166,
-        "Df": 0.726,
-        "Dc": 0.0018
+        "Cfb": 1.0
       }
     },
     {
@@ -921,7 +910,7 @@
       "state_key": "STATE_DESOLATION_OF_AZGORH",
       "worksheet_name": "Desolation of Azgorh",
       "name": "Desolation of Azgorh",
-      "land_px": 27626,
+      "land_px": 27629,
       "dominant": "BWk",
       "shares": {
         "BWk": 0.9029,
@@ -1079,11 +1068,9 @@
       "worksheet_name": "Drake Isles",
       "name": "Drake Isles",
       "land_px": 2824,
-      "dominant": "Af",
+      "dominant": "Cfb",
       "shares": {
-        "Af": 0.761,
-        "Aw": 0.2107,
-        "Cfa": 0.0283
+        "Cfb": 1.0
       }
     },
     {
@@ -1151,8 +1138,7 @@
       "land_px": 210,
       "dominant": "Cfb",
       "shares": {
-        "Cfa": 0.1381,
-        "Cfb": 0.8619
+        "Cfb": 1.0
       }
     },
     {
@@ -1205,11 +1191,9 @@
       "worksheet_name": "Eastern Eataine",
       "name": "Eastern Eataine",
       "land_px": 3060,
-      "dominant": "Cfa",
+      "dominant": "Cfb",
       "shares": {
-        "Af": 0.152,
-        "Aw": 0.2758,
-        "Cfa": 0.5722
+        "Cfb": 1.0
       }
     },
     {
@@ -1293,14 +1277,14 @@
       "state_key": "STATE_EAST_MAGRITTA",
       "worksheet_name": "East Magritta",
       "name": "East Magritta",
-      "land_px": 4007,
+      "land_px": 4152,
       "dominant": "Cs",
       "shares": {
-        "BSk": 0.0721,
-        "Cs": 0.4098,
-        "Cfa": 0.1205,
-        "Cfb": 0.3654,
-        "Df": 0.0322
+        "BSk": 0.0696,
+        "Cs": 0.3955,
+        "Cfa": 0.1163,
+        "Cfb": 0.3851,
+        "Df": 0.0335
       }
     },
     {
@@ -1388,7 +1372,7 @@
       "state_key": "STATE_ESTALIAN_HIGHLANDS",
       "worksheet_name": "Estalian Highlands",
       "name": "Estalian Highlands",
-      "land_px": 1262,
+      "land_px": 1264,
       "dominant": "Cfb",
       "shares": {
         "Cfb": 1.0
@@ -1413,11 +1397,7 @@
       "land_px": 2608,
       "dominant": "Cfb",
       "shares": {
-        "BSh": 0.0123,
-        "BSk": 0.0291,
-        "Cs": 0.0261,
-        "Cfa": 0.1929,
-        "Cfb": 0.7396
+        "Cfb": 1.0
       }
     },
     {
@@ -1435,18 +1415,16 @@
       "worksheet_name": "Finuval Plain",
       "name": "Finuval Plain",
       "land_px": 2589,
-      "dominant": "Cfa",
+      "dominant": "Cfb",
       "shares": {
-        "Cs": 0.0363,
-        "Cfa": 0.4998,
-        "Cfb": 0.4639
+        "Cfb": 1.0
       }
     },
     {
       "state_key": "STATE_FIVE_RIVERS",
       "worksheet_name": "Five Rivers (weak)",
       "name": "Five Rivers",
-      "land_px": 4406,
+      "land_px": 4563,
       "dominant": "Df",
       "shares": {
         "Df": 1.0
@@ -1532,11 +1510,9 @@
       "worksheet_name": "Gaean Vale",
       "name": "Gaean Vale",
       "land_px": 1555,
-      "dominant": "Cfa",
+      "dominant": "Cfb",
       "shares": {
-        "Cs": 0.0277,
-        "Cfa": 0.8238,
-        "Cfb": 0.1486
+        "Cfb": 1.0
       }
     },
     {
@@ -1556,7 +1532,7 @@
       "state_key": "STATE_GATE_DISTRICT",
       "worksheet_name": "Gate District",
       "name": "Gate District",
-      "land_px": 3458,
+      "land_px": 3466,
       "dominant": "Df",
       "shares": {
         "Df": 1.0
@@ -1601,18 +1577,18 @@
       "state_key": "STATE_GLADE_OF_ETERNAL_MIDNIGHT",
       "worksheet_name": "Glade of Eternal Midnight",
       "name": "Glade of Eternal Midnight",
-      "land_px": 606,
+      "land_px": 541,
       "dominant": "Df",
       "shares": {
-        "BSk": 0.3069,
-        "Df": 0.6931
+        "BSk": 0.2754,
+        "Df": 0.7246
       }
     },
     {
       "state_key": "STATE_GLADE_OF_ETERNAL_MOONLIGHT",
       "worksheet_name": "Glade of Eternal Moonlight",
       "name": "Glade of Eternal Moonlight",
-      "land_px": 743,
+      "land_px": 700,
       "dominant": "Df",
       "shares": {
         "Df": 1.0
@@ -1698,7 +1674,7 @@
       "state_key": "STATE_GREY_HAG_MOUNTAIN",
       "worksheet_name": "Grey Hag Mountain",
       "name": "Grey Hag Mountain",
-      "land_px": 1099,
+      "land_px": 1102,
       "dominant": "BWk",
       "shares": {
         "BWk": 1.0
@@ -1722,8 +1698,7 @@
       "land_px": 321,
       "dominant": "Cfb",
       "shares": {
-        "Cfb": 0.7072,
-        "ET": 0.2928
+        "Cfb": 1.0
       }
     },
     {
@@ -1750,13 +1725,13 @@
       "state_key": "STATE_GWAKMOL_CRATER",
       "worksheet_name": "Gwakmol Crater",
       "name": "Gwakmol Crater",
-      "land_px": 11721,
+      "land_px": 11658,
       "dominant": "ET",
       "shares": {
-        "BSk": 0.0462,
-        "Cfa": 0.0335,
-        "Cfb": 0.4412,
-        "ET": 0.4791
+        "BSk": 0.0465,
+        "Cfa": 0.0337,
+        "Cfb": 0.4382,
+        "ET": 0.4816
       }
     },
     {
@@ -1885,7 +1860,7 @@
       "state_key": "STATE_HOWLING_DISTRICT",
       "worksheet_name": "Howling District",
       "name": "Howling District",
-      "land_px": 2919,
+      "land_px": 2934,
       "dominant": "Df",
       "shares": {
         "Df": 1.0
@@ -1922,11 +1897,9 @@
       "worksheet_name": "Inner Caledor",
       "name": "Inner Caledor",
       "land_px": 2140,
-      "dominant": "Aw",
+      "dominant": "Cfb",
       "shares": {
-        "Aw": 0.7808,
-        "BSh": 0.0061,
-        "Cfa": 0.2131
+        "Cfb": 1.0
       }
     },
     {
@@ -1934,12 +1907,9 @@
       "worksheet_name": "Inner Sea Chain",
       "name": "Inner Sea Chain",
       "land_px": 1571,
-      "dominant": "Cfa",
+      "dominant": "Cfb",
       "shares": {
-        "Aw": 0.0757,
-        "Cs": 0.0968,
-        "Cfa": 0.7142,
-        "Cfb": 0.1133
+        "Cfb": 1.0
       }
     },
     {
@@ -2002,11 +1972,9 @@
       "worksheet_name": "Isle of Aestuniae",
       "name": "Isle of Aestuniae",
       "land_px": 2140,
-      "dominant": "Cfa",
+      "dominant": "Cfb",
       "shares": {
-        "Cs": 0.4313,
-        "Cfa": 0.5603,
-        "Cfb": 0.0084
+        "Cfb": 1.0
       }
     },
     {
@@ -2246,9 +2214,9 @@
       "worksheet_name": "Lothern East",
       "name": "Lothern East",
       "land_px": 1630,
-      "dominant": "Aw",
+      "dominant": "Cfb",
       "shares": {
-        "Aw": 1.0
+        "Cfb": 1.0
       }
     },
     {
@@ -2256,10 +2224,9 @@
       "worksheet_name": "Lothern West",
       "name": "Lothern West",
       "land_px": 2512,
-      "dominant": "Aw",
+      "dominant": "Cfb",
       "shares": {
-        "Aw": 0.9486,
-        "Cfa": 0.0514
+        "Cfb": 1.0
       }
     },
     {
@@ -2568,7 +2535,7 @@
       "state_key": "STATE_MOUNT_AZGORH",
       "worksheet_name": "Mount Azgorh",
       "name": "Mount Azgorh",
-      "land_px": 1194,
+      "land_px": 1195,
       "dominant": "BWk",
       "shares": {
         "BWk": 1.0
@@ -2718,10 +2685,7 @@
       "land_px": 4305,
       "dominant": "Cfb",
       "shares": {
-        "Cs": 0.0636,
-        "Cfa": 0.4553,
-        "Cfb": 0.4681,
-        "Dc": 0.013
+        "Cfb": 1.0
       }
     },
     {
@@ -2751,10 +2715,9 @@
       "worksheet_name": "Northern Saphery",
       "name": "Northern Saphery",
       "land_px": 3009,
-      "dominant": "Cfa",
+      "dominant": "Cfb",
       "shares": {
-        "Cfa": 0.8681,
-        "Cfb": 0.1319
+        "Cfb": 1.0
       }
     },
     {
@@ -2776,9 +2739,7 @@
       "land_px": 2984,
       "dominant": "Cfb",
       "shares": {
-        "Cs": 0.005,
-        "Cfa": 0.1324,
-        "Cfb": 0.8626
+        "Cfb": 1.0
       }
     },
     {
@@ -2817,34 +2778,34 @@
       "state_key": "STATE_NORTH_DARK_LANDS",
       "worksheet_name": "North Dark Lands",
       "name": "North Dark Lands",
-      "land_px": 4659,
+      "land_px": 4668,
       "dominant": "Dc",
       "shares": {
-        "Df": 0.0874,
-        "Dc": 0.9126
+        "Df": 0.0872,
+        "Dc": 0.9128
       }
     },
     {
       "state_key": "STATE_NORTH_GREY_MOUNTAINS",
       "worksheet_name": "North Grey Mountains",
       "name": "North Grey Mountains",
-      "land_px": 424,
+      "land_px": 486,
       "dominant": "Df",
       "shares": {
-        "Df": 0.7123,
-        "Dc": 0.2877
+        "Df": 0.716,
+        "Dc": 0.284
       }
     },
     {
       "state_key": "STATE_NORTH_HOWLING_WASTES",
       "worksheet_name": "North Howling Wastes",
       "name": "North Howling Wastes",
-      "land_px": 26752,
+      "land_px": 27410,
       "dominant": "Df",
       "shares": {
-        "BWk": 0.0776,
-        "BSk": 0.3597,
-        "Df": 0.5626
+        "BWk": 0.0757,
+        "BSk": 0.3511,
+        "Df": 0.5731
       }
     },
     {
@@ -2886,10 +2847,9 @@
       "worksheet_name": "North Shifting Isles",
       "name": "North Shifting Isles",
       "land_px": 2950,
-      "dominant": "Cs",
+      "dominant": "Cfb",
       "shares": {
-        "Cs": 0.9369,
-        "Cfb": 0.0631
+        "Cfb": 1.0
       }
     },
     {
@@ -3069,11 +3029,9 @@
       "worksheet_name": "Phoenix Gate",
       "name": "Phoenix Gate",
       "land_px": 443,
-      "dominant": "ET",
+      "dominant": "Cfb",
       "shares": {
-        "Cfb": 0.0474,
-        "Dc": 0.386,
-        "ET": 0.5666
+        "Cfb": 1.0
       }
     },
     {
@@ -3115,11 +3073,11 @@
       "state_key": "STATE_PITS_DISTRICT",
       "worksheet_name": "Pits District",
       "name": "Pits District",
-      "land_px": 2146,
+      "land_px": 2170,
       "dominant": "Dc",
       "shares": {
-        "Df": 0.1468,
-        "Dc": 0.8532
+        "Df": 0.1452,
+        "Dc": 0.8548
       }
     },
     {
@@ -3206,12 +3164,12 @@
       "state_key": "STATE_QUITTAX",
       "worksheet_name": "Quittax",
       "name": "Quittax",
-      "land_px": 59470,
+      "land_px": 34532,
       "dominant": "Aw",
       "shares": {
-        "Af": 0.1652,
-        "Am": 0.1714,
-        "Aw": 0.6634
+        "Af": 0.2845,
+        "Am": 0.2353,
+        "Aw": 0.4802
       }
     },
     {
@@ -3376,11 +3334,11 @@
       "state_key": "STATE_SHATTERED_TEETH",
       "worksheet_name": "Shattered Teeth",
       "name": "Shattered Teeth",
-      "land_px": 1482,
+      "land_px": 1487,
       "dominant": "BSk",
       "shares": {
-        "BSk": 0.9312,
-        "Dc": 0.0688
+        "BSk": 0.9294,
+        "Dc": 0.0706
       }
     },
     {
@@ -3410,7 +3368,7 @@
       "state_key": "STATE_SKULL_CLIFFS",
       "worksheet_name": "Skull Cliffs",
       "name": "Skull Cliffs",
-      "land_px": 6877,
+      "land_px": 7085,
       "dominant": "Dc",
       "shares": {
         "Dc": 1.0
@@ -3433,7 +3391,7 @@
       "state_key": "STATE_SKULL_STEPPES",
       "worksheet_name": "Skull Steppes",
       "name": "Skull Steppes",
-      "land_px": 3837,
+      "land_px": 3863,
       "dominant": "Dc",
       "shares": {
         "Dc": 1.0
@@ -3446,9 +3404,7 @@
       "land_px": 3173,
       "dominant": "Cfb",
       "shares": {
-        "Cs": 0.1254,
-        "Cfb": 0.5632,
-        "Df": 0.3114
+        "Cfb": 1.0
       }
     },
     {
@@ -3481,7 +3437,7 @@
       "state_key": "STATE_SOUTHEAST_MAGRITTA",
       "worksheet_name": "Southeast Magritta",
       "name": "Southeast Magritta",
-      "land_px": 2139,
+      "land_px": 2152,
       "dominant": "Cs",
       "shares": {
         "Cs": 1.0
@@ -3492,10 +3448,9 @@
       "worksheet_name": "Southern Ellyrion",
       "name": "Southern Ellyrion",
       "land_px": 4002,
-      "dominant": "Cfa",
+      "dominant": "Cfb",
       "shares": {
-        "Cfa": 0.9255,
-        "Cfb": 0.0745
+        "Cfb": 1.0
       }
     },
     {
@@ -3525,11 +3480,9 @@
       "worksheet_name": "Southern Saphery",
       "name": "Southern Saphery",
       "land_px": 1808,
-      "dominant": "Cfa",
+      "dominant": "Cfb",
       "shares": {
-        "Af": 0.0166,
-        "Aw": 0.0238,
-        "Cfa": 0.9596
+        "Cfb": 1.0
       }
     },
     {
@@ -3561,11 +3514,9 @@
       "worksheet_name": "Southern Yvresse",
       "name": "Southern Yvresse",
       "land_px": 3353,
-      "dominant": "Cfa",
+      "dominant": "Cfb",
       "shares": {
-        "Af": 0.045,
-        "Cfa": 0.7865,
-        "Cfb": 0.1685
+        "Cfb": 1.0
       }
     },
     {
@@ -3596,11 +3547,11 @@
       "state_key": "STATE_SOUTH_GREY_MOUNTAINS",
       "worksheet_name": "South Grey Mountains",
       "name": "South Grey Mountains",
-      "land_px": 341,
-      "dominant": "Dc",
+      "land_px": 486,
+      "dominant": "Df",
       "shares": {
-        "Df": 0.4252,
-        "Dc": 0.5748
+        "Df": 0.5679,
+        "Dc": 0.4321
       }
     },
     {
@@ -3639,11 +3590,9 @@
       "worksheet_name": "South Shifting Isles",
       "name": "South Shifting Isles",
       "land_px": 3282,
-      "dominant": "Cs",
+      "dominant": "Cfb",
       "shares": {
-        "Cs": 0.8562,
-        "Cfa": 0.1137,
-        "Cfb": 0.0302
+        "Cfb": 1.0
       }
     },
     {
@@ -3702,11 +3651,11 @@
       "state_key": "STATE_STEEL_PLAINS",
       "worksheet_name": "Steel Plains",
       "name": "Steel Plains",
-      "land_px": 4425,
+      "land_px": 4567,
       "dominant": "Dc",
       "shares": {
-        "Df": 0.038,
-        "Dc": 0.962
+        "Df": 0.0482,
+        "Dc": 0.9518
       }
     },
     {
@@ -3725,11 +3674,9 @@
       "worksheet_name": "Stonesung Plateau",
       "name": "Stonesung Plateau",
       "land_px": 1340,
-      "dominant": "BSh",
+      "dominant": "Cfb",
       "shares": {
-        "BWh": 0.0485,
-        "BSh": 0.6201,
-        "Cfa": 0.3313
+        "Cfb": 1.0
       }
     },
     {
@@ -3925,11 +3872,9 @@
       "worksheet_name": "The Dragon Spine",
       "name": "The Dragon Spine",
       "land_px": 3470,
-      "dominant": "BSh",
+      "dominant": "Cfb",
       "shares": {
-        "Aw": 0.4066,
-        "BSh": 0.4239,
-        "Cfa": 0.1695
+        "Cfb": 1.0
       }
     },
     {
@@ -4005,15 +3950,15 @@
       "state_key": "STATE_THE_SOUTHERN_SENTINELS",
       "worksheet_name": "The Southern Sentinels",
       "name": "The Southern Sentinels",
-      "land_px": 6427,
-      "dominant": "ET",
+      "land_px": 8199,
+      "dominant": "Cfb",
       "shares": {
-        "BSk": 0.0079,
-        "Cfa": 0.0128,
-        "Cfb": 0.3652,
-        "Df": 0.0487,
-        "Dc": 0.1072,
-        "ET": 0.4582
+        "BSk": 0.0783,
+        "Cfa": 0.01,
+        "Cfb": 0.3753,
+        "Df": 0.0449,
+        "Dc": 0.1318,
+        "ET": 0.3597
       }
     },
     {
@@ -4053,12 +3998,9 @@
       "worksheet_name": "The Wheeled March",
       "name": "The Wheeled March",
       "land_px": 2455,
-      "dominant": "BSh",
+      "dominant": "Cfb",
       "shares": {
-        "BWh": 0.0008,
-        "BSh": 0.58,
-        "BSk": 0.1206,
-        "Cfa": 0.2986
+        "Cfb": 1.0
       }
     },
     {
@@ -4103,11 +4045,9 @@
       "worksheet_name": "Tiranoc",
       "name": "Tiranoc",
       "land_px": 4561,
-      "dominant": "ET",
+      "dominant": "Cfb",
       "shares": {
-        "Cs": 0.0318,
-        "Cfb": 0.4128,
-        "ET": 0.5554
+        "Cfb": 1.0
       }
     },
     {
@@ -4139,19 +4079,19 @@
       "state_key": "STATE_TOBARO",
       "worksheet_name": "Tobaro",
       "name": "Tobaro",
-      "land_px": 2238,
+      "land_px": 2138,
       "dominant": "Cs",
       "shares": {
-        "Cs": 0.6457,
-        "Cfb": 0.3499,
-        "Df": 0.0045
+        "Cs": 0.6291,
+        "Cfb": 0.3662,
+        "Df": 0.0047
       }
     },
     {
       "state_key": "STATE_TORGOVANN",
       "worksheet_name": "Torgovann",
       "name": "Torgovann",
-      "land_px": 1462,
+      "land_px": 1162,
       "dominant": "Df",
       "shares": {
         "Df": 1.0
@@ -4301,11 +4241,9 @@
       "worksheet_name": "Unicorn Gate",
       "name": "Unicorn Gate",
       "land_px": 422,
-      "dominant": "ET",
+      "dominant": "Cfb",
       "shares": {
-        "Cfb": 0.0474,
-        "Dc": 0.1398,
-        "ET": 0.8128
+        "Cfb": 1.0
       }
     },
     {
@@ -4411,7 +4349,7 @@
       "state_key": "STATE_WATERFALL_PALACE",
       "worksheet_name": "Waterfall Palace",
       "name": "Waterfall Palace",
-      "land_px": 591,
+      "land_px": 471,
       "dominant": "Df",
       "shares": {
         "Df": 1.0
@@ -4501,12 +4439,12 @@
       "state_key": "STATE_WEST_CARCASSONNE",
       "worksheet_name": "West Carcassonne",
       "name": "West Carcassonne",
-      "land_px": 2323,
+      "land_px": 2568,
       "dominant": "BSk",
       "shares": {
-        "BSk": 0.5463,
-        "Cfa": 0.068,
-        "Cfb": 0.3857
+        "BSk": 0.5896,
+        "Cfa": 0.0615,
+        "Cfb": 0.3489
       }
     },
     {
@@ -4666,7 +4604,7 @@
       "state_key": "STATE_WOLF_LANDS",
       "worksheet_name": "Wolf Lands",
       "name": "Wolf Lands",
-      "land_px": 19613,
+      "land_px": 19673,
       "dominant": "BWk",
       "shares": {
         "BWk": 1.0
