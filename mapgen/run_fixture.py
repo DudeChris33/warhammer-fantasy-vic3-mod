@@ -5616,6 +5616,138 @@ def _selfcheck_cr_partition() -> None:
         assert not ((reg4 == r) & (off4 > 3)).any(), "a cut-closed state must not be open"
 
 
+def _selfcheck_ie_network() -> None:
+    """The IE network fitted to our land as a face partition (#9018), on synthetic rasters only.
+
+    IE frame 160x120: land x 10..149, y 0..99 (row 0 is the frame top). An unmapped strip D
+    (x < 50) behind a thick line that stops 4 px short of the frame top; zone 1 split by a thin
+    line into A (north) and B (south), with a 150 px pocket of thin lines in B; a thick line
+    at x = 100 that stops 6 px short of the coast; zone 2 = C, whose two lobes meet at a 20 px
+    neck nobody traced, and a corner face G cut off by thin lines. Both zones map by the same
+    known affine (x, y) -> (2x + 100, 2y + 50); a mirrored map folds.
+
+    Canvas 640x360: the warped land plus a 6 px coast strip under C, a polar strip past the
+    frame top, a hole that squeezes G under the floor, an unmapped landmass E across a 10 px
+    strait from zone 1 and joined by land to D only, an islet 20 px off and one 200 px off,
+    and a river 5 px off the A/B border.
+    """
+    from worldgen import ie_network as ien
+
+    H, W = 120, 160
+    land = np.zeros((H, W), bool)
+    land[0:100, 10:150] = True
+    land[40:60, 105:150] = False
+    land[40:60, 115:135] = True                        # the 20 px neck
+    zones = np.zeros((H, W), np.int8)
+    zones[:, :50], zones[:, 50:100], zones[:, 100:] = 6, 1, 2
+    zones[~land] = 0
+    thick = np.zeros((H, W), bool)
+    thick[4:100, 50] = True                            # 4 px short of the frame top
+    thick[0:94, 100] = True                            # 6 px short of the coast
+    thin = np.zeros((H, W), bool)
+    thin[50, 51:100] = True                            # A / B
+    thin[70, 65:78] = thin[82, 65:78] = True           # the pocket
+    thin[70:83, 65] = thin[70:83, 77] = True
+    thin[0:21, 129] = True                             # G
+    thin[20, 129:150] = True
+    thick &= land
+    thin &= land
+
+    def run_ie():
+        return ien.fit_ie(thick, land, zones, 12, 1, thin=thin, mapped=(1, 2))
+
+    ie = run_ie()
+    reg, table, pairs = ie["reg"], ie["table"], ie["pairs"]
+    at = lambda x, y: int(reg[y, x])  # noqa: E731
+    A, B, C, D, G = at(75, 25), at(75, 90), at(125, 20), at(30, 50), at(140, 10)
+    assert len({A, B, C, D, G}) == 5 and 0 not in {A, B, C, D, G}, (A, B, C, D, G)
+    assert at(125, 80) == C, "the untraced 20 px neck keeps C one face"
+    assert any(m["face"] == C for m in ie["untraced"]), ie["untraced"]
+    assert int(reg.max()) == 5, f"the pocket must merge, got {int(reg.max())} faces"
+    assert [m["face"] for m in ie["slivers"]] == [B] and ie["slivers"][0]["area_px"] < ien.TRACE_SLIVER_PX
+    assert "trace_sliver" in table[B]["flags"] and "untraced" in table[C]["flags"]
+    order = sorted(table, key=lambda i: (table[i]["anchor_ie"][1], table[i]["anchor_ie"][0]))
+    assert order == sorted(table), "ids follow anchor order (y, then x)"
+    assert all(table[i]["key"] == f"ie_{table[i]['anchor_ie'][0]}_{table[i]['anchor_ie'][1]}" for i in table)
+    want = {(A, B): "thin", (C, G): "thin", (A, C): "thick", (B, C): "thick", (A, D): "thick", (B, D): "thick"}
+    want = {tuple(sorted(k)): v for k, v in want.items()}
+    assert all(a < b for a, b in pairs) and set(pairs) == set(want), sorted(pairs)
+    assert all(pairs[p]["province_class"] == c for p, c in want.items())
+    assert pairs[tuple(sorted((B, C)))]["coast_contact"] and not pairs[tuple(sorted((A, C)))]["coast_contact"]
+
+    # --- the lattice inverse: exact on an affine map, a fold skips the zone
+    aff = lambda p: np.c_[2 * p[:, 0] + 100, 2 * p[:, 1] + 50]  # noqa: E731
+    mirror = lambda p: np.c_[500 - 2 * p[:, 0], 2 * p[:, 1] + 50]  # noqa: E731
+    fz = ie["fz"]
+    src = ien.zone_source(reg, fz, 1, (1, 2))
+    own = (src > 0) & (src != ien.FRAME) & (fz[np.minimum(src, len(fz) - 1)] == 1)
+    inv = ien.invert_by_lattice(aff, src > 0, own, ien.SHIELD_PX, canvas_shape=(360, 640))
+    assert inv.flips_own == 0 and inv.roundtrip["p99"] <= 0.01, inv.roundtrip
+    assert int((src == D).sum()) and int((src == ien.FRAME).sum()), "shields: D's land and the frame top"
+    assert not np.isin(src, [C, G]).any(), "another mapped zone's faces stay out of a zone source"
+    bad = ien.invert_by_lattice(mirror, src > 0, own, ien.SHIELD_PX, canvas_shape=(360, 640))
+    assert bad.flips_own > 0
+
+    # --- canvas
+    CH, CW = 360, 640
+    cl = np.zeros((CH, CW), bool)
+    cl[0:250, 120:400] = True                          # warped land + the polar strip past the frame
+    cl[130:170, 310:400] = False
+    cl[130:170, 330:370] = True                        # the neck
+    cl[250:256, 302:400] = True                        # 6 px coast strip under C
+    cl[50:87, 362:400] = False                         # squeeze G
+    cl[260:300, 150:301] = True                        # E: across a 10 px strait from zone 1 ...
+    cl[250:260, 150:161] = True                        # ... and joined by land to D only
+    cl[120:128, 420:428] = True                        # islet 20 px off
+    cl[120:128, 600:608] = True                        # islet 200 px off
+    river = np.zeros((CH, CW), bool)
+    river[155, 180:320] = True                         # crosses the whole A/B band
+
+    def run_canvas(maps):
+        return ien.fit_canvas(reg, fz, maps, (1, 2), cl, river, river, mapped=(1, 2))
+
+    C1 = run_canvas({1: aff, 2: aff})
+    fin = C1["final"]
+    assert not C1["skipped"] and C1["unassigned"] == 0, (C1["skipped"], C1["unassigned"])
+    assert set(np.unique(fin[260:300, 150:301]).tolist()) == {0}, "strait land E stays shield (0)"
+    assert set(np.unique(fin[60:240, 120:195]).tolist()) == {0}, "D stays shield (0)"
+    assert not np.isin(C1["filled"][260:300, 150:301], [A, B]).any(), "E never reached from zone 1"
+    assert set(np.unique(fin[0:30, 130:400]).tolist()) == {0}, "past the frame top stays out"
+    assert set(np.unique(fin[250:256, 302:400]).tolist()) == {C}, "the coast strip joins C"
+    assert set(np.unique(fin[120:128, 420:428]).tolist()) == {C}, "the near islet joins C"
+    assert set(np.unique(fin[120:128, 600:608]).tolist()) == {0}
+    assert any(o["at"][0] >= 600 for o in C1["fill_rep"]["island_outside"]), C1["fill_rep"]["island_outside"]
+    assert C1["below"] == [G] and not (fin == G).any()
+    assert not C1["multi_piece"], C1["multi_piece"]
+    assert fin[150, 250] == A and fin[154, 250] == A and fin[156, 250] == B, "A/B snapped onto the river"
+    hulls = {1: lambda xy: np.ones(len(xy), bool), 2: lambda xy: np.ones(len(xy), bool)}
+    rows, diff, coast = ien.border_table(ie, C1, cl, hulls)
+    assert diff == {tuple(sorted((C, G))): "lost:merged_below_floor"}, diff
+    assert coast["ie_only"] == [tuple(sorted((C, G)))] and coast["canvas_only"] == [], coast
+    by = {(r["a"], r["b"]): r for r in rows}
+    assert by[tuple(sorted((A, B)))]["kind"] == "river" and by[tuple(sorted((A, B)))]["snap_share_moved"] > 0
+    assert "seam" in by[tuple(sorted((A, C)))]["flags"]
+    assert all("zone_edge" in by[tuple(sorted((x, D)))]["flags"] and by[tuple(sorted((x, D)))]["adjacency"] == "kept"
+               for x in (A, B))
+    cls = {p: v["province_class"] for p, v in pairs.items()}
+    g = ien.paint_guide(C1["guide"], cl, cls, is_own=C1["is_own"])
+    on = g[..., 3] > 0
+    assert set(np.unique(g[..., 3]).tolist()) == {0, 255} and not (on & ~cl).any()
+    cols = {tuple(c) for c in np.unique(g[on][:, :3], axis=0).tolist()}
+    assert cols == {ien.MAGENTA, ien.RED}, cols
+    assert (g[146:160, 230, :3] == ien.RED).all(1).any(), "the thin A/B border is red"
+    assert (g[200, 295:306, :3] == ien.MAGENTA).all(1).any(), "the thick B/C border is magenta"
+
+    C2 = run_canvas({1: aff, 2: mirror})
+    assert 2 in C2["skipped"] and 1 not in C2["skipped"], C2["skipped"]
+    assert not np.isin(C2["final"], [C, G]).any(), "a skipped zone's faces are not drawn"
+
+    ie_b = run_ie()
+    C3 = run_canvas({1: aff, 2: aff})
+    assert np.array_equal(ie_b["reg"], reg) and np.array_equal(C3["final"], fin)
+    assert np.array_equal(ien.paint_guide(C3["guide"], cl, cls, is_own=C3["is_own"]), g)
+
+
 def _selfcheck_arable() -> None:
     """Arable-potential field (board #4921), in isolation — the pure core
     ``worldgen.arable`` and ``schema.load_arable_lore``, on a small synthetic
@@ -8127,6 +8259,101 @@ def _selfcheck_state_history(ownership_doc: dict) -> None:
     rows, rep = sh.sync_homelands(nullrow, adoc, by_file, tags, cc)
     assert rows["STATE_ALPHA"] == ((10, 10), ["stirlander"]) and rep["adopted"] == ["STATE_ALPHA"], rep
 
+    # claims (#12081): state_claims.json decides; sparse, sorted, emitted after the homelands
+    cl = {"STATE_ALPHA": ((10, 10), ["MID"]), "STATE_BETA": ((20, 20), ["REI"]),
+          "STATE_GAMMA": ((30, 30), ["REI", "MID"])}
+    cp = sh.plan(adoc, by_file, tags, aseed, cl)
+    assert cp.claims == {"STATE_ALPHA": ["MID"], "STATE_BETA": ["REI"], "STATE_GAMMA": ["MID", "REI"]}, cp.claims
+    assert sh.plan(adoc, by_file, tags, aseed).claims == {} == sh.plan(adoc, by_file, tags, aseed, {}).claims
+    # render shape: after the homelands with no blank line between; without homelands, one blank line after create_state
+    ctx = {f: sh.render_file(e, cp.homelands, cp.claims) for f, e in cp.files.items()}
+    assert "\t\tadd_homeland = cu:middenlander\n\t\tadd_claim = c:MID\n\t}\n" in ctx["03_mainland.txt"], \
+        "with homelands: add_claim straight after the last add_homeland"
+    assert "\t\tadd_homeland = cu:reiklander\n\t\tadd_claim = c:MID\n\t\tadd_claim = c:REI\n\t}\n" in ctx["01_driftland.txt"], \
+        "claimants sorted by tag"
+    assert "\t\t}\n\n\t\tadd_claim = c:REI\n\t}\n" in ctx["03_mainland.txt"], \
+        "no homelands: one blank line after the last create_state, then the claims"
+    plain = {f: sh.render_file(e, cp.homelands) for f, e in cp.files.items()}
+    assert plain == htx == {f: sh.render_file(e, cp.homelands, {}) for f, e in cp.files.items()}, \
+        "a state with no claims renders byte-identically"
+    assert sh.render_file(cp.files["03_mainland.txt"], None, {"STATE_BETA": ["ZED", "ABE"]}).count(
+        "\t\tadd_claim = c:ABE\n\t\tadd_claim = c:ZED\n") == 1, "render sorts an unsorted list"
+    assert sh.render_file([], None, cp.claims) == sh.HEADER
+    # parse round trip, BOM and CRLF included; the validator accepts what the generator wrote
+    assert sh.parse_claims("﻿" + ctx["03_mainland.txt"].replace("\n", "\r\n")) == {
+        "STATE_ALPHA": ["MID"], "STATE_BETA": ["REI"]}
+    assert sh.parse_claims(ctx["01_driftland.txt"]) == {"STATE_GAMMA": ["MID", "REI"]}
+    assert sh.parse_claims(plain["03_mainland.txt"]) == {} and sh.parse_claims("# add_claim = c:REI\n") == {}
+    assert sh.check(ctx, adoc, by_file, tags, aseed, ids, cl) == ([], []), "claims validate clean"
+    assert sh.check(ctx, adoc, by_file, tags) == ([], []), "no claims config: claims not checked"
+    # the config text parses (BOM, CRLF), an absent file means no claims
+    cfg_text = ('{"_comment": ["x"], "states": {"STATE_ALPHA": {"anchor": [10, 10], "claims": ["MID"]}, '
+                '"STATE_BETA": {"anchor": null, "claims": ["REI", "MID"]}}}')
+    assert sh.parse_claims_config("﻿" + cfg_text.replace(", ", ",\r\n")) == {
+        "STATE_ALPHA": ((10, 10), ["MID"]), "STATE_BETA": (None, ["REI", "MID"])}
+    assert sh.load_claims(EXPECTED_DIR / "no_such_state_claims.json") == {}
+    assert sh.check(plain, adoc, by_file, tags, aseed, ids, {}) == ([], []), "empty config, no claims emitted"
+    assert sh.check_claims({}, adoc, by_file, tags) == []
+
+    def claims_refused(cfg: dict, frag: str, doc: dict = adoc, tags_: set = tags) -> None:
+        e = sh.check_claims(cfg, doc, by_file, tags_)
+        assert any(frag in x for x in e), f"expected {frag!r} in {e}"
+
+    claims_refused({"STATE_GONE": ((9, 9), ["REI"])}, "names no land state")
+    claims_refused({"STATE_ALPHA": ((77, 77), ["MID"])}, "differs from state_ownership.json naming_anchor")
+    claims_refused({"STATE_ALPHA": (None, ["MID"])}, "differs from state_ownership.json naming_anchor")
+    claims_refused({"STATE_ALPHA": ((10, 10), ["ZZZ"])}, "claimant ZZZ has no (non-dynamic)")
+    claims_refused({"STATE_BETA": ((20, 20), ["UNO"])}, "UNO cannot claim")
+    claims_refused({"STATE_ALPHA": ((10, 10), ["REI"])}, "REI is the sole owner of the whole state")
+    assert len(sh.check_claims({"STATE_DELTA": ((40, 40), ["QQQ"]), "STATE_ALPHA": ((10, 10), ["ZZZ"])},
+                               adoc, by_file, tags)) == 2, "every row is reported, not just the first"
+    # a split state's part owner may claim the rest; a sole owner of the whole state may not (and UNO's land neither way)
+    assert sh.check_claims({"STATE_GAMMA": ((30, 30), ["REI"])}, adoc, by_file, tags) == []
+    # a row on a state that emits no create_state (ALPHA's owner REI is held back): check_claims and plan() both refuse
+    claims_refused({"STATE_ALPHA": ((10, 10), ["MID"])}, "emits no create_state", tags_={"MID", "UNO"})
+    try:
+        sh.plan(adoc, by_file, {"MID", "UNO"}, None, {"STATE_ALPHA": ((10, 10), ["MID"])})
+    except so.OwnershipError as exc:
+        assert "STATE_ALPHA" in str(exc) and "no create_state" in str(exc), exc
+    else:
+        raise AssertionError("plan() must refuse claims on a held-back state")
+    # the emitted text differs from the config: claims dropped, one dropped, one extra, or never configured
+    def claims_differ(texts_: dict, cfg: dict = cl) -> None:
+        e, _ = sh.check(texts_, adoc, by_file, tags, aseed, ids, cfg)
+        assert any("differs from state_claims.json" in x for x in e), e
+
+    claims_differ(plain)                                                           # config edited, history not regenerated
+    claims_differ({**ctx, "01_driftland.txt": ctx["01_driftland.txt"].replace("\t\tadd_claim = c:MID\n", "")})
+    claims_differ({**ctx, "03_mainland.txt": ctx["03_mainland.txt"].replace(
+        "\t\tadd_claim = c:MID\n", "\t\tadd_claim = c:MID\n\t\tadd_claim = c:REI\n", 1)})
+    claims_differ(ctx, {})                                                         # emitted claims the config no longer has
+    claims_differ(ctx, {**cl, "STATE_BETA": ((20, 20), ["MID"])})                  # a claimant swapped in the config
+    # the structural refusals of the loader, each naming its row
+    for frag, text in (
+            ("is empty", '{"states": {"STATE_A": {"anchor": null, "claims": []}}}'),
+            ("must be a list of tags", '{"states": {"STATE_A": {"anchor": null, "claims": "REI"}}}'),
+            ("must be a list of tags", '{"states": {"STATE_A": {"anchor": null, "claims": [1]}}}'),
+            ("duplicate claimant", '{"states": {"STATE_A": {"anchor": null, "claims": ["REI", "REI"]}}}'),
+            ("duplicate key", '{"states": {"STATE_A": {"anchor": null, "claims": ["REI"]}, '
+                              '"STATE_A": {"anchor": null, "claims": ["MID"]}}}'),
+            ("must be exactly", '{"states": {"STATE_A": {"claims": ["REI"]}}}'),
+            ("anchor must be", '{"states": {"STATE_A": {"anchor": [1], "claims": ["REI"]}}}'),
+            ("'states' object", '{"stats": {}}'),
+            ("unknown top-level", '{"states": {}, "extra": 1}')):
+        try:
+            sh.parse_claims_config(text)
+        except so.OwnershipError as exc:
+            assert frag in str(exc), f"expected {frag!r} in {exc}"
+        else:
+            raise AssertionError(f"parse_claims_config must refuse {frag!r}")
+    try:
+        sh.parse_claims_config('{"states": {"STATE_A": {"anchor": null, "claims": []}, '
+                               '"STATE_B": {"anchor": null, "claims": ["X", "X"]}}}')
+    except so.OwnershipError as exc:
+        assert "STATE_A" in str(exc) and "STATE_B" in str(exc), "bad rows are collected, not first-only"
+    else:
+        raise AssertionError("parse_claims_config must refuse bad rows")
+
 def _selfcheck_country_history(ownership_doc: dict) -> None:
     """Starting country setup (#6375), on the golden assignment of
     :func:`_selfcheck_state_ownership` (owners REI and MID, plus UNO for the
@@ -8899,6 +9126,13 @@ def run_check() -> int:
           "cut-closed scope with island list and frame rows and its refusals, landmark affine "
           "exact and refused below 4, leave-one-out flags the inconsistent point, coast agreement, "
           "high-ground edges, terrain split on a river, cut-closed round trip) self-check passed.")
+    _selfcheck_ie_network()
+    print("ie network: faces closed at a 6 px coast gap and a 4 px frame gap, untraced neck merged, pocket "
+          "merged and listed, anchor-ordered ids, pairs stored once with their class + lattice inverse "
+          "exact on an affine map, a fold skips its zone + strait and shielded land stay out, coast strip "
+          "and near islet joined, far islet listed, squeezed face merged below the floor (the only "
+          "adjacency and coast change), border snapped to a river, two-colour guide on land only, "
+          "deterministic self-check passed.")
     _selfcheck_arable()
     print("arable: field core (water/lake/impassable=0, climate peak/arid-trough/pole-taper, "
           "terrain suppression, river+coast boost, lore lift/suppress + smooth falloff + "

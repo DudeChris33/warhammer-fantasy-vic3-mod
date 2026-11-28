@@ -2,7 +2,7 @@
 
 Hand-authored starting characters, one template per character in `common/character_templates/<region>.txt` and one `create_character` per template in `common/history/characters/<region>.txt`. Display names are in `localization/english/wh_characters_l_english.yml`. **Not loaded in-game**: nothing here is tested; Chris still has to check `logs/error.log`.
 
-**Coverage:** 94 characters across 74 tags (the Kislev court of #12084 adds five: 7 characters under KIS replace the 2 under KSV; the other counts below were not recounted) (the 58 of the original 140 start tags, plus the 16 High Elf realms and colonies added by #10456 (every `c:TAG` block in `00_start_setup.txt` except the placeholder owner `UNO`; the 140 and the 89 below predate the Ulthuan tags)). The other 90 tags have no attested canon ruler and fall back to the culture-based `default` template.
+**Coverage:** 94 characters across 74 tags (the Kislev court of #12084 adds five: 7 characters under KIS replace the 2 under KSV; the other counts below were not recounted; #12082 retired `BOL DOL ROP TRO VOL`, five tags with no canon ruler, which cut the no-ruler count from 90 to 85) (the 58 of the original 140 start tags, plus the 16 High Elf realms and colonies added by #10456 (every `c:TAG` block in `00_start_setup.txt` except the placeholder owner `UNO`; the 140 and the 89 below predate the Ulthuan tags)). The other 85 tags have no attested canon ruler and fall back to the culture-based `default` template.
 
 **Start date:** 2502 IC, from `mapgen/config/country_history/README.md`; no separate defines entry pins it.
 
@@ -40,7 +40,6 @@ Hand-authored starting characters, one template per character in `common/charact
 | BKA | Grom the Paunch | — | — | Warhammer Armies: Orcs & Goblins (Grom the Paunch of Misty Mountain) | high |
 | BLV | no canon ruler found | — | — | — | — |
 | BNR | Azhag the Slaughterer | — | — | Warhammer Armies: Orcs & Goblins (Azhag the Slaughterer) | high |
-| BOL | no canon ruler found | — | — | — | — |
 | BOR | Alberic de Bordeleaux | — | — | Warhammer Armies: Bretonnia | high |
 | BPR | no canon ruler found | — | — | — | — |
 | BRI | Theoderic de Brionne | — | — | https://whfb.lexicanum.com/wiki/Brionne (Duke Theodoric of Brionne) | medium |
@@ -59,7 +58,6 @@ Hand-authored starting characters, one template per character in `common/charact
 | CRB | no canon ruler found | — | — | — | — |
 | CRM | Skarsnik | — | — | Warhammer Armies: Orcs & Goblins (Skarsnik, Warlord of the Eight Peaks) | high |
 | DLO | no canon ruler found | — | — | — | — |
-| DOL | no canon ruler found | — | — | — | — |
 | DON | no canon ruler found | — | — | — | — |
 | DRZ | no canon ruler found | — | — | — | — |
 | DUN | no canon ruler found | — | — | — | — |
@@ -140,7 +138,6 @@ Hand-authored starting characters, one template per character in `common/charact
 | REI | Karl-Franz Holswig-Schliestein | — | Volkmar the Grim (IG leader), Balthasar Gelt (IG leader), Kurt Helborg (general), Ludwig Schwarzhelm (general) | Warhammer Armies: Empire (Emperor's Champion Ludwig Schwarzhelm); Warhammer Armies: Empire (Grand Theogonist Volkmar the Grim); Warhammer Armies: Empire (Reiksmarshal Kurt Helborg); Warhammer Armies: Empire (Supreme Patriarch Balthasar Gelt); https://whfb.lexicanum.com/wiki/Karl-Franz (crowned 2502 IC) | high |
 | REM | no canon ruler found | — | — | — | — |
 | RFG | Gorfang Rotgut | — | — | planning/tag_registry.md RFG row (Red Fangs, Gorfang Rotgut) | medium |
-| ROP | no canon ruler found | — | — | — | — |
 | SAP | Teclis | — | — | Lexicanum "Teclis", "Tower of Hoeth" (ruling Saphery is our reading) | medium |
 | SAR | no canon ruler found | — | — | — | — |
 | SKA | Wulfrik the Wanderer | — | — | Warhammer Armies: Warriors of Chaos (8th ed.), "Wulfrik the Wanderer" | low |
@@ -163,7 +160,6 @@ Hand-authored starting characters, one template per character in `common/charact
 | TOS | Althyria | — | — | Lexicanum "Tower of Stars"; High Elf Players Guide p.31 (gender unverified) | medium |
 | TRA | no canon ruler found | — | — | — | — |
 | TRG | no canon ruler found | — | — | — | — |
-| TRO | no canon ruler found | — | — | — | — |
 | UNG | no canon ruler found | — | — | — | — |
 | URS | Beorg Bearstruck | — | — | Warhammer Armies: Warriors of Chaos / Marauders | medium |
 | UVE | no canon ruler found | — | — | — | — |
@@ -173,7 +169,6 @@ Hand-authored starting characters, one template per character in `common/charact
 | VER | no canon ruler found | — | — | — | — |
 | VLG | no canon ruler found | — | — | — | — |
 | VMP | Heinrich Kemmler | — | — | Warhammer Armies: Vampire Counts (Heinrich Kemmler, the Lichemaster) | high |
-| VOL | no canon ruler found | — | — | — | — |
 | VSY | Vlad von Carstein | — | — | Lexicanum "Vlad von Carstein" / "Von Carstein". NON-CANON placement at 2502 (Chris, #10450): Vlad died at Altdorf in 2051 and returns only in 2524 (End Times). Mannfred's template is held for #7820 | low |
 | WIS | Emmanuelle von Liebwitz | — | — | Lexicanum "Elector Countess of Wissenland" / Warhammer Fantasy Roleplay (Emmanuelle von Liebwitz, Countess of Nuln) | low |
 | WYD | no canon ruler found | — | — | — | — |
@@ -182,11 +177,11 @@ Hand-authored starting characters, one template per character in `common/charact
 | ZHU | Barundin Stoneheart | — | Burlok Damminson (IG leader) | Warhammer Armies: Dwarfs (Burlok Damminson, Engineers Guild); Warhammer Chronicles / novel Grudgebearer (King Barundin Stoneheart of Zhufbar) | low |
 | ZND | no canon ruler found | — | — | — | — |
 
-## No canon ruler found (90 tags)
+## No canon ruler found (85 tags)
 
 Left to the `default` template and procedural generation. No placeholder was authored.
 
-- **other** (69): AES AQL ART BAE BHA BIL BJO BLV BOL BPR BRK BRN BTO CNT CRB DLO DOL DON DUN ERE ESS GAS GDO GIS GOR GRA HAS HKN KAS KOR KRD KRV KVE LAN LUC MAG MAH MAR MIR MNF MON MOO MOR MOU NUM ORT PAR PAV PRA QUA RAA RAS REM ROP SAR SNA SOR SRT THG TOB TRA TRO UNG UVE UZK VAR VER VOL ZND
+- **other** (64): AES AQL ART BAE BHA BIL BJO BLV BPR BRK BRN BTO CNT CRB DLO DON DUN ERE ESS GAS GDO GIS GOR GRA HAS HKN KAS KOR KRD KRV KVE LAN LUC MAG MAH MAR MIR MNF MON MOO MOR MOU NUM ORT PAR PAV PRA QUA RAA RAS REM SAR SNA SOR SRT THG TOB TRA UNG UVE UZK VAR VER ZND
 - **Wood Elf realm** (7): ANM GRW LAU MGL OKP TRG WYD
 - **ruined/abandoned Dwarf hold** (7): DRZ EKR GUN KVN KZF SLV VLG
 - **Skaven clan** (6): ESH MDR SAA SKB SCU SRY
@@ -214,7 +209,7 @@ The mod's trait and ideology lists are vanilla's industrial-era set. Substitutio
 
 - **Lifespans.** Age handling is not tuned for long-lived races, so birth dates were shortened to a prime-of-life age: Dwarfs (Thorgrim, Ungrim, Belegar, Barundin, Byrrnoth, Alrik, Brokk, Kazador, Kazran, Burlok) have canon ages of one to several centuries, shown as roughly 60 to 90. Gelt (centuries), Kemmler and Astragoth are shortened the same way. Undead, Elves and the Treeman (Vlad, Neferata, Settra, Khatep, Khalida, Kemmler, Orion, Durthu, Naestra, Arahan, every High Elf character (#10456), the Slann Mazdamundi, Xltloc, Huinitenuchli and Adohi-Tehga, and the vampire Harkon) are also set `set_character_immortal = yes`. **Decision for Chris:** whether Dwarfs should be immortal too, since age-based death would end their reigns far earlier than canon.
 - **Heirs.** Only Katarin Bokha is an heir; tabletop names no heir for any other ruler.
-- **Kislev court (#12084, Chris 2026-11-27).** KSV is gone: all seven Kislev characters sit under `KIS` (templates `KIS_*`, loc `WHCHAR_KIS_*`). Canon gives no birth year for any of them, so every birth year is INVENTED: Boris Bokha 2460 (57 in 2517, when canon has him die; the old template said 2455), Katarin Bokha 2493 (inferred from "four years old in 2497"; the old template said 2490), Ivan Petrovich Straghov 2450, Pitr Sergeyev 2475, Tordimir Lubovasyn 2465, Alexei Kovovich 2462, Bianca Ostovich 2470. Four of the seven are attested only later (Sergeyev 2515, Lubovasyn c.2522, Kovovich 2521, Ostovich c.2522) and appear as people who existed, never with their Storm of Chaos stories. Katarin's Ice Witch power is post-2517 canon and is not represented; #12089 owns any trait for it. Ulrika Magdova is left out (she may already be undead in 2502).
+- **Kislev court (#12084, Chris 2026-11-27).** KSV was retired (#12082): all seven Kislev characters sit under `KIS` (templates `KIS_*`, loc `WHCHAR_KIS_*`). Canon gives no birth year for any of them, so every birth year is INVENTED: Boris Bokha 2460 (57 in 2517, when canon has him die; the old template said 2455), Katarin Bokha 2493 (inferred from "four years old in 2497"; the old template said 2490), Ivan Petrovich Straghov 2450, Pitr Sergeyev 2475, Tordimir Lubovasyn 2465, Alexei Kovovich 2462, Bianca Ostovich 2470. Four of the seven are attested only later (Sergeyev 2515, Lubovasyn c.2522, Kovovich 2521, Ostovich c.2522) and appear as people who existed, never with their Storm of Chaos stories. Katarin's Ice Witch power is post-2517 canon and is not represented; #12089 owns any trait for it. Ulrika Magdova is left out (she may already be undead in 2502).
 - **Admirals.** None authored: no named canon admiral is attached to any existing tag.
 - **Canon skipped (no matching tag or not alive at 2502):** Luthor Huss, Valten, Josef Bugman, Gotrek, Arkhan the Black, Mannfred von Carstein (template held for #7820, his return arc; canon return 2505 IC), Drazhoath the Ashen (Black Fortress is not a tag), Crusher Zogoth (Broken Tooth; dead before 2502), Greasus Goldtooth (no `GGT` start tag), Mallobaude and Merovech of Mousillon (2502 holder unclear), Ariel and Alarielle (no matching tag), Morvai (End Times only), Caradryan (takes no worldly orders), ULT (formable only, no characters). Invented rulers (no canon name): Thalorien Stormwatch (CHR), Aelindra Goldenwing (ELL), Mirithel Seaguard (FDW).
 - **Conflict flagged:** Zhufbar's king is Barundin Stoneheart in the novel *Grudgebearer* and Morgrim Ironforge in WFRP 4th ed.; Barundin was used. Talabecland's Helmut Feuerbach is shown at game start though canon has him go missing late in 2512.

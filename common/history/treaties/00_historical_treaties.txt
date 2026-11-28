@@ -21,7 +21,7 @@
 	create_treaty = {
 		name = treaty_name_wh_empire_kislev_alliance
 		first_country = c:REI
-		second_country = c:KSV
+		second_country = c:KIS
 
 		is_draft = no
 		entered_into_force_on = 2502.1.1

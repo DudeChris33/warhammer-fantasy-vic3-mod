@@ -463,9 +463,8 @@ KOR = {
 
 # KRV — Kraka Ravnsvake. Name-derived, soft: "Ravn" is Norse for raven. Disclosed substitution: no
 # raven art exists in vanilla or the vendored Realms of Exether set, so the falcon stands in,
-# blackened. Disclosed reuse: ce_falcon.dds is also 01_kislev.txt's ROP (black on green_dark) and
-# 03_brettonia.txt's PAR (azure on pearl); KRV is a black bird on a grey field. Confirmed 3 colour
-# slots (vanilla usage, common/coat_of_arms/coat_of_arms/02_countries.txt:2562, BIK; ROP, PAR).
+# blackened. Disclosed reuse: ce_falcon.dds is also 03_brettonia.txt's PAR (azure on pearl); KRV is a black bird on a grey field. Confirmed 3 colour
+# slots (vanilla usage, common/coat_of_arms/coat_of_arms/02_countries.txt:2562, BIK; PAR).
 KRV = {
 	pattern = "pattern_solid.tga"
 	color1 = "grey"

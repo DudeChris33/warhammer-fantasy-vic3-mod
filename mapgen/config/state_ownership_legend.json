@@ -122,13 +122,14 @@
    ],
    "note": "defined in common/country_definitions/00_norsca.txt (#6373). Took over the painted colour of review tag GMD (Goromadny), merged into this registry tribe (D6); the old unpainted URS colour 126 132 174 is retired."
   },
-  "KSV": {
+  "KIS": {
    "name": "Kislev",
    "color": [
-    133,
-    143,
-    182
-   ]
+    96,
+    128,
+    168
+   ],
+   "note": "United Kislev (#12081): the country definition colour, unchanged. dE76 7.9 to the nearest legend entry (CRB), 22.0 to the nearest neighbouring owner (OST)."
   },
   "ERE": {
    "name": "Erengrad",
@@ -152,58 +153,6 @@
     148,
     138,
     106
-   ]
-  },
-  "TRO": {
-   "name": "Troll Country",
-   "color": [
-    132,
-    148,
-    156
-   ]
-  },
-  "BOL": {
-   "name": "Bolgasgrad",
-   "color": [
-    126,
-    139,
-    162
-   ],
-   "nudged_from": [
-    108,
-    124,
-    150
-   ],
-   "note": "nudged: definition colour was within dE 4.3 of SAR"
-  },
-  "VOL": {
-   "name": "Volksgrad",
-   "color": [
-    139,
-    161,
-    190
-   ],
-   "nudged_from": [
-    138,
-    160,
-    190
-   ],
-   "note": "nudged: definition colour was within dE 5.6 of KSV"
-  },
-  "DOL": {
-   "name": "Dolgan",
-   "color": [
-    176,
-    161,
-    126
-   ]
-  },
-  "ROP": {
-   "name": "Roppsmenn",
-   "color": [
-    124,
-    132,
-    110
    ]
   },
   "REI": {

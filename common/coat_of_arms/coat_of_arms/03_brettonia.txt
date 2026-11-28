@@ -416,9 +416,8 @@ TLS = {
 
 # TRG — Torgovann. Disclosed invention: no device is recorded for the realm, so a running elven
 # steed for the Asrai's Wild Riders and glade riders, pearl on russet. Disclosed reuse: ce_horse.dds
-# is 01_kislev.txt's DOL (white on an ochre/brown bend) and 07_nehekhara.txt's NUM (white on
-# saffron); TRG is a pearl horse on a red_dark field. Confirmed 3 colour slots (vanilla usage,
-# common/coat_of_arms/coat_of_arms/02_countries.txt:9213, GER_hannover; also DOL, NUM).
+# is also 07_nehekhara.txt's NUM (white on saffron); TRG is a pearl horse on a red_dark field. Confirmed 3 colour slots (vanilla usage,
+# common/coat_of_arms/coat_of_arms/02_countries.txt:9213, GER_hannover; also NUM).
 TRG = {
 	pattern = "pattern_solid.tga"
 	color1 = "red_dark"

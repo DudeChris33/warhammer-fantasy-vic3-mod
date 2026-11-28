@@ -215,10 +215,9 @@ SOR = {
 }
 
 # URS — Ursfjordings. Name-derived, canon-firm: the bear of Ursfjord and of Beorg Bearstruck's
-# Bearmen of Urslo. Disclosed reuse: ce_bear_smo.dds is also BJO's bear (this file, brown on teal),
-# 01_kislev.txt's VOL (brown on ice_blue) and 05_southern_realms.txt's UVE (white on
-# blue_steel); URS is distinguished by a pearl bear on a dark-red/black bend field. Confirmed 2
-# colour slots (VOL and UVE's usages; BJO also sets a third).
+# Bearmen of Urslo. Disclosed reuse: ce_bear_smo.dds is also BJO's bear (this file, brown on teal)
+# and 05_southern_realms.txt's UVE (white on blue_steel); URS is distinguished by a pearl bear on
+# a dark-red/black bend field. Confirmed 2 colour slots (UVE's usage; BJO also sets a third).
 # emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_bear_smo.dds), reuse grant 2026-09-07
 URS = {
 	pattern = "pattern_per_bend.dds"

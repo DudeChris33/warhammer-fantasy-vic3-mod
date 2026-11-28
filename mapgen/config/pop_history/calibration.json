@@ -109,12 +109,6 @@
    "why": "Waaagh! holdouts in the Badlands and Worlds Edge are counted like nomads: numerous per square mile of ruin but few per state; BSB and RFG own several states.",
    "confidence": "low"
   },
-  "BOL": {
-   "canon": 70000,
-   "source": "inferred: Kislev proper, sized against the Empire (WFRP Realm of the Ice Queen; Kislev is a thinly settled frontier realm)",
-   "why": "Kislev City is one of the Old World's great cities but the Oblasts are sparse; the five Gospodar-held tags together hold about a third of the Empire's people.",
-   "confidence": "low"
-  },
   "BOR": {
    "canon": 230000,
    "source": "inferred: Bretonnia relative to the Empire (WFB Bretonnia army book: a dense peasantry under few nobles)",
@@ -203,12 +197,6 @@
    "canon": 120000,
    "source": "inferred: Chaos Dwarf realm and Dark Lands (WFB Chaos Dwarfs; TW Zharr-Naggrund)",
    "why": "The Chaos Dwarf hegemony is the setting's industrial power, worked by a large slave underclass; Zharr-Naggrund and Uzkulak are the big blocks.",
-   "confidence": "low"
-  },
-  "DOL": {
-   "canon": 30000,
-   "source": "inferred: Ungol steppe tribes and the Khypnia march (TW Kislev faction rosters)",
-   "why": "Nomad and frontier populations are small; the three-state Ungol Steppes tag is the largest.",
    "confidence": "low"
   },
   "DON": {
@@ -397,10 +385,10 @@
    "why": "Holds that fell to greenskins, skaven or Chaos keep a remnant of their old population; the Norse Dwarf holds (Kraka Drak, Kraka Ravnvake, Kraka Ornsmotek) are small.",
    "confidence": "low"
   },
-  "KSV": {
-   "canon": 240000,
-   "source": "inferred: Kislev proper, sized against the Empire (WFRP Realm of the Ice Queen; Kislev is a thinly settled frontier realm)",
-   "why": "Kislev City is one of the Old World's great cities but the Oblasts are sparse; the five Gospodar-held tags together hold about a third of the Empire's people.",
+  "KIS": {
+   "canon": 650000,
+   "source": "inferred: United Kislev (#12081), the nine former Kislev tags' totals less the four oblasts that start unowned",
+   "why": "Kislev starts as one Tzardom holding 17 states. The nine old Kislev tags held 17,625,000 people at game scale; the Troll Country, Sturen Ridge, Chamon Dharek and Goromadny Hold, which now start unowned, held 1,421,313; the rest, 16,203,687 at x25, is 648,147 canon, rounded to the nearest 5,000.",
    "confidence": "low"
   },
   "KVE": {
@@ -667,12 +655,6 @@
    "why": "Waaagh! holdouts in the Badlands and Worlds Edge are counted like nomads: numerous per square mile of ruin but few per state; BSB and RFG own several states.",
    "confidence": "low"
   },
-  "ROP": {
-   "canon": 40000,
-   "source": "inferred: Ungol steppe tribes and the Khypnia march (TW Kislev faction rosters)",
-   "why": "Nomad and frontier populations are small; the three-state Ungol Steppes tag is the largest.",
-   "confidence": "low"
-  },
   "SAA": {
    "canon": 25000,
    "source": "inferred: Clan Skaar (Apuccini mine and Dark Maiden Pass); the clan total carries the placeholder it replaces plus the Apuccini placeholder (XSJ) (#10199); no canon population figure",
@@ -793,12 +775,6 @@
    "why": "Asrai are long-lived and few; each realm is a small fraction of a human province.",
    "confidence": "low"
   },
-  "TRO": {
-   "canon": 35000,
-   "source": "inferred: Ungol steppe tribes and the Khypnia march (TW Kislev faction rosters)",
-   "why": "Nomad and frontier populations are small; the three-state Ungol Steppes tag is the largest.",
-   "confidence": "low"
-  },
   "UNG": {
    "canon": 60000,
    "source": "inferred: Ungol steppe tribes and the Khypnia march (TW Kislev faction rosters)",
@@ -845,12 +821,6 @@
    "canon": 15000,
    "source": "inferred: Sylvania and the vampire holdings (WFB Vampire Counts)",
    "why": "Sylvania is a blighted province; its human peasantry is cowed rather than extinct. Hunger of Kemmler's host and the Forest of Gloom are small.",
-   "confidence": "low"
-  },
-  "VOL": {
-   "canon": 60000,
-   "source": "inferred: Kislev proper, sized against the Empire (WFRP Realm of the Ice Queen; Kislev is a thinly settled frontier realm)",
-   "why": "Kislev City is one of the Old World's great cities but the Oblasts are sparse; the five Gospodar-held tags together hold about a third of the Empire's people.",
    "confidence": "low"
   },
   "VSY": {

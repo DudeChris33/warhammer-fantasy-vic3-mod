@@ -48,6 +48,16 @@ Rules
   or edits an existing row. :func:`check_homelands` (config vs map_data/ownership/cultures) is the
   one source of the config errors for generator and validator. A state with no create_state
   carries none.
+* Claims (#12081): ``add_claim = c:<TAG>`` lines come only from the hand-authored, sparse
+  ``mapgen/config/state_claims.json`` (``{"states": {"STATE_X": {"anchor": [x, y], "claims": [TAG, ...]}}}``,
+  only states that carry a claim; an absent file means none). They follow the ``add_homeland`` lines
+  inside the state block, one per claimant sorted by tag (no blank line after homelands; one blank
+  line after the last ``create_state`` when the state has no homelands). :func:`check_claims`
+  (config vs map_data/ownership/defined tags) is the one source of the config errors for generator
+  and validator: a key that is not a land state, an anchor that differs from the state's naming
+  anchor, an empty/duplicate claim list, an undefined tag, ``UNO``, a claimant that is the whole
+  state's only owner, and a row on a state with no ``create_state``. A state with no claims renders
+  byte-identically to before.
 * Ordering is stable: states by key, ``create_state`` blocks by tag, provinces
   by hex token -- a land-regions regen that reorders blocks does not churn this.
 
@@ -76,6 +86,7 @@ _OWNED = re.compile(r"\bowned_provinces\s*=\s*\{([^}]*)\}")
 _HEX = re.compile(r"x[0-9A-Fa-f]{6}")
 _CULTURES = re.compile(r"\bcultures\s*=\s*\{([^}]*)\}")
 _HOMELAND = re.compile(r"\badd_homeland\s*=\s*cu:(\w+)")
+_CLAIM = re.compile(r"\badd_claim\s*=\s*c:(\w+)")
 _TOP_KEY = re.compile(r"^(\w+)\s*=\s*\{", re.M)
 
 #: The decentralized placeholder tag that owns unowned / out-of-scope land (#6391). It
@@ -199,6 +210,7 @@ class Plan:
     unowned: list[str] = field(default_factory=list)
     placeholder: list[str] = field(default_factory=list)
     homelands: dict[str, list[str]] = field(default_factory=dict)   # state key -> culture ids
+    claims: dict[str, list[str]] = field(default_factory=dict)      # state key -> claimant tags (sorted)
 
     @property
     def create_states(self) -> int:
@@ -287,13 +299,15 @@ def owner_slices(key: str, rec: dict, state: State,
 
 
 def plan(ownership_doc: dict, states_by_file: dict[str, list[State]], defined_tags: set[str],
-         homelands: "Homelands | None" = None) -> Plan:
+         homelands: "Homelands | None" = None, claims: "Claims | None" = None) -> Plan:
     """What to emit, per history file. Raises :class:`OwnershipError` when the
     JSON does not match ``map_data`` (stale read), a split is malformed, or ``homelands``
     gives a non-empty list to a state that gets no ``create_state``.
     With ``homelands`` (:func:`load_homelands`), ``Plan.homelands`` carries each emitted
-    state's non-empty configured list. ``Plan.unowned`` / ``Plan.placeholder`` list the
-    whole states that went to ``UNO`` through each token."""
+    state's non-empty configured list; ``claims`` (:func:`load_claims`) does the same for
+    ``Plan.claims`` (sorted tags) and raises on a row for a state with no ``create_state``.
+    ``Plan.unowned`` / ``Plan.placeholder`` list the whole states that went to ``UNO``
+    through each token."""
     states = _check_doc(ownership_doc, states_by_file)
     out = Plan(files={})
     for fname in sorted(states_by_file):
@@ -307,12 +321,18 @@ def plan(ownership_doc: dict, states_by_file: dict[str, list[State]], defined_ta
             creates, held = owner_slices(st.key, rec, st, defined_tags)
             out.held_back += [(st.key, tag) for tag in held]
             row = homelands.get(st.key) if homelands is not None else None
+            crow = claims.get(st.key) if claims is not None else None
             if creates:
                 entries.append((st.key, creates))
                 if row is not None and row[1]:
                     out.homelands[st.key] = list(row[1])
+                if crow is not None and crow[1]:
+                    out.claims[st.key] = sorted(crow[1])
             elif row is not None and row[1]:
                 raise OwnershipError(f"{st.key}: state_homelands.json gives homelands {row[1]} to a state "
+                                     "that gets no create_state (owner tag held back)")
+            if not creates and crow is not None and crow[1]:
+                raise OwnershipError(f"{st.key}: state_claims.json gives claims {crow[1]} to a state "
                                      "that gets no create_state (owner tag held back)")
         out.files[fname] = entries
     return out
@@ -494,13 +514,136 @@ def sync_homelands(config: Homelands | None, ownership_doc: dict, states_by_file
 
 
 # ---------------------------------------------------------------------------
+# Claims config (#12081)
+# ---------------------------------------------------------------------------
+
+#: ``{state key: (naming anchor | None, [claimant tag, ...])}`` -- sparse: only states with a claim.
+Claims = dict[str, tuple[tuple[int, int] | None, list[str]]]
+
+CLAIMS_COMMENT = [
+    "HAND-AUTHORED (#12081). The only source of add_claim in common/history/states: edit the rows, then",
+    "run generate_state_history.py and load the game. Sparse: only a state that carries a claim has a row.",
+    "Row: STATE_<NAME>: {\"anchor\": [x, y], \"claims\": [TAG, ...]} -- anchor = the state's naming anchor in",
+    "state_ownership.json (null only for an unnamed state); claims = a non-empty list of distinct tags, emitted",
+    "sorted as add_claim = c:TAG after the add_homeland lines. Errors: the key is not a land state, the anchor",
+    "moved, an empty or duplicate list, a tag with no non-dynamic common/country_definitions entry, UNO, a claimant",
+    "that is the sole owner of the whole state, a row on a state that emits no create_state. No file = no claims.",
+]
+
+
+def _claims_no_dupes(pairs):
+    seen: dict = {}
+    for k, v in pairs:
+        if k in seen:
+            raise OwnershipError(f"state_claims.json: duplicate key {k!r}")
+        seen[k] = v
+    return seen
+
+
+def parse_claims_config(text: str) -> Claims:
+    """Structural parse of ``state_claims.json`` text (BOM and CRLF tolerated). Raises
+    :class:`OwnershipError`, listing every bad row, for a malformed row, an empty or non-list
+    ``claims`` or a tag repeated within a row; a duplicate JSON key is refused outright."""
+    try:
+        doc = json.loads(text.lstrip("\ufeff"), object_pairs_hook=_claims_no_dupes)
+    except ValueError as exc:
+        raise OwnershipError(f"state_claims.json: {exc}") from None
+    if not isinstance(doc, dict) or not isinstance(doc.get("states"), dict):
+        raise OwnershipError("state_claims.json: needs a top-level 'states' object")
+    extra = sorted(set(doc) - {"_comment", "states"})
+    if extra:
+        raise OwnershipError(f"state_claims.json: unknown top-level key(s) {extra}")
+    out: Claims = {}
+    errors: list[str] = []
+    for key, row in doc["states"].items():
+        where = f"state_claims.json {key}"
+        if not isinstance(row, dict) or set(row) != {"anchor", "claims"}:
+            errors.append(f"{where}: row must be exactly "
+                          '{"anchor": [x, y] | null, "claims": [...]}')
+            continue
+        claimants = row["claims"]
+        if not isinstance(claimants, list) or not all(isinstance(c, str) and c for c in claimants):
+            errors.append(f"{where}: 'claims' must be a list of tags")
+            continue
+        if not claimants:
+            errors.append(f"{where}: 'claims' is empty (drop the row)")
+            continue
+        dup = sorted({c for c in claimants if claimants.count(c) > 1})
+        if dup:
+            errors.append(f"{where}: duplicate claimant(s) {dup}")
+            continue
+        try:
+            anchor = _anchor(row["anchor"], where)
+        except OwnershipError as exc:
+            errors.append(str(exc))
+            continue
+        out[key] = (anchor, list(claimants))
+    if errors:
+        raise OwnershipError("\n  ".join(errors))
+    return out
+
+
+def load_claims(path: Path) -> Claims:
+    """The claims config; an absent file means no claims."""
+    path = Path(path)
+    if not path.is_file():
+        return {}
+    return parse_claims_config(path.read_text(encoding="utf-8-sig"))
+
+
+def check_claims(config: Claims, ownership_doc: dict, states_by_file: dict[str, list[State]],
+                 defined_tags: set[str]) -> list[str]:
+    """Errors in the claims config against the land states, their naming anchors, the defined
+    tags and the owners each state emits: a key that is not a land state, a moved anchor, a tag with no
+    non-dynamic definition, ``UNO``, a claimant that is the sole owner of the whole state, and a row on a
+    state that emits no ``create_state``."""
+    try:
+        states = _check_doc(ownership_doc, states_by_file)
+        current = _current_anchors(ownership_doc, states_by_file)
+    except OwnershipError as exc:
+        return [str(exc)]
+    land = {s.key: s for ss in states_by_file.values() for s in ss}
+    errors: list[str] = []
+    for key in sorted(config):
+        anchor, tags = config[key]
+        if key not in land:
+            errors.append(f"state_claims.json: {key} names no land state in map_data/state_regions")
+            continue
+        if anchor != current[key]:
+            errors.append(f"state_claims.json {key}: anchor {list(anchor) if anchor else None} differs from "
+                          f"state_ownership.json naming_anchor {list(current[key]) if current[key] else None}"
+                          " -- fix the row by hand")
+        try:
+            creates, _ = owner_slices(key, states[key], land[key], defined_tags)
+        except OwnershipError as exc:
+            errors.append(str(exc))
+            continue
+        if not creates:
+            errors.append(f"state_claims.json {key}: row on a state that emits no create_state")
+        whole = sorted(land[key].provinces)
+        for tag in sorted(tags):
+            if tag == UNO_TAG:
+                errors.append(f"state_claims.json {key}: {UNO_TAG} cannot claim a state")
+            elif tag not in defined_tags:
+                errors.append(f"state_claims.json {key}: claimant {tag} has no (non-dynamic) "
+                              "common/country_definitions entry")
+            elif creates == [(tag, whole)]:
+                errors.append(f"state_claims.json {key}: {tag} is the sole owner of the whole state "
+                              "and cannot claim it")
+    return errors
+
+
+# ---------------------------------------------------------------------------
 # Render / parse
 # ---------------------------------------------------------------------------
 
-def render_file(entries: Entries, homelands: dict[str, list[str]] | None = None) -> str:
+def render_file(entries: Entries, homelands: dict[str, list[str]] | None = None,
+                claims: dict[str, list[str]] | None = None) -> str:
     """One history file (no BOM, LF). Header comment only when ``entries`` is empty.
     ``homelands`` adds ``add_homeland`` lines after a state's ``create_state`` blocks
-    (a blank line first, as in vanilla); output is unchanged when it is empty."""
+    (a blank line first, as in vanilla); ``claims`` adds one ``add_claim = c:TAG`` per
+    claimant, sorted, after the homelands (the blank line comes before them only when the
+    state has no homelands). Output is unchanged when both are empty."""
     if not entries:
         return HEADER
     lines = [HEADER.rstrip("\n"), "STATES = {"]
@@ -511,9 +654,15 @@ def render_file(entries: Entries, homelands: dict[str, list[str]] | None = None)
                       f"\t\t\tcountry = c:{tag}",
                       f"\t\t\towned_provinces = {{ {' '.join(provs)} }}",
                       "\t\t}"]
-        if homelands and homelands.get(key):
+        homes = homelands.get(key) if homelands else None
+        if homes:
             lines.append("")
-            lines += [f"\t\tadd_homeland = cu:{c}" for c in homelands[key]]
+            lines += [f"\t\tadd_homeland = cu:{c}" for c in homes]
+        owed = claims.get(key) if claims else None
+        if owed:
+            if not homes:
+                lines.append("")
+            lines += [f"\t\tadd_claim = c:{t}" for t in sorted(owed)]
         lines.append("\t}")
     lines.append("}")
     return "\n".join(lines) + "\n"
@@ -569,6 +718,24 @@ def parse_homelands(text: str) -> dict[str, list[str]]:
         idx = close_idx + 1
 
 
+def parse_claims(text: str) -> dict[str, list[str]]:
+    """``{state key: [claimant tag, ...]}`` (file order) of the ``add_claim`` lines in one
+    history file; states without any are absent. Comments are ignored."""
+    text = _strip_comments(text.lstrip("\ufeff"))
+    out: dict[str, list[str]] = {}
+    idx = 0
+    while True:
+        m = _HISTORY_STATE.search(text, idx)
+        if not m:
+            return out
+        open_idx = text.index("{", m.end() - 1)
+        close_idx = _match_brace(text, open_idx)
+        owed = _CLAIM.findall(text[open_idx + 1:close_idx])
+        if owed:
+            out.setdefault(m.group(1), []).extend(owed)
+        idx = close_idx + 1
+
+
 def normalize_text(text: str) -> str:
     """For byte-compare freshness checks: drop a BOM and CRLF -> LF (git's
     ``core.autocrlf`` checks generated LF files out as CRLF)."""
@@ -581,7 +748,8 @@ def normalize_text(text: str) -> str:
 
 def check(history_texts: dict[str, str], ownership_doc: dict, states_by_file: dict[str, list[State]],
           defined_tags: set[str], homelands: Homelands | None = None,
-          culture_ids: set[str] | None = None) -> tuple[list[str], list[tuple[str, str]]]:
+          culture_ids: set[str] | None = None,
+          claims: Claims | None = None) -> tuple[list[str], list[tuple[str, str]]]:
     """Validate emitted history against ``map_data``, the JSON and the defined
     tags. Returns ``(errors, held_back)``; ``held_back`` lists JSON owners whose
     tag is undefined (the caller decides whether that is an error). The expected
@@ -593,7 +761,9 @@ def check(history_texts: dict[str, str], ownership_doc: dict, states_by_file: di
     id without a culture definition an error. ``homelands`` (the config, #8604) runs
     :func:`check_homelands` and makes each land state's emitted list equal its config row
     (``[]`` included -- an owned state may have none), and refuses homelands on a state
-    without a ``create_state``."""
+    without a ``create_state``. ``claims`` (the config, #12081; ``{}`` = none) runs
+    :func:`check_claims` and makes each land state's emitted ``add_claim`` tags equal its
+    row's, sorted (a state with no row must emit none)."""
     errors: list[str] = []
     try:
         states = _check_doc(ownership_doc, states_by_file)
@@ -601,11 +771,14 @@ def check(history_texts: dict[str, str], ownership_doc: dict, states_by_file: di
         return [str(exc)], []
     if homelands is not None:
         errors += check_homelands(homelands, ownership_doc, states_by_file, culture_ids)[0]
+    if claims is not None:
+        errors += check_claims(claims, ownership_doc, states_by_file, defined_tags)
     land = {s.key: s for ss in states_by_file.values() for s in ss}
     file_of = {s.key: f for f, ss in states_by_file.items() for s in ss}
 
     emitted: dict[str, list[tuple[str | None, list[str]]]] = {}
     emitted_homes: dict[str, list[str]] = {}
+    emitted_claims: dict[str, list[str]] = {}
     for fname in sorted(history_texts):
         if fname not in states_by_file:
             errors.append(f"history/states/{fname}: no map_data/state_regions/{fname} counterpart")
@@ -628,6 +801,9 @@ def check(history_texts: dict[str, str], ownership_doc: dict, states_by_file: di
         for key, homes in parse_homelands(history_texts[fname]).items():
             if key in land:
                 emitted_homes.setdefault(key, homes)
+        for key, owed in parse_claims(history_texts[fname]).items():
+            if key in land:
+                emitted_claims.setdefault(key, owed)
 
     for fname in sorted(states_by_file):
         if fname not in history_texts:
@@ -669,6 +845,12 @@ def check(history_texts: dict[str, str], ownership_doc: dict, states_by_file: di
         if homelands is not None and key in homelands and creates and homes != homelands[key][1]:
             errors.append(f"s:{key}: add_homeland {homes} differs from state_homelands.json "
                           f"{homelands[key][1]} -- regenerate")
+        if claims is not None:
+            want = sorted(claims[key][1]) if key in claims else []
+            have = emitted_claims.get(key, [])
+            if have != want:
+                errors.append(f"s:{key}: add_claim {have} differs from state_claims.json "
+                              f"{want} -- regenerate")
         got = sorted((t or "", sorted(p)) for t, p in creates)
         if got != sorted(expected):
             if not expected and creates:

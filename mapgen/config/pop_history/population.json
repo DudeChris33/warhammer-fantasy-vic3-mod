@@ -100,12 +100,6 @@
    "source": "inferred: tech tier 7 (mapgen/config/country_history)",
    "why": "Tier 7: nomads and mobs; no schooling."
   },
-  "BOL": {
-   "wealth": "low",
-   "literacy": "low",
-   "source": "inferred: tech tier 5 (mapgen/config/country_history)",
-   "why": "Tier 5: agrarian realm; most pops are poor and unlettered."
-  },
   "BOR": {
    "wealth": "low",
    "literacy": "low",
@@ -185,12 +179,6 @@
    "why": "Tier 7: nomads and mobs; no schooling."
   },
   "DLO": {
-   "wealth": "low",
-   "literacy": "very_low",
-   "source": "inferred: tech tier 7 (mapgen/config/country_history)",
-   "why": "Tier 7: nomads and mobs; no schooling."
-  },
-  "DOL": {
    "wealth": "low",
    "literacy": "very_low",
    "source": "inferred: tech tier 7 (mapgen/config/country_history)",
@@ -382,7 +370,7 @@
    "source": "inferred: tech tier 3 (mapgen/config/country_history)",
    "why": "Norse Dwarf hold"
   },
-  "KSV": {
+  "KIS": {
    "wealth": "low",
    "literacy": "low",
    "source": "inferred: tech tier 5 (mapgen/config/country_history)",
@@ -646,12 +634,6 @@
    "source": "inferred: tech tier 7 (mapgen/config/country_history)",
    "why": "Tier 7: nomads and mobs; no schooling."
   },
-  "ROP": {
-   "wealth": "low",
-   "literacy": "very_low",
-   "source": "inferred: tech tier 7 (mapgen/config/country_history)",
-   "why": "Tier 7: nomads and mobs; no schooling."
-  },
   "SAA": {
    "wealth": "low",
    "literacy": "very_low",
@@ -772,12 +754,6 @@
    "source": "inferred: tech tier 6 (mapgen/config/country_history)",
    "why": "Asrai lore is oral and kin-bound; tier 6 economy"
   },
-  "TRO": {
-   "wealth": "low",
-   "literacy": "very_low",
-   "source": "inferred: tech tier 6 (mapgen/config/country_history)",
-   "why": "Tier 6: tribal floor."
-  },
   "UNG": {
    "wealth": "low",
    "literacy": "very_low",
@@ -827,12 +803,6 @@
    "why": "Tier 4: learned but pre-industrial."
   },
   "VMP": {
-   "wealth": "low",
-   "literacy": "low",
-   "source": "inferred: tech tier 5 (mapgen/config/country_history)",
-   "why": "Tier 5: agrarian realm; most pops are poor and unlettered."
-  },
-  "VOL": {
    "wealth": "low",
    "literacy": "low",
    "source": "inferred: tech tier 5 (mapgen/config/country_history)",
