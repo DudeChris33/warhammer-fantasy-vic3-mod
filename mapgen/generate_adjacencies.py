@@ -94,6 +94,16 @@ def _state_names() -> dict[adj.Color, str]:
     return out
 
 
+def _raw_pins(raw: list[dict]) -> list[SimpleNamespace]:
+    """The a_color/b_color endpoint pins of raw worksheet rows, for the lenient modes
+    (--review, --sync) that do not load the worksheet through the schema."""
+    def colour(tok):
+        return None if not tok else (int(tok[1:3], 16), int(tok[3:5], 16), int(tok[5:7], 16))
+    return [SimpleNamespace(a=tuple(r["a"]), b=tuple(r["b"]), a_color=colour(r.get("a_color")),
+                            b_color=colour(r.get("b_color")))
+            for r in raw if r.get("a_color") or r.get("b_color")]
+
+
 def derive(*, need_worksheet: bool, load_rows: bool = True, pins=None):
     """Shared pipeline: (crossings, skipped, lines, rows, code_map) or a SystemExit."""
     # Every mode goes through here and reads full.ora#adjacencies: refuse an
@@ -295,12 +305,14 @@ def review() -> int:
     from types import SimpleNamespace
 
     # Read the worksheet leniently (raw JSON, like --sync) so an invalid or blank row
-    # never blocks the review; invalid types are reported below.
-    crossings, skipped, lines, _, rgb, _ = derive(need_worksheet=False, load_rows=False)
-    h, w = rgb.shape[:2]
-    names = _state_names()
+    # never blocks the review; invalid types are reported below. Its a_color/b_color
+    # pins apply here as in --sync and --write, so a pinned line is not drawn as a skip.
     raw = (json.loads(WORKSHEET.read_text(encoding="utf-8")).get("adjacencies", [])
            if WORKSHEET.is_file() else [])
+    crossings, skipped, lines, _, rgb, _ = derive(need_worksheet=False, load_rows=False,
+                                                  pins=_raw_pins(raw))
+    h, w = rgb.shape[:2]
+    names = _state_names()
     synced, _stale, errors, _stats = adj.sync_worksheet(crossings, raw, w)
     if errors:
         synced = [{"type": "", "comment": ""}] * len(crossings)
@@ -348,12 +360,8 @@ def sync() -> int:
     raw = data.get("adjacencies", [])
     # A row that pins an ambiguous endpoint (a_color/b_color) must still pin it here,
     # or its line stays unresolved and the row is parked as stale on every sync.
-    def _pin_colour(tok):
-        return None if not tok else (int(tok[1:3], 16), int(tok[3:5], 16), int(tok[5:7], 16))
-    pins = [SimpleNamespace(a=tuple(r["a"]), b=tuple(r["b"]), a_color=_pin_colour(r.get("a_color")),
-                            b_color=_pin_colour(r.get("b_color")))
-            for r in raw if r.get("a_color") or r.get("b_color")]
-    crossings, skipped, _, _, rgb, _ = derive(need_worksheet=False, load_rows=False, pins=pins)
+    crossings, skipped, _, _, rgb, _ = derive(need_worksheet=False, load_rows=False,
+                                              pins=_raw_pins(raw))
     h, w = rgb.shape[:2]
     rows, stale, errors, stats = adj.sync_worksheet(crossings, raw, w)
     if errors:

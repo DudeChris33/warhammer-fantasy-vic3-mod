@@ -145,6 +145,107 @@ def fill_nearest(labels: np.ndarray, within: np.ndarray, wrap_x: bool = True,
     return _unpad_x(out, pad) if wrap_x else out
 
 
+def grow_majority(labels: np.ndarray, within: np.ndarray) -> tuple[np.ndarray, int]:
+    """Grow labels into the unlabelled ``within`` pixels by 4-neighbour majority (#5684).
+
+    Every ``within`` pixel still at 0 that has at least one labelled (``> 0``)
+    orthogonal neighbour takes the label most of those neighbours hold, ties to the
+    lowest label. Rounds are simultaneous (each round reads only the previous
+    round's labels), so the result does not depend on scan order, and repeat until
+    no pixel changes. A pixel with no labelled neighbour waits for a later round; a
+    ``within`` pixel no labelled pixel can reach stays 0 (the caller fills it).
+
+    Not wrap-aware: it is meant for a region's own bounding box, where every
+    labelled pixel belongs to the one region. Pure numpy, no RNG.
+
+    Returns ``(grown, rounds)``: the grown label array (same dtype as ``labels``)
+    and the number of rounds that assigned at least one pixel.
+    """
+    lab = np.pad(labels, 1)
+    w2 = lab.shape[1]
+    flat = lab.ravel()
+    pend = np.flatnonzero(np.pad(within, 1).ravel() & (flat == 0))
+    offs = np.array([-1, 1, -w2, w2], dtype=np.int64)
+    rounds = 0
+    while pend.size:
+        nb = flat[pend[:, None] + offs]          # (n, 4) neighbour labels, read before any write
+        ok = nb > 0
+        best_c = np.zeros(pend.size, dtype=np.int8)
+        best_l = np.zeros(pend.size, dtype=nb.dtype)
+        for i in range(4):
+            c = (ok & (nb == nb[:, i:i + 1])).sum(axis=1).astype(np.int8)
+            t = ok[:, i] & ((c > best_c) | ((c == best_c) & (nb[:, i] < best_l)))
+            best_c[t] = c[t]
+            best_l[t] = nb[t, i]
+        take = best_c > 0
+        if not take.any():
+            break
+        flat[pend[take]] = best_l[take]
+        pend = pend[~take]
+        rounds += 1
+    return lab[1:-1, 1:-1], rounds
+
+
+def claim_rings(labels: np.ndarray, within: np.ndarray, targets: dict[int, int],
+                max_rounds: int, steal: np.ndarray | None = None) -> tuple[np.ndarray, int]:
+    """Let the ``targets`` labels claim unlabelled ``within`` pixels first, ring by ring (#5684).
+
+    ``targets`` maps a label to the area (px, counted over the whole array) it should
+    reach. Each round, every ``within`` pixel still at 0 with an orthogonal neighbour
+    holding a still-active target label takes the active label most of its
+    neighbours hold, ties to the lowest label; other labels' neighbours are not
+    counted. Rounds are simultaneous, as in :func:`grow_majority`. After each round
+    a label at or over its target stops claiming. At most ``max_rounds`` rounds, so
+    a label claims only pixels within ``max_rounds`` 4-steps of where it started.
+    ``steal`` (optional boolean mask) marks labelled pixels of non-target labels that
+    may be claimed the same way, as if unlabelled; the label losing one shrinks.
+
+    Not wrap-aware; pure numpy, no RNG. Returns ``(claimed, n_px)``: the label array
+    (same dtype as ``labels``) and the number of pixels claimed.
+    """
+    lab = np.pad(labels, 1)
+    w2 = lab.shape[1]
+    flat = lab.ravel()
+    top = int(flat.max()) if flat.size else 0
+    area = np.bincount(flat, minlength=top + 1)
+    area[0] = 0
+    goal = np.zeros(top + 1, dtype=np.int64)
+    for lbl, t in targets.items():
+        if 0 < int(lbl) <= top:
+            goal[int(lbl)] = int(t)
+    active = goal > area
+    active[0] = False
+    free = np.pad(within, 1).ravel() & (flat == 0)
+    if steal is not None:
+        free |= np.pad(steal, 1).ravel() & (flat > 0) & (goal[flat] == 0)
+    pend = np.flatnonzero(free)
+    offs = np.array([-1, 1, -w2, w2], dtype=np.int64)
+    n_px = 0
+    for _ in range(max_rounds):
+        if not pend.size or not active.any():
+            break
+        nb = flat[pend[:, None] + offs]          # (n, 4) neighbour labels, read before any write
+        ok = active[nb]
+        best_c = np.zeros(pend.size, dtype=np.int8)
+        best_l = np.zeros(pend.size, dtype=nb.dtype)
+        for i in range(4):
+            c = (ok & (nb == nb[:, i:i + 1])).sum(axis=1).astype(np.int8)
+            t = ok[:, i] & ((c > best_c) | ((c == best_c) & (nb[:, i] < best_l)))
+            best_c[t] = c[t]
+            best_l[t] = nb[t, i]
+        take = best_c > 0
+        if not take.any():
+            break
+        area -= np.bincount(flat[pend[take]], minlength=top + 1)
+        area[0] = 0
+        flat[pend[take]] = best_l[take]
+        n_px += int(take.sum())
+        area += np.bincount(best_l[take], minlength=top + 1)
+        active &= goal > area
+        pend = pend[~take]
+    return lab[1:-1, 1:-1], n_px
+
+
 # ---------------------------------------------------------------------------
 # Source cell layers
 # ---------------------------------------------------------------------------

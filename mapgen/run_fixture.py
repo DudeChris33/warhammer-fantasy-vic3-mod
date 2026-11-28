@@ -2054,6 +2054,238 @@ def _selfcheck_seeded_cut() -> None:
     assert not iaw.any(), "seam-wrapping provinces are contiguous under wrap, never archipelago"
 
 
+def _selfcheck_deferred_band() -> None:
+    """Line band given to provinces last (#5684), synthetic arrays, no golden.
+
+    Pins: ``cells.grow_majority`` (ties to the lowest label, a one-neighbour front,
+    stops when stable, unreachable pixels left 0); ``cells.claim_rings`` (target labels
+    only, ties to the lowest, stops at its target and after ``max_rounds``, ``steal``
+    takes other labels' pixels but never a target's); a hub on a band-only tip keeps a
+    ``min_area`` province while the band elsewhere is grown as without the claim;
+    ``_unthin_claims`` gives a thin claimed strip back; ``_subdivide_cell(defer=)`` removes
+    the thin strip today's cut leaves in a band, tiles the region with one 4-connected
+    piece per province, keeps a band anchor's own (protected) province, merges a
+    sub-floor core offcut after growth, falls back on an all-band or band-free cell,
+    agrees between a row-cropped and a full frame and across the x seam, and is
+    deterministic; ``subdivide_ex(line_band=)`` labels every band pixel and leaves water
+    0 on all three cut paths, and ``line_band=None`` / ``defer=None`` are byte-identical.
+    """
+    from scipy import ndimage
+    from worldgen import land_provinces as lp
+    from worldgen import cells as C
+
+    # (10) grow_majority alone.
+    g = np.array([[1, 0, 2],
+                  [0, 0, 0],
+                  [0, 0, 0]], dtype=np.int32)
+    within = np.ones(g.shape, dtype=bool)
+    grown, rounds = C.grow_majority(g, within)
+    assert grown[0, 1] == 1, "a 1-1 tie goes to the lowest label"
+    assert grown[1, 0] == 1 and grown[1, 2] == 2, "a one-neighbour front pixel takes that neighbour"
+    assert (grown > 0).all() and rounds >= 2, "growth repeats ring by ring until every pixel is reached"
+    assert C.grow_majority(grown, within)[1] == 0, "a fully labelled array is stable at once"
+    g2 = np.array([[3, 0, 0, 0, 5]], dtype=np.int32)
+    w2 = np.array([[False, True, False, True, True]])
+    gr2, _ = C.grow_majority(g2, w2)
+    assert gr2.tolist() == [[3, 3, 0, 5, 5]], "only `within` pixels grow; others keep their value"
+    iso = np.zeros((3, 5), dtype=np.int32)
+    iso[1, 0] = 4
+    wi = np.zeros(iso.shape, dtype=bool)
+    wi[1, 0:2] = True
+    wi[1, 3:5] = True                  # cut off from every label by a non-`within` gap
+    gi, _ = C.grow_majority(iso, wi)
+    assert gi[1, 1] == 4 and gi[1, 3] == 0 and gi[1, 4] == 0, "an unreachable pixel stays 0"
+
+    def thin(lab, area, mask):
+        """Province pixels no 3x3 window of their province covers, on 3x3-thick land."""
+        thick = ndimage.binary_opening(mask, structure=np.ones((3, 3), dtype=bool))
+        t = np.zeros(lab.shape, dtype=bool)
+        for v in np.unique(lab[lab > 0]).tolist():
+            m = lab == v
+            t |= m & ~ndimage.binary_opening(m, structure=np.ones((3, 3), dtype=bool))
+        return int((t & area & thick).sum())
+
+    def one_piece_each(lab, wrap):
+        comp = C.components(lab, wrap)
+        for v in np.unique(lab[lab > 0]).tolist():
+            assert len(np.unique(comp[lab == v])) == 1, f"province {v} is in more than one piece"
+
+    # (1) A region with a notch drawn into it: the line band runs round the notch.
+    H, W = 40, 60
+    yy, xx = np.mgrid[0:H, 0:W]
+    mask = (yy > 2) & (yy < 37) & (xx > 2) & (xx < 57) & ~((xx > 25) & (xx < 32) & (yy < 25))
+    line = ((xx == 25) | (xx == 32)) & (yy < 25) | ((yy == 25) & (xx > 25) & (xx < 32))
+    band = ndimage.binary_dilation(line, iterations=2) & mask
+    today = lp._subdivide_cell(mask, 6, 20, False)
+    st = lp._new_defer_stats()
+    dfr = lp._subdivide_cell(mask, 6, 20, False, defer=band, stats=st)
+    assert thin(today, band, mask) >= 10, "the notch case must reproduce today's thin band strip"
+    # The strip is gone; one stair-corner pixel where two provinces meet the notch
+    # corner diagonally is all the 3x3 test still flags.
+    assert thin(dfr, band, mask) <= 1, "with the band deferred no province runs <= 2 px wide in it"
+    assert st["core_cut"] == 1 and st["grown_px"] > 0 and st["unreached_px"] == 0, st
+    # (2) every region pixel labelled, nothing outside it; (3) one 4-connected piece each.
+    assert ((dfr > 0) == mask).all(), "the deferred cut must tile the region exactly"
+    one_piece_each(dfr, False)
+    # (9) determinism.
+    assert np.array_equal(dfr, lp._subdivide_cell(mask, 6, 20, False, defer=band)), \
+        "two deferred cuts must be byte-identical"
+    # (8) defer=None is byte-identical to the call without it.
+    assert np.array_equal(today, lp._subdivide_cell(mask, 6, 20, False, defer=None))
+
+    # (4) A hub anchor on the band keeps its own province, protected below the floor.
+    anc = (27, 25)                                   # x, y: on the band under the notch
+    assert band[anc[1], anc[0]]
+    big = lp._subdivide_cell(mask, 4, 10_000, False, anchors=[anc, (50, 30)], defer=band)
+    pa = int(big[anc[1], anc[0]])
+    assert pa > 0 and int(big.max()) == 2 and pa != int(big[30, 50]), \
+        "both anchor provinces survive a floor above the region's area; every other piece merges"
+    box = np.zeros(mask.shape, dtype=bool)
+    box[anc[1] - 3:anc[1] + 4, anc[0] - 3:anc[0] + 4] = True
+    assert (big[box & mask] == pa).all(), "the 7x7 box about a band anchor is cut with the anchor"
+    two = lp._subdivide_cell(mask, 6, 1, False, anchors=[anc, (50, 30)], defer=band)
+    assert int(two[anc[1], anc[0]]) != int(two[30, 50]), "two anchors keep two provinces"
+
+    # (11) claim_rings alone: only target labels claim, ties to the lowest, a label
+    # stops once at its target, and no more than max_rounds rings are claimed.
+    cr = np.zeros((1, 9), dtype=np.int32)
+    cr[0, 0], cr[0, 4], cr[0, 8] = 2, 1, 3
+    cw = np.ones(cr.shape, dtype=bool)
+    got, n = C.claim_rings(cr, cw, {1: 4, 2: 2}, 3)
+    assert got.tolist() == [[2, 2, 1, 1, 1, 1, 1, 0, 3]] and n == 5, \
+        f"label 1 grows both ways to its target, 2 stops at 2 px, 3 never claims ({got.tolist()})"
+    got2, _ = C.claim_rings(cr, cw, {1: 100}, 2)
+    assert got2.tolist() == [[2, 0, 1, 1, 1, 1, 1, 0, 3]], "at most max_rounds rings are claimed"
+    tie = np.array([[1, 0, 2]], dtype=np.int32)
+    assert C.claim_rings(tie, np.ones(tie.shape, bool), {1: 9, 2: 9}, 1)[0].tolist() == [[1, 1, 2]], \
+        "a pixel two active labels reach at once goes to the lowest"
+    assert np.array_equal(C.claim_rings(cr, cw, {}, 5)[0], cr), "no targets claims nothing"
+    st_in = np.array([[1, 4, 4, 4, 2, 0]], dtype=np.int32)
+    st_ok = np.ones(st_in.shape, dtype=bool)          # every pixel offered, targets too
+    got3, n3 = C.claim_rings(st_in, st_ok, {1: 3, 2: 9}, 9, steal=st_ok)
+    assert got3.tolist() == [[1, 1, 1, 2, 2, 2]] and n3 == 4, \
+        f"`steal` pixels of other labels are claimed like free ones; a target is never stolen ({got3.tolist()})"
+
+    # (12) A hub anchor on a band-only tip (#5684 follow-up, Naglvik / Quay of Phaa):
+    # with no claim the neighbouring core grows over the tip and the hub keeps little
+    # more than its anchor box; claiming first keeps it a province of min_area, and the
+    # band away from the tip still goes by majority exactly as without the claim.
+    tmask = np.zeros((H, 80), dtype=bool)
+    tmask[5:36, 10:51] = True                        # the region's body
+    tpen = np.zeros_like(tmask)
+    tpen[19:23, 51:67] = True                        # a 4 px tip, all of it band
+    tmask |= tpen
+    tband = tpen.copy()
+    tband[5:36, 28:33] = True                        # a line band across the body
+    tanc = (66, 20)
+    saved = lp.DEFER_ANCHOR_CLAIM_ROUNDS
+    try:
+        lp.DEFER_ANCHOR_CLAIM_ROUNDS = 0
+        noclaim = lp._subdivide_cell(tmask, 3, 50, False, anchors=[tanc], defer=tband)
+    finally:
+        lp.DEFER_ANCHOR_CLAIM_ROUNDS = saved
+    claim = lp._subdivide_cell(tmask, 3, 50, False, anchors=[tanc], defer=tband)
+    a_no = int((noclaim == noclaim[tanc[1], tanc[0]]).sum())
+    a_cl = int((claim == claim[tanc[1], tanc[0]]).sum())
+    assert a_no < 45, f"the band-only tip case must reproduce the shrunk hub ({a_no} px)"
+    assert a_cl >= 50, f"a hub on a band-only tip keeps a province of min_area ({a_cl} px)"
+    off_tip = tmask & ~tpen
+    assert np.array_equal(claim[off_tip], noclaim[off_tip]), \
+        "away from the hub's tip the band still follows the majority, unchanged by the claim"
+    assert ((claim > 0) == tmask).all()
+    one_piece_each(claim, False)
+    assert thin(claim, tband, tmask) <= thin(noclaim, tband, tmask), "the claim adds no thin tail"
+
+    # (13) _unthin_claims: a 1 px claimed strip along a neighbour, on thick land, goes
+    # to that neighbour; the hub's thick claim and an unclaimed thin pixel stay.
+    ul = np.ones((10, 12), dtype=bool)
+    uf = np.full(ul.shape, 2, dtype=np.int32)
+    uf[0:5, 0:5] = 1                                  # the hub, thick
+    uf[5, 0:9] = 1                                    # its 1 px strip along province 2
+    uf[0, 5] = 1                                      # a thin hub pixel it did not claim
+    ucl = np.zeros(ul.shape, dtype=bool)
+    ucl[3:6, 0:9] = True                              # claimed: the strip and part of the block
+    un = lp._unthin_claims(uf, ucl, ul, [(1, 1)], 1)
+    assert (un[5, 5:9] == un[9, 9]).all() and un[5, 5] != un[1, 1], \
+        f"the thin claimed strip goes to the neighbour ({un[5].tolist()})"
+    assert (un[0:5, 0:5] == un[1, 1]).all(), "the thick part of the claim stays with the hub"
+    assert un[0, 5] == un[1, 1], "only claimed pixels are given back"
+
+    # (5) A core the band cuts in two: the sub-floor offcut merges after growth.
+    m5 = (yy > 2) & (yy < 37) & (xx > 2) & (xx < 57)
+    b5 = ndimage.binary_dilation((xx == 52), iterations=2) & m5   # leaves a 2-col core strip
+    st5 = lp._new_defer_stats()
+    c5 = lp._subdivide_cell(m5, 2, 200, False, defer=b5, stats=st5)
+    sizes = np.bincount(c5.ravel())[1:]
+    assert st5["core_cut"] == 1 and (sizes >= 200).all(), \
+        f"a sub-floor core offcut must merge after growth (sizes {sizes.tolist()})"
+    assert ((c5 > 0) == m5).all()
+    one_piece_each(c5, False)
+
+    # (6) An all-band cell and a band-free cell take today's path.
+    st6 = lp._new_defer_stats()
+    strip = (yy > 10) & (yy < 13) & (xx > 5) & (xx < 50)
+    assert np.array_equal(lp._subdivide_cell(strip, 3, 1, False, defer=strip, stats=st6),
+                          lp._subdivide_cell(strip, 3, 1, False)), "an all-band cell falls back"
+    assert np.array_equal(lp._subdivide_cell(mask, 6, 20, False, defer=np.zeros_like(mask), stats=st6),
+                          today), "a band-free cell falls back"
+    assert st6["no_core"] == 1 and st6["no_band"] == 1 and st6["core_cut"] == 0, st6
+
+    # (7) Row-cropped frame (the painted path's frame) = full frame; and across the seam.
+    rows = slice(2, 38)
+    crop = lp._subdivide_cell(mask[rows], 6, 20, True, defer=band[rows])
+    assert np.array_equal(crop, dfr[rows]), "a row-cropped frame must cut exactly as the full frame"
+    sh = 40                                           # roll the region across x = 0
+    rolled = lp._subdivide_cell(np.roll(mask, sh, axis=1), 6, 20, True,
+                                defer=np.roll(band, sh, axis=1))
+    assert np.array_equal(np.roll(rolled, -sh, axis=1), dfr), \
+        "a seam-straddling region must roll its band with it and cut the same"
+
+    # subdivide_ex end to end on all three cut paths: a connected region, a merge-fused
+    # (disconnected) region and a painted region, each with border and coast bands.
+    Hs, Ws = 48, 96
+    land = np.zeros((Hs, Ws), dtype=bool)
+    land[4:44, 4:44] = True                          # block A: west / east regions
+    land[4:20, 50:70] = True                         # block B, piece 1
+    land[26:44, 50:70] = True                        # block B, piece 2 (same label: fused)
+    land[4:44, 74:92] = True                         # block C: painted
+    drawn = np.zeros((Hs, Ws, 3), dtype=np.uint8)
+    drawn[4:44, 22] = (255, 0, 255)                  # interior border in block A
+    drawn[4, 4:44] = (255, 0, 255)                   # coast lines along the tops
+    drawn[4, 50:70] = (255, 0, 255)
+    drawn[4, 74:92] = (255, 0, 255)
+    drawn[30, 74:92] = (255, 0, 255)
+    reg = np.zeros((Hs, Ws), dtype=np.int32)
+    reg[4:44, 4:22] = 1
+    reg[4:44, 22:44] = 2
+    reg[4:20, 50:70] = 3
+    reg[26:44, 50:70] = 3
+    reg[4:44, 74:92] = 4
+    imp = np.zeros((Hs, Ws), dtype=bool)
+    imp[20:24, 74:92] = True                         # paint across block C
+    lb = lp.barrier_mask(drawn, land, 1)
+    kw = dict(wrap_x=False, min_area=20, impassable=imp, region_seeds={1: [(10, 5)]})
+    base = lp.subdivide_ex(reg, land, land, 14, **kw)
+    none = lp.subdivide_ex(reg, land, land, 14, line_band=None, **kw)
+    assert all(np.array_equal(a, b) for a, b in zip(base, none)), "line_band=None is byte-identical"
+    logged: list[str] = []
+    out = lp.subdivide_ex(reg, land, land, 14, log=logged.append, line_band=lb, **kw)
+    prov = out[0]
+    assert ((prov > 0) == land).all(), "every land pixel (band included) labelled, water 0"
+    one_piece_each(prov, False)
+    for v in range(1, int(prov.max()) + 1):
+        assert len(np.unique(reg[prov == v])) == 1, f"province {v} crosses a region border"
+    line = [s for s in logged if "deferred line band" in s]
+    assert len(line) == 1 and " 0 cell(s) cut on the core" not in line[0], line
+    n_cut = int(line[0].split("): ")[1].split(" cell")[0])
+    # 2 connected + 1 fused piece + 2 painted pieces on the core; the fused piece with
+    # no line on it takes today's path.
+    assert n_cut == 5 and "no-band 1" in line[0], \
+        f"connected, fused and painted cells must all be cut on the core ({line[0]})"
+    out2 = lp.subdivide_ex(reg, land, land, 14, line_band=lb, **kw)
+    assert all(np.array_equal(a, b) for a, b in zip(out, out2)), "two runs byte-identical"
+
+
 def _selfcheck_city_blobs() -> None:
     """City blobs kept whole in one province (board #5679), synthetic canvas."""
     import validate_map as vm
@@ -2638,6 +2870,7 @@ def _selfcheck_hub_validator() -> None:
     st = vm.ParsedState("STATE_TEST", "02_empire.txt")
     st.provinces = [A, B]
     st.hubs = {"city": A, "port": B, "farm": A, "mine": A, "wood": A}
+    st.naval_exit_id = 3001   # a port row needs a naval exit (#9786)
     states = [st]
     loc_keys = {"HUB_NAME_STATE_TEST_port"}
 
@@ -2673,6 +2906,28 @@ def _selfcheck_hub_validator() -> None:
     st.impassable = []
     stacked = vm._check_hub_anchors(bitmap, states, sea_colors, keys2, _two(stack=True))
     assert stacked == [], f"a stack_on row sharing its host's province must pass, got {stacked}"
+
+    # #9786 strict count (index has 'unplaced'): 2 passable provinces for 2 slot rows, so no stack
+    # is forced; a hub_placement.STACK_EXCEPTIONS ruling lets that one stack through.
+    from worldgen import hub_placement
+    strict_idx = dict(_two(stack=True), unplaced=[])
+    forced = vm._check_hub_anchors(bitmap, states, sea_colors, keys2, strict_idx)
+    assert any("may stack" in e for e in forced), f"an unforced stack must fail strictly, got {forced}"
+    saved = dict(hub_placement.STACK_EXCEPTIONS)
+    try:
+        hub_placement.STACK_EXCEPTIONS[("STATE_TEST", "farm")] = "fixture"
+        ws: list[str] = []
+        kept = vm._check_hub_anchors(bitmap, states, sea_colors, keys2, strict_idx, ws)
+        assert kept == [], f"an excepted stack must pass, got {kept}"
+        assert not any("STACK_EXCEPTIONS" in w for w in ws), ws
+        hub_placement.STACK_EXCEPTIONS[("STATE_TEST", "city")] = "fixture"
+        ws = []
+        vm._check_hub_anchors(bitmap, states, sea_colors, keys2, strict_idx, ws)
+        assert any("STATE_TEST no longer stacks its city" in w for w in ws), \
+            f"an exception naming no stacked row must warn, got {ws}"
+    finally:
+        hub_placement.STACK_EXCEPTIONS.clear()
+        hub_placement.STACK_EXCEPTIONS.update(saved)
 
 
 def _selfcheck_hub_loc_coverage() -> None:
@@ -2927,6 +3182,7 @@ def _selfcheck_hub_stack() -> None:
         bitmap = vm.ProvinceBitmap(png, wrap_x=False)
     st = vm.ParsedState("STATE_T", "02_empire.txt")
     st.provinces = [A, B]
+    st.naval_exit_id = 3001   # a port row needs a naval exit (#9786)
     loc = {f"HUB_NAME_STATE_T_{h}" for h in ("city", "port", "farm", "mine", "wood")}
 
     def idx(host_col, host_px, stack_col=None, stack_hub="port"):
@@ -2950,6 +3206,353 @@ def _selfcheck_hub_stack() -> None:
     assert any("no seeded host" in e for e in vm._check_hub_anchors(bitmap, [st], {SEA}, loc, orphan)), \
         "a stack entry with no host in the index must fail"
     print("hub stacking (#3666): worksheet binding, seeds, index, validator checks passed.")
+
+
+def _selfcheck_hub_equal_join() -> None:
+    """Board #11763: a ``state_merges`` group is one state for hub slots. Every member's
+    rows compete per (final state, kind) by the fixed rank (seeded > stacked, city on a
+    canon dot, cited > invented, larger member, native, authored order); losers are
+    listed with a reason, stacked winners whose host lost are promoted (port hosts),
+    a promotion under min-sep is reported, the index keeps worksheet = hubs + unplaced,
+    and the pre/post-cut merge groups must agree."""
+    import generate_provinces as gp
+    import validate_map as vm
+    from pathlib import Path
+    from worldgen import schema
+
+    def row(hub, name, anchor, stack_on="", state="S", source="invented"):
+        return schema.HubRow(state=state, hub=hub, name=name, anchor=anchor,
+                             source=source, note="", stack_on=stack_on)
+
+    # Regions 1 (x<40, 2400 px), 2 (40..59, 1200 px), 3 (x>=60); state_merges joins 1+2.
+    reg = np.zeros((60, 90), dtype=np.int32)
+    reg[:, :40] = 1
+    reg[:, 40:60] = 2
+    reg[:, 60:] = 3
+    final_of = np.array([0, 1, 1, 2], dtype=np.int32)
+    area = np.bincount(reg.ravel(), minlength=4)
+
+    def plan(rows, **kw):
+        unplaced, promoted = [], {}
+        seeds, placed = gp.plan_hub_seeds(rows, reg, set(), unplaced=unplaced, final_of=final_of,
+                                          member_area=area, promoted=promoted, **kw)
+        assert len(placed) + len(unplaced) == len(rows), \
+            f"every row is placed or unplaced: {len(rows)} rows, {len(placed)} + {len(unplaced)}"
+        assert all(u.reason in gp.UNPLACED_REASONS and u.held_by is not None for u in unplaced)
+        return seeds, {r.name: r for r, _rid, _p in placed}, {u.row.name: u for u in unplaced}, promoted
+
+    # a member's city fills a free slot of the merged state (the old filter dropped it)
+    seeds, placed, lost, _ = plan([row("port", "BigPort", (5, 5)), row("city", "SmallCity", (45, 5))])
+    assert set(placed) == {"BigPort", "SmallCity"} and not lost, (placed, lost)
+    assert seeds == {1: [(5, 5)], 2: [(45, 5)]}, seeds
+
+    def winner(rows, **kw):
+        _s, placed, lost, _p = plan(rows, **kw)
+        assert len(placed) == 1 and len(lost) == 1, (placed, lost)
+        (w,), (u,) = placed, lost.values()
+        assert u.reason == "slot_held" and u.held_by.name == w and u.final == 1, u
+        return w
+
+    big, small = (5, 5), (45, 5)
+    # dot beats size; canon beats invented; size beats native; native beats order; order last
+    assert winner([row("city", "Big", big), row("city", "Dot", small)], city_dots=[(46, 6)]) == "Dot"
+    assert winner([row("city", "Big", big), row("city", "Dot", small)], city_dots=[(80, 50)]) == "Big"
+    assert winner([row("city", "Big", big), row("city", "Cited", small, source="canon: x")]) == "Cited"
+    assert winner([row("farm", "Big", big), row("farm", "Dot", small)], city_dots=[(46, 6)]) == "Big", \
+        "the dot rank applies to cities only"
+    assert winner([row("city", "Big", big, state="X"), row("city", "Native", small, state="N2")],
+                  region_names={2: {"N2"}}) == "Big"
+    assert winner([row("city", "Other", (5, 5), state="X"), row("city", "Native", (5, 40), state="N1")],
+                  region_names={1: {"N1"}}) == "Native"
+    assert winner([row("city", "First", (5, 5)), row("city", "Second", (5, 40))]) == "First"
+    # seeded beats stacked of the same kind, even from the smaller member
+    _s, placed, lost, _p = plan([row("city", "C1", big), row("farm", "StackFarm", big, stack_on="city"),
+                                 row("farm", "SeededFarm", (45, 40))])
+    assert "SeededFarm" in placed and lost["StackFarm"].held_by.name == "SeededFarm", (placed, lost)
+    # host lost, two stacked winners: the port is promoted to a seed, the farm re-hosts on it
+    rows = [row("city", "BigCity", big, source="canon: x"), row("city", "LostCity", small),
+            row("farm", "F", small, stack_on="city"), row("port", "P", small, stack_on="city")]
+    seeds, placed, lost, promoted = plan(rows)
+    assert set(lost) == {"LostCity"} and lost["LostCity"].held_by.name == "BigCity", lost
+    assert placed["P"].stack_on == "" and placed["F"].stack_on == "port", placed
+    assert promoted == {(small, "port"): "city"}, promoted
+    assert seeds == {1: [big], 2: [small]}, seeds
+    land_lab = np.where(reg > 0, reg, 0)
+    reg_of = np.array([0, 1, 1, 2], dtype=np.int32)
+    palette = np.array([[0, 0, 0], [10, 20, 30], [40, 50, 60], [70, 80, 90]], dtype=np.uint8)
+    _s, hub_rows = gp.plan_hub_seeds(rows, reg, set(), final_of=final_of, member_area=area)
+    ents = {e["name"]: e for e in gp.hub_index_entries(hub_rows, land_lab, reg_of, palette, promoted)}
+    assert ents["P"].get("promoted") == "city" and "stack_on" not in ents["P"], ents["P"]
+    assert ents["F"]["stack_on"] == "port" and "promoted" not in ents["F"], ents["F"]
+    # a promotion under min-sep is reported, and its co-stacked winner loses its host
+    seeds, placed, lost, promoted = plan(rows + [row("mine", "Mine2", (45, 15))])
+    assert lost["P"].reason == "min_sep" and lost["P"].held_by.name == "Mine2", lost
+    assert lost["F"].reason == "host_lost" and lost["F"].held_by.name == "P", lost
+    assert not promoted and seeds == {1: [big], 2: [(45, 15)]}, (promoted, seeds)
+    # authored seeded winners under min-sep still raise
+    try:
+        plan([row("city", "A", (45, 5)), row("farm", "B", (45, 10))])
+        raise AssertionError("two seeded same-region winners < MIN_ANCHOR_SEP must raise")
+    except ValueError:
+        pass
+    # identity final_of, no collisions: equals the pre-#11763 call
+    base = [row("city", "Host", (5, 5)), row("farm", "Far", (5, 30)), row("city", "East", (70, 5)),
+            row("mine", "Pit", (5, 30), stack_on="farm")]
+    old = gp.plan_hub_seeds(base, reg, set())
+    new = gp.plan_hub_seeds(base, reg, set(), final_of=np.arange(4), member_area=area,
+                            city_dots=[(70, 6)], unplaced=[], promoted={})
+    assert old == new, (old, new)
+    # the index lists the losers in (final region, hub, authored order) with the deciding row
+    u_list: list = []
+    gp.plan_hub_seeds([row("wood", "W1", (5, 50)), row("city", "Big", big, source="canon: x"),
+                       row("city", "Small", small), row("wood", "W2", (45, 50)),
+                       row("city", "East", (70, 5)), row("city", "East2", (70, 40))],
+                      reg, set(), final_of=final_of, member_area=area, unplaced=u_list)
+    ue = gp.unplaced_index_entries(u_list)
+    assert [(e["name"], e["region"], e["member_region"]) for e in ue] == \
+        [("Small", 1, 2), ("W2", 1, 2), ("East2", 2, 3)], ue
+    assert ue[0]["reason"] == "slot_held" and ue[0]["held_by"]["name"] == "Big", ue[0]
+    assert json.dumps(ue) == json.dumps(gp.unplaced_index_entries(u_list)), "byte-identical"
+
+    # merge groups before/after the cut, and the guard
+    reg2 = reg.copy()
+    reg2[:, 70:] = 0                                  # water at the east edge
+    pairs, remap, groups, missed = gp.merge_groups(reg2, [((5, 5), (45, 5))], 3)
+    assert pairs == [(1, 2)] and groups == [[1, 2]] and list(remap) == [0, 1, 1, 2] and not missed
+    _p, _r, _g, missed = gp.merge_groups(reg2, [((5, 5), (89, 5))], 3)
+    assert missed == [((5, 5), (89, 5))], missed
+    gp.check_merge_groups_agree([[2, 1]], [[1, 2]])
+    gp.check_merge_groups_agree([], [])
+    try:
+        gp.check_merge_groups_agree([[1, 2]], [[1, 3]])
+        raise AssertionError("different pre/post-cut merge groups must stop the run")
+    except ValueError as e:
+        assert "different region after the cut" in str(e), e
+
+    # validator: worksheet rows = hubs + unplaced (#11763)
+    ws_rows = [{"state": "S", "hub": "city", "name": "A", "anchor": [1, 1], "source": "invented"},
+               {"state": "S", "hub": "city", "name": "B", "anchor": [2, 2], "source": "invented"}]
+
+    def h(name, xy, **extra):
+        return dict({"hub": "city", "name": name, "anchor": list(xy)}, **extra)
+
+    with tempfile.TemporaryDirectory() as td:
+        wp = Path(td) / "hub_worksheet.json"
+        wp.write_text(json.dumps({"hubs": ws_rows}), encoding="utf-8")
+        ok = {"hubs": [h("A", (1, 1))], "unplaced": [h("B", (2, 2), reason="slot_held")]}
+        assert vm._check_hub_accounting(wp, ok) == ([], []), vm._check_hub_accounting(wp, ok)
+        miss = {"hubs": [h("A", (1, 1))], "unplaced": []}
+        errs, _w = vm._check_hub_accounting(wp, miss)
+        assert len(errs) == 1 and "in neither" in errs[0], errs
+        both = {"hubs": [h("A", (1, 1)), h("B", (2, 2))], "unplaced": [h("B", (2, 2), reason="slot_held")]}
+        errs, _w = vm._check_hub_accounting(wp, both)
+        assert len(errs) == 1 and "both placed and unplaced" in errs[0], errs
+        extra = {"hubs": [h("A", (1, 1)), h("Z", (9, 9))], "unplaced": [h("B", (2, 2), reason="slot_held")]}
+        errs, _w = vm._check_hub_accounting(wp, extra)
+        assert len(errs) == 1 and "is no hub_worksheet.json row" in errs[0], errs
+        noreason = {"hubs": [h("A", (1, 1))], "unplaced": [h("B", (2, 2))]}
+        errs, _w = vm._check_hub_accounting(wp, noreason)
+        assert len(errs) == 1 and "no reason" in errs[0], errs
+        errs, warns = vm._check_hub_accounting(wp, {"hubs": [h("A", (1, 1))]})
+        assert errs == [] and len(warns) == 1 and "predates #11763" in warns[0], (errs, warns)
+        assert vm._check_hub_accounting(None, ok) == ([], []), "the fixture path skips"
+    print("hub equal join (#11763): slot rank, promotion (port host, min-sep report), unplaced "
+          "list + order, identity call, pre/post-cut merge guard, validator accounting checks passed.")
+
+
+def _selfcheck_hub_unstack() -> None:
+    """Board #9786: a stack only where the count forces it. The validator rejects an
+    unjustified stack (an error once the index has #11763's ``unplaced``, a warning before)
+    and a port row in a state with no naval exit; ``worldgen.hub_placement`` releases in the
+    order farm, mine, wood, port and places each kind on its rule inside a clean province,
+    with the separation, margin, dot fallback and tie rules; ``propose_hub_anchors.apply_proposal``
+    edits only the targeted worksheet lines."""
+    import generate_provinces as gp
+    import propose_hub_anchors as pha
+    import validate_map as vm
+    from pathlib import Path
+    from worldgen import hub_placement as hp
+
+    assert hp.MIN_SEP == gp.MIN_ANCHOR_SEP, "placement separation must match the cut's"
+    # --- release planning and the allowed-stack count
+    assert hp.plan_releases(3, 5, 2, ["port", "wood", "farm"]) == (["farm"], ["wood", "port"])
+    assert hp.plan_releases(6, 5, 3, ["port", "mine"]) == (["mine", "port"], [])
+    assert hp.plan_releases(2, 4, 2, ["wood"]) == ([], ["wood"])
+    assert hp.allowed_stacks(3, 5) == 2 and hp.allowed_stacks(5, 4) == 0
+
+    # --- validator: unjustified stack, landlocked port
+    A, B, C, SEA = (10, 20, 30), (40, 50, 60), (70, 80, 90), (0, 0, 200)
+    rgb = np.zeros((10, 12, 3), dtype=np.uint8)
+    rgb[:, 0:4], rgb[:, 4:7], rgb[:, 7:10], rgb[:, 10:12] = A, B, C, SEA
+    with tempfile.TemporaryDirectory() as td:
+        png = Path(td) / "p.png"
+        write_rgb_png(png, rgb)
+        bitmap = vm.ProvinceBitmap(png, wrap_x=False)
+    st = vm.ParsedState("STATE_X", "02_empire.txt")
+    st.provinces = [A, B, C]
+    st.hubs = {"city": A, "farm": A, "port": C, "mine": B, "wood": B}
+    st.naval_exit_id = 3001
+    loc = {f"HUB_NAME_STATE_X_{h}" for h in ("city", "port", "farm", "mine", "wood")}
+
+    def ent(hub, col, px, stack_on=""):
+        e = {"name": hub.title(), "hub": hub, "anchor": list(px), "resolved": list(px),
+             "province_color": list(col), "province_label": 1}
+        if stack_on:
+            e["stack_on"] = stack_on
+        return e
+
+    stacked = [ent("city", A, (1, 5)), ent("farm", A, (1, 5), "city")]
+    errs = vm._check_hub_anchors(bitmap, [st], {SEA}, loc, {"hubs": stacked, "unplaced": []})
+    assert any("unstack" in e and "STATE_X" in e for e in errs), \
+        f"a stack in a state with 3 passable provinces for 2 slot rows must fail, got {errs}"
+    warns: list = []
+    old = vm._check_hub_anchors(bitmap, [st], {SEA}, loc, {"hubs": stacked}, warns)
+    assert not any("unstack" in e for e in old) and len(warns) == 1 and "#9786" in warns[0], \
+        f"an index older than #11763 only warns, got {old} / {warns}"
+    st.impassable = [B, C]
+    ok = vm._check_hub_anchors(bitmap, [st], {SEA}, loc, {"hubs": stacked, "unplaced": []})
+    assert not any("unstack" in e for e in ok), f"1 passable province for 2 slot rows may stack, got {ok}"
+    st.impassable = []
+    dup = stacked + [ent("farm", B, (5, 5))]                  # a seeded farm holds the slot
+    st.hubs["farm"] = B
+    assert not any("unstack" in e for e in vm._check_hub_anchors(
+        bitmap, [st], {SEA}, loc, {"hubs": dup, "unplaced": []})), "a seeded duplicate holds the slot"
+    st.hubs["farm"] = A
+    port = {"hubs": [ent("port", C, (8, 5))], "unplaced": []}
+    assert not any("naval exit" in e for e in vm._check_hub_anchors(bitmap, [st], {SEA}, loc, port))
+    st.naval_exit_id = None
+    errs = vm._check_hub_anchors(bitmap, [st], {SEA}, loc, port)
+    assert any("no naval exit" in e for e in errs), f"a port row in a landlocked state must fail, got {errs}"
+
+    # --- placement on a synthetic state: provinces 1 (x<20), 2 (20..39), 3 (40..54) are the
+    # state, 4 (x>=55) another state; an anchor at (5, 5) in province 1.
+    H = W = 60
+
+    def crop(**kw) -> hp.StateCrop:
+        prov = np.ones((H, W), dtype=np.int32)
+        prov[:, 20:40], prov[:, 40:55], prov[:, 55:] = 2, 3, 4
+        state = prov < 4
+        args = dict(y0=0, xs=np.arange(W, dtype=np.int64), width=1000, prov=prov, state=state,
+                    other=~state, eligible=state.copy(), impassable=np.zeros((H, W), bool), seas=[],
+                    arable=np.zeros((H, W), np.int64), height=np.zeros((H, W), np.int64),
+                    wood=np.zeros((H, W), np.int64), anchors=[(5, 5)], anchor_provs={1}, dots=[])
+        args.update(kw)
+        return hp.StateCrop(**args)
+
+    def peak(x, y):
+        """A cone (100 at the tip, 0 from 5 px Manhattan): its box sum peaks at the tip."""
+        yy, xx = np.mgrid[0:H, 0:W]
+        return np.maximum(0, 100 - 20 * (np.abs(xx - x) + np.abs(yy - y))).astype(np.int64)
+
+    (farm,) = hp.place_state(crop(arable=peak(30, 30)), ["farm"])
+    assert (farm.x, farm.y, farm.rule, farm.province) == (30, 30, "farm", 2), farm
+    # the peak sits in the anchor's province: never taken; a flat field ties to the lowest y, then x,
+    # at >= 16 px from the anchor
+    (farm,) = hp.place_state(crop(arable=peak(10, 50)), ["farm"])
+    assert (farm.x, farm.y) == (21, 0), farm
+    # >= 3 px from another state's land: the box still reaches the edge peak
+    (farm,) = hp.place_state(crop(arable=peak(54, 30)), ["farm"])
+    assert (farm.x, farm.y) == (52, 30), farm
+    # mine: highest ground, 4 px off impassable land
+    imp = np.zeros((H, W), bool)
+    imp[:, 45:47] = True
+    ramp = np.tile(100 - np.abs(np.arange(W) - 47), (H, 1)).astype(np.int64)
+    elig = (np.arange(W)[None, :] < 55) & ~imp
+    (mine,) = hp.place_state(crop(height=ramp, impassable=imp, eligible=np.broadcast_to(elig, (H, W)).copy()),
+                             ["mine"])
+    assert mine.x == 50 and mine.rule == "mine", mine
+    # an earlier proposal is kept clear of (the farm goes first: release order)
+    two = hp.place_state(crop(arable=peak(39, 30), height=peak(41, 30)), ["mine", "farm"])
+    assert [p.kind for p in two] == ["farm", "mine"], two
+    f_, m_ = two
+    assert (f_.x, f_.y) == (39, 30) and m_.province == 3 and (m_.x - 39) ** 2 + (m_.y - 30) ** 2 >= 256, two
+    # wood: woodland art, else the pole of inaccessibility, flagged
+    (wood,) = hp.place_state(crop(wood=peak(30, 40)), ["wood"])
+    assert (wood.x, wood.y, wood.rule, wood.flags) == (30, 40, "wood", ()), wood
+    (wood,) = hp.place_state(crop(), ["wood"])
+    assert wood.rule == "wood_pole" and wood.flags == ("no_forest_art",) and wood.x is not None, wood
+    (wood,) = hp.place_state(crop(wood=peak(10, 40)), ["wood"])
+    assert wood.flags == ("forest_not_free",), wood
+    # port: on the sea with the longest shared coast, farthest from the other anchors
+    bottom = np.zeros((H, W), bool)
+    bottom[H - 1, :55] = True
+    left = np.zeros((H, W), bool)
+    left[20:40, 20] = True
+    (port,) = hp.place_state(crop(seas=[(7, 55, bottom), (9, 20, left)]), ["port"])
+    assert (port.x, port.y, port.rule) == (52, H - 1, "port"), port
+    # capacity short: every province holds an anchor or a dot -> exactly on the hub-free dot
+    (farm,) = hp.place_state(crop(anchors=[(5, 5), (30, 5)], anchor_provs={1, 2},
+                                  dots=[(47, 30, 3)], arable=peak(47, 40)), ["farm"])
+    assert (farm.x, farm.y, farm.fallback) == (47, 30, "dot") and "city dot" in farm.note, farm
+    # a slot loser (#11763) still names the dot pixel: the nearest free pixel of the dot's province,
+    # within MIN_SEP of the dot, never the named pixel itself
+    (farm,) = hp.place_state(crop(anchors=[(5, 5), (30, 5)], anchor_provs={1, 2},
+                                  dots=[(47, 30, 3)], arable=peak(47, 40),
+                                  taken=frozenset({(47, 30), (5, 5), (30, 5)})), ["farm"])
+    assert farm.fallback == "dot" and (farm.x, farm.y) != (47, 30) and farm.province == 3 \
+        and (farm.x - 47) ** 2 + (farm.y - 30) ** 2 == 1, farm
+    (farm,) = hp.place_state(crop(anchors=[(5, 5), (30, 5), (47, 5)], anchor_provs={1, 2, 3}), ["farm"])
+    assert farm.x is None and farm.fallback == "none", farm
+    # the order is retried when an earlier kind takes the only coastal free province
+    coast3 = np.zeros((H, W), bool)
+    coast3[H - 1, 40:55] = True
+    both = hp.place_state(crop(height=peak(47, 50), seas=[(7, 15, coast3)]), ["mine", "port"])
+    assert [p.kind for p in both] == ["mine", "port"] and both[1].province == 3 and both[0].province == 2, both
+    # deterministic
+    assert hp.place_state(crop(arable=peak(15, 50)), ["farm", "wood"]) == \
+        hp.place_state(crop(arable=peak(15, 50)), ["farm", "wood"])
+
+    # --- --apply on a temp worksheet: only the targeted lines change, CRLF kept
+    nl = "\r\n"
+    rows = [
+        {"state": "S", "hub": "city", "name": "Host", "anchor": [10, 10], "source": "invented"},
+        {"state": "S", "hub": "farm", "name": "Stäck", "anchor": [10, 10], "source": "invented",
+         "note": "Khazalid coinage; farm: highest arable; stacked, state too small for its own seed",
+         "stack_on": "city"},
+        {"state": "S", "hub": "wood", "name": "Kept", "anchor": [10, 10], "source": "invented",
+         "note": "stacked, one-seed state", "stack_on": "city"},
+        {"state": "T", "hub": "city", "name": "Other", "anchor": [50, 50], "source": "invented"}]
+    lines = ["{", ' "_comment": "test",', ' "hubs": [']
+    lines += ["  " + json.dumps(r, ensure_ascii=False) + ("," if i < len(rows) - 1 else "")
+              for i, r in enumerate(rows)]
+    lines += [" ]", "}", ""]
+    text = nl.join(lines)
+
+    def key(r):
+        return {k: r[k] for k in ("state", "hub", "name", "anchor")}
+
+    prop = {"index_mode": "unplaced",
+            "released": [{"row": key(rows[1]), "new_anchor": [30, 12],
+                          "note": "anchor: highest smoothed arable (#9786)"}],
+            "kept": [{"row": key(rows[2]), "note": pha.kept_note(1, 4)}], "no_site": []}
+    with tempfile.TemporaryDirectory() as td:
+        wp = Path(td) / "hub_worksheet.json"
+        wp.write_bytes(text.encode("utf-8"))
+        assert pha.apply_proposal(wp, prop) == {"released": 1, "kept": 1}
+        out = wp.read_bytes().decode("utf-8").split(nl)
+        src = text.split(nl)
+        changed = [i for i, (a, b) in enumerate(zip(src, out)) if a != b]
+        assert len(out) == len(src) and changed == [4, 5], changed
+        assert out[4] == ('  {"state": "S", "hub": "farm", "name": "Stäck", "anchor": [30, 12], '
+                          '"source": "invented", "note": "Khazalid coinage; anchor: highest smoothed '
+                          'arable (#9786)"},'), out[4]
+        assert out[5] == ('  {"state": "S", "hub": "wood", "name": "Kept", "anchor": [10, 10], '
+                          '"source": "invented", "note": "stacked: 1 passable province for 4 slots '
+                          '(#9786)", "stack_on": "city"},'), out[5]
+        for bad, frag in ((dict(prop, index_mode="pre-11763"), "older than #11763"),
+                          (dict(prop, released=[dict(prop["released"][0], new_anchor=[50, 50])]),
+                           "already a worksheet anchor")):
+            wp.write_bytes(text.encode("utf-8"))
+            try:
+                pha.apply_proposal(wp, bad)
+                raise AssertionError(f"--apply must refuse: {frag}")
+            except SystemExit as e:
+                assert frag in str(e), e
+            assert wp.read_bytes().decode("utf-8") == text, "a refused apply writes nothing"
+    print("hub unstack (#9786): release order + allowed stacks, validator (unjustified stack error/"
+          "warning, landlocked port), per-kind placement (clean province, separation, margin, "
+          "impassable margin, woodland pole flag, port sea, dot fallback, order retry, ties), "
+          "targeted --apply self-check passed.")
 
 
 def _selfcheck_adjacencies() -> None:
@@ -3303,6 +3906,34 @@ def _selfcheck_canal_junctions() -> None:
                 | (same_land_rgb[..., 1].astype(np.uint32) << 8) | same_land_rgb[..., 2])
     _, sk_same = adj.classify_lines(lines, same_code, kinds, touching=set(), wrap_x=False)
     assert len(sk_same) == 1 and "no leaf pairing" in sk_same[0].reason, sk_same
+
+    # a land tip on a border between two land provinces still resolves the sea
+    # pair; the land pair stays open (None, with a pin note) and the tips stay for
+    # worksheet matching. A tip between land and sea is still skipped.
+    Land3 = (10, 4, 0)
+    amb_rgb = rgb.copy()
+    # the NW tip (6, 6) now sits on the Land3/Land1 border: 4 of its 9 window
+    # pixels are Land3, 5 Land1, so neither holds DOMINANT_FRACTION
+    amb_rgb[:15, :6] = Land3
+    amb_rgb[:6, 6] = Land3
+    amb_code = ((amb_rgb[..., 0].astype(np.uint32) << 16)
+                | (amb_rgb[..., 1].astype(np.uint32) << 8) | amb_rgb[..., 2])
+    amb_kinds = dict(kinds)
+    amb_kinds[Land3] = "land"
+    tip_col, tip_cand = adj.resolve_endpoint(amb_code, (6, 6), wrap_x=False)
+    assert tip_col is None and set(tip_cand[:2]) == {Land1, Land3}, (tip_col, tip_cand)
+    ca_, sa_ = adj.classify_lines(lines, amb_code, amb_kinds, touching=set(), wrap_x=False)
+    assert not sa_ and len(ca_) == 1, sa_
+    assert {ca_[0].from_color, ca_[0].to_color} == {Sea1, Sea2}, ca_
+    assert ca_[0].land_pair is None and "pin land_a_color" in ca_[0].land_note, ca_
+    assert ca_[0].land_points is not None, "tips kept so the worksheet row still matches"
+    ct_, st_ = adj.classify_lines(lines, amb_code, amb_kinds,
+                                  touching={frozenset((Sea1, Sea2))}, wrap_x=False)
+    assert len(ct_) == 1 and not st_, "an open-land junction keeps the touching exemption"
+    sea_amb = dict(amb_kinds)
+    sea_amb[Land3] = "sea"
+    _, ss_ = adj.classify_lines(lines, amb_code, sea_amb, touching=set(), wrap_x=False)
+    assert len(ss_) == 1 and "ambiguous endpoint" in ss_[0].reason, ss_
 
     # a lake leaf can never join a valid pair (kind must be exactly "land"/"sea")
     lake_kinds = dict(kinds)
@@ -8187,6 +8818,10 @@ def run_check() -> int:
           "stateless checks + default.map lakes block + non-blocking oversized/junk-lake "
           "warnings self-check passed.")
     _selfcheck_seeded_cut()
+    _selfcheck_deferred_band()
+    print("land_provinces: deferred line band (#5684: core cut, 4-neighbour majority growth, "
+          "anchors kept, hub claim before growth, fallbacks, cropped/seam frames, None "
+          "byte-identical) self-check passed.")
     _selfcheck_impassable_land()
     _selfcheck_city_blobs()
     _selfcheck_city_seeds()
@@ -8200,6 +8835,8 @@ def run_check() -> int:
     print("hub names (#9823): every emitted slot keyed, provisional '<state> (<slot>)' "
           "# AUTOGEN lines, missing-key failures, per-file provisional count self-check passed.")
     _selfcheck_hub_stack()
+    _selfcheck_hub_equal_join()
+    _selfcheck_hub_unstack()
     _selfcheck_adjacencies()
     print("adjacencies: line extraction (straight/bent/seam ok; T/loop/dot/touching/ambiguous/"
           "same-province skipped, pins), worksheet matching (tolerance, one-to-one, stale), "

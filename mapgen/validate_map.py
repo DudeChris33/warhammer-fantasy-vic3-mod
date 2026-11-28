@@ -319,6 +319,7 @@ def validate(
     economics_derived_dir: Path | None = None,
     state_traits_path: Path | None = None,
     state_traits_dir: Path | None = None,
+    hub_worksheet_path: Path | None = None,
 ) -> list[str]:
     """Run every check and return a flat list of error strings (empty == clean)."""
     errors: list[str] = []
@@ -432,7 +433,11 @@ def validate(
             for extra in extra_loc_dirs:
                 hub_loc_keys |= _parse_loc_keys(extra)
             errors += _check_hub_anchors(
-                bitmap, states, sea_colors, hub_loc_keys, hub_index)
+                bitmap, states, sea_colors, hub_loc_keys, hub_index, warnings)
+            acc_errors, acc_warnings = _check_hub_accounting(hub_worksheet_path, hub_index)
+            errors += acc_errors
+            if warnings is not None:
+                warnings.extend(acc_warnings)
         if hub_names_path is not None and hub_names_path.is_file():
             hn_errors, hn_warnings = _check_hub_names(
                 hub_names_path, bitmap, land_states, sea_colors, hub_index)
@@ -876,9 +881,54 @@ def _check_impassable_land(bitmap: "ProvinceBitmap", land_states: list[ParsedSta
     return errors
 
 
+def _check_hub_accounting(worksheet_path: Path | None, hub_index: dict | None
+                          ) -> tuple[list[str], list[str]]:
+    """``(errors, warnings)`` for #11763's identity: every ``hub_worksheet.json`` row is
+    in exactly one of the index's ``hubs`` (placed) and ``unplaced`` lists, and every
+    index row is a worksheet row. Rows are keyed (anchor, hub, name). An index with no
+    ``unplaced`` key predates #11763 and only warns (the regen is owed). A missing
+    worksheet or index (the fixture path) skips."""
+    if worksheet_path is None or hub_index is None or not worksheet_path.is_file():
+        return [], []
+    import json
+    from collections import Counter
+
+    if "unplaced" not in hub_index:
+        return [], [f"{worksheet_path.name}: hub_anchors_index.json has no 'unplaced' list - the "
+                    f"index predates #11763; regen owed (worksheet/index accounting not checked)"]
+
+    def key(h: dict) -> tuple:
+        return (tuple(int(v) for v in h["anchor"]), h["hub"], h["name"])
+
+    rows = json.loads(worksheet_path.read_text(encoding="utf-8"))["hubs"]
+    want = Counter(key(h) for h in rows)
+    placed = Counter(key(h) for h in hub_index.get("hubs", []))
+    unplaced = Counter(key(h) for h in hub_index["unplaced"])
+    errors: list[str] = []
+    for k in sorted(want):
+        if k not in placed and k not in unplaced:
+            errors.append(f"{worksheet_path.name}: hub '{k[2]}' ({k[1]}) at {list(k[0])} is in neither "
+                          f"'hubs' nor 'unplaced' of hub_anchors_index.json - a name lost silently "
+                          f"(stale index? re-run generate_provinces.py)")
+        elif k in placed and k in unplaced:
+            errors.append(f"{worksheet_path.name}: hub '{k[2]}' ({k[1]}) at {list(k[0])} is both "
+                          f"placed and unplaced in hub_anchors_index.json")
+    for k, n in sorted((placed + unplaced).items()):
+        if k not in want:
+            errors.append(f"hub_anchors_index.json: hub '{k[2]}' ({k[1]}) at {list(k[0])} is no "
+                          f"{worksheet_path.name} row (stale index? re-run generate_provinces.py)")
+        elif n > want[k] and not (k in placed and k in unplaced):
+            errors.append(f"hub_anchors_index.json: hub '{k[2]}' ({k[1]}) at {list(k[0])} is listed "
+                          f"{n} times")
+    for h in hub_index["unplaced"]:
+        if not h.get("reason"):
+            errors.append(f"hub_anchors_index.json: unplaced hub '{h.get('name')}' has no reason")
+    return errors, []
+
+
 def _check_hub_anchors(bitmap: "ProvinceBitmap", states: list[ParsedState],
                        sea_colors: set[Color], loc_keys: set[str],
-                       hub_index: dict) -> list[str]:
+                       hub_index: dict, warnings: list[str] | None = None) -> list[str]:
     """#3665 hub-anchor checks, straight off the bitmap so they can catch a
     disagreement between the seeded cut and the emitted state (they never re-read
     the derived index for the answer, only for which pixel to look at):
@@ -895,7 +945,12 @@ def _check_hub_anchors(bitmap: "ProvinceBitmap", states: list[ParsedState],
       legitimate small-state case; impassable provinces can never host a hub);
     * a ``stack_on`` entry (board #3666) resolves to exactly its host's colour —
       the host being the non-stack entry with the same anchor whose ``hub`` is the
-      stack's ``stack_on`` — and a stacked ``port`` needs a coastal host.
+      stack's ``stack_on`` — and a stacked ``port`` needs a coastal host;
+    * a ``port`` entry in a state with no ``naval_exit_id`` fails (#9786);
+    * a state stacks no more of its slot rows than its passable provinces force,
+      ``max(0, L - P)`` (#9786, ``hub_placement.allowed_stacks``): an error once the
+      index has #11763's ``unplaced`` list, before that one summary warning appended
+      to ``warnings`` (dropped when ``None``).
     """
     from worldgen.raster import color_to_hex
 
@@ -910,6 +965,7 @@ def _check_hub_anchors(bitmap: "ProvinceBitmap", states: list[ParsedState],
             owner[col] = st
     coastal = bitmap.coastal_colors(sea_colors)
     per_state: dict[str, list[tuple[str, Color, ParsedState]]] = {}
+    slot_rows: dict[str, tuple[ParsedState, list[tuple[str, bool, str]]]] = {}
 
     hosts: dict[tuple[tuple[int, int], str], Color] = {}
     for h in hub_index["hubs"]:
@@ -960,6 +1016,11 @@ def _check_hub_anchors(bitmap: "ProvinceBitmap", states: list[ParsedState],
             continue
         if actual in dup:
             errors.append(f"hub '{name}': anchor province {color_to_hex(actual)} is claimed by multiple states")
+        slot_rows.setdefault(st.key, (st, []))[1].append((hub, bool(h.get("stack_on")), name))
+        if hub == "port" and st.naval_exit_id is None:
+            errors.append(
+                f"hub '{name}' ({st.key}): a port row in a state with no naval exit (landlocked); "
+                f"drop the row (#9786)")
         declared = st.hubs.get(hub)
         if declared != actual:
             errors.append(
@@ -989,6 +1050,47 @@ def _check_hub_anchors(bitmap: "ProvinceBitmap", states: list[ParsedState],
                         f"but the state has {n_prov} passable provinces for {n_hubs} distinct "
                         f"non-stack anchor hub(s) — give them separate provinces or mark one "
                         f"stack_on")
+
+    # #9786: a stack is allowed only where the count forces it. Per state, one slot row per kind
+    # (a seeded row holds the slot before a stacked one); at most max(0, L - P) of the L slot rows
+    # may share a province, P the passable provinces.
+    from worldgen import hub_placement
+    from worldgen.hub_placement import allowed_stacks
+
+    strict = "unplaced" in hub_index
+    loose: list[str] = []
+    excepted_used: set[tuple[str, str]] = set()
+    for skey, (st, items) in sorted(slot_rows.items()):
+        holders: dict[str, tuple[bool, str]] = {}
+        for hub, stacked, name in items:
+            if hub not in holders or (holders[hub][0] and not stacked):
+                holders[hub] = (stacked, name)
+        # a stack Chris keeps by ruling (hub_placement.STACK_EXCEPTIONS) is not counted
+        for kind, (s, _n) in holders.items():
+            if s and (skey, kind) in hub_placement.STACK_EXCEPTIONS:
+                excepted_used.add((skey, kind))
+        stacked_names = sorted(n for kind, (s, n) in holders.items()
+                               if s and (skey, kind) not in hub_placement.STACK_EXCEPTIONS)
+        n_prov = len(set(st.provinces) - set(st.impassable))
+        allowed = allowed_stacks(n_prov, len(holders))
+        if len(stacked_names) > allowed:
+            msg = (f"{skey}: {len(stacked_names)} stacked hub(s) {stacked_names} but the state has "
+                   f"{n_prov} passable provinces for {len(holders)} slot row(s), so at most {allowed} "
+                   f"may stack; unstack (propose_hub_anchors.py, #9786)")
+            if strict:
+                errors.append(msg)
+            else:
+                loose.append(skey)
+    if loose and warnings is not None:
+        warnings.append(f"{len(loose)} state(s) stack more hubs than their passable provinces force "
+                        f"({', '.join(loose[:5])}{', ...' if len(loose) > 5 else ''}); an error once "
+                        f"hub_anchors_index.json has #11763's 'unplaced' list - unstack with "
+                        f"propose_hub_anchors.py (#9786)")
+    if warnings is not None:
+        for skey, kind in sorted(set(hub_placement.STACK_EXCEPTIONS) - excepted_used):
+            if skey in slot_rows:
+                warnings.append(f"hub_placement.STACK_EXCEPTIONS: {skey} no longer stacks its {kind} "
+                                f"row; drop the exception")
     return errors
 
 
@@ -2865,6 +2967,7 @@ def main(argv: list[str] | None = None) -> int:
         economics_derived_dir=None if args.fixture else TOOLS_DIR / "derived",
         state_traits_path=None if args.fixture else TOOLS_DIR / "config" / "state_traits.json",
         state_traits_dir=None if args.fixture else REPO_ROOT / "common" / "state_traits",
+        hub_worksheet_path=None if args.fixture else TOOLS_DIR / "config" / "hub_worksheet.json",
     )
     # Warnings are advisory (canon-city impassable collisions, #3789) — printed
     # whether the gate passes or fails, but never gating the exit code: a hold in

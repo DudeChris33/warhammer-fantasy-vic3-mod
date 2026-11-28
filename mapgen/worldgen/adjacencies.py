@@ -382,18 +382,32 @@ def _classify_junction(ln: Line, code_map: np.ndarray, kinds: dict[Color, str],
     one pairing where one pair resolves to (sea, sea) and the other to
     (land, land), with distinct colours within each pair (a pair resolving to one
     province on both sides — e.g. an unsplit isthmus — is not valid). Zero or
-    more than one qualifying pairing is reported, never guessed."""
+    more than one qualifying pairing is reported, never guessed.
+
+    A leaf whose tip sits on a border between land provinces only (every candidate
+    is land) still counts as a land leaf for the pairing, since its kind is not in
+    doubt; the junction then resolves with ``land_pair`` ``None`` (the sea pair is
+    exact, ``land_points`` keep the drawn tips so the worksheet row still matches),
+    and a worksheet ``land_a_color``/``land_b_color`` pin supplies the land
+    pair (``generate_adjacencies.build_straits``). Without a pin the canal reports
+    "no land endpoints" and ``validate_map`` blocks it. A leaf ambiguous with any
+    non-land candidate is still skipped."""
     leaves = ln.leaves
     resolved: list[tuple[Point, Color | None, list[Color]]] = []
     for pt in leaves:
         c, cand = resolve_endpoint(code_map, pt, wrap_x=wrap_x)
         resolved.append((pt, c, cand))
-    bad = [i for i, (_, c, _) in enumerate(resolved) if c is None]
+    bad = [i for i, (_, c, cand) in enumerate(resolved)
+           if c is None and not all(kinds.get(x) == "land" for x in cand)]
     if bad:
         names = ", ".join(f"leaf{i}=" + "/".join(color_token(c) for c in resolved[i][2][:3])
                           for i in bad)
-        return Skipped(ln.centroid, f"junction: ambiguous endpoint ({names}); pin it in the "
-                       "worksheet with land_a_color/land_b_color")
+        return Skipped(ln.centroid, f"junction: ambiguous endpoint ({names}); move the tip off "
+                       "the border between land and water")
+
+    def kind(c: Color | None) -> str | None:
+        return "land" if c is None else kinds.get(c)
+
     pairings = (((0, 1), (2, 3)), ((0, 2), (1, 3)), ((0, 3), (1, 2)))
     valid = []
     for (i0, i1), (j0, j1) in pairings:
@@ -401,10 +415,10 @@ def _classify_junction(ln: Line, code_map: np.ndarray, kinds: dict[Color, str],
         p1, c1, _ = resolved[i1]
         p2, c2, _ = resolved[j0]
         p3, c3, _ = resolved[j1]
-        if c0 == c1 or c2 == c3:
+        if (c0 is not None and c0 == c1) or (c2 is not None and c2 == c3):
             continue
-        k01 = (kinds.get(c0), kinds.get(c1))
-        k23 = (kinds.get(c2), kinds.get(c3))
+        k01 = (kind(c0), kind(c1))
+        k23 = (kind(c2), kind(c3))
         if k01 == ("sea", "sea") and k23 == ("land", "land"):
             valid.append(((p0, c0), (p1, c1), (c2, c3), (p2, p3)))
         elif k23 == ("sea", "sea") and k01 == ("land", "land"):
@@ -416,6 +430,8 @@ def _classify_junction(ln: Line, code_map: np.ndarray, kinds: dict[Color, str],
         return Skipped(ln.centroid, f"junction: {len(valid)} different leaf pairings all "
                        "resolve validly - ambiguous")
     (sea_pa, sea_ca), (sea_pb, sea_cb), land_pair, land_points = valid[0]
+    if None in land_pair:
+        return sea_pa, sea_ca, sea_pb, sea_cb, None, land_points
     if color_code(land_pair[1]) < color_code(land_pair[0]):
         land_pair = (land_pair[1], land_pair[0])
         land_points = (land_points[1], land_points[0])
@@ -501,7 +517,10 @@ def classify_lines(lines: list[Line], code_map: np.ndarray, kinds: dict[Color, s
                 skipped.append(result)
                 continue
             pa, ca, pb, cb, land_pair, land_points = result
-            if touching is not None:
+            if land_pair is None:
+                land_note =("a land tip sits on a border between land provinces; pin "
+                             "land_a_color/land_b_color in the worksheet")
+            elif touching is not None:
                 land_pair, land_points, land_note = _landfall_pair(
                     land_pair, land_points, ln.centroid, (ca, cb), code_map, kinds,
                     touching, width)
@@ -551,7 +570,7 @@ def classify_lines(lines: list[Line], code_map: np.ndarray, kinds: dict[Color, s
         # crossing. The touching check still applies to an ordinary "sea"/
         # "canal_*" 2-endpoint line, where two directly-adjacent land provinces
         # genuinely make an extra connection redundant.
-        if land_pair is None and touching is not None and frozenset((ca, cb)) in touching:
+        if ln.leaves is None and touching is not None and frozenset((ca, cb)) in touching:
             skipped.append(Skipped(ln.centroid,
                                    f"touching provinces ({color_token(ca)}/{color_token(cb)}) "
                                    "- no crossing needed", pa, pb))

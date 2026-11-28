@@ -57,8 +57,8 @@
         2377,
         3
       ],
-      "type": "",
-      "comment": ""
+      "type": "sea",
+      "comment": "North Pole"
     },
     {
       "a": [
@@ -107,6 +107,18 @@
       ],
       "type": "sea",
       "comment": "Lower River Ruin"
+    },
+    {
+      "a": [
+        2894,
+        1079
+      ],
+      "b": [
+        2905,
+        1058
+      ],
+      "type": "sea",
+      "comment": "Ulthuan"
     },
     {
       "a": [
@@ -191,18 +203,6 @@
       ],
       "type": "sea",
       "comment": "Tarantula Coast"
-    },
-    {
-      "a": [
-        1666,
-        2511
-      ],
-      "b": [
-        1693,
-        2508
-      ],
-      "type": "sea",
-      "comment": "Turtle Isles"
     },
     {
       "a": [
@@ -362,6 +362,18 @@
     },
     {
       "a": [
+        861,
+        1189
+      ],
+      "b": [
+        867,
+        1167
+      ],
+      "type": "sea",
+      "comment": "Maelstrom"
+    },
+    {
+      "a": [
         2212,
         2955
       ],
@@ -425,18 +437,6 @@
     },
     {
       "a": [
-        4610,
-        479
-      ],
-      "b": [
-        4595,
-        469
-      ],
-      "type": "sea",
-      "comment": "Norscan Island"
-    },
-    {
-      "a": [
         4099,
         846
       ],
@@ -485,18 +485,6 @@
     },
     {
       "a": [
-        1729,
-        2514
-      ],
-      "b": [
-        1738,
-        2536
-      ],
-      "type": "sea",
-      "comment": "Turtle Isles"
-    },
-    {
-      "a": [
         1117,
         1109
       ],
@@ -518,18 +506,6 @@
       ],
       "type": "sea",
       "comment": "Nippon"
-    },
-    {
-      "a": [
-        1734,
-        1857
-      ],
-      "b": [
-        1760,
-        1846
-      ],
-      "type": "sea",
-      "comment": "Turtle Isles"
     },
     {
       "a": [
@@ -584,6 +560,18 @@
     },
     {
       "a": [
+        1666,
+        2511
+      ],
+      "b": [
+        1693,
+        2508
+      ],
+      "type": "sea",
+      "comment": "Turtle Isles"
+    },
+    {
+      "a": [
         2608,
         2078
       ],
@@ -632,18 +620,6 @@
     },
     {
       "a": [
-        2560,
-        1412
-      ],
-      "b": [
-        2547,
-        1407
-      ],
-      "type": "sea",
-      "comment": "Ulthuan"
-    },
-    {
-      "a": [
         7932,
         2238
       ],
@@ -665,6 +641,18 @@
       ],
       "type": "sea",
       "comment": "Ulthuan"
+    },
+    {
+      "a": [
+        2670,
+        1611
+      ],
+      "b": [
+        2660,
+        1597
+      ],
+      "type": "sea",
+      "comment": "Caledor"
     },
     {
       "a": [
@@ -701,18 +689,6 @@
       ],
       "type": "sea",
       "comment": "Yvresse"
-    },
-    {
-      "a": [
-        993,
-        1156
-      ],
-      "b": [
-        983,
-        1184
-      ],
-      "type": "sea",
-      "comment": "Maelstrom"
     },
     {
       "a": [
@@ -788,18 +764,6 @@
     },
     {
       "a": [
-        1256,
-        1685
-      ],
-      "b": [
-        1271,
-        1694
-      ],
-      "type": "sea",
-      "comment": "Maelstrom"
-    },
-    {
-      "a": [
         1924,
         2733
       ],
@@ -833,18 +797,6 @@
       ],
       "type": "sea",
       "comment": "North Pole"
-    },
-    {
-      "a": [
-        4153,
-        1039
-      ],
-      "b": [
-        4141,
-        1040
-      ],
-      "type": "sea",
-      "comment": "Fort Soll"
     },
     {
       "a": [
@@ -896,15 +848,15 @@
     },
     {
       "a": [
-        5147,
-        2357
+        1003,
+        1041
       ],
       "b": [
-        5140,
-        2374
+        1001,
+        1021
       ],
       "type": "sea",
-      "comment": "Stars Archipelago"
+      "comment": "Maelstrom"
     },
     {
       "a": [
@@ -979,7 +931,7 @@
       "comment": "Dragon Isles",
       "strait_type": "natural",
       "land_a_color": "xB2E3CB",
-      "land_b_color": "xE36953"
+      "land_b_color": "xFBD0C3"
     },
     {
       "a": [
@@ -1007,7 +959,9 @@
       ],
       "type": "canal_dragon_isles_n",
       "comment": "Dragon Isles",
-      "strait_type": "natural"
+      "strait_type": "natural",
+      "land_a_color": "xC663C2",
+      "land_b_color": "xF7209E"
     },
     {
       "a": [
@@ -1035,18 +989,6 @@
     },
     {
       "a": [
-        4458,
-        774
-      ],
-      "b": [
-        4466,
-        762
-      ],
-      "type": "sea",
-      "comment": "Urskoy River"
-    },
-    {
-      "a": [
         3777,
         1239
       ],
@@ -1059,6 +1001,19 @@
     },
     {
       "a": [
+        4307,
+        2
+      ],
+      "b": [
+        4142,
+        2
+      ],
+      "type": "sea",
+      "comment": "North Pole",
+      "b_color": "x448F69"
+    },
+    {
+      "a": [
         4335,
         2
       ],
@@ -1066,8 +1021,8 @@
         4429,
         2
       ],
-      "type": "",
-      "comment": ""
+      "type": "sea",
+      "comment": "North Pole"
     },
     {
       "a": [
@@ -1200,30 +1155,6 @@
       ],
       "type": "canal_isle_of_dawn",
       "comment": "Isle of Dawn"
-    },
-    {
-      "a": [
-        4446,
-        479
-      ],
-      "b": [
-        4485,
-        529
-      ],
-      "type": "sea",
-      "comment": "Hell Pit"
-    },
-    {
-      "a": [
-        4448,
-        477
-      ],
-      "b": [
-        4531,
-        524
-      ],
-      "type": "sea",
-      "comment": "Hell Pit"
     },
     {
       "a": [
@@ -1443,6 +1374,18 @@
     },
     {
       "a": [
+        1205,
+        1588
+      ],
+      "b": [
+        1195,
+        1605
+      ],
+      "type": "sea",
+      "comment": "Maelstrom"
+    },
+    {
+      "a": [
         2471,
         571
       ],
@@ -1452,6 +1395,18 @@
       ],
       "type": "sea",
       "comment": "Naggaroth"
+    },
+    {
+      "a": [
+        5418,
+        2373
+      ],
+      "b": [
+        5427,
+        2396
+      ],
+      "type": "sea",
+      "comment": "Southlands"
     },
     {
       "a": [
@@ -1539,30 +1494,6 @@
     },
     {
       "a": [
-        7857,
-        2302
-      ],
-      "b": [
-        7826,
-        2286
-      ],
-      "type": "sea",
-      "comment": "Lumbria"
-    },
-    {
-      "a": [
-        7887,
-        2267
-      ],
-      "b": [
-        7869,
-        2298
-      ],
-      "type": "sea",
-      "comment": "Lumbria"
-    },
-    {
-      "a": [
         3674,
         975
       ],
@@ -1572,18 +1503,6 @@
       ],
       "type": "sea",
       "comment": "North Estalian Island"
-    },
-    {
-      "a": [
-        5125,
-        2502
-      ],
-      "b": [
-        5142,
-        2479
-      ],
-      "type": "sea",
-      "comment": "Stars Archipelago"
     },
     {
       "a": [
@@ -1695,18 +1614,6 @@
       ],
       "type": "sea",
       "comment": "Naggaroth"
-    },
-    {
-      "a": [
-        1128,
-        1443
-      ],
-      "b": [
-        1106,
-        1440
-      ],
-      "type": "sea",
-      "comment": "Maelstrom"
     },
     {
       "a": [
@@ -1862,7 +1769,9 @@
         1356
       ],
       "type": "canal_rage_sw",
-      "comment": "Nippon"
+      "comment": "Nippon",
+      "land_a_color": "x3DA4F3",
+      "land_b_color": "xD2EF9D"
     },
     {
       "a": [
@@ -1901,7 +1810,9 @@
         1698
       ],
       "type": "canal_ash_t",
-      "comment": "Ash River"
+      "comment": "Ash River",
+      "land_a_color": "x58C3D5",
+      "land_b_color": "xBE4712"
     },
     {
       "a": [
@@ -1998,6 +1909,18 @@
       ],
       "type": "sea",
       "comment": "Uzkulak"
+    },
+    {
+      "a": [
+        4458,
+        774
+      ],
+      "b": [
+        4466,
+        762
+      ],
+      "type": "sea",
+      "comment": "Urskoy River"
     },
     {
       "a": [
@@ -2121,18 +2044,6 @@
     },
     {
       "a": [
-        1690,
-        2680
-      ],
-      "b": [
-        1716,
-        2662
-      ],
-      "type": "sea",
-      "comment": "Turtle Isles"
-    },
-    {
-      "a": [
         3691,
         1476
       ],
@@ -2166,6 +2077,18 @@
       ],
       "type": "sea",
       "comment": "Erengrad"
+    },
+    {
+      "a": [
+        2488,
+        604
+      ],
+      "b": [
+        2503,
+        600
+      ],
+      "type": "sea",
+      "comment": "Naggaroth"
     },
     {
       "a": [
@@ -2211,6 +2134,30 @@
     },
     {
       "a": [
+        993,
+        1156
+      ],
+      "b": [
+        983,
+        1184
+      ],
+      "type": "sea",
+      "comment": "Maelstrom"
+    },
+    {
+      "a": [
+        1729,
+        2514
+      ],
+      "b": [
+        1738,
+        2536
+      ],
+      "type": "sea",
+      "comment": "Turtle Isles"
+    },
+    {
+      "a": [
         2408,
         589
       ],
@@ -2235,15 +2182,15 @@
     },
     {
       "a": [
-        2670,
-        1611
+        2560,
+        1412
       ],
       "b": [
-        2660,
-        1597
+        2547,
+        1407
       ],
       "type": "sea",
-      "comment": "Caledor"
+      "comment": "Ulthuan"
     },
     {
       "a": [
@@ -2271,6 +2218,31 @@
     },
     {
       "a": [
+        5125,
+        2502
+      ],
+      "b": [
+        5142,
+        2479
+      ],
+      "type": "sea",
+      "comment": "Stars Archipelago"
+    },
+    {
+      "a": [
+        3025,
+        3045
+      ],
+      "b": [
+        3025,
+        3065
+      ],
+      "type": "canal_isles_of_dusk",
+      "comment": "Isles of Dusk",
+      "strait_type": "natural"
+    },
+    {
+      "a": [
         2996,
         1254
       ],
@@ -2292,6 +2264,19 @@
       ],
       "type": "sea",
       "comment": "Ulthuan"
+    },
+    {
+      "a": [
+        1656,
+        2040
+      ],
+      "b": [
+        1638,
+        2019
+      ],
+      "type": "sea",
+      "comment": "Turtle Isles",
+      "b_color": "x98BF2B"
     },
     {
       "a": [
@@ -2325,6 +2310,30 @@
       "b": [
         1131,
         1526
+      ],
+      "type": "sea",
+      "comment": "Maelstrom"
+    },
+    {
+      "a": [
+        4153,
+        1039
+      ],
+      "b": [
+        4141,
+        1040
+      ],
+      "type": "sea",
+      "comment": "Fort Soll"
+    },
+    {
+      "a": [
+        902,
+        1126
+      ],
+      "b": [
+        902,
+        1108
       ],
       "type": "sea",
       "comment": "Maelstrom"
@@ -2415,18 +2424,6 @@
     },
     {
       "a": [
-        1054,
-        1161
-      ],
-      "b": [
-        1071,
-        1150
-      ],
-      "type": "sea",
-      "comment": "Maelstrom"
-    },
-    {
-      "a": [
         2721,
         2394
       ],
@@ -2487,6 +2484,30 @@
     },
     {
       "a": [
+        4446,
+        479
+      ],
+      "b": [
+        4485,
+        529
+      ],
+      "type": "sea",
+      "comment": "Hell Pit"
+    },
+    {
+      "a": [
+        4448,
+        477
+      ],
+      "b": [
+        4531,
+        524
+      ],
+      "type": "sea",
+      "comment": "Hell Pit"
+    },
+    {
+      "a": [
         4769,
         584
       ],
@@ -2496,6 +2517,18 @@
       ],
       "type": "sea",
       "comment": "Uzkulak"
+    },
+    {
+      "a": [
+        1256,
+        1685
+      ],
+      "b": [
+        1271,
+        1694
+      ],
+      "type": "sea",
+      "comment": "Maelstrom"
     },
     {
       "a": [
@@ -2787,18 +2820,6 @@
     },
     {
       "a": [
-        5418,
-        2373
-      ],
-      "b": [
-        5427,
-        2396
-      ],
-      "type": "sea",
-      "comment": "Southlands"
-    },
-    {
-      "a": [
         3691,
         759
       ],
@@ -2895,6 +2916,18 @@
     },
     {
       "a": [
+        1057,
+        973
+      ],
+      "b": [
+        1056,
+        1005
+      ],
+      "type": "sea",
+      "comment": "Maelstrom"
+    },
+    {
+      "a": [
         970,
         1024
       ],
@@ -2916,18 +2949,6 @@
       ],
       "type": "sea",
       "comment": "Under Novalone Pass"
-    },
-    {
-      "a": [
-        3956,
-        894
-      ],
-      "b": [
-        3964,
-        889
-      ],
-      "type": "sea",
-      "comment": "River Grismerie"
     },
     {
       "a": [
@@ -3039,6 +3060,19 @@
     },
     {
       "a": [
+        1892,
+        2702
+      ],
+      "b": [
+        1863,
+        2695
+      ],
+      "type": "sea",
+      "comment": "Turtle Isles",
+      "b_color": "x83B9FC"
+    },
+    {
+      "a": [
         1027,
         1414
       ],
@@ -3111,6 +3145,18 @@
     },
     {
       "a": [
+        1128,
+        1443
+      ],
+      "b": [
+        1106,
+        1440
+      ],
+      "type": "sea",
+      "comment": "Maelstrom"
+    },
+    {
+      "a": [
         1099,
         1439
       ],
@@ -3159,6 +3205,18 @@
     },
     {
       "a": [
+        1661,
+        2114
+      ],
+      "b": [
+        1648,
+        2082
+      ],
+      "type": "sea",
+      "comment": "Turtle Isles"
+    },
+    {
+      "a": [
         2744,
         2486
       ],
@@ -3166,8 +3224,8 @@
         2713,
         2514
       ],
-      "type": "",
-      "comment": ""
+      "type": "sea",
+      "comment": "Volcanic Isles"
     },
     {
       "a": [
@@ -3180,6 +3238,18 @@
       ],
       "type": "canal_chill_s",
       "comment": "Naggaroth"
+    },
+    {
+      "a": [
+        848,
+        810
+      ],
+      "b": [
+        867,
+        791
+      ],
+      "type": "sea",
+      "comment": "Maelstrom"
     },
     {
       "a": [
@@ -3267,18 +3337,6 @@
     },
     {
       "a": [
-        1003,
-        1041
-      ],
-      "b": [
-        1001,
-        1021
-      ],
-      "type": "sea",
-      "comment": "Maelstrom"
-    },
-    {
-      "a": [
         3065,
         1360
       ],
@@ -3327,6 +3385,18 @@
     },
     {
       "a": [
+        5147,
+        2357
+      ],
+      "b": [
+        5140,
+        2374
+      ],
+      "type": "sea",
+      "comment": "Stars Archipelago"
+    },
+    {
+      "a": [
         3097,
         3036
       ],
@@ -3372,18 +3442,6 @@
       ],
       "type": "sea",
       "comment": "Elithis"
-    },
-    {
-      "a": [
-        2488,
-        604
-      ],
-      "b": [
-        2503,
-        600
-      ],
-      "type": "sea",
-      "comment": "Naggaroth"
     },
     {
       "a": [
@@ -3478,8 +3536,11 @@
         1906,
         1748
       ],
-      "type": "",
-      "comment": ""
+      "type": "canal_gulf_of_lustria",
+      "comment": "Gulf of Lustria Canal",
+      "strait_type": "artificial",
+      "land_a_color": "xC6E9E5",
+      "land_b_color": "x4E0C01"
     },
     {
       "a": [
@@ -3492,18 +3553,6 @@
       ],
       "type": "sea",
       "comment": "Upper Talabec River"
-    },
-    {
-      "a": [
-        1205,
-        1588
-      ],
-      "b": [
-        1195,
-        1605
-      ],
-      "type": "sea",
-      "comment": "Maelstrom"
     },
     {
       "a": [
@@ -3558,6 +3607,18 @@
     },
     {
       "a": [
+        4610,
+        479
+      ],
+      "b": [
+        4595,
+        469
+      ],
+      "type": "sea",
+      "comment": "Norscan Island"
+    },
+    {
+      "a": [
         4139,
         902
       ],
@@ -3591,6 +3652,18 @@
       ],
       "type": "sea",
       "comment": "Maelstrom"
+    },
+    {
+      "a": [
+        5146,
+        2448
+      ],
+      "b": [
+        5138,
+        2409
+      ],
+      "type": "sea",
+      "comment": "Southlands"
     },
     {
       "a": [
@@ -3639,6 +3712,18 @@
       ],
       "type": "sea",
       "comment": "Turtle Isles"
+    },
+    {
+      "a": [
+        2290,
+        3003
+      ],
+      "b": [
+        2310,
+        2974
+      ],
+      "type": "sea",
+      "comment": "Lustria"
     },
     {
       "a": [
@@ -3714,37 +3799,24 @@
     },
     {
       "a": [
+        1690,
+        2680
+      ],
+      "b": [
+        1716,
+        2662
+      ],
+      "type": "sea",
+      "comment": "Turtle Isles"
+    },
+    {
+      "a": [
         1160,
         1581
       ],
       "b": [
         1172,
         1566
-      ],
-      "type": "sea",
-      "comment": "Maelstrom"
-    },
-    {
-      "a": [
-        1656,
-        2040
-      ],
-      "b": [
-        1638,
-        2019
-      ],
-      "type": "sea",
-      "comment": "Turtle Isles",
-      "b_color": "x98BF2B"
-    },
-    {
-      "a": [
-        861,
-        1189
-      ],
-      "b": [
-        867,
-        1167
       ],
       "type": "sea",
       "comment": "Maelstrom"
@@ -3784,6 +3856,18 @@
       ],
       "type": "canal_nuln_t",
       "comment": "Nuln"
+    },
+    {
+      "a": [
+        3956,
+        894
+      ],
+      "b": [
+        3964,
+        889
+      ],
+      "type": "sea",
+      "comment": "River Grismerie"
     },
     {
       "a": [
@@ -3871,18 +3955,6 @@
     },
     {
       "a": [
-        902,
-        1126
-      ],
-      "b": [
-        902,
-        1108
-      ],
-      "type": "sea",
-      "comment": "Maelstrom"
-    },
-    {
-      "a": [
         3345,
         750
       ],
@@ -3892,6 +3964,30 @@
       ],
       "type": "sea",
       "comment": "Albion"
+    },
+    {
+      "a": [
+        7857,
+        2302
+      ],
+      "b": [
+        7826,
+        2286
+      ],
+      "type": "sea",
+      "comment": "Lumbria"
+    },
+    {
+      "a": [
+        7887,
+        2267
+      ],
+      "b": [
+        7869,
+        2298
+      ],
+      "type": "sea",
+      "comment": "Lumbria"
     },
     {
       "a": [
@@ -3928,18 +4024,6 @@
       ],
       "type": "sea",
       "comment": "Under Blackfyre Pass"
-    },
-    {
-      "a": [
-        5146,
-        2448
-      ],
-      "b": [
-        5138,
-        2409
-      ],
-      "type": "sea",
-      "comment": "Southlands"
     },
     {
       "a": [
@@ -4054,18 +4138,6 @@
     },
     {
       "a": [
-        2894,
-        1079
-      ],
-      "b": [
-        2905,
-        1058
-      ],
-      "type": "sea",
-      "comment": "Ulthuan"
-    },
-    {
-      "a": [
         4541,
         433
       ],
@@ -4102,18 +4174,6 @@
     },
     {
       "a": [
-        4103,
-        1145
-      ],
-      "b": [
-        4088,
-        1143
-      ],
-      "type": "sea",
-      "comment": "River of Echoes"
-    },
-    {
-      "a": [
         1166,
         1462
       ],
@@ -4135,6 +4195,18 @@
       ],
       "type": "sea",
       "comment": "Maelstrom"
+    },
+    {
+      "a": [
+        4103,
+        1145
+      ],
+      "b": [
+        4088,
+        1143
+      ],
+      "type": "sea",
+      "comment": "River of Echoes"
     },
     {
       "a": [
@@ -4198,18 +4270,6 @@
     },
     {
       "a": [
-        2290,
-        3003
-      ],
-      "b": [
-        2310,
-        2974
-      ],
-      "type": "sea",
-      "comment": "Lustria"
-    },
-    {
-      "a": [
         3941,
         1039
       ],
@@ -4222,24 +4282,24 @@
     },
     {
       "a": [
-        1661,
-        2114
-      ],
-      "b": [
-        1648,
-        2082
-      ],
-      "type": "sea",
-      "comment": "Turtle Isles"
-    },
-    {
-      "a": [
         1916,
         2769
       ],
       "b": [
         1939,
         2765
+      ],
+      "type": "sea",
+      "comment": "Turtle Isles"
+    },
+    {
+      "a": [
+        1734,
+        1857
+      ],
+      "b": [
+        1760,
+        1846
       ],
       "type": "sea",
       "comment": "Turtle Isles"
@@ -4258,24 +4318,24 @@
     },
     {
       "a": [
-        848,
-        810
-      ],
-      "b": [
-        867,
-        791
-      ],
-      "type": "sea",
-      "comment": "Maelstrom"
-    },
-    {
-      "a": [
         986,
         379
       ],
       "b": [
         991,
         351
+      ],
+      "type": "sea",
+      "comment": "Maelstrom"
+    },
+    {
+      "a": [
+        1054,
+        1161
+      ],
+      "b": [
+        1071,
+        1150
       ],
       "type": "sea",
       "comment": "Maelstrom"
@@ -4303,6 +4363,18 @@
       ],
       "type": "sea",
       "comment": "Naggaroth"
+    },
+    {
+      "a": [
+        2947,
+        1529
+      ],
+      "b": [
+        2934,
+        1518
+      ],
+      "type": "sea",
+      "comment": "Yvresse"
     },
     {
       "a": [
@@ -4402,18 +4474,6 @@
     },
     {
       "a": [
-        1057,
-        973
-      ],
-      "b": [
-        1056,
-        1005
-      ],
-      "type": "sea",
-      "comment": "Maelstrom"
-    },
-    {
-      "a": [
         1073,
         928
       ],
@@ -4447,18 +4507,6 @@
       ],
       "type": "sea",
       "comment": "Ulthuan"
-    },
-    {
-      "a": [
-        2947,
-        1529
-      ],
-      "b": [
-        2934,
-        1518
-      ],
-      "type": "sea",
-      "comment": "Yvresse"
     },
     {
       "a": [
@@ -5339,18 +5387,6 @@
     },
     {
       "a": [
-        4307,
-        2
-      ],
-      "b": [
-        4142,
-        2
-      ],
-      "type": "sea",
-      "comment": "North Pole"
-    },
-    {
-      "a": [
         4335,
         2
       ],
@@ -5360,30 +5396,6 @@
       ],
       "type": "sea",
       "comment": "North Pole"
-    },
-    {
-      "a": [
-        3025,
-        3045
-      ],
-      "b": [
-        3025,
-        3065
-      ],
-      "type": "canal_isles_of_dusk",
-      "comment": "Isles of Dusk"
-    },
-    {
-      "a": [
-        1892,
-        2702
-      ],
-      "b": [
-        1863,
-        2695
-      ],
-      "type": "sea",
-      "comment": "Turtle Isles"
     }
   ]
 }

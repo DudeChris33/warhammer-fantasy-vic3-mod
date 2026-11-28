@@ -1,23 +1,29 @@
 ﻿region_cathay = {
-	capital_province = xF7C73E
+	capital_province = xF7209E
 	map_color = { 174 5 84 }
 	states = { STATE_LAND_179 }
 }
 
 region_far_ocean_islands = {
-	capital_province = xA1874E
+	capital_province = x7C5738
 	map_color = { 234 116 70 }
-	states = { STATE_LAND_369 STATE_LAND_673 STATE_LAND_678 }
+	states = { STATE_LAND_673 }
 }
 
 region_khuresh = {
-	capital_province = x711D70
+	capital_province = x66FA38
 	map_color = { 197 26 177 }
 	states = { STATE_TOR_ELITHIS STATE_NORTH_ISLE STATE_SOUTHERN_GATE_OF_CALITH STATE_STARSAND_PORT STATE_ELITHISIAN_GROVE STATE_NORTHERN_GATE_OF_CALITH }
 }
 
 region_nippon = {
 	capital_province = x317A8F
-	map_color = { 61 248 149 }
+	map_color = { 220 48 14 }
 	states = { STATE_LAND_162 STATE_LAND_166 STATE_LAND_365 STATE_LAND_366 STATE_LAND_367 STATE_LAND_368 STATE_LAND_385 STATE_LAND_677 STATE_LAND_737 STATE_LAND_738 STATE_LAND_739 STATE_LAND_740 STATE_LAND_741 STATE_LAND_742 STATE_LAND_743 STATE_LAND_744 STATE_LAND_745 STATE_LAND_746 STATE_LAND_747 STATE_LAND_748 STATE_LAND_749 STATE_LAND_750 STATE_LAND_751 }
+}
+
+region_north_east_asia = {
+	capital_province = x247A95
+	map_color = { 24 159 0 }
+	states = { STATE_LAND_369 STATE_LAND_678 }
 }

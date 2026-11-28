@@ -398,11 +398,6 @@ STATE_WITCH_SEA = {
 	provinces = { x79F368 }
 }
 
-STATE_SEA_OF_SQUALLS_01 = {
-	id = 3083
-	provinces = { x182AE1 }
-}
-
 STATE_LAGOON_OF_TEARS = {
 	id = 3084
 	provinces = { xB6625A }

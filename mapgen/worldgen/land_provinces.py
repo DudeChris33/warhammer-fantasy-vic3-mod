@@ -27,9 +27,12 @@ core.md requires of a multiplayer-synchronized mod:
 2. :func:`subdivide` — cut each **drawn** region into provinces to hit a target
    count, by deterministic farthest-point seeding + a nearest-seed fill *within
    that region* (so no province crosses a magenta line), mirroring
-   :func:`worldgen.cells.sea_zones`. A region that belongs to an out-of-scope
-   placeholder continent (no interior magenta, so one region already) is kept
-   whole — one province.
+   :func:`worldgen.cells.sea_zones`. Given the line band (:func:`barrier_mask`,
+   #5684), each region is cut on its core (the region minus the band) and the band
+   pixels are given out last, each to the province most of its 4-neighbours hold,
+   so no province runs along a border or coast line as a thin tail. A region that
+   belongs to an out-of-scope placeholder continent (no interior magenta, so one
+   region already) is kept whole — one province.
 
 :func:`drawn_mask` is what separates the two: it classifies each **landmass**
 (a connected component of land) as *drawn* (the Old World, dense with interior
@@ -84,6 +87,19 @@ def magenta_lines(rgb: np.ndarray) -> np.ndarray:
     return (r > _MAGENTA["r"]) & (g < _MAGENTA["g"]) & (b > _MAGENTA["b"])
 
 
+def barrier_mask(drawn: np.ndarray, land: np.ndarray, dilate: int = 2) -> np.ndarray:
+    """The in-land line band: the magenta network dilated by ``dilate`` px, on land.
+
+    One home for the band both stages use: :func:`regions` floods the land minus it
+    into regions, and the province cut (``subdivide_ex(line_band=...)``, #5684) cuts
+    on the region minus it before growing it back in, so the two see the same band.
+    """
+    mag = magenta_lines(drawn)
+    if dilate:
+        mag = ndimage.binary_dilation(mag, iterations=dilate)
+    return mag & land
+
+
 def regions(land: np.ndarray, drawn: np.ndarray, dilate: int = 2,
             merge_floor: int = 1200, wrap_x: bool = True, log=None,
             province_merges: np.ndarray | None = None) -> np.ndarray:
@@ -103,10 +119,7 @@ def regions(land: np.ndarray, drawn: np.ndarray, dilate: int = 2,
     tiny-island fix for an archipelago that would otherwise ship as one micro
     state-region per islet.
     """
-    mag = magenta_lines(drawn)
-    if dilate:
-        mag = ndimage.binary_dilation(mag, iterations=dilate)
-    barrier = mag & land
+    barrier = barrier_mask(drawn, land, dilate)
     if log:
         log(f"  magenta line {int(magenta_lines(drawn).sum()):,} px, "
             f"in-land barrier {int(barrier.sum()):,} px")
@@ -433,9 +446,71 @@ def _is_connected(mask: np.ndarray, wrap_x: bool) -> bool:
     return n <= 1
 
 
+#: Half-width of the box kept out of the deferred line band around every seed
+#: anchor (#5684): ``2 * DEFER_ANCHOR_HALF + 1`` = 7 px = ``2 * LINE_DILATE + 3``, so
+#: a hub or city seed on a line, and the pixels about it, stay in the core and are
+#: cut with it.
+DEFER_ANCHOR_HALF = 3
+
+#: Pre-growth merge floor as a share of the core-scaled floor (#5684). Before the
+#: band is grown in, core pieces are merged at ``round(DEFER_CORE_FLOOR_FACTOR *
+#: min_area * core_area / mask_area)``; after it, at the full ``min_area``. Tuned on
+#: the committed source so the land province count stays within 1% of the cut
+#: without the deferred band (2026-11-25: 0.7 gave +4.4%, 0.9 +1.6%, 0.95 +0.5%,
+#: 1.0 -0.8%; the count is steep in this factor, so re-measure before moving it).
+#: 1.0 is the one value that also keeps every tail piece of 5 px or more down by
+#: 30% (0.95: 29.4%).
+DEFER_CORE_FLOOR_FACTOR = 1.0
+
+#: Rings a hub (anchor) piece still under ``min_area`` after the core cut claims
+#: before the majority growth (#5684 follow-up, ``cells.claim_rings``): band pixels
+#: and the core of non-hub pieces alike, until the hub reaches ``min_area``; 0 is
+#: off. Without it a hub on a band-only tip kept little more than its anchor box
+#: (Naglvik 151 -> 19 px). Measured on the committed source (2026-11-26) against the
+#: band-off cut: no hub under 50 px (6 without), every tail piece of 5 px or more
+#: down 30.7%, land provinces -0.82%. Band-only claiming (no core) left a hub with no
+#: band (Und Uzgar, 44 px) and, unthinned, ran thin strips along the band (-29.1%).
+DEFER_ANCHOR_CLAIM_ROUNDS = 8
+
+
+def _new_defer_stats() -> dict[str, int]:
+    return {"core_cut": 0, "no_core": 0, "no_band": 0, "claimed_px": 0, "grown_px": 0,
+            "unreached_px": 0, "max_rounds": 0}
+
+
+def _unthin_claims(filled: np.ndarray, claim_px: np.ndarray, local: np.ndarray,
+                   anchor_local: list[tuple[int, int]], min_area: int) -> np.ndarray:
+    """Give back the thin part of every hub claim once the cut is final (#5684).
+
+    A claimed pixel (``claim_px``) that ended in a hub province but that no 3x3 window
+    of that province covers, on land that is itself 3x3-thick, is a strip the claim
+    ran along the band: it is handed to the other provinces by 4-neighbour majority
+    (:func:`worldgen.cells.grow_majority` with every hub province held out), and a
+    pixel no other province reaches stays with its hub. Torn pieces are then split and
+    sub-floor ones merged, the hub provinces protected, as after the growth.
+    """
+    sq = np.ones((3, 3), dtype=bool)
+    thick_land = ndimage.binary_opening(local, structure=sq)
+    hubs = sorted({int(filled[ly, lx]) for ly, lx in anchor_local} - {0})
+    give = np.zeros(local.shape, dtype=bool)
+    for lbl in hubs:
+        own = filled == lbl
+        give |= claim_px & own & thick_land & ~ndimage.binary_opening(own, structure=sq)
+    if not give.any():
+        return filled
+    others = np.where(np.isin(filled, hubs) | give, 0, filled)
+    got, _ = cells.grow_majority(others, give)
+    out = np.where(give & (got > 0), got, filled)
+    out = cells.split_disconnected(np.where(local, out, 0), wrap_x=False)
+    protected = {int(out[ly, lx]) for ly, lx in anchor_local}
+    protected.discard(0)
+    return cells.merge_small(out, min_area, wrap_x=False, protected=protected)
+
+
 def _subdivide_cell(mask: np.ndarray, k: int, min_area: int, wrap_x: bool,
                     anchors: list[tuple[int, int]] | None = None,
-                    geodesic: bool = False) -> np.ndarray:
+                    geodesic: bool = False, defer: np.ndarray | None = None,
+                    stats: dict[str, int] | None = None) -> np.ndarray:
     """Cut one region ``mask`` into pieces, returning a canvas-shaped int array
     with contiguous labels ``1..m`` (``m <= k``) on the region and 0 elsewhere.
 
@@ -465,8 +540,32 @@ def _subdivide_cell(mask: np.ndarray, k: int, min_area: int, wrap_x: bool,
     nearest *through the mask* (flat-image watershed, a BFS partition) instead of
     the straight-line nearest, so a winding passable tract is cut along its length
     rather than sliced across the paint. Default keeps the byte-identical path.
+
+    ``defer`` (#5684) is a boolean mask in the same frame as ``mask``: the line band
+    (:func:`barrier_mask`), whose pixels are given to provinces last. The seeds, the
+    fill (``geodesic`` honoured) and the split run on the **core** (the region minus
+    the band, minus a ``2 * DEFER_ANCHOR_HALF + 1`` box about every anchor), with a
+    pre-growth floor scaled to the core's share of the region
+    (:data:`DEFER_CORE_FLOOR_FACTOR`); then every anchor piece still under
+    ``min_area`` claims the pixels about it first, band and the core of non-hub pieces
+    alike (:func:`worldgen.cells.claim_rings`, at most
+    :data:`DEFER_ANCHOR_CLAIM_ROUNDS` rings, stopping at ``min_area``), so a hub on a
+    band-only tip is not reduced to its box by a neighbour growing over the tip; then
+    :func:`worldgen.cells.grow_majority`
+    gives each band pixel the label most of its 4-neighbours hold, ring by ring, and
+    a band pixel no ring reaches takes the nearest core label. Only then are torn
+    pieces split and sub-floor pieces merged at the full ``min_area``, and any thin
+    part of a hub's claim is given back (:func:`_unthin_claims`). Growth and claims
+    only add pixels next to a piece's own label, so neither disconnects a hub, and
+    a province never runs along the band as a strip the nearest seed handed it. A
+    cell whose core is empty (or holds fewer pixels than ``k``) or that has no band
+    takes today's path. ``stats`` (a dict from ``_new_defer_stats``) counts the
+    core-cut cells, the two fallbacks, the hub-claimed, grown and unreached pixels
+    and rounds.
+    ``defer=None`` is byte-identical to the cut without it.
     """
     m = mask
+    d = defer
     shift = 0
     if wrap_x:
         cols = np.flatnonzero(m.any(axis=0))
@@ -475,10 +574,11 @@ def _subdivide_cell(mask: np.ndarray, k: int, min_area: int, wrap_x: bool,
             if gap.size:
                 shift = m.shape[1] - int(cols[gap[0] + 1])
                 m = np.roll(m, shift, axis=1)
+                if d is not None:
+                    d = np.roll(d, shift, axis=1)
     ys, xs = np.nonzero(m)
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     local = m[y0:y1, x0:x1]
-    pix = np.column_stack(np.nonzero(local))
     # Translate canvas anchors into local box coords, applying the same seam roll.
     W = mask.shape[1]
     anchor_local: list[tuple[int, int]] = []
@@ -487,6 +587,27 @@ def _subdivide_cell(mask: np.ndarray, k: int, min_area: int, wrap_x: bool,
             ly = int(ay) - int(y0)
             lx = ((int(ax) + shift) % W) - int(x0)
             anchor_local.append((ly, lx))
+    # Deferred line band (#5684): cut on the core, grow the band in afterwards.
+    core = None
+    if d is not None:
+        band = d[y0:y1, x0:x1] & local
+        h = DEFER_ANCHOR_HALF
+        for ly, lx in anchor_local:
+            band[max(ly - h, 0):ly + h + 1, max(lx - h, 0):lx + h + 1] = False
+        core = local & ~band
+        n_core = int(core.sum())
+        if not band.any():
+            core = None
+            if stats is not None:
+                stats["no_band"] += 1
+        elif n_core < max(1, k):
+            core = None
+            if stats is not None:
+                stats["no_core"] += 1
+        elif stats is not None:
+            stats["core_cut"] += 1
+    cut = local if core is None else core
+    pix = np.column_stack(np.nonzero(cut))
     if anchor_local:
         fixed = np.array(anchor_local, dtype=pix.dtype)
         seeds = cells._farthest_seeds(pix, k, fixed=fixed)
@@ -498,18 +619,68 @@ def _subdivide_cell(mask: np.ndarray, k: int, min_area: int, wrap_x: bool,
     if geodesic:
         from skimage.segmentation import watershed
         filled = watershed(np.zeros(local.shape, dtype=np.uint8), markers=seed_img,
-                           mask=local, connectivity=1).astype(np.int32)
+                           mask=cut, connectivity=1).astype(np.int32)
+        if core is not None and (core & (filled == 0)).any():
+            # A core piece the band cut off from every seed: nearest seat, as the
+            # straight-line fill does; the split below separates it.
+            filled = cells.fill_nearest(filled, core, wrap_x=False)
     else:
-        filled = cells.fill_nearest(seed_img, local, wrap_x=False)
+        filled = cells.fill_nearest(seed_img, cut, wrap_x=False)
     # Local cleanup, all within this region: split any Voronoi piece the region's
     # concavity tore, then swallow sub-floor slivers into a same-region neighbour.
-    filled = np.where(local, filled, 0)
+    filled = np.where(cut, filled, 0)
     filled = cells.split_disconnected(filled, wrap_x=False)
     protected: set[int] | None = None
     if anchor_local:
         protected = {int(filled[ly, lx]) for ly, lx in anchor_local}
         protected.discard(0)
-    filled = cells.merge_small(filled, min_area, wrap_x=False, protected=protected)
+    if core is None:
+        filled = cells.merge_small(filled, min_area, wrap_x=False, protected=protected)
+    else:
+        floor0 = int(round(DEFER_CORE_FLOOR_FACTOR * min_area * n_core / int(local.sum())))
+        core_lab = cells.merge_small(filled, max(1, floor0), wrap_x=False, protected=protected)
+        claim_px = None
+        if anchor_local and DEFER_ANCHOR_CLAIM_ROUNDS > 0:
+            # Hub provinces first: an anchor piece under min_area claims the pixels about
+            # it, band and non-hub core alike, before the majority growth, so a hub on
+            # a band-only tip is not reduced to its anchor box by a neighbour's growth.
+            area0 = np.bincount(core_lab.ravel())
+            hub_lab = sorted({int(core_lab[ly, lx]) for ly, lx in anchor_local} - {0})
+            targets = {lbl: min_area for lbl in hub_lab if area0[lbl] < min_area}
+            if targets:
+                steal = local & (core_lab > 0) & ~np.isin(core_lab, hub_lab)
+                claimed, n_cl = cells.claim_rings(core_lab, local, targets,
+                                                  DEFER_ANCHOR_CLAIM_ROUNDS, steal=steal)
+                if stats is not None:
+                    stats["claimed_px"] += n_cl
+                claim_px = claimed != core_lab
+                core_lab = claimed
+        grown, rounds = cells.grow_majority(core_lab, local)
+        left = local & (grown == 0)
+        if left.any():
+            near = cells.fill_nearest(core_lab, local, wrap_x=False)  # core labels only
+            grown = np.where(left, near, grown)
+        if stats is not None:
+            stats["grown_px"] += int((local & (core_lab == 0)).sum()) - int(left.sum())
+            stats["unreached_px"] += int(left.sum())
+            stats["max_rounds"] = max(stats["max_rounds"], rounds)
+        filled = cells.split_disconnected(np.where(local, grown, 0), wrap_x=False)
+        if anchor_local:
+            protected = {int(filled[ly, lx]) for ly, lx in anchor_local}
+            protected.discard(0)
+        filled = cells.merge_small(filled, min_area, wrap_x=False, protected=protected)
+        if claim_px is not None and claim_px.any():
+            filled = _unthin_claims(filled, claim_px, local, anchor_local, min_area)
+        # Growth only adds pixels next to a piece's own label, so two anchors the core
+        # cut kept apart must still be apart, each in a labelled province.
+        before = [int(core_lab[ly, lx]) for ly, lx in anchor_local]
+        after = [int(filled[ly, lx]) for ly, lx in anchor_local]
+        for a, (ly, lx) in enumerate(anchor_local):
+            if after[a] == 0 or any(before[b] != before[a] and after[b] == after[a]
+                                    for b in range(a)):
+                raise cells.CellError(
+                    f"deferred band: the seed anchor at box ({x0 + lx}, {y0 + ly}) lost its "
+                    f"own province after the line band was grown in")
     filled = cells.renumber(filled)
     patch = np.zeros_like(m, dtype=np.int32)
     patch[y0:y1, x0:x1] = filled
@@ -886,7 +1057,8 @@ def subdivide_ex(reg: np.ndarray, land: np.ndarray, drawn: np.ndarray, target: i
                  city_seeds: list[tuple[int, int]] | None = None,
                  city_seed_sep: int = 16,
                  city_seed_cap: bool = False,
-                 snap_extend_px: int = 0, snap_trim_px: int = 0
+                 snap_extend_px: int = 0, snap_trim_px: int = 0,
+                 line_band: np.ndarray | None = None
                  ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Cut the drawn regions into provinces to reach ``target`` land provinces.
 
@@ -945,6 +1117,14 @@ def subdivide_ex(reg: np.ndarray, land: np.ndarray, drawn: np.ndarray, target: i
     layer is untouched): paint ending within ``snap_extend_px`` of the boundary is
     extended to it, and an overshoot of at most ``snap_trim_px`` is trimmed when its
     tract is clearly deeper elsewhere. 0 (the default) is off and byte-identical.
+
+    ``line_band`` (#5684) is the canvas-shaped in-land line band
+    (:func:`barrier_mask`, the same band :func:`regions` floods around). Given, every
+    cut region is cut on its core and the band pixels are grown in afterwards by
+    4-neighbour majority (``_subdivide_cell(defer=...)``), in all three cut paths
+    (connected, merge-fused pieces, painted passable pieces); the run logs the
+    core-cut cells, the fallbacks and the grown pixels. ``None`` (the default) is
+    byte-identical to the cut without it.
 
     Returns ``(labels, is_placeholder, reg_of, is_archipelago, is_impassable)``
     (:func:`subdivide` drops the last):
@@ -1186,6 +1366,7 @@ def subdivide_ex(reg: np.ndarray, land: np.ndarray, drawn: np.ndarray, target: i
     # _subdivide_cell, per region, so nothing here can cross a magenta boundary.
     out = np.where(land, reg, 0).astype(np.int32)
     nxt = n + 1
+    defer_stats = _new_defer_stats() if line_band is not None else None
     for i in drawn_ids:
         k = seat_by_id[i]
         m = reg == i
@@ -1264,7 +1445,9 @@ def subdivide_ex(reg: np.ndarray, land: np.ndarray, drawn: np.ndarray, target: i
             for cid in range(1, pc + 1):
                 pm = pcomp == cid
                 sub = _subdivide_cell(pm, int(pk[cid - 1]), min_area, wrap_x,
-                                      anchors=piece_seeds_i.get(cid), geodesic=True)
+                                      anchors=piece_seeds_i.get(cid), geodesic=True,
+                                      defer=None if line_band is None else line_band[y0:y1] & pm,
+                                      stats=defer_stats)
                 q = int(sub.max())
                 ids = np.zeros(q + 1, dtype=np.int32)
                 start = 1
@@ -1286,7 +1469,9 @@ def subdivide_ex(reg: np.ndarray, land: np.ndarray, drawn: np.ndarray, target: i
                 # One seat: the whole region is one province. If it carries a
                 # single anchor, that province IS the hub — no cut needed.
                 continue
-            pieces = _subdivide_cell(m, k, min_area, wrap_x, anchors=anchors)  # 1..p on region
+            pieces = _subdivide_cell(m, k, min_area, wrap_x, anchors=anchors,
+                                     defer=None if line_band is None else line_band & m,
+                                     stats=defer_stats)  # 1..p on region
             p = int(pieces.max())
             # Piece 1 keeps the region's own label i; pieces 2..p get fresh labels.
             ids = np.zeros(p + 1, dtype=np.int32)
@@ -1372,7 +1557,9 @@ def subdivide_ex(reg: np.ndarray, land: np.ndarray, drawn: np.ndarray, target: i
         for cid in range(1, c + 1):
             pm = comp == cid
             sub = _subdivide_cell(pm, int(pk[cid - 1]), min_area, wrap_x,
-                                  anchors=piece_seeds.get(cid))  # 1..q on piece
+                                  anchors=piece_seeds.get(cid),
+                                  defer=None if line_band is None else line_band & pm,
+                                  stats=defer_stats)  # 1..q on piece
             q = int(sub.max())
             ids = np.zeros(q + 1, dtype=np.int32)
             start = 1
@@ -1385,6 +1572,12 @@ def subdivide_ex(reg: np.ndarray, land: np.ndarray, drawn: np.ndarray, target: i
                 nxt += 1
             out[pm] = ids[sub[pm]]
 
+    if defer_stats is not None and log:
+        ds = defer_stats
+        log(f"  deferred line band (#5684): {ds['core_cut']} cell(s) cut on the core; fallback "
+            f"no-core {ds['no_core']} / no-band {ds['no_band']}; {ds['claimed_px']:,} px claimed "
+            f"first by hub pieces under min_area; {ds['grown_px']:,} band px grown "
+            f"in, {ds['unreached_px']:,} unreached (nearest core), max {ds['max_rounds']} round(s)")
     if snap_on and log:
         log(f"  snap: +{snap_tot['extended']} px extended, -{snap_tot['trimmed']} px trimmed in "
             f"{snap_tot['pieces_trimmed']} piece(s), {snap_regions} region(s) changed; refused: "
