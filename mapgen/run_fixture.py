@@ -5395,6 +5395,60 @@ def _selfcheck_climate() -> None:
     assert s2["st"].won_px == int((hard_r == 2).sum()) and s2["pa"].selected_px > 0
     assert _ca.polygon_over_states(rows2, soft_r, reg2, land2, no_mask) == \
         _ca.polygon_over_states(rows2, hard_r, reg2, land2, no_mask), "polygon_over_states changed under the softening"
+    # speckle cleanup (Chris 2026-11-28): small same-zone patches on free land merge into the zone they border most,
+    # frozen pixels never change, whole islands stay, deterministic; the majority filter rounds 4 px steps
+    rng_ = np.random.default_rng(3)
+    lay = np.full((120, 160), 3, np.uint8)
+    lay[:, 80:] = 9
+    lay[60:, :40] = 5
+    spk = rng_.random(lay.shape) < 0.02                   # scattered single-pixel specks of zone 12
+    lay[spk] = 12
+    lay[10:14, 20:23] = 7                                 # a 12 px patch
+    landk = np.ones(lay.shape, bool)
+    landk[:, 150:] = False                                # sea on the right
+    landk[100:104, 152:155] = True                        # a 12 px whole island of its own zone
+    lay[100:104, 152:155] = 11
+    landk[10:16, 152:158] = True                          # a 36 px island of three small zones (a trading cycle)
+    lay[10:16, 152:154], lay[10:16, 154:156], lay[10:16, 156:158] = 1, 2, 6
+    lay[10:12, 154:158] = 6                               # zone 6 is the largest piece (16 px)
+    lay[~landk] = 255
+    frz = np.zeros(lay.shape, bool)
+    frz[30:50, 100:120] = True                            # a frozen block holding specks of its own
+    lay[35, 105] = 12
+    frz_before = lay[frz].copy()
+    rid_k = np.where(lay == 9, 4, -1).astype(np.int16)
+    knd = np.where(landk, 5, 255).astype(np.uint8)
+    a1, r1_, k1 = lay.copy(), rid_k.copy(), knd.copy()
+    st1 = _ca.clean_speckle(a1, [r1_, k1], landk, frz, 50)
+    a2, r2_, k2 = lay.copy(), rid_k.copy(), knd.copy()
+    _ca.clean_speckle(a2, [r2_, k2], landk, frz, 50)
+    assert np.array_equal(a1, a2) and np.array_equal(r1_, r2_), "the speckle cleanup is not deterministic"
+    assert np.array_equal(a1[frz], frz_before) and a1[35, 105] == 12, "the speckle cleanup changed a frozen pixel"
+    assert (a1[100:104, 152:155] == 11).all(), "a whole small island was merged"
+    assert (a1[10:16, 152:158] == 6).all(), "a small island of small zones did not collapse into its largest zone"
+    assert (a1[10:14, 20:23] == 3).all() and st1["small_before"] > 50 and st1["small_after"] == 0, st1
+    for z in np.unique(a1[landk]):
+        comp, n = ndi_.label(landk & (a1 == z))
+        for c in range(1, n + 1):
+            piece = comp == c
+            if piece.sum() < 50 and not (piece & frz).any():
+                ring = ndi_.binary_dilation(piece) & ~piece & landk
+                assert not (a1[ring] != z).any(), f"a {int(piece.sum())} px patch of zone {z} survives"
+    assert (r1_[(a1 == 9) & (lay != 9) & ~frz] == 4).all(), "a merged pixel did not take its new zone's row id"
+    stair = np.zeros((40, 40), np.uint8)
+    stair[np.add.outer(np.arange(40) // 4, np.arange(40) // 4) >= 10] = 1       # a 4 px staircase diagonal
+    sm = _ca.majority(stair, np.ones(stair.shape, bool), 3.0)
+    assert np.array_equal(_ca.majority(stair, np.ones(stair.shape, bool), 3.0), sm), "majority is not deterministic"
+    def _longest_flat(a):                                  # longest run of columns whose edge sits on one row
+        yb = a[:, 5:35].argmax(axis=0)
+        flat = np.diff(yb) == 0
+        best = run_ = 0
+        for f in flat:
+            run_ = run_ + 1 if f else 0
+            best = max(best, run_)
+        return best + 1
+    assert _longest_flat(stair) == 4 and _longest_flat(sm) <= 2 and abs(int(sm.sum()) - int(stair.sum())) < 60, \
+        "majority did not round the 4 px staircase or moved its edge"
     # gap closing: a 6 px unclaimed strip between two polygons is closed, a 40 px one is not
     gp = np.full((60, 200), _ca.NO_ROW, np.int16)
     gp[:, :50] = 0
@@ -9267,7 +9321,8 @@ def run_check() -> int:
           "(uint8 grid in range, polar land is tundra/ice, array-equal across runs) + assignment table (#11869: loader refusals, "
           "canon over parallel, later over earlier, same-rank region and off-land anchor refused, class latitude bands, "
           "row > class > physics, kind shares sum to 1, polygon-edge softening: seeded and deterministic, no states/ulthuan "
-          "pixel moved, no fragment under the minimum, amplitude 0 = hard edges) + per-state shares "
+          "pixel moved, no fragment under the minimum, amplitude 0 = hard edges; speckle cleanup: frozen pixels kept, whole "
+          "islands kept, no free patch under the minimum, deterministic; majority rounds a 4 px staircase) + per-state shares "
           "(sum to 1, ties to lowest id, empty -> none) + class-map loader and clim_* columns "
           "(clean skip, unknown class refused, highland never flagged) self-check passed.")
     _selfcheck_cr_partition()

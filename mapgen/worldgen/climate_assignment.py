@@ -287,6 +287,136 @@ def rasterize(rows, region: np.ndarray, land: np.ndarray, ulthuan: dict, zone_id
     return zone, row_id, stats
 
 
+def selected_mask(rows, region: np.ndarray, land: np.ndarray, ulthuan: dict) -> np.ndarray:
+    """The land that a ``states`` or ``ulthuan`` row selects: the pixels neither the softening nor the speckle
+    cleanup may change (drawn-state borders and Ulthuan stay exactly as the rows draw them)."""
+    sel = _Selector(region, land, ulthuan)
+    out = np.zeros(land.shape, bool)
+    for row in rows:
+        if row.selector == "polygon":
+            continue
+        regs = [r for r in (sel.region_at(*ref.anchor) for ref in row.states) if r > 0]
+        for sy, sx, m in sel.boxes_of(row, regs):
+            out[sy, sx] |= m
+    return out
+
+
+def majority(cls: np.ndarray, land: np.ndarray, sigma: float, none: int = NONE) -> np.ndarray:
+    """A Gaussian-weighted majority (mode) filter of the class raster over land: each land pixel takes the class
+    with the largest land-weighted share within ``sigma`` px (ties: the lowest class id). It rounds the 4 px
+    stair-steps of a raster upsampled from the terrain layer's working grid without moving its edges on average.
+    ``none`` pixels vote for nothing; a land pixel whose neighbourhood is all ``none`` stays ``none``."""
+    out = np.full(cls.shape, none, np.uint8)
+    if sigma <= 0:
+        return np.where(land, cls, none).astype(np.uint8)
+    best = np.zeros(cls.shape, np.float32)
+    for c in np.unique(cls[land]):
+        if int(c) == none:
+            continue
+        s = ndi.gaussian_filter(((cls == c) & land).astype(np.float32), sigma, mode="nearest")
+        better = s > best
+        out[better] = c
+        best[better] = s[better]
+    return np.where(land, out, none).astype(np.uint8)
+
+
+def clean_speckle(layer: np.ndarray, extra: list[np.ndarray], land: np.ndarray, frozen: np.ndarray,
+                  min_px: int, max_passes: int = 30) -> dict:
+    """In place: every 4-connected same-zone component of ``layer`` on land smaller than ``min_px`` that holds no
+    ``frozen`` pixel and borders land of another zone takes the zone it shares the most border with (ties: the
+    lowest zone id), preferring a zone of a component that is not itself small; repeated to stability. A component
+    whose land neighbours are all of its own zone or none (a whole island) stays. ``extra`` rasters (row id, source
+    kind) follow: a merged pixel takes the values of a border pixel of its new zone (the highest flat index, a
+    fixed rule). Returns ``{"small_before", "small_after", "merged_px", "passes"}`` (counts of small components
+    that border another zone, frozen ones excluded)."""
+    h, w = layer.shape
+    stats = {"small_before": None, "small_after": 0, "merged_px": 0, "passes": 0}
+    flat_idx = np.arange(h * w, dtype=np.int32).reshape(h, w)
+    for p in range(max_passes + 1):
+        comp = np.zeros((h, w), np.int32)
+        base = 0
+        zones = np.unique(layer[land])
+        for z in zones:
+            lab, n = ndi.label(land & (layer == z))
+            sel_ = lab > 0
+            comp[sel_] = lab[sel_] + base
+            base += n
+            del lab, sel_
+        n = base
+        size = np.bincount(comp.ravel(), minlength=n + 1)
+        has_frozen = np.bincount(comp[frozen], minlength=n + 1) > 0
+        small = (size < min_px) & ~has_frozen
+        small[0] = False
+        # border pairs (small comp, neighbour zone, neighbour pixel) over the 4 neighbours
+        nz = 256
+        pairs_c, pairs_z, pairs_q = [], [], []
+        for (dy, dx) in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            ys = slice(max(0, -dy), h - max(0, dy))
+            yt = slice(max(0, dy), h - max(0, -dy))
+            xs = slice(max(0, -dx), w - max(0, dx))
+            xt = slice(max(0, dx), w - max(0, -dx))
+            a, b = comp[ys, xs], comp[yt, xt]
+            m = (a > 0) & (b > 0) & (a != b) & small[a]
+            pairs_c.append(a[m])
+            pairs_z.append(layer[yt, xt][m].astype(np.int64))
+            pairs_q.append(flat_idx[yt, xt][m])
+        pc = np.concatenate(pairs_c).astype(np.int64)
+        pz = np.concatenate(pairs_z)
+        pq = np.concatenate(pairs_q).astype(np.int64)
+        del pairs_c, pairs_z, pairs_q
+        bordered = np.zeros(n + 1, bool)
+        bordered[pc] = True
+        n_small = int((small & bordered).sum())
+        if stats["small_before"] is None:
+            stats["small_before"] = n_small
+        stats["small_after"] = n_small
+        if n_small == 0 or p == max_passes:
+            break
+        stats["passes"] = p + 1
+        qc = comp.ravel()[pq].astype(np.int64)                 # the neighbouring component
+        # a small component bordered only by small ones merges only into a larger one ((size, id) order), so two
+        # small neighbours cannot swap zones forever
+        nb_key = size[qc].astype(np.int64) * (n + 1) + qc
+        max_nb = np.zeros(n + 1, np.int64)
+        np.maximum.at(max_nb, pc, nb_key)
+        has_big = np.zeros(n + 1, bool)
+        has_big[pc[~small[qc]]] = True
+        own_key = size.astype(np.int64) * (n + 1) + np.arange(n + 1)
+        allowed = has_big | (own_key < max_nb)
+        key = pc * nz + pz
+        uk, inv = np.unique(key, return_inverse=True)
+        counts = np.bincount(inv)
+        big_nb = np.zeros(len(uk), bool)
+        np.logical_or.at(big_nb, inv, ~small[qc])
+        repq = np.zeros(len(uk), np.int64)
+        np.maximum.at(repq, inv, pq)
+        kc, kz = uk // nz, uk % nz
+        # choose per component: prefer zones bordering a non-small component, then the most border, then lowest zone
+        score = counts.astype(np.float64) + np.where(big_nb, 1e9, 0.0)
+        order = np.lexsort((kz, -score, kc))
+        first = np.ones(len(order), bool)
+        first[1:] = kc[order][1:] != kc[order][:-1]
+        pick = order[first]
+        pick = pick[allowed[kc[pick]]]
+        target = np.full(n + 1, -1, np.int64)
+        target[kc[pick]] = kz[pick]
+        src = np.full(n + 1, -1, np.int64)
+        src[kc[pick]] = repq[pick]
+        # bordered only by small components (a small multi-zone island): join the largest neighbour, not the
+        # longest border, so a cluster collapses into one zone instead of trading zones pass after pass
+        lone = (~has_big) & allowed
+        at_max = lone[pc] & (nb_key == max_nb[pc])
+        target[pc[at_max]] = pz[at_max]
+        src[pc[at_max]] = pq[at_max]
+        move = land & (target[comp] >= 0)
+        stats["merged_px"] += int(move.sum())
+        q = src[comp[move]]
+        layer[move] = target[comp[move]].astype(layer.dtype)
+        for e in extra:
+            e[move] = e.ravel()[q]
+    return stats
+
+
 def polygon_over_states(rows, row_id: np.ndarray, region: np.ndarray, land: np.ndarray, ulthuan: dict) -> dict:
     """Land px each ``polygon`` row won inside a region some ``states`` row selects (a polygon taking
     a drawn state's cells, which is allowed and reported)."""

@@ -299,9 +299,37 @@ def compute(t0: float) -> tuple[np.ndarray, np.ndarray, dict, dict]:
     Q = gtm.Q
     up = lambda a: np.repeat(np.repeat(a, Q, 0), Q, 1)
     tww3 = up(zone4)
-    layer = ca.compose(assigned, tww3, phys, land_full, SEA)
-    kinds = ca.kind_raster(table.rows, row_id, tww3, up(placed4), land_full)
-    del tww3, assigned
+    sigma = table.soften.get("majority_sigma_px", 0.0) if table.soften else 0.0
+    min_comp = int(table.soften.get("min_component_px", 0)) if table.soften else 0
+    speckle = None
+    if sigma > 0 or min_comp > 0:
+        # the lower tiers (TWW3 class, else physics) are upsampled from 4 px and 1/4-scale grids: a majority
+        # filter rounds their stair-steps, then a speckle pass merges every small free component (Chris
+        # 2026-11-28: "clean up the <4px splotches"); rows' cells and every states/ulthuan pixel are untouched
+        log(f"smoothing the lower tiers (majority, sigma {sigma:g} px) and merging specks under {min_comp} px...", t0)
+        lower = np.where(tww3 != ca.NONE, tww3, phys).astype(np.uint8)
+        lower_kind = np.where(tww3 != ca.NONE, np.where(up(placed4), 3, 4), 5).astype(np.uint8)
+        del tww3
+        lower = ca.majority(lower, land_full, sigma)
+        lower_kind = ca.majority(lower_kind, land_full, sigma)
+        layer = ca.compose(assigned, lower, phys, land_full, SEA)
+        kinds = ca.kind_raster(table.rows, row_id, np.where(lower_kind < 5, 0, ca.NONE).astype(np.uint8),
+                               lower_kind == 3, land_full)
+        del lower, lower_kind
+        frozen = ca.selected_mask(table.rows, ul.region, land_full,
+                                  {"rule": ul.rule, "nagarythe": ul.nagarythe, "mountains": ul.mountains})
+        speckle = ca.clean_speckle(layer, [row_id, kinds], land_full, frozen, min_comp)
+        del frozen
+        won = np.bincount(row_id[row_id >= 0].astype(np.int64), minlength=len(stats))
+        for i, s in enumerate(stats):
+            s.won_px = int(won[i])
+        log(f"  specks: {speckle['small_before']} components under {min_comp} px bordering another zone before, "
+            f"{speckle['small_after']} after ({speckle['merged_px']:,} px merged in {speckle['passes']} passes)", t0)
+    else:
+        layer = ca.compose(assigned, tww3, phys, land_full, SEA)
+        kinds = ca.kind_raster(table.rows, row_id, tww3, up(placed4), land_full)
+        del tww3
+    del assigned
     log("reporting...", t0)
     fallback, uncovered = region_reports(ul.region, land_full, kinds, row_id)
     total = int(land_full.sum())
@@ -335,6 +363,10 @@ def compute(t0: float) -> tuple[np.ndarray, np.ndarray, dict, dict]:
             "amplitude_px": soften.amplitude_px, "sigma_px": soften.sigma_px,
             "min_fragment_px": soften.min_fragment_px, "close_gaps_px": soften.close_gaps_px, "seed": int(soften.seed), "field_step_px": ca.FIELD_STEP,
             "applies_to": "polygon rows on land no states or ulthuan row selects"},
+        "cleanup": None if speckle is None else {
+            "majority_sigma_px": sigma, "min_component_px": min_comp,
+            "applies_to": "the lower tiers (majority); every land pixel no states or ulthuan row selects (specks)",
+            **speckle},
         "kinds": ca.kind_shares(kinds, land_full),
         "rows": [{"name": s.name, "rank": "canon" if s.rank else "parallel", "selector": s.selector, "zone": s.zone,
                   "selected_px": s.selected_px, "won_px": s.won_px, "lost_to": s.lost_to} for s in stats],

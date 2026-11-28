@@ -1209,7 +1209,8 @@ CLIMATE_ULTHUAN_SELECTORS = ("rule", "nagarythe", "mountains")
 _CLIMATE_ROW_KEYS = frozenset({"name", "zone", "sources", "states", "polygon", "ulthuan", "note"})
 _CLIMATE_SELECTORS = ("states", "polygon", "ulthuan")
 _CLIMATE_TOP_KEYS = frozenset({"_comment", "tww3", "rows", "soften"})
-_CLIMATE_SOFTEN_KEYS = frozenset({"amplitude_px", "sigma_px", "min_fragment_px", "close_gaps_px", "note"})
+_CLIMATE_SOFTEN_KEYS = frozenset({"amplitude_px", "sigma_px", "min_fragment_px", "close_gaps_px",
+                                  "majority_sigma_px", "min_component_px", "note"})
 _CLIMATE_TWW3_KEYS = frozenset({"source", "classes", "note"})
 _CITED_AT = re.compile(r"(sources/wiki/\S.*\.wiki|https?://\S+)$")
 
@@ -1432,7 +1433,12 @@ def load_climate_assignment(path: Path, canvas: tuple[int, int] | None,
         gaps = _as_number(sf.get("close_gaps_px", 0), f"{sctx}.close_gaps_px")
         if gaps < 0:
             raise SchemaError(f"{sctx}.close_gaps_px: must be >= 0, got {gaps}")
-        soften = {"amplitude_px": amp, "sigma_px": sig, "min_fragment_px": mfp, "close_gaps_px": gaps, "note": note}
+        maj = _as_number(sf.get("majority_sigma_px", 0), f"{sctx}.majority_sigma_px")
+        mcp = _as_int(sf.get("min_component_px", 0), f"{sctx}.min_component_px")
+        if maj < 0 or mcp < 0:
+            raise SchemaError(f"{sctx}: majority_sigma_px and min_component_px must be >= 0, got {maj}, {mcp}")
+        soften = {"amplitude_px": amp, "sigma_px": sig, "min_fragment_px": mfp, "close_gaps_px": gaps,
+                  "majority_sigma_px": maj, "min_component_px": mcp, "note": note}
     return ClimateAssignment(rows=rows, tww3_source=source, tww3_classes=classes, soften=soften)
 
 
