@@ -125,3 +125,14 @@ STATE_XI = {
         building_logging_camp = 2
     }
 }
+STATE_OMICRON = {
+    id = 15
+    provinces = { x000012 }
+    subsistence_building = "building_subsistence_farm"
+    arable_land = 4
+    arable_resources = { "building_wheat_farm" }
+    capped_resources = {
+        building_iron_mine = 10
+        building_coal_mine = 10
+    }
+}

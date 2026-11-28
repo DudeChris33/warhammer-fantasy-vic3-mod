@@ -91,4 +91,10 @@ STATES = {
 			owned_provinces = { x000011 }
 		}
 	}
+	s:STATE_OMICRON = {
+		create_state = {
+			country = c:FFF
+			owned_provinces = { x000012 }
+		}
+	}
 }

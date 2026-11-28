@@ -41,12 +41,13 @@
    "industry": {},
    "topup": [
     "building_iron_mine",
+    "building_coal_mine",
     "building_logging_camp"
    ],
    "justify": {
     "topup": {
      "source": "inferred",
-     "why": "fixture: mines before timber"
+     "why": "fixture: a mine tier (iron, coal: round-robin) before timber"
     }
    }
   }

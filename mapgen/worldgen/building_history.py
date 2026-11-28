@@ -633,6 +633,7 @@ def _need(d: dict, keys, where: str) -> None:
 ARCH_FIELDS = ("admin", "barracks_levels", "barracks_states", "construction", "port_level", "port_states",
                "trade_level", "trade_states", "farm_share", "logging_share", "workforce_share", "industry")
 INDUSTRY_FILE = "01_industry.txt"
+MINE_FILE = "03_mines.txt"                    # a run of these in a top-up order is one round-robin tier (#11821)
 
 
 def _check_industry(value, where: str) -> None:
@@ -1103,15 +1104,34 @@ def _ceil_div(a: float, b: int) -> int:
     return -(-int(round(a * 4)) // (b * 4))         # ceil(a / b) for a in steps of 0.25 (the ratio times whole pops)
 
 
+def _topup_tiers(order: list[str], world: World) -> list[list[str]]:
+    """The top-up order cut into tiers: each run of consecutive mines (``03_mines.txt``) is one tier, filled round-robin;
+    every other building is a tier of its own."""
+    tiers: list[list[str]] = []
+    prev_mine = False
+    for bid in order:
+        mine = world.buildings[bid].file == MINE_FILE
+        if mine and prev_mine:
+            tiers[-1].append(bid)
+        else:
+            tiers.append([bid])
+        prev_mine = mine
+    return tiers
+
+
 def _topup(units, ts, prof, cfg, world, ctx, state) -> None:
     """Idle top-up (#11821). A unit whose idle estimate is over ``idle_target`` of its workforce gets levels of the
-    archetype's ``topup`` buildings (else ``topup_default``), in order, from its own unused capped resources, until the
-    estimate reaches the target. Each placement goes through ``_try_place(override=False)``, so the tech gate, the
-    caps and the port rule drop instead of raising; the budget is what is left of the unit's ``workforce_share`` and of
-    the 40 % hard cap, counting the owner-building jobs each level adds. Levels of a building the unit already has
-    (profile or override) are added to that entry, so there is one ``create_building`` per building. A unit an
-    ``accepted_idle`` row names is skipped. Why a unit stays over the target is kept in ``Unit.topup_short``."""
-    order = prof.get("topup") or cfg.topup_default
+    archetype's ``topup`` buildings (else ``topup_default``) from its own unused capped resources, until the estimate
+    reaches the target. The order is taken tier by tier (``_topup_tiers``): a fishing wharf or logging camp is a tier of
+    its own, and a run of mines is one tier filled one level at a time round-robin over the mine types the unit has (in
+    the listed sequence), so the mines spread in proportion to the resources instead of the first type taking them all.
+    Each placement goes through ``_try_place(override=False)``, so the tech gate, the caps and the port rule drop instead
+    of raising; the budget is what is left of the unit's ``workforce_share`` and of the 40 % hard cap, counting the
+    owner-building jobs each level adds. Levels of a building the unit already has (profile or override) are added to
+    that entry, so there is one ``create_building`` per building. A unit an ``accepted_idle`` row names is skipped. Why a
+    unit stays over the target is kept in ``Unit.topup_short``."""
+    tiers = _topup_tiers(prof.get("topup") or cfg.topup_default, world)
+    order = [bid for t in tiers for bid in t]
     accepted = {(o["key"], o["tag"]) for o in cfg.accepted_idle}
     for u in units:
         u.workforce = WORKING_ADULT_RATIO * u.pop
@@ -1128,59 +1148,82 @@ def _topup(units, ts, prof, cfg, world, ctx, state) -> None:
         capped = dict(r.capped)
         reasons: list[str] = []
         budget_out = False
-        for bid in order:
-            excess = idle_estimate(world, u, u.jobs + _owner_jobs(u, world, ts), sj) - goal
-            if excess <= 0:
-                break
-            left = capped.get(bid, 0) - s["cap"].get(bid, 0)
-            if left <= 0:
-                continue                                    # no such resource, or used up already
+
+        def excess() -> float:
+            return idle_estimate(world, u, u.jobs + _owner_jobs(u, world, ts), sj) - goal
+
+        def left(bid: str) -> int:
+            return capped.get(bid, 0) - s["cap"].get(bid, 0)
+
+        def hard() -> int:
+            return int(JOB_SHARE_CAP * u.pop) - u.jobs - _owner_jobs(u, world, ts)
+
+        def jobs_of(bid: str) -> tuple[int, int] | None:
+            """(jobs per level, owner-building jobs per level), or None (reason recorded) when it cannot be placed."""
             b = world.buildings[bid]
             if b.city_type == "port" and not r.port:
                 reasons.append(f"{bid} needs a port hub")
-                continue
+                return None
             g = building_gate(b, ts)
             pms, why_not = (None, g) if g else choose_pms(b, world.groups, world.pms, ts)
             if pms is None:
                 reasons.append(f"tech gate: {why_not}")
-                continue
-            jpl = sum(world.pms[m].jobs for m in pms)
+                return None
             private = _ownership_mode(b, ts.laws, ts.resolved)
             ob = world.buildings.get(private) if private else None
             placeable = ob is not None and not building_gate(ob, ts) and choose_pms(ob, world.groups, world.pms, ts)[0]
-            ojpl = _owner_jpl(world, private, ts) if placeable else 0
-            per = jpl + ojpl
-            if per <= 0:
-                continue
-            hard = int(JOB_SHARE_CAP * u.pop) - u.jobs - _owner_jobs(u, world, ts)
-            room = min(s["rem"][0], hard) // per
-            need = _ceil_div(excess, per)
-            if room <= 0:
-                reasons.append("workforce share used up" if s["rem"][0] <= hard else "40 % job cap reached")
-                budget_out = True
-                break
-            lv = min(need, left, room)
+            jpl, ojpl = sum(world.pms[m].jobs for m in pms), (_owner_jpl(world, private, ts) if placeable else 0)
+            return (jpl, ojpl) if jpl + ojpl > 0 else None
+
+        def place(bid: str, lv: int, jpl: int, ojpl: int) -> int:
             n, mark = len(u.placed), len(u.dropped)
             _try_place(u, bid, lv, ctx, [lv * jpl], s["ar"], s["cap"], False, TOPUP_WHY)
             if len(u.placed) == n:
-                reasons += [f"{b_}: {w_}" for b_, w_ in u.dropped[mark:]]
+                reasons.extend(f"{b_}: {w_}" for b_, w_ in u.dropped[mark:])
                 del u.dropped[mark:]
-                continue
+                return 0
             new = u.placed[-1]
             s["rem"][0] -= new.levels * (jpl + (ojpl if new.private else 0))
-            u.topup.append((bid, new.levels))
+            i = next((i for i, (b_, _) in enumerate(u.topup) if b_ == bid), None)
+            if i is None:
+                u.topup.append((bid, new.levels))
+            else:
+                u.topup[i] = (bid, u.topup[i][1] + new.levels)
             old = next((x for x in u.placed[:-1] if x.building == bid and x.pms == new.pms and x.private == new.private), None)
             if old is not None:                             # one create_building per building: add to the earlier entry
                 old.levels += new.levels
                 u.placed.pop()
-            if lv == room < need and room < left:
-                hard = int(JOB_SHARE_CAP * u.pop) - u.jobs - _owner_jobs(u, world, ts)
-                reasons.append("workforce share used up" if s["rem"][0] <= hard else "40 % job cap reached")
-                budget_out = True
+            return new.levels
+
+        for tier in tiers:
+            if budget_out or excess() <= 0:
                 break
-        if idle_estimate(world, u, u.jobs + _owner_jobs(u, world, ts), sj) > goal:
+            cands = []
+            for bid in tier:
+                if left(bid) <= 0:
+                    continue                                # no such resource, or used up already
+                j = jobs_of(bid)
+                if j is not None:
+                    cands.append((bid, *j))
+            while cands and not budget_out:
+                for c in list(cands):
+                    bid, jpl, ojpl = c
+                    ex = excess()
+                    if ex <= 0:
+                        cands = []
+                        break
+                    per = jpl + ojpl
+                    room = min(s["rem"][0], hard()) // per
+                    if room <= 0:
+                        reasons.append("workforce share used up" if s["rem"][0] <= hard() else "40 % job cap reached")
+                        budget_out = True
+                        break
+                    step = min(_ceil_div(ex, per), left(bid), room) if len(cands) == 1 else 1
+                    if not place(bid, step, jpl, ojpl) or left(bid) <= 0:
+                        cands.remove(c)
+        if excess() > 0:
             if not budget_out:
-                unused = {b_: capped[b_] - s["cap"].get(b_, 0) for b_ in order if capped.get(b_, 0) - s["cap"].get(b_, 0) > 0}
+                unused = {b_: left(b_) for b_ in order if left(b_) > 0}
                 reasons.append("resources: no unused capacity left in the top-up order's buildings"
                                + (f" (left but not placeable: {', '.join(f'{k} {v}' for k, v in unused.items())})" if unused else ""))
             u.topup_short = "; ".join(dict.fromkeys(reasons))

@@ -75,4 +75,9 @@ POPS = {
 			create_pop = { culture = test size = 100000 }
 		}
 	}
+	s:STATE_OMICRON = {
+		region_state:FFF = {
+			create_pop = { culture = test size = 100000 }
+		}
+	}
 }

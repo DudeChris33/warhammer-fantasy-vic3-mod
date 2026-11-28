@@ -137,6 +137,14 @@
    ],
    "owner": "FFF",
    "scope": "drawn"
+  },
+  "STATE_OMICRON": {
+   "naming_anchor": [
+    85,
+    85
+   ],
+   "owner": "FFF",
+   "scope": "drawn"
   }
  }
 }

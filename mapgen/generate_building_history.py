@@ -151,6 +151,14 @@ def run_fixture_check(fixture: Path) -> None:
     assert any("STATE_XI" in w and "resources" in w for w in p.warnings), p.warnings
     assert not any("STATE_NU" in w or "STATE_MU" in w for w in p.warnings), p.warnings
     assert "idle" in bh.summary(p, world) and "STATE_MU" in bh.markdown_report(cfg, world, p)
+    # a run of mines in the order is one tier filled one level at a time round-robin (OMICRON: iron 10 and coal 10 for the
+    # 8 levels it needs give 4 + 4, not 8 iron); every other building is a tier of its own
+    assert bh._topup_tiers(cfg.archetypes["miner"]["topup"], world) == [["building_iron_mine", "building_coal_mine"],
+                                                                        ["building_logging_camp"]]
+    assert bh._topup_tiers(cfg.topup_default, world) == [["building_logging_camp"], ["building_iron_mine"]]
+    om = by[("STATE_OMICRON", "FFF")]
+    assert om.topup == [("building_iron_mine", 4), ("building_coal_mine", 4)] and om.idle_after == 12500, (om.topup, om.idle_after)
+    assert [(x.building, x.levels) for x in om.placed if x.why == bh.TOPUP_WHY] == om.topup, om.placed
 
     # port coverage (#10453): a piece the profile port missed gets a level-1 port in its best host; a piece with no port
     # site is reported; a tag without the port's tech is reported, not an error; a split state's other owner holds the hub
@@ -167,7 +175,7 @@ def run_fixture_check(fixture: Path) -> None:
                    ("AAA", ("STATE_DELTA", "STATE_GAMMA")): "tech-dropped", ("AAA", ("STATE_EPSILON",)): "landlocked",
                    ("AAA", ("STATE_ZETA",)): "landlocked",
                    ("FFF", ("STATE_MU",)): "landlocked", ("FFF", ("STATE_NU",)): "landlocked",
-                   ("FFF", ("STATE_XI",)): "landlocked",
+                   ("FFF", ("STATE_XI",)): "landlocked", ("FFF", ("STATE_OMICRON",)): "landlocked",
                    ("CCC", ("STATE_BETA",)): "landlocked"}, cov    # CCC: one piece, but off the largest landmass
 
     def refuses(mutate, needle: str, *needles: str) -> None:

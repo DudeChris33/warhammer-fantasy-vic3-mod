@@ -3,3 +3,8 @@ building_iron_mine = {
 	city_type = mine
 	ownership_type = self
 }
+building_coal_mine = {
+	production_method_groups = { pmg_mine }
+	city_type = mine
+	ownership_type = self
+}
