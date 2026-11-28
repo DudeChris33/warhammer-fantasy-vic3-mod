@@ -15,6 +15,8 @@ and their masks are not touched.
 Inputs (all committed or already-registered sources; nothing new is sourced):
 
 * ``map_data/heightmap.png`` -> elevation (m) and slope (cliffs, snow line).
+* ``mapgen/config/ulthuan_climate.json`` (+ ``map_data/provinces.png`` and the province and land-region
+  indices) -> Ulthuan's rule land, kept clear of the snow line (#11805).
 * ``mapgen/derived/land_sea_mask.png`` / ``lake_mask.png`` -> land, sea, lake.
 * ``mapgen/derived/arable_heatmap.png`` -> fertility (grass lushness, forest).
 * ``sources/originals/tww3_climate.jpg`` -> biome class (temperate, mountain,
@@ -65,7 +67,8 @@ fill, wind-model class in gaps, polar rules, TWW3 mountain demoted where our rel
 seeded displacement of class edges), a weight per material per cell from biome,
 fertility, elevation and seeded smooth noise (rock on high ground in every class),
 a Gaussian blend, the top three per cell; then at full
-resolution cliff (by slope) and snow (by a latitude-dependent snow line) are added
+resolution cliff (by slope) and snow (by a latitude-dependent snow line; none on Ulthuan's rule land,
+``worldgen.ulthuan_climate``, #11805: the island has no winter outside its mountains and Nagarythe) are added
 as two more candidates, merged into a slot of the same material when one exists,
 and the top three are quantised to weights summing to 255.
 
@@ -319,6 +322,7 @@ class Inputs:
     placed: np.ndarray      # bool [H/Q, W/Q], sampled through a pair-based placement, not the frame warp
     biome_model: np.ndarray  # uint8 [H/Q, W/Q], wind-model class (UNKNOWN on its sea)
     biome_ow: np.ndarray     # uint8 [H/Q, W/Q], Old World mod settlement class (UNKNOWN where none)
+    no_winter: np.ndarray | None = None  # bool [H, W], Ulthuan's rule land (#11805): no latitude snow line; None = none
 
 
 def load_elevation() -> np.ndarray:
@@ -701,9 +705,10 @@ def load_inputs() -> Inputs:
     for name, a in (("land_sea_mask", land), ("lake_mask", lake), ("arable_heatmap", arable)):
         if a.shape != (H, W):
             raise SystemExit(f"{name}: expected {W}x{H}, got {a.shape[1]}x{a.shape[0]}")
+    _ul_def, ul = ulthuan_climate.load_masks()
     return Inputs(land=land & ~lake, lake=lake, elev=elev, arable=arable,
                   biome_tww3=biome, covered=covered, placed=placed, biome_model=model_biomes(),
-                  biome_ow=ow_settlement_biomes())
+                  biome_ow=ow_settlement_biomes(), no_winter=ul.rule)
 
 
 # --------------------------------------------------------------------------- rules
@@ -1005,6 +1010,8 @@ def build(inp: Inputs, seed: int, *, verbose: bool = True) -> tuple[np.ndarray, 
         el = elev_c[y0:y1]
         cliff = smoothstep(sl, *CLIFF_SLOPE) * landb
         snow = smoothstep(el, snowline[y0:y1, None] - SNOW_BAND_M, snowline[y0:y1, None] + SNOW_BAND_M) * landb
+        if inp.no_winter is not None:     # Ulthuan's rule land has no winter (Chris 2026-11-20, #11805)
+            snow = snow * ~inp.no_winter[y0:y1]
         snow *= 1.0 - 0.5 * cliff
         keep = np.clip(1.0 - cliff - snow, 0.0, 1.0)
         cand_w[:3] *= keep
