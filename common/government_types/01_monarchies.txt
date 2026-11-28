@@ -45,6 +45,38 @@ gov_enlightened_despotate = {
 	}
 }
 
+# Partial port of vanilla common/government_types/01_monarchies.txt:1401 (gov_tsardom; #12083). No DLC gate in vanilla.
+# Re-keyed: the Russia branch of the tag gate is now wh_country_is_tzardom = yes (Kislev's tag KIS only).
+# Dropped: the Bulgaria branch of the tag gate.
+# Neutralized: NOT = { has_journal_entry = je_russia_provisional_government } is NOT = { always = no } (a missing journal entry is a hard load error).
+# Dropped: is_domain_alliance_gov = no (the trigger is not defined in this mod; the scripted_triggers folder is blanked).
+# Prunes: no country except KIS gets the Tzar titles; a released Praag or Erengrad falls through to the generic type below.
+# Order (#6642, first match wins): listed before gov_decentralized_realm and every empire and kingdom type, gov_absolute_kingdom included, so KIS gets it.
+gov_tsardom = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_TSAR"
+	female_ruler = "RULER_TITLE_TSARINA"
+
+	male_heir = "RULER_TITLE_TSESAREVICH"
+	female_heir = "RULER_TITLE_TSAREVNA"
+
+	possible = {
+		has_law = law_type:law_monarchy
+		wh_country_is_tzardom = yes
+		NOT = { is_subject_type = subject_type_crown_land }
+		NOT = { always = no }  # [#12083] was: has_journal_entry = je_russia_provisional_government
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
 gov_decentralized_realm = {
 	transfer_of_power = hereditary
 

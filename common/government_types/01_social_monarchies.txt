@@ -1,4 +1,37 @@
 ﻿### For social monarchies. This exists so that the various monarch titles are preserved after instating a social monarchy.
+# Partial port of vanilla common/government_types/01_social_monarchies.txt:694 (gov_social_monarchy_tsardom; #12083). No DLC gate in vanilla.
+# Re-keyed: the Russia branch of the tag gate is now wh_country_is_tzardom = yes (Kislev's tag KIS only).
+# Dropped: the Bulgaria branch of the tag gate and its heir ?= { has_template = BUL_ferdinand_i } test.
+# Neutralized: NOT = { has_journal_entry = je_russia_provisional_government } is NOT = { always = no } (a missing journal entry is a hard load error).
+# Prunes: no country except KIS gets the Tzar titles; a released Praag or Erengrad falls through to the generic type below.
+# Order (#6642, first match wins): listed directly before gov_social_monarchy_empire, so KIS gets it.
+gov_social_monarchy_tsardom = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_TSAR"
+	female_ruler = "RULER_TITLE_TSARINA"
+
+	male_heir = "RULER_TITLE_TSESAREVICH"
+	female_heir = "RULER_TITLE_TSAREVNA"
+
+	possible = {
+		has_law = law_type:law_social_monarchy
+		coa_fascist_trigger = no
+		coa_absolute_monarchy_trigger = no
+		wh_country_is_tzardom = yes
+		NOT = { is_subject_type = subject_type_crown_land }
+		NOT = { always = no }  # [#12083] was: has_journal_entry = je_russia_provisional_government
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
 gov_social_monarchy_empire = {
 	transfer_of_power = hereditary
 
@@ -182,6 +215,39 @@ gov_social_monarchy_city_state = {
 	}
 }
 
+# Partial port of vanilla common/government_types/01_social_monarchies.txt:2492 (gov_social_monarchy_tsardom_fascist; #12083). No DLC gate in vanilla.
+# Re-keyed: the Russia branch of the tag gate is now wh_country_is_tzardom = yes (Kislev's tag KIS only).
+# Dropped: the Bulgaria branch of the tag gate and its heir ?= { has_template = BUL_ferdinand_i } test.
+# Neutralized: NOT = { has_journal_entry = je_russia_provisional_government } is NOT = { always = no } (a missing journal entry is a hard load error).
+# Prunes: no country except KIS gets the Tzar titles; a released Praag or Erengrad falls through to the generic type below.
+# Order (#6642, first match wins): listed directly before gov_social_monarchy_empire_fascist, so KIS gets it.
+gov_social_monarchy_tsardom_fascist = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_TSAR"
+	female_ruler = "RULER_TITLE_TSARINA"
+
+	male_heir = "RULER_TITLE_TSESAREVICH"
+	female_heir = "RULER_TITLE_TSAREVNA"
+
+	possible = {
+		has_law = law_type:law_social_monarchy
+		coa_fascist_trigger = yes
+		coa_absolute_monarchy_trigger = no
+		wh_country_is_tzardom = yes
+		NOT = { is_subject_type = subject_type_crown_land }
+		NOT = { always = no }  # [#12083] was: has_journal_entry = je_russia_provisional_government
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
 gov_social_monarchy_empire_fascist = {
 	transfer_of_power = hereditary
 
@@ -353,6 +419,38 @@ gov_social_monarchy_city_state_fascist = {
 		coa_fascist_trigger = yes
 		coa_absolute_monarchy_trigger = no
 		country_tier = city_state
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# Partial port of vanilla common/government_types/01_social_monarchies.txt:4260 (gov_social_monarchy_tsardom_absolutist; #12083). No DLC gate in vanilla.
+# Re-keyed: the Russia branch of the tag gate is now wh_country_is_tzardom = yes (Kislev's tag KIS only).
+# Dropped: the Bulgaria branch of the tag gate and its heir ?= { has_template = BUL_ferdinand_i } test.
+# Neutralized: NOT = { has_journal_entry = je_russia_provisional_government } is NOT = { always = no } (a missing journal entry is a hard load error).
+# Prunes: no country except KIS gets the Tzar titles; a released Praag or Erengrad falls through to the generic type below.
+# Order (#6642, first match wins): listed directly before gov_social_monarchy_empire_absolutist, so KIS gets it.
+gov_social_monarchy_tsardom_absolutist = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_TSAR"
+	female_ruler = "RULER_TITLE_TSARINA"
+
+	male_heir = "RULER_TITLE_TSESAREVICH"
+	female_heir = "RULER_TITLE_TSAREVNA"
+
+	possible = {
+		has_law = law_type:law_social_monarchy
+		coa_absolute_monarchy_trigger = yes
+		wh_country_is_tzardom = yes
+		NOT = { is_subject_type = subject_type_crown_land }
+		NOT = { always = no }  # [#12083] was: has_journal_entry = je_russia_provisional_government
 		has_gov_regency = no
 	}
 
