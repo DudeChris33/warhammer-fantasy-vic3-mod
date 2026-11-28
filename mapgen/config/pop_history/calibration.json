@@ -397,6 +397,12 @@
    "why": "Holds that fell to greenskins, skaven or Chaos keep a remnant of their old population; the Norse Dwarf holds (Kraka Drak, Kraka Ravnvake, Kraka Ornsmotek) are small.",
    "confidence": "low"
   },
+  "KIS": {
+   "canon": 650000,
+   "source": "inferred: United Kislev (#12081), the nine former Kislev tags' totals less the four oblasts that start unowned",
+   "why": "Kislev starts as one Tzardom holding 17 states. The nine old Kislev tags held 17,625,000 people at game scale; the Troll Country, Sturen Ridge, Chamon Dharek and Goromadny Hold, which now start unowned, held 1,421,313; the rest, 16,203,687 at x25, is 648,147 canon, rounded to the nearest 5,000.",
+   "confidence": "low"
+  },
   "KSV": {
    "canon": 240000,
    "source": "inferred: Kislev proper, sized against the Empire (WFRP Realm of the Ice Queen; Kislev is a thinly settled frontier realm)",

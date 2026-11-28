@@ -382,6 +382,12 @@
    "source": "inferred: tech tier 3 (mapgen/config/country_history)",
    "why": "Norse Dwarf hold"
   },
+  "KIS": {
+   "wealth": "low",
+   "literacy": "low",
+   "source": "inferred: tech tier 5 (mapgen/config/country_history)",
+   "why": "Tier 5: agrarian realm; most pops are poor and unlettered."
+  },
   "KSV": {
    "wealth": "low",
    "literacy": "low",

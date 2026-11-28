@@ -8,5 +8,9 @@
     "moved, an empty or duplicate list, a tag with no non-dynamic common/country_definitions entry, UNO, a claimant",
     "that is the sole owner of the whole state, a row on a state that emits no create_state. No file = no claims."
   ],
-  "states": {}
+  "states": {
+    "STATE_CHAMON_DHAREK": {"anchor": [4233, 522], "claims": ["KIS"]},
+    "STATE_STUREN_RIDGE": {"anchor": [4332, 496], "claims": ["KIS"]},
+    "STATE_TROLL_COUNTRY": {"anchor": [4281, 504], "claims": ["KIS"]}
+  }
 }

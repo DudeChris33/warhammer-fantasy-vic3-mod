@@ -20,15 +20,17 @@
 # Country display names/adjectives live in localization/english/countries_kislev_l_english.yml.
 # The KIS formation rule lives in common/country_formation/01_kislev_formables.txt.
 
-################ KIS — Kislev; the formable united Tzardom ################
-# Formable only: United Kislev carries BOTH founding peoples, gospodar and ungol.
+################ KIS — Kislev; the united Tzardom ################
+# Starts as one Tzardom owning 17 states (Chris, 2026-11-28, #12081), so its colour is the painted legend colour
+# (mapgen/config/state_ownership_legend.json). United Kislev carries BOTH founding peoples, gospodar and ungol.
+# The nine tags below own nothing at start (cleanup #12082); the formation rule is kept for a broken-up Tzardom.
 
 KIS = {
 	color = { 96 128 168 }
 	country_type = recognized
 	tier = kingdom
 	cultures = { gospodar ungol }
-	capital = STATE_THE_DOBRYRION # Kislev city, held by KSV at start
+	capital = STATE_THE_DOBRYRION # Kislev city, held by KIS at start
 }
 
 ################ KSV — Kislev; the capital oblast and the Tzar's seat ################

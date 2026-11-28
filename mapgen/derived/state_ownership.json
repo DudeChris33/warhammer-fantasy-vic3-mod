@@ -511,7 +511,7 @@
     4266,
     599
    ],
-   "owner": "UNG",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_CASTLE_MOUSILLON": {
@@ -592,7 +592,7 @@
     4233,
     522
    ],
-   "owner": "UNG",
+   "owner": "unowned",
    "scope": "drawn"
   },
   "STATE_CHATEAU_LOVARRE": {
@@ -934,7 +934,7 @@
     4416,
     591
    ],
-   "owner": "BOL",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_DUSK_PEAKS": {
@@ -1044,7 +1044,7 @@
     4473,
     623
    ],
-   "owner": "PRA",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_EAST_AVERLAND": {
@@ -1161,7 +1161,7 @@
     4332,
     646
    ],
-   "owner": "ERE",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_ESTALIAN_HIGHLANDS": {
@@ -1293,7 +1293,7 @@
     4384,
     525
    ],
-   "owner": "DOL",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_FOUNDRY_DISTRICT": {
@@ -1428,7 +1428,7 @@
     4556,
     526
    ],
-   "owner": "VOL",
+   "owner": "unowned",
    "scope": "drawn"
   },
   "STATE_GRAVE_OF_CUILEUX": {
@@ -1662,7 +1662,7 @@
     4381,
     769
    ],
-   "owner": "KSV",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_IRONCRAFT_MOUNTAINS": {
@@ -1851,7 +1851,7 @@
     4530,
     716
    ],
-   "owner": "ROP",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_KRAKA_DRAK": {
@@ -2667,7 +2667,7 @@
     4397,
     687
    ],
-   "owner": "KSV",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_MERMEDUS_COAST": {
@@ -2946,7 +2946,7 @@
     4363,
     594
    ],
-   "owner": "BOL",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_NORTHERN_SAPHERY": {
@@ -3458,7 +3458,7 @@
     4538,
     598
    ],
-   "owner": "VOL",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_SHADOW_MARCH": {
@@ -3593,7 +3593,7 @@
     4446,
     786
    ],
-   "owner": "KSV",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_SOUTHERN_SAPHERY": {
@@ -3782,7 +3782,7 @@
     4332,
     496
    ],
-   "owner": "TRO",
+   "owner": "unowned",
    "scope": "drawn"
   },
   "STATE_SUBATUUN": {
@@ -3917,7 +3917,7 @@
     4442,
     734
    ],
-   "owner": "KSV",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_THE_DRAGON_SPINE": {
@@ -3944,7 +3944,7 @@
     4458,
     550
    ],
-   "owner": "DOL",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_THE_ROPSALS": {
@@ -3953,7 +3953,7 @@
     4579,
     622
    ],
-   "owner": "ROP",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_THE_SCARAB_CITY": {
@@ -3998,7 +3998,7 @@
     4472,
     682
    ],
-   "owner": "PRA",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_THE_VELDT": {
@@ -4184,7 +4184,7 @@
     4281,
     504
    ],
-   "owner": "TRO",
+   "owner": "unowned",
    "scope": "drawn"
   },
   "STATE_TURTLE_ISLES": {
@@ -4229,7 +4229,7 @@
     4305,
     569
    ],
-   "owner": "UNG",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_UNICORN_GATE": {
@@ -4414,7 +4414,7 @@
     4330,
     716
    ],
-   "owner": "KSV",
+   "owner": "KIS",
    "scope": "drawn"
   },
   "STATE_WESTERN_QUITTAX": {

@@ -794,6 +794,9 @@
   "KRV": {
    "archetype": "norse_dwarf_hold"
   },
+  "KIS": {
+   "archetype": "kislev_oblast"
+  },
   "KSV": {
    "archetype": "kislev_oblast"
   },

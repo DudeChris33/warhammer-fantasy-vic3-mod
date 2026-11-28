@@ -130,6 +130,15 @@
     182
    ]
   },
+  "KIS": {
+   "name": "Kislev",
+   "color": [
+    96,
+    128,
+    168
+   ],
+   "note": "United Kislev (#12081): the country definition colour, unchanged. dE76 7.9 to the nearest legend entry (CRB), 22.0 to the nearest neighbouring owner (OST)."
+  },
   "ERE": {
    "name": "Erengrad",
    "color": [

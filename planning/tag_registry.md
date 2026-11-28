@@ -35,7 +35,7 @@ Filed by epic #3414 (child #3415).
 - [x] 18 Naggaroth (7)
 - [x] 19 Lustria (30)
 
-**Total: 268 tags** (17 formables, 237 starts, 14 reserved; recounted from the roster rows in #10215, UNO included) — all 20 regions resolved (17 with tags; Ind, Khuresh,
+**Total: 268 tags** (16 formables, 238 starts, 14 reserved; recounted from the roster rows in #10215, UNO included) — all 20 regions resolved (17 with tags; Ind, Khuresh,
 Nippon deferred with 0), plus the `98_unclaimed` placeholder owner `UNO` (#6391). Content is **honest, well-attested Warhammer
 Fantasy Battle canon** — Total War video-game inventions excluded unless explicitly folded into
 Warhammer: The Old World (2023+) and confirmed by Chris.
@@ -444,7 +444,7 @@ state (the Forest of Sighs, in Norsca's state file); see the wood-elves conventi
 | XSD | `00_norsca` | Skaven Clan D (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by MDR (#10199); never reuse |
 | SOT | `00_norsca` | Sisters of Twilight | start | `wood_elf` | Forest of Sighs (West Helspire Mountains, SOT slice) | `principality`/`unrecognized`; Naestra and Arahan's wood-elf realm; filed by state geography (#6373) |
 
-### 01 KISLEV (gospodar, ungol) — 10 tags; KIS formable
+### 01 KISLEV (gospodar, ungol) — 10 tags; KIS starts as the one Tzardom
 
 3 cities + Ungol/Gospodar peoples are solid; Troll Country, Dolgan, Roppsmenn, Bolgasgrad, Volksgrad
 are medium-confidence (wiki-aggregated). Density lever: many more RPG-sourcebook villages exist if
@@ -452,7 +452,7 @@ oblast depth is wanted. United Kislev (KIS) carries both founding cultures. (App
 
 | TAG | Region file | Polity | Kind | Primary culture | Placeholder capital | Notes |
 |-----|-------------|--------|------|-----------------|---------------------|-------|
-| KIS | `01_kislev` | Kislev (Tzardom) | formable | `gospodar`, `ungol` | Kislev (The Dobryrion) | United Kislev — both founding peoples |
+| KIS | `01_kislev` | Kislev (Tzardom) | start | `gospodar`, `ungol` | Kislev (The Dobryrion) | United Kislev — both founding peoples; owns 17 states at start (Chris, 2026-11-28, #12081), the other nine tags own nothing (cleanup #12082) |
 | KSV | `01_kislev` | Kislev | start | `gospodar` | Kislev | the capital oblast, Tzar's seat |
 | ERE | `01_kislev` | Erengrad | start | `gospodar`, `ungol` | Erengrad | western port city, gospodar-founded amid Ungol lands |
 | PRA | `01_kislev` | Praag | start | `gospodar` | Praag | northern frontier city |

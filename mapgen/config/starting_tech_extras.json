@@ -76,19 +76,12 @@
   "AQU": [
    "admiralty"
   ],
-  "ERE": [
-   "admiralty",
-   "drydocks",
-   "artillery"
-  ],
-  "KSV": [
+  "KIS": [
    "rationalism",
    "academia",
    "banking",
-   "artillery"
-  ],
-  "PRA": [
-   "artillery"
+   "artillery",
+   "drydocks"
   ],
   "MIR": [
    "crystal_glass",

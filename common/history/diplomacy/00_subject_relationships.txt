@@ -103,30 +103,6 @@
 			type = protectorate
 		}
 	}
-	c:KSV ?= {
-		# Oblast of the Tzar/Tzarina of Kislev (WFB Kislev lore) - contested
-		# Engine type is protectorate, not vassal: vassal needs an unrecognized overlord and KSV is recognized (#6576); protectorate takes a recognized overlord.
-		create_diplomatic_pact = {
-			country = c:ERE
-			type = protectorate
-		}
-		create_diplomatic_pact = {
-			country = c:PRA
-			type = protectorate
-		}
-		create_diplomatic_pact = {
-			country = c:BOL
-			type = protectorate
-		}
-		create_diplomatic_pact = {
-			country = c:VOL
-			type = protectorate
-		}
-		create_diplomatic_pact = {
-			country = c:TRO
-			type = protectorate
-		}
-	}
 	c:LOT ?= {
 		# The Phoenix King rules all Ten Kingdoms; Finubar, the Phoenix King at start, is Lothern's prince (WFB High Elves army book) (#8444).
 		# Protectorates, not vassals (the REI pattern): each prince rules his kingdom in his own right, and protectorate takes a recognized overlord.

@@ -1,0 +1,124 @@
+{
+  "_note": "Dormant: these start tags own no state at the start date (mapgen/derived/state_ownership.json), so the validator and the generators do not read this folder and the entries may be stale. When a tag gains land, move its entry back into the region file (and its baseline here if the region file is gone). Kislev starts as the one Tzardom KIS (#12081): these nine tags own nothing; #12082 cleans them up.",
+  "region": "01_kislev",
+  "baseline": {
+    "laws": {
+      "lawgroup_army_model": "law_peasant_levies",
+      "lawgroup_bureaucracy": "law_hereditary_bureaucrats",
+      "lawgroup_church_and_state": "law_state_religion",
+      "lawgroup_citizenship": "law_subjecthood",
+      "lawgroup_distribution_of_power": "law_oligarchy",
+      "lawgroup_governance_principles": "law_monarchy",
+      "lawgroup_internal_security": "law_no_home_affairs",
+      "lawgroup_navy_model": "law_merchant_navy",
+      "lawgroup_colonization": "law_no_colonial_affairs",
+      "lawgroup_economic_system": "law_traditionalism",
+      "lawgroup_trade_policy": "law_mercantilism",
+      "lawgroup_taxation": "law_land_based_taxation",
+      "lawgroup_land_reform": "law_tenant_farmers",
+      "lawgroup_policing": "law_no_police",
+      "lawgroup_education_system": "law_no_schools",
+      "lawgroup_health_system": "law_no_health_system",
+      "lawgroup_free_speech": "law_right_of_assembly",
+      "lawgroup_labor_rights": "law_no_workers_rights",
+      "lawgroup_childrens_rights": "law_child_labor_allowed",
+      "lawgroup_rights_of_women": "law_women_own_property",
+      "lawgroup_welfare": "law_no_social_security",
+      "lawgroup_migration": "law_migration_controls",
+      "lawgroup_slavery": "law_slavery_banned",
+      "lawgroup_labour_associations": "law_guild_system"
+    },
+    "ruling_igs": [
+      "ig_landowners",
+      "ig_devout"
+    ],
+    "tax_level": "low",
+    "taxed_goods": [
+      "liquor"
+    ],
+    "institutions": {},
+    "suggested_ig_names": {
+      "ig_landowners": "Boyars",
+      "ig_devout": "Cults of Ursun, Dazh and Tor"
+    },
+    "source": "canon: WFB Kislev background (Boyars under the Tzar); TW:WH3 Kislev; inferred for mundane law groups",
+    "why": "Kislev is a boyar-ruled steppe monarchy with a gunpowder-capable but agrarian, cult-heavy society: peasant levies, hereditary boyar administration, land tax, guilds in its cities"
+  },
+  "tags": {
+    "BOL": {
+      "confidence": "low",
+      "note": "Baseline unchanged: medium-confidence oblast town."
+    },
+    "DOL": {
+      "profile": "ungol_tribe",
+      "confidence": "medium"
+    },
+    "ERE": {
+      "confidence": "medium",
+      "ruling_igs": [
+        "ig_landowners",
+        "ig_petty_bourgeoisie"
+      ],
+      "justify": {
+        "ruling_igs": {
+          "source": "canon: WFB Kislev (Erengrad is the realm's trade port at the mouth of the Lynsk)",
+          "why": "Merchants share power with the boyars in the port city."
+        }
+      }
+    },
+    "KSV": {
+      "confidence": "high",
+      "laws": {
+        "lawgroup_distribution_of_power": "law_autocracy",
+        "lawgroup_army_model": "law_professional_army"
+      },
+      "ruling_igs": [
+        "ig_landowners",
+        "ig_armed_forces"
+      ],
+      "justify": {
+        "laws.lawgroup_distribution_of_power": {
+          "source": "canon: WFB Kislev (ruled by the Tzar from Kislev city)",
+          "why": "The Tzar holds the Ice Court and the seat of the realm: autocracy for the capital oblast."
+        },
+        "laws.lawgroup_army_model": {
+          "source": "canon: WFB Kislev (Tzar's Guard, Winged Lancers, Streltsi handgunners are standing troops)",
+          "why": "The Tzar's own regiments are professional, unlike boyar levies elsewhere."
+        },
+        "ruling_igs": {
+          "source": "canon: WFB Kislev (Winged Lancers and Tzar's Guard beside the boyars)",
+          "why": "Court plus standing regiments rather than the cults."
+        }
+      }
+    },
+    "PRA": {
+      "confidence": "medium",
+      "ruling_igs": [
+        "ig_armed_forces",
+        "ig_landowners"
+      ],
+      "justify": {
+        "ruling_igs": {
+          "source": "canon: WFB Kislev (Praag is the northern fortress-city facing Chaos)",
+          "why": "Garrison and boyars run a frontier city under permanent siege."
+        }
+      }
+    },
+    "ROP": {
+      "profile": "ungol_tribe",
+      "confidence": "medium"
+    },
+    "TRO": {
+      "profile": "ungol_tribe",
+      "confidence": "low"
+    },
+    "UNG": {
+      "profile": "ungol_tribe",
+      "confidence": "high"
+    },
+    "VOL": {
+      "confidence": "low",
+      "note": "Baseline unchanged: medium-confidence oblast town."
+    }
+  }
+}
