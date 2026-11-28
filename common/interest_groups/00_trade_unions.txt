@@ -51,6 +51,14 @@
 				add_ideology = ideology_egalitarian_modern
 			}
 		}
+
+		# [#12085] Kislev's own name (localization/english/wh_interest_groups_l_english.yml). Country scope, after the trait block and the feminism swap.
+		if = {
+			limit = { wh_pb_leader_kislevite = yes }
+			ig:ig_trade_unions ?= {
+				set_interest_group_name = ig_kislev_shipwrights_guild
+			}
+		}
 	}
 
 	on_disable = {}

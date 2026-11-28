@@ -1,0 +1,33 @@
+﻿l_english:
+ # Kislev's own names for seven of the eight interest groups (#12085; name table accepted by Chris, 2026-11-27, "approved for now, might revert later").
+ # Set in each group's on_enable in common/interest_groups/00_*.txt, one branch per file, gated on wh_pb_leader_kislevite (the devout on the Kislevite Pantheon as state faith).
+ # ig_intelligentsia keeps its generic name. Keep every name in this file so a revert stays local. Each key has a _desc; vanilla keys no other string for a named group.
+ # Citations are wiki footnotes from the local scrape, not first-hand reads of the books (RotIQ = WFRP2 Realm of the Ice Queen).
+
+ # Source: wiki "Boyar" (RotIQ p.24)
+ ig_kislev_boyars:0 "Boyars"
+ ig_kislev_boyars_desc:0 "The hereditary nobles of the Gospodar, who hold the land and rule the stanitsas beneath them with their druzhina at their backs. They serve the Tzar, but they see little need for a central government."
+
+ # invented wording; the concept is canon: Kislev keeps separate cults, none strong enough to rule the rest (RotIQ pp.27-28, 35-42)
+ ig_kislev_cults:0 "Cults of the Pantheon"
+ ig_kislev_cults_desc:0 "Kislev has no single church. The cults of Ursun, Dazh and Tor keep their own temples and priests, and the Tzars have long kept each too weak to rule the rest."
+
+ # Source: wiki "Druzhina", "Kislev" (RotIQ p.24)
+ ig_kislev_rotamasters:0 "Rotamasters"
+ ig_kislev_rotamasters_desc:0 "The commanders of Kislev's rotas, who raise and lead the host that holds the realm against the north."
+
+ # Source: Kislevarin (RotIQ p.9); steppe nomads (RotIQ p.105)
+ ig_kislev_stanitsas:0 "Stanitsas and Krugs"
+ ig_kislev_stanitsas_desc:0 "The Gospodar villages, the stanitsas, and the Ungol riding bands of the steppe. They farm, herd and ride to war when called, and their taxes run through the ataman and the boyar to the Tzar's treasury."
+
+ # Source: wiki "Erengrad" (RotIQ p.67)
+ ig_kislev_goldsmiths_guild:0 "Goldsmiths Guild"
+ ig_kislev_goldsmiths_guild_desc:0 "The bankers and mintmasters of Erengrad, home to the richest man in Kislev. The realm's coin and credit pass through their hands."
+
+ # Source: wiki "Erengrad" (RotIQ pp.66-67). "Erengrad" is left out of the name because Praag has guild houses too.
+ ig_kislev_carriers_guild:0 "Carriers Guild"
+ ig_kislev_carriers_guild_desc:0 "The merchants and carriers who haul Kislev's goods by road, river and sea, and make up nearly all of its native merchants. Their guild houses stand in Erengrad and Praag."
+
+ # Source: wiki "Erengrad" (RotIQ p.67). The Cannoneers are its affiliate and are folded into this group.
+ ig_kislev_shipwrights_guild:0 "Shipwrights Guild"
+ ig_kislev_shipwrights_guild_desc:0 "The shipwrights and craftsmen of Erengrad, the largest guild by membership and the worst organised. The cannon founders are counted among them."

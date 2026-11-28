@@ -27,3 +27,18 @@ ig_trait_old_ways = {
 		country_tech_spread_mult = -0.1
 	}
 }
+
+# Clean port of vanilla common/interest_group_traits/00_rural_folk_traits.txt:31-38 (#12085).
+# No DLC gate on the definition, and none on vanilla's Russia branch that sets it. Set only in the Kislevite
+# branch of common/interest_groups/00_rural_folk.txt, in the loyal slot generic rural folk give to
+# ig_trait_farmers_markets. Canon: the stanitsas govern themselves and their taxes run ataman, boyar, crown
+# (RotIQ pp.23-24, cited via the wiki, not read first-hand). Shown in game as "Self-Ruled Stanitsas" through
+# localization/replace/english/wh_interest_group_traits_l_english.yml; the id stays vanilla's.
+ig_trait_obshchina = {
+	icon = "gfx/interface/icons/ig_trait_icons/farmers_markets.dds"
+	min_approval = loyal
+
+	modifier = {
+		building_group_bg_agriculture_tax_mult = 0.1
+	}
+}

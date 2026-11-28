@@ -29,11 +29,34 @@
 	on_enable = {
 		# ONLY HANDLE IG TRAITS IN THIS BLOCK
 		ig:ig_landowners ?= {
-			# else = {
+			# [#12085] Partial port of vanilla's Russia branch (vanilla common/interest_groups/00_landowners.txt:32-39), which is keyed
+			# on the real-world tag c:RUS; here it is keyed on wh_pb_leader_kislevite (any primary culture is Kislevite). The set is
+			# ig_trait_bad_boyars, family_ties, noblesse_oblige: the three vanilla gives Romania's boyars (:94-102). Dropped from the
+			# Russia branch: ig_trait_the_velvet_book (a real-world Russian institution) and ig_trait_profitable_estates (no canon
+			# hook). bad_boyars takes the unhappy slot noble_privileges holds in the generic branch, so every approval slot stays filled.
+			# This block runs in interest-group scope, so the country gate goes through owner.
+			if = {
+				limit = {
+					owner = { wh_pb_leader_kislevite = yes }
+				}
+				set_ig_trait = ig_trait:ig_trait_bad_boyars
+				set_ig_trait = ig_trait:ig_trait_family_ties
+				set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+			}
+			else = {
 				set_ig_trait = ig_trait:ig_trait_noble_privileges
 				set_ig_trait = ig_trait:ig_trait_family_ties
 				set_ig_trait = ig_trait:ig_trait_noblesse_oblige
-			# }
+			}
+		}
+
+		# [#12085] Kislev's own name (localization/english/wh_interest_groups_l_english.yml). Country scope, after the trait block.
+		# #12104 adds its ideology lines inside this branch, after the name.
+		if = {
+			limit = { wh_pb_leader_kislevite = yes }
+			ig:ig_landowners ?= {
+				set_interest_group_name = ig_kislev_boyars
+			}
 		}
 	}
 	on_disable = {}
