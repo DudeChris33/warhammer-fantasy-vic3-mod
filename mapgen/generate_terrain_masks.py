@@ -57,7 +57,10 @@ Inputs (all committed or already-registered sources; nothing new is sourced):
   mountain and ordinary woods magic forest); ``states`` set a whole state by canon key
   plus an anchor that must lie in it (Albion, which no mod settlement covers; Mousillon;
   Kislev on the Lynsk; East Sylvania) and win over everything.
-* ``mapgen/derived/climate_zones.png`` + index (the wind model), for TWW3's gaps only.
+* ``mapgen/derived/climate_zones.png`` + index (the climate layer; since #11869 assigned from cited rows
+  first, the wind model only where nothing else covers the land), for TWW3's gaps only. The climate stage
+  itself calls :func:`load_inputs` with ``model=False`` and :func:`compose_biome` for its Total War tier,
+  and tests :func:`wandered_latitude`, so the two layers agree on the same land and the climate stage never reads its own output.
 * ``mapgen/registration/`` and the #9016 pairs (``config/ie_projection_pairs.csv``).
 
 Output is a pure function of those inputs plus ``map_config.SEED``.
@@ -695,7 +698,10 @@ def ow_settlement_biomes() -> np.ndarray:
     return out
 
 
-def load_inputs() -> Inputs:
+def load_inputs(model: bool = True) -> Inputs:
+    """The committed inputs. ``model=False`` (the climate stage's Total War tier, #11869) leaves
+    ``biome_model`` all ``UNKNOWN`` and never reads ``climate_zones.png``, so that stage never reads
+    its own output; the land TWW3 does not reach is then marked by :func:`compose_biome`'s ``use_proxy``."""
     log("loading inputs")
     land = np.asarray(Image.open(DERIVED_DIR / "land_sea_mask.png"), dtype=bool)
     lake = np.asarray(Image.open(DERIVED_DIR / "lake_mask.png"), dtype=bool)
@@ -706,8 +712,9 @@ def load_inputs() -> Inputs:
         if a.shape != (H, W):
             raise SystemExit(f"{name}: expected {W}x{H}, got {a.shape[1]}x{a.shape[0]}")
     _ul_def, ul = ulthuan_climate.load_masks()
+    biome_model = model_biomes() if model else np.full((H // Q, W // Q), UNKNOWN, np.uint8)
     return Inputs(land=land & ~lake, lake=lake, elev=elev, arable=arable,
-                  biome_tww3=biome, covered=covered, placed=placed, biome_model=model_biomes(),
+                  biome_tww3=biome, covered=covered, placed=placed, biome_model=biome_model,
                   biome_ow=ow_settlement_biomes(), no_winter=ul.rule)
 
 
@@ -1037,6 +1044,16 @@ def build(inp: Inputs, seed: int, *, verbose: bool = True) -> tuple[np.ndarray, 
     return idx, wts
 
 
+def wandered_latitude(h4: int, w4: int, seed: int) -> np.ndarray:
+    """Signed latitude (degrees) of every working cell, wandered by the seeded smooth field
+    (``[seed, 3]``, :data:`POLAR_NOISE_DEG` sd, :data:`POLAR_NOISE_SIGMA` cells) that
+    :func:`compose_biome`'s polar cut-offs test, so neither draws a ruled parallel. The climate
+    stage's class table tests the same field (#11869)."""
+    _lon, lat = reproject.canvas_lonlat(np.arange(h4), w4, h4)
+    lat4 = np.broadcast_to(lat, (h4, w4))
+    return lat4 + smooth_noise(np.random.default_rng([seed, 3]), POLAR_NOISE_SIGMA, (h4, w4)) * POLAR_NOISE_DEG
+
+
 def compose_biome(inp: Inputs, seed: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """The biome class per working cell: ``(biome, land4, demoted, use_proxy)``.
 
@@ -1049,8 +1066,6 @@ def compose_biome(inp: Inputs, seed: int) -> tuple[np.ndarray, np.ndarray, np.nd
     h4, w4 = h // Q, w // Q
     land4 = block_mean(inp.land.astype(np.float32)) > 0.5
     elev4 = block_mean(inp.elev)
-    _lon, lat = reproject.canvas_lonlat(np.arange(h4), w4, h4)
-    lat4 = np.broadcast_to(lat, (h4, w4))
     biome = fill_unknown(inp.biome_tww3, land4, inp.covered)
     # gaps (land the TWW3 map does not reach: its frame edges, Ind and Khuresh beyond its
     # east edge, specks it leaves unpainted) take the wind model's class; where the model has
@@ -1063,7 +1078,7 @@ def compose_biome(inp: Inputs, seed: int) -> tuple[np.ndarray, np.ndarray, np.nd
     # Wastes, and the polar land beyond its frame belongs to them (loremaster 2026-11-18)
     # both polar cut-offs test a latitude that wanders by a seeded smooth field: a hard
     # parallel drew a ruled line across north Cathay and Khuresh (cartographer 2026-11-19)
-    latn = lat4 + smooth_noise(np.random.default_rng([seed, 3]), POLAR_NOISE_SIGMA, (h4, w4)) * POLAR_NOISE_DEG
+    latn = wandered_latitude(h4, w4, seed)
     biome = np.where(use_proxy & (latn < -SOUTH_CHAOS_LAT), CHAOS, biome).astype(np.uint8)
     # the far north: nothing poleward of Norsca on the TWW3 map is anything but frozen, mountain
     # or chaotic waste, but our canvas has far more Arctic land, which only the coarse frame

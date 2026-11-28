@@ -205,6 +205,9 @@ CLIMATE_INPUT_WRITERS = (
 )
 #: The terrain generator's whole-state biome overrides: their state keys are checked here.
 CLIMATE_OVERRIDES_PATH = TOOLS_DIR / "config" / "climate_overrides.json"
+#: The climate assignment table (#11869): its `states` rows are resolved upstream by anchor; the keys are
+#: checked here, where they are known (:func:`climate_assignment_key_drift`).
+CLIMATE_ASSIGNMENT_PATH = TOOLS_DIR / "config" / "climate_assignment.json"
 #: What the emitted farmland was computed from (hashes of the worksheet, the two decoded rasters
 #: and the model); validate_map fails when any of them moved since (#3677).
 ECONOMICS_STAMP_PATH = DERIVED_DIR / "land_economics_stamp.json"
@@ -584,6 +587,20 @@ def _read_climate_inputs():
                          f"(or the index predates layer_sha256) - run mapgen/generate_climate_zones.py")
     codes = {int(c["id"]): c["code"] for c in wind_index["classes"]}
     return grid, names, int(grid_index["q"]), wind, codes, int(wind_index["sea_value"])
+
+
+def climate_assignment_key_drift(table: dict, state_at) -> list[str]:
+    """Every ``states`` entry of the climate assignment table (#11869) whose key is not the key of
+    the state its anchor lies in, as ``"<row>: STATE_X anchor [x, y] lies in <key or no land state>"``
+    lines (all of them, so one run lists every drift). ``state_at(x, y)`` gives the key at a pixel."""
+    out = []
+    for row in table.get("rows", []):
+        for ref in row.get("states", []):
+            ax, ay = (int(v) for v in ref["anchor"])
+            here = state_at(ax, ay)
+            if here != ref["state"]:
+                out.append(f"{row.get('name')}: {ref['state']} anchor [{ax}, {ay}] lies in {here or 'no land state'}")
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -1001,6 +1018,15 @@ def main(argv: list[str] | None = None) -> int:
                     f"{CLIMATE_OVERRIDES_PATH.name}: anchor [{ax}, {ay}] of {orow['state']} lies in "
                     f"{state_at(ax, ay) or 'no land state'} - fix the row's state key or anchor, then run "
                     f"generate_terrain_masks.py --biome-grid")
+    if CLIMATE_ASSIGNMENT_PATH.is_file():
+        # generate_climate_zones.py resolves a `states` row by the region its anchor lies in (#11869);
+        # that the region still carries the row's key is checked here, every mismatch listed at once
+        drift = climate_assignment_key_drift(
+            json.loads(CLIMATE_ASSIGNMENT_PATH.read_text(encoding="utf-8")), state_at)
+        if drift:
+            raise SystemExit(f"{CLIMATE_ASSIGNMENT_PATH.name}: {len(drift)} state key(s) no longer name the state at "
+                             f"their anchor - fix each row's key or anchor, then run generate_climate_zones.py "
+                             f"(map-regen: --from climate):\n" + "\n".join(f"  - {d}" for d in drift))
     farm_swap: dict[int, str] = {}
     farm_factor: dict = {}
     for rid in sorted(drawn_region_ids):
