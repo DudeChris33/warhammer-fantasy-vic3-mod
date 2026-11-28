@@ -1054,16 +1054,23 @@ def _check_hub_anchors(bitmap: "ProvinceBitmap", states: list[ParsedState],
     # #9786: a stack is allowed only where the count forces it. Per state, one slot row per kind
     # (a seeded row holds the slot before a stacked one); at most max(0, L - P) of the L slot rows
     # may share a province, P the passable provinces.
+    from worldgen import hub_placement
     from worldgen.hub_placement import allowed_stacks
 
     strict = "unplaced" in hub_index
     loose: list[str] = []
+    excepted_used: set[tuple[str, str]] = set()
     for skey, (st, items) in sorted(slot_rows.items()):
         holders: dict[str, tuple[bool, str]] = {}
         for hub, stacked, name in items:
             if hub not in holders or (holders[hub][0] and not stacked):
                 holders[hub] = (stacked, name)
-        stacked_names = sorted(n for s, n in holders.values() if s)
+        # a stack Chris keeps by ruling (hub_placement.STACK_EXCEPTIONS) is not counted
+        for kind, (s, _n) in holders.items():
+            if s and (skey, kind) in hub_placement.STACK_EXCEPTIONS:
+                excepted_used.add((skey, kind))
+        stacked_names = sorted(n for kind, (s, n) in holders.items()
+                               if s and (skey, kind) not in hub_placement.STACK_EXCEPTIONS)
         n_prov = len(set(st.provinces) - set(st.impassable))
         allowed = allowed_stacks(n_prov, len(holders))
         if len(stacked_names) > allowed:
@@ -1079,6 +1086,11 @@ def _check_hub_anchors(bitmap: "ProvinceBitmap", states: list[ParsedState],
                         f"({', '.join(loose[:5])}{', ...' if len(loose) > 5 else ''}); an error once "
                         f"hub_anchors_index.json has #11763's 'unplaced' list - unstack with "
                         f"propose_hub_anchors.py (#9786)")
+    if warnings is not None:
+        for skey, kind in sorted(set(hub_placement.STACK_EXCEPTIONS) - excepted_used):
+            if skey in slot_rows:
+                warnings.append(f"hub_placement.STACK_EXCEPTIONS: {skey} no longer stacks its {kind} "
+                                f"row; drop the exception")
     return errors
 
 

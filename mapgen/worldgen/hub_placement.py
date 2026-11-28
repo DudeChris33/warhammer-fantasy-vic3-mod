@@ -50,6 +50,13 @@ BOX = 5
 #: Release order inside a state (Chris, 2026-11-25: farm, mine, wood, port). No city is stacked in a
 #: releasing state today; one would go first.
 RELEASE_ORDER = ("city", "farm", "mine", "wood", "port")
+#: Stacks Chris keeps although the count does not force them, as (state key, hub kind) -> why.
+#: ``validate_map.py`` does not count them against :func:`allowed_stacks`, and warns when one no
+#: longer names a stacked slot row.
+STACK_EXCEPTIONS = {
+    ("STATE_RUIN_S_END", "port"): "Chris, 2026-11-27: the free province is inland and the only "
+                                  "hub-free dot is 13 px from the city, under MIN_ANCHOR_SEP",
+}
 #: The rule text a released row's note carries (``anchor: <rule> (#9786)``).
 RULES = {
     "city": "hub-free city dot nearest the state centre",
@@ -126,7 +133,9 @@ class StateCrop:
       (longest shared coast, then lowest id); ``mask`` is the state land 4-adjacent to that sea;
     * ``arable``, ``height``, ``wood``: integer score fields;
     * ``anchors``: canvas ``(x, y)`` of the seeded anchors of the state, ``anchor_provs`` their
-      provinces; ``dots``: canvas ``(x, y, province)`` of its passable canon city dots.
+      provinces; ``dots``: canvas ``(x, y, province)`` of its passable canon city dots;
+    * ``taken``: canvas ``(x, y)`` of every worksheet anchor, unplaced rows included (a dot that a
+      slot loser still names is not free as a pixel, only as a seat).
     """
 
     y0: int
@@ -144,6 +153,7 @@ class StateCrop:
     anchors: list = field(default_factory=list)
     anchor_provs: set = field(default_factory=set)
     dots: list = field(default_factory=list)
+    taken: frozenset = frozenset()
 
 
 @dataclass(frozen=True)
@@ -280,7 +290,10 @@ def place_one(c: StateCrop, kind: str, anchors: list, anchor_provs: set) -> Plac
         col, row = _pick(c, cand, [score])
         return _done(c, kind, col, row, rule)
 
-    # Capacity short: exactly on a hub-free dot pixel (it takes that dot's seat).
+    # Capacity short: exactly on a hub-free dot pixel (it takes that dot's seat). Where a worksheet
+    # row (a slot loser, #11763) already names that pixel, the nearest qualifying pixel of the same
+    # province instead, so no two rows share an anchor; within MIN_SEP of the dot it still takes the
+    # dot's seat (a hub anchor wins over a dot that close).
     best = None
     for x, y, p in c.dots:
         if p in anchor_provs:
@@ -289,11 +302,22 @@ def place_one(c: StateCrop, kind: str, anchors: list, anchor_provs: set) -> Plac
         if xy is None:
             continue
         col, row = xy
-        if not (c.eligible[row, col] and sep[row, col]):
-            continue
-        if kind == "port" and not coast_any[row, col]:
-            continue
-        if off_imp is not None and not off_imp[row, col]:
+        ok = c.eligible & sep & (c.prov == p)
+        if kind == "port":
+            ok &= coast_any
+        if off_imp is not None:
+            ok &= off_imp
+        if (x, y) in c.taken:
+            ok[row, col] = False
+            for tx, ty in c.taken:
+                txy = _crop_xy(c, tx, ty)
+                if txy is not None:
+                    ok[txy[1], txy[0]] = False
+            ok &= _dist2_to(c, [(x, y)]) < MIN_SEP * MIN_SEP
+            if not ok.any():
+                continue
+            col, row = _pick(c, ok, [-_dist2_to(c, [(x, y)])])
+        elif not ok[row, col]:
             continue
         if kind == "port":
             s = int(min(d2_anchor[row, col], 1 << 40))

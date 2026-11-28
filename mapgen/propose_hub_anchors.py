@@ -441,7 +441,8 @@ def make_crop(world: World, fields: Fields, st: dict, dots: list) -> hp.StateCro
         eligible=state & ~world.impassable[prov] & ~world.archipelago[prov] & ~world.placeholder[prov],
         impassable=land & world.impassable[prov], seas=seas,
         arable=cut(fields.arable), height=cut(fields.height), wood=cut(fields.wood),
-        anchors=list(st["seed_px"]), anchor_provs=set(st["seed_provs"]), dots=list(dots))
+        anchors=list(st["seed_px"]), anchor_provs=set(st["seed_provs"]), dots=list(dots),
+        taken=world.taken)
 
 
 def kept_note(passable: int, slots: int) -> str:
@@ -811,6 +812,7 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"missing {p}")
     world = World(PATHS, t0)
     worksheet = json.loads(PATHS["worksheet"].read_text(encoding="utf-8"))["hubs"]
+    world.taken = frozenset(tuple(int(v) for v in h["anchor"]) for h in worksheet)
     hub_index = json.loads(PATHS["hub_index"].read_text(encoding="utf-8"))
     states, meta = build_states(world, worksheet, hub_index)
     dots = load_dots(world, PATHS["canon_cities"])
