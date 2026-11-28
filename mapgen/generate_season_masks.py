@@ -64,7 +64,8 @@ Method:
    lead, signs mirrored in the south) says how much carve the pixel needs. A snow pixel needs ``carve >= d +
    MARGIN``, a warm one ``carve <= d - MARGIN - frost_margin - frost_edge_width / 2`` and a frost one ``d -
    FROST_BAND[0] * frost_margin <= carve <= d - FROST_BAND[1] * frost_margin``; the cost is first the number of pixels the carve cannot put right
-   (outside ``+-S``), then the summed carve needed, ties poleward. The 24 choices are made together by a
+   (outside ``+-S``; a strict cell counts :data:`STRICT_PRIORITY` times, so where one control point cannot serve
+   both, snow land gives way before Ulthuan's rule land), then the summed carve needed, ties poleward. The 24 choices are made together by a
    circular dynamic programme under the neighbour cap :data:`CURVE_MAX_STEP`; windows with no land
    interpolate, and a hemisphere with no snow or frost land puts its line at the pole edge (no snow; the
    template's mean would need the carve to switch a whole hemisphere's snow off).
@@ -178,6 +179,12 @@ CURVE_MAX_STEP = 0.03
 CURVE_GRID = 0.0025
 #: Warm and frost land whose height lead exceeds this is exempt from its target (mountains may snow).
 MOUNTAIN_LEAD = 0.02
+#: How many times an unfixable strict cell (Ulthuan's rule land, #11805) outweighs any other unfixable cell in the
+#: curve fit (1 = equal weight, the rule off). Rule land must stay clear (Chris 2026-11-20); snow land and the
+#: mountains only may snow, so where one control point cannot serve both, the line gives up snow cells first.
+#: Needed since #11869 made the Annulii ET: their low ring pulled the line equatorward until Chrace's high
+#: ground (height lead ~0.15, no mountain exemption for strict cells) needed a carve below -S.
+STRICT_PRIORITY = 1000.0
 #: Koppen codes of ``climate_zones_index.json`` (#11535). Snow land must be snowed at peak winter; frost land must
 #: sit in the frost band, unsnowed; warm land carries neither (Chris 2026-11-28: as base-game northern France);
 #: free land has no target of its own and takes its surroundings' carve (BSk/BWk, the cold-winter dry climates:
@@ -552,8 +559,11 @@ def coverage(inp: Inputs, cn, cs, v, template: Template, strength: float) -> tup
 
 
 def _point_costs(inp: Inputs, lead: np.ndarray, north: bool, cand: np.ndarray, strength: float, margin: float,
-                 wmargin: np.ndarray, band: tuple[float, float]) -> tuple:
-    """Per control point and candidate: ``(unfixable pixel count + summed need, constrained pixel counts)``."""
+                 wmargin: np.ndarray, band: tuple[float, float], strict_priority: float | None = None) -> tuple:
+    """Per control point and candidate: ``(unfixable pixel count + summed need, constrained pixel counts)``; an
+    unfixable strict cell counts ``strict_priority`` times (default :data:`STRICT_PRIORITY`, read at call time)."""
+    if strict_priority is None:
+        strict_priority = STRICT_PRIORITY
     h, w = inp.land2.shape
     lat = lat_of_rows(h)
     r_eq = hemisphere_rows(h)
@@ -565,6 +575,7 @@ def _point_costs(inp: Inputs, lead: np.ndarray, north: bool, cand: np.ndarray, s
     cold = inp.cold2[rows]
     warm = warm_cells(inp, lead)[rows]
     frost = frost_cells(inp, lead)[rows]
+    strict = strict_cells(inp)[rows]
     wmarg = wmargin[rows]
     lat_r = lat[rows][:, None]
     for i in range(POINTS):
@@ -574,6 +585,7 @@ def _point_costs(inp: Inputs, lead: np.ndarray, north: bool, cand: np.ndarray, s
         cm = cold[:, cols]
         wm = warm[:, cols]
         fm = frost[:, cols]
+        sm = strict[:, cols]
         lat_b = np.broadcast_to(lat_r, cm.shape)
         ld = lead[rows][:, cols]
         mg = wmarg[:, cols]
@@ -596,6 +608,9 @@ def _point_costs(inp: Inputs, lead: np.ndarray, north: bool, cand: np.ndarray, s
                 t = warm_target(d, mg[sel][None, :])
                 bad = t < -strength
                 need = -t
+                if strict_priority != 1.0 and sm[sel].any():
+                    # rule land outranks every other target (#11805): its unfixable cells weigh strict_priority
+                    cost[i] += bad[:, sm[sel]].sum(axis=1) * 1e6 * (strict_priority - 1.0)
             cost[i] += bad.sum(axis=1) * 1e6 + need.sum(axis=1)
     return cost, n_cold, n_con
 
@@ -1426,6 +1441,34 @@ def selftest() -> int:
     assert uw["warm_snowed"] == 0 and uw["warm_frosted"] == 0 and uw["cold_unsnowed"] == 0, uw
     log(f"  cells beside a cold block: snow 0, frost 0 as strict and as ordinary warm land (carve step at the edge "
         f"{step})")
+    # one control point cannot serve both (#11869: the Annulii made ET under Chrace's high ground): a high strict
+    # block north of a wide low snow strip in the same windows. With equal weights the fit snows the strip and the
+    # block with it; with STRICT_PRIORITY the block stays clear and the strip gives way (rule land outranks snow)
+    global STRICT_PRIORITY
+    win = w2 // POINTS
+    c0 = w2 // 2
+    sblock = np.zeros_like(inp.land2)
+    sblock[(lat > 0.62) & (lat < 0.66), c0: c0 + win] = True
+    cold_s = inp.cold2.copy()
+    cold_s[(lat > 0.50) & (lat < 0.56), c0 - win: c0 + 2 * win] = True
+    strip = cold_s & ~inp.cold2
+    conflict = Inputs(inp.land2, cold_s, np.where(sblock, np.float32(11.0), inp.height2), inp.desert2, inp.land4,
+                      None, inp.wood4, None, sblock)
+    kept = STRICT_PRIORITY
+    try:
+        STRICT_PRIORITY = 1.0
+        re_ = build(conflict, tpl, t0=t0)
+    finally:
+        STRICT_PRIORITY = kept
+    sn_e, fr_e = coverage(conflict, re_.cn, re_.cs, re_.carve, tpl, S)
+    assert sn_e[sblock].max() > 0.5 and (sn_e[strip] >= 0.5).mean() > 0.9, \
+        "with equal weights the conflict does not snow the strict block: the priority test proves nothing"
+    rp_ = build(conflict, tpl, t0=t0)
+    sn_q, fr_q = coverage(conflict, rp_.cn, rp_.cs, rp_.carve, tpl, S)
+    assert sn_q[sblock].max() == 0.0 and fr_q[sblock].max() == 0.0, \
+        f"strict block under STRICT_PRIORITY snowed/frosted: snow {sn_q[sblock].max():.3f}, frost {fr_q[sblock].max():.3f}"
+    log(f"  strict priority: equal weights snow the strict block ({sn_e[sblock].max():.2f}); with priority it stays "
+        f"clear and {(sn_q[strip] < 0.5).mean():.0%} of the low snow strip gives way")
     # a frost-class belt just south of the snow land (#11535): it must sit in the frost band (frost coverage
     # >= 0.5, snow under half cover) while the snow land north of it stays snowed; the same belt as snow land snows
     belt = inp.land2 & (lat[:, None] > 0.60) & (lat[:, None] <= 0.70)
