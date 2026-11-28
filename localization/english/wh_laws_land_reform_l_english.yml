@@ -1,0 +1,4 @@
+﻿l_english:
+ # Land reform laws added by this mod (common/laws/01_land_reform.txt). Board item #12081.
+ law_free_stanitsas:0 "Free Stanitsas"
+ law_free_stanitsas_desc:0 "Villages govern themselves under atamans, chosen by heredity among the Gospodars and by election among the Ungols. Every man is armed by law, and each stanitsa owes the Tzar a rota of riders every year. The land still answers to the boyars, but no peasant is bound to it as a serf."

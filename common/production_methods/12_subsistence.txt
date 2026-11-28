@@ -51,6 +51,7 @@ pm_serfdom_no = {
 		law_tenant_farmers
 		law_commercialized_agriculture
 		law_collectivized_agriculture
+		law_free_stanitsas
 	}
 
 	building_modifiers = {
