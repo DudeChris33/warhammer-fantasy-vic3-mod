@@ -25,7 +25,8 @@ the placement's):
 * ``mapgen/derived/climate_zones.png`` + index (the committed #8202 model) -> **snow** land is a zone in
   :data:`SNOW_CLASSES` (``Dc`` subarctic, ``ET`` tundra, ``EF`` ice cap), **frost** land one in
   :data:`FROST_CLASSES` (``Df`` humid continental), everything else is warm (#11535: Chris 2026-11-20, the
-  Empire's winter like base-game Germany's, frost with snow only on its coldest ground). A ``D`` or ``E`` zone in
+  Empire's winter like base-game Germany's, frost with snow only on its coldest ground; Chris 2026-11-28, warm land
+  carries no frost either, as base-game northern France). A ``D`` or ``E`` zone in
   neither set is a hard error. A land pixel with no zone takes the nearest land zone. A G2 cell is snow when at
   least half its land is snow land, frost when not snow and at least half is snow or frost land (the old single
   cold flag, split).
@@ -44,22 +45,22 @@ the placement's):
 
 Method:
 
-1. **Snow target.** On G2, snow land should be snowed in deep winter and warm land should not; frost land
-   should sit in the shader's frost band, unsnowed: its line falls short of the pixel by between
-   ``FROST_BAND[1]`` and ``FROST_BAND[0]`` times the template's ``frost_margin`` (with vanilla's knobs frost
+1. **Snow target.** On G2, snow land should be snowed in deep winter and warm land should carry neither snow
+   nor frost; frost land should sit in the shader's frost band, unsnowed: its line falls short of the pixel by
+   between ``FROST_BAND[1]`` and ``FROST_BAND[0]`` times the template's ``frost_margin`` (with vanilla's knobs frost
    coverage about 0.53-0.72 and snow coverage about 0.03-0.16 before noise, so never half snow and always
-   past the frost line). Warm and frost land whose height lead exceeds :data:`MOUNTAIN_LEAD` is exempt (high
-   ranges may carry snow anywhere), except
-   strict cells, which must stay clear at any height and with the wider margin ``MARGIN + frost_margin +
-   frost_edge_width / 2`` (the template's knobs), so the shader's frost coverage on them is zero before its
-   noise (Chris 2026-11-20: Ulthuan has no winter outside its mountains and Nagarythe). The noise knobs are not
-   modelled offline; the in-game winter look is their check.
+   past the frost line). Every warm cell's line falls short of it by ``MARGIN + frost_margin + frost_edge_width /
+   2`` (the template's knobs; #11805's strict margin, now the one warm target), so the shader's frost coverage on
+   it is zero before its noise. Warm and frost land whose height lead exceeds :data:`MOUNTAIN_LEAD` is exempt
+   (high ranges may carry snow anywhere), except strict cells, which must stay clear at any height (Chris
+   2026-11-20: Ulthuan has no winter outside its mountains and Nagarythe). The noise knobs are not modelled
+   offline; the in-game winter look is their check.
 2. **Curves.** Control point ``i`` sits at ``u = (i + 0.5) / 24`` and the engine interpolates linearly between
    neighbours, wrapping in x (:data:`CURVE_PHASE`; see below). Each point is fitted over the columns within
    half a segment: for a candidate line value the pixel's ``d`` (the line minus latitude minus the height
    lead, signs mirrored in the south) says how much carve the pixel needs. A snow pixel needs ``carve >= d +
-   MARGIN``, a warm one ``carve <= d - MARGIN`` and a frost one ``d - FROST_BAND[0] * frost_margin <= carve
-   <= d - FROST_BAND[1] * frost_margin``; the cost is first the number of pixels the carve cannot put right
+   MARGIN``, a warm one ``carve <= d - MARGIN - frost_margin - frost_edge_width / 2`` and a frost one ``d -
+   FROST_BAND[0] * frost_margin <= carve <= d - FROST_BAND[1] * frost_margin``; the cost is first the number of pixels the carve cannot put right
    (outside ``+-S``), then the summed carve needed, ties poleward. The 24 choices are made together by a
    circular dynamic programme under the neighbour cap :data:`CURVE_MAX_STEP`; windows with no land
    interpolate, and a hemisphere with no snow or frost land puts its line at the pole edge (no snow; the
@@ -67,8 +68,9 @@ Method:
 3. **Carve.** The carve a pixel still needs where the curve and the lead leave it unmet, plus a desert term
    ``-S * K_DESERT * gauss(sum carve_mask_w * mask / 255)`` over the desert and savanna material masks with
    vanilla's own weights (how vanilla's carve was made), clipped to ``+-S`` and blurred over land only; sea and
-   lakes are neutral. After the blur, frost cells are clipped into their band and strict cells pinned to
-   their warm target, so a snow neighbour's carve cannot snow either.
+   lakes are neutral. After the blur, snow cells are raised to their snow target, frost cells clipped into their
+   band and warm cells (strict ones included) pinned to their warm target, so no neighbour's carve can move a
+   cell off its target.
 4. **Placement.** ``R = smoothstep(gauss(w01 + w02))`` (windows :data:`PLACEMENT_TURN`, :data:`PLACEMENT_TREES`) (``woodlands_01`` temperate woodland and
    ``woodlands_02`` magical forest turn), ``G = 1 - smoothstep(gauss(w01 + w02 + w03))`` (``woodlands_03`` is
    jungle and swamp: trees, never autumn); sea and lakes are R 0, G 255.
@@ -159,7 +161,8 @@ EXPECTED_PLACEMENT_BYTES = 9_876_068          # vanilla's season_placement_mask.
 CURVE_PHASE = 0.5
 #: Carve strength written to ``snow_carve_strength`` (vanilla 0.1). The carve spans +-S.
 S = 0.15
-#: A cold pixel's line must clear its latitude by this much, a warm pixel's fall short by this much.
+#: A cold pixel's line must clear its latitude by this much, a warm pixel's fall short of its frost line's reach by
+#: this much.
 MARGIN = 0.02
 #: Strength of the desert/savanna material term in the carve (0 switches it off).
 K_DESERT = 0.6
@@ -170,9 +173,9 @@ CURVE_GRID = 0.0025
 #: Warm and frost land whose height lead exceeds this is exempt from its target (mountains may snow).
 MOUNTAIN_LEAD = 0.02
 #: Koppen codes of ``climate_zones_index.json`` (#11535). Snow land must be snowed at peak winter; frost land must
-#: sit in the frost band, unsnowed; the rest is warm. The layer's only D codes are Df and Dc (no Dw/Ds), its E
-#: codes ET and EF; a D or E code in neither set stops the run. Empty FROST_CLASSES with Df in SNOW_CLASSES is the
-#: old single cold rule.
+#: sit in the frost band, unsnowed; the rest is warm and carries neither (Chris 2026-11-28). The layer's only D
+#: codes are Df and Dc (no Dw/Ds), its E codes ET and EF; a D or E code in neither set stops the run. Empty
+#: FROST_CLASSES with Df in SNOW_CLASSES is the old single cold rule.
 SNOW_CLASSES = ("Dc", "ET", "EF")
 FROST_CLASSES = ("Df",)
 #: A frost cell's line falls short of it by between FROST_BAND[1] and FROST_BAND[0] times ``frost_margin``: past
@@ -458,10 +461,12 @@ def strict_cells(inp: Inputs) -> np.ndarray:
 
 
 def warm_cells(inp: Inputs, lead: np.ndarray) -> np.ndarray:
-    """Land that must stay snow-free: warm land at or below :data:`MOUNTAIN_LEAD`, plus every strict cell
-    whatever its height (Ulthuan's high outer coast is not its mountains, #11805). The one definition the
-    fit, the carve and :func:`unmet` share."""
-    return (inp.land2 & ~inp.cold2 & (lead <= MOUNTAIN_LEAD)) | strict_cells(inp)
+    """Land that must stay free of snow and frost: warm land at or below :data:`MOUNTAIN_LEAD`, plus every strict
+    cell whatever its height (Ulthuan's high outer coast is not its mountains, #11805). Never a snow or frost cell (a
+    strict cell is never either), so no cell carries two targets. The one definition the fit, the carve and
+    :func:`unmet` share."""
+    frost = inp.frost2 if inp.frost2 is not None else np.zeros(inp.land2.shape, bool)
+    return (inp.land2 & ~inp.cold2 & ~frost & (lead <= MOUNTAIN_LEAD)) | strict_cells(inp)
 
 
 def frost_cells(inp: Inputs, lead: np.ndarray) -> np.ndarray:
@@ -489,15 +494,16 @@ def frost_target(d: np.ndarray, band: tuple[float, float]) -> tuple[np.ndarray, 
 
 
 def warm_margins(inp: Inputs, template: Template, margin: float) -> np.ndarray:
-    """Per-cell margin a warm cell's line must fall short by: ``margin``, and on strict cells also the frost
-    line's push plus half its edge, so the shader's frost coverage there is zero before noise (#11805)."""
+    """Per-cell margin a warm cell's line must fall short by: ``margin`` plus the frost line's push plus half its
+    edge, so the shader's frost coverage there is zero before noise. #11805's strict-cell margin, since
+    2026-11-28 every warm cell's (Chris: warm land is frost-free); one value, kept per cell for the callers."""
     extra = template.frost_margin + 0.5 * template.frost_edge_width
-    return np.where(strict_cells(inp), margin + extra, margin)
+    return np.full(inp.land2.shape, margin + extra)
 
 
 def warm_target(d: np.ndarray, wmargin: np.ndarray) -> np.ndarray:
     """The carve a warm cell may carry at most (<= 0): its line must fall short by ``wmargin``. The fit's
-    need (``-target``), the carve's pre-blur value and the strict pin all use it."""
+    need (``-target``), the carve's pre-blur value and the warm pin all use it."""
     return np.minimum(d - wmargin, 0.0)
 
 
@@ -675,13 +681,16 @@ def build_carve(inp: Inputs, cn: np.ndarray, cs: np.ndarray, template: Template,
         o = o - strength * k_desert * desert * (~cold & ~frost)      # snow and frost land keep the cold they need
     o = np.clip(o, -strength, strength)
     o = _normalized_blur(o.astype(np.float32), inp.land2, CARVE_BLUR)
+    # snow cells are raised to their snow target after the blur (2026-11-28), so a warm neighbour's frost-free
+    # carve cannot thaw them; a target above +strength cannot be met and stays at +strength (unmet reports it)
+    o = np.where(cold, np.maximum(o, np.minimum(np.maximum(d + margin, 0.0), strength)), o)
     # frost cells (#11535) are clipped into their band after the blur, so a snow neighbour's carve cannot snow
     # them nor a warm one's thaw them; a band outside +-strength cannot be met and stays at the bound (unmet)
     o = np.where(frost, np.clip(np.clip(o, f_lo, f_hi), -strength, strength), o)
-    # strict cells (#11805) are pinned to their warm target after the blur, so a cold neighbour's carve cannot
-    # raise them; a target below -strength cannot be met and stays at -strength (unmet reports it)
-    strict = strict_cells(inp)
-    o = np.where(strict, np.minimum(o, np.maximum(target, -strength)), o)
+    # warm cells (strict ones included, #11805) are pinned to their warm target after the blur, so a cold
+    # neighbour's carve cannot snow or frost them; a target below -strength cannot be met and stays at -strength
+    # (unmet reports it)
+    o = np.where(warm, np.minimum(o, np.maximum(target, -strength)), o)
     o = np.where(inp.land2, o, 0.0)
     v = np.rint(255.0 * (0.5 + o / (2.0 * strength)))
     return np.clip(v, 0, 255).astype(np.uint8)
@@ -709,23 +718,27 @@ def snowed(cn, cs, offset, lead, lat, x, edge: float | None = None, margin: floa
 
 
 def unmet(inp: Inputs, cn, cs, v, template: Template, strength: float) -> dict:
-    """Share of land (per hemisphere) the line leaves wrong: snow land unsnowed, warm (non-mountain) land snowed,
-    or frost (non-mountain) land snowed or short of the frost line (frost coverage under 0.5)."""
+    """Share of land (per hemisphere) the line leaves wrong: snow land unsnowed, warm (non-mountain) land snowed
+    or frosted (any frost coverage, before noise), or frost (non-mountain) land snowed or short of the frost line
+    (frost coverage under 0.5)."""
     h, w = inp.land2.shape
     lat = lat_of_rows(h)
     lead = height_lead(inp.height2, template.height_lead)
     off = carve_offset(v, strength)
     snow = snowed(cn, cs, off, lead, lat, cols_x(w))
     frosted = snowed(cn, cs, off, lead, lat, cols_x(w), margin=template.frost_margin)
+    _snow_cov, frost_cov = coverage(inp, cn, cs, v, template, strength)
+    warm_frosted = frost_cov > 0.0
     warm = warm_cells(inp, lead)
     frost = frost_cells(inp, lead)
-    bad = (inp.cold2 & ~snow) | (warm & snow) | (frost & (snow | ~frosted))
+    bad = (inp.cold2 & ~snow) | (warm & (snow | warm_frosted)) | (frost & (snow | ~frosted))
     r_eq = hemisphere_rows(h)
     out = {}
     for name, rows in (("north", slice(0, r_eq)), ("south", slice(r_eq, h))):
         n = int(inp.land2[rows].sum())
         out[name] = {"land": n, "cold": int(inp.cold2[rows].sum()), "cold_unsnowed": int((inp.cold2 & ~snow)[rows].sum()),
-                     "warm_snowed": int((warm & snow)[rows].sum()), "frost": int(frost[rows].sum()),
+                     "warm": int(warm[rows].sum()), "warm_snowed": int((warm & snow)[rows].sum()),
+                     "warm_frosted": int((warm & warm_frosted & ~snow)[rows].sum()), "frost": int(frost[rows].sum()),
                      "frost_snowed": int((frost & snow)[rows].sum()),
                      "frost_unfrosted": int((frost & ~frosted)[rows].sum()), "share": float(bad[rows].sum()) / max(n, 1)}
     return out
@@ -1004,8 +1017,9 @@ def report(res: Result, template: Template) -> None:
         u = res.info["unmet"][hemi]
         uv = res.info["unmet_vanilla"][hemi]
         log(f"  unmet land, {hemi}: {100 * u['share']:.2f}% (snow land unsnowed {u['cold_unsnowed']}, warm snowed "
-            f"{u['warm_snowed']}, frost snowed {u['frost_snowed']}, frost short of the frost line "
-            f"{u['frost_unfrosted']}; of {u['land']} land / {u['cold']} snow / {u['frost']} frost cells); "
+            f"{u['warm_snowed']}, warm frosted {u['warm_frosted']}, frost snowed {u['frost_snowed']}, frost short of "
+            f"the frost line {u['frost_unfrosted']}; of {u['land']} land / {u['cold']} snow / {u['warm']} warm / "
+            f"{u['frost']} frost cells); "
             f"vanilla's curves flat carve: {100 * uv['share']:.2f}%")
     p = res.info["placement"]
     log(f"  placement on land: R mean {p['land_r_mean']:.2f}, G mean {p['land_g_mean']:.2f} (vanilla R 0.11, G 0.61)")
@@ -1296,10 +1310,17 @@ def selftest() -> int:
     snow = snowed(r1.cn, r1.cs, carve_offset(r1.carve, S), 0.0, lat, cols_x(w2))
     assert snow[0, w2 // 2] and not snow[h2 // 2, w2 // 2], "north is not at row 0"
     far = np.abs(lat - 0.70)[:, None] > 0.15                  # a hard edge needs carve within MARGIN of it
-    away = (lat[:, None] > 0.08) & ~((lat[:, None] < 0.62) & (lat[:, None] > 0.15))   # south edge, desert and its blur
+    # not south of 0.62: the desert and its blur, and the south edge, where the pole-edge line's frost reach plus
+    # the warm margin (~0.11) and its blur now carve every row up to the desert's
+    away = lat[:, None] >= 0.62
     land_rows = inp.land2 & far & away
     assert (np.abs(r1.carve[land_rows].astype(int) - 128) <= 0).all(), "carve is not neutral where the curve already fits"
     assert (r1.carve[~inp.land2] == 128).all(), "sea is not neutral"
+    # warm land (Chris 2026-11-28) carries neither snow nor frost, the rows right south of the cold edge included
+    sn1, fr1 = coverage(inp, r1.cn, r1.cs, r1.carve, tpl, S)
+    warm1 = warm_cells(inp, height_lead(inp.height2, tpl.height_lead))
+    assert sn1[warm1].max() == 0.0 and fr1[warm1].max() == 0.0,         f"warm land snowed/frosted: snow {sn1[warm1].max():.3f}, frost {fr1[warm1].max():.3f}"
+    assert sn1[ndimage.binary_erosion(inp.cold2, iterations=int(CARVE_BLUR) + 1)].min() >= 0.5, "snow land unsnowed"
     assert (r1.carve[(lat < 0.5)[:, None] & (lat > 0.3)[:, None] & inp.land2] <= 128).all(), "desert term raises the carve"
     pl = r1.placement
     assert pl[2, pl.shape[1] - 3, 0] > 200 and pl[2, pl.shape[1] - 3, 1] < 50, "woodland did not turn/shade at the top"
@@ -1313,7 +1334,7 @@ def selftest() -> int:
     assert curve_at(np.arange(POINTS, dtype=float), np.array([(3 + CURVE_PHASE) / POINTS]))[0] == 3.0
     # a high block south of the cold edge (#11805): as ordinary warm land it is mountain-exempt and snows;
     # as strict (Ulthuan's rule land) it must carry neither snow nor frost (inside the carve blur's reach)
-    hb = (lat > 0.50) & (lat < 0.55)
+    hb = (lat > 0.54) & (lat < 0.59)                            # within the lead of the fitted line (~0.74 - 0.18)
     block = np.zeros_like(inp.land2)
     block[hb, w2 // 2: w2 // 2 + 16] = True
     high = Inputs(inp.land2, inp.cold2, np.where(block, np.float32(11.0), inp.height2), inp.desert2, inp.land4, None,
@@ -1342,11 +1363,20 @@ def selftest() -> int:
     sn_a, fr_a = coverage(adj, ra.cn, ra.cs, ra.carve, tpl, S)
     assert sn_a[beside].max() == 0.0 and fr_a[beside].max() == 0.0, \
         f"strict cells beside a cold block: snow {sn_a[beside].max():.3f}, frost {fr_a[beside].max():.3f}"
+    # the same cells as ordinary warm land (Chris 2026-11-28: warm land is frost-free) carry snow 0 and frost 0 too,
+    # and the carve steps at the block's edge by more than the blur alone can make (a sigma-2 blur of a 0..255 step
+    # moves at most ~51 between neighbours), so the snow and warm pins are what hold both sides
     loose = Inputs(adj.land2, adj.cold2, adj.height2, adj.desert2, adj.land4, None, adj.wood4, None)
     rl = build(loose, tpl, t0=t0)
-    _sn_l, fr_l = coverage(loose, rl.cn, rl.cs, rl.carve, tpl, S)
-    assert fr_l[beside].max() > 0.0, "the same cells as ordinary warm land carry no frost: the pin test proves nothing"
-    log(f"  strict cells beside a cold block: frost 0 (ordinary warm land there: frost max {fr_l[beside].max():.2f})")
+    sn_l, fr_l = coverage(loose, rl.cn, rl.cs, rl.carve, tpl, S)
+    assert sn_l[beside].max() == 0.0 and fr_l[beside].max() == 0.0, \
+        f"warm cells beside a cold block: snow {sn_l[beside].max():.3f}, frost {fr_l[beside].max():.3f}"
+    step = int(rl.carve[cb, w2 // 4 + 11].min()) - int(rl.carve[cb, w2 // 4 + 12].max())
+    assert step >= 64, f"carve step at the cold block's edge {step} (< 64): the warm pin did not act"
+    uw = rl.info["unmet"]["north"]
+    assert uw["warm_snowed"] == 0 and uw["warm_frosted"] == 0 and uw["cold_unsnowed"] == 0, uw
+    log(f"  cells beside a cold block: snow 0, frost 0 as strict and as ordinary warm land (carve step at the edge "
+        f"{step})")
     # a frost-class belt just south of the snow land (#11535): it must sit in the frost band (frost coverage
     # >= 0.5, snow under half cover) while the snow land north of it stays snowed; the same belt as snow land snows
     belt = inp.land2 & (lat[:, None] > 0.60) & (lat[:, None] <= 0.70)
