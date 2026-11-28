@@ -8259,6 +8259,101 @@ def _selfcheck_state_history(ownership_doc: dict) -> None:
     rows, rep = sh.sync_homelands(nullrow, adoc, by_file, tags, cc)
     assert rows["STATE_ALPHA"] == ((10, 10), ["stirlander"]) and rep["adopted"] == ["STATE_ALPHA"], rep
 
+    # claims (#12081): state_claims.json decides; sparse, sorted, emitted after the homelands
+    cl = {"STATE_ALPHA": ((10, 10), ["MID"]), "STATE_BETA": ((20, 20), ["REI"]),
+          "STATE_GAMMA": ((30, 30), ["REI", "MID"])}
+    cp = sh.plan(adoc, by_file, tags, aseed, cl)
+    assert cp.claims == {"STATE_ALPHA": ["MID"], "STATE_BETA": ["REI"], "STATE_GAMMA": ["MID", "REI"]}, cp.claims
+    assert sh.plan(adoc, by_file, tags, aseed).claims == {} == sh.plan(adoc, by_file, tags, aseed, {}).claims
+    # render shape: after the homelands with no blank line between; without homelands, one blank line after create_state
+    ctx = {f: sh.render_file(e, cp.homelands, cp.claims) for f, e in cp.files.items()}
+    assert "\t\tadd_homeland = cu:middenlander\n\t\tadd_claim = c:MID\n\t}\n" in ctx["03_mainland.txt"], \
+        "with homelands: add_claim straight after the last add_homeland"
+    assert "\t\tadd_homeland = cu:reiklander\n\t\tadd_claim = c:MID\n\t\tadd_claim = c:REI\n\t}\n" in ctx["01_driftland.txt"], \
+        "claimants sorted by tag"
+    assert "\t\t}\n\n\t\tadd_claim = c:REI\n\t}\n" in ctx["03_mainland.txt"], \
+        "no homelands: one blank line after the last create_state, then the claims"
+    plain = {f: sh.render_file(e, cp.homelands) for f, e in cp.files.items()}
+    assert plain == htx == {f: sh.render_file(e, cp.homelands, {}) for f, e in cp.files.items()}, \
+        "a state with no claims renders byte-identically"
+    assert sh.render_file(cp.files["03_mainland.txt"], None, {"STATE_BETA": ["ZED", "ABE"]}).count(
+        "\t\tadd_claim = c:ABE\n\t\tadd_claim = c:ZED\n") == 1, "render sorts an unsorted list"
+    assert sh.render_file([], None, cp.claims) == sh.HEADER
+    # parse round trip, BOM and CRLF included; the validator accepts what the generator wrote
+    assert sh.parse_claims("﻿" + ctx["03_mainland.txt"].replace("\n", "\r\n")) == {
+        "STATE_ALPHA": ["MID"], "STATE_BETA": ["REI"]}
+    assert sh.parse_claims(ctx["01_driftland.txt"]) == {"STATE_GAMMA": ["MID", "REI"]}
+    assert sh.parse_claims(plain["03_mainland.txt"]) == {} and sh.parse_claims("# add_claim = c:REI\n") == {}
+    assert sh.check(ctx, adoc, by_file, tags, aseed, ids, cl) == ([], []), "claims validate clean"
+    assert sh.check(ctx, adoc, by_file, tags) == ([], []), "no claims config: claims not checked"
+    # the config text parses (BOM, CRLF), an absent file means no claims
+    cfg_text = ('{"_comment": ["x"], "states": {"STATE_ALPHA": {"anchor": [10, 10], "claims": ["MID"]}, '
+                '"STATE_BETA": {"anchor": null, "claims": ["REI", "MID"]}}}')
+    assert sh.parse_claims_config("﻿" + cfg_text.replace(", ", ",\r\n")) == {
+        "STATE_ALPHA": ((10, 10), ["MID"]), "STATE_BETA": (None, ["REI", "MID"])}
+    assert sh.load_claims(EXPECTED_DIR / "no_such_state_claims.json") == {}
+    assert sh.check(plain, adoc, by_file, tags, aseed, ids, {}) == ([], []), "empty config, no claims emitted"
+    assert sh.check_claims({}, adoc, by_file, tags) == []
+
+    def claims_refused(cfg: dict, frag: str, doc: dict = adoc, tags_: set = tags) -> None:
+        e = sh.check_claims(cfg, doc, by_file, tags_)
+        assert any(frag in x for x in e), f"expected {frag!r} in {e}"
+
+    claims_refused({"STATE_GONE": ((9, 9), ["REI"])}, "names no land state")
+    claims_refused({"STATE_ALPHA": ((77, 77), ["MID"])}, "differs from state_ownership.json naming_anchor")
+    claims_refused({"STATE_ALPHA": (None, ["MID"])}, "differs from state_ownership.json naming_anchor")
+    claims_refused({"STATE_ALPHA": ((10, 10), ["ZZZ"])}, "claimant ZZZ has no (non-dynamic)")
+    claims_refused({"STATE_BETA": ((20, 20), ["UNO"])}, "UNO cannot claim")
+    claims_refused({"STATE_ALPHA": ((10, 10), ["REI"])}, "REI is the sole owner of the whole state")
+    assert len(sh.check_claims({"STATE_DELTA": ((40, 40), ["QQQ"]), "STATE_ALPHA": ((10, 10), ["ZZZ"])},
+                               adoc, by_file, tags)) == 2, "every row is reported, not just the first"
+    # a split state's part owner may claim the rest; a sole owner of the whole state may not (and UNO's land neither way)
+    assert sh.check_claims({"STATE_GAMMA": ((30, 30), ["REI"])}, adoc, by_file, tags) == []
+    # a row on a state that emits no create_state (ALPHA's owner REI is held back): check_claims and plan() both refuse
+    claims_refused({"STATE_ALPHA": ((10, 10), ["MID"])}, "emits no create_state", tags_={"MID", "UNO"})
+    try:
+        sh.plan(adoc, by_file, {"MID", "UNO"}, None, {"STATE_ALPHA": ((10, 10), ["MID"])})
+    except so.OwnershipError as exc:
+        assert "STATE_ALPHA" in str(exc) and "no create_state" in str(exc), exc
+    else:
+        raise AssertionError("plan() must refuse claims on a held-back state")
+    # the emitted text differs from the config: claims dropped, one dropped, one extra, or never configured
+    def claims_differ(texts_: dict, cfg: dict = cl) -> None:
+        e, _ = sh.check(texts_, adoc, by_file, tags, aseed, ids, cfg)
+        assert any("differs from state_claims.json" in x for x in e), e
+
+    claims_differ(plain)                                                           # config edited, history not regenerated
+    claims_differ({**ctx, "01_driftland.txt": ctx["01_driftland.txt"].replace("\t\tadd_claim = c:MID\n", "")})
+    claims_differ({**ctx, "03_mainland.txt": ctx["03_mainland.txt"].replace(
+        "\t\tadd_claim = c:MID\n", "\t\tadd_claim = c:MID\n\t\tadd_claim = c:REI\n", 1)})
+    claims_differ(ctx, {})                                                         # emitted claims the config no longer has
+    claims_differ(ctx, {**cl, "STATE_BETA": ((20, 20), ["MID"])})                  # a claimant swapped in the config
+    # the structural refusals of the loader, each naming its row
+    for frag, text in (
+            ("is empty", '{"states": {"STATE_A": {"anchor": null, "claims": []}}}'),
+            ("must be a list of tags", '{"states": {"STATE_A": {"anchor": null, "claims": "REI"}}}'),
+            ("must be a list of tags", '{"states": {"STATE_A": {"anchor": null, "claims": [1]}}}'),
+            ("duplicate claimant", '{"states": {"STATE_A": {"anchor": null, "claims": ["REI", "REI"]}}}'),
+            ("duplicate key", '{"states": {"STATE_A": {"anchor": null, "claims": ["REI"]}, '
+                              '"STATE_A": {"anchor": null, "claims": ["MID"]}}}'),
+            ("must be exactly", '{"states": {"STATE_A": {"claims": ["REI"]}}}'),
+            ("anchor must be", '{"states": {"STATE_A": {"anchor": [1], "claims": ["REI"]}}}'),
+            ("'states' object", '{"stats": {}}'),
+            ("unknown top-level", '{"states": {}, "extra": 1}')):
+        try:
+            sh.parse_claims_config(text)
+        except so.OwnershipError as exc:
+            assert frag in str(exc), f"expected {frag!r} in {exc}"
+        else:
+            raise AssertionError(f"parse_claims_config must refuse {frag!r}")
+    try:
+        sh.parse_claims_config('{"states": {"STATE_A": {"anchor": null, "claims": []}, '
+                               '"STATE_B": {"anchor": null, "claims": ["X", "X"]}}}')
+    except so.OwnershipError as exc:
+        assert "STATE_A" in str(exc) and "STATE_B" in str(exc), "bad rows are collected, not first-only"
+    else:
+        raise AssertionError("parse_claims_config must refuse bad rows")
+
 def _selfcheck_country_history(ownership_doc: dict) -> None:
     """Starting country setup (#6375), on the golden assignment of
     :func:`_selfcheck_state_ownership` (owners REI and MID, plus UNO for the

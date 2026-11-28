@@ -1,0 +1,12 @@
+{
+  "_comment": [
+    "HAND-AUTHORED (#12081). The only source of add_claim in common/history/states: edit the rows, then",
+    "run generate_state_history.py and load the game. Sparse: only a state that carries a claim has a row.",
+    "Row: STATE_<NAME>: {\"anchor\": [x, y], \"claims\": [TAG, ...]} -- anchor = the state's naming anchor in",
+    "state_ownership.json (null only for an unnamed state); claims = a non-empty list of distinct tags, emitted",
+    "sorted as add_claim = c:TAG after the add_homeland lines. Errors: the key is not a land state, the anchor",
+    "moved, an empty or duplicate list, a tag with no non-dynamic common/country_definitions entry, UNO, a claimant",
+    "that is the sole owner of the whole state, a row on a state that emits no create_state. No file = no claims."
+  ],
+  "states": {}
+}

@@ -7,9 +7,11 @@ the land ``map_data/state_regions/NN_*.txt`` and the tags defined in
 state-region file, same name, in the vanilla
 ``STATES = { s:STATE_X = { create_state = { country = c:TAG owned_provinces = { ... } } } }``
 shape, plus ``add_homeland = cu:<culture>`` lines taken only from the hand-authored
-``mapgen/config/state_homelands.json`` and checked against ``common/cultures`` (#8604). Unowned and
-out-of-scope placeholder land goes to ``c:UNO`` (Unclaimed Lands, #6391). Rules
-(the UNO token mapping, splits, held-back undefined tags, homelands, stable
+``mapgen/config/state_homelands.json`` and checked against ``common/cultures`` (#8604), then
+``add_claim = c:<TAG>`` lines (one per claimant, sorted, after the homelands) taken only from the
+hand-authored, sparse ``mapgen/config/state_claims.json`` (#12081; an absent file means none, ``--claims``
+points elsewhere). Unowned and out-of-scope placeholder land goes to ``c:UNO`` (Unclaimed Lands, #6391). Rules
+(the UNO token mapping, splits, held-back undefined tags, homelands, claims, stable
 ordering) are in ``worldgen/state_history.py``.
 
 Runs after ``generate_land_regions.py`` and ``read_state_ownership.py``: a
@@ -47,12 +49,13 @@ STATE_REGIONS_DIR = MOD_ROOT / "map_data" / "state_regions"
 COUNTRY_DEFS_DIR = MOD_ROOT / "common" / "country_definitions"
 CULTURES_DIR = MOD_ROOT / "common" / "cultures"
 HOMELANDS_PATH = MOD_ROOT / "mapgen" / "config" / "state_homelands.json"
+CLAIMS_PATH = MOD_ROOT / "mapgen" / "config" / "state_claims.json"
 OUT_DIR = MOD_ROOT / "common" / "history" / "states"
 BOM = b"\xef\xbb\xbf"
 
 
 def build(ownership: Path, state_regions: Path, country_defs: Path, cultures: Path = CULTURES_DIR,
-          homelands: Path = HOMELANDS_PATH) -> sh.Plan:
+          homelands: Path = HOMELANDS_PATH, claims: Path = CLAIMS_PATH) -> sh.Plan:
     doc = json.loads(ownership.read_text(encoding="utf-8"))
     by_file = sh.load_states_by_file(state_regions)
     if not homelands.is_file():
@@ -62,7 +65,12 @@ def build(ownership: Path, state_regions: Path, country_defs: Path, cultures: Pa
     errors, _ = sh.check_homelands(config, doc, by_file, sh.load_culture_ids(cultures))
     if errors:
         raise OwnershipError("state_homelands.json is out of line:\n  " + "\n  ".join(errors))
-    return sh.plan(doc, by_file, sh.load_country_tags(country_defs), config)
+    tags = sh.load_country_tags(country_defs)
+    claim_rows = sh.load_claims(claims)   # an absent file means no claims
+    errors = sh.check_claims(claim_rows, doc, by_file, tags)
+    if errors:
+        raise OwnershipError("state_claims.json is out of line:\n  " + "\n  ".join(errors))
+    return sh.plan(doc, by_file, tags, config, claim_rows)
 
 
 def sync(args) -> int:
@@ -102,7 +110,8 @@ def summary(p: sh.Plan) -> str:
     lines = [f"{len(p.files)} files ({header_only} header-only), {emitted} states owned, "
              f"{p.create_states} create_state blocks; {len(p.unowned)} unowned + "
              f"{len(p.placeholder)} placeholder -> c:{sh.UNO_TAG}, {len(p.held_back)} held back; "
-             f"{len(p.homelands)} states with homelands ({sum(len(h) for h in p.homelands.values())} add_homeland)"]
+             f"{len(p.homelands)} states with homelands ({sum(len(h) for h in p.homelands.values())} add_homeland); "
+             f"{len(p.claims)} states with claims ({sum(len(c) for c in p.claims.values())} add_claim)"]
     by_tag: dict[str, list[str]] = {}
     for key, tag in p.held_back:
         by_tag.setdefault(tag, []).append(key)
@@ -119,6 +128,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cultures-dir", type=Path, default=CULTURES_DIR)
     ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
     ap.add_argument("--homelands", type=Path, default=HOMELANDS_PATH)
+    ap.add_argument("--claims", type=Path, default=CLAIMS_PATH,
+                    help="hand-authored state_claims.json (absent = no claims)")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--seed-homelands", action="store_true",
                       help="write state_homelands.json from the owners' cultures (first time only)")
@@ -134,11 +145,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"generate_state_history: ERROR: {exc}", file=sys.stderr)
             return 1
     try:
-        p = build(args.ownership, args.state_regions, args.country_definitions, args.cultures_dir, args.homelands)
+        p = build(args.ownership, args.state_regions, args.country_definitions, args.cultures_dir, args.homelands,
+                  args.claims)
     except OwnershipError as exc:
         print(f"generate_state_history: ERROR: {exc}", file=sys.stderr)
         return 1
-    texts = {fname: sh.render_file(entries, p.homelands) for fname, entries in p.files.items()}
+    texts = {fname: sh.render_file(entries, p.homelands, p.claims) for fname, entries in p.files.items()}
     if args.check:
         stale = []
         for fname, text in texts.items():
