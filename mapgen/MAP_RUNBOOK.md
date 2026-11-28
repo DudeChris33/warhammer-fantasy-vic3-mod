@@ -364,7 +364,8 @@ root cause". Facts learned running this section:
   under `gfx/map/` (`terrain/detail_index.tga`, `detail_intensity.tga`, `textures/colormap.dds`,
   `flatmap*.dds`, `land_mask.dds`, `dynamic_masks/exclusion_mask.dds`,
   `map_object_data/generated/*`). A repack cannot fix those. Since then the flat map, land mask,
-  exclusion mask (#6613) and the terrain materials (#6617) are ours; `colormap.dds` is #6618.
+  exclusion mask (#6613) and the terrain materials (#6617) are ours, and `colormap.dds` is
+  generated from our materials by `mapgen/generate_colormap.py` (#6618).
 
 ## Terrain materials (no desktop step)
 
@@ -384,7 +385,10 @@ python mapgen/generate_terrain_masks.py --render       # regenerate + scratchpad
 python mapgen/generate_terrain_masks.py --check        # then this must say current
 ```
 
-Send the preview and commit the masks only after Chris accepts it. Never hand-paint the masks in
+Send the preview and commit the masks only after Chris accepts it. The close-zoom tint
+`gfx/map/textures/colormap.dds` (#6618) is built from the two TGAs, so it follows every mask
+change: `python mapgen/generate_colormap.py --render`, send `scratchpad/colormap_preview{,_oldworld}.png`,
+then `--check`. Never hand-paint the masks in
 the map editor for the mod: change the inputs and regenerate. Where an editor Save writes terrain
 masks (the mod folder or the base install) is **not yet checked**. The first time, hash
 `game/gfx/map/terrain/` and the deployed `gfx/map/terrain/` before and after a save, then record
