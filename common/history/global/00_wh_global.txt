@@ -1,0 +1,98 @@
+﻿# This is executed last among all history
+#
+# [#12101] Partial port of vanilla common/history/global/00_global.txt: the start-of-game
+# interest-group ideology setup only (vanilla :24-48 and :84-112). common/history/global is
+# blanked by replace_paths, so without this file none of it runs. The interest groups'
+# on_enable blocks carry the same swaps for countries released later
+# (common/interest_groups/00_{landowners,intelligentsia,petty_bourgeoisie}.txt).
+#
+# Left out of vanilla, and why:
+# - :3-22 contextless journal entries (je_uneasy_raj, je_peru_bolivia, je_the_first_carlist_war,
+#   and the DLC-gated je_caucasian_war, je_great_game_control, je_congress_poland): real-world
+#   events; the mod defines none of these journal entries.
+# - :50-56 set_variable = king_in_parliament_possible: its only reader in the mod is neutralized
+#   ([#6573], common/political_movements/00_ideological_movements.txt), so setting it would add
+#   a "set but never used" variable-lint line. Restore it together with that reader.
+# - :58-82 Spanish-American independence debt, modifier and journal entry: real-world (c:SPA,
+#   is_historical_spanish_american_colony).
+# - :114 to the end (tag-specific radicals and starting debts, starting supply ships, Polish
+#   resistance, coup and disaster counters, achievement and flag variables): outside this
+#   item's scope, which is the ideology setup only.
+#
+# Neutralized leaves keep vanilla's structure and are tagged "# [#12101] was: <original>".
+# ig:ig_petty_bourgeoisie uses ?= (vanilla :109 has =), like every other IG link here.
+GLOBAL = {
+	every_country = {
+		limit = { NOT = { has_law_or_variant = law_type:law_slavery_banned } }
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_colonial_slavery
+			}
+			ig:ig_landowners ?= { add_ideology = ideology_pro_slavery_colonial }
+		}
+		else = {
+			ig:ig_landowners ?= { add_ideology = ideology_pro_slavery }
+		}
+	}
+
+	every_country = {
+		limit = {
+			# [#12101] was: country_has_monarchy_law = no. Narrowed to the republic and theocracy laws
+			# (the list the intelligentsia on_enable uses), so law_chiefdom realms such as Norsca's
+			# jarls keep monarchist landowners.
+			OR = {
+				has_law = law_type:law_colonial_administration
+				has_law_or_variant = law_type:law_presidential_republic
+				has_law_or_variant = law_type:law_parliamentary_republic
+				has_law_or_variant = law_type:law_corporate_state
+				has_law_or_variant = law_type:law_council_republic
+				has_law_or_variant = law_type:law_theocracy
+			}
+			ig:ig_landowners ?= {
+				has_ideology = ideology:ideology_paternalistic
+			}
+		}
+		ig:ig_landowners ?= {
+			remove_ideology = ideology_paternalistic
+			add_ideology = ideology_republican_paternalistic
+		}
+	}
+
+	every_country = { # Republican ideology for Intelligentsia
+		limit = {
+			OR = {
+				always = no  # [#12101] was: is_in_geographic_region = geographic_region_french_revolution_zone
+				AND = {
+					has_law = law_type:law_colonial_administration
+					NOT = {
+						always = no  # [#12101] was: c:BIC ?= this
+					}
+				}
+				# [#12101] was: country_has_monarchy_law = no (inside the AND above). Narrowed to the
+				# republic and theocracy laws, matching the intelligentsia on_enable, so law_chiefdom
+				# realms keep a constitutionalist intelligentsia.
+				has_law_or_variant = law_type:law_presidential_republic
+				has_law_or_variant = law_type:law_parliamentary_republic
+				has_law_or_variant = law_type:law_corporate_state
+				has_law_or_variant = law_type:law_council_republic
+				has_law_or_variant = law_type:law_theocracy
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			remove_ideology = ideology_constitutionalist
+			add_ideology = ideology_republican
+		}
+	}
+
+	every_country = { # Mercantile ideology for PB
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_traditionalism
+				has_law_or_variant = law_type:law_isolationism
+			}
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_ideology = ideology_mercantile
+		}
+	}
+}
