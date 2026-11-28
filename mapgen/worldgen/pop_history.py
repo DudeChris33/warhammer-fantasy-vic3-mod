@@ -55,6 +55,13 @@ Rules
   preserved. Undefined ids, a tag with no definition, a religion equal to the
   culture's default and shares over 100 are hard errors; a rule that finds no
   people, and a tag holding a ruled culture with no rule of its own, are warnings.
+  A row is keyed by exactly one of ``tags`` (every state the tag owns) or ``states``
+  (a list of ``{key, anchor}``: that state, whoever owns it); both or neither is a
+  hard error. A state rule is checked like a state override (key exists, anchor
+  still matches, so a renamed or re-cut state refuses), covers every owner of the
+  state, and shares its error rules with tag rules. A (state, owner) unit that has a
+  state rule and a tag rule on the same culture is a hard error, so no rule silently
+  wins. The "no rule" warning counts only units with a rule of neither kind.
 * ``UNO`` (the owner of unowned and out-of-scope land, #6391) is not a start nation
   and has no calibration total. Each (state, ``UNO``) pair instead gets one fixed
   pop, ``calibration.json`` ``unclaimed_pop`` (``culture``, ``size``; #6395), so no
@@ -210,6 +217,9 @@ class Config:
     unclaimed: dict | None = None          # calibration.json unclaimed_pop: {culture, size, source, why}
     # (tag, culture) -> [{religion, share (Fraction, percent of the culture's people), source, why}]
     religion_splits: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
+    # (state key, culture) -> the same rule dicts plus the state's naming ``anchor``; the rule covers
+    # every owner of the state
+    state_religion_splits: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
 
 
 def _need(d: dict, keys: tuple[str, ...], where: str) -> None:
@@ -289,26 +299,48 @@ def load_config(config_dir: Path) -> Config:
             raise PopHistoryError(f"state_overrides.json {e['key']}: mode must be 'add' or 'replace'")
 
     splits: dict[tuple[str, str], list[dict]] = {}
+    state_splits: dict[tuple[str, str], list[dict]] = {}
     seen_splits: set[tuple[str, str, str]] = set()
+    seen_state_splits: set[tuple[str, str, str]] = set()
     for n, r in enumerate(so.get("religion_splits", [])):
         where = f"state_overrides.json religion_splits {n}"
-        _need(r, ("tags", "culture", "religion", "share", "source", "why"), where)
-        if not isinstance(r["tags"], list) or not r["tags"]:
-            raise PopHistoryError(f"{where}: 'tags' must be a non-empty list")
+        _need(r, ("culture", "religion", "share", "source", "why"), where)
+        if ("tags" in r) == ("states" in r):
+            raise PopHistoryError(f"{where}: give exactly one of 'tags' or 'states'")
         s = frac(r["share"], f"{where} share")
         if not 0 < s <= 100:
             raise PopHistoryError(f"{where}: share {r['share']} must be above 0 and at most 100")
-        for tag in r["tags"]:
-            k = (tag, r["culture"], r["religion"])
-            if k in seen_splits:
-                raise PopHistoryError(f"{where}: c:{tag} {r['culture']} -> {r['religion']} listed twice")
-            seen_splits.add(k)
-            splits.setdefault((tag, r["culture"]), []).append(
-                {"religion": r["religion"], "share": s, "source": r["source"], "why": r["why"]})
+        if "tags" in r:
+            if not isinstance(r["tags"], list) or not r["tags"]:
+                raise PopHistoryError(f"{where}: 'tags' must be a non-empty list")
+            for tag in r["tags"]:
+                k = (tag, r["culture"], r["religion"])
+                if k in seen_splits:
+                    raise PopHistoryError(f"{where}: c:{tag} {r['culture']} -> {r['religion']} listed twice")
+                seen_splits.add(k)
+                splits.setdefault((tag, r["culture"]), []).append(
+                    {"religion": r["religion"], "share": s, "source": r["source"], "why": r["why"]})
+            continue
+        if not isinstance(r["states"], list) or not r["states"]:
+            raise PopHistoryError(f"{where}: 'states' must be a non-empty list of {{key, anchor}}")
+        for m, st in enumerate(r["states"]):
+            _need(st, ("key", "anchor"), f"{where} state {m}")
+            k = (st["key"], r["culture"], r["religion"])
+            if k in seen_state_splits:
+                raise PopHistoryError(f"{where}: {st['key']} {r['culture']} -> {r['religion']} listed twice")
+            seen_state_splits.add(k)
+            state_splits.setdefault((st["key"], r["culture"]), []).append(
+                {"religion": r["religion"], "share": s, "source": r["source"], "why": r["why"],
+                 "anchor": list(st["anchor"])})
     for (tag, cu), rules in splits.items():
         total = sum((x["share"] for x in rules), Fraction(0))
         if total > 100:
             raise PopHistoryError(f"state_overrides.json religion_splits: c:{tag} {cu} shares sum to "
+                                  f"{float(total)}, over 100")
+    for (key, cu), rules in state_splits.items():
+        total = sum((x["share"] for x in rules), Fraction(0))
+        if total > 100:
+            raise PopHistoryError(f"state_overrides.json religion_splits: {key} {cu} shares sum to "
                                   f"{float(total)}, over 100")
 
     pop = _expand_groups(rd("population.json"), ("wealth", "literacy", "source", "why"), "population.json")
@@ -326,6 +358,7 @@ def load_config(config_dir: Path) -> Config:
         canon_city_boost=frac(dist.get("canon_city_boost", "0"), "distribution.json canon_city_boost"),
         dist_overrides=ovr, tag_mixes=tag_mixes, state_mixes=states, population=pop,
         weights=w.get("states", {}), unclaimed=unclaimed, religion_splits=splits,
+        state_religion_splits=state_splits,
     )
 
 
@@ -376,7 +409,8 @@ class Plan:
     skipped_owners: list[tuple[str, str]]      # (state key, tag): owner has no definition
     unowned_overrides: list[str]
     warnings: list[str]
-    split_moved: dict[tuple[str, str, str], int] = field(default_factory=dict)   # (tag, culture, religion) -> people
+    # (tag or state key, culture, religion) -> people: a tag rule's first element is a tag, a state rule's a state key
+    split_moved: dict[tuple[str, str, str], int] = field(default_factory=dict)
 
 
 def _anchors(world: World) -> dict[str, list[int]]:
@@ -581,9 +615,34 @@ def plan(cfg: Config, world: World) -> Plan:
             if r["religion"] == world.cultures[cu]:
                 raise PopHistoryError(f"{where}: religion '{r['religion']}' equals the culture default; "
                                       "the unsplit remainder already follows it")
-    split_cultures = {cu for _, cu in cfg.religion_splits}
+    # state rules: the anchor must still match, so a renamed or re-cut state is a hard error
+    for (key, cu), rules in sorted(cfg.state_religion_splits.items()):
+        where = f"state_overrides.json religion_splits {key} {cu}"
+        for r in rules:
+            _check_anchor({"key": key, "anchor": r["anchor"]}, anchors, where)
+        if cu not in world.cultures:
+            raise PopHistoryError(f"{where}: culture '{cu}' is not defined in this mod")
+        for r in rules:
+            if r["religion"] not in world.religions:
+                raise PopHistoryError(f"{where}: religion '{r['religion']}' is not defined in this mod")
+            if r["religion"] == world.cultures[cu]:
+                raise PopHistoryError(f"{where}: religion '{r['religion']}' equals the culture default; "
+                                      "the unsplit remainder already follows it")
+    # a unit takes one kind of rule per culture: a state rule and a tag rule on the same people never both apply
+    state_rule_cultures: dict[str, list[str]] = {}
+    for key, cu in sorted(cfg.state_religion_splits):
+        state_rule_cultures.setdefault(key, []).append(cu)
+    for u in units:
+        for cu in state_rule_cultures.get(u.key, []):
+            if (u.tag, cu) in cfg.religion_splits:
+                raise PopHistoryError(f"state_overrides.json religion_splits: {u.key}/{u.tag} {cu} has both a "
+                                      f"state rule and a tag rule (c:{u.tag}); give it one")
+    split_cultures = {cu for _, cu in cfg.religion_splits} | {cu for _, cu in cfg.state_religion_splits}
     split_moved = {(t, cu, r["religion"]): 0 for (t, cu), rs in cfg.religion_splits.items() for r in rs}
-    split_pool: dict[tuple[str, str], int] = {}    # (tag, culture) -> default-faith people of a ruled culture
+    split_moved.update({(k, cu, r["religion"]): 0 for (k, cu), rs in cfg.state_religion_splits.items() for r in rs})
+    split_pool: dict[tuple[str, str], int] = {}    # (tag, culture) -> default-faith people under a tag rule
+    state_pool: dict[tuple[str, str], int] = {}    # (state key, culture) -> default-faith people under a state rule
+    no_rule_pool: dict[tuple[str, str], int] = {}  # (tag, culture) -> default-faith people of a unit with neither rule
     slavery = world.slavery
     co_owner = _co_owner_cultures(units, world)
     for u in units:
@@ -596,17 +655,23 @@ def plan(cfg: Config, world: World) -> Plan:
             if cu not in split_cultures or (rel is not None and rel != world.cultures.get(cu)):
                 parts.append((e, size))
                 continue
-            split_pool[(u.tag, cu)] = split_pool.get((u.tag, cu), 0) + size
-            rules = cfg.religion_splits.get((u.tag, cu), [])
-            if not rules:
+            tag_rules = cfg.religion_splits.get((u.tag, cu), [])
+            state_rules = cfg.state_religion_splits.get((u.key, cu), [])   # never both: refused above
+            if tag_rules:
+                split_pool[(u.tag, cu)] = split_pool.get((u.tag, cu), 0) + size
+            elif state_rules:
+                state_pool[(u.key, cu)] = state_pool.get((u.key, cu), 0) + size
+            else:
+                no_rule_pool[(u.tag, cu)] = no_rule_pool.get((u.tag, cu), 0) + size
                 parts.append((e, size))
                 continue
+            rules, owner = (tag_rules, u.tag) if tag_rules else (state_rules, u.key)
             rest = 100 - sum((r["share"] for r in rules), Fraction(0))
             cut = largest_remainder(size, [rest] + [r["share"] for r in rules])
             parts.append((e, cut[0]))
             for r, n in zip(rules, cut[1:]):
                 parts.append(({**e, "religion": r["religion"]}, n))
-                split_moved[(u.tag, cu, r["religion"])] += n
+                split_moved[(owner, cu, r["religion"])] += n
         merged: dict[tuple, Pop] = {}
         for e, size in parts:
             cu, rel, pt = e["culture"], e.get("religion"), e.get("pop_type")
@@ -640,8 +705,11 @@ def plan(cfg: Config, world: World) -> Plan:
     for tag, cu in sorted(cfg.religion_splits):
         if not split_pool.get((tag, cu)):
             warnings.append(f"religion_splits: c:{tag} has no {cu} people to split; rule unused")
-    for (tag, cu), n in sorted(split_pool.items()):
-        if n and (tag, cu) not in cfg.religion_splits:
+    for key, cu in sorted(cfg.state_religion_splits):
+        if not state_pool.get((key, cu)):
+            warnings.append(f"religion_splits: {key} has no {cu} people to split; rule unused")
+    for (tag, cu), n in sorted(no_rule_pool.items()):
+        if n:
             warnings.append(f"religion_splits: c:{tag} has {n:,} {cu} people but no rule (all default faith)")
 
     # --- unclaimed land (UNO): one fixed pop per state, outside calibration ---

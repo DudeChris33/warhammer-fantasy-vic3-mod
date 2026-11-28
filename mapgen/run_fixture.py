@@ -8685,7 +8685,7 @@ def run_check() -> int:
           "trade fallback in place) self-check passed.")
     _selfcheck_pop_history()
     print("pop_history: pops/population emission (split state and its co-owner culture rule: fallback, add-row "
-          "base, UNO co-owner; skipped owner + culture, religion override, religion splits, "
+          "base, UNO co-owner; skipped owner + culture, religion override, religion splits (tag and state rules), "
           "exact-sum rounding, dropped small pop, UNO's fixed unclaimed pop, created pair without pops, "
           "hard errors) self-check passed.")
     _selfcheck_building_history()

@@ -135,6 +135,9 @@ def markdown_report(cfg: ph.Config, world: ph.World, p: ph.Plan) -> str:
         for r in rules:
             # share is percent of the culture's people in the tag, not of the state
             L.append(f"| (all {tag}) | religion split | {cu} | {r['religion']} | | {r['share']} | {r['source']} |")
+    for (key, cu), rules in sorted(cfg.state_religion_splits.items()):
+        for r in rules:
+            L.append(f"| {key} | religion split | {cu} | {r['religion']} | | {r['share']} | {r['source']} |")
     L += ["\n## Wealth / literacy\n", "| Tag | Wealth | Literacy | Why |", "|---|---|---|---|"]
     for tag in sorted(set(tot) | ({sh.UNO_TAG} if uno else set())):
         e = cfg.population[tag]
@@ -338,6 +341,50 @@ def run_fixture_check(fixture: Path) -> None:
     refuses(edit("state_overrides.json", split_row(religion="nowhere")), "not defined")
     refuses(edit("state_overrides.json", split_row(culture="high_elf")), "not defined")
     refuses(edit("state_overrides.json", split_row(tags=["ZZZ"])), "country definition")
+
+    # per-state religion splits (#12080): a row keyed by states, not tags
+    def state_row(key="STATE_ALPHA", anchor=(10, 10), **kw):
+        return {"states": [{"key": key, "anchor": list(anchor)}], "culture": "halfling",
+                "religion": "cult_of_sigmar", "share": 10, "source": "fixture", "why": "state rule", **kw}
+
+    def with_row(row):
+        return edit("state_overrides.json", lambda d: d["religion_splits"].append(row))
+
+    # ALPHA's 22,201 halflings (REI has no tag rule on them) split by largest remainder 19,981 / 2,220;
+    # every other unit and the tag rules' counts are untouched
+    st = planned(with_row(state_row()))
+    st_by = {(u.key, u.tag): u for u in st.units}
+    assert pops_of(st_by[("STATE_ALPHA", "REI")]) == [
+        ("halfling", None, None, 19981), ("reiklander", None, None, 16651),
+        ("reiklander", "cult_of_ulric", None, 5550), ("halfling", "cult_of_sigmar", None, 2220)], \
+        pops_of(st_by[("STATE_ALPHA", "REI")])
+    assert st.split_moved == {**p.split_moved, ("STATE_ALPHA", "halfling", "cult_of_sigmar"): 2220}, st.split_moved
+    for k, u in by.items():
+        if k != ("STATE_ALPHA", "REI"):
+            assert pops_of(u) == pops_of(st_by[k]), k
+    assert st_by[("STATE_ALPHA", "REI")].allot == by[("STATE_ALPHA", "REI")].allot
+    assert not ph.invariants(st, ph.load_config(fixture / "config"))
+    assert [w for w in st.warnings if "religion_splits" in w] == [
+        "religion_splits: c:MID has 8 reiklander people but no rule (all default faith)"], st.warnings
+    # a rule on a state with no such people warns (BETA holds only UNO's unclaimed goblins)
+    idle = planned(with_row(state_row(key="STATE_BETA", anchor=(20, 10)))).warnings
+    assert "religion_splits: STATE_BETA has no halfling people to split; rule unused" in idle, idle
+    # a moved anchor refuses, as does an unknown state
+    refuses(with_row(state_row(anchor=(11, 10))), "no longer matches")
+    refuses(with_row(state_row(key="STATE_NOWHERE")), "not a state")
+    # a state rule and a tag rule on the same people refuse (REI's reiklanders have a tag rule)
+    refuses(with_row(state_row(culture="reiklander", religion="old_faith")), "both a state rule and a tag rule")
+    # exactly one of tags / states; the shared errors
+    refuses(with_row(state_row(tags=["REI"])), "exactly one of 'tags' or 'states'")
+    refuses(edit("state_overrides.json", lambda d: d["religion_splits"][0].pop("tags")), "exactly one of")
+    refuses(with_row(state_row(states=[])), "non-empty list")
+    refuses(with_row(state_row(share=0)), "above 0")
+    refuses(with_row(state_row(religion="nowhere")), "not defined")
+    refuses(with_row(state_row(culture="high_elf")), "not defined")
+    refuses(with_row(state_row(religion="old_faith")), "culture default")
+    refuses(edit("state_overrides.json", lambda d: d["religion_splits"].extend([state_row(), state_row()])), "twice")
+    refuses(edit("state_overrides.json", lambda d: d["religion_splits"].extend(
+        [state_row(), state_row(religion="cult_of_ulric", share=95)])), "over 100")
     # a stale emitted file is caught by check_texts
     bad = dict(pops)
     first = next(f for f, t in pops.items() if "POPS" in t)
