@@ -129,7 +129,7 @@ from scipy import ndimage
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import map_config  # noqa: E402
-from worldgen import raster, reproject, schema  # noqa: E402
+from worldgen import raster, reproject, schema, ulthuan_climate  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -642,17 +642,8 @@ def ow_settlement_biomes() -> np.ndarray:
     for pth in (PROVINCES_INDEX, LAND_REGIONS_INDEX):
         if not pth.is_file():
             raise SystemExit(f"missing {pth.relative_to(REPO_ROOT)}: run generate_provinces.py first")
-    region_of_label = {int(p): int(cell["region"])
-                       for cell in json.loads(LAND_REGIONS_INDEX.read_text(encoding="utf-8"))["cells"]
-                       for p in cell["provinces"]}
-    colour_state = {}
-    for c in json.loads(PROVINCES_INDEX.read_text(encoding="utf-8"))["cells"]:
-        if c["kind"] != "land":
-            continue
-        if int(c["label"]) not in region_of_label:
-            raise SystemExit(f"{LAND_REGIONS_INDEX.name} does not cover land province label {c['label']}")
-        r, g, b = (int(v) for v in c["color"])
-        colour_state[(r << 16) | (g << 8) | b] = region_of_label[int(c["label"])]
+    colour_state = ulthuan_climate.colour_regions(json.loads(PROVINCES_INDEX.read_text(encoding="utf-8")),
+                                                  json.loads(LAND_REGIONS_INDEX.read_text(encoding="utf-8")))
     over = json.loads(CLIMATE_OVERRIDES.read_text(encoding="utf-8"))
 
     def class_of(row: dict) -> int:
@@ -667,9 +658,7 @@ def ow_settlement_biomes() -> np.ndarray:
         slug_class[row["slug"]] = class_of(row)
 
     def state_of(px: np.ndarray) -> np.ndarray:
-        uniq, inv = np.unique(px, return_inverse=True)
-        lut = np.array([colour_state.get(int(u), -1) for u in uniq], np.int32)
-        return lut[inv].reshape(px.shape)
+        return ulthuan_climate.regions_of(px, colour_state)
 
     state4 = state_of(packed[Q // 2::Q, Q // 2::Q])
     xy, cls = [], []

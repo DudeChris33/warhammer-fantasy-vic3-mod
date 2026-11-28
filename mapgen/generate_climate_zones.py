@@ -12,14 +12,24 @@ I/O the core forbids itself and writes:
   904x2048 class grid (``grid_sha256``) and of the decoded canvas layer (``layer_sha256``, what the
   farmland stamp of #3677 and the terrain biome grid record);
 * the lore patches of ``mapgen/config/climate_lore.json`` (board #8208) are applied inside the model and listed in
-  the index with each patch's measured ``target_share``; ``"patches": []`` reproduces the physical layer;
+  the index with each patch's measured ``target_share``; ``"patches": []`` reproduces the physical layer
+  everywhere except Ulthuan's rule land;
+* Ulthuan's magical climate (#11805, Chris 2026-11-20): after the model and its patches, every pixel of
+  Ulthuan's rule land (``worldgen.ulthuan_climate``: Ulthuan minus Nagarythe minus its impassable mountains)
+  takes the zone of ``mapgen/config/ulthuan_climate.json`` (Cfb). The index records it under ``ulthuan``
+  (``assigned_px``, ``zone``, ``source`` and ``rule_mask_sha256``, the hash of the derived mask, so a province
+  regen that leaves Ulthuan alone does not stale ``--check``); ``grid_sha256`` stays the model grid's, before
+  the assignment, and ``layer_sha256`` is the final layer's;
 * with ``--states``: ``mapgen/derived/state_climate_index.json`` -- per drawn state the dominant zone and the
   share of each zone, keyed on ``state_key`` with the worksheet name as anchor (never the state number).
 
 Inputs: ``derived/land_sea_mask.png``, ``map_data/heightmap.png``, the drawing registered as source layer
 ``climate_currents`` (``sources/geology/winds_and_currents.png``), and
 ``mapgen/config/climate_settings.json`` merged over ``climate.DEFAULT``, plus the hand-authored
-``mapgen/config/climate_lore.json`` (required; an empty patch list is valid). The drawing is Chris's; this stage
+``mapgen/config/climate_lore.json`` (required; an empty patch list is valid), and for Ulthuan's assignment
+``mapgen/config/ulthuan_climate.json``, ``mapgen/config/in_scope_additions.json``, ``map_data/provinces.png``,
+``mapgen/derived/provinces_index.json`` and ``land_regions_index.json`` (so the stage runs after
+``generate_provinces.py``). The drawing is Chris's; this stage
 never edits it. The model runs at 1/4 canvas scale (about 30 s) and the class of each model cell is
 nearest-filled to the canvas over the full-resolution mask. No clock, randomness or network.
 
@@ -55,7 +65,7 @@ Image.MAX_IMAGE_PIXELS = None
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import map_config  # noqa: E402
-from worldgen import climate, raster, schema, sources  # noqa: E402
+from worldgen import climate, raster, schema, sources, ulthuan_climate  # noqa: E402
 
 TOOLS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TOOLS_DIR.parent
@@ -68,6 +78,7 @@ SETTINGS_PATH = TOOLS_DIR / "config" / "climate_settings.json"
 LAYERS_PATH = TOOLS_DIR / "config" / "source_layers.json"
 SOURCE_LAYER_KEY = "climate_currents"
 LORE_PATH = TOOLS_DIR / "config" / "climate_lore.json"
+ULTHUAN_PATH = ulthuan_climate.CONFIG_PATH
 
 OUT_PNG = DERIVED_DIR / "climate_zones.png"
 OUT_INDEX = DERIVED_DIR / "climate_zones_index.json"
@@ -146,6 +157,14 @@ def compute(t0: float) -> tuple[np.ndarray, np.ndarray, dict, dict]:
     near = ndi.distance_transform_edt(~fill_land, return_distances=False, return_indices=True)
     layer = np.repeat(np.repeat(grid[near[0], near[1]], S, 0), S, 1)
     layer = np.where(land_full, layer, SEA).astype(np.uint8)
+    # Ulthuan's magical climate (#11805): rule land takes the config's zone, after the model and its lore patches
+    log("assigning Ulthuan's rule land (#11805)...", t0)
+    ul_def, ul = ulthuan_climate.load_masks(ULTHUAN_PATH)
+    if ul_def.zone not in climate.IDX:
+        raise SystemExit(f"{ULTHUAN_PATH.name}: zone {ul_def.zone!r} is not a climate class code")
+    rule = ul.rule & land_full
+    layer[rule] = climate.IDX[ul_def.zone]
+    del ul
     total = int(land_full.sum())
     classes = []
     for i, (code, name, col) in enumerate(climate.CLASSES):
@@ -165,8 +184,12 @@ def compute(t0: float) -> tuple[np.ndarray, np.ndarray, dict, dict]:
             "winds_and_currents.png": _sha(drawing),
             "climate_settings.json": _sha(SETTINGS_PATH, text=True),
             "climate_lore.json": _sha(LORE_PATH, text=True),
+            "ulthuan_climate.json": _sha(ULTHUAN_PATH, text=True),
         },
         "lore_patches": [lore_entry(pt, w, grid, inp["land"]) for pt, w in zip(patches, weights)],
+        "ulthuan": {"zone": ul_def.zone, "assigned_px": int(rule.sum()),
+                    "source": "mapgen/config/ulthuan_climate.json (Chris 2026-11-20, #11805)",
+                    "rule_mask_sha256": ulthuan_climate.mask_sha256(rule)},
         "grid_sha256": hashlib.sha256(np.ascontiguousarray(grid).tobytes()).hexdigest(),
         "layer_sha256": layer_sha256(layer),
     }
