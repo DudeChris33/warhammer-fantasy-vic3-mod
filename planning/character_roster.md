@@ -2,7 +2,7 @@
 
 Hand-authored starting characters, one template per character in `common/character_templates/<region>.txt` and one `create_character` per template in `common/history/characters/<region>.txt`. Display names are in `localization/english/wh_characters_l_english.yml`. **Not loaded in-game**: nothing here is tested; Chris still has to check `logs/error.log`.
 
-**Coverage:** 89 characters across 74 tags (the 58 of the original 140 start tags, plus the 16 High Elf realms and colonies added by #10456 (every `c:TAG` block in `00_start_setup.txt` except the placeholder owner `UNO`; the 140 and the 89 below predate the Ulthuan tags)). The other 90 tags have no attested canon ruler and fall back to the culture-based `default` template.
+**Coverage:** 94 characters across 74 tags (the Kislev court of #12084 adds five: 7 characters under KIS replace the 2 under KSV; the other counts below were not recounted) (the 58 of the original 140 start tags, plus the 16 High Elf realms and colonies added by #10456 (every `c:TAG` block in `00_start_setup.txt` except the placeholder owner `UNO`; the 140 and the 89 below predate the Ulthuan tags)). The other 90 tags have no attested canon ruler and fall back to the culture-based `default` template.
 
 **Start date:** 2502 IC, from `mapgen/config/country_history/README.md`; no separate defines entry pins it.
 
@@ -91,12 +91,12 @@ Hand-authored starting characters, one template per character in `common/charact
 | KEP | Belegar Ironhammer | — | — | Warhammer Armies: Dwarfs (Belegar Ironhammer, True King of Karak Eight Peaks) | high |
 | KHI | Alrik Ranulfsson | — | — | https://whfb.lexicanum.com/wiki/Karak_Hirn (King Alrik Ranulfsson) | medium |
 | KHM | Settra the Imperishable | — | Khatep (IG leader) | Warhammer Armies: Tomb Kings (Grand Hierophant Khatep); Warhammer Armies: Tomb Kings (Settra the Imperishable) | medium |
+| KIS | Boris Bokha | Katarin Bokha | Ivan Petrovich Straghov (general), Pitr Sergeyev (general), Tordimir Lubovasyn (general, IG leader), Alexei Kovovich (IG leader), Bianca Ostovich (IG leader) | Warhammer Fantasy Wiki "Boris Bokha" (Realm of the Ice Queen pp.18-21; Warhammer Armies: Kislev pp.4, 14); "Katarin Bokha" (RotIQ p.20); "Ulrika Magdova Straghov" (Ivan Petrovich Straghov; Daemonslayer, Beastslayer ch.4); Pitr Sergeyev (WFB 8th ed. p.458, via the #12084 Approach); "Gryphon Legion" (Tordimir Lubovasyn; RotIQ p.26); "Alexei Kovovich" (The Ambassador ch.2); "Bianca Ostovich" (WFRP 2nd ed. Career Compendium p.22). Pages read in the local wiki scrape; footnotes are the wiki's, not first-hand | low |
 | KIZ | Kazran | — | — | https://whfb.lexicanum.com/wiki/Karak_Izor (King Kazran) | low |
 | KNO | Brokk Ironpick | — | — | https://whfb.lexicanum.com/wiki/Karak_Norn (King Brokk Ironpick the Grim) | low |
 | KOR | no canon ruler found | — | — | — | — |
 | KRD | no canon ruler found | — | — | — | — |
 | KRV | no canon ruler found | — | — | — | — |
-| KSV | Boris Bokha | Katarin Bokha | — | Warhammer Fantasy Wiki "Katarin" (Tzar Boris Bokha, father; https://warhammerfantasy.fandom.com/wiki/Katarin (ascends 2517 IC, so heir in 2502) | medium |
 | KVE | no canon ruler found | — | — | — | — |
 | KVN | no canon ruler found | — | — | — | — |
 | KZF | no canon ruler found | — | — | — | — |
@@ -214,6 +214,7 @@ The mod's trait and ideology lists are vanilla's industrial-era set. Substitutio
 
 - **Lifespans.** Age handling is not tuned for long-lived races, so birth dates were shortened to a prime-of-life age: Dwarfs (Thorgrim, Ungrim, Belegar, Barundin, Byrrnoth, Alrik, Brokk, Kazador, Kazran, Burlok) have canon ages of one to several centuries, shown as roughly 60 to 90. Gelt (centuries), Kemmler and Astragoth are shortened the same way. Undead, Elves and the Treeman (Vlad, Neferata, Settra, Khatep, Khalida, Kemmler, Orion, Durthu, Naestra, Arahan, every High Elf character (#10456), the Slann Mazdamundi, Xltloc, Huinitenuchli and Adohi-Tehga, and the vampire Harkon) are also set `set_character_immortal = yes`. **Decision for Chris:** whether Dwarfs should be immortal too, since age-based death would end their reigns far earlier than canon.
 - **Heirs.** Only Katarin Bokha is an heir; tabletop names no heir for any other ruler.
+- **Kislev court (#12084, Chris 2026-11-27).** KSV is gone: all seven Kislev characters sit under `KIS` (templates `KIS_*`, loc `WHCHAR_KIS_*`). Canon gives no birth year for any of them, so every birth year is INVENTED: Boris Bokha 2460 (57 in 2517, when canon has him die; the old template said 2455), Katarin Bokha 2493 (inferred from "four years old in 2497"; the old template said 2490), Ivan Petrovich Straghov 2450, Pitr Sergeyev 2475, Tordimir Lubovasyn 2465, Alexei Kovovich 2462, Bianca Ostovich 2470. Four of the seven are attested only later (Sergeyev 2515, Lubovasyn c.2522, Kovovich 2521, Ostovich c.2522) and appear as people who existed, never with their Storm of Chaos stories. Katarin's Ice Witch power is post-2517 canon and is not represented; #12089 owns any trait for it. Ulrika Magdova is left out (she may already be undead in 2502).
 - **Admirals.** None authored: no named canon admiral is attached to any existing tag.
 - **Canon skipped (no matching tag or not alive at 2502):** Luthor Huss, Valten, Josef Bugman, Gotrek, Arkhan the Black, Mannfred von Carstein (template held for #7820, his return arc; canon return 2505 IC), Drazhoath the Ashen (Black Fortress is not a tag), Crusher Zogoth (Broken Tooth; dead before 2502), Greasus Goldtooth (no `GGT` start tag), Mallobaude and Merovech of Mousillon (2502 holder unclear), Ariel and Alarielle (no matching tag), Morvai (End Times only), Caradryan (takes no worldly orders), ULT (formable only, no characters). Invented rulers (no canon name): Thalorien Stormwatch (CHR), Aelindra Goldenwing (ELL), Mirithel Seaguard (FDW).
 - **Conflict flagged:** Zhufbar's king is Barundin Stoneheart in the novel *Grudgebearer* and Morgrim Ironforge in WFRP 4th ed.; Barundin was used. Talabecland's Helmut Feuerbach is shown at game start though canon has him go missing late in 2512.
