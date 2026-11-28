@@ -945,8 +945,12 @@ def load_adjacency_worksheet(path: Path, canvas: tuple[int, int] | None = None
 # geometry IS the row's identity — no ``STATE_`` key is stored (the Hilbert STATE
 # number churns on any region change, the same reasoning as :class:`HubRow`).
 # ``render_canon_cities_preview.py`` draws these as labelled dots + a transparent
-# GIMP overlay to paint against, and ``validate_map._check_canon_cities`` warns if
-# an anchor lands on water or under the impassable fill.
+# overlay, and ``validate_map._check_canon_cities`` hard-errors on an anchor in water.
+# Since #3793 every anchor is exactly a dot of Chris's ``full.ora#cities`` layer, and
+# the file no longer guards sealing (the dots do, via
+# ``validate_map._check_impassable_land``; the collision warning is retired). It also
+# feeds ``generate_pop_history.py --refresh-weights`` (``canon_city_boost`` per row),
+# so adding a row changes starting population.
 
 #: The barrier features a canon city can sit in/against — the parent #3788's named
 #: set. A closed enum so a typo'd terrain fails loudly at load, exactly as

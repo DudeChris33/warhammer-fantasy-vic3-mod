@@ -197,7 +197,7 @@ Every hand-authored place name carries a **citation**, so canon can be told from
 
 A name from the TWW3 Old World mod region table is cited `canon: cr_oldworld_campaign/<slug> (TWW3 Old World mod region table)` (`SOURCE_TEMPLATE` in `mapgen/tww3_name_lookup.py`). That table is ChaosRobie's Old World mod. The lookup **never writes either file**: it emits suggestions into gitignored `scratchpad/` for a human to accept, because the registration it samples through is provisional and the table is settlement-scale while our regions are province-scale (a hit is often a town *inside* the region). Land not drawn in `sources/originals/tww3_old_world_mod_parchment_cropped.png` is out of scope for naming; its **alpha channel** is the extent (the bounding box is the whole image and proves nothing), and a name resolved outside it is discarded.
 
-Canon-city anchors (`mapgen/config/canon_cities.json`) are read off Chris's cyan dots on `sources/terraqueous_globe_reprojected - canon_cities.png` (canvas frame; detect `g>170 & b>170 & r<130`, cluster centroids). On the Games Workshop map "Cragmere" is Karak Varn.
+Canon-city anchors (`mapgen/config/canon_cities.json`) sit exactly on a dot of Chris's `full.ora#cities` layer (the pixels in `mapgen/derived/canon_city_provinces_index.json`). The file labels `render_canon_cities_preview.py`, hard-errors on an anchor in water, and feeds `generate_pop_history.py --refresh-weights` (`canon_city_boost` per row), so adding a row changes starting population; it no longer guards sealing (#3788 superseded, 2026-11-25). On the Games Workshop map "Cragmere" is Karak Varn.
 
 ## Standing decisions and lessons
 

@@ -2646,7 +2646,11 @@ def _check_canon_cities(cities, land_mask: np.ndarray,
         ``land_sea_mask.png`` (``land_mask[y, x]`` truthy; the mask reads
         ``True == land``). A city on water is a mis-typed anchor and fails the gate
         on every device (the mask is committed).
-    (ii) **impassable collision — a non-blocking WARNING.** When ``impassable_rgb``
+    (ii) **impassable collision — a non-blocking WARNING. Retired (#3793):** the
+        caller passes ``impassable_ref=None``, so this half never runs; Chris's
+        ``full.ora#cities`` dots, checked by :func:`_check_impassable_land`, are the
+        guard. The text below is the original design.
+        When ``impassable_rgb``
         is provided (the local gitignored gimp export is present), a city whose
         anchor pixel reads :data:`IMPASSABLE_RGB` is *reported* but never fails the
         gate: a catalogued hold sitting in the mountains is EXPECTED — that is the
