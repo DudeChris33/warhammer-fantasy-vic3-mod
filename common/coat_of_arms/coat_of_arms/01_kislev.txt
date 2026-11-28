@@ -1,12 +1,12 @@
 ﻿# common/coat_of_arms/coat_of_arms is a replace_paths folder, so vanilla's copy of
-# this file does NOT load. Bespoke content per epic #3621 child #3625 — the 10
-# Kislev country tags (common/country_definitions/01_kislev.txt, same order).
+# this file does NOT load. Bespoke content per epic #3621 child #3625 — the 4
+# surviving Kislev country tags (six more were retired by #12082) (common/country_definitions/01_kislev.txt, same order).
 # Composed from vanilla gfx/coat_of_arms/ art (patterns + colored_emblems, neither
 # blanked by replace_paths) plus this mod's named_colors palette
 # (common/named_colors/00_coa_colors.txt + 01_wh_coa_colors.txt) and one Realms of
-# Exether emblem (ce_bear_smo.dds, provenance noted on VOL below — reuse grant
-# 2026-09-07). Loremaster-consulted during scoping (see #3625's pushed description
-# for the full per-tag design table and confidence labels). Design language: a cold
+# Exether emblem (ce_bear_smo.dds, reuse grant 2026-09-07; its provenance is
+# kept on URS in 00_norsca.txt). Loremaster-consulted during scoping (see #3625's
+# pushed description for the full per-tag design table and confidence labels). Design language: a cold
 # Gospodar-imperial core (eagle/crown/sun/bear on blue) against a warmer
 # steppe-tribal Ungol periphery (horse/star/falcon on ochre), following the tag's
 # own shipped `cultures` field. Requires common/flag_definitions/01_kislev.txt
@@ -18,7 +18,7 @@
 # bear/sun/tribal-horse devices already used here is not documented in any
 # source this session could access (the dedicated WFRP sourcebook, "Realm of
 # the Ice Queen", is not readable through this session's tools) — the
-# per-tag disclosed inventions for ERE/PRA/TRO/BOL/DOL/ROP stand unchanged.
+# per-tag disclosed inventions for ERE/PRA stand unchanged.
 # Also fixed in this pass: this file (and common/flag_definitions/01_kislev.txt)
 # were missing the required UTF-8 BOM despite the #3625 build claiming a clean
 # offline read-back — the same lexer.cpp failure mode that bit #3622 Empire.
@@ -52,31 +52,6 @@ KIS = {
 		color1 = "brown"
 		color2 = "golden"
 		instance = { position = { 0.5 0.52 } scale = { 0.3 0.3 } }
-	}
-}
-
-# KSV — the capital oblast, the Ice Court and the Tzar's seat. Gospodar-only
-# (cultures = { gospodar }, no ungol) — eagle beneath the imperial crown, no bear.
-# The bear/no-bear split from KIS is a deliberate, data-grounded distinction
-# between the two paramount tags.
-KSV = {
-	pattern = "pattern_solid.tga"
-	color1 = "ice_blue"
-	color2 = "ice_blue"
-
-	colored_emblem = {
-		texture = "ce_eagle_doubleheaded_base.dds"
-		color1 = "azure"
-		color2 = "azure"
-		color3 = "white"
-		instance = { position = { 0.5 0.56 } scale = { 0.72 0.72 } }
-	}
-	colored_emblem = {
-		texture = "ce_crown_imperial_russia.dds"
-		color1 = "golden"
-		color2 = "pearl"
-		color3 = "red_dark"
-		instance = { position = { 0.5 0.14 } scale = { 0.4 0.4 } }
 	}
 }
 
@@ -133,95 +108,5 @@ UNG = {
 		color1 = "black"
 		color2 = "black"
 		instance = { position = { 0.5 0.5 } scale = { 0.62 0.62 } }
-	}
-}
-
-# TRO — Troll Country, the bleak Ungol march beyond the Lynsk. Eight-pointed frost-
-# star on cold grey: the winter that owns the country. Blazon invented (disclosed).
-# 8-point deliberately distinct from #3622's NLD (5-point) and OSM (6-point) so no
-# two mod tags share a star count.
-TRO = {
-	pattern = "pattern_solid.tga"
-	color1 = "grey"
-	color2 = "grey"
-
-	colored_emblem = {
-		texture = "ce_star_08.dds"
-		color1 = "white"
-		color2 = "pearl"
-		instance = { position = { 0.5 0.5 } scale = { 0.6 0.6 } }
-	}
-}
-
-# BOL — Bolgasgrad, a northern oblast town. Dazh, the Kislevite sun-god: the sun
-# prayed to hardest where it is weakest. Sun motif is canon-adjacent; the specific
-# blazon is invented (disclosed). Deliberately distinct art from #3622's SOL
-# (ce_sun_radiant.dds) so the two mod tags don't share a sun texture.
-BOL = {
-	pattern = "pattern_solid.tga"
-	color1 = "azure"
-	color2 = "azure"
-
-	colored_emblem = {
-		texture = "ce_sun.dds"
-		color1 = "golden"
-		color2 = "golden"
-		instance = { position = { 0.5 0.5 } scale = { 0.65 0.65 } }
-	}
-}
-
-# VOL — Volksgrad, an oblast town. Ursun's bear as a local device, in brown on ice.
-# emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_bear_smo.dds),
-# reuse grant 2026-09-07. Resolved substitution: vanilla ships no heraldic bear —
-# only the naturalistic California grizzly (ce_bear_california.dds) — so this flat,
-# heraldic-silhouette bear from the Realms of Exether asset set is used instead.
-# Deliberately different bear art from KIS's pb_bear.dds so the two never read as a
-# recolour of each other.
-VOL = {
-	pattern = "pattern_solid.tga"
-	color1 = "ice_blue"
-	color2 = "ice_blue"
-
-	colored_emblem = {
-		texture = "ce_bear_smo.dds"
-		color1 = "brown"
-		color2 = "black"
-		instance = { position = { 0.5 0.5 } scale = { 0.7 0.7 } }
-	}
-}
-
-# DOL — Dolgan, the old eastern horse-tribe. The naturalistic horse: warmer, more
-# settled Ungol idiom than UNG's tribal mark. UNG/DOL are deliberately a matched
-# pair (tribal horse vs. naturalistic horse) so they read as kin, not duplicates.
-DOL = {
-	pattern = "pattern_per_bend.dds"
-	color1 = "steppe_ochre"
-	color2 = "brown"
-
-	colored_emblem = {
-		texture = "ce_horse.dds"
-		color1 = "white"
-		color2 = "white"
-		color3 = "pearl"
-		instance = { position = { 0.5 0.5 } scale = { 0.62 0.62 } }
-	}
-}
-
-# ROP — Roppsmenn, the old northern tribe put down by the Gospodars on a Chaos-
-# taint accusation. A black carrion-bird on faded olive: a doomed people, not a
-# living state. Blazon invented (disclosed); tone is canon-firm. Deliberately
-# avoids wolfsangel-type charges (real-world association, same exclusion #3622
-# applied to MID).
-ROP = {
-	pattern = "pattern_solid.tga"
-	color1 = "green_dark"
-	color2 = "green_dark"
-
-	colored_emblem = {
-		texture = "ce_falcon.dds"
-		color1 = "black"
-		color2 = "black_light"
-		color3 = "grey"
-		instance = { position = { 0.5 0.5 } scale = { 0.7 0.7 } }
 	}
 }

@@ -1,5 +1,5 @@
 {
-  "_note": "Dormant: these start tags own no state at the start date (mapgen/derived/state_ownership.json), so the validator and the generators do not read this folder and the entries may be stale. When a tag gains land, move its entry back into the region file (and its baseline here if the region file is gone). Kislev starts as the one Tzardom KIS (#12081): these nine tags own nothing; #12082 cleans them up.",
+  "_note": "Dormant: these start tags own no state at the start date (mapgen/derived/state_ownership.json), so the validator and the generators do not read this folder and the entries may be stale. When a tag gains land, move its entry back into the region file (and its baseline here if the region file is gone). Kislev starts as the one Tzardom KIS (#12081): these three kept tags (PRA, UNG, ERE) own nothing and are kept for release; #12082 retired the other six Kislev tags (KSV, VOL, TRO, DOL, ROP, BOL).",
   "region": "01_kislev",
   "baseline": {
     "laws": {
@@ -45,14 +45,6 @@
     "why": "Kislev is a boyar-ruled steppe monarchy with a gunpowder-capable but agrarian, cult-heavy society: peasant levies, hereditary boyar administration, land tax, guilds in its cities"
   },
   "tags": {
-    "BOL": {
-      "confidence": "low",
-      "note": "Baseline unchanged: medium-confidence oblast town."
-    },
-    "DOL": {
-      "profile": "ungol_tribe",
-      "confidence": "medium"
-    },
     "ERE": {
       "confidence": "medium",
       "ruling_igs": [
@@ -63,31 +55,6 @@
         "ruling_igs": {
           "source": "canon: WFB Kislev (Erengrad is the realm's trade port at the mouth of the Lynsk)",
           "why": "Merchants share power with the boyars in the port city."
-        }
-      }
-    },
-    "KSV": {
-      "confidence": "high",
-      "laws": {
-        "lawgroup_distribution_of_power": "law_autocracy",
-        "lawgroup_army_model": "law_professional_army"
-      },
-      "ruling_igs": [
-        "ig_landowners",
-        "ig_armed_forces"
-      ],
-      "justify": {
-        "laws.lawgroup_distribution_of_power": {
-          "source": "canon: WFB Kislev (ruled by the Tzar from Kislev city)",
-          "why": "The Tzar holds the Ice Court and the seat of the realm: autocracy for the capital oblast."
-        },
-        "laws.lawgroup_army_model": {
-          "source": "canon: WFB Kislev (Tzar's Guard, Winged Lancers, Streltsi handgunners are standing troops)",
-          "why": "The Tzar's own regiments are professional, unlike boyar levies elsewhere."
-        },
-        "ruling_igs": {
-          "source": "canon: WFB Kislev (Winged Lancers and Tzar's Guard beside the boyars)",
-          "why": "Court plus standing regiments rather than the cults."
         }
       }
     },
@@ -104,21 +71,9 @@
         }
       }
     },
-    "ROP": {
-      "profile": "ungol_tribe",
-      "confidence": "medium"
-    },
-    "TRO": {
-      "profile": "ungol_tribe",
-      "confidence": "low"
-    },
     "UNG": {
       "profile": "ungol_tribe",
       "confidence": "high"
-    },
-    "VOL": {
-      "confidence": "low",
-      "note": "Baseline unchanged: medium-confidence oblast town."
     }
   }
 }

@@ -591,9 +591,6 @@
   "BNR": {
    "archetype": "greenskin_horde"
   },
-  "BOL": {
-   "archetype": "kislev_oblast"
-  },
   "BOR": {
    "archetype": "bretonnian_port_duchy"
   },
@@ -656,9 +653,6 @@
   },
   "DLO": {
    "archetype": "greenskin_horde"
-  },
-  "DOL": {
-   "archetype": "kislev_tribe"
   },
   "DON": {
    "archetype": "merchant_city_state"
@@ -795,9 +789,6 @@
    "archetype": "norse_dwarf_hold"
   },
   "KIS": {
-   "archetype": "kislev_oblast"
-  },
-  "KSV": {
    "archetype": "kislev_oblast"
   },
   "KVE": {
@@ -1011,9 +1002,6 @@
   "RFG": {
    "archetype": "greenskin_horde"
   },
-  "ROP": {
-   "archetype": "kislev_tribe"
-  },
   "SAA": {
    "archetype": "skaven_clan"
   },
@@ -1128,9 +1116,6 @@
   "TRG": {
    "archetype": "wood_elf_realm"
   },
-  "TRO": {
-   "archetype": "kislev_tribe"
-  },
   "UNG": {
    "archetype": "kislev_tribe"
   },
@@ -1166,9 +1151,6 @@
   },
   "VMP": {
    "archetype": "warband_host"
-  },
-  "VOL": {
-   "archetype": "kislev_oblast"
   },
   "VSY": {
    "archetype": "vampire_realm"

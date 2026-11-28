@@ -145,8 +145,8 @@ ICL = {
 
 # BSB — Bloody Sunz. Grumlok and Gazbag's Badlands orc tribe. Name-derived, high
 # confidence: a sun charge for "Sunz" — ce_sun.dds is reused from 02_empire.txt's
-# DON and 01_kislev.txt's BOL, kept distinct here on gore_red (the "bloody" half
-# of the name) rather than either sibling's gold/purple treatment. Confirmed 2
+# DON, kept distinct here on gore_red (the "bloody" half
+# of the name) rather than DON's gold/purple treatment. Confirmed 2
 # colour slots (vanilla usage, common/coat_of_arms/coat_of_arms/02_countries.txt
 # :4985; also 05_southern_realms.txt's DON).
 BSB = {

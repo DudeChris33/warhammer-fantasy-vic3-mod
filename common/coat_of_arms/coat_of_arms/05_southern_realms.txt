@@ -204,8 +204,7 @@ VER = {
 # the tag's own filed comment (read off sources/originals/old_world_z10.png):
 # gold sun on purple. ce_sun.dds confirmed 2 colour slots (vanilla usage,
 # common/coat_of_arms/coat_of_arms/02_countries.txt:4985). Deliberately
-# different sun art from USR's ce_sun_radiant above and #3622 Empire's SOL/
-# #3625 Kislev's BOL so no two mod tags share a sun texture.
+# different sun art from USR's ce_sun_radiant above and #3622 Empire's SOL so no two mod tags share a sun texture.
 DON = {
 	pattern = "pattern_solid.tga"
 	color1 = "purple"
@@ -424,8 +423,8 @@ AQL = {
 }
 
 # DUN — Dunkelmund, the double-eagle realm near High Spear. Canon-firm per the
-# tag's own filed comment. Same emblem family as #3625 Kislev's KIS/KSV/ERE,
-# recoloured black/golden (distinct from all three Kislevite treatments).
+# tag's own filed comment. Same emblem family as #3625 Kislev's KIS/ERE,
+# recoloured black/golden (distinct from both Kislevite treatments).
 # ce_eagle_doubleheaded_base confirmed 3 colour slots (#3625's own file).
 DUN = {
 	pattern = "pattern_solid.tga"
@@ -490,9 +489,9 @@ RAA = {
 # the canonical Kislevite-founded stock" (cultures = { gospodar ungol },
 # cross-file reference to common/cultures/kislevite_humans.txt). ce_bear_smo.dds
 # — already vendored to this repo's gfx/coat_of_arms/colored_emblems/ for
-# #3625 Kislev's VOL — reused here as-is; recoloured white/pearl for UVE's own
-# "white-bear" blazon, distinct from VOL's brown/black. 2 colour slots (as
-# VOL's own file confirms).
+# #3625 (Realms of Exether, reuse grant 2026-09-07) — reused here as-is; recoloured white/pearl for
+# UVE's own "white-bear" blazon, distinct from BJO's brown/pearl (00_norsca.txt). 2 colour slots (as
+# URS's file confirms).
 UVE = {
 	pattern = "pattern_solid.tga"
 	color1 = "blue_steel"
@@ -578,12 +577,12 @@ SRY = {
 
 # MGL — Miramar Glade (provisional name; Chris will redo it). Disclosed invention: no device is
 # recorded, so a hunting falcon for the Asrai's hunt, brown on bone-white. Disclosed reuse:
-# ce_falcon.dds is 01_kislev.txt's ROP (black on green_dark), 03_brettonia.txt's PAR (azure on
+# ce_falcon.dds is 03_brettonia.txt's PAR (azure on
 # pearl) and 04_karaz_ankor.txt's KRV (black on grey); MGL is a brown bird with golden beak and
 # talons on a bone_white field. Adjusted from the scoping suggestion (a crescent moon here, the
 # falcon for SOT): the crescents went to SOT, where twin crescents fit the twin Sisters.
 # Confirmed 3 colour slots (vanilla usage, common/coat_of_arms/coat_of_arms/02_countries.txt:2562,
-# BIK; also ROP, PAR, KRV).
+# BIK; also PAR, KRV).
 MGL = {
 	pattern = "pattern_solid.tga"
 	color1 = "bone_white"

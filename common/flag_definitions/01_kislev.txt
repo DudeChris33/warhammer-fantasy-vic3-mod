@@ -18,14 +18,6 @@ KIS = {
 	}
 }
 
-KSV = {
-	flag_definition = {
-		coa = KSV
-		priority = 100
-		trigger = { always = yes }
-	}
-}
-
 ERE = {
 	flag_definition = {
 		coa = ERE
@@ -45,46 +37,6 @@ PRA = {
 UNG = {
 	flag_definition = {
 		coa = UNG
-		priority = 100
-		trigger = { always = yes }
-	}
-}
-
-TRO = {
-	flag_definition = {
-		coa = TRO
-		priority = 100
-		trigger = { always = yes }
-	}
-}
-
-BOL = {
-	flag_definition = {
-		coa = BOL
-		priority = 100
-		trigger = { always = yes }
-	}
-}
-
-VOL = {
-	flag_definition = {
-		coa = VOL
-		priority = 100
-		trigger = { always = yes }
-	}
-}
-
-DOL = {
-	flag_definition = {
-		coa = DOL
-		priority = 100
-		trigger = { always = yes }
-	}
-}
-
-ROP = {
-	flag_definition = {
-		coa = ROP
 		priority = 100
 		trigger = { always = yes }
 	}

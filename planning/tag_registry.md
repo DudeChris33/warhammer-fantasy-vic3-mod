@@ -35,7 +35,7 @@ Filed by epic #3414 (child #3415).
 - [x] 18 Naggaroth (7)
 - [x] 19 Lustria (30)
 
-**Total: 268 tags** (16 formables, 238 starts, 14 reserved; recounted from the roster rows in #10215, UNO included) — all 20 regions resolved (17 with tags; Ind, Khuresh,
+**Total: 268 tags** (16 formables, 232 starts, 20 reserved; recounted from the roster rows in #12082, UNO included) — all 20 regions resolved (17 with tags; Ind, Khuresh,
 Nippon deferred with 0), plus the `98_unclaimed` placeholder owner `UNO` (#6391). Content is **honest, well-attested Warhammer
 Fantasy Battle canon** — Total War video-game inventions excluded unless explicitly folded into
 Warhammer: The Old World (2023+) and confirmed by Chris.
@@ -85,6 +85,10 @@ Warhammer: The Old World (2023+) and confirmed by Chris.
   2026-11-04): no city or Council polity. A clan whose state has no `skaven` homeland gets a Skaven share through
   `mapgen/config/pop_history/state_overrides.json` `add` rows (#9026, 50% by default, pending Chris's
   confirmation), not through `state_homelands.json`.
+- **Six Kislev tags retired** (#12082, 2026-11-28). When #12081 unified Kislev as `KIS`, the six tags
+  `KSV`, `TRO`, `BOL`, `VOL`, `DOL` and `ROP` were left owning nothing and were retired. They are now `reserved`
+  rows: the codes are frozen and never reused or renamed, and their definitions, arms, flags, loc and per-tag
+  configs are gone. `PRA`, `UNG` and `ERE` are kept for release.
 - **#6373 additions take the painted legend colour.** Tags defined for the start-ownership map take
   their colour exactly from `mapgen/config/state_ownership_legend.json`, not from their culture.
 - **Wood elves (Asrai) have no region file of their own** (board #6373, 2026-10-01). Their realms
@@ -452,16 +456,16 @@ oblast depth is wanted. United Kislev (KIS) carries both founding cultures. (App
 
 | TAG | Region file | Polity | Kind | Primary culture | Placeholder capital | Notes |
 |-----|-------------|--------|------|-----------------|---------------------|-------|
-| KIS | `01_kislev` | Kislev (Tzardom) | start | `gospodar`, `ungol` | Kislev (The Dobryrion) | United Kislev — both founding peoples; owns 17 states at start (Chris, 2026-11-28, #12081), the other nine tags own nothing (cleanup #12082) |
-| KSV | `01_kislev` | Kislev | start | `gospodar` | Kislev | the capital oblast, Tzar's seat |
+| KIS | `01_kislev` | Kislev (Tzardom) | start | `gospodar`, `ungol` | Kislev (The Dobryrion) | United Kislev — both founding peoples; owns 17 states at start (Chris, 2026-11-28, #12081), `ERE`, `PRA` and `UNG` own nothing and are kept for release; the six other tags are retired (#12082) |
+| KSV | `01_kislev` | Kislev | reserved | `gospodar` | — | retired (#12082), never reuse |
 | ERE | `01_kislev` | Erengrad | start | `gospodar`, `ungol` | Erengrad | western port city, gospodar-founded amid Ungol lands |
 | PRA | `01_kislev` | Praag | start | `gospodar` | Praag | northern frontier city |
 | UNG | `01_kislev` | Ungol Horse-Tribes | start | `ungol` | Ungol Steppes (non-canon) | nomadic steppe Ungols |
-| TRO | `01_kislev` | Troll Country | start | `ungol` | Troll Country | far-NW frontier oblast |
-| BOL | `01_kislev` | Bolgasgrad | start | `gospodar` | Bolgasgrad (Eastern Oblast, PRA-held) | northern oblast town |
-| VOL | `01_kislev` | Volksgrad | start | `gospodar` | Volksgrad (Eastern Oblast, PRA-held) | oblast town |
-| DOL | `01_kislev` | Dolgan | start | `ungol` | The Golinyi (non-canon) | old eastern horse-tribe |
-| ROP | `01_kislev` | Roppsmenn | start | `ungol` | Kislev Foothills (non-canon) | old northern tribe |
+| TRO | `01_kislev` | Troll Country | reserved | `ungol` | — | retired (#12082), never reuse |
+| BOL | `01_kislev` | Bolgasgrad | reserved | `gospodar` | — | retired (#12082), never reuse |
+| VOL | `01_kislev` | Volksgrad | reserved | `gospodar` | — | retired (#12082), never reuse |
+| DOL | `01_kislev` | Dolgan | reserved | `ungol` | — | retired (#12082), never reuse |
+| ROP | `01_kislev` | Roppsmenn | reserved | `ungol` | — | retired (#12082), never reuse |
 
 ### 02 EMPIRE (per province culture, wood_elf) — 24 tags; EMP + VEM formable
 
