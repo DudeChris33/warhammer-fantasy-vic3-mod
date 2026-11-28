@@ -384,7 +384,7 @@ STATE_LYONESSE = {
     }
     naval_exit_id = 3028
 }
-STATE_LAND_078 = {
+STATE_THE_LOST_ROAD = {
     id = 78
     subsistence_building = "building_subsistence_pasture"
     provinces = { x1DFF6B x4ED7F1 x587506 x83B5CD xA10A2D xA94B89 xBEA3B6 xCBDFD7 xFF7DA4 }
@@ -404,7 +404,7 @@ STATE_LAND_078 = {
     }
     naval_exit_id = 3018
 }
-STATE_LAND_079 = {
+STATE_WHALE_COAST = {
     id = 79
     subsistence_building = "building_subsistence_pasture"
     provinces = { x0705B8 x0A63CA x0C007D x0DC1DC x0FD6DD x14D1A2 x1549F0 x1E1B15 x2A6F9C x2EB075 x2FBD5F x3625E1 x388E84 x3BEC96 x415FA9 x42FC5C x4374AA x44BDBB x46D2BC x4C45CF x514094 x586C04 x66B93E x733C17 x74FD76 x769A29 x785B88 x7F6B4E x7FE39C x84DE61 x8556AF x88B4C1 x8C12D3 x8E27D4 x8F9635 x9185E6 x932299 x9680AB x97EE68 x9C6C0C xA68642 xABF955 xC4AB65 xC881C5 xCA96C6 xD6C5FD xE50A35 xEA04FA xEA7D48 xEFF05B xF8C180 xFC1F92 }
@@ -733,7 +733,7 @@ STATE_WYDRIOTH = {
         undiscovered_amount = 1
     }
 }
-STATE_LAND_735 = {
+STATE_NORTH_QUENELLES = {
     id = 735
     subsistence_building = "building_subsistence_farm"
     provinces = { x195848 x3514C8 x51BDB5 x66D9BB xDCE956 }
@@ -758,7 +758,7 @@ STATE_LAND_735 = {
     }
     naval_exit_id = 3044
 }
-STATE_LAND_736 = {
+STATE_PLAIN_OF_BATTLES = {
     id = 736
     subsistence_building = "building_subsistence_pasture"
     provinces = { x05E1F7 x11EBDE x1ABD03 x203016 x238E28 x336F13 x3F9E4A x446A19 x4589AB x4C6B1F x6DD6D9 x73B465 x8AC9C2 x903CD5 x90B0F4 x9895AC xA1DF1F xA75232 xAC4CF7 xB38169 xB5BBBA xB919CC xC738B4 xD009D9 xD1A68C xDE4E11 xEC9249 xF2055C xFAD681 xFE3493 xFFD146 }

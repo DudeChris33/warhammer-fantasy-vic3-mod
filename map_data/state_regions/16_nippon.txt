@@ -1,4 +1,4 @@
-﻿STATE_LAND_162 = {
+﻿STATE_DEVOURER_ISLANDS = {
     id = 162
     subsistence_building = "building_subsistence_farm"
     provinces = { x317A8F x44AFE6 x488FEC x6A0E4E xCBF27F }
@@ -216,7 +216,7 @@ STATE_LAND_369 = {
     }
     naval_exit_id = 3113
 }
-STATE_LAND_385 = {
+STATE_LUMBRIA = {
     id = 385
     subsistence_building = "building_subsistence_farm"
     provinces = { x03CCF6 x044071 x145481 x32C7CF x49160F xA29D3A xD0FF48 xD38395 xE74D88 xECB799 xF50B9D xF7B969 }
