@@ -430,6 +430,12 @@ def warm_margins(inp: Inputs, template: Template, margin: float) -> np.ndarray:
     return np.where(strict_cells(inp), margin + extra, margin)
 
 
+def warm_target(d: np.ndarray, wmargin: np.ndarray) -> np.ndarray:
+    """The carve a warm cell may carry at most (<= 0): its line must fall short by ``wmargin``. The fit's
+    need (``-target``), the carve's pre-blur value and the strict pin all use it."""
+    return np.minimum(d - wmargin, 0.0)
+
+
 def coverage(inp: Inputs, cn, cs, v, template: Template, strength: float) -> tuple[np.ndarray, np.ndarray]:
     """``(snow, frost)`` deep-winter coverage on G2 as the shader computes it before noise, with the
     template's edge widths and frost margin."""
@@ -477,9 +483,9 @@ def _point_costs(inp: Inputs, lead: np.ndarray, north: bool, cand: np.ndarray, s
                 bad = (d + margin) > strength
                 need = np.maximum(d + margin, 0.0)
             else:
-                m = mg[sel][None, :]
-                bad = (d - m) < -strength
-                need = np.maximum(m - d, 0.0)
+                t = warm_target(d, mg[sel][None, :])
+                bad = t < -strength
+                need = -t
             cost[i] += bad.sum(axis=1) * 1e6 + need.sum(axis=1)
     return cost, n_cold, n_con
 
@@ -585,12 +591,17 @@ def build_carve(inp: Inputs, cn: np.ndarray, cs: np.ndarray, template: Template,
     warm = warm_cells(inp, lead)
     o = np.zeros((h, w))
     o = np.where(cold, np.maximum(d + margin, 0.0), o)
-    o = np.where(warm, np.minimum(d - warm_margins(inp, template, margin), 0.0), o)
+    target = warm_target(d, warm_margins(inp, template, margin))
+    o = np.where(warm, target, o)
     if k_desert > 0.0:
         desert = ndimage.gaussian_filter(np.clip(inp.desert2, 0.0, 1.0), DESERT_SIGMA, mode=("nearest", "wrap"))
         o = o - strength * k_desert * desert * (~cold)      # cold land keeps the snow it needs
     o = np.clip(o, -strength, strength)
     o = _normalized_blur(o.astype(np.float32), inp.land2, CARVE_BLUR)
+    # strict cells (#11805) are pinned to their warm target after the blur, so a cold neighbour's carve cannot
+    # raise them; a target below -strength cannot be met and stays at -strength (unmet reports it)
+    strict = strict_cells(inp)
+    o = np.where(strict, np.minimum(o, np.maximum(target, -strength)), o)
     o = np.where(inp.land2, o, 0.0)
     v = np.rint(255.0 * (0.5 + o / (2.0 * strength)))
     return np.clip(v, 0, 255).astype(np.uint8)
@@ -1227,6 +1238,23 @@ def selftest() -> int:
     assert rs.info["unmet"]["north"]["warm_snowed"] <= int((block & ~core).sum()), rs.info["unmet"]["north"]
     log(f"  strict block: ordinary snow max {sn_h[block].max():.2f}; strict core snow 0, frost 0 "
         f"({int(core.sum())} of {int(block.sum())} cells)")
+    # strict cells right beside a cold block: the blur would carry the cold block's snow onto them; the pin
+    # after the blur keeps every one of them at frost 0, edge cells included
+    cold_b = inp.cold2.copy()
+    cb = (lat > 0.56) & (lat < 0.62)
+    cold_b[cb, w2 // 4: w2 // 4 + 12] = True
+    beside = np.zeros_like(inp.land2)
+    beside[cb, w2 // 4 + 12: w2 // 4 + 20] = True
+    adj = Inputs(inp.land2, cold_b, inp.height2, inp.desert2, inp.land4, None, inp.wood4, None, beside)
+    ra = build(adj, tpl, t0=t0)
+    sn_a, fr_a = coverage(adj, ra.cn, ra.cs, ra.carve, tpl, S)
+    assert sn_a[beside].max() == 0.0 and fr_a[beside].max() == 0.0, \
+        f"strict cells beside a cold block: snow {sn_a[beside].max():.3f}, frost {fr_a[beside].max():.3f}"
+    loose = Inputs(adj.land2, adj.cold2, adj.height2, adj.desert2, adj.land4, None, adj.wood4, None)
+    rl = build(loose, tpl, t0=t0)
+    _sn_l, fr_l = coverage(loose, rl.cn, rl.cs, rl.carve, tpl, S)
+    assert fr_l[beside].max() > 0.0, "the same cells as ordinary warm land carry no frost: the pin test proves nothing"
+    log(f"  strict cells beside a cold block: frost 0 (ordinary warm land there: frost max {fr_l[beside].max():.2f})")
     log(f"selftest ok ({time.time() - t0:.1f}s)")
     return 0
 
