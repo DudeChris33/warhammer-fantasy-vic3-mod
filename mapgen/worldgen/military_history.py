@@ -36,13 +36,26 @@ by largest remainder over ``pops x weight`` (the tag's ``weight``, else its fact
 the tag's starting-technology preset (``effect_starting_technology_<faction>_tech`` in its country history), unless
 the config's ``tags`` row names one; a faction with no ``factions`` row is a hard error.
 
+BARRACKS CAP (#12114)
+---------------------
+The engine adds one barracks level per starting battalion on top of any ``building_barrack`` level that
+``common/history/buildings`` places, and cuts a state back to its barracks max level at load
+(``building_manager.cpp:1579``). That max is the owner's army-model law: the sum of
+``state_building_barrack_max_level_add`` over the tag's laws in ``common/laws`` (militia 5, levies 25, warrior caste
+50, professional 100). So a (state, tag) holds at most ``min(pops // pops_per_battalion, law cap - history barracks
+levels)`` battalions, and a tag at most the sum over its states. A tag whose laws are unresolved or set no cap takes
+the smallest cap any law sets (fail closed, warned). Any other file under ``common/`` that sets the modifier is a hard
+error, since the cap would then be one this module does not model. The world share is apportioned under the tag
+capacities, so a capped tag's overflow goes to tags with room and the total stays ``target_battalions``; a world
+capacity below the target is a hard error (a ruling for Chris, not a silent cut).
+
 WHERE
 -----
-A tag's battalions go to its states by pops (largest remainder, at most ``pops // pops_per_battalion`` per (state,
-tag); a cap below the allocation is a hard error), grouped by strategic region. A region left below
-``min_region_battalions`` hands its battalions to the main region (the capital's, when the tag owns the capital,
-else the one with most battalions), whose states then share them again by pops. So every combat unit's state is
-inside its formation's ``hq_region``. Each region's total splits into ``ceil(n / max_formation_battalions)``
+A tag's battalions go to its states by pops (largest remainder under the per-state cap above), grouped by strategic
+region. A region left below ``min_region_battalions`` hands its battalions to the main region (the capital's, when
+the tag owns the capital, else the one with most battalions), whose states then share them again by pops, as far as
+the main region's states have room; a small region that does not fit keeps its own formation. So every combat
+unit's state is inside its formation's ``hq_region``. Each region's total splits into ``ceil(n / max_formation_battalions)``
 near-equal formations; states fill them in order of pops.
 
 WHAT
@@ -92,6 +105,11 @@ GROUPS = ("infantry", "cavalry", "artillery")
 ROLES = ("capital", "troop", "screen")
 WATER_REGIONS = "water_strategic_regions.txt"
 _PRESET = re.compile(r"effect_starting_technology_(\w+)_tech")
+BARRACK = "building_barrack"
+BARRACK_MOD = "state_building_barrack_max_level_add"
+_BARRACK_MOD_RE = re.compile(rf"^[^#\n]*\b{BARRACK_MOD}\b", re.M)
+# folders that may name the modifier without setting it on a state (its type definition), or that this module reads
+_BARRACK_MOD_OK = ("laws", "modifier_type_definitions")
 
 
 class MilitaryHistoryError(Exception):
@@ -126,6 +144,13 @@ class World:
     excluded: dict[str, str]                             # tag owning a state -> why it gets no formation
     known_tags: set[str]
     names: dict[str, str] = field(default_factory=dict)  # tag -> display name (country-history file name)
+    barracks_cap: dict[str, int] = field(default_factory=dict)   # tag -> barracks max level per state (army law)
+    barracks_built: dict[tuple[str, str], int] = field(default_factory=dict)  # (state, tag) -> history barracks levels
+    cap_fallback: dict[str, str] = field(default_factory=dict)   # tag -> why it took the smallest law cap
+
+    def room(self, state: str, tag: str) -> int:
+        """Barracks levels left for starting battalions in (state, tag)."""
+        return max(0, self.barracks_cap.get(tag, 0) - self.barracks_built.get((state, tag), 0))
 
 
 def load_strategic_regions(d: Path) -> dict[str, list[str]]:
@@ -167,6 +192,41 @@ def load_presets(setup_text: str) -> dict[str, str]:
                 if m and ev == "yes":
                     out[k[2:]] = m.group(1)
                     break
+    return out
+
+
+def load_barracks_law_caps(d: Path) -> dict[str, int]:
+    """``{law: barracks max level per state}`` for every law whose ``modifier`` sets ``BARRACK_MOD``."""
+    out: dict[str, int] = {}
+    for p in sorted(Path(d).glob("*.txt")):
+        for k, _, v in bh.parse(p.read_text(encoding="utf-8-sig")):
+            mod = bh._get(v, "modifier") if k and isinstance(v, list) else None
+            if isinstance(mod, list):
+                n = [int(x) for mk, _, x in mod if mk == BARRACK_MOD and isinstance(x, str)]
+                if n:
+                    out[k] = sum(n)
+    return out
+
+
+def check_barracks_mod_sources(common: Path) -> None:
+    """Hard error when a file outside ``_BARRACK_MOD_OK`` sets the barracks cap modifier (an unmodelled source)."""
+    for p in sorted(Path(common).rglob("*.txt")):
+        rel = p.relative_to(common).parts
+        if rel[0] in _BARRACK_MOD_OK:
+            continue
+        if _BARRACK_MOD_RE.search(p.read_text(encoding="utf-8-sig", errors="replace")):
+            raise MilitaryHistoryError(f"common/{'/'.join(rel)} sets {BARRACK_MOD}: a barracks cap source "
+                                       f"worldgen/military_history.py does not model (#12114)")
+
+
+def load_history_barracks(d: Path) -> dict[tuple[str, str], int]:
+    """``{(state, tag): levels}`` of ``building_barrack`` in the emitted ``common/history/buildings``."""
+    out: dict[tuple[str, str], int] = {}
+    for p in sorted(Path(d).glob("*.txt")):
+        for state, tag, bl in bh.parse_emitted(p.read_text(encoding="utf-8-sig")):
+            for b in bl:
+                if str(b["building"]).strip('"') == BARRACK:
+                    out[(state, tag)] = out.get((state, tag), 0) + (b["levels"] or 0)
     return out
 
 
@@ -217,9 +277,26 @@ def load_world(root: Path) -> World:
             if s in region_of:
                 raise MilitaryHistoryError(f"{s} is in two strategic regions ({region_of[s]}, {r})")
             region_of[s] = r
+    check_barracks_mod_sources(c)
+    law_caps = load_barracks_law_caps(c / "laws")
+    if not law_caps:
+        raise MilitaryHistoryError(f"no law in common/laws sets {BARRACK_MOD}: the barracks cap is unknown")
+    floor = min(law_caps.values())
+    barracks_cap: dict[str, int] = {}
+    cap_fallback: dict[str, str] = {}
+    for t in states_of:
+        ts = tags.get(t)
+        mine = [law_caps[l] for l in sorted(ts.laws) if l in law_caps] if ts is not None and ts.resolved else []
+        if mine:
+            barracks_cap[t] = sum(mine)
+        else:
+            barracks_cap[t] = floor
+            cap_fallback[t] = ("laws unresolved" if ts is None or not ts.resolved else "no law sets the barracks cap") + \
+                f": smallest law cap {floor} assumed"
     return World(files, res, {t: sorted(v) for t, v in sorted(states_of.items())}, owned, pops, tags,
                  load_presets(setup), bh.load_capitals(c / "country_definitions"), region_of, regions,
-                 load_unit_types(c / "combat_unit_types"), excluded, set(ctypes), names)
+                 load_unit_types(c / "combat_unit_types"), excluded, set(ctypes), names, barracks_cap,
+                 load_history_barracks(c / "history" / "buildings"), cap_fallback)
 
 
 # ---------------------------------------------------------------------------
@@ -431,11 +508,17 @@ def _main_region(tag: str, by_region: dict[str, int], world: World) -> str:
     return sorted(by_region, key=lambda r: (-by_region[r], r))[0]
 
 
+def state_caps(tag: str, states: list[str], cfg: Config, world: World) -> dict[str, int]:
+    """Battalions each (state, tag) can hold: the pops cap and the barracks room, whichever is lower."""
+    return {s: min(world.pops.get((s, tag), 0) // cfg.pops_per_battalion, world.room(s, tag)) for s in states}
+
+
 def _homes(tag: str, n: int, states: list[str], cfg: Config, world: World) -> dict[str, int]:
-    caps = {s: world.pops.get((s, tag), 0) // cfg.pops_per_battalion for s in states}
+    caps = state_caps(tag, states, cfg, world)
     if sum(caps.values()) < n:
         raise MilitaryHistoryError(f"c:{tag}: {n} battalions exceed its recruitment cap of {sum(caps.values())} "
-                                   f"(1 per {cfg.pops_per_battalion:,} pops in {', '.join(states)})")
+                                   f"(1 per {cfg.pops_per_battalion:,} pops and at most its barracks room, army-law "
+                                   f"cap {world.barracks_cap.get(tag, 0)} less history barracks, in {', '.join(states)})")
     w = [(s, Fraction(world.pops.get((s, tag), 0))) for s in states]
     return apportion(n, w, caps)
 
@@ -451,9 +534,15 @@ def _plan_army(tag: str, n: int, mix: dict[str, int], cfg: Config, world: World)
         if k:
             by_region[world.region_of[s]] = by_region.get(world.region_of[s], 0) + k
     main = _main_region(tag, by_region, world)
-    small = sorted(r for r, k in by_region.items() if r != main and k < cfg.min_region)
+    main_states = [s for s in states if world.region_of[s] == main]
+    main_room = sum(state_caps(tag, main_states, cfg, world).values()) - by_region.get(main, 0)
+    small = []
+    for r in sorted((r for r, k in by_region.items() if r != main and k < cfg.min_region), key=lambda r: (by_region[r], r)):
+        if by_region[r] <= main_room:      # fold only what the main region's barracks can hold (#12114)
+            small.append(r)
+            main_room -= by_region[r]
+    small.sort()
     if small:
-        main_states = [s for s in states if world.region_of[s] == main]
         moved = sum(by_region[r] for r in small)
         keep = {s: k for s, k in homes.items() if world.region_of[s] not in small and world.region_of[s] != main}
         homes = {**keep, **_homes(tag, by_region.get(main, 0) + moved, main_states, cfg, world)}
@@ -559,8 +648,20 @@ def plan(cfg: Config, world: World) -> Plan:
         if pop <= 0:
             raise MilitaryHistoryError(f"c:{t}: owns states but has no pops in common/history/pops")
         info[t] = (f, w, mix, pop)
+    capacity = {t: sum(state_caps(t, world.states_of[t], cfg, world).values()) for t in armed}
+    for t in sorted(armed):
+        if capacity[t] < cfg.min_battalions:
+            raise MilitaryHistoryError(f"c:{t}: min_battalions {cfg.min_battalions} exceed its recruitment cap of "
+                                       f"{capacity[t]} (pops and barracks room, #12114)")
+        if t in world.cap_fallback:
+            warnings.append(f"c:{t}: barracks cap {world.cap_fallback[t]}")
+    if sum(capacity.values()) < cfg.target_battalions:
+        raise MilitaryHistoryError(f"world recruitment capacity {sum(capacity.values()):,} is below target_battalions "
+                                   f"{cfg.target_battalions:,} (barracks caps of the army laws, #12114): Chris rules on "
+                                   f"the total or the laws")
     rest = cfg.target_battalions - cfg.min_battalions * len(armed)
-    share = apportion(rest, [(t, info[t][1] * info[t][3]) for t in sorted(armed)])
+    share = apportion(rest, [(t, info[t][1] * info[t][3]) for t in sorted(armed)],
+                      {t: capacity[t] - cfg.min_battalions for t in armed})
     tags: dict[str, TagPlan] = {}
     for t in sorted(armed):
         f, w, mix, _ = info[t]
@@ -663,6 +764,7 @@ def check_texts(texts: dict[str, str], cfg: Config, world: World) -> list[str]:
     seen_tags: list[str] = []
     bat = ships = 0
     armies: dict[str, int] = {}
+    per_state: dict[tuple[str, str], int] = {}
     for name, text in sorted(texts.items()):
         try:
             forms = parse_emitted(text)
@@ -699,6 +801,7 @@ def check_texts(texts: dict[str, str], cfg: Config, world: World) -> list[str]:
                         errs.append(f"{where}: {st} is not a state it owns")
                     elif world.region_of.get(s) != region:
                         errs.append(f"{where}: {st} is outside its formation's hq_region {hq}")
+                    per_state[(s, tag)] = per_state.get((s, tag), 0) + cnt
                     n += cnt
                 if not n:
                     errs.append(f"{where}: an army with no battalions")
@@ -723,6 +826,11 @@ def check_texts(texts: dict[str, str], cfg: Config, world: World) -> list[str]:
                 ships += n
             else:
                 errs.append(f"{where}: formation type {kind!r}")
+    for (s, tag), n in sorted(per_state.items()):
+        if n > world.room(s, tag):
+            errs.append(f"{s}/c:{tag}: {n} battalions exceed its barracks room {world.room(s, tag)} (army-law cap "
+                        f"{world.barracks_cap.get(tag, 0)} less {world.barracks_built.get((s, tag), 0)} history barracks "
+                        f"levels; the engine cuts the excess at load, building_manager.cpp:1579, #12114)")
     dup = sorted({t for t in seen_tags if seen_tags.count(t) > 1})
     if dup:
         errs.append(f"tags with blocks in more than one place: {', '.join(dup)}")
@@ -767,10 +875,12 @@ def markdown_report(cfg: Config, world: World, p: Plan) -> str:
          f"{len(p.excluded)} tags that own land field nothing.\n",
          "## Per tag (the lore-review sheet)\n",
          "Battalions = `target_battalions` shared by population x weight (at least "
-         f"{cfg.min_battalions} each). *Mix* is infantry/cavalry/artillery as emitted (a group with no type the tag has "
+         f"{cfg.min_battalions} each), within the tag's capacity (*Capacity*: per state the lower of the pops cap and the "
+         "barracks room, its army law's *Cap/state* less the history barracks; overflow goes to tags with room). "
+         "*Mix* is infantry/cavalry/artillery as emitted (a group with no type the tag has "
          "the tech for goes to infantry). *Merged*: regions below the minimum, folded into the main region.\n",
-         "| Tag | Name | Faction | Pops | Weight | Battalions | Inf/Cav/Art | Unit types | Armies | Regions | Merged | Ships (cap/troop/screen) | Fleet HQ |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         "| Tag | Name | Faction | Pops | Weight | Battalions | Capacity | Cap/state | Inf/Cav/Art | Unit types | Armies | Regions | Merged | Ships (cap/troop/screen) | Fleet HQ |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for tp in tps:
         regions = ", ".join(dict.fromkeys(a.region.removeprefix("region_") for a in tp.armies))
         types = ", ".join(_short(tp.types[g]) for g in GROUPS if g in tp.types)
@@ -784,7 +894,9 @@ def markdown_report(cfg: Config, world: World, p: Plan) -> str:
         else:
             sh_, hq = "-", "-"
         g = tp.by_group
+        cap = sum(state_caps(tp.tag, world.states_of[tp.tag], cfg, world).values())
         L.append(f"| {tp.tag} | {world.names.get(tp.tag, '')} | {tp.faction} | {tp.pop:,} | {float(tp.weight):g} | {tp.battalions} | "
+                 f"{cap} | {world.barracks_cap.get(tp.tag, 0)} | "
                  f"{g['infantry']}/{g['cavalry']}/{g['artillery']} | {types} | {len(tp.armies)} | {regions} | "
                  f"{', '.join(r.removeprefix('region_') for r in tp.merged) or '-'} | {sh_} | {hq} |")
     L += ["", "## Tags that field nothing\n", "| Tag | Why |", "|---|---|"]
