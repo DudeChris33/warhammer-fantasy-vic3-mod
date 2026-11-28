@@ -117,3 +117,9 @@ derived/*
 # hand-painted mapgen/config/state_ownership.png. Committed so common/history/states
 # authoring can consume it; the state_ownership_review.png render stays ignored.
 !derived/state_ownership.json
+
+# The sea-depth layer (board #11807), written by generate_sea_depth.py from the globe's six
+# painted sea bands (8-bit grey, 0 deepest .. 250 shelf, canvas frame). Committed because
+# generate_sea_surface_textures.py colours the water from it and must not read sources/.
+# Regenerate, never hand-edit.
+!derived/sea_depth.png
