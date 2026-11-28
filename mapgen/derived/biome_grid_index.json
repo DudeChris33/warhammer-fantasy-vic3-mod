@@ -24,12 +24,12 @@
     {
       "id": 2,
       "name": "mountain",
-      "land_cells": 96193
+      "land_cells": 96190
     },
     {
       "id": 3,
       "name": "wasteland",
-      "land_cells": 42752
+      "land_cells": 42754
     },
     {
       "id": 4,
@@ -44,7 +44,7 @@
     {
       "id": 6,
       "name": "frozen",
-      "land_cells": 171380
+      "land_cells": 171493
     },
     {
       "id": 7,
@@ -54,12 +54,12 @@
     {
       "id": 8,
       "name": "jungle",
-      "land_cells": 117491
+      "land_cells": 117493
     },
     {
       "id": 9,
       "name": "savannah",
-      "land_cells": 41983
+      "land_cells": 41998
     },
     {
       "id": 10,
@@ -79,15 +79,15 @@
   ],
   "seed": 20260720,
   "inputs": {
-    "provinces_index.json": "810da55f1f0edc0a0bd88eed86ca941d6d6e1bc8e19b16f3f1fa331eef50bc52",
-    "land_regions_index.json": "a9222232dfbe673105057d10d45edacab5acc2fe279222426a888b5c8f0e6427",
-    "hub_worksheet.json": "615aedd436e6c1cccfff344b8f1309d901802ee9a17243caef8ee61d13b9fe32",
+    "provinces_index.json": "e624573e234f883ebd0afdb5030c8f3607e52574cde0459db1bd9132bac3de20",
+    "land_regions_index.json": "5073af3d6367ba5b7147d9e8a5bff7c79dc7b072c179e300d434caf1272ebabb",
+    "hub_worksheet.json": "d75494d6ddddbdfad0c5bbee0a135da75219d939306e1709856d0a25aadd5b7b",
     "climate_overrides.json": "d606dc1c1df41d4c2a6355c11d25c08ba4556c91b36572a333e7cda2dfd2c1f2",
     "climate_oldworld_pairs.json": "0644eb6e887302c207b9cf75265520b217bc1af65e1b08b74a1998d05eb48399",
-    "land_sea_mask.png": "b09a0e17bb1e4f218db9bd1bf38a7fdc7e812927ba7629d780f31a22c2dfc1bc",
-    "lake_mask.png": "bb924dd6cb891944e6171018f6b891e8e75bfe9d27f0b903a5e168a2be090a3e",
-    "heightmap.png": "fa42a5fcc02adcfbdd0133611f6a52b73d73d0c0a63d8ffbc4e403f2e70cfeed",
-    "climate_zones.png layer_sha256": "9b381d0f756804ab0abe11768ea079ef47a7b7b3b6ce54c070901f203e906f92"
+    "land_sea_mask.png": "9beec87ac3f5585aefcc39bcf74a879fb792c8bdc8277769154e768e81664b62",
+    "lake_mask.png": "6ca50fc417fb052fa4361894a45fdf83a0d75efe998da7879229d1179e5813d1",
+    "heightmap.png": "23aa7c9f09d6d17ab6a2bfe8f70dbad0ad50ea4c91967bcb7a6cd16100116852",
+    "climate_zones.png layer_sha256": "2eccdb0cb0a2e2f7080bdff4dcc3cc38b0bd37be30306eeb47fadd9c2f7643fc"
   },
-  "grid_sha256": "058985f1dc6473195a2920c0fc09528070f943a9a71274bc39678cc85420d87c"
+  "grid_sha256": "b2f961cbd54b83b2821581bd9337352489a1f7865ade71247df95b80a6444aa8"
 }

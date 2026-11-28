@@ -2907,6 +2907,28 @@ def _selfcheck_hub_validator() -> None:
     stacked = vm._check_hub_anchors(bitmap, states, sea_colors, keys2, _two(stack=True))
     assert stacked == [], f"a stack_on row sharing its host's province must pass, got {stacked}"
 
+    # #9786 strict count (index has 'unplaced'): 2 passable provinces for 2 slot rows, so no stack
+    # is forced; a hub_placement.STACK_EXCEPTIONS ruling lets that one stack through.
+    from worldgen import hub_placement
+    strict_idx = dict(_two(stack=True), unplaced=[])
+    forced = vm._check_hub_anchors(bitmap, states, sea_colors, keys2, strict_idx)
+    assert any("may stack" in e for e in forced), f"an unforced stack must fail strictly, got {forced}"
+    saved = dict(hub_placement.STACK_EXCEPTIONS)
+    try:
+        hub_placement.STACK_EXCEPTIONS[("STATE_TEST", "farm")] = "fixture"
+        ws: list[str] = []
+        kept = vm._check_hub_anchors(bitmap, states, sea_colors, keys2, strict_idx, ws)
+        assert kept == [], f"an excepted stack must pass, got {kept}"
+        assert not any("STACK_EXCEPTIONS" in w for w in ws), ws
+        hub_placement.STACK_EXCEPTIONS[("STATE_TEST", "city")] = "fixture"
+        ws = []
+        vm._check_hub_anchors(bitmap, states, sea_colors, keys2, strict_idx, ws)
+        assert any("STATE_TEST no longer stacks its city" in w for w in ws), \
+            f"an exception naming no stacked row must warn, got {ws}"
+    finally:
+        hub_placement.STACK_EXCEPTIONS.clear()
+        hub_placement.STACK_EXCEPTIONS.update(saved)
+
 
 def _selfcheck_hub_loc_coverage() -> None:
     """#9823: every emitted hub slot needs a HUB_NAME key; provisional
@@ -3462,6 +3484,13 @@ def _selfcheck_hub_unstack() -> None:
     (farm,) = hp.place_state(crop(anchors=[(5, 5), (30, 5)], anchor_provs={1, 2},
                                   dots=[(47, 30, 3)], arable=peak(47, 40)), ["farm"])
     assert (farm.x, farm.y, farm.fallback) == (47, 30, "dot") and "city dot" in farm.note, farm
+    # a slot loser (#11763) still names the dot pixel: the nearest free pixel of the dot's province,
+    # within MIN_SEP of the dot, never the named pixel itself
+    (farm,) = hp.place_state(crop(anchors=[(5, 5), (30, 5)], anchor_provs={1, 2},
+                                  dots=[(47, 30, 3)], arable=peak(47, 40),
+                                  taken=frozenset({(47, 30), (5, 5), (30, 5)})), ["farm"])
+    assert farm.fallback == "dot" and (farm.x, farm.y) != (47, 30) and farm.province == 3 \
+        and (farm.x - 47) ** 2 + (farm.y - 30) ** 2 == 1, farm
     (farm,) = hp.place_state(crop(anchors=[(5, 5), (30, 5), (47, 5)], anchor_provs={1, 2, 3}), ["farm"])
     assert farm.x is None and farm.fallback == "none", farm
     # the order is retried when an earlier kind takes the only coastal free province
@@ -3877,6 +3906,34 @@ def _selfcheck_canal_junctions() -> None:
                 | (same_land_rgb[..., 1].astype(np.uint32) << 8) | same_land_rgb[..., 2])
     _, sk_same = adj.classify_lines(lines, same_code, kinds, touching=set(), wrap_x=False)
     assert len(sk_same) == 1 and "no leaf pairing" in sk_same[0].reason, sk_same
+
+    # a land tip on a border between two land provinces still resolves the sea
+    # pair; the land pair stays open (None, with a pin note) and the tips stay for
+    # worksheet matching. A tip between land and sea is still skipped.
+    Land3 = (10, 4, 0)
+    amb_rgb = rgb.copy()
+    # the NW tip (6, 6) now sits on the Land3/Land1 border: 4 of its 9 window
+    # pixels are Land3, 5 Land1, so neither holds DOMINANT_FRACTION
+    amb_rgb[:15, :6] = Land3
+    amb_rgb[:6, 6] = Land3
+    amb_code = ((amb_rgb[..., 0].astype(np.uint32) << 16)
+                | (amb_rgb[..., 1].astype(np.uint32) << 8) | amb_rgb[..., 2])
+    amb_kinds = dict(kinds)
+    amb_kinds[Land3] = "land"
+    tip_col, tip_cand = adj.resolve_endpoint(amb_code, (6, 6), wrap_x=False)
+    assert tip_col is None and set(tip_cand[:2]) == {Land1, Land3}, (tip_col, tip_cand)
+    ca_, sa_ = adj.classify_lines(lines, amb_code, amb_kinds, touching=set(), wrap_x=False)
+    assert not sa_ and len(ca_) == 1, sa_
+    assert {ca_[0].from_color, ca_[0].to_color} == {Sea1, Sea2}, ca_
+    assert ca_[0].land_pair is None and "pin land_a_color" in ca_[0].land_note, ca_
+    assert ca_[0].land_points is not None, "tips kept so the worksheet row still matches"
+    ct_, st_ = adj.classify_lines(lines, amb_code, amb_kinds,
+                                  touching={frozenset((Sea1, Sea2))}, wrap_x=False)
+    assert len(ct_) == 1 and not st_, "an open-land junction keeps the touching exemption"
+    sea_amb = dict(amb_kinds)
+    sea_amb[Land3] = "sea"
+    _, ss_ = adj.classify_lines(lines, amb_code, sea_amb, touching=set(), wrap_x=False)
+    assert len(ss_) == 1 and "ambiguous endpoint" in ss_[0].reason, ss_
 
     # a lake leaf can never join a valid pair (kind must be exactly "land"/"sea")
     lake_kinds = dict(kinds)

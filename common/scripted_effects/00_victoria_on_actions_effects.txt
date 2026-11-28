@@ -20,12 +20,14 @@
 # electoral_confidence < 0.9 test in common/political_movements/00_ideological_movements.txt,
 # below which political movements gain low_electoral_confidence radicalism, and the
 # code-applied low_electoral_confidence static modifier
-# (common/static_modifiers/00_code_static_modifiers.txt), which the engine scales by the
-# missing confidence; its threshold is engine-side and not confirmed here (check in game):
+# (common/static_modifiers/00_code_static_modifiers.txt). Seen in game 2026-11-28: the modifier
+# applies at any value below 1.0, scaled by (1 - confidence), and wealth voting cuts it by 20%
+# (MAR 0.90: -4 legitimacy; VER 0.75: -10 legitimacy, -10% political strength per vote):
 # - MOO 0.95 (inferred): the Elder is chosen by consensus of the village elders; nobody doubts
 #   the outcome.
-# - MAR 0.90 (inferred): the Directorate is a long-standing, stable merchant-house republic but
-#   famously bought, so it sits right at the line; the radicalism test is strict, so none.
+# - MAR 0.90 (inferred): stable, but a plutocracy - the Directorate seats the heads of the ten
+#   wealthiest merchant houses, and the Staadtholder regency lasts because no heir is ever allowed
+#   to qualify (Marienburg: Sold Down the River, pp. 26-33). Small legitimacy cost, no radicalism.
 # - REM, VER 0.75 (inferred): Tilean merchant republics (Remas: a merchant-family council and a
 #   triumvirate chosen by lot; Verezzo: a presidential republic of the propertied houses) in a
 #   world of intrigue and hired swords; mild radicalism. One shared value because the sources

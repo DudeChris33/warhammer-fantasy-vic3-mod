@@ -1,0 +1,16 @@
+law_peasant_levies = {
+	group = lawgroup_army_model
+	modifier = {
+		unit_morale_loss_mult = 0.1
+		state_building_barrack_max_level_add = 25
+	}
+}
+law_national_militia = {
+	group = lawgroup_army_model
+	modifier = {
+		state_building_barrack_max_level_add = 5
+	}
+}
+law_slavery_banned = {
+	group = lawgroup_slavery
+}

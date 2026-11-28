@@ -204,14 +204,16 @@ def _lat_of_source_row(fit, row: int) -> float:
 
 
 def terraqueous_fields(reg: schema.SourceRegistration, elut: schema.ElevationLUT,
-                       fit, t0: float):
-    """Classified elevation + land mask in Terraqueous source pixel space.
+                       fit, t0: float, sources_dir: Path = sources.SOURCES_DIR
+                       ) -> ingest.SourceFields:
+    """The classified fields (:class:`ingest.SourceFields`) in Terraqueous source pixel space.
 
     Thin wrapper over :func:`ingest.classify_source` (the shared core the fixture
     also runs) that adds the whole-world reporting and builds the polar rim from
-    the fitted NE-II envelope.
+    the fitted NE-II envelope. ``generate_sea_depth.py`` reads the same chain for
+    its sea bands (#11807) and passes its own ``sources_dir``.
     """
-    rgb = sources.load_source_image(TERRAQUEOUS)
+    rgb = sources.load_source_image(TERRAQUEOUS, sources_dir=sources_dir)
     log(f"  loaded {TERRAQUEOUS} {rgb.shape[1]}x{rgb.shape[0]}", t0)
     inside = _crop_inside(reg, rgb.shape[:2])
 
@@ -264,7 +266,7 @@ def terraqueous_fields(reg: schema.SourceRegistration, elut: schema.ElevationLUT
     log(f"  ink (lettering/graticule) erased: {100 * fields.ink[inside].mean():.2f}% "
         f"of the crop, inpainted from nearest non-ink neighbours", t0)
     log(f"  source land fraction: {100 * (fields.land[inside] > 0.5).mean():.1f}%", t0)
-    return fields.elev, fields.land, fields.dist
+    return fields
 
 
 # ---------------------------------------------------------------------------
@@ -388,7 +390,7 @@ def main(argv: list[str] | None = None) -> int:
         f"({'isotropic, as a true NE-II rendering must be' if aniso < 0.01 else 'WARNING: not isotropic'})")
 
     log("classifying the Terraqueous elevation ramp...")
-    elev_src, _land_src, _dist = terraqueous_fields(reg, elut, fit, t0)
+    elev_src = terraqueous_fields(reg, elut, fit, t0).elev
 
     # The land/sea split is the committed mask, produced by generate_coastline_mask.py
     # from the user's traced coastline in sources/ — this generator consumes it and

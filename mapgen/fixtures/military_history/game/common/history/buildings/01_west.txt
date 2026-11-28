@@ -1,0 +1,37 @@
+BUILDINGS = {
+	s:STATE_ALPHA = {
+		region_state:BBB = {
+			create_building = {
+				building = "building_barrack"
+				add_ownership = {
+					country = {
+						country = "c:BBB"
+						levels = 5
+					}
+				}
+			}
+		}
+	}
+	s:STATE_DELTA = {
+		region_state:AAA = {
+			create_building = {
+				building = "building_barrack"
+				add_ownership = {
+					country = {
+						country = "c:AAA"
+						levels = 16
+					}
+				}
+			}
+			create_building = {
+				building = "building_barn"
+				add_ownership = {
+					country = {
+						country = "c:AAA"
+						levels = 7
+					}
+				}
+			}
+		}
+	}
+}

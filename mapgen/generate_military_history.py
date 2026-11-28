@@ -2,15 +2,16 @@
 """Write starting armies and fleets into ``common/history/military_formations/NN_*.txt`` (#12074).
 
 Reads the hand-authored ``mapgen/config/military_history/formations.json`` (see its README), the emitted
-``common/history/{states,pops,countries}``, the state ports in ``map_data/state_regions``, the land strategic regions
-in ``common/strategic_regions`` and the unit types in ``common/combat_unit_types``; writes one file per land
+``common/history/{states,pops,countries,buildings}`` (the last for the barracks levels already placed, #12114), the
+army-model laws' barracks cap in ``common/laws``, the state ports in ``map_data/state_regions``, the land strategic
+regions in ``common/strategic_regions`` and the unit types in ``common/combat_unit_types``; writes one file per land
 ``map_data/state_regions/NN_*.txt`` (the same names), header-only where no tag is placed. Sizes, homes, unit types
 (the tech gate, failing closed), fleets and every hard error are documented in ``worldgen/military_history.py``.
 ``--check`` regenerates in memory, re-reads the result through ``check_texts`` and compares it with the files on
 disk. Output is UTF-8 with a BOM and LF endings, like the sibling generated files; it is gitignored, so a clean
 clone runs this before ``deploy.ps1``. A generated file set: never hand-edit it. Run it after
-``generate_pop_history.py`` and ``generate_country_history.py``, and again after any change to ownership, pops or
-country history.
+``generate_pop_history.py``, ``generate_country_history.py`` and ``generate_building_history.py``, and again after
+any change to ownership, pops, country history, building history or the army-model laws.
 
 Usage::
 
@@ -117,8 +118,22 @@ def run_fixture_check(fixture: Path) -> None:
     # totals exact; sizes by pops x weight (AAA is a weight-2 faction)
     assert sum(tp.battalions for tp in t.values()) == cfg.target_battalions
     assert sum(tp.ships for tp in t.values()) == cfg.target_ships
-    assert (t["AAA"].battalions, t["BBB"].battalions, t["CCC"].battalions) == (12, 3, 5), \
+    # barracks cap (#12114): by pops x weight the shares are 12 / 3 / 5, but BBB (national militia, cap 5) has 5
+    # history barracks in ALPHA (room 0) and 2 pops-capped battalions of room in GAMMA, so its third goes to the tag
+    # with room; CCC's laws are unresolved, so it takes the smallest law cap (5, warned)
+    assert (t["AAA"].battalions, t["BBB"].battalions, t["CCC"].battalions) == (13, 2, 5), \
         {k: v.battalions for k, v in t.items()}
+    assert world.barracks_cap == {"AAA": 25, "BBB": 5, "CCC": 5} and world.room("STATE_ALPHA", "BBB") == 0
+    assert world.barracks_built == {("STATE_ALPHA", "BBB"): 5, ("STATE_DELTA", "AAA"): 16}, world.barracks_built
+    assert any("c:CCC: barracks cap laws unresolved" in w for w in p.warnings), p.warnings
+    homes = {}
+    for tp in t.values():
+        for a in tp.armies:
+            for s, _, k in a.units:
+                homes[(s, tp.tag)] = homes.get((s, tp.tag), 0) + k
+    assert homes == {("STATE_DELTA", "AAA"): 9, ("STATE_BETA", "AAA"): 4, ("STATE_GAMMA", "BBB"): 2,
+                     ("STATE_GAMMA", "CCC"): 5}, homes
+    assert all(k <= world.room(s, tg) for (s, tg), k in homes.items())
     # tech gate: AAA has every tech (last type of each group), BBB only standing_army (irregulars + hussars, artillery
     # share to infantry), CCC is unresolved (no techs: irregular infantry only)
     assert t["AAA"].types == {"infantry": "combat_unit_type_line_infantry", "cavalry": "combat_unit_type_cuirassiers",
@@ -126,9 +141,10 @@ def run_fixture_check(fixture: Path) -> None:
     assert t["BBB"].types == {"infantry": "combat_unit_type_irregular_infantry", "cavalry": "combat_unit_type_hussars"}, t["BBB"].types
     assert not world.tags["CCC"].resolved and t["CCC"].types == {"infantry": "combat_unit_type_irregular_infantry"}
     # region merge: AAA's lone battalion in region_east would be a token garrison, so it joins the capital's region
+    # (DELTA's 16 history barracks leave room 9, BETA 4: exactly the 13)
     assert {a.region for a in t["AAA"].armies} == {"region_west"} and t["AAA"].merged == ["region_east"]
-    # chunking: AAA's 12 battalions exceed max_formation_battalions 8 -> two near-equal armies
-    assert [sum(k for _, _, k in a.units) for a in t["AAA"].armies] == [6, 6]
+    # chunking: AAA's 13 battalions exceed max_formation_battalions 8 -> two near-equal armies
+    assert [sum(k for _, _, k in a.units) for a in t["AAA"].armies] == [7, 6]
     # split state GAMMA: units only for the owner that holds the slice, and pops keyed by (state, tag)
     for tp in t.values():
         for a in tp.armies:
@@ -180,6 +196,22 @@ def run_fixture_check(fixture: Path) -> None:
             game_mutate=lambda g: _replace(g / "map_data" / "state_regions" / "02_east.txt", "port = x000004", "port = x000005"))
     # the recruitment cap: too few pops for the allocation
     refuses(edit(lambda d: d["limits"].__setitem__("pops_per_battalion", 400000)), "exceed its recruitment cap")
+    # the barracks cap: a world capacity below the target, a cap source the module does not model, no law cap
+    refuses(edit(lambda d: d["totals"].__setitem__("target_battalions", 40)), "world recruitment capacity")
+    refuses(None, "does not model", game_mutate=lambda g: _write(
+        g / "common" / "static_modifiers" / "00_x.txt", "x = {\n\tstate_building_barrack_max_level_add = 5\n}\n"))
+    refuses(None, "the barracks cap is unknown",
+            game_mutate=lambda g: (g / "common" / "laws" / "00_army_model.txt").unlink())
+    # a small region the main region's barracks cannot absorb keeps its own formation (DELTA room 8: west holds 12)
+    tmp = Path(tempfile.mkdtemp())
+    try:
+        shutil.copytree(game, tmp / "game")
+        _replace(tmp / "game" / "common" / "history" / "buildings" / "01_west.txt", "levels = 16", "levels = 17")
+        a2 = mh.plan(cfg, mh.load_world(tmp / "game")).tags["AAA"]
+        got = (a2.battalions, a2.merged, [(a.region, sum(k for _, _, k in a.units)) for a in a2.armies])
+        assert got == (13, [], [("region_west", 6), ("region_west", 6), ("region_east", 1)]), got
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     # a config error in the ship roles
     refuses(edit(lambda d: d["ship_types"]["ship_type_frigate"].__setitem__("techs", ["drydocks"])), "screen type")
     # the text re-check catches hand-broken output
@@ -190,10 +222,16 @@ def run_fixture_check(fixture: Path) -> None:
         assert any(needle in e for e in errs), f"check_texts missed {needle!r}: {errs}"
 
     broken(first.replace("combat_unit_type_irregular_infantry", "combat_unit_type_line_infantry", 1), "needs tech line_infantry")
-    broken(first.replace("s:STATE_ALPHA", "s:STATE_DELTA", 1), "is not a state it owns")
+    broken(first.replace("s:STATE_GAMMA", "s:STATE_DELTA", 1), "is not a state it owns")
+    broken(first.replace("count = 4\n", "count = 14\n", 1), "barracks room")
     broken(first.replace("hq_region = sr:region_west", "hq_region = sr:region_nowhere", 1), "not a land strategic region")
     broken(first.replace("count = 1\n", "count = 2\n", 1), "target_battalions")
     broken(first.rstrip("\n}\n") + "\n", "balance")
+
+
+def _write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
 
 
 def _replace(path: Path, old: str, new: str) -> None:

@@ -622,10 +622,6 @@ region_sea_of_serpents_02 = {
 	states = { STATE_SEA_OF_SERPENTS_02 }
 }
 
-region_sea_of_squalls_01 = {
-	states = { STATE_SEA_OF_SQUALLS_01 }
-}
-
 region_sea_of_squalls_02 = {
 	states = { STATE_SEA_OF_SQUALLS_02 }
 }

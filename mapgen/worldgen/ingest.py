@@ -196,7 +196,9 @@ class SourceFields:
     stair-stepped one). ``dist`` (colour distance to the winning swatch), ``ink``
     (the erased lettering/graticule mask) and ``polar`` (what the rim flood
     claimed) are carried out for the caller to report on — they are diagnostics,
-    not further inputs.
+    not further inputs. ``band`` is the winning swatch index (deepest first),
+    de-inked with the same mask as ``elev`` and ``land`` but not smoothed or
+    majority-filtered; ``generate_sea_depth.py`` reads its sea bands (#11807).
     """
 
     elev: np.ndarray
@@ -205,6 +207,7 @@ class SourceFields:
     ink: np.ndarray
     polar: np.ndarray
     polar_report: PolarReport | None = None
+    band: np.ndarray | None = None
 
 
 def graticule_mask(lum: np.ndarray, *, bg: int = 9, coherence: int = 21,
@@ -338,6 +341,7 @@ def classify_source(
     ink = lut.unexplained_ink(den, explained, dilate=ink_dilate) & ~polar
     elev = lut.inpaint_nearest(elev, ink)
     is_land = lut.inpaint_nearest(is_land, ink)
+    band = lut.inpaint_nearest(band, ink)
 
     is_land = segment.majority_filter(is_land, majority, wrap_x=wrap_x)
 
@@ -353,7 +357,7 @@ def classify_source(
         elev = ndimage.median_filter(elev, size=despeckle).astype(np.float32)
     land_f = lut.smooth_elevation(is_land.astype(np.float32), sigma=land_sigma)
     return SourceFields(elev=elev, land=land_f, dist=dist, ink=ink,
-                        polar=polar, polar_report=report)
+                        polar=polar, polar_report=report, band=band)
 
 
 # ---------------------------------------------------------------------------
