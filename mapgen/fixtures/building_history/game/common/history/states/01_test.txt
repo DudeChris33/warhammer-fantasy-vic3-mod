@@ -73,4 +73,22 @@ STATES = {
 			owned_provinces = { x00000E }
 		}
 	}
+	s:STATE_MU = {
+		create_state = {
+			country = c:FFF
+			owned_provinces = { x00000F }
+		}
+	}
+	s:STATE_NU = {
+		create_state = {
+			country = c:FFF
+			owned_provinces = { x000010 }
+		}
+	}
+	s:STATE_XI = {
+		create_state = {
+			country = c:FFF
+			owned_provinces = { x000011 }
+		}
+	}
 }

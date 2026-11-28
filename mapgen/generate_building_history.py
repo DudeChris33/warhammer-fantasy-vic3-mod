@@ -136,6 +136,22 @@ def run_fixture_check(fixture: Path) -> None:
     assert [(x.building, x.levels, x.why) for x in eps.placed] == [("building_wheat_farm", 1, "small-state minimum")], eps.placed
     assert not zeta.placed and any(b == "small-state minimum" for b, _ in zeta.dropped), (zeta.placed, zeta.dropped)
 
+    # idle top-up (#11821): estimate = 0.25 x pops - jobs - subsistence jobs per level (read from the subsistence
+    # building's methods: 1000 + the serfdom group's net 0) x unworked arable. MU starts at 20,900 idle of 25,000 and is
+    # topped up with the archetype's order (iron before timber) to exactly the 50 % target: 8 levels of 1,000 jobs
+    # plus a 50-job manor house each. NU is the same state accepted by name. XI runs out of resources and is warned.
+    mu, nu, xi = by[("STATE_MU", "FFF")], by[("STATE_NU", "FFF")], by[("STATE_XI", "FFF")]
+    assert bh.subsistence_jobs_per_level(world, "STATE_MU", "FFF") == 1000
+    assert (mu.workforce, mu.idle_before, mu.idle_after) == (25000, 20900, 12500), (mu.workforce, mu.idle_before, mu.idle_after)
+    assert mu.topup == [("building_iron_mine", 8)] and [(x.building, x.levels, x.why) for x in mu.placed
+                                                        if x.building == "building_iron_mine"] == [("building_iron_mine", 8, bh.TOPUP_WHY)], mu.topup
+    assert nu.accepted and not nu.topup and nu.idle_after == nu.idle_before == 20900, (nu.accepted, nu.topup)
+    assert xi.topup == [("building_iron_mine", 3), ("building_logging_camp", 2)], xi.topup
+    assert xi.idle_after == 20900 - 3 * 1050 - 2 * 550 and "resources" in xi.topup_short, (xi.idle_after, xi.topup_short)
+    assert any("STATE_XI" in w and "resources" in w for w in p.warnings), p.warnings
+    assert not any("STATE_NU" in w or "STATE_MU" in w for w in p.warnings), p.warnings
+    assert "idle" in bh.summary(p, world) and "STATE_MU" in bh.markdown_report(cfg, world, p)
+
     # port coverage (#10453): a piece the profile port missed gets a level-1 port in its best host; a piece with no port
     # site is reported; a tag without the port's tech is reported, not an error; a split state's other owner holds the hub
     ports = {(u.key, u.tag): [(x.levels, x.why) for x in u.placed if x.building == "building_port"] for u in p.units}
@@ -150,6 +166,8 @@ def run_fixture_check(fixture: Path) -> None:
                    ("BBB", ("STATE_ALPHA", "STATE_GAMMA")): "tech-dropped", ("BBB", ("STATE_LAMBDA",)): "tech-dropped",
                    ("AAA", ("STATE_DELTA", "STATE_GAMMA")): "tech-dropped", ("AAA", ("STATE_EPSILON",)): "landlocked",
                    ("AAA", ("STATE_ZETA",)): "landlocked",
+                   ("FFF", ("STATE_MU",)): "landlocked", ("FFF", ("STATE_NU",)): "landlocked",
+                   ("FFF", ("STATE_XI",)): "landlocked",
                    ("CCC", ("STATE_BETA",)): "landlocked"}, cov    # CCC: one piece, but off the largest landmass
 
     def refuses(mutate, needle: str, *needles: str) -> None:
@@ -188,6 +206,32 @@ def run_fixture_check(fixture: Path) -> None:
     refuses(edit("profiles.json", lambda d: d["archetypes"]["basic"].__setitem__("industry", {"building_fix_mill": -1})), "industry must be")
     refuses(edit("profiles.json", lambda d: d["tags"].pop("BBB")), "no profiles.json entry")
     refuses(edit("profiles.json", lambda d: d["archetypes"]["basic"].__setitem__("workforce_share", 0.9)), "job_share_cap")
+    # idle top-up config (#11821)
+    for bad in (0, 1.5, "0.5", None):
+        refuses(edit("profiles.json", lambda d, b=bad: d.__setitem__("idle_target", b)), "idle_target")
+    refuses(edit("profiles.json", lambda d: d.pop("topup_default")), "topup_default", "non-empty list")
+    refuses(edit("profiles.json", lambda d: d.__setitem__("topup_default", ["building_iron_mine", "building_iron_mine"])), "distinct")
+    refuses(edit("profiles.json", lambda d: d["topup_default"].append("building_wheat_farm")), "building_wheat_farm",
+            "not a capped (non-arable) resource building")
+    refuses(edit("profiles.json", lambda d: d["topup_default"].append("building_fix_mill")), "not a capped")
+    refuses(edit("profiles.json", lambda d: d["archetypes"]["miner"]["topup"].append("building_nope")), "unknown building")
+    refuses(edit("profiles.json", lambda d: d["archetypes"]["miner"].pop("justify")), "miner", "justify")
+    refuses(edit("state_overrides.json", lambda d: d["accepted_idle"][0].__setitem__("anchor", [1, 1])), "accepted_idle", "anchor")
+    refuses(edit("state_overrides.json", lambda d: d["accepted_idle"][0].__setitem__("tag", "AAA")), "accepted_idle", "not owned by AAA")
+    refuses(edit("state_overrides.json", lambda d: d["accepted_idle"].append(dict(d["accepted_idle"][0]))), "listed twice")
+    refuses(edit("state_overrides.json", lambda d: d["accepted_idle"][0].pop("source")), "accepted_idle", "source")
+    # a top-up of a building the profile already placed adds to that entry (one create_building per building)
+    tmp = Path(tempfile.mkdtemp())
+    try:
+        shutil.copytree(cfgdir, tmp / "config")
+        edit("profiles.json", lambda d: d["archetypes"]["miner"].__setitem__("logging_share", 0.5))(tmp / "config")
+        p2 = bh.plan(bh.load_config(tmp / "config"), world)
+        xi2 = next(u for u in p2.units if (u.key, u.tag) == ("STATE_XI", "FFF"))
+        assert xi2.topup == [("building_iron_mine", 3), ("building_logging_camp", 1)], xi2.topup
+        logs = [(x.levels, x.why) for x in xi2.placed if x.building == "building_logging_camp"]
+        assert logs == [(2, "profile logging")], logs
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     # the verifier catches hand-broken output files
     first = next(f for f, t in texts.items() if "region_state:BBB" in t)
     base = texts[first]

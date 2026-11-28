@@ -1,5 +1,10 @@
 {
  "job_share_cap": 0.4,
+ "idle_target": 0.5,
+ "topup_default": [
+  "building_logging_camp",
+  "building_iron_mine"
+ ],
  "archetypes": {
   "basic": {
    "admin": 1,
@@ -18,6 +23,32 @@
    "industry": {
     "building_fix_mill": 1
    }
+  },
+  "miner": {
+   "admin": 0,
+   "barracks_levels": 0,
+   "barracks_states": 0,
+   "construction": 0,
+   "port_level": 0,
+   "port_states": 0,
+   "trade_level": 0,
+   "trade_states": 0,
+   "farm_share": 0.5,
+   "logging_share": 0.0,
+   "workforce_share": 0.35,
+   "source": "inferred",
+   "why": "fixture: idle top-up (#11821)",
+   "industry": {},
+   "topup": [
+    "building_iron_mine",
+    "building_logging_camp"
+   ],
+   "justify": {
+    "topup": {
+     "source": "inferred",
+     "why": "fixture: mines before timber"
+    }
+   }
   }
  },
  "tags": {
@@ -32,6 +63,9 @@
   },
   "EEE": {
    "archetype": "basic"
+  },
+  "FFF": {
+   "archetype": "miner"
   }
  }
 }

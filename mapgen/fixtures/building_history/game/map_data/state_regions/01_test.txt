@@ -93,3 +93,35 @@ STATE_LAMBDA = {
         building_logging_camp = 4
     }
 }
+STATE_MU = {
+    id = 12
+    provinces = { x00000F }
+    subsistence_building = "building_subsistence_farm"
+    arable_land = 4
+    arable_resources = { "building_wheat_farm" }
+    capped_resources = {
+        building_iron_mine = 20
+        building_logging_camp = 4
+    }
+}
+STATE_NU = {
+    id = 13
+    provinces = { x000010 }
+    subsistence_building = "building_subsistence_farm"
+    arable_land = 4
+    arable_resources = { "building_wheat_farm" }
+    capped_resources = {
+        building_iron_mine = 20
+    }
+}
+STATE_XI = {
+    id = 14
+    provinces = { x000011 }
+    subsistence_building = "building_subsistence_farm"
+    arable_land = 4
+    arable_resources = { "building_wheat_farm" }
+    capped_resources = {
+        building_iron_mine = 3
+        building_logging_camp = 2
+    }
+}

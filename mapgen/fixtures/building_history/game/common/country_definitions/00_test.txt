@@ -22,3 +22,8 @@ EEE = {
 	tier = principality
 	capital = STATE_THETA
 }
+FFF = {
+	country_type = recognized
+	tier = principality
+	capital = STATE_MU
+}

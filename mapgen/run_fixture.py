@@ -8749,7 +8749,8 @@ def run_check() -> int:
     _selfcheck_building_history()
     print("building_history: tech-gated building emission (railway without the tech refused, locked method "
           "never chosen, unresolved tech set -> tech-free only, resource/anchor/id/job-cap errors, "
-          "independent verifier on hand-broken output and changed country history, port coverage of cut-off pieces) self-check passed.")
+          "independent verifier on hand-broken output and changed country history, port coverage of cut-off pieces, "
+          "idle top-up to target / accepted / short of resources and its config errors) self-check passed.")
     _selfcheck_military_history()
     print("military_history: starting armies and fleets (exact world totals by pops x weight, tech-gated unit "
           "types, small regions merged into the main one, fleets only at an owned port hub, hard errors, text "
