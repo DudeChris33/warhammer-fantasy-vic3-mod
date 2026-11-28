@@ -61,14 +61,28 @@ is_princely_state = {
 # common/scripted_triggers is blanked. Vanilla bodies (00_scripted_triggers.txt:2611-2632): has_trait
 # special_character_japanese_emperor; RUS ruler under law_monarchy/law_social_monarchy; has_template
 # nemo_prince; has_variable japan_emperor_restored. All real-world content absent from this setting.
-# TRUE NO-OPS for play: the role branches they gate (emperor of Japan, tsar of Russia, Captain Nemo,
-# Meiji restoration) have no matching character or country here, so "no" is vanilla's own result.
+# TRUE NO-OPS for play, except character_is_tsar_of_russia (a partial port since #12083, below): the role
+# branches they gate (emperor of Japan, Captain Nemo, Meiji restoration) have no matching character or
+# country here, so "no" is vanilla's own result.
 character_is_emperor_of_japan = {
 	always = no
 }
 
+# Partial port of vanilla common/scripted_triggers/00_scripted_triggers.txt:2616 (#12083). No DLC gate in vanilla
+# on this trigger. Re-keyed: the Russia test `c:RUS ?= this` is `wh_country_is_tzardom = yes`, so it is true for
+# the ruler of Kislev (tag KIS) only; the rest is vanilla's. It selects the tsar's backdrop in
+# common/character_roles/00_auto_assigned_roles.txt (character_role_ruler). The texture it shows,
+# gfx/interface/character_panel/backgrounds/char_role_ruler_russia.dds, was decoded and shown to the project
+# owner, who approved it on 2026-11-27: a painted palace staircase, no emblem or text.
 character_is_tsar_of_russia = {
-	always = no
+	is_ruler_of_own_country = yes
+	owner ?= {
+		wh_country_is_tzardom = yes
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+	}
 }
 
 character_is_captain_nemo = {
