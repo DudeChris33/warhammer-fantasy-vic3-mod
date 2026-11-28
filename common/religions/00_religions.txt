@@ -46,7 +46,10 @@ cult_of_myrmidia = {
 	taboos = { }
 }
 
-cult_of_ursun = {
+# The faith of Kislev: one shared pantheon of separate cults. Ursun, Dazh and Tor are the three great gods, with the
+# lesser Salyak and Kalita beside them; the Gospodars lean to Ursun, the northern Ungols to Dazh (RotIQ pp.27-28,
+# 35-41, via the wiki). Canon gives the whole pantheon no proper name: "Kislevite Pantheon" is a descriptive coinage.
+kislevite_pantheon = {
 	icon = "gfx/interface/icons/religion_icons/orthodox.dds"
 	heritage = heritage_old_world_pantheon
 	color = { 0.50 0.28 0.20 }

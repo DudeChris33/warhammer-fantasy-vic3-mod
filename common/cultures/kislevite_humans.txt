@@ -23,7 +23,7 @@
 
 gospodar = {
 	color= rgb{ 122 146 178 }
-	religion = cult_of_ursun
+	religion = kislevite_pantheon
 	heritage = heritage_kislevite_human
 	language = sphere_kislevarin
 
@@ -72,7 +72,7 @@ gospodar = {
 
 ungol = {
 	color= rgb{ 148 138 106 }
-	religion = cult_of_ursun
+	religion = kislevite_pantheon
 	heritage = heritage_kislevite_human
 	language = sphere_kislevarin
 

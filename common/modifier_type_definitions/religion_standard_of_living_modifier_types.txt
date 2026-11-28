@@ -45,7 +45,7 @@ state_cult_of_myrmidia_standard_of_living_add={
 	}
 }
 
-state_cult_of_ursun_standard_of_living_add={
+state_kislevite_pantheon_standard_of_living_add={
 	decimals=1
 	color=good
 	game_data={

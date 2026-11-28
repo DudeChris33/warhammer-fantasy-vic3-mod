@@ -2,7 +2,7 @@
 # common/cultures/beastmen.txt and the far-lands human cultures (khureshi_humans.txt). One culture covers the
 # Kurgan, Hung, Kul and Tong tribes and the marauders of the Wastes (basic division, no tribe split; the many sub-tribes
 # are flavour). Not authored here: the Norse (the existing norscan), Beastmen (beastmen.txt, #8467) and the
-# Ungol (ungol, Kislevite on Ursun). Each culture carries:
+# Ungol (ungol, Kislevite on the Kislevite Pantheon). Each culture carries:
 #   color      - rgb{ 150 24 54 }, the legend colour of KUR (mapgen/config/state_ownership_legend.json), as high_elf (LOT),
 #                dark_elf (NGD) and lizardmen (ITZ) take theirs. The nearest shipped culture colour is dawi (156 44 40),
 #                which shares no border with the steppes.
