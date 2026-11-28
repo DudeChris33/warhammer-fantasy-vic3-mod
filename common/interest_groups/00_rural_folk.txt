@@ -29,11 +29,24 @@
 	on_enable = {
 		# ONLY HANDLE IG TRAITS IN THIS BLOCK
 		ig:ig_rural_folk ?= {
-			# else = {
+			# [#12085] Partial port of vanilla's Russia branch (vanilla common/interest_groups/00_rural_folk.txt:42-49), which is keyed
+			# on the real-world tag c:RUS; here it is keyed on wh_pb_leader_kislevite (any primary culture is Kislevite). The set is
+			# vanilla's Russia set, old_ways, honest_work, obshchina; nothing is dropped. obshchina takes the loyal slot farmers_markets
+			# holds in the generic branch, so every approval slot stays filled.
+			# This block runs in interest-group scope, so the country gate goes through owner.
+			if = {
+				limit = {
+					owner = { wh_pb_leader_kislevite = yes }
+				}
+				set_ig_trait = ig_trait:ig_trait_old_ways
+				set_ig_trait = ig_trait:ig_trait_honest_work
+				set_ig_trait = ig_trait:ig_trait_obshchina
+			}
+			else = {
 				set_ig_trait = ig_trait:ig_trait_old_ways
 				set_ig_trait = ig_trait:ig_trait_honest_work
 				set_ig_trait = ig_trait:ig_trait_farmers_markets
-			# }
+			}
 		}
 		if = { # [#10327] was: else_if (no preceding if after the EGY neutralization)
 			limit = {
@@ -48,6 +61,12 @@
 				}
 			}
 			ig:ig_rural_folk ?= { set_interest_group_name = ig_landvolk }
+		}
+		else_if = { # [#12085] Kislev (localization/english/wh_interest_groups_l_english.yml); #12104 adds its ideology lines inside this branch, after the name
+			limit = {
+				wh_pb_leader_kislevite = yes
+			}
+			ig:ig_rural_folk ?= { set_interest_group_name = ig_kislev_stanitsas }
 		}
 	}
 	on_disable = {}

@@ -36,6 +36,14 @@
 				set_ig_trait = ig_trait:ig_trait_job_creators
 			# }
 		}
+
+		# [#12085] Kislev's own name (localization/english/wh_interest_groups_l_english.yml). Country scope, after the trait block.
+		if = {
+			limit = { wh_pb_leader_kislevite = yes }
+			ig:ig_industrialists ?= {
+				set_interest_group_name = ig_kislev_goldsmiths_guild
+			}
+		}
 	}
 
 	on_disable = {}

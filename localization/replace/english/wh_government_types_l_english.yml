@@ -42,6 +42,17 @@
  gov_social_monarchy_fascist_desc2:0 "while the government is dominated by a militant faction sworn to that creed."
  gov_social_monarchy_absolutist_desc2:0 "The monarch is understood as the supreme embodiment of the realm and the final arbiter between its estates."
 
+ # The Tzardom of Kislev (#12083). The five vanilla Tsar government types (gov_tsardom, gov_regency_tsardom and the three
+ # gov_social_monarchy_tsardom*) are restored for the tag KIS only (wh_country_is_tzardom) and spell the setting's way: Tzar and Tzarina
+ # (Realm of the Ice Queen, via the Warhammer Fantasy wiki). Only gov_tsardom hard-codes "Tsardom" in vanilla; the other four types and
+ # every description inherit the titles through $RULER_TITLE_..$ and $gov_social_monarchy$ references, so they need no key here.
+ # RULER_TITLE_TSESAREVICH and RULER_TITLE_TSAREVNA are INVENTED spellings: canon names no heir title, so the vanilla pair is respelled.
+ gov_tsardom:0 "Tzardom"
+ RULER_TITLE_TSAR:0 "Tzar"
+ RULER_TITLE_TSARINA:0 "Tzarina"
+ RULER_TITLE_TSESAREVICH:0 "Tzarevich"
+ RULER_TITLE_TSAREVNA:0 "Tzarevna"
+
  # Colonial administrations. gov_crown_colony is shadowed by gov_colonial_administration, so this text is not seen in play today.
  gov_crown_colony_desc:0 "This is a colony of a distant crown, ruled by colonial administrators with limited autonomy.\n\n$TRANSFER_OF_POWER_NAME_DESC$"
 

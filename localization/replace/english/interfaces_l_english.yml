@@ -2,3 +2,12 @@
  # [#3410] Vanilla 1.13 references this key from common/treaty_articles/30_transfer_subject.txt
  # but ships no English entry for it; supplied here so the tooltip does not show the raw key.
  TRANSFER_SUBJECT_OTHER_THAN_RECIPIENT:0 "Must have a [concept_subject] that can be transferred."
+
+ # #12088: the Stanitsa (building_cossack_host). Vanilla's text with "Cossack" changed to Stanitsa wording; sentence shape,
+ # data functions and $KEY$ references are vanilla's. A stanitsa is a settlement that raises at least one rota a year and its
+ # riders owe the Tzar (RotIQ pp.9, 23, 25, cited via the wiki, not read first-hand).
+ establish_cossack_host:0 "Establish Stanitsa"
+ establish_cossack_host_tooltip:0 "#HEADER Establish Stanitsa#!\n$TOOLTIP_DELIMITER$\nFound a [GetBuildingType('building_cossack_host').GetName] in one of our [Concept('concept_state','$concept_states|q$')], a frontier village whose riders owe the Tzar a rota each year, reserving [GetDefine('NEconomy','COSSACK_HOST_ARABLE_LAND_FRACTION')|%0v] of its [concept_arable_land] as allotment to its riders."
+ ESTABLISH_COSSACK_HOST_EFFECT:0 "A frontier village whose riders owe the Tzar a rota each year. Reserves [GetDefine('NEconomy','COSSACK_HOST_ARABLE_LAND_FRACTION')|%0v] of the [concept_state]'s [concept_arable_land] as allotment to its riders."
+ TOOLTIP_STATE_COSSACK_HOST:0 "#header [GetBuildingType('building_cossack_host').GetName]#!\n$TOOLTIP_DELIMITER$\nA [GetBuildingType('building_cossack_host').GetName] has been established in [State.GetName], reserving [State.GetNumArableLandReservedForCossackHost|v] of its [concept_arable_land] as allotment to its riders."
+ COSSACK_HOST_MAP_LIST_PANEL_STATUS_HEADER_TOOLTIP:0 "#header Status#!\n$TOOLTIP_DELIMITER$\n#concept The availability of establishing a Stanitsa in each [concept_state].\n\n@map_list_plus!: You can select this.\n@map_list_checkmark!: You have already established one here and you can deselect this.\n@map_list_cross!: You can NOT select this.#!"

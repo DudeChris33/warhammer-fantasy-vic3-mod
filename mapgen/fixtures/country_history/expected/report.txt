@@ -10,7 +10,7 @@ ERROR: profiles.json profile incomplete: ruling_igs must be 1-3 distinct groups 
 FAIL profiles.json: 7 error(s)
 warning: 00_test.json: FXC: tech not evaluable: no country definition
 warning: 00_test.json: FXC: government type not fully decidable (4 undecided and no entry passes: gov_kingdom, gov_absolute_kingdom, gov_tribal ...; no country definition (tier/type unknown))
-OK 00_test.json: 5 tag(s)
+OK 00_test.json: 6 tag(s)
 warning: 01_bad.json: FXH: tech not evaluable: no country definition
 warning: 01_bad.json: FXH: government type not fully decidable (4 undecided and no entry passes: gov_kingdom, gov_absolute_kingdom, gov_tribal ...; no country definition (tier/type unknown); unsupported trigger(s) any_scope_state)
 warning: 01_bad.json: FXI: tech not evaluable: no country definition

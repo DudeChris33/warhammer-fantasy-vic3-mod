@@ -8641,13 +8641,14 @@ def check_country_history() -> int:
             "FXC": None,                  # no definition: the tier trigger cannot be decided
             "FXE": "gov_protected",       # a protectorate in common/history/diplomacy
             "FXM": "gov_tribal", "FXN": "gov_scripted",
+            "FXW": "gov_fx_gated",        # tag gate (#12083): exists = c:FXW, c:FXW ?= this, and NOT exists = c:FXG (FXG owns nothing)
             "FXP": "gov_kingdom",         # a decentralized owner with native_conscription (#10182) is a plain tag otherwise
             "FXO": None}                  # no entry passes: an error
     if {t: picked.get(t) for t in want} != want:
         print(f"country_history: computed government types are {picked}, expected {want}", file=sys.stderr)
         return 1
     good_code, good_report = _country_history_run(["00_test.json"])
-    if good_code != 0 or "OK 00_test.json: 5 tag(s)" not in good_report:
+    if good_code != 0 or "OK 00_test.json: 6 tag(s)" not in good_report:
         print("country_history: the valid fixture region file was rejected:\n" + good_report, file=sys.stderr)
         return 1
     expected = COUNTRY_HISTORY_EXPECTED.read_text(encoding="utf-8")
@@ -8742,7 +8743,7 @@ def run_check() -> int:
           "trade fallback in place) self-check passed.")
     _selfcheck_pop_history()
     print("pop_history: pops/population emission (split state and its co-owner culture rule: fallback, add-row "
-          "base, UNO co-owner; skipped owner + culture, religion override, religion splits, "
+          "base, UNO co-owner; skipped owner + culture, religion override, religion splits (tag and state rules), "
           "exact-sum rounding, dropped small pop, UNO's fixed unclaimed pop, created pair without pops, "
           "hard errors) self-check passed.")
     _selfcheck_building_history()

@@ -22,3 +22,4 @@
 | FXR | `01_bad` | Sigma | start | `x` | — | native_conscription on a recognized owner |
 | FXS | `01_bad` | Tau | start | `x` | — | native_conscription out of range |
 | FXT | `01_bad` | Upsilon | start | `x` | — | native_conscription with no matching scripted effect |
+| FXW | `00_test` | Omega | start | `x` | — | government trigger is a tag gate (`exists = c:X`, `c:X ?= this`, #12083) |

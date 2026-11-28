@@ -36,8 +36,10 @@ Hard errors (exit 1):
 
 The government type is computed, never written: the first ``common/government_types`` entry, in
 file order, whose ``possible`` passes (the engine's rule), from the laws, the definition's tier and
-type, the ruling IGs, the subject type (``common/history/diplomacy`` pacts) and the owned-state
-count (``any_scope_state = { count <= N }``).
+type, the ruling IGs, the subject type (``common/history/diplomacy`` pacts), the owned-state
+count (``any_scope_state = { count <= N }``) and a tag gate: ``exists = c:X`` is true when X owns land at the
+start (unknown when the owners are not loaded) and ``c:X ?= ROOT`` (or ``this`` / ``root``) is true when the
+tag being evaluated is X (#12083). Scripted triggers are resolved through their definitions.
 
 Warnings never change the exit code: a government-type trigger that cannot be fully
 evaluated before the pick (ruler- or market-dependent), a tag with no country definition (its tech is not
@@ -282,8 +284,10 @@ def load_registry(path: Path) -> dict[str, tuple[str, str]]:
 class Ctx:
     def __init__(self, game: GameData, laws: set[str], tier, country_type, igs: set[str],
                  cultures: set[str] | None = None, subject: str | None = None,
-                 state_count: int | None = None):
+                 state_count: int | None = None, tag: str | None = None, owners: set | None = None):
         self.game = game
+        self.tag = tag                    # the tag being evaluated (the scope ROOT / this)
+        self.owners = owners              # tags that own land at the start (None = not loaded)
         self.subject = subject            # subject_type_<x> when the tag is a subject at the start
         self.state_count = state_count
         self.laws = laws
@@ -358,6 +362,10 @@ def _eval_one(key: str, value, ctx: Ctx):
         return None
     if key == "has_gov_regency":
         return not _yes(value)
+    if key == "exists" and isinstance(value, str) and value.startswith("c:"):
+        return None if ctx.owners is None else value[2:] in ctx.owners
+    if key.startswith("c:") and isinstance(value, str) and value in ("ROOT", "root", "this"):
+        return None if ctx.tag is None else ctx.tag == key[2:]
     if key.startswith("ig:") and isinstance(value, list):
         ruling = key[3:] in ctx.igs
         inner = [(k, v) for k, v in value if k != "is_in_government"]
@@ -419,11 +427,14 @@ def load_subjects(folder: Path) -> dict[str, str]:
 
 
 def compute_government(game: GameData, laws: set[str], defn: dict | None, igs: set[str],
-                       subject: str | None, state_count: int | None):
+                       subject: str | None, state_count: int | None,
+                       tag: str | None = None, owners: set | None = None):
     """The government type the engine picks: the first ``common/government_types`` entry, in file order,
-    whose ``possible`` passes. Returns ``(name | None, undecided names before it, unsupported triggers)``."""
+    whose ``possible`` passes. ``tag`` and ``owners`` feed the tag gates (``exists = c:X``, ``c:X ?= ROOT``).
+    Returns ``(name | None, undecided names before it, unsupported triggers)``."""
     ctx = Ctx(game, laws, defn["tier"] if defn else None, defn["country_type"] if defn else None, igs,
-              defn["cultures"] if defn else None, subject=subject, state_count=state_count)
+              defn["cultures"] if defn else None, subject=subject, state_count=state_count,
+              tag=tag, owners=owners)
     undecided: list[str] = []
     for name, possible in game.gov_possible.items():
         verdict = eval_items(possible, ctx)
@@ -674,7 +685,7 @@ def validate_region_file(path: Path, game: GameData, registry: dict, inp: Inputs
             defn = game.definitions.get(tag)
             gov, undecided, unsupported = compute_government(
                 game, set(eff["laws"].values()), defn, set(eff.get("ruling_igs", [])),
-                inp.subjects.get(tag), inp.counts.get(tag))
+                inp.subjects.get(tag), inp.counts.get(tag), tag=tag, owners=inp.owners)
             if gov is None and not undecided:
                 errors.append(f"{where}: no government type matches these laws")
             elif undecided:

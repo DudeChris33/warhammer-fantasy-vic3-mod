@@ -26,3 +26,18 @@ ig_trait_noble_privileges = {
 		building_group_bg_plantations_tax_mult = -0.1
 	}
 }
+
+# Clean port of vanilla common/interest_group_traits/00_landed_interest_traits.txt:48-55 (#12085).
+# No DLC gate on the definition, and none on vanilla's Russia or Romania branches that set it. Set only in the
+# Kislevite branch of common/interest_groups/00_landowners.txt, in the unhappy slot generic landowners give to
+# ig_trait_noble_privileges. Canon: the boyars "see little need for a central government" (RotIQ p.24,
+# cited via the wiki, not read first-hand). Its description is overridden in
+# localization/replace/english/wh_interest_group_traits_l_english.yml.
+ig_trait_bad_boyars = {
+	icon = "gfx/interface/icons/ig_trait_icons/noble_privileges.dds"
+	max_approval = unhappy
+
+	modifier = {
+		country_authority_mult = -0.1
+	}
+}

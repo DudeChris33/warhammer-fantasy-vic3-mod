@@ -1,1 +1,14 @@
 test_monarchy = { has_law = law_type:law_monarchy }
+test_tag_gate = {
+	OR = {
+		AND = {
+			exists = c:FXW
+			c:FXW ?= this
+		}
+		AND = {
+			exists = c:FXG
+			c:FXG ?= ROOT
+		}
+	}
+	NOT = { exists = c:FXG }
+}

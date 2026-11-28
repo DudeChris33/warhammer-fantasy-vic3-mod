@@ -1,9 +1,13 @@
 ﻿# SPECIAL AND UNIQUE TYPES
-# Partial port of vanilla 1.15 common/buildings/15_special.txt (#10331 E4). INERT stand-in: the engine names this building
-# (define COSSACK_HOST_BUILDING, gui/states_panel.gui), so it has to exist, but it can never be built: potential = { always = no }
-# and buildable = no, and nothing in this mod calls establish_cossack_host. Dropped vs vanilla: valid_pop_culture_traits
-# (heritage_east_slavic, tradition_cossacks), which name real-world discrimination traits this mod lacks.
-# Displayed as "Frontier Host" (localization/replace/english/buildings_l_english.yml).
+# Partial port of vanilla 1.15 common/buildings/15_special.txt (#10331 E4, switched on in #12088). The engine names this
+# building (define COSSACK_HOST_BUILDING, gui/states_panel.gui) and founds it itself: potential = { always = no } and
+# buildable = no are vanilla's, and nothing in this mod calls establish_cossack_host. The found button on the state panel
+# and the establish_cossack_host map interaction show only for a country with country_can_found_cossack_host_bool, which the
+# mod grants through law_free_stanitsas (common/laws/01_land_reform.txt). Re-keyed vs vanilla: valid_pop_culture_traits
+# (heritage_east_slavic, tradition_cossacks) becomes heritage_kislevite_human alone, so only Kislevite pops work in it;
+# tradition_cossacks is dropped because the mod ships no traditions, and the heritage covers both Kislevite cultures.
+# Everything else is as vanilla shipped it.
+# Displayed as "Stanitsa" (localization/replace/english/buildings_l_english.yml).
 
 building_cossack_host = {
 	building_group = bg_cossack_host
@@ -13,6 +17,10 @@ building_cossack_host = {
 	production_method_groups = {
 		pmg_base_building_cossack_host
 		pmg_special_building_cossack_host
+	}
+
+	valid_pop_culture_traits = {
+		heritage_kislevite_human # [#12088] vanilla: heritage_east_slavic tradition_cossacks
 	}
 
 	potential = {

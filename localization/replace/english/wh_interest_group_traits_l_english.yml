@@ -1,0 +1,10 @@
+﻿l_english:
+ # Kislev's two restored interest-group traits (#12085). Overrides of vanilla keys in localization/english/interest_groups/interest_group_traits_l_english.yml; the ids stay vanilla's.
+ # The traits are set only in the Kislevite branches of common/interest_groups/00_landowners.txt and 00_rural_folk.txt, so no other country shows these strings.
+
+ # Vanilla text with "Tsar" respelled "Tzar" (the mod's spelling, RULER_TITLE_TSAR); no other Russia-specific wording in it.
+ ig_trait_bad_boyars_desc:0 "So they want to say the country's Good Tzar is being misled by his bad boyars? Oh, we can show them what bad boyars are capable of."
+
+ # invented wording on a canon concept: self-governing stanitsas whose taxes run ataman, boyar, crown (RotIQ pp.23-24). Vanilla shows "Obshchina".
+ ig_trait_obshchina:0 "Self-Ruled Stanitsas"
+ ig_trait_obshchina_desc:0 "Life in our stanitsa isn't so bad. The village meets and settles who works which field and who owes what, and dividing up the work and the produce between us all is easy."

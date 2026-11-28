@@ -1,0 +1,5 @@
+﻿l_english:
+ # #12088: the Stanitsa's production method groups. Vanilla 1.15 production_methods_l_english.yml lines 1122-1126 ("Cossack Host",
+ # "Cossack Recruitment"); pm_cossack_host and pm_no_cossack_recruitment follow through their $KEY$ references.
+ pmg_base_building_cossack_host:0 "Stanitsa"
+ pmg_special_building_cossack_host:0 "Frontier Settlement"

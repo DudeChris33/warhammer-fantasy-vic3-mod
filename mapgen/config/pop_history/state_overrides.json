@@ -4,7 +4,7 @@
   "Default mix: the state's homelands (common/history/states add_homeland, from mapgen/config/state_homelands.json; none = owner's primary cultures only), the owner's primary cultures counting double.",
   "'tags': a tag-wide default mix (shares sum to exactly 100). 'states': mode 'add' = minorities (shares sum < 100) are carved out of the default; mode 'replace' = the full mix (sum exactly 100).",
   "religion only where it differs from the culture's default; pop_type only where deliberate ('slaves' only where the owner's slavery law allows it).",
-  "'religion_splits': per listed tag, 'share' percent of that culture's default-faith people (not of the state) follow 'religion'; the rest keep the culture default. Applied after the mix is rounded, so no other pop moves."
+  "'religion_splits': per listed tag or state (exactly one of 'tags' or 'states'; a state is {key, anchor}), 'share' percent of that culture's default-faith people (not of the state) follow 'religion'; the rest keep the culture default. Applied after the mix is rounded, so no other pop moves."
  ],
  "tags": {
   "BNR": {
@@ -1292,6 +1292,162 @@
    "share": 5,
    "source": "inferred: Wulfrik (C.L. Werner) ch. 2 names Olric as a Norscan god, in a Sarl-centred story; WFRP4 Sea of Claws p. 36 (the Sarls' Troll Country kin trade and keep Chaos worship euphemistic); WFRP2 Tome of Salvation p. 70 (Order of the Winter Throne monasteries in southern Norsca); share INVENTED",
    "why": "A southern trading tribe with only indirect Ulric ties; a token minority, a quarter of the Bjornlings' share."
+  },
+  {
+   "states": [
+    {
+     "key": "STATE_THE_DOBRYRION",
+     "anchor": [
+      4442,
+      734
+     ]
+    },
+    {
+     "key": "STATE_WESTERN_OBLAST",
+     "anchor": [
+      4330,
+      716
+     ]
+    }
+   ],
+   "culture": "gospodar",
+   "religion": "cult_of_ulric",
+   "share": 12,
+   "source": "canon: WFRP2 Realm of the Ice Queen pp. 35-41 (followers of Ulric and Taal are strongest in the south and west of Kislev; Kislev city holds a Temple of Ulric; via the wiki); share INVENTED",
+   "why": "Kislev city holds the Temple of Ulric, and the Western Oblast borders Ostland, whose people default to Ulric."
+  },
+  {
+   "states": [
+    {
+     "key": "STATE_ERENGRAD",
+     "anchor": [
+      4332,
+      646
+     ]
+    }
+   ],
+   "culture": "gospodar",
+   "religion": "cult_of_ulric",
+   "share": 8,
+   "source": "canon: WFRP2 Realm of the Ice Queen pp. 35-41 (followers of Ulric and Taal are strongest in the south and west of Kislev; Kislev city holds a Temple of Ulric; via the wiki); share INVENTED",
+   "why": "Erengrad is the western port trading with the Empire, so Ulric's followers are a lesser but real minority."
+  },
+  {
+   "states": [
+    {
+     "key": "STATE_IRINASGRAD",
+     "anchor": [
+      4381,
+      769
+     ]
+    },
+    {
+     "key": "STATE_SOUTHERN_OBLAST",
+     "anchor": [
+      4446,
+      786
+     ]
+    }
+   ],
+   "culture": "gospodar",
+   "religion": "cult_of_ulric",
+   "share": 6,
+   "source": "canon: WFRP2 Realm of the Ice Queen pp. 35-41 (followers of Ulric and Taal are strongest in the south and west of Kislev; Kislev city holds a Temple of Ulric; via the wiki); share INVENTED",
+   "why": "The Upper Talabec and the southern border are Ulric's southern fringe, but Taal's followers outnumber his there."
+  },
+  {
+   "states": [
+    {
+     "key": "STATE_MAZHOROD",
+     "anchor": [
+      4397,
+      687
+     ]
+    }
+   ],
+   "culture": "gospodar",
+   "religion": "cult_of_ulric",
+   "share": 4,
+   "source": "canon: WFRP2 Realm of the Ice Queen pp. 35-41 (followers of Ulric and Taal are strongest in the south and west of Kislev; Kislev city holds a Temple of Ulric; via the wiki); share INVENTED",
+   "why": "Mazhorod lies west of the capital on the edge of the zone, so Ulric's share is small."
+  },
+  {
+   "states": [
+    {
+     "key": "STATE_THE_DOBRYRION",
+     "anchor": [
+      4442,
+      734
+     ]
+    },
+    {
+     "key": "STATE_WESTERN_OBLAST",
+     "anchor": [
+      4330,
+      716
+     ]
+    }
+   ],
+   "culture": "gospodar",
+   "religion": "old_faith",
+   "share": 4,
+   "source": "canon: WFRP2 Realm of the Ice Queen pp. 35-41 (followers of Ulric and Taal are strongest in the south and west of Kislev; Kislev city holds a Temple of Ulric; via the wiki); share INVENTED",
+   "why": "Taal's followers are a small minority beside Ulric's in the capital and the west."
+  },
+  {
+   "states": [
+    {
+     "key": "STATE_ERENGRAD",
+     "anchor": [
+      4332,
+      646
+     ]
+    }
+   ],
+   "culture": "gospodar",
+   "religion": "old_faith",
+   "share": 3,
+   "source": "canon: WFRP2 Realm of the Ice Queen pp. 35-41 (followers of Ulric and Taal are strongest in the south and west of Kislev; Kislev city holds a Temple of Ulric; via the wiki); share INVENTED",
+   "why": "Erengrad's Empire trade brings a few worshippers of Taal beside those of Ulric."
+  },
+  {
+   "states": [
+    {
+     "key": "STATE_IRINASGRAD",
+     "anchor": [
+      4381,
+      769
+     ]
+    },
+    {
+     "key": "STATE_SOUTHERN_OBLAST",
+     "anchor": [
+      4446,
+      786
+     ]
+    }
+   ],
+   "culture": "gospodar",
+   "religion": "old_faith",
+   "share": 8,
+   "source": "canon: WFRP2 Realm of the Ice Queen pp. 35-41 (followers of Ulric and Taal are strongest in the south and west of Kislev; Kislev city holds a Temple of Ulric; via the wiki); share INVENTED",
+   "why": "Irinasgrad on the Upper Talabec and the Southern Oblast both border Taalite Talabecland, so Taal outnumbers Ulric there."
+  },
+  {
+   "states": [
+    {
+     "key": "STATE_MAZHOROD",
+     "anchor": [
+      4397,
+      687
+     ]
+    }
+   ],
+   "culture": "gospodar",
+   "religion": "old_faith",
+   "share": 2,
+   "source": "canon: WFRP2 Realm of the Ice Queen pp. 35-41 (followers of Ulric and Taal are strongest in the south and west of Kislev; Kislev city holds a Temple of Ulric; via the wiki); share INVENTED",
+   "why": "Mazhorod is on the edge of the zone, so Taal's share is the smallest."
   }
  ]
 }

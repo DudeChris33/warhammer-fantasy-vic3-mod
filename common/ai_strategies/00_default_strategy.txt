@@ -5780,7 +5780,7 @@ ai_strategy_default = {
 				limit = {
 					NOT = { has_law_or_variant = law_type:law_council_republic }
 					any_primary_culture = {
-						always = no # [#10327] was: has_discrimination_trait = heritage_east_slavic
+						has_discrimination_trait = heritage_kislevite_human # [#12088] was: always = no # [#10327] was: has_discrimination_trait = heritage_east_slavic
 					}
 				}
 				multiply = 0.5

@@ -1,4 +1,4 @@
-﻿# Partial port of vanilla 1.15 common/production_methods/15_special.txt (#10331 E4): the inert Frontier Host's production methods.
+﻿# Partial port of vanilla 1.15 common/production_methods/15_special.txt (#10331 E4, switched on in #12088): the Stanitsa's production methods, as vanilla shipped them except pm_cossack_recruitment's unlocking_laws, which gains law_free_stanitsas.
 
 pm_cossack_host = {
 	texture = "gfx/interface/icons/production_method_icons/subsistence_farming.dds"
@@ -25,7 +25,12 @@ pm_cossack_host = {
 pm_cossack_recruitment = {
 	texture = "gfx/interface/icons/production_method_icons/cavalry.dds"
 
-	# [#10331] vanilla: unlocking_laws = { law_internal_colonization } (a real-world 1.15 law this mod does not have); the building is inert anyway.
+	# Partial port with one mod addition [#12088]: vanilla unlocks this with law_internal_colonization alone;
+	# law_free_stanitsas is added (any-of) so a Kislevite country that holds it can pick this method.
+	unlocking_laws = {
+		law_internal_colonization
+		law_free_stanitsas # [#12088] mod addition
+	}
 
 	state_modifiers = {
 		unscaled = {

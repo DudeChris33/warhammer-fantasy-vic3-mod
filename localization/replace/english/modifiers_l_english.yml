@@ -1,0 +1,6 @@
+﻿l_english:
+ # #12088: the modifier that shows the Stanitsa found button (granted by law_free_stanitsas). Vanilla 1.15 modifiers_l_english.yml
+ # lines 2513-2514 with "Cossack Hosts" changed to Stanitsas; the description is the frontier village that owes the Tzar a rota
+ # of riders each year (RotIQ pp.9, 23, 25, cited via the wiki, not read first-hand).
+ country_can_found_cossack_host_bool:0 "Can Establish Stanitsas"
+ country_can_found_cossack_host_bool_desc:0 "Allows the establishment of a [GetBuildingType('building_cossack_host').GetName] in $concept_states$: a frontier village whose riders owe the Tzar a rota each year"

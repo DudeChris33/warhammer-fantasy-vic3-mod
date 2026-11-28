@@ -50,6 +50,14 @@
 			}
 			ig:ig_petty_bourgeoisie ?= { add_ideology = ideology_mercantile }
 		}
+
+		# [#12085] Kislev's own name (localization/english/wh_interest_groups_l_english.yml). Country scope, after the trait block and the mercantile swap.
+		if = {
+			limit = { wh_pb_leader_kislevite = yes }
+			ig:ig_petty_bourgeoisie ?= {
+				set_interest_group_name = ig_kislev_carriers_guild
+			}
+		}
 	}
 
 	on_disable = {}

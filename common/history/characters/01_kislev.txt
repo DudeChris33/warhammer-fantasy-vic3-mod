@@ -1,10 +1,25 @@
 ﻿CHARACTERS = {
-	c:KSV ?= {
+	c:KIS ?= {
 		create_character = { # Boris Bokha
-			template = KSV_boris_bokha_template
+			template = KIS_boris_bokha_template
 		}
 		create_character = { # Katarin Bokha
-			template = KSV_katarin_bokha_template
+			template = KIS_katarin_bokha_template
+		}
+		create_character = { # Ivan Petrovich Straghov
+			template = KIS_ivan_straghov_template
+		}
+		create_character = { # Pitr Sergeyev
+			template = KIS_pitr_sergeyev_template
+		}
+		create_character = { # Tordimir Lubovasyn
+			template = KIS_tordimir_lubovasyn_template
+		}
+		create_character = { # Alexei Kovovich
+			template = KIS_alexei_kovovich_template
+		}
+		create_character = { # Bianca Ostovich
+			template = KIS_bianca_ostovich_template
 		}
 	}
 }

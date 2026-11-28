@@ -57,14 +57,14 @@ cult_of_myrmidia_standard_of_living_modifier_negative = {
 	state_cult_of_myrmidia_standard_of_living_add = 1
 }
 
-cult_of_ursun_standard_of_living_modifier_positive = {
+kislevite_pantheon_standard_of_living_modifier_positive = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	state_cult_of_ursun_standard_of_living_add = 1
+	state_kislevite_pantheon_standard_of_living_add = 1
 }
 
-cult_of_ursun_standard_of_living_modifier_negative = {
+kislevite_pantheon_standard_of_living_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	state_cult_of_ursun_standard_of_living_add = 1
+	state_kislevite_pantheon_standard_of_living_add = 1
 }
 
 cult_of_morr_standard_of_living_modifier_positive = {

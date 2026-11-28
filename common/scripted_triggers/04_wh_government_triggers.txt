@@ -14,3 +14,13 @@ wh_country_has_ducal_titles = {
 		country_has_primary_culture = cu:talabeclander
 	}
 }
+
+# The tag gate for the Tzardom government types and the Tzar's titles (#12083): vanilla's Russia branch
+# (`exists = c:RUS` and `c:RUS ?= ROOT`) re-keyed to Kislev's tag. Used by gov_tsardom, gov_regency_tsardom and the
+# three gov_social_monarchy_tsardom* types in common/government_types. Canon has no Tzar outside Kislev itself: a
+# released Praag had Z'ras and then a crown Duke, never a Tzar (Realm of the Ice Queen pp. 69-76, as the wiki cites
+# it), so Praag and Erengrad read as the generic types. To widen the title to another tag, add it here.
+wh_country_is_tzardom = {
+	exists = c:KIS
+	c:KIS ?= this
+}
