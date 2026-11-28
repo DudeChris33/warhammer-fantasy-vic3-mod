@@ -806,6 +806,8 @@ class Projection:
     warps: dict                  # zone -> ZoneWarp, the method the rule picked
     priority: tuple              # ownership order on seams
     snap: dict                   # the snap rule the zones were built with
+    land: np.ndarray | None = None    # bool (2880, 3703): the IE land the zones were snapped on
+    net_ie: np.ndarray | None = None  # bool (2880, 3703): the border network, 1 px, in master px
 
 
 def load_projection(include_pending: bool = False, pairs_path: Path = PAIRS_PATH,
@@ -818,4 +820,5 @@ def load_projection(include_pending: bool = False, pairs_path: Path = PAIRS_PATH
     missing = [z for z in MAPPED_ZONES if z not in a.warps]
     if missing:
         raise ValueError(f"zones {missing} cannot be fitted (fewer than 4 non-collinear pairs)")
-    return Projection(a.zones, dict(a.warps), tuple(cfg["ownership"]["priority"]), dict(cfg["snap"]))
+    return Projection(a.zones, dict(a.warps), tuple(cfg["ownership"]["priority"]), dict(cfg["snap"]),
+                      a.land, a.net_ie)
