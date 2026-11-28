@@ -22,4 +22,15 @@
 			template = KIS_bianca_ostovich_template
 		}
 	}
+	# [#12084] INTERIM until #12081 unifies Kislev: KIS owns nothing at start yet, so the block above creates no one.
+	# KSV still holds Kislev city, so Boris and Katarin are created there, as before #12084. Only one of the two
+	# blocks can fire (a tag that owns no land does not exist at start). #12081's step 2 removes this block.
+	c:KSV ?= {
+		create_character = { # Boris Bokha
+			template = KIS_boris_bokha_template
+		}
+		create_character = { # Katarin Bokha
+			template = KIS_katarin_bokha_template
+		}
+	}
 }
