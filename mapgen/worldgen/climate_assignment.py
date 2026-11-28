@@ -100,13 +100,143 @@ class _Selector:
                 yield sy, sx, m[sy, sx]
 
 
+@dataclass(frozen=True)
+class Soften:
+    """The polygon-edge softening (:func:`_soften`): ``amplitude_px`` is the standard deviation of the seeded
+    displacement (0 = off), ``sigma_px`` the Gaussian smoothness of the displacement field, ``min_fragment_px``
+    the smallest piece of one assignment the warp may leave inside another; ``seed`` seeds the two fields
+    (``numpy.random.default_rng([seed, 11869, 1 | 2])``: deterministic, no clock or OS state)."""
+    amplitude_px: float
+    sigma_px: float
+    min_fragment_px: int
+    seed: int
+    close_gaps_px: float = 0.0     # unclaimed gaps between polygons narrower than this are closed (0 = off)
+
+
+#: The displacement field is built on a grid this many canvas px per cell and sampled bilinearly.
+FIELD_STEP = 8
+
+
+def displacement(shape: tuple[int, int], soften: Soften) -> tuple[np.ndarray, np.ndarray]:
+    """``(dy, dx)`` on the coarse grid (canvas / :data:`FIELD_STEP`), each a seeded Gaussian-smoothed normal
+    field rescaled to standard deviation ``amplitude_px`` (canvas px)."""
+    h, w = shape
+    gh, gw = h // FIELD_STEP + 2, w // FIELD_STEP + 2
+    out = []
+    for k in (1, 2):
+        rng = np.random.default_rng([int(soften.seed), 11869, k])
+        f = ndi.gaussian_filter(rng.standard_normal((gh, gw)), soften.sigma_px / FIELD_STEP, mode="nearest")
+        out.append(f / f.std() * soften.amplitude_px)
+    return out[0], out[1]
+
+
+def _soften(rows, sel: "_Selector", regions_of, zone, row_id, land, zone_ids, rule_zone, soften: Soften) -> None:
+    """Domain-warp the polygon rows' edges in place (#11869, Chris 2026-11-28: soften the hand-placed edges).
+
+    Only **free** land moves: land no ``states`` or ``ulthuan`` row selects. Every cell such a row selects keeps
+    its unwarped result, so drawn-state borders stay exactly on the borders and no ``states`` / ``ulthuan`` row
+    gains or loses a pixel. On free land the polygon rows (painted in precedence order, over sea too, so a warp
+    never samples a hole at a coast) are looked up at ``(y + dy, x + dx)``; a cell whose warped lookup hits no
+    polygon falls to the Total War tier or physics, as unwarped. Then every connected piece (4-connected) of one
+    assignment on free land smaller than ``min_fragment_px`` that touches free land of another assignment is
+    given to the assignment it borders most, so the warp leaves no speckle; a small island wholly of one
+    assignment is left alone."""
+    h, w = land.shape
+    frozen = np.zeros((h, w), bool)
+    for i, row in enumerate(rows):
+        if row.selector != "polygon":
+            for sy, sx, m in sel.boxes_of(row, regions_of[i]):
+                frozen[sy, sx] |= m
+    poly_idx = [i for i in sorted(range(len(rows)), key=lambda i: (rows[i].rank, i)) if rows[i].selector == "polygon"]
+    full = np.full((h, w), NO_ROW, np.int16)
+    x0, y0, x1, y1 = w, h, 0, 0
+    for i in poly_idx:
+        sy, sx, m = _polygon_mask(rows[i].polygon, (h, w))
+        full[sy, sx][m] = i
+        y0, y1, x0, x1 = min(y0, sy.start), max(y1, sy.stop), min(x0, sx.start), max(x1, sx.stop)
+    pad = int(np.ceil(4 * soften.amplitude_px)) + 2
+    y0, y1, x0, x1 = max(0, y0 - pad), min(h, y1 + pad), max(0, x0 - pad), min(w, x1 + pad)
+    box = (slice(y0, y1), slice(x0, x1))
+    if soften.close_gaps_px > 0:
+        _close_gaps(full[box], soften.close_gaps_px / 2.0)
+    free = land[box] & ~frozen[box]
+    ys, xs = np.nonzero(free)
+    if not ys.size:
+        return
+    fdy, fdx = displacement((h, w), soften)
+    coords = [(ys + y0) / FIELD_STEP, (xs + x0) / FIELD_STEP]
+    sy_ = np.clip(np.rint(ys + y0 + ndi.map_coordinates(fdy, coords, order=1, mode="nearest")), 0, h - 1).astype(np.intp)
+    sx_ = np.clip(np.rint(xs + x0 + ndi.map_coordinates(fdx, coords, order=1, mode="nearest")), 0, w - 1).astype(np.intp)
+    lab = np.full(free.shape, -2, np.int32)              # -2 = not free (frozen, sea, outside)
+    lab[ys, xs] = full[sy_, sx_]
+    _merge_fragments(lab, int(soften.min_fragment_px))
+    zl = np.full(len(rows) + 1, NONE, np.uint8)            # index -1 (no polygon) -> NONE
+    for i, row in enumerate(rows):
+        zl[i] = zone_ids[rule_zone if row.zone is None else row.zone]
+    rid = row_id[box]
+    zn = zone[box]
+    rid[free] = lab[free]
+    zn[free] = zl[lab[free]]
+
+
+def _close_gaps(full: np.ndarray, r: float) -> None:
+    """In place: unclaimed cells (``NO_ROW``) of the polygon raster that a disc of radius ``r`` cannot fit into
+    (the unclaimed area minus its opening, i.e. slivers narrower than ``2 r`` between or inside polygons) take the
+    nearest polygon's id, so two hand-placed polygons that nearly meet leave no thin strip of a lower tier."""
+    none = full == NO_ROW
+    if not none.any() or none.all():
+        return
+    core = ndi.distance_transform_edt(none) > r
+    opened = ndi.distance_transform_edt(~core) <= r if core.any() else np.zeros(none.shape, bool)
+    gap = none & ~opened
+    if gap.any():
+        _d, (iy, ix) = ndi.distance_transform_edt(none, return_indices=True)
+        full[gap] = full[iy[gap], ix[gap]]
+
+
+def _merge_fragments(lab: np.ndarray, min_px: int) -> None:
+    """In place: every 4-connected piece of one label (>= -1) smaller than ``min_px`` that borders another label
+    (>= -1) takes the label it borders most (ties: the lowest label); repeated until none is left, at most 8
+    passes. ``-2`` cells (not free) are never changed and never counted."""
+    if min_px <= 1:
+        return
+    for _ in range(8):
+        changed = False
+        for v in np.unique(lab[lab >= -1]):
+            comp, n = ndi.label(lab == v)
+            if not n:
+                continue
+            sizes = np.bincount(comp.ravel())
+            small = np.nonzero(sizes[1:] < min_px)[0] + 1
+            if not small.size:
+                continue
+            objs = ndi.find_objects(comp)
+            for c in small:
+                sy, sx = objs[c - 1]
+                sy = slice(max(0, sy.start - 1), min(lab.shape[0], sy.stop + 1))
+                sx = slice(max(0, sx.start - 1), min(lab.shape[1], sx.stop + 1))
+                piece = comp[sy, sx] == c
+                ring = ndi.binary_dilation(piece) & ~piece
+                nb = lab[sy, sx][ring]
+                nb = nb[(nb >= -1) & (nb != v)]
+                if not nb.size:
+                    continue
+                vals, cnt = np.unique(nb, return_counts=True)
+                lab[sy, sx][piece] = vals[int(np.argmax(cnt))]
+                changed = True
+        if not changed:
+            return
+
+
 def rasterize(rows, region: np.ndarray, land: np.ndarray, ulthuan: dict, zone_ids: dict,
-              rule_zone: str) -> tuple[np.ndarray, np.ndarray, list[RowStats]]:
+              rule_zone: str, soften: Soften | None = None) -> tuple[np.ndarray, np.ndarray, list[RowStats]]:
     """``(zone uint8, row_id int16, stats)`` on the canvas for the table's ``rows``.
 
     ``region`` is the int32 land-region label per pixel (0 = none), ``land`` the canvas land mask,
     ``ulthuan`` maps ``"rule"`` / ``"nagarythe"`` / ``"mountains"`` to canvas bool masks, ``zone_ids``
-    maps a zone code to its class id and ``rule_zone`` is the zone of the ``ulthuan: "rule"`` row."""
+    maps a zone code to its class id and ``rule_zone`` is the zone of the ``ulthuan: "rule"`` row.
+    ``soften`` (None = off) domain-warps the polygon rows' edges on land no other row selects (:func:`_soften`);
+    ``selected_px`` stays the unwarped selection, ``won_px`` is counted after the warp."""
     sel = _Selector(region, land, ulthuan)
     regions_of: list[list[int]] = []
     claimed: dict[tuple[int, int], str] = {}
@@ -139,6 +269,8 @@ def rasterize(rows, region: np.ndarray, land: np.ndarray, ulthuan: dict, zone_id
         if n == 0:
             raise ValueError(f"climate row {row.name!r} selects no land")
         selected[i] = n
+    if soften is not None and soften.amplitude_px > 0 and any(r.selector == "polygon" for r in rows):
+        _soften(rows, sel, regions_of, zone, row_id, land, zone_ids, rule_zone, soften)
     won = np.bincount(row_id[row_id >= 0].astype(np.int64), minlength=len(rows))
     stats = []
     for i, row in enumerate(rows):

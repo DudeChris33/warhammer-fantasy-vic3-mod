@@ -117,6 +117,13 @@
    ]
   }
  },
+ "soften": {
+  "amplitude_px": 25,
+  "sigma_px": 40,
+  "min_fragment_px": 1200,
+  "close_gaps_px": 24,
+  "note": "Chris 2026-11-28: the zones stand, soften the hand-placed polygon edges. A domain warp of the polygon rows only, on land no states or ulthuan row selects (drawn-state borders and Ulthuan stay exact): a seeded smooth displacement of 25 px standard deviation (most edges move 0-50 px, the organic 20-60 px wander asked for) whose field is smoothed over 40 px (an edge bends every 100-250 px, so it reads as a coast, not noise); a piece of one assignment under 1,200 px (about 35 x 35 px) the warp leaves inside another is merged into its surroundings; unclaimed slivers narrower than 24 px between hand-placed polygons (placement gaps that showed as thin lines of the class table) are closed to the nearest polygon first. amplitude_px 0 restores the hard edges."
+ },
  "rows": [
   {
    "name": "ph_north_chaos_wastes",
@@ -5166,6 +5173,46 @@
     }
    ],
    "note": "LOW CONFIDENCE. The Gates of Calith are the southernmost point of Khuresh (Gates of Calith.wiki), a tropical jungle land modelled on Southeast Asia; two peninsulas either side of a narrow strait is Singapore/Johor. But on this map they sit at -31 to -35 and canon also calls Khuresh partly wasteland. Drop the row if a latitude rule is preferred."
+  },
+  {
+   "name": "g7_naggaroth_far_south",
+   "zone": "Df",
+   "sources": [
+    "canon: Naggaroth: 'the [[Dark Elves]] maintain huge plantations to feed their cities' | sources/wiki/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'Further south, the thin soil is more fertile, allowing sparse pine forests to grow.' | sources/wiki/pages/Naggaroth.wiki",
+    "parallel: Winnipeg, Canada, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Winnipeg"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_762",
+     "anchor": [
+      1610,
+      1225
+     ]
+    },
+    {
+     "state": "STATE_LAND_752",
+     "anchor": [
+      1485,
+      1278
+     ]
+    },
+    {
+     "state": "STATE_LAND_687",
+     "anchor": [
+      1446,
+      1423
+     ]
+    },
+    {
+     "state": "STATE_LAND_753",
+     "anchor": [
+      1314,
+      1396
+     ]
+    }
+   ],
+   "note": "Southern Naggaroth below the Titan Peaks to the Blackspine's south end (Claude 2026-11-28, on the reprojected globe: the 'New World' label sits on Land 762, 752 is the Blackspine, 687 its south-west foot, 753 the western peninsula, all north of the Grey Guardians). Canon: further south in Naggaroth the thin soil is fertile enough for sparse pine forests and plantations; the Winnipeg parallel picks Df as for the Naggaroth south polygon, though these states sit at 29-39N, south of its 40-50N: a stretched parallel, flagged for Chris. Blackspine Mountains.wiki gives no climate."
   },
   {
    "name": "g6_nagarythe",

@@ -5262,6 +5262,7 @@ def _selfcheck_climate() -> None:
     # --- the climate assignment table (board #11869): loader, precedence, class bands, composition ----
     from worldgen import schema as _schema
     from worldgen import climate_assignment as _ca
+    from scipy import ndimage as ndi_
     codes_ = [c[0] for c in climate.CLASSES]
     bnames = ["unknown", "temperate", "desert"]
     good_tww3 = {"source": "tww3: test map", "classes": {
@@ -5349,6 +5350,72 @@ def _selfcheck_climate() -> None:
     assert _ca.polygon_over_states(rows_, rid, region, land, masks) == {"par_poly": 30 * 15}
     z2, r2, _ = _ca.rasterize(rows_, region, land, masks, climate.IDX, "Cfb")
     assert np.array_equal(z2, zone) and np.array_equal(r2, rid), "rasterize is deterministic"
+
+    # the polygon-edge softening (Chris 2026-11-28): a seeded warp of polygon rows on land no states/ulthuan row selects
+    H2, W2 = 240, 480
+    reg2 = np.zeros((H2, W2), np.int32)
+    reg2[20:220, 20:120] = 1                         # a drawn state (selected by a states row)
+    reg2[20:220, 300:460] = 2                        # another region no states row selects
+    land2 = np.ones((H2, W2), bool)
+    land2[:, 200:206] = False                        # a strait the polygons reach across
+    land2[100:104, 150:154] = False                  # a small lake inside polygon land
+    no_mask = {"rule": np.zeros((H2, W2), bool), "nagarythe": np.zeros((H2, W2), bool), "mountains": np.zeros((H2, W2), bool)}
+    no_mask["rule"][230:236, 400:470] = True         # rule land (frozen like a states row)
+    rows2 = _table([
+        {"name": "pa", "zone": "Cfa", "sources": [par_src], "polygon": [[0, 0], [260, 0], [260, 239], [0, 239]]},
+        {"name": "pb", "zone": "BWh", "sources": [canon_src], "polygon": [[230, 60], [479, 60], [479, 180], [230, 180]]},
+        {"name": "st", "zone": "Dc", "sources": [par_src], "states": st((60, 100))},
+        rule_row]).rows
+    hard_z, hard_r, _ = _ca.rasterize(rows2, reg2, land2, no_mask, climate.IDX, "Cfb")
+    sf = _ca.Soften(6.0, 10.0, 40, 7)
+    soft_z, soft_r, st2 = _ca.rasterize(rows2, reg2, land2, no_mask, climate.IDX, "Cfb", sf)
+    again_z, again_r, _ = _ca.rasterize(rows2, reg2, land2, no_mask, climate.IDX, "Cfb", sf)
+    assert np.array_equal(soft_z, again_z) and np.array_equal(soft_r, again_r), "the softening is deterministic"
+    other = _ca.rasterize(rows2, reg2, land2, no_mask, climate.IDX, "Cfb", _ca.Soften(6.0, 10.0, 40, 8))[1]
+    assert not np.array_equal(other, soft_r), "the softening's field follows its seed"
+    frozen2 = ((reg2 == 1) | no_mask["rule"]) & land2
+    assert np.array_equal(soft_r[frozen2], hard_r[frozen2]) and np.array_equal(soft_z[frozen2], hard_z[frozen2]), \
+        "the softening changed a pixel a states or ulthuan row selects"
+    free2 = land2 & ~frozen2
+    moved = free2 & (soft_r != hard_r)
+    assert moved.sum() > 100, f"the softening moved only {int(moved.sum())} px: the test proves nothing"
+    assert (soft_z[~land2] == 255).all(), "the softening put a zone on water"
+    dyf, dxf = _ca.displacement((H2, W2), sf)
+    assert abs(float(dyf.std()) - 6.0) < 1e-6 and abs(float(dxf.std()) - 6.0) < 1e-6, "displacement sd != amplitude"
+    lab2 = np.where(free2, soft_r.astype(np.int32), -2)
+    for v in np.unique(lab2[lab2 >= -1]):
+        comp, n = ndi_.label(lab2 == v)
+        for c in range(1, n + 1):
+            piece = comp == c
+            if piece.sum() < sf.min_fragment_px:
+                ring = ndi_.binary_dilation(piece) & ~piece
+                assert not ((lab2[ring] >= -1) & (lab2[ring] != v)).any(), \
+                    f"a {int(piece.sum())} px fragment of row {v} survives inside another assignment"
+    s2 = {x.name: x for x in st2}
+    assert s2["st"].won_px == int((hard_r == 2).sum()) and s2["pa"].selected_px > 0
+    assert _ca.polygon_over_states(rows2, soft_r, reg2, land2, no_mask) == \
+        _ca.polygon_over_states(rows2, hard_r, reg2, land2, no_mask), "polygon_over_states changed under the softening"
+    # gap closing: a 6 px unclaimed strip between two polygons is closed, a 40 px one is not
+    gp = np.full((60, 200), _ca.NO_ROW, np.int16)
+    gp[:, :50] = 0
+    gp[:, 56:100] = 1                                # a 6 px gap at x 50-55
+    gp[:, 140:] = 2                                  # a 40 px gap at x 100-139
+    _ca._close_gaps(gp, 10.0)
+    assert (gp[:, 50:56] >= 0).all() and set(np.unique(gp[:, 50:56])) <= {0, 1}, "a thin gap between polygons stays open"
+    assert (gp[20:40, 110:130] == _ca.NO_ROW).all(), "a wide unclaimed strip was closed"
+    zero = _ca.rasterize(rows2, reg2, land2, no_mask, climate.IDX, "Cfb", _ca.Soften(0.0, 10.0, 40, 7))[1]
+    assert np.array_equal(zero, hard_r), "amplitude 0 is not the hard-edged layer"
+    t_soft = _table([a_row, rule_row], raw={"_comment": "t", "tww3": good_tww3, "rows": [a_row, rule_row],
+                                            "soften": {"amplitude_px": 5, "sigma_px": 9, "min_fragment_px": 10, "note": "why"}})
+    assert t_soft.soften["amplitude_px"] == 5.0
+    for label, sfx in (("a missing note", {"amplitude_px": 5, "sigma_px": 9, "min_fragment_px": 10}),
+                       ("a negative amplitude", {"amplitude_px": -1, "sigma_px": 9, "min_fragment_px": 10, "note": "n"}),
+                       ("an unknown key", {"amplitude_px": 5, "sigma_px": 9, "min_fragment_px": 10, "note": "n", "x": 1})):
+        try:
+            _table([a_row, rule_row], raw={"_comment": "t", "tww3": good_tww3, "rows": [a_row, rule_row], "soften": sfx})
+        except _schema.SchemaError:
+            continue
+        raise AssertionError(f"climate assignment loader accepted a soften block with {label}")
     for label, rows in (
             ("an anchor off land", [{**a_row, "states": st((40, 2))}, rule_row]),
             ("an anchor on land with no region", [{**a_row, "states": st((1, 1))}, rule_row]),
@@ -9199,7 +9266,8 @@ def run_check() -> int:
     print("climate: stroke reader (red/cyan, land and sea fill ignored) + core on a synthetic canvas "
           "(uint8 grid in range, polar land is tundra/ice, array-equal across runs) + assignment table (#11869: loader refusals, "
           "canon over parallel, later over earlier, same-rank region and off-land anchor refused, class latitude bands, "
-          "row > class > physics, kind shares sum to 1) + per-state shares "
+          "row > class > physics, kind shares sum to 1, polygon-edge softening: seeded and deterministic, no states/ulthuan "
+          "pixel moved, no fragment under the minimum, amplitude 0 = hard edges) + per-state shares "
           "(sum to 1, ties to lowest id, empty -> none) + class-map loader and clim_* columns "
           "(clean skip, unknown class refused, highland never flagged) self-check passed.")
     _selfcheck_cr_partition()

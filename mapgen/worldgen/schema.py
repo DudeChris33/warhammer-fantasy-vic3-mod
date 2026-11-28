@@ -1208,7 +1208,8 @@ CLIMATE_ASSIGNMENT_TAGS = ("canon:", "parallel:")
 CLIMATE_ULTHUAN_SELECTORS = ("rule", "nagarythe", "mountains")
 _CLIMATE_ROW_KEYS = frozenset({"name", "zone", "sources", "states", "polygon", "ulthuan", "note"})
 _CLIMATE_SELECTORS = ("states", "polygon", "ulthuan")
-_CLIMATE_TOP_KEYS = frozenset({"_comment", "tww3", "rows"})
+_CLIMATE_TOP_KEYS = frozenset({"_comment", "tww3", "rows", "soften"})
+_CLIMATE_SOFTEN_KEYS = frozenset({"amplitude_px", "sigma_px", "min_fragment_px", "close_gaps_px", "note"})
 _CLIMATE_TWW3_KEYS = frozenset({"source", "classes", "note"})
 _CITED_AT = re.compile(r"(sources/wiki/\S.*\.wiki|https?://\S+)$")
 
@@ -1338,6 +1339,7 @@ class ClimateAssignment:
     rows: tuple[ClimateRow, ...]
     tww3_source: str
     tww3_classes: dict  # class name -> tuple[ClimateBand, ...]
+    soften: dict | None = None  # {"amplitude_px", "sigma_px", "min_fragment_px", "note"}; None = hard polygon edges
 
 
 def load_climate_assignment(path: Path, canvas: tuple[int, int] | None,
@@ -1409,7 +1411,29 @@ def load_climate_assignment(path: Path, canvas: tuple[int, int] | None,
                 last = mx
             bands.append(ClimateBand(mx, zone))
         classes[cname] = tuple(bands)
-    return ClimateAssignment(rows=rows, tww3_source=source, tww3_classes=classes)
+    soften = None
+    if "soften" in data:
+        sctx = f"{ctx}.soften"
+        sf = data["soften"]
+        if not isinstance(sf, dict):
+            raise SchemaError(f"{sctx}: expected an object")
+        unknown = sorted(set(sf) - _CLIMATE_SOFTEN_KEYS)
+        missing = sorted({"amplitude_px", "sigma_px", "min_fragment_px", "note"} - set(sf))
+        if unknown or missing:
+            raise SchemaError(f"{sctx}: unknown keys {unknown}, missing {missing}")
+        amp = _as_number(sf["amplitude_px"], f"{sctx}.amplitude_px")
+        sig = _as_number(sf["sigma_px"], f"{sctx}.sigma_px")
+        mfp = _as_int(sf["min_fragment_px"], f"{sctx}.min_fragment_px")
+        if amp < 0 or sig <= 0 or mfp < 0:
+            raise SchemaError(f"{sctx}: amplitude_px >= 0, sigma_px > 0 and min_fragment_px >= 0, got {amp}, {sig}, {mfp}")
+        note = _as_str(sf["note"], f"{sctx}.note").strip()
+        if not note:
+            raise SchemaError(f"{sctx}.note: state the rationale for the settings")
+        gaps = _as_number(sf.get("close_gaps_px", 0), f"{sctx}.close_gaps_px")
+        if gaps < 0:
+            raise SchemaError(f"{sctx}.close_gaps_px: must be >= 0, got {gaps}")
+        soften = {"amplitude_px": amp, "sigma_px": sig, "min_fragment_px": mfp, "close_gaps_px": gaps, "note": note}
+    return ClimateAssignment(rows=rows, tww3_source=source, tww3_classes=classes, soften=soften)
 
 
 # ---------------------------------------------------------------------------

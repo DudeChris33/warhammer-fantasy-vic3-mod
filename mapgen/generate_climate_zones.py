@@ -9,7 +9,11 @@ the physical model**. Every land pixel takes, in that order:
    each resolved by the land region its anchor lies in, a canvas polygon, or one of Ulthuan's masks
    (``worldgen.ulthuan_climate``: the ``ulthuan: "rule"`` row takes the zone of
    ``mapgen/config/ulthuan_climate.json``, Chris 2026-11-20, #11805). Canon beats parallel on every
-   cell both claim; inside a rank the later row wins;
+   cell both claim; inside a rank the later row wins. The file's ``soften`` block (Chris 2026-11-28) then
+   domain-warps the hand-placed polygon rows' edges by a seeded smooth displacement field on land no
+   ``states`` or ``ulthuan`` row selects, closes unclaimed slivers between polygons and merges the pieces the
+   warp leaves below a minimum size (``worldgen.climate_assignment._soften``); drawn-state borders and Ulthuan
+   stay exact, and the index records the settings;
 2. else the Total War ground class of its working cell (``generate_terrain_masks.compose_biome`` with
    the model blanked, ``load_inputs(model=False)``: the same composition the terrain biome grid is
    painted from, so the two layers cannot disagree on the same land) through the file's ``tww3`` class
@@ -279,10 +283,14 @@ def compute(t0: float) -> tuple[np.ndarray, np.ndarray, dict, dict]:
     ul_def, ul = ulthuan_climate.load_masks(ULTHUAN_PATH)
     if ul_def.zone not in climate.IDX:
         raise SystemExit(f"{ULTHUAN_PATH.name}: zone {ul_def.zone!r} is not a climate class code")
+    soften = None
+    if table.soften is not None:
+        soften = ca.Soften(table.soften["amplitude_px"], table.soften["sigma_px"], table.soften["min_fragment_px"],
+                           map_config.SEED, table.soften["close_gaps_px"])
     try:
         assigned, row_id, stats = ca.rasterize(
             table.rows, ul.region, land_full, {"rule": ul.rule, "nagarythe": ul.nagarythe, "mountains": ul.mountains},
-            climate.IDX, ul_def.zone)
+            climate.IDX, ul_def.zone, soften)
         over = ca.polygon_over_states(table.rows, row_id, ul.region, land_full,
                                       {"rule": ul.rule, "nagarythe": ul.nagarythe, "mountains": ul.mountains})
     except ValueError as exc:
@@ -323,6 +331,10 @@ def compute(t0: float) -> tuple[np.ndarray, np.ndarray, dict, dict]:
         "tww3": {"source": table.tww3_source,
                  "classes": {k: [{"max_abs_lat": b.max_abs_lat, "zone": b.zone} if b.max_abs_lat is not None
                                  else {"zone": b.zone} for b in v] for k, v in table.tww3_classes.items()}},
+        "soften": None if soften is None else {
+            "amplitude_px": soften.amplitude_px, "sigma_px": soften.sigma_px,
+            "min_fragment_px": soften.min_fragment_px, "close_gaps_px": soften.close_gaps_px, "seed": int(soften.seed), "field_step_px": ca.FIELD_STEP,
+            "applies_to": "polygon rows on land no states or ulthuan row selects"},
         "kinds": ca.kind_shares(kinds, land_full),
         "rows": [{"name": s.name, "rank": "canon" if s.rank else "parallel", "selector": s.selector, "zone": s.zone,
                   "selected_px": s.selected_px, "won_px": s.won_px, "lost_to": s.lost_to} for s in stats],
