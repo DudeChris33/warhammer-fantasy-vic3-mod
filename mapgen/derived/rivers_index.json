@@ -1336,7 +1336,7 @@
     {
       "head": "source",
       "mouth": "sea",
-      "length_px": 318,
+      "length_px": 319,
       "width": 3,
       "name": "river_0118",
       "state_keys": [
@@ -1471,7 +1471,7 @@
     },
     {
       "head": "source",
-      "mouth": "endorheic",
+      "mouth": "sea",
       "length_px": 46,
       "width": 3,
       "name": "river_0130",
@@ -1696,12 +1696,13 @@
     },
     {
       "head": "source",
-      "mouth": "sea",
-      "length_px": 56,
-      "width": 3,
+      "mouth": "confluence",
+      "length_px": 360,
+      "width": 4,
       "name": "river_0150",
       "state_keys": [
-        "STATE_LAND_687"
+        "STATE_LAND_687",
+        "STATE_SEA_OF_SQUALLS_01"
       ]
     },
     {
@@ -1871,11 +1872,12 @@
     {
       "head": "source",
       "mouth": "sea",
-      "length_px": 322,
+      "length_px": 360,
       "width": 4,
       "name": "river_0165",
       "state_keys": [
-        "STATE_LAND_687"
+        "STATE_LAND_687",
+        "STATE_SEA_OF_SQUALLS_01"
       ]
     },
     {
@@ -1958,7 +1960,9 @@
       "width": 3,
       "name": "river_0172",
       "state_keys": [
-        "STATE_LAND_368"
+        "STATE_LAND_740",
+        "STATE_LAND_743",
+        "STATE_LAND_744"
       ]
     },
     {
@@ -2189,7 +2193,9 @@
       "width": 3,
       "name": "river_0194",
       "state_keys": [
-        "STATE_LAND_368"
+        "STATE_LAND_746",
+        "STATE_LAND_747",
+        "STATE_LAND_751"
       ]
     },
     {

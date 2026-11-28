@@ -6,18 +6,18 @@
 
 region_ocean_of_dread_islands = {
 	capital_province = xEBF4AB
-	map_color = { 85 13 242 }
+	map_color = { 145 124 228 }
 	states = { STATE_DREAD_ROCK STATE_EASTERN_COLONIES STATE_LAND_675 STATE_LAND_676 }
 }
 
 region_southern_worlds_edge_mountains = {
 	capital_province = x331B71
-	map_color = { 108 35 79 }
+	map_color = { 168 146 65 }
 	states = { STATE_SOUTHERN_WORLDS_EDGE STATE_CLIFFS_OF_DAWN STATE_AMBER_SKULL STATE_CURSED_WAY STATE_SHANIDAAR STATE_LAHMIA STATE_HOUSE_OF_EVERLASTING_LIFE STATE_SIX_WATCH_FORTS }
 }
 
 region_southlands = {
 	capital_province = xD1813C
-	map_color = { 10 90 200 }
+	map_color = { 70 201 186 }
 	states = { STATE_ISLES_OF_DOOM STATE_ISLE_OF_DAWN STATE_TOR_ELASOR STATE_TOWER_OF_THE_STARS STATE_STARS_ARCHIPELAGO }
 }
