@@ -142,7 +142,8 @@ law_tenant_farmers = {
 # Ungols, each owing the Tzar a rota of riders a year, on land that answers to the boyars,
 # with no serfdom (RotIQ pp.23, 30-33, 105, cited via the wiki, not read first-hand).
 # Magnitudes are invented. Variant of tenant farmers, so it inherits that law's ideological
-# stances through `parent`. Item #12081.
+# stances through `parent`. Item #12081. This law is also what lets a country found Stanitsas
+# (building_cossack_host): country_can_found_cossack_host_bool shows the found button (#12088).
 law_free_stanitsas = {
 	group = lawgroup_land_reform
 	parent = law_tenant_farmers # Inherits ideological stances from parent
@@ -165,6 +166,7 @@ law_free_stanitsas = {
 		country_peasants_pol_str_mult = 0.1 # atamans speak for their villages
 		state_bureaucracy_population_base_cost_factor_mult = -0.1 # self-governing stanitsas
 		state_conscription_rate_add = 0.01 # each stanitsa owes the Tzar a rota
+		country_can_found_cossack_host_bool = yes # [#12088] the found button for Stanitsas
 		state_minimum_incorporated_subsistence_arable_land_add = 0.25
 	}
 

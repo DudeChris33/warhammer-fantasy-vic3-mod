@@ -1,0 +1,3 @@
+﻿l_english:
+ # #12088: the map interaction that founds a Stanitsa. Vanilla 1.15 map_modes_l_english.yml line 82 ("Establish Cossack Host").
+ mm_establish_cossack_host_interaction:0 "Establish Stanitsa"

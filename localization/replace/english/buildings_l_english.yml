@@ -1,6 +1,7 @@
 ﻿l_english:
- # Overrides of vanilla 1.15 buildings_l_english.yml keys (#10331 D3): the engine-required cossack host stand-in is inert and
- # must not carry a real-world name.
- building_cossack_host:0 "Frontier Host"
+ # Overrides of vanilla 1.15 buildings_l_english.yml keys (#10331 D3, switched on in #12088): the engine's cossack host building
+ # is the Stanitsa, the frontier village of Kislevite riders (a Cossack Host would be a real-world name).
+ # Its description sits in the found tooltips (interfaces_l_english.yml) and the modifier desc (modifiers_l_english.yml).
+ building_cossack_host:0 "Stanitsa"
  building_cossack_host_lens_option:0 "Expand $building_cossack_host$"
- bg_cossack_host:0 "Frontier Hosts"
+ bg_cossack_host:0 "Stanitsas"

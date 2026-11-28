@@ -251,7 +251,7 @@ cultural_community_creation_weight = {
 				scope:culture = {
 					is_primary_culture_of = root.owner
 					OR = {
-						always = no # [#10327] was: has_discrimination_trait = heritage_east_slavic
+						has_discrimination_trait = heritage_kislevite_human # [#12088] was: always = no # [#10327] was: has_discrimination_trait = heritage_east_slavic
 						always = no # [#10327] was: has_discrimination_trait = tradition_cossacks
 					}
 				}
