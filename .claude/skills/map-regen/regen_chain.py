@@ -35,7 +35,7 @@ STEPS = [
     ("sea_zones", "generate_sea_zones.py"),
     ("provinces", "generate_provinces.py"),
     ("sea_regions", "generate_sea_regions.py"),
-    ("climate", "generate_climate_zones.py --render"),     # the wind layer on the current coast + heightmap; a changed picture goes to Chris (#3677)
+    ("climate", "generate_climate_zones.py --render"),     # the climate layer: assignment rows > TWW3 class table > the wind model (#11869); needs sources/; a changed picture goes to Chris (#3677)
     ("biome_grid", "generate_terrain_masks.py --biome-grid"),  # reads the province cut, hubs and the wind layer; farmland reads it (#3677)
     ("land_regions", "generate_land_regions.py"),          # farmland from the biome grid + wind layer + the economics worksheet
     ("ownership", "read_state_ownership.py"),
