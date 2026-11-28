@@ -2,36 +2,6 @@
  "_comment": "Canon buildings NOT emitted. blocked_by_resources: the state has no such resource yet (add as an override when real state resources exist; the generator warns when the resource appears). blocked_by_tech: the owner has not researched the unlocking tech (the generator warns when it does). gaps: Warhammer concepts with no fitting building (reported, never authored).",
  "blocked_by_resources": [
   {
-   "key": "STATE_WISSENLAND",
-   "anchor": [
-    4125,
-    968
-   ],
-   "building": "building_iron_mine",
-   "source": "canon: Warhammer Armies: Empire (Nuln)",
-   "why": "Nuln's ore from the Black Mountains; the state has no mine resource yet."
-  },
-  {
-   "key": "STATE_AGRILDRIN",
-   "anchor": [
-    4468,
-    1062
-   ],
-   "building": "building_iron_mine",
-   "source": "canon: Warhammer Armies: Dwarfs (Karaz-a-Karak)",
-   "why": "The Everpeak's mines."
-  },
-  {
-   "key": "STATE_AGRILDRIN",
-   "anchor": [
-    4468,
-    1062
-   ],
-   "building": "building_coal_mine",
-   "source": "canon: Warhammer Armies: Dwarfs (Karaz-a-Karak)",
-   "why": "Coal for the hold's forges."
-  },
-  {
    "key": "STATE_AGRILDRIN",
    "anchor": [
     4468,
@@ -40,26 +10,6 @@
    "building": "building_gold_mine",
    "source": "canon: Warhammer Armies: Dwarfs (Karaz-a-Karak)",
    "why": "The Everpeak's gold."
-  },
-  {
-   "key": "STATE_BLACK_WATER",
-   "anchor": [
-    4414,
-    984
-   ],
-   "building": "building_iron_mine",
-   "source": "canon: Warhammer Armies: Dwarfs (Zhufbar)",
-   "why": "Zhufbar's ore."
-  },
-  {
-   "key": "STATE_IRON_PEAKS",
-   "anchor": [
-    4551,
-    1316
-   ],
-   "building": "building_iron_mine",
-   "source": "canon: Warhammer Armies: Dwarfs (Karak Azul)",
-   "why": "Karak Azul is the Iron Peaks."
   },
   {
    "key": "STATE_BLACK_MOUNTAINS",
@@ -90,26 +40,6 @@
    "building": "building_sulfur_mine",
    "source": "canon: Warhammer Armies: Dwarfs (Chaos Dwarfs)",
    "why": "Sulphur for the fire-works."
-  },
-  {
-   "key": "STATE_MARIENBURG",
-   "anchor": [
-    3964,
-    785
-   ],
-   "building": "building_fishing_wharf",
-   "source": "canon: Warhammer Fantasy Roleplay 4e, Marienburg",
-   "why": "The Wasteland's fisheries."
-  },
-  {
-   "key": "STATE_GLOOMWRACK_COAST",
-   "anchor": [
-    3876,
-    488
-   ],
-   "building": "building_fishing_wharf",
-   "source": "canon: Warhammer Armies: Warriors of Chaos (Norsca)",
-   "why": "Norscan fishers and whalers."
   }
  ],
  "blocked_by_tech": [

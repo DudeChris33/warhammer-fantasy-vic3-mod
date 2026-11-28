@@ -241,6 +241,85 @@
    },
    "source": "inferred (conquistador gold, Warhammer Fantasy Roleplay 4e)",
    "why": "Tilean colony Tlaxcala-style gold prospecting on the cactus coast; low confidence."
+  },
+  {
+   "key": "STATE_WISSENLAND",
+   "anchor": [
+    4125,
+    968
+   ],
+   "owner": "WIS",
+   "buildings": {
+    "building_iron_mine": 3
+   },
+   "source": "canon: Warhammer Armies: Empire (Nuln)",
+   "why": "Nuln's ore from the Black Mountains."
+  },
+  {
+   "key": "STATE_AGRILDRIN",
+   "anchor": [
+    4468,
+    1062
+   ],
+   "owner": "KAK",
+   "buildings": {
+    "building_iron_mine": 3,
+    "building_coal_mine": 2
+   },
+   "source": "canon: Warhammer Armies: Dwarfs (Karaz-a-Karak)",
+   "why": "The Everpeak's mines. Coal for the hold's forges."
+  },
+  {
+   "key": "STATE_BLACK_WATER",
+   "anchor": [
+    4414,
+    984
+   ],
+   "owner": "ZHU",
+   "buildings": {
+    "building_iron_mine": 2
+   },
+   "source": "canon: Warhammer Armies: Dwarfs (Zhufbar)",
+   "why": "Zhufbar's ore."
+  },
+  {
+   "key": "STATE_IRON_PEAKS",
+   "anchor": [
+    4551,
+    1316
+   ],
+   "owner": "AZL",
+   "buildings": {
+    "building_iron_mine": 3
+   },
+   "source": "canon: Warhammer Armies: Dwarfs (Karak Azul)",
+   "why": "Karak Azul is the Iron Peaks."
+  },
+  {
+   "key": "STATE_MARIENBURG",
+   "anchor": [
+    3964,
+    785
+   ],
+   "owner": "MAR",
+   "buildings": {
+    "building_fishing_wharf": 2
+   },
+   "source": "canon: Warhammer Fantasy Roleplay 4e, Marienburg",
+   "why": "The Wasteland's fisheries."
+  },
+  {
+   "key": "STATE_GLOOMWRACK_COAST",
+   "anchor": [
+    3876,
+    488
+   ],
+   "owner": "BJO",
+   "buildings": {
+    "building_fishing_wharf": 2
+   },
+   "source": "canon: Warhammer Armies: Warriors of Chaos (Norsca)",
+   "why": "Norscan fishers and whalers."
   }
  ]
 }
