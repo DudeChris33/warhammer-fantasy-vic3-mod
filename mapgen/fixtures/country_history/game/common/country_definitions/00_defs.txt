@@ -12,4 +12,5 @@ FXP = { country_type = decentralized tier = kingdom cultures = { reiklander } }
 FXQ = { country_type = decentralized tier = kingdom cultures = { reiklander } }
 FXR = { country_type = recognized tier = kingdom cultures = { reiklander } }
 FXS = { country_type = decentralized tier = kingdom cultures = { reiklander } }
+FXW = { country_type = recognized tier = kingdom cultures = { reiklander } }
 FXT = { country_type = decentralized tier = kingdom cultures = { reiklander } }

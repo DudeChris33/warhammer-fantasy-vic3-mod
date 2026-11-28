@@ -65,6 +65,9 @@
   "STATE_S": {
    "owner": "FXS"
   },
+  "STATE_W": {
+   "owner": "FXW"
+  },
   "STATE_T": {
    "owner": "FXT"
   }
