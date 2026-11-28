@@ -210,13 +210,21 @@ def check_biome(biome_grid: np.ndarray, rule: np.ndarray, family_ids: list[int],
 def check_class(biome_grid: np.ndarray, layer: np.ndarray, rule: np.ndarray, abs_lat_rows: np.ndarray,
                 biome_names: list[str], wind_codes: dict[int, str], q: int = 4) -> np.ndarray:
     """(c) Rule-land pixels the farmland model (``climate_economics.classify``, per pixel as
-    ``class_pixels`` samples it) does not give a temperate class."""
+    ``class_pixels`` samples it) does not give a temperate class, in biome-grid cells that are mostly rule
+    land: the cell rule of :func:`check_biome`. The biome grid holds one class per cell, so a rule pixel in a
+    cell that is mostly exception land (a Nagarythe wasteland cell on the border) is exception land at the
+    grid's resolution."""
     from . import climate_economics as ce
     h, w = rule.shape
     bio = biome_grid[(np.arange(h) // q)[:, None], (np.arange(w) // q)[None, :]]
     cls, _ = ce.classify(bio, layer, np.asarray(abs_lat_rows, np.float64)[:, None], biome_names, wind_codes)
     ok = np.isin(cls, [ce.CLASS_IDS.index(c) for c in TEMPERATE_CLASSES])
-    return rule & ~ok
+    return rule & np.kron(block_majority(rule, q), np.ones((q, q), bool)) & ~ok
+
+
+def check_snow_material(snow_mask: np.ndarray, rule: np.ndarray) -> np.ndarray:
+    """(e) Rule-land pixels that carry any of the terrain's ``snow`` material (``mask_snow.png`` > 0)."""
+    return rule & (snow_mask > 0)
 
 
 def check_season(strict2: np.ndarray, cold2: np.ndarray, snow: np.ndarray, frost: np.ndarray,

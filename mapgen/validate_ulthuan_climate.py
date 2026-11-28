@@ -11,11 +11,15 @@ two). On rule land this fails, naming the state and the pixel or cell count, whe
 * (b) a ``mapgen/derived/biome_grid.png`` cell mostly of rule land is not in
   ``climate_economics.TEMPERATE_FAMILY``;
 * (c) the farmland model (``climate_economics.classify`` on the grid and the layer, per pixel) gives a
-  class other than ``temperate_forest_hill`` or ``temperate_river_plain``, or a
-  ``mapgen/config/land_economics_worksheet.csv`` row sets another ``arable_class`` on a state holding rule land;
+  class other than ``temperate_forest_hill`` or ``temperate_river_plain`` in a biome-grid cell mostly of rule
+  land (the cell rule of (b): one class per cell, so a rule pixel in a cell mostly of Nagarythe is exception
+  land at the grid's resolution), or a ``mapgen/config/land_economics_worksheet.csv`` row sets another
+  ``arable_class`` on a state holding rule land;
 * (d) the season fit (``generate_season_masks.build``, run in memory: needs the vanilla install, never reads
   the three season files on disk, whose currency is ``generate_season_masks.py --check``'s job) leaves snow or
   frost coverage above zero on a strict G2 cell, except within ``CARVE_BLUR`` cells of a cold (D/E) cell;
+* (e) ``gfx/map/terrain/mask_snow.png`` (the latitude snow-line material of ``generate_terrain_masks.py``)
+  is above zero on a rule-land pixel;
 * a Nagarythe row's state key is not the state its anchor lies in (``map_data/state_regions/``).
 
 Exception land is never tested. Exit 0 when every check passes, 1 otherwise. Deterministic, read-only.
@@ -146,7 +150,9 @@ def run(game: Path) -> int:
     lat = np.asarray(canvas_frame.canvas_to_lonlat(0.0, np.arange(CH) + 0.5)[1], np.float64)
     blist = [bname.get(i, "unknown") for i in range(max(bname) + 1)]
     bad_c = ulthuan_climate.check_class(bgc, lay, rule, np.abs(lat[y0:y1]), blist, code, Q)
-    ok &= report("(c) farmland class temperate", ulthuan_climate.per_state(bad_c, lab, keys), "px")
+    loose = int((rule & ~np.kron(ulthuan_climate.block_majority(rule, Q), np.ones((Q, Q), bool))).sum())
+    ok &= report(f"(c) farmland class temperate (cells mostly rule land; {loose:,} rule px in other cells not tested)",
+                 ulthuan_climate.per_state(bad_c, lab, keys), "px")
     swaps = {}
     with open(WORKSHEET, newline="", encoding="utf-8-sig") as fh:
         for row in csv.DictReader(fh):
@@ -165,6 +171,14 @@ def run(game: Path) -> int:
     else:
         log("(c) worksheet arable_class on rule land: ok")
     del bg, lay, up
+
+    # (e)
+    from PIL import Image
+    snow_path = REPO_ROOT / "gfx" / "map" / "terrain" / "mask_snow.png"
+    with Image.open(snow_path) as im:
+        snow_mask = np.asarray(im)[y0:y1, x0:x1]
+    ok &= report("(e) no snow material on rule land", ulthuan_climate.per_state(
+        ulthuan_climate.check_snow_material(snow_mask, rule), lab, keys), "px")
 
     # (d)
     import generate_season_masks as gs
@@ -229,6 +243,14 @@ def selftest() -> int:
     g = grid.copy()
     g[1, 0] = names.index("savannah")
     assert uc.check_class(g, layer, rule, lat, names, codes, Q).sum() == Q * Q
+    g = np.full_like(grid, names.index("wasteland"))         # a wasteland cell only half rule land: not tested
+    assert not uc.check_class(g, layer, half, lat, names, codes, Q).any()
+    # (e)
+    sm = np.zeros((h, w), np.uint8)
+    assert not uc.check_snow_material(sm, rule).any()
+    sm[3, 3] = 1
+    sm[3, 12] = 255                                        # exception land
+    assert uc.per_state(uc.check_snow_material(sm, rule), labels, keys) == {"STATE_A": 1}
     # (d): any snow or frost on a strict cell fails; near a cold cell, or off strict land, it does not
     strict = rule.copy()
     cold = np.zeros((h, w), bool)
