@@ -52,8 +52,7 @@ LYO = {
 	country_type = recognized
 	tier = principality
 	cultures = { bretonnian }
-	# Lyonesse city's hub fell in the unnamed state STATE_LAND_660 (also LYO-held); the
-	# dukedom's named state stands for the seat. LORE FLAG.
+	# C1: the Lyonesse city hub is in STATE_LYONESSE.
 	capital = STATE_LYONESSE
 }
 
@@ -86,8 +85,7 @@ MNF = {
 	country_type = recognized
 	tier = principality
 	cultures = { bretonnian }
-	# Montfort city's hub fell in the unnamed state STATE_LAND_662 (also MNF-held); the
-	# dukedom's named state stands for the seat. LORE FLAG.
+	# C1: the Montfort city hub is in STATE_MONTFORT.
 	capital = STATE_MONTFORT
 }
 

@@ -514,15 +514,15 @@ character_matches_divided_monarchists_ai_path = {
 	OR = {
 		AND = {
 			always = no # [#10327] was: owner ?= { divided_monarchists_ai_backs_orleanist = yes }
-			has_ideology = ideology:ideology_orleanist
+			always = no  # [#12156] was: has_ideology = ideology:ideology_orleanist
 		}
 		AND = {
 			always = no # [#10327] was: owner ?= { divided_monarchists_ai_backs_legitimist = yes }
-			has_ideology = ideology:ideology_legitimist
+			always = no  # [#12156] was: has_ideology = ideology:ideology_legitimist
 		}
 		AND = {
 			always = no # [#10327] was: owner ?= { divided_monarchists_ai_backs_bonapartist = yes }
-			has_ideology = ideology:ideology_bonapartist
+			always = no  # [#12156] was: has_ideology = ideology:ideology_bonapartist
 		}
 		AND = {
 			always = no # [#10327] was: owner ?= { divided_monarchists_ai_republican = yes }

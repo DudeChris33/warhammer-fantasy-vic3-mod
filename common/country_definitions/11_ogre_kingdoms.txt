@@ -14,7 +14,7 @@
 # FILING NOTE: these tags deliberately follow the registry's region column (11_ogre_kingdoms), not
 # the geography of their states: IRN's state (STATE_GROM_RIDGE) sits in
 # map_data/state_regions/04_karaz_ankor.txt and MAW's, EYB's and THG's (STATE_FIVE_RIVERS,
-# STATE_THE_SENTINELS, STATE_NEW_STRYGOS) in 10_dark_lands.txt. This is the same exception KRD and the
+# STATE_THE_SENTINELS, STATE_TOWER_OF_THE_BLOODYTOOTH) in 10_dark_lands.txt. This is the same exception KRD and the
 # Norse dwarf holds take in 04_karaz_ankor.txt: the tribes are one people with one region file.
 #
 # COLOUR NOTE: every block below copies its colour EXACTLY from

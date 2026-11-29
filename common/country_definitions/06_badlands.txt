@@ -133,8 +133,9 @@ BRN = {
 	country_type = unrecognized
 	tier = principality
 	cultures = { goblin }
-	# No canon seat. Apuccini Mountains and Novalone Pass tie at 6 provinces (STATE_LAND_664, an
-	# unnamed state, is excluded); tie broken on arable_land, 40 to 39.
+	# No canon seat. Apuccini Mountains and Novalone Pass tie at 6 owned provinces; the arable_land
+	# tie-break now favours Apuccini Mountains, 28 to 22 (#12156 re-check), so C2 picks
+	# STATE_APUCCINI_MOUNTAINS: the capital change is a follow-up.
 	capital = STATE_NOVALONE_PASS # non-canon: largest owned named state (6 provinces, tie-broken)
 }
 

@@ -101,7 +101,7 @@ KEP_belegar_ironhammer_template = {
 	birth_date = 2455.1.1
 	interest_group = ig_armed_forces
 	ideology = ideology_traditionalist
-	home_region = STATE_KARAGRIL
+	home_region = STATE_KARAK_EIGHT_PEAKS # Belegar's canon seat: the "Karak Eight Peaks" city hub; KEP holds 4 of its 7 provinces (#12156)
 	traits = {
 		stalwart_defender
 		persistent
