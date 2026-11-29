@@ -1,13 +1,15 @@
 """Binarize a cyan-marked coastline mask into pure black/white.
 
-SOURCE-preprocessing utility, not part of the game or the committed map pipeline:
-reads and (by default) overwrites a mask under the local-only, gitignored
-``sources/`` folder. Any cyan (0, 255, 255) pixel becomes black, black stays
-black, and every other pixel becomes white.
+Input-preprocessing utility, not part of the game: reads and (by default)
+overwrites the committed coastline fill ``mapgen/config/coastline_fill.png``.
+Any cyan (0, 255, 255) pixel becomes black, black stays black, and every other
+pixel becomes white.
 
-The documented coastline workflow is: export ``land_sea_mask.png`` (now under
-``sources/oldworld-first/``) -> this script -> ``sources.py --update-manifest``
--> ``generate_coastline_mask.py --from-fill``.
+The documented coastline workflow is: export ``land_sea_mask.xcf`` (in
+``sources/oldworld-first/``) to ``mapgen/config/coastline_fill.png`` -> this
+script -> ``generate_coastline_mask.py --from-fill``. The fill left ``sources/``
+on 2026-11-28 (Chris): it is a hand-authored input now, no longer in the
+SHA-256 manifest, and Claude may edit it.
 
 The export must be a flat PNG: land opaque, sea black, coast trace cyan. Alpha 0
 is never paint (``worldgen.raster.rgb_zero_transparent``), so a transparent pixel
@@ -32,10 +34,8 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from worldgen.raster import read_rgb_png  # noqa: E402
-from worldgen import sources  # noqa: E402
-
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SRC = sources.resolve_source_path("land_sea_mask.png")
+DEFAULT_SRC = ROOT / "mapgen" / "config" / "coastline_fill.png"
 
 CYAN = (0, 255, 255)
 BLACK = (0, 0, 0)

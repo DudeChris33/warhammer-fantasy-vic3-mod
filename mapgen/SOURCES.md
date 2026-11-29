@@ -86,10 +86,12 @@ are the sources of truth, not a hardcoded palette). A tool reads a layer via a
 committed table mapping each hand-painted input to its reference, so a rename
 is a one-line edit there rather than a code change. Two kinds of source stay
 flat PNGs instead: the paired-anchor-dot sheets (their layers only make sense
-together) and single-layer masks — the land/sea fill `land_sea_mask.png`
-(binarized first via `binarize_cyan_mask.py`; the `.ora` `coasts` layer is only
-the cyan trace, with no land fill of its own) and the tiny-islands merger
-circles.
+together) and single-layer masks — the land/sea fill (binarized first via
+`binarize_cyan_mask.py`; the `.ora` `coasts` layer is only the cyan trace, with
+no land fill of its own) and the tiny-islands merger circles. The fill left
+`sources/` on 2026-11-28 (Chris): it is `mapgen/config/coastline_fill.png`, a
+committed hand-authored input Claude may edit, outside this manifest; its GIMP
+master `land_sea_mask.xcf` stays here.
 
 ## `cr_oldworld_campaign/`: ChaosRobie's Old World dataset (pruned 2026-10-06)
 
@@ -412,8 +414,7 @@ edit the Origin/Role cells by hand, let `--update-manifest` fill Dims/Bytes/SHA.
 | iee_parchment-quarter.xcf | n/a | 16,861,024 | cfcef9f73a8832c3d556e3314aa2755bf313cf87e204b918fc2751577bddb5ea | TBD | TBD | no |
 | iee_parchment.ora | 6400x4480 | 113,260,436 | fac11bf31fbb231ce552ed0ab3785c7ca8aa43946f394dab2f5b04911bea508a | TBD | TBD | no |
 | iee_parchment.xcf | n/a | 83,230,920 | cc51d445afe33c74c7279446999e613836b23be40417fb58a4bd8513bc9ae0f0 | TBD | TBD | no |
-| land_sea_mask.png | 8192x3616 | 260,014 | a31566fbc3bc06085ec88d87d42b81e027fb9e39243c91dc6b318995241ddfba | PNG export of `land_sea_mask.xcf`, now under `oldworld-first/` | The real land/sea mask in use — binarized first via `binarize_cyan_mask.py`; the `coastline_fill` `source_layers.json` ref (board #5399) | no |
-| land_sea_mask.xcf | n/a | 898,672 | 9e7bc193d283cbee664106c3c6dc4d74035282de8a78a93572d4d31f6cd74725 | GIMP editable master | Editable master of `land_sea_mask.png`; not read directly by any tool | no |
+| land_sea_mask.xcf | n/a | 977,208 | 142b536bdb29ca0d1fc7637e7e94ee1411829f4f1c9b4c408750992f9a1ed96d | GIMP editable master | Editable master of the coastline fill, exported to `mapgen/config/coastline_fill.png` (a committed hand-authored input since 2026-11-28, no longer under `sources/`); not read directly by any tool | no |
 | lustria_1.jpg | 2362x3271 | 1,059,627 | 2eac6ae87ada14619b4fcc285a00dd7247c47fa6c832d6fe2551bf122133097a | TBD | TBD | no |
 | lustria_2.jpg | 753x1200 | 444,362 | cfda0978b95b1b7ed0aae35bf26efb2820622c457af2063b481d05f7576ce0d0 | TBD | TBD | no |
 | lustria_3.png | 2362x3271 | 781,375 | 67ef44844aaad91e63aaec5edfdfa4f32ef8efdb964402322d6ae08e992e4507 | TBD | TBD | no |
@@ -446,12 +447,13 @@ edit the Origin/Role cells by hand, let `--update-manifest` fill Dims/Bytes/SHA.
 | terraqueous_globe_reprojected - climate.xcf | n/a | 113,794,951 | f61472e4e735c23c23ce3b65ff3c31ec9de6ed6eed59a32a413ee9ff1ddc682c | TBD | TBD | no |
 | terraqueous_globe_reprojected - dots_7.png | 8192x3616 | 33,040,662 | be218e8678b0ce6134742b68ba9fa7f8afa794ac42d8b47794e29d5a4afc8c87 | Derived from `terraqueous_globe_reprojected.png`, dot-marked by the user | Region 7 dot-picking reference for the paired-anchor-dot workflow, same role as dots_1-6 | no |
 | terraqueous_globe_reprojected - dots_7.xcf | n/a | 164,259,326 | 3d4af433759570c24695c6c020379cd3c138bb8f629821ead461e11f0cf2e55d | Derived from `terraqueous_globe_reprojected.png`, dot-marked by the user | Editable master of the dots_7.png export above | no |
-| terraqueous_globe_reprojected - full.ora | 8192x3616 | 98,879,731 | 6d5e4e402ddbbfae26089309a9f9c6639926ec13b7f96e4ee4f4f5e745f579d3 | GIMP OpenRaster export of `terraqueous_globe_reprojected - full.xcf` | The canvas master (board #5399): layers `coasts`/`rivers`/`cities`/`borders`/`impassable`/`sea_zones`/`canvas`, read by name via `mapgen/config/source_layers.json` | no |
+| terraqueous_globe_reprojected - full.ora | 8192x3616 | 99,035,144 | 00aae91cb0201fa1f4e98669027b005df7e8ad6c574768c937e137830a1b845d | GIMP OpenRaster export of `terraqueous_globe_reprojected - full.xcf` | The canvas master (board #5399): layers `coasts`/`rivers`/`cities`/`borders`/`impassable`/`sea_zones`/`canvas`, read by name via `mapgen/config/source_layers.json` | no |
 | terraqueous_globe_reprojected - full.png | 8192x3616 | 36,963,398 | b3a41a7e272415acc5d5dd7974bd70dc87b733fc5c00f293143c69e8ffc4279a | TBD | TBD | no |
-| terraqueous_globe_reprojected - full.xcf | n/a | 115,522,199 | 1197a427bf102b280cb2f0c419efd169d18b686e8b2f88831bfeafcdecbebf69 | GIMP editable master | Editable master of `terraqueous_globe_reprojected - full.ora` | no |
+| terraqueous_globe_reprojected - full.xcf | n/a | 115,484,913 | 38e7aba35570fdb8d1a94e9f35ef13498aa36f21f5a1076a1deae100a4dbbdb7 | GIMP editable master | Editable master of `terraqueous_globe_reprojected - full.ora` | no |
 | terraqueous_globe_reprojected - grayscale.png | 8192x3616 | 24,587,697 | e5a40962048ea5fa68d752899cc89ee61ddab565b0e49c851bfe4905f56e4b7c | Grayscale copy of `terraqueous_globe_reprojected.png` | Same role as `terraqueous_globe_reprojected.png`, in grayscale | no |
 | terraqueous_globe_reprojected - grayscale_dots.png | 8192x3616 | 24,587,697 | e5a40962048ea5fa68d752899cc89ee61ddab565b0e49c851bfe4905f56e4b7c | Dot-marked derivative of `terraqueous_globe_reprojected - grayscale.png` (see that row) | Dot-picking reference — inferred from filename/sibling pattern, Chris to confirm/correct | no |
 | terraqueous_globe_reprojected - grayscale_dots.xcf | n/a | 87,438,501 | cf32f13c5a5cd9c9ebd727d5ae6b358e5140a22f35253c2219d3c794b0391316 | TBD | TBD | no |
+| terraqueous_globe_reprojected - pre_cathay.xcf | n/a | 115,522,199 | 1197a427bf102b280cb2f0c419efd169d18b686e8b2f88831bfeafcdecbebf69 | TBD | TBD | no |
 | terraqueous_globe_reprojected-dots.ora | 8192x3616 | 74,281,838 | 947b7abb08232bb4fbeb801682e6e617dfff02da2af68ee72869965e05233141 | TBD | TBD | no |
 | terraqueous_globe_reprojected-dots.png | 8192x3616 | 33,036,644 | 94426decb3117b725ac0977428ce5c348106dfb938c3f8a3c97c21c3f7e383c9 | TBD | TBD | no |
 | terraqueous_globe_reprojected-dots.xcf | n/a | 87,574,596 | 1899c6920be2cec00b0ee8b33e2788c2ef8cf5d82282d9bd6635f1840c5cf6a7 | TBD | TBD | no |
@@ -575,7 +577,7 @@ collision check degrades to a non-blocking skip until the re-export lands.
 Two kinds of source were deliberately kept as flat PNGs rather than folded
 into an `.ora` layer: the paired-anchor-dot sheets (their several layers only
 make sense read together) and the two single-layer masks —
-`land_sea_mask.png` (the land/sea fill; binarize it first with
+the land/sea fill (now `mapgen/config/coastline_fill.png`; binarize it first with
 `binarize_cyan_mask.py`, since the `.ora` `coasts` layer is only the cyan
 trace and — measured during scoping — differs from the fill by ~145k px) and
 `terraqueous_globe_reprojected - tiny_islands_merger.png`.
