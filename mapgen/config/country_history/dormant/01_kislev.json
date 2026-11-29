@@ -1,5 +1,5 @@
 {
-  "_note": "Dormant: these start tags own no state at the start date (mapgen/derived/state_ownership.json), so the validator and the generators do not read this folder and the entries may be stale. When a tag gains land, move its entry back into the region file (and its baseline here if the region file is gone). Kislev starts as the one Tzardom KIS (#12081): these three kept tags (PRA, UNG, ERE) own nothing and are kept for release; #12082 retired the other six Kislev tags (KSV, VOL, TRO, DOL, ROP, BOL).",
+  "_note": "Dormant: these start tags own no state at the start date (mapgen/derived/state_ownership.json), so the validator and the generators do not read this folder and the entries may be stale. When a tag gains land, move its entry back into the region file (and its baseline here if the region file is gone). Kislev starts as the one Tzardom KIS (#12081): these three kept tags (PRA, UNG, ERE) own nothing and are releasable (registry kind releasable, #12082: they have a common/country_creation entry and need no country-history entry, so none is kept here); #12082 retired the other six Kislev tags (KSV, VOL, TRO, DOL, ROP, BOL).",
   "region": "01_kislev",
   "baseline": {
     "laws": {

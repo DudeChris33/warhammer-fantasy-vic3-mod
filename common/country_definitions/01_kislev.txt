@@ -38,9 +38,9 @@ KIS = {
 ERE = {
 	color = { 84 152 160 }
 	country_type = recognized
-	tier = grand_principality
+	tier = principality # no higher than Marienburg (MAR, 02_empire.txt)
 	cultures = { gospodar ungol }
-	capital = STATE_ERENGRAD
+	capital = STATE_ERENGRAD # Erengrad; the one state of its release list
 }
 
 ################ PRA — Praag; the scarred northern frontier city ################
@@ -50,7 +50,7 @@ PRA = {
 	country_type = recognized
 	tier = grand_principality
 	cultures = { ungol gospodar } # Ungol-led once seceded: Realm of the Ice Queen pp.69-76 (via the wiki, #12082)
-	capital = STATE_EASTERN_OBLAST # Praag
+	capital = STATE_EASTERN_OBLAST # Praag; inside its release list
 }
 
 ################ UNG — Ungol Horse-Tribes; the nomadic steppe Ungols ################
@@ -60,5 +60,7 @@ UNG = {
 	country_type = unrecognized
 	tier = principality
 	cultures = { ungol }
-	capital = STATE_UNGOL_STEPPES # non-canon (C2): largest owned state, 14 provinces
+	# Owns nothing at start, so C3 would omit the capital; kept as a releasable tag's exception (#12082): its release
+	# list (common/country_creation/01_kislev_releasables.txt) gives it land by rule, and Ungol Steppes is in that list.
+	capital = STATE_UNGOL_STEPPES
 }

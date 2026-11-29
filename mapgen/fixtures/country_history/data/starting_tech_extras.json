@@ -1,5 +1,5 @@
 {
- "_comment": "Fixture extras: FXA good, FXD unknown tech, FXL missing prerequisite (its preset has no democracy), FXH keyed on a formable.",
+ "_comment": "Fixture extras: FXA good, FXD unknown tech, FXL missing prerequisite (its preset has no democracy), FXH keyed on a formable, FXU on a releasable.",
  "tags": {
   "FXA": [
    "currency_standards"
@@ -11,6 +11,9 @@
    "currency_standards"
   ],
   "FXH": [
+   "currency_standards"
+  ],
+  "FXU": [
    "currency_standards"
   ]
  }
