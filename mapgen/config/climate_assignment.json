@@ -1,0 +1,5249 @@
+{
+ "_comment": "The climate assignment table (#11869, hand-authored; read by mapgen/generate_climate_zones.py through schema.load_climate_assignment and worldgen/climate_assignment.py). Evidence order (Chris 2026-11-22): canon text > real-world parallel > the Total War climate map > the physical model. Each land pixel takes the zone of a row below, else its Total War ground class through `tww3` (the class's latitude bands tested on the terrain layer's wandered latitude), else the unchanged physical model (worldgen/climate.py). A row is `states` (each resolved by the land region its anchor lies in; generate_land_regions.py checks the key still names that state), `polygon` (canvas px; only land takes the zone) or `ulthuan` (rule / nagarythe / mountains, the masks of worldgen/ulthuan_climate.py; the rule row takes the zone of ulthuan_climate.json). Precedence: a row citing canon beats a parallel-only row on every cell both claim; inside a rank the later row wins. Every source starts canon: or parallel: and ends, after ' | ', with where it was read: a sources/wiki/ page (the local Fandom export) or the URL of the page the Koppen code was read from (every canon quote was checked as a substring of its page and every parallel code against its fetched page, 2026-11-28). No row without a source; land no source covers stays on the class table or the model and is listed in the index (fallback_regions, uncovered_drawn_regions). Placeholder-continent polygons come first so a drawn state wins its own edge; their placement is Claude's against the reprojected globe (placed_by in each note). Rubric (#11869 step 9, one zone per answer): hot all year, rain all year, rainforest = Af; hot all year, a short dry season, monsoon forest = Am; hot all year, a long dry season, grassland with trees = Aw; desert, hot = BWh; desert, cold winters = BWk; dry grassland or scrub, hot = BSh; dry grassland (steppe), cold winters = BSk; mild wet winters, dry summers = Cs; mild winters with little snow, hot humid summers = Cfa; mild winters, mild summers, rain all year = Cfb; snow lies in winter, warm summers, grain is farmed, broadleaf forest = Df; long severe winters, short cool summers, conifer forest, herding more than farming = Dc; no real summer, treeless = ET; permanent ice = EF. A parallel's real Koppen code maps Cwa/Cwb to Cfa/Cfb, Cfc to Cfb, Dfa/Dfb/Dwa/Dwb/Dsa/Dsb to Df, Dfc/Dfd/Dwc/Dwd/Dsc to Dc, Csa/Csb to Cs, As to Aw; the real code stays in the citation.",
+ "tww3": {
+  "source": "tww3: sources/originals/tww3_climate.jpg (the Total War: Warhammer III campaign climate map, a ground map, not Koppen), as composed by generate_terrain_masks.compose_biome with the model blanked (the Old World mod settlement classes and climate_overrides.json included). The class-to-zone bands are the #11869 Approach's starting values, a ruling Chris sees applied at Stop 1.",
+  "classes": {
+   "temperate": [
+    {
+     "max_abs_lat": 30,
+     "zone": "Cfa"
+    },
+    {
+     "max_abs_lat": 55,
+     "zone": "Cfb"
+    },
+    {
+     "zone": "Df"
+    }
+   ],
+   "mountain": [
+    {
+     "max_abs_lat": 30,
+     "zone": "Cfb"
+    },
+    {
+     "max_abs_lat": 60,
+     "zone": "Dc"
+    },
+    {
+     "zone": "ET"
+    }
+   ],
+   "wasteland": [
+    {
+     "max_abs_lat": 30,
+     "zone": "BSh"
+    },
+    {
+     "zone": "BSk"
+    }
+   ],
+   "magic_forest": [
+    {
+     "zone": "Cfb"
+    }
+   ],
+   "island": [
+    {
+     "zone": "Cfb"
+    }
+   ],
+   "frozen": [
+    {
+     "max_abs_lat": 60,
+     "zone": "Dc"
+    },
+    {
+     "zone": "ET"
+    }
+   ],
+   "chaotic_waste": [
+    {
+     "max_abs_lat": 70,
+     "zone": "ET"
+    },
+    {
+     "zone": "EF"
+    }
+   ],
+   "jungle": [
+    {
+     "max_abs_lat": 12,
+     "zone": "Af"
+    },
+    {
+     "max_abs_lat": 25,
+     "zone": "Am"
+    },
+    {
+     "zone": "Cfa"
+    }
+   ],
+   "savannah": [
+    {
+     "max_abs_lat": 30,
+     "zone": "Aw"
+    },
+    {
+     "zone": "BSh"
+    }
+   ],
+   "desert": [
+    {
+     "max_abs_lat": 35,
+     "zone": "BWh"
+    },
+    {
+     "zone": "BWk"
+    }
+   ],
+   "swamp": [
+    {
+     "max_abs_lat": 55,
+     "zone": "Cfb"
+    },
+    {
+     "zone": "Df"
+    }
+   ],
+   "hills": [
+    {
+     "max_abs_lat": 55,
+     "zone": "Cfb"
+    },
+    {
+     "zone": "Df"
+    }
+   ]
+  }
+ },
+ "soften": {
+  "amplitude_px": 25,
+  "sigma_px": 40,
+  "min_fragment_px": 1200,
+  "close_gaps_px": 24,
+  "majority_sigma_px": 3.0,
+  "min_component_px": 1200,
+  "note": "Chris 2026-11-28: the zones stand, soften the hand-placed polygon edges. A domain warp of the polygon rows only, on land no states or ulthuan row selects (drawn-state borders and Ulthuan stay exact): a seeded smooth displacement of 25 px standard deviation (most edges move 0-50 px, the organic 20-60 px wander asked for) whose field is smoothed over 40 px (an edge bends every 100-250 px, so it reads as a coast, not noise); a piece of one assignment under 1,200 px (about 35 x 35 px) the warp leaves inside another is merged into its surroundings; unclaimed slivers narrower than 24 px between hand-placed polygons (placement gaps that showed as thin lines of the class table) are closed to the nearest polygon first. amplitude_px 0 restores the hard edges. Cleanup (Chris 2026-11-28, 'clean up the <4px splotches'): the lower tiers (the Total War class, upsampled from 4 px cells, and the physics model, from 1/4 scale) take a Gaussian majority over 3 px, about one working cell, which rounds their stair-steps without moving an edge by more than a pixel or two; then every same-zone patch under 1,200 px (about 35 x 35 px; 17 x 17 at the half-scale review render, far above a 4 px splotch at any zoom of the review sheets) on land no states or ulthuan row selects is merged into the zone it shares the most border with, to stability. A patch that is a whole island stays. 0 switches either off."
+ },
+ "rows": [
+  {
+   "name": "ph_north_chaos_wastes",
+   "zone": "ET",
+   "sources": [
+    "canon: Chaos Wastes: 'a hellish region of barren tundra' | sources/wiki/pages/Chaos Wastes.wiki",
+    "canon: Chaos Wastes: 'is a hellish region of barren tundra that lies far to the north of the' | sources/wiki/pages/Chaos Wastes.wiki",
+    "canon: Chaos Wastes: 'Norsca is a mountainous tundra-covvered peninsula, thus possessing a climate and geography roughly analogous to that of the Chaos Wastes' | sources/wiki/pages/Chaos Wastes.wiki",
+    "parallel: Longyearbyen, Svalbard, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Longyearbyen"
+   ],
+   "polygon": [
+    [
+     2600,
+     0
+    ],
+    [
+     8191,
+     0
+    ],
+    [
+     8191,
+     330
+    ],
+    [
+     7720,
+     300
+    ],
+    [
+     7640,
+     110
+    ],
+    [
+     7200,
+     90
+    ],
+    [
+     6500,
+     110
+    ],
+    [
+     6200,
+     140
+    ],
+    [
+     5500,
+     100
+    ],
+    [
+     4550,
+     120
+    ],
+    [
+     2600,
+     120
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: the globe's white Frozen Wastelands strip north of the Eastern Steppes, Kurgan and Hung lands (about 72N and up), Norsca's north and the far north-east corner. Research (g8_ph_chaos_wastes_north): Canon: barren tundra with glaciers (Brass Glacier, Folly of Malofex) i.e. ET; permanent ice (EF) is only attested as isolated glaciers, so no EF core."
+  },
+  {
+   "name": "ph_eastern_steppes",
+   "zone": "BSk",
+   "sources": [
+    "canon: Eastern Steppes: 'The Eastern Steppes have cold winters, but are still warm enough for trees and grasses to grow.' | sources/wiki/pages/Eastern Steppes.wiki",
+    "parallel: Hohhot, Koppen BSk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Hohhot"
+   ],
+   "polygon": [
+    [
+     4700,
+     120
+    ],
+    [
+     5500,
+     100
+    ],
+    [
+     6200,
+     140
+    ],
+    [
+     6500,
+     110
+    ],
+    [
+     7200,
+     90
+    ],
+    [
+     7640,
+     110
+    ],
+    [
+     7720,
+     300
+    ],
+    [
+     7720,
+     800
+    ],
+    [
+     7100,
+     830
+    ],
+    [
+     6700,
+     760
+    ],
+    [
+     6350,
+     780
+    ],
+    [
+     6100,
+     640
+    ],
+    [
+     5800,
+     560
+    ],
+    [
+     5500,
+     470
+    ],
+    [
+     5300,
+     470
+    ],
+    [
+     5050,
+     520
+    ],
+    [
+     4925,
+     600
+    ],
+    [
+     4840,
+     490
+    ],
+    [
+     4700,
+     300
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: from the drawn Dark Lands border (traced), the globe's Eastern Steppes, Kurgan Lands, Hung Lands and Great Eastern Steppes, from the Frozen Wastelands strip south to the Mountains of Mourn, the Ogre Kingdoms, the Ancient Giant Lands and the Bastion Mountains. Research (g8_ph_eastern_steppes): Canon: grassland with cold winters (BSk group); the page trivia says it mirrors the Eurasian steppe. Hohhot (Inner Mongolia) is a steppe city whose page states a Koppen code. Sits on the BSk/Df line toward the north where trees thicken."
+  },
+  {
+   "name": "ph_mountains_of_mourn",
+   "zone": "Dc",
+   "sources": [
+    "canon: Mountains of Mourn: 'the only trees that grow in the Mountains of Mourn - tall stands of pines' | sources/wiki/pages/Mountains of Mourn.wiki"
+   ],
+   "polygon": [
+    [
+     4925,
+     600
+    ],
+    [
+     5050,
+     520
+    ],
+    [
+     5300,
+     470
+    ],
+    [
+     5500,
+     470
+    ],
+    [
+     5800,
+     560
+    ],
+    [
+     5850,
+     800
+    ],
+    [
+     5800,
+     1100
+    ],
+    [
+     5650,
+     1300
+    ],
+    [
+     5400,
+     1330
+    ],
+    [
+     5200,
+     1300
+    ],
+    [
+     5150,
+     1200
+    ],
+    [
+     5150,
+     1000
+    ],
+    [
+     5050,
+     900
+    ],
+    [
+     4930,
+     790
+    ],
+    [
+     4900,
+     700
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: the globe's Mountains of Mourn with the Ogre Kingdoms basin east of them, west of the Ancient Giant Lands and the Mountains of Heaven, north of Gnoblar Country. Research (g8_ph_mountains_of_mourn): Canon: conifers are the only trees, snow-covered peaks, frigid valleys where Ogres live. Valleys Dc; summits above the treeline ET (next row). Canon is conifer-only so Df is not supported."
+  },
+  {
+   "name": "ph_warpstone_desert",
+   "zone": "BWk",
+   "sources": [
+    "canon: Grand Cathay: 'The desert is arid and full of its namesake' | sources/wiki/pages/Grand Cathay.wiki",
+    "parallel: Dunhuang, Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Dunhuang"
+   ],
+   "polygon": [
+    [
+     5960,
+     900
+    ],
+    [
+     6350,
+     860
+    ],
+    [
+     6420,
+     1000
+    ],
+    [
+     6380,
+     1250
+    ],
+    [
+     6200,
+     1330
+    ],
+    [
+     6060,
+     1250
+    ],
+    [
+     5990,
+     1100
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: the globe's Warpstone Desert label between the Mountains of Heaven and Grand Cathay. Research (g8_ph_warpstone_desert): Canon: arid desert. Cold winters assumed because it lies on the Steppes/Mourn edge, so BWk; BWh is the alternative. Dunhuang (Silk Road oasis in the Gobi) is the Earth analogue of Shang-Yang. The old Ogre steppe homeland was turned to desert by the comet (Ogre Kingdoms.wiki)."
+  },
+  {
+   "name": "ph_cathay_north",
+   "zone": "Df",
+   "sources": [
+    "parallel: Beijing, Koppen Dwa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Beijing"
+   ],
+   "polygon": [
+    [
+     6350,
+     780
+    ],
+    [
+     6700,
+     760
+    ],
+    [
+     7100,
+     830
+    ],
+    [
+     7720,
+     800
+    ],
+    [
+     7720,
+     1040
+    ],
+    [
+     7300,
+     1060
+    ],
+    [
+     7300,
+     1250
+    ],
+    [
+     6800,
+     1290
+    ],
+    [
+     6400,
+     1240
+    ],
+    [
+     6420,
+     1000
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: Grand Cathay south of the Bastion Mountains to about 40N, with the Emerald Meadows and the north-east mainland; Nippon (drawn) left out. Research (g8_ph_cathay_north): Grand Cathay is China (Grand Cathay.wiki: Cathay is an old name for China); Wei-Jin and the Great Bastion map onto Beijing and the Great Wall (Dwa -> Df). The north-western end (Nan-Gau by the desert) is drier, closer to Datong (BSk). Df/Dc line is not reached."
+  },
+  {
+   "name": "ph_cathay_heartland",
+   "zone": "Cfa",
+   "sources": [
+    "parallel: Wuhan, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Wuhan"
+   ],
+   "polygon": [
+    [
+     6400,
+     1240
+    ],
+    [
+     6800,
+     1290
+    ],
+    [
+     7300,
+     1250
+    ],
+    [
+     7300,
+     1350
+    ],
+    [
+     6950,
+     1350
+    ],
+    [
+     6950,
+     1620
+    ],
+    [
+     6500,
+     1620
+    ],
+    [
+     6380,
+     1500
+    ],
+    [
+     6300,
+     1350
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: Grand Cathay from about 40N to the Sapphire Mountains and the Sea of Wrath coast, east of the Mountains of Heaven, Eldritch Heights included, Tempest Land left out. Research (g8_ph_cathay_heartland): Canon: rice fields, rivers, fertile farmland (Grand Cathay.wiki), i.e. the Yangtze basin; Wuhan sits on the Great River analogue and Shanghai and Fuzhou (both Cfa on Wikipedia) match the coast. The physics model made Cathay desert; canon makes only the Warpstone Desert desert."
+  },
+  {
+   "name": "ph_cathay_south",
+   "zone": "Cfa",
+   "sources": [
+    "parallel: Guilin, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Guilin"
+   ],
+   "polygon": [
+    [
+     6380,
+     1500
+    ],
+    [
+     6950,
+     1500
+    ],
+    [
+     6950,
+     1620
+    ],
+    [
+     6500,
+     1620
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: southern Cathay above the Jungles of Chi'an (same zone as the heartland; kept for its own citation). Research (g8_ph_cathay_south): Canon: frontier of bamboo forest and foothills (Grand Cathay.wiki), i.e. Guangxi/Guangdong; Guilin is Cfa bordering Cwa (mapped to Cfa)."
+  },
+  {
+   "name": "ph_jungles_of_chian",
+   "zone": "Af",
+   "sources": [
+    "canon: Grand Cathay: 'built into the canopy of the great rain forest' | sources/wiki/pages/Grand Cathay.wiki"
+   ],
+   "polygon": [
+    [
+     6420,
+     1620
+    ],
+    [
+     6950,
+     1620
+    ],
+    [
+     7000,
+     1760
+    ],
+    [
+     6300,
+     1760
+    ],
+    [
+     6330,
+     1660
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: the southernmost Cathay coast down to the Hollow Heights edge of Khuresh, about 17-21N. Research (g8_ph_jungles_of_chian): Canon: a great rain forest (rubric Af). The border with Khuresh runs where the Mountains of Heaven end in the Eastern Foothills."
+  },
+  {
+   "name": "ph_khuresh",
+   "zone": "Af",
+   "sources": [
+    "canon: Hinterlands of Khuresh: 'fetid jungles and deadly wastes of the far Hinterlands of Khuresh' | sources/wiki/pages/Hinterlands of Khuresh.wiki",
+    "parallel: Kuala Lumpur, Koppen Af as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Kuala_Lumpur"
+   ],
+   "polygon": [
+    [
+     6240,
+     1760
+    ],
+    [
+     7050,
+     1760
+    ],
+    [
+     7050,
+     2150
+    ],
+    [
+     6850,
+     2450
+    ],
+    [
+     6700,
+     2950
+    ],
+    [
+     6380,
+     2950
+    ],
+    [
+     6280,
+     2500
+    ],
+    [
+     6230,
+     2100
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: the globe's Kingdoms of Kuresh peninsula with the Hollow Heights, the Insect Mountains and the Wyrd Jungles, south to the Gates of Calith; the Lost Isles of Elithis (drawn) left out. Research (g8_ph_khuresh_jungle): Canon: jungle (infobox climate Tropical; Wasteland in the far south). Khuresh is Southeast Asia (Hinterlands of Khuresh.wiki trivia); Kuala Lumpur is on the Malay peninsula. The southern \"wasteland\" has no row; it falls to other tiers."
+  },
+  {
+   "name": "ph_ind_north",
+   "zone": "Cfa",
+   "sources": [
+    "parallel: Delhi, Koppen Cwa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Delhi"
+   ],
+   "polygon": [
+    [
+     5380,
+     1680
+    ],
+    [
+     5850,
+     1740
+    ],
+    [
+     6150,
+     1600
+    ],
+    [
+     6280,
+     1650
+    ],
+    [
+     6280,
+     1790
+    ],
+    [
+     5380,
+     1790
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: northern Ind under the Celestial Mountains; Gnoblar Country north of it left to the fallback. Research (g8_ph_ind_north): Ind is based on India (Kingdoms of Ind.wiki trivia); the northern plains match Delhi (Cwa -> Cfa, bordering BSh). Frost-free either way."
+  },
+  {
+   "name": "ph_ind_plains",
+   "zone": "Aw",
+   "sources": [
+    "canon: Kingdoms of Ind: 'lure the adventurous to this sweltering realm' | sources/wiki/pages/Kingdoms of Ind.wiki",
+    "parallel: Mumbai, Koppen Aw as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Mumbai"
+   ],
+   "polygon": [
+    [
+     5380,
+     1790
+    ],
+    [
+     6280,
+     1790
+    ],
+    [
+     6280,
+     2260
+    ],
+    [
+     5380,
+     2260
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: the Kingdoms of Ind peninsula south of the northern band. Research (g8_ph_ind_plains): Canon: sweltering, hot all year (fixes the A group; the infobox \"temperate\" conflicts, so the narrative text was preferred). Ind is based on India (Kingdoms of Ind.wiki trivia). Mumbai and Kolkata are both Aw on Wikipedia."
+  },
+  {
+   "name": "ph_ind_rainforest",
+   "zone": "Af",
+   "sources": [
+    "canon: Kingdoms of Ind: 'reside in the verdant rainforests of central Ind' | sources/wiki/pages/Kingdoms of Ind.wiki"
+   ],
+   "polygon": [
+    [
+     5650,
+     1820
+    ],
+    [
+     6080,
+     1820
+    ],
+    [
+     6150,
+     1950
+    ],
+    [
+     6000,
+     2060
+    ],
+    [
+     5700,
+     2060
+    ],
+    [
+     5620,
+     1950
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: central Ind around the globe's Kingdoms of Ind label. Research (g8_ph_ind_rainforest): Canon: rainforest in the central region (infobox: temperate with rainforests in the central region). Western Ghats/Kerala (Kochi, Am) is the Earth analogue, so Am is the alternative if a dry season is wanted."
+  },
+  {
+   "name": "ph_southern_wastes",
+   "zone": "ET",
+   "sources": [
+    "canon: Southern Wastes of Chaos: 'are the counterpart to the northern' | sources/wiki/pages/Southern Wastes of Chaos.wiki",
+    "canon: Chaos Wastes: 'a hellish region of barren tundra' | sources/wiki/pages/Chaos Wastes.wiki"
+   ],
+   "polygon": [
+    [
+     6440,
+     2960
+    ],
+    [
+     6800,
+     2960
+    ],
+    [
+     6870,
+     3615
+    ],
+    [
+     6420,
+     3615
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: the south-polar landmass below the Gates of Calith (35S-57S on the canvas). Research (g8_ph_southern_wastes): Canon covers the south only as the counterpart of the north, and the north is tundra, so ET. The Southern Wastes page says little to no information exists."
+  },
+  {
+   "name": "ph_abyssal_glacier",
+   "zone": "EF",
+   "sources": [
+    "canon: Southern Wastes of Chaos: 'The great Abyssal Glacier is located south of' | sources/wiki/pages/Southern Wastes of Chaos.wiki"
+   ],
+   "polygon": [
+    [
+     6540,
+     3455
+    ],
+    [
+     6665,
+     3455
+    ],
+    [
+     6690,
+     3615
+    ],
+    [
+     6515,
+     3615
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: the globe's white ice field at the landmass's southern end; that it is the Abyssal Glacier is Claude's reading (canon names the glacier, not its place). Research (g8_ph_abyssal_glacier): LOW CONFIDENCE on extent: canon names a glacier, not its size. Fateweaver's Crevasse and Volulltrax (a port on the southern ocean) sit on it, so EF only in a thin southern strip."
+  },
+  {
+   "name": "ph_araby_great_desert",
+   "zone": "BWh",
+   "sources": [
+    "canon: Araby: 'the great desert stretches for hundreds of miles towards the [[Land of the Dead]]' | sources/wiki/pages/Araby.wiki",
+    "canon: Araby: 'Araby is a hot, dry place, where water is never plentiful' | sources/wiki/pages/Araby.wiki"
+   ],
+   "polygon": [
+    [
+     3480,
+     1560
+    ],
+    [
+     3950,
+     1500
+    ],
+    [
+     3990,
+     1950
+    ],
+    [
+     3800,
+     1900
+    ],
+    [
+     3560,
+     1880
+    ],
+    [
+     3480,
+     1750
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: the globe's Great Desert of Araby east of the Atalan Mountains to the Nehekhara border (drawn). Research (g5_south_araby_great_desert): Hot desert fixed by canon (infobox climate Desert, hot dry)."
+  },
+  {
+   "name": "ph_araby_south",
+   "zone": "BSh",
+   "sources": [
+    "canon: Araby: 'South of the [[River of Serpents]], the land is not so fertile, and the terrain is much drier.' | sources/wiki/pages/Araby.wiki"
+   ],
+   "polygon": [
+    [
+     3180,
+     1850
+    ],
+    [
+     3350,
+     1810
+    ],
+    [
+     3560,
+     1840
+    ],
+    [
+     3800,
+     1900
+    ],
+    [
+     3800,
+     2110
+    ],
+    [
+     3180,
+     2110
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: southern Araby to the Gulf of Medes. Research (g5_south_araby_south): Canon: drier, much of Araby desert or shrubland. BSh vs BWh is a judgement; the Atalan Mountains (snow on the peaks per the page quote) get no row."
+  },
+  {
+   "name": "ph_araby_coast",
+   "zone": "Cs",
+   "sources": [
+    "canon: Araby: 'The coastal zones of Araby are prosperous and fertile' | sources/wiki/pages/Araby.wiki",
+    "parallel: Algiers, Algeria (Maghreb coast), Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Algiers"
+   ],
+   "polygon": [
+    [
+     3180,
+     1420
+    ],
+    [
+     3960,
+     1420
+    ],
+    [
+     3950,
+     1500
+    ],
+    [
+     3480,
+     1560
+    ],
+    [
+     3330,
+     1600
+    ],
+    [
+     3300,
+     1810
+    ],
+    [
+     3180,
+     1850
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: Araby's north (Pirate Coast) and west coastal belt, about 50-80 km deep. Research (g5_south_araby_coast): Canon fixes only fertile coast in a hot dry land, so the parallel (Araby = Arabia/Maghreb coast) picks Cs."
+  },
+  {
+   "name": "ph_southlands_desert",
+   "zone": "BWh",
+   "sources": [
+    "canon: Southlands: 'Its northern land mass is a barren wasteland of deserts' | sources/wiki/pages/Southlands.wiki"
+   ],
+   "polygon": [
+    [
+     3950,
+     1700
+    ],
+    [
+     4560,
+     1700
+    ],
+    [
+     4560,
+     2080
+    ],
+    [
+     4400,
+     2110
+    ],
+    [
+     4150,
+     2080
+    ],
+    [
+     3950,
+     2110
+    ],
+    [
+     3820,
+     2000
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: the globe's Great Sandy Desert, Lost Valley and Plain of Tuskers west of the Great Mountains. Research (g5_south_southlands_desert): Infobox: desert in the north."
+  },
+  {
+   "name": "ph_southlands_jungle",
+   "zone": "Af",
+   "sources": [
+    "canon: Southlands: 'Desert in the north, tropical rain forest in the south' | sources/wiki/pages/Southlands.wiki",
+    "canon: Shifting Mangrove Coastline: 'an immense, extended mangrove swamp for miles on end' | sources/wiki/pages/Shifting Mangrove Coastline.wiki"
+   ],
+   "polygon": [
+    [
+     3700,
+     2110
+    ],
+    [
+     3950,
+     2110
+    ],
+    [
+     4150,
+     2080
+    ],
+    [
+     4400,
+     2110
+    ],
+    [
+     4560,
+     2080
+    ],
+    [
+     4560,
+     1700
+    ],
+    [
+     5000,
+     1700
+    ],
+    [
+     5000,
+     2640
+    ],
+    [
+     4600,
+     2660
+    ],
+    [
+     4200,
+     2640
+    ],
+    [
+     3950,
+     2560
+    ],
+    [
+     3700,
+     2400
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: the Southlands from Tlaqua and the Kingdom of Beasts south to Teotiqua and the Dragonlions Savannah, about 21S; the far south (Zlatlan, the globe's Zlatan Desert) left to the class table. Research (g5_south_southlands_jungle): Infobox gives tropical rain forest in the south; far south at map lat -35 to -40 conflicts with Earth latitude, canon wins. Snow-capped Great Mountains get no row."
+  },
+  {
+   "name": "ph_southlands_savannah",
+   "zone": "Aw",
+   "sources": [
+    "canon: Southlands: 'a geographical region consisting of both savannah and jungle' | sources/wiki/pages/Southlands.wiki"
+   ],
+   "polygon": [
+    [
+     4220,
+     2430
+    ],
+    [
+     4400,
+     2400
+    ],
+    [
+     4560,
+     2440
+    ],
+    [
+     4580,
+     2600
+    ],
+    [
+     4380,
+     2630
+    ],
+    [
+     4200,
+     2580
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: the globe's Dragonlions Savannah. Research (g5_south_southlands_savannah): Savannah canon; wet-dry grassland with trees = Aw. Small and interleaved with jungle; drawable as a band."
+  },
+  {
+   "name": "ph_naggaroth_arctic",
+   "zone": "ET",
+   "sources": [
+    "canon: Naggaroth: 'The northern plains of Naggaroth are barren and windswept expanses' | sources/wiki/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'crisscrossing the ice fields, carving elaborate canyons and deep ravines in the frozen ground' | sources/wiki/pages/Naggaroth.wiki",
+    "parallel: Iqaluit, Nunavut, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Iqaluit"
+   ],
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     2600,
+     0
+    ],
+    [
+     2600,
+     600
+    ],
+    [
+     2300,
+     560
+    ],
+    [
+     2000,
+     470
+    ],
+    [
+     1640,
+     470
+    ],
+    [
+     1500,
+     560
+    ],
+    [
+     1130,
+     620
+    ],
+    [
+     0,
+     560
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: Naggaroth north of about 62N: the Land of Chill, the Ironfrost Glacier and the Arctic shore. Research (g7_pl_naggaroth_arctic): Canon names the northern plains barren ice fields. EF on the far-north fringe has no source."
+  },
+  {
+   "name": "ph_naggaroth_black_forests",
+   "zone": "Dc",
+   "sources": [
+    "canon: Naggaroth: 'The Black Forests situated in northern Naggaroth cover the landscape with dark, forbidding trees' | sources/wiki/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'Naggarond, the Tower of Cold or the City of Cold' | sources/wiki/pages/Naggaroth.wiki",
+    "parallel: Yellowknife, Canada (boreal Canada), Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Yellowknife"
+   ],
+   "polygon": [
+    [
+     1130,
+     620
+    ],
+    [
+     1500,
+     560
+    ],
+    [
+     1640,
+     470
+    ],
+    [
+     2000,
+     470
+    ],
+    [
+     2300,
+     560
+    ],
+    [
+     2600,
+     600
+    ],
+    [
+     2600,
+     860
+    ],
+    [
+     2100,
+     880
+    ],
+    [
+     1800,
+     950
+    ],
+    [
+     1500,
+     900
+    ],
+    [
+     1130,
+     940
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: Naggaroth about 50-62N from the Iron/Blackspine Mountains to the east coast; the western islets left out. Research (g7_pl_naggaroth_black_forests): Canon: pine and black forests, Land of Chill, snowstorms at Ghrond. Dc by the conifer-forest rubric. Sits on the Dc/ET line to the north."
+  },
+  {
+   "name": "ph_naggaroth_south",
+   "zone": "Df",
+   "sources": [
+    "canon: Naggaroth: 'the [[Dark Elves]] maintain huge plantations to feed their cities' | sources/wiki/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'Further south, the thin soil is more fertile, allowing sparse pine forests to grow.' | sources/wiki/pages/Naggaroth.wiki",
+    "parallel: Winnipeg, Canada, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Winnipeg"
+   ],
+   "polygon": [
+    [
+     1130,
+     940
+    ],
+    [
+     1500,
+     900
+    ],
+    [
+     1800,
+     950
+    ],
+    [
+     2100,
+     880
+    ],
+    [
+     2450,
+     860
+    ],
+    [
+     2450,
+     1150
+    ],
+    [
+     2000,
+     1150
+    ],
+    [
+     1990,
+     1230
+    ],
+    [
+     1910,
+     1230
+    ],
+    [
+     1800,
+     1360
+    ],
+    [
+     1660,
+     1150
+    ],
+    [
+     1500,
+     1150
+    ],
+    [
+     1240,
+     1190
+    ],
+    [
+     1130,
+     1240
+    ]
+   ],
+   "note": "placed_by Claude 2026-11-28 on the reprojected globe: Naggaroth about 40-50N: the Plain of Spiders, the Titan Peaks, the Doom Glades and the Bleak Coast, south to the drawn isthmus states (traced along their border). Research (g7_pl_naggaroth_south_plantations): Canon: farmed plantations further south (Df), though thin soil and sparse pines hint Dc. Sits on the Df/Dc line; a milder Pacific coast (Cfb) has no source."
+  },
+  {
+   "name": "g1_norsca_arctic_north",
+   "zone": "ET",
+   "sources": [
+    "canon: Norsca: 'immense seas of glacial pack ice stretch down and cover nearly the entirety of the upper half of the country' | sources/wiki/pages/Norsca.wiki",
+    "canon: Norsca: 'Arctic tundra' | sources/wiki/pages/Norsca.wiki",
+    "parallel: Longyearbyen, Svalbard, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Longyearbyen"
+   ],
+   "states": [
+    {
+     "state": "STATE_KRAKEN_COAST",
+     "anchor": [
+      4386,
+      299
+     ]
+    },
+    {
+     "state": "STATE_NORTH_CAPE",
+     "anchor": [
+      4323,
+      259
+     ]
+    },
+    {
+     "state": "STATE_VARG_CAMP",
+     "anchor": [
+      4289,
+      203
+     ]
+    },
+    {
+     "state": "STATE_VIDARHEIM",
+     "anchor": [
+      4486,
+      338
+     ]
+    },
+    {
+     "state": "STATE_FJORD_COAST",
+     "anchor": [
+      4040,
+      304
+     ]
+    },
+    {
+     "state": "STATE_NAGLFARI_COAST",
+     "anchor": [
+      4152,
+      261
+     ]
+    },
+    {
+     "state": "STATE_EAGLE_S_PEAK",
+     "anchor": [
+      4268,
+      287
+     ]
+    },
+    {
+     "state": "STATE_MONOLITH_OF_INGVAR",
+     "anchor": [
+      4179,
+      324
+     ]
+    },
+    {
+     "state": "STATE_HELSPIRE_COAST",
+     "anchor": [
+      3926,
+      345
+     ]
+    },
+    {
+     "state": "STATE_NORSVEG_PLAIN",
+     "anchor": [
+      4003,
+      360
+     ]
+    },
+    {
+     "state": "STATE_NAGLFARI_MOUNTAINS",
+     "anchor": [
+      4085,
+      361
+     ]
+    },
+    {
+     "state": "STATE_MOUNTAINS_OF_HEL",
+     "anchor": [
+      4365,
+      351
+     ]
+    }
+   ],
+   "note": "Canon ices over nearly the upper half of Norsca and gives its climate as Arctic tundra; these states lie north of about canvas y 370 (map lat >= ~65.5). Longyearbyen names ET. Dc/ET line crosses the peninsula near map lat 65-66; Naglfari Coast, Fjord Coast and Helspire Coast are the likeliest to be argued down to Dc (seed physics said Dc)."
+  },
+  {
+   "name": "g1_norsca_ice_ranges",
+   "zone": "ET",
+   "sources": [
+    "canon: Norsca: 'Massive frozen glaciers are a common sight, particularly in the arctic climes of the northernmost parts of the peninsula' | sources/wiki/pages/Norsca.wiki",
+    "canon: Norsca: 'Arctic tundra' | sources/wiki/pages/Norsca.wiki",
+    "parallel: Longyearbyen, Svalbard, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Longyearbyen"
+   ],
+   "states": [
+    {
+     "state": "STATE_TROLLHEIM_MOUNTAINS",
+     "anchor": [
+      4246,
+      380
+     ]
+    },
+    {
+     "state": "STATE_GIANTHOME_MOUNTAINS",
+     "anchor": [
+      4428,
+      380
+     ]
+    },
+    {
+     "state": "STATE_BRENNUN_S_ENCAMPMENT",
+     "anchor": [
+      4329,
+      415
+     ]
+    },
+    {
+     "state": "STATE_BLACK_BLOOD_PASS",
+     "anchor": [
+      4415,
+      458
+     ]
+    },
+    {
+     "state": "STATE_HELSPIRE_MOUNTAINS",
+     "anchor": [
+      3991,
+      415
+     ]
+    },
+    {
+     "state": "STATE_WEST_HELSPIRE_MOUNTAINS",
+     "anchor": [
+      3929,
+      408
+     ]
+    },
+    {
+     "state": "STATE_ULFWRENAR_MOUNTAINS",
+     "anchor": [
+      4064,
+      454
+     ]
+    },
+    {
+     "state": "STATE_CLAW_COAST",
+     "anchor": [
+      3991,
+      476
+     ]
+    }
+   ],
+   "note": "Interior ranges: canon has glaciers and icy peaks; ET, not EF, because no source says a whole state is permanent ice. EF is a candidate for the ice-capped cores if Chris wants it. Claw Coast is an inland mountain state despite its name. Also covers northern Troll Country mountains (scrubby tundra canon on the Troll Country page)."
+  },
+  {
+   "name": "g1_norsca_vannheim",
+   "zone": "ET",
+   "sources": [
+    "canon: Vanaheim Mountains: 'capped with snow year round' | sources/wiki/pages/Vanaheim Mountains.wiki",
+    "canon: Norsca: 'Arctic tundra' | sources/wiki/pages/Norsca.wiki",
+    "parallel: Longyearbyen, Svalbard, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Longyearbyen"
+   ],
+   "states": [
+    {
+     "state": "STATE_VANNHEIM_MOUNTAINS",
+     "anchor": [
+      3929,
+      476
+     ]
+    }
+   ],
+   "note": "Canon: peaks capped with snow year round. ET; EF arguable for the caps (rubric: permanent ice) but the state is mostly flank."
+  },
+  {
+   "name": "g1_norsca_hell_pit",
+   "zone": "ET",
+   "sources": [
+    "canon: Hell Pit: 'in a snowy mountainside' | sources/wiki/pages/Hell Pit.wiki",
+    "canon: Norsca: 'Arctic tundra' | sources/wiki/pages/Norsca.wiki",
+    "parallel: Longyearbyen, Svalbard, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Longyearbyen"
+   ],
+   "states": [
+    {
+     "state": "STATE_HELL_PIT",
+     "anchor": [
+      4484,
+      498
+     ]
+    },
+    {
+     "state": "STATE_HELL_PIT_DEPTHS",
+     "anchor": [
+      4502,
+      517
+     ]
+    },
+    {
+     "state": "STATE_FLESHWARREN",
+     "anchor": [
+      4482,
+      514
+     ]
+    }
+   ],
+   "note": "Hell Pit sits in a snowy mountainside on the Worlds Edge spur; Norsca tundra canon plus an ET parallel. LOW confidence: could be Dc with snow cover; no canon on its summers."
+  },
+  {
+   "name": "g1_norsca_west_coast_dc",
+   "zone": "Dc",
+   "sources": [
+    "canon: Norsca: 'plagued by lethal winters for more than half the year' | sources/wiki/pages/Norsca.wiki",
+    "canon: Norsca: 'during the summer months, the air of Norsca warms just enough to enliven the sparse stretches of land suitable for farming' | sources/wiki/pages/Norsca.wiki",
+    "parallel: Tromsø, Norway, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Troms%C3%B8"
+   ],
+   "states": [
+    {
+     "state": "STATE_NORTH_NORSE_COAST",
+     "anchor": [
+      3889,
+      374
+     ]
+    },
+    {
+     "state": "STATE_BJORNLING_S_GATHERING",
+     "anchor": [
+      3873,
+      416
+     ]
+    },
+    {
+     "state": "STATE_GLOOMWRACK_COAST",
+     "anchor": [
+      3876,
+      488
+     ]
+    },
+    {
+     "state": "STATE_ELDAGRIMM_GULF",
+     "anchor": [
+      3910,
+      538
+     ]
+    },
+    {
+     "state": "STATE_ULFWRENAR_COAST",
+     "anchor": [
+      4110,
+      496
+     ]
+    },
+    {
+     "state": "STATE_STROVENGAARD",
+     "anchor": [
+      3980,
+      541
+     ]
+    },
+    {
+     "state": "STATE_MERMEDUS_COAST",
+     "anchor": [
+      4048,
+      525
+     ]
+    },
+    {
+     "state": "STATE_BAY_OF_BLADES",
+     "anchor": [
+      4151,
+      432
+     ]
+    },
+    {
+     "state": "STATE_THORSHAFN",
+     "anchor": [
+      4246,
+      443
+     ]
+    }
+   ],
+   "note": "Southern half of the coasts: canon winters over half the year, sparse summer farming, fir and taiga inland. Dc by canon; Tromso (Dfc) names the zone. NOT Cfb despite the real Norwegian coast: canon contradicts it. Eldagrimm Gulf and Strovengaard are the mildest and sit on the Dc/Df line (no source for Df). North Norse Coast (y 374) is on the Dc/ET line."
+  },
+  {
+   "name": "g1_norsca_east_coast_dc",
+   "zone": "Dc",
+   "sources": [
+    "canon: Norsca: 'Massive stretches of forest mark a great deal of the land' | sources/wiki/pages/Norsca.wiki",
+    "canon: Norsca: 'during the summer months, the air of Norsca warms just enough to enliven the sparse stretches of land suitable for farming' | sources/wiki/pages/Norsca.wiki",
+    "parallel: Arkhangelsk, Russia, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Arkhangelsk"
+   ],
+   "states": [
+    {
+     "state": "STATE_GOROMADNY_COAST",
+     "anchor": [
+      4645,
+      517
+     ]
+    },
+    {
+     "state": "STATE_FROZEN_COAST",
+     "anchor": [
+      4528,
+      470
+     ]
+    },
+    {
+     "state": "STATE_TALDURSFJORD",
+     "anchor": [
+      4525,
+      382
+     ]
+    },
+    {
+     "state": "STATE_KRAKA_DRAK",
+     "anchor": [
+      4473,
+      401
+     ]
+    }
+   ],
+   "note": "Eastern Norsca on the Frozen Sea: forest and taiga plus short summers, fields at Vinnskor; Arkhangelsk Dfc. Taldursfjord (y 382) is just south of the ET cut and Kraka Drak is a mountain hold that exports grain: both on the Dc/ET line."
+  },
+  {
+   "name": "g1_troll_country_dc",
+   "zone": "Dc",
+   "sources": [
+    "canon: Troll Country: 'no farming is possible' | sources/wiki/pages/Troll Country.wiki",
+    "canon: Troll Country: 'with frosts extending through spring and autumn' | sources/wiki/pages/Troll Country.wiki",
+    "parallel: Vorkuta, Russia, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Vorkuta"
+   ],
+   "states": [
+    {
+     "state": "STATE_TROLL_COUNTRY",
+     "anchor": [
+      4281,
+      504
+     ]
+    },
+    {
+     "state": "STATE_STUREN_RIDGE",
+     "anchor": [
+      4332,
+      496
+     ]
+    },
+    {
+     "state": "STATE_CHAMON_DHAREK",
+     "anchor": [
+      4233,
+      522
+     ]
+    },
+    {
+     "state": "STATE_FORT_STRAGHOV",
+     "anchor": [
+      4384,
+      525
+     ]
+    }
+   ],
+   "note": "Troll Country steppe: canon frost through spring and autumn, several feet of snow, no farming, nomad herders. Dc; Vorkuta names the zone. Steppe here is cold grass, not rubric BSk (canon never says dry). Chamon Dharek (southern) is the mildest and on the Dc/Df line."
+  },
+  {
+   "name": "g1_high_pass",
+   "zone": "ET",
+   "sources": [
+    "canon: High Pass: 'the snow rarely melts - even in the summer' | sources/wiki/pages/High Pass.wiki",
+    "canon: Norsca: 'Arctic tundra' | sources/wiki/pages/Norsca.wiki",
+    "parallel: Longyearbyen, Svalbard, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Longyearbyen"
+   ],
+   "states": [
+    {
+     "state": "STATE_BELYEROVOTA",
+     "anchor": [
+      4703,
+      594
+     ]
+    }
+   ],
+   "note": "Belyerovota is the High Pass: glaciers, snow rarely melts even in summer. ET; EF arguable."
+  },
+  {
+   "name": "g1_kislev_south_df",
+   "zone": "Df",
+   "sources": [
+    "canon: Southern Oblast: 'the Southern Oblast has the mildest climate in the country, and, as a result, is the main farming region' | sources/wiki/pages/Southern Oblast.wiki",
+    "parallel: Kyiv, Ukraine, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Kyiv"
+   ],
+   "states": [
+    {
+     "state": "STATE_SOUTHERN_OBLAST",
+     "anchor": [
+      4446,
+      786
+     ]
+    },
+    {
+     "state": "STATE_THE_DOBRYRION",
+     "anchor": [
+      4442,
+      734
+     ]
+    },
+    {
+     "state": "STATE_IRINASGRAD",
+     "anchor": [
+      4381,
+      769
+     ]
+    }
+   ],
+   "note": "Southern Oblast: mildest climate, oats nearly everywhere, orchards; Kislev city and Irinasgrad in the same farmed belt. Df, Kyiv Dfb. Dobryrion is near the Df/Dc line (seed physics said Dc 69%)."
+  },
+  {
+   "name": "g1_kislev_west_df",
+   "zone": "Df",
+   "sources": [
+    "canon: Western Oblast: 'the Western Oblast has the warmest summers in Kislev' | sources/wiki/pages/Western Oblast.wiki",
+    "canon: Western Oblast: 'Most of the region is composed of steppelands' | sources/wiki/pages/Western Oblast.wiki",
+    "parallel: Kharkiv, Ukraine, Koppen Dfa/Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Kharkiv"
+   ],
+   "states": [
+    {
+     "state": "STATE_WESTERN_OBLAST",
+     "anchor": [
+      4330,
+      716
+     ]
+    },
+    {
+     "state": "STATE_MAZHOROD",
+     "anchor": [
+      4397,
+      687
+     ]
+    }
+   ],
+   "note": "Western Oblast has the warmest summers in Kislev and is farmed in its south; treeless steppe like Ukraine's (Kharkiv Dfa/Dfb, both Df). Mazhorod (central oblast) read as the same belt; both near the Df/Dc line to the north."
+  },
+  {
+   "name": "g1_erengrad",
+   "zone": "Df",
+   "sources": [
+    "canon: Erengrad: 'Erengrad is a dreadful place with foul weather' | sources/wiki/pages/Erengrad.wiki",
+    "canon: Western Oblast: 'the Western Oblast has the warmest summers in Kislev' | sources/wiki/pages/Western Oblast.wiki",
+    "parallel: Saint Petersburg, Russia, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Saint_Petersburg"
+   ],
+   "states": [
+    {
+     "state": "STATE_ERENGRAD",
+     "anchor": [
+      4332,
+      646
+     ]
+    }
+   ],
+   "note": "Baltic-style port at the Lynsk mouth with foul weather, Western Oblast summers; Saint Petersburg Dfb. ON the Df/Dc line: the next state north (Castle Alexandronov) is Dc."
+  },
+  {
+   "name": "g1_kislev_north_dc",
+   "zone": "Dc",
+   "sources": [
+    "canon: Northern Oblast: 'has harsher and longer winters than the more southerly regions of Kislev' | sources/wiki/pages/Northern Oblast.wiki",
+    "canon: Northern Oblast: 'There is no agriculture to speak of' | sources/wiki/pages/Northern Oblast.wiki",
+    "parallel: Syktyvkar, Russia, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Syktyvkar"
+   ],
+   "states": [
+    {
+     "state": "STATE_NORTHERN_OBLAST",
+     "anchor": [
+      4363,
+      594
+     ]
+    },
+    {
+     "state": "STATE_DUSHYKA",
+     "anchor": [
+      4416,
+      591
+     ]
+    },
+    {
+     "state": "STATE_CASTLE_ALEXANDRONOV",
+     "anchor": [
+      4266,
+      599
+     ]
+    },
+    {
+     "state": "STATE_UNGOL_STEPPES",
+     "anchor": [
+      4305,
+      569
+     ]
+    },
+    {
+     "state": "STATE_THE_GOLINYI",
+     "anchor": [
+      4458,
+      550
+     ]
+    },
+    {
+     "state": "STATE_SEPUKZY",
+     "anchor": [
+      4538,
+      598
+     ]
+    }
+   ],
+   "note": "Northernmost oblast: longer winters, no agriculture, grazing steppe, Troll Country border. Dc (herding, short summers); Syktyvkar Dfc. Df/Dc line runs near map lat ~59. Golinyi (60.9) and Sepukzy are on the Dc/ET line."
+  },
+  {
+   "name": "g1_kislev_east_dc",
+   "zone": "Dc",
+   "sources": [
+    "canon: Eastern Oblast: 'Much of the Eastern Oblast is true steppeland' | sources/wiki/pages/Eastern Oblast.wiki",
+    "canon: Kislev: 'Temperate to taiga as one moves northward across the' | sources/wiki/pages/Kislev.wiki",
+    "parallel: Syktyvkar, Russia, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Syktyvkar"
+   ],
+   "states": [
+    {
+     "state": "STATE_EASTERN_OBLAST",
+     "anchor": [
+      4473,
+      623
+     ]
+    },
+    {
+     "state": "STATE_THE_TAIGA",
+     "anchor": [
+      4472,
+      682
+     ]
+    },
+    {
+     "state": "STATE_KISLEV_FOOTHILLS",
+     "anchor": [
+      4530,
+      716
+     ]
+    },
+    {
+     "state": "STATE_THE_ROPSALS",
+     "anchor": [
+      4579,
+      622
+     ]
+    }
+   ],
+   "note": "Eastern Oblast: true steppe, croplands only south of the Lynsk, foothill timber; Kislev canon runs temperate to taiga northward. Dc. The Taiga has a cropland note and could be Df: on the Df/Dc line. Ropsals (highland, map lat 58.8) is on the Dc/ET line."
+  },
+  {
+   "name": "g1_kislev_far_north",
+   "zone": "ET",
+   "sources": [
+    "canon: Kislev: 'arctic tundra in the far north' | sources/wiki/pages/Kislev.wiki",
+    "canon: High Pass: 'the snow rarely melts - even in the summer' | sources/wiki/pages/High Pass.wiki"
+   ],
+   "states": [
+    {
+     "state": "STATE_GOROMADNY_HOLD",
+     "anchor": [
+      4556,
+      526
+     ]
+    },
+    {
+     "state": "STATE_HIGH_PASS",
+     "anchor": [
+      4637,
+      574
+     ]
+    }
+   ],
+   "note": "Far-northern mountains of Kislev: canon arctic tundra in the far north; High Pass snow rarely melts even in summer. ET (EF arguable for High Pass)."
+  },
+  {
+   "name": "g1_empire_nw_cfb",
+   "zone": "Cfb",
+   "sources": [
+    "canon: Nordland: 'lashed by storms in fall and winter' | sources/wiki/pages/Nordland.wiki",
+    "canon: The Wasteland: 'The frequent winter rains turn the downs into a morass' | sources/wiki/pages/The Wasteland.wiki",
+    "parallel: Hamburg, Germany, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Hamburg"
+   ],
+   "states": [
+    {
+     "state": "STATE_WEST_NORDLAND",
+     "anchor": [
+      4058,
+      686
+     ]
+    },
+    {
+     "state": "STATE_EAST_NORDLAND",
+     "anchor": [
+      4138,
+      677
+     ]
+    },
+    {
+     "state": "STATE_SCHADENSUMPF",
+     "anchor": [
+      4056,
+      724
+     ]
+    },
+    {
+     "state": "STATE_THE_WASTELAND",
+     "anchor": [
+      4005,
+      713
+     ]
+    },
+    {
+     "state": "STATE_LAURELORN_FOREST",
+     "anchor": [
+      4063,
+      661
+     ]
+    }
+   ],
+   "note": "North-west Empire coast and marsh: storms and winter rain, no snow canon; Empire modelled on north Germany, Hamburg Cfb. ON the Cfb/Df line: the Nordland coast is cold and desolate in canon and could argue Df (seed physics said Df 97-100%). Laurelorn has no usable canon; read by position."
+  },
+  {
+   "name": "g1_empire_ostland_df",
+   "zone": "Df",
+   "sources": [
+    "parallel: Riga, Latvia, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Riga"
+   ],
+   "states": [
+    {
+     "state": "STATE_NORTH_OSTLAND",
+     "anchor": [
+      4216,
+      690
+     ]
+    },
+    {
+     "state": "STATE_BOHSENFELS",
+     "anchor": [
+      4259,
+      689
+     ]
+    }
+   ],
+   "note": "Ostland, Forest of Shadows toward Kislev; Baltic hinterland parallel, Riga Dfb. No weather canon. On the Cfb/Df line (Nordland border)."
+  },
+  {
+   "name": "g1_empire_ostermark_df",
+   "zone": "Df",
+   "sources": [
+    "canon: Ostermark: 'Deep snowfalls blanket the land in winter' | sources/wiki/pages/Ostermark.wiki",
+    "parallel: Lviv, Ukraine, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Lviv"
+   ],
+   "states": [
+    {
+     "state": "STATE_WEST_OSTERMARK",
+     "anchor": [
+      4334,
+      866
+     ]
+    },
+    {
+     "state": "STATE_BECHAFEN",
+     "anchor": [
+      4374,
+      837
+     ]
+    },
+    {
+     "state": "STATE_GRYPHON_WOOD",
+     "anchor": [
+      4326,
+      804
+     ]
+    },
+    {
+     "state": "STATE_THE_VELDT",
+     "anchor": [
+      4426,
+      821
+     ]
+    }
+   ],
+   "note": "Ostermark: deep winter snow, rural agricultural province. Df; eastern-Poland/west-Ukraine parallel, Lviv Dfb."
+  },
+  {
+   "name": "g1_empire_talabec_df",
+   "zone": "Df",
+   "sources": [
+    "parallel: Krakow, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Krak%C3%B3w"
+   ],
+   "states": [
+    {
+     "state": "STATE_SOUTH_TALABECLAND",
+     "anchor": [
+      4187,
+      872
+     ]
+    },
+    {
+     "state": "STATE_VOLGEN",
+     "anchor": [
+      4139,
+      852
+     ]
+    },
+    {
+     "state": "STATE_NORTH_TALABECLAND",
+     "anchor": [
+      4247,
+      823
+     ]
+    },
+    {
+     "state": "STATE_EAST_TALABECLAND",
+     "anchor": [
+      4255,
+      861
+     ]
+    }
+   ],
+   "note": "Talabecland (Great Forest): no climate canon; central-Germany parallel, Berlin Cfb (page says it borders Dfb). ON the Cfb/Df line, especially East and North Talabecland next to Ostermark (Df). Low confidence on the line."
+  },
+  {
+   "name": "g2_marienburg",
+   "zone": "Cfb",
+   "sources": [
+    "canon: Marienburg: 'With the regular rains, sucking mires' | sources/wiki/pages/Marienburg.wiki",
+    "parallel: Amsterdam, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Amsterdam"
+   ],
+   "states": [
+    {
+     "state": "STATE_MARIENBURG",
+     "anchor": [
+      3964,
+      785
+     ]
+    }
+   ],
+   "note": "Rain all year in a swamp coast (canon) with no snow text; the Wasteland is the Netherlands analogue. Frost-free Cfb coast; the Cfb/Df line starts just east of it."
+  },
+  {
+   "name": "g2_west_middenland",
+   "zone": "Cfb",
+   "sources": [
+    "parallel: Hanover, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Hanover"
+   ],
+   "states": [
+    {
+     "state": "STATE_WEST_MIDDENLAND",
+     "anchor": [
+      4070,
+      759
+     ]
+    }
+   ],
+   "note": "Western Drakwald by the Wasteland, the Hanover/Lower Saxony position. Sits ON the Cfb/Df line; canon calls Middenland winters snowy generally but names nothing for this west end, so the call is parallel-only and the weakest here."
+  },
+  {
+   "name": "g2_middenland_core",
+   "zone": "Df",
+   "sources": [
+    "canon: Middenland: 'The frozen forests of Middenland' | sources/wiki/pages/Middenland.wiki",
+    "parallel: Warsaw, Koppen Cfb or Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Warsaw"
+   ],
+   "states": [
+    {
+     "state": "STATE_MIDDENHEIM",
+     "anchor": [
+      4153,
+      746
+     ]
+    },
+    {
+     "state": "STATE_MIDDENLAND_PROPER",
+     "anchor": [
+      4113,
+      794
+     ]
+    },
+    {
+     "state": "STATE_SOUTH_MIDDENLAND",
+     "anchor": [
+      4154,
+      808
+     ]
+    },
+    {
+     "state": "STATE_DRAKWALD_FOREST",
+     "anchor": [
+      4037,
+      810
+     ]
+    }
+   ],
+   "note": "Canon image of snowbound forest; Warsaw (north-central Poland) parallel gives Df. Drakwald Forest and Middenland Proper lie near the Cfb/Df line (Warsaw itself is Cfb or Dfb by isotherm)."
+  },
+  {
+   "name": "g2_hochland_ostland",
+   "zone": "Df",
+   "sources": [
+    "canon: Hochland: 'Heavy snows in the winter and rains in the spring make Hochland towns susceptible to flooding' | sources/wiki/pages/Hochland.wiki",
+    "canon: Ostland: 'Ostland is a realm of damp, creeping mists and shifting shadows' | sources/wiki/pages/Ostland.wiki",
+    "parallel: Krakow, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Krak%C3%B3w"
+   ],
+   "states": [
+    {
+     "state": "STATE_HOCHLAND",
+     "anchor": [
+      4221,
+      771
+     ]
+    },
+    {
+     "state": "STATE_SOUTH_OSTLAND",
+     "anchor": [
+      4282,
+      761
+     ]
+    }
+   ],
+   "note": "Snow lies in winter (Hochland canon) and the east is the continental end of the Empire; Krakow-type Dfb. South Ostland is the Ostermark-adjacent north-east, snowier than Hochland; Df/Dc line not crossed on canon."
+  },
+  {
+   "name": "g2_middle_mountains",
+   "zone": "Df",
+   "sources": [
+    "parallel: Zakopane, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Zakopane"
+   ],
+   "states": [
+    {
+     "state": "STATE_MIDDLE_MOUNTAINS",
+     "anchor": [
+      4209,
+      722
+     ]
+    }
+   ],
+   "note": "Forested mid-height range (Harz/Tatra-foothill analogue); no canon on its climate. Sits on the Df/Dc line; Df chosen because canon gives no severe-winter text."
+  },
+  {
+   "name": "g2_sylvania",
+   "zone": "Df",
+   "sources": [
+    "canon: Sylvania: 'It is a land of harsh winters that paint the ground blindingly white.' | sources/wiki/pages/Sylvania.wiki",
+    "parallel: Cluj-Napoca (Transylvania), Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cluj-Napoca"
+   ],
+   "states": [
+    {
+     "state": "STATE_DRAKENHOF",
+     "anchor": [
+      4353,
+      945
+     ]
+    },
+    {
+     "state": "STATE_EAST_SYLVANIA",
+     "anchor": [
+      4385,
+      915
+     ]
+    },
+    {
+     "state": "STATE_WEST_SYLVANIA",
+     "anchor": [
+      4314,
+      912
+     ]
+    },
+    {
+     "state": "STATE_AULD_RYDING",
+     "anchor": [
+      4333,
+      984
+     ]
+    }
+   ],
+   "note": "Canon: harsh, snowy winters; Sylvania is the Transylvania analogue (Dfb). East Sylvania and Auld Ryding at the World Edge Mountains foot may be Dc; canon does not say, so Df. Auld Ryding identity is inferred."
+  },
+  {
+   "name": "g2_stirland_averland_moot",
+   "zone": "Df",
+   "sources": [
+    "parallel: Krakow, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Krak%C3%B3w"
+   ],
+   "states": [
+    {
+     "state": "STATE_EAST_STIRLAND",
+     "anchor": [
+      4242,
+      934
+     ]
+    },
+    {
+     "state": "STATE_WEST_STIRLAND",
+     "anchor": [
+      4164,
+      931
+     ]
+    },
+    {
+     "state": "STATE_WURTBAD",
+     "anchor": [
+      4205,
+      909
+     ]
+    },
+    {
+     "state": "STATE_MOOTLAND",
+     "anchor": [
+      4292,
+      965
+     ]
+    },
+    {
+     "state": "STATE_AVERHEIM",
+     "anchor": [
+      4211,
+      970
+     ]
+    },
+    {
+     "state": "STATE_EAST_AVERLAND",
+     "anchor": [
+      4271,
+      1008
+     ]
+    },
+    {
+     "state": "STATE_WEST_AVERLAND",
+     "anchor": [
+      4200,
+      992
+     ]
+    }
+   ],
+   "note": "Interior and east of the Empire, central Germany/Poland on the Spec list and Chris winters-like-Germany ruling; canon names no climate here beyond Sylvanian-border snow. Df warm-summer grain and wine country. Interior Cfb/Df line: Germany is borderline, Dfb chosen for the east."
+  },
+  {
+   "name": "g2_wissenland",
+   "zone": "Df",
+   "sources": [
+    "canon: Wissenland: 'The brutal winters of Wissenland can easily kill the weak or careless.' | sources/wiki/pages/Wissenland.wiki",
+    "parallel: Innsbruck, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Innsbruck"
+   ],
+   "states": [
+    {
+     "state": "STATE_WISSENLAND",
+     "anchor": [
+      4125,
+      968
+     ]
+    },
+    {
+     "state": "STATE_SOLLAND",
+     "anchor": [
+      4195,
+      1031
+     ]
+    },
+    {
+     "state": "STATE_KREUTZHOFEN",
+     "anchor": [
+      4144,
+      1041
+     ]
+    }
+   ],
+   "note": "Canon brutal winters in the south-west toward the Grey/Black Mountains; Alpine-foothill parallel Dfb. Kreutzhofen is mountain-edge and could be Dc."
+  },
+  {
+   "name": "g2_reikland",
+   "zone": "Df",
+   "sources": [
+    "canon: Reikland: 'Mannfred's armies marched through the snows towards' | sources/wiki/pages/Reikland.wiki",
+    "parallel: Innsbruck, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Innsbruck"
+   ],
+   "states": [
+    {
+     "state": "STATE_REIKLAND_PROPER",
+     "anchor": [
+      4067,
+      872
+     ]
+    },
+    {
+     "state": "STATE_VORBERGLAND",
+     "anchor": [
+      4003,
+      859
+     ]
+    },
+    {
+     "state": "STATE_REIKWALD_FOREST",
+     "anchor": [
+      4097,
+      912
+     ]
+    },
+    {
+     "state": "STATE_HELMGART",
+     "anchor": [
+      3981,
+      879
+     ]
+    }
+   ],
+   "note": "Canon: snow lies on the road to Altdorf in winter; Vorbergland is Grey Mountains foothill like the Alpine foreland. Reikland Proper is closest to the Cfb/Df line (Altdorf)."
+  },
+  {
+   "name": "g2_grey_passes",
+   "zone": "Dc",
+   "sources": [
+    "canon: Reikland: 'The snows of winter close both passages' | sources/wiki/pages/Reikland.wiki",
+    "parallel: Davos, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Davos"
+   ],
+   "states": [
+    {
+     "state": "STATE_AXE_BITE_PASS",
+     "anchor": [
+      4016,
+      904
+     ]
+    },
+    {
+     "state": "STATE_GREY_LADY_PASS",
+     "anchor": [
+      4048,
+      928
+     ]
+    }
+   ],
+   "note": "Canon: the two Grey Mountains passes are snow-closed in winter; high pass = subalpine (Davos Dfc). On the Df/Dc line; Dc chosen from the closing snows and altitude."
+  },
+  {
+   "name": "g2_couronne",
+   "zone": "Cfb",
+   "sources": [
+    "parallel: Paris, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Paris"
+   ],
+   "states": [
+    {
+     "state": "STATE_MARCHES_OF_COURONNE",
+     "anchor": [
+      3926,
+      739
+     ]
+    }
+   ],
+   "note": "Bretonnian march (France analogue) by the Grey Mountains; canon says dry plains, nothing on temperature. Cfb from northern France; Bretonnia group should confirm."
+  },
+  {
+   "name": "g3_bretonnia_atlantic",
+   "zone": "Cfb",
+   "sources": [
+    "canon: Bretonnia: 'Unlike the Empire, Bretonnia has a kinder climate and is a more easily cultivated land.' | sources/wiki/pages/Bretonnia.wiki",
+    "parallel: Nantes, France (Atlantic coast), Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Nantes"
+   ],
+   "states": [
+    {
+     "state": "STATE_LYONESSE",
+     "anchor": [
+      3739,
+      795
+     ]
+    },
+    {
+     "state": "STATE_LYONESSE_HILLS",
+     "anchor": [
+      3735,
+      748
+     ]
+    },
+    {
+     "state": "STATE_MOUSILLON",
+     "anchor": [
+      3773,
+      846
+     ]
+    },
+    {
+     "state": "STATE_CASTLE_MOUSILLON",
+     "anchor": [
+      3820,
+      866
+     ]
+    },
+    {
+     "state": "STATE_ARTOIS",
+     "anchor": [
+      3807,
+      806
+     ]
+    },
+    {
+     "state": "STATE_L_ANGUILLE",
+     "anchor": [
+      3801,
+      751
+     ]
+    }
+   ],
+   "note": "Atlantic and north-west Bretonnia (Lyonesse, Mousillon, Artois, L'Anguille) read as Brittany and the Loire; canon fixes only the kinder-than-Empire group, Nantes picks Cfb. Not on the Cfb/Df line."
+  },
+  {
+   "name": "g3_bretonnia_north",
+   "zone": "Cfb",
+   "sources": [
+    "canon: Bretonnia: 'Unlike the Empire, Bretonnia has a kinder climate and is a more easily cultivated land.' | sources/wiki/pages/Bretonnia.wiki",
+    "parallel: Paris, France, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Paris"
+   ],
+   "states": [
+    {
+     "state": "STATE_COURONNE",
+     "anchor": [
+      3851,
+      720
+     ]
+    },
+    {
+     "state": "STATE_GISOREUX",
+     "anchor": [
+      3869,
+      823
+     ]
+    },
+    {
+     "state": "STATE_OIS_GAP",
+     "anchor": [
+      3926,
+      808
+     ]
+    }
+   ],
+   "note": "Northern plains round the Sannez and the Gisoreux hills read as the Paris basin and Picardy. Ois Gap is a low hill pass at the Pale Sisters foot kept with Gisoreux; it is the nearest of the three to the Cfb/Df line."
+  },
+  {
+   "name": "g3_bretonnia_east_inland",
+   "zone": "Cfb",
+   "sources": [
+    "canon: Bretonnia: 'Unlike the Empire, Bretonnia has a kinder climate and is a more easily cultivated land.' | sources/wiki/pages/Bretonnia.wiki",
+    "parallel: Dijon, France (inland east), Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Dijon"
+   ],
+   "states": [
+    {
+     "state": "STATE_BASTONNE",
+     "anchor": [
+      3874,
+      898
+     ]
+    },
+    {
+     "state": "STATE_CASTLE_SANGASSE",
+     "anchor": [
+      3911,
+      869
+     ]
+    },
+    {
+     "state": "STATE_NORTH_QUENELLES",
+     "anchor": [
+      3975,
+      922
+     ]
+    },
+    {
+     "state": "STATE_QUENELLES",
+     "anchor": [
+      3977,
+      975
+     ]
+    },
+    {
+     "state": "STATE_GRAVE_OF_CUILEUX",
+     "anchor": [
+      3915,
+      994
+     ]
+    }
+   ],
+   "note": "Inland eastern Bretonnia (Chalons, Grismerie, Brienne) read as Champagne-Burgundy; Dijon is Cfb with continental winters. Cfb/Df line states in the colder east; Cfb kept because canon says kinder climate and the land is arable or pastoral lowland."
+  },
+  {
+   "name": "g3_bretonnia_southwest",
+   "zone": "Cfb",
+   "sources": [
+    "canon: Bretonnia: 'Unlike the Empire, Bretonnia has a kinder climate and is a more easily cultivated land.' | sources/wiki/pages/Bretonnia.wiki",
+    "parallel: Bordeaux, France, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Bordeaux"
+   ],
+   "states": [
+    {
+     "state": "STATE_BORDELEAUX",
+     "anchor": [
+      3822,
+      918
+     ]
+    },
+    {
+     "state": "STATE_AQUITAINE",
+     "anchor": [
+      3846,
+      963
+     ]
+    },
+    {
+     "state": "STATE_BRIONNE",
+     "anchor": [
+      3847,
+      1004
+     ]
+    }
+   ],
+   "note": "Bordeleaux is named from Bordeaux; Aquitaine and Brionne are its south-western neighbours. The Bordeaux page says Cfb bordering Cfa, so this is a Cfb/Cfa edge, both frost-free; Cfb kept."
+  },
+  {
+   "name": "g3_massif_orcal",
+   "zone": "Cfb",
+   "sources": [
+    "canon: Massif Orcal: 'Massif Orcal is based on the real-life' | sources/wiki/pages/Massif Orcal.wiki",
+    "canon: Massif Orcal: 'Scraggly pines cling to some of the upper heights' | sources/wiki/pages/Massif Orcal.wiki",
+    "parallel: Aurillac, Massif Central, France, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Aurillac"
+   ],
+   "states": [
+    {
+     "state": "STATE_MASSIF_ORCAL",
+     "anchor": [
+      3933,
+      933
+     ]
+    }
+   ],
+   "note": "Canon names the Massif Central as the model; the Massif Central town fetched (Aurillac) is Cfb but borders Dfb. A barren pine highland, so a Cfb/Df line state: the high summits would be Df. Zone taken strictly from the fetched code."
+  },
+  {
+   "name": "g3_grey_mountains_df",
+   "zone": "Df",
+   "sources": [
+    "canon: Bretonnia: 'on clear days, the peaks seem to shine from the snow on them' | sources/wiki/pages/Bretonnia.wiki",
+    "canon: Bretonnia: 'cut off from the rest of Bretonnia for months at a time in winter' | sources/wiki/pages/Bretonnia.wiki",
+    "canon: Karak Azgaraz: 'Travel is impossible for all but the hardiest [[Dwarf Ranger]] in winter' | sources/wiki/pages/Karak Azgaraz.wiki",
+    "parallel: Chamonix, French Alps, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Chamonix"
+   ],
+   "states": [
+    {
+     "state": "STATE_PALE_SISTERS",
+     "anchor": [
+      3887,
+      782
+     ]
+    },
+    {
+     "state": "STATE_MONTFORT",
+     "anchor": [
+      3941,
+      863
+     ]
+    },
+    {
+     "state": "STATE_PARRAVON",
+     "anchor": [
+      4018,
+      927
+     ]
+    },
+    {
+     "state": "STATE_CROOKED_CORRIDOR",
+     "anchor": [
+      3951,
+      843
+     ]
+    },
+    {
+     "state": "STATE_NORTH_GREY_MOUNTAINS",
+     "anchor": [
+      4085,
+      957
+     ]
+    },
+    {
+     "state": "STATE_SOUTH_GREY_MOUNTAINS",
+     "anchor": [
+      4106,
+      1024
+     ]
+    }
+   ],
+   "note": "Grey Mountains: snow-bright peaks, communities cut off for months, yet fortified farms grow wheat, barley and hops (Karak Azgaraz, Karak Norn), so grain is farmed: Df, not Dc. Chamonix is the alpine parallel. Parravon (vale) and Pale Sisters (low northern spur) sit on the Cfb/Df line; Crooked Corridor (snow-shut, herding) on the Df/Dc line."
+  },
+  {
+   "name": "g3_athel_loren",
+   "zone": "Cfb",
+   "sources": [
+    "canon: Ariel: 'Winter came early to Athel Loren that year.' | sources/wiki/pages/Ariel.wiki",
+    "canon: Orion: 'reborn into thunderous life on the first day of spring' | sources/wiki/pages/Orion.wiki",
+    "canon: Wood Elves: 'As the first snows of winter began to fall' | sources/wiki/pages/Wood Elves.wiki",
+    "parallel: Limoges, western Massif Central foothills, France, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Limoges"
+   ],
+   "states": [
+    {
+     "state": "STATE_ANMYR",
+     "anchor": [
+      4009,
+      991
+     ]
+    },
+    {
+     "state": "STATE_TORGOVANN",
+     "anchor": [
+      4030,
+      1023
+     ]
+    },
+    {
+     "state": "STATE_YI_EDRI_ETERNOS",
+     "anchor": [
+      4051,
+      1032
+     ]
+    },
+    {
+     "state": "STATE_KING_S_GLADE",
+     "anchor": [
+      4066,
+      1043
+     ]
+    },
+    {
+     "state": "STATE_TAL_ESTH",
+     "anchor": [
+      4070,
+      967
+     ]
+    },
+    {
+     "state": "STATE_WATERFALL_PALACE",
+     "anchor": [
+      4052,
+      968
+     ]
+    },
+    {
+     "state": "STATE_ARGWYLON",
+     "anchor": [
+      4049,
+      993
+     ]
+    },
+    {
+     "state": "STATE_GLADE_OF_ETERNAL_MOONLIGHT",
+     "anchor": [
+      4024,
+      963
+     ]
+    },
+    {
+     "state": "STATE_GLADE_OF_ETERNAL_MIDNIGHT",
+     "anchor": [
+      4024,
+      1053
+     ]
+    },
+    {
+     "state": "STATE_TYR_VANNA",
+     "anchor": [
+      4085,
+      1068
+     ]
+    },
+    {
+     "state": "STATE_TALSYN",
+     "anchor": [
+      4059,
+      1068
+     ]
+    },
+    {
+     "state": "STATE_HALLS_OF_EQUOS",
+     "anchor": [
+      4038,
+      1067
+     ]
+    },
+    {
+     "state": "STATE_WYDRIOTH",
+     "anchor": [
+      4081,
+      1010
+     ]
+    }
+   ],
+   "note": "Canon: Athel Loren has ordinary seasons (frost, first snows, midwinter, spring) on the Grey Mountains western slopes between Empire and Bretonnia. Only the Winterheart (Atylwyth) is magically frozen and no drawn state is named for it. Limoges (western Massif Central foothills) Cfb. Cfb/Df line: Wydrioth and Tal Esth (Pine Crags) abut the dwarf mountains."
+  },
+  {
+   "name": "g3_carcassonne",
+   "zone": "Cfa",
+   "sources": [
+    "canon: Carcassonne: 'The Dukedom of Carcassonne's name is derived from real-life' | sources/wiki/pages/Carcassonne.wiki",
+    "parallel: Carcassonne, Languedoc, France, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Carcassonne"
+   ],
+   "states": [
+    {
+     "state": "STATE_CARCASSONNE",
+     "anchor": [
+      3974,
+      1064
+     ]
+    },
+    {
+     "state": "STATE_WEST_CARCASSONNE",
+     "anchor": [
+      3904,
+      1052
+     ]
+    },
+    {
+     "state": "STATE_BREGANALLE",
+     "anchor": [
+      3840,
+      1052
+     ]
+    }
+   ],
+   "note": "Dukedom named from Carcassonne in Languedoc (Cfa); a southern Bretonnian duchy under the Irranas, milder than the Loire. Not the cold steppe the old model gave."
+  },
+  {
+   "name": "g3_irranas",
+   "zone": "Df",
+   "sources": [
+    "canon: Tilea: 'the Irrana Mountains, being part of the Vaults, are much colder and more treacherous' | sources/wiki/pages/Tilea.wiki",
+    "parallel: Chamonix, French Alps, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Chamonix"
+   ],
+   "states": [
+    {
+     "state": "STATE_WESTERN_IRRANAS",
+     "anchor": [
+      3756,
+      1089
+     ]
+    },
+    {
+     "state": "STATE_EASTERN_IRRANAS",
+     "anchor": [
+      3904,
+      1085
+     ]
+    },
+    {
+     "state": "STATE_CHATEAU_LOVARRE",
+     "anchor": [
+      3962,
+      1088
+     ]
+    }
+   ],
+   "note": "Irranas divide Tilea from Bretonnia and Estalia and are much colder than the other southern ranges: alpine Df (Chamonix). Df/Dc line: Eastern Irranas, where they join the Vaults."
+  },
+  {
+   "name": "g3_vaults_pass",
+   "zone": "Dc",
+   "sources": [
+    "canon: Tilea: 'are much more perilous, especially in winter' | sources/wiki/pages/Tilea.wiki",
+    "parallel: Zermatt, Swiss Alps, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Zermatt"
+   ],
+   "states": [
+    {
+     "state": "STATE_NOVALONE_PASS",
+     "anchor": [
+      4026,
+      1100
+     ]
+    }
+   ],
+   "note": "Vaults pass: canon says the Vaults are higher and far more perilous in winter than the Irranas; dwarf grain fort plus cheese-and-wool herding. Dc via the high Alps (Zermatt Dfc). Df/Dc line state."
+  },
+  {
+   "name": "g3_estalia_cantabrian",
+   "zone": "Cfb",
+   "sources": [
+    "canon: Bilbali: 'Bilbali is named after [https://en.wikipedia.org/wiki/Bilbao Bilbao]' | sources/wiki/pages/Bilbali.wiki",
+    "parallel: Oviedo, Cantabrian coast, Spain, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Oviedo"
+   ],
+   "states": [
+    {
+     "state": "STATE_CANTABRIO_ROAD",
+     "anchor": [
+      3683,
+      1001
+     ]
+    }
+   ],
+   "note": "Bilbali north coast = Bilbao and the Cantabrian coast; Oviedo is the fetched Cantabrian city, Cfb."
+  },
+  {
+   "name": "g3_estalia_galicia",
+   "zone": "Cfb",
+   "sources": [
+    "parallel: Santiago de Compostela, Galicia, Spain, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Santiago_de_Compostela"
+   ],
+   "states": [
+    {
+     "state": "STATE_CEFIRO_HILLS",
+     "anchor": [
+      3595,
+      1017
+     ]
+    }
+   ],
+   "note": "North-west hill coast reads as Galicia (Spec Estalia = Iberia, dossier Obregon); Santiago de Compostela Cfb. Parallel by position only."
+  },
+  {
+   "name": "g3_estalian_highlands",
+   "zone": "Cfb",
+   "sources": [
+    "canon: Estalia: 'From its dry and arid northern mountain ranges' | sources/wiki/pages/Estalia.wiki",
+    "parallel: Soria, northern Iberian highlands, Spain, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Soria"
+   ],
+   "states": [
+    {
+     "state": "STATE_ESTALIAN_HIGHLANDS",
+     "anchor": [
+      3668,
+      1063
+     ]
+    }
+   ],
+   "note": "Canon: dry northern mountain ranges. Soria is the fetched upland northern-Iberian town: Cfb with very cold winters. Cfb/Df line state; BSk was the alternative but the fetched highland code is Cfb."
+  },
+  {
+   "name": "g3_estalia_east_bilbali",
+   "zone": "Cfa",
+   "sources": [
+    "parallel: Pamplona, Navarre, Spain, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Pamplona"
+   ],
+   "states": [
+    {
+     "state": "STATE_EAST_BILBALI",
+     "anchor": [
+      3776,
+      1041
+     ]
+    }
+   ],
+   "note": "North-east coast and Irrana foot (Novareno) read as Navarre and Aragon foothills; Pamplona Cfa. Parallel by position only."
+  },
+  {
+   "name": "g3_estalia_meseta",
+   "zone": "BSk",
+   "sources": [
+    "canon: Tilea: 'the arid plateau of [[Estalia]]' | sources/wiki/pages/Tilea.wiki",
+    "parallel: Madrid, Spanish meseta, Koppen BSk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Madrid"
+   ],
+   "states": [
+    {
+     "state": "STATE_MIDDLE_BILBALI_01",
+     "anchor": [
+      3696,
+      1032
+     ]
+    }
+   ],
+   "note": "Landlocked northern interior; canon calls Estalia's interior an arid plateau, Madrid is the meseta city (BSk). A real BSk call for the meseta only, not the old model's cold steppe over all inland Estalia. Borders the Cfb highlands."
+  },
+  {
+   "name": "g3_estalia_west_coast",
+   "zone": "Cs",
+   "sources": [
+    "canon: Estalia: 'The winters are warm down there' | sources/wiki/pages/Estalia.wiki",
+    "parallel: Porto, Portugal (Atlantic coast), Koppen Csb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Porto"
+   ],
+   "states": [
+    {
+     "state": "STATE_WESTERN_ESTALIAN_COAST",
+     "anchor": [
+      3580,
+      1077
+     ]
+    }
+   ],
+   "note": "Western Great Ocean coast reads as northern Portugal; Porto Csb. Cs/Cfb line (Galicia to the north is Cfb)."
+  },
+  {
+   "name": "g3_estalia_nuja",
+   "zone": "Cs",
+   "sources": [
+    "canon: Estalia: 'The winters are warm down there' | sources/wiki/pages/Estalia.wiki",
+    "parallel: Lisbon, Portugal (Atlantic coast), Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Lisbon"
+   ],
+   "states": [
+    {
+     "state": "STATE_NUJA",
+     "anchor": [
+      3530,
+      1122
+     ]
+    }
+   ],
+   "note": "South-west Atlantic coast (Avila) reads as southern Portugal; Lisbon Csa."
+  },
+  {
+   "name": "g3_estalia_south_coast",
+   "zone": "Cs",
+   "sources": [
+    "canon: Estalia: 'The winters are warm down there' | sources/wiki/pages/Estalia.wiki",
+    "parallel: Seville, Andalusia, Spain, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Seville"
+   ],
+   "states": [
+    {
+     "state": "STATE_CENTRAL_MAGRITTA",
+     "anchor": [
+      3682,
+      1121
+     ]
+    },
+    {
+     "state": "STATE_WEST_MAGRITTA",
+     "anchor": [
+      3619,
+      1119
+     ]
+    }
+   ],
+   "note": "Magritta on the Tagos mouth on the fertile southern coast reads as Andalusia; Seville Csa. Madrid-the-name is inland BSk but this coast is south."
+  },
+  {
+   "name": "g3_estalia_southeast",
+   "zone": "BSh",
+   "sources": [
+    "canon: Estalian Plain: 'is a scorching plain that stretches across the sunny lands of [[Estalia]]' | sources/wiki/pages/Estalian Plain.wiki",
+    "parallel: Murcia, south-east Spain, Koppen BSh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Murcia"
+   ],
+   "states": [
+    {
+     "state": "STATE_SOUTHEAST_MAGRITTA",
+     "anchor": [
+      3747,
+      1191
+     ]
+    }
+   ],
+   "note": "Aguilas (Aguilas in Murcia province) on the south-east coast; canon scorching sunny plain; Murcia BSh. BSh/Cs line state: olive hills say Cs but the fetched place is BSh."
+  },
+  {
+   "name": "g3_estalia_zaragoz",
+   "zone": "BSk",
+   "sources": [
+    "canon: Zaragoz: 'its sun-dried land offers poor sustenance' | sources/wiki/pages/Zaragoz.wiki",
+    "parallel: Zaragoza, Ebro basin, Spain, Koppen BSk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Zaragoza"
+   ],
+   "states": [
+    {
+     "state": "STATE_EAST_MAGRITTA",
+     "anchor": [
+      3744,
+      1139
+     ]
+    }
+   ],
+   "note": "Zaragoz is a dry dukedom on the Eboro (Ebro) named from Zaragoza; canon: sun-dried, thorn scrub, orange groves on higher ground. BSk/Cs line state."
+  },
+  {
+   "name": "g3_tobaro",
+   "zone": "Cs",
+   "sources": [
+    "canon: Tobaro: 'Tobaro could be inspired by the Roman city of' | sources/wiki/pages/Tobaro.wiki",
+    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | sources/wiki/pages/Tilea.wiki",
+    "parallel: Barcelona, Spain, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Barcelona"
+   ],
+   "states": [
+    {
+     "state": "STATE_TOBARO",
+     "anchor": [
+      3790,
+      1162
+     ]
+    }
+   ],
+   "note": "Tobaro on the Abasko coast, inspired by Tarraco on the Spanish east coast; Barcelona Csa is the fetched neighbour."
+  },
+  {
+   "name": "g3_tilea_north",
+   "zone": "Cfa",
+   "sources": [
+    "canon: Miragliano: 'which are also geographically located in the same position as Miragliano on the map of Italy' | sources/wiki/pages/Miragliano.wiki",
+    "parallel: Milan, Po plain, Italy, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Milan"
+   ],
+   "states": [
+    {
+     "state": "STATE_NORTH_TILEA",
+     "anchor": [
+      3924,
+      1120
+     ]
+    }
+   ],
+   "note": "Miragliano sits where Milan sits on the map of Italy: Po plain, Cfa with cold foggy winters. Canon gives the analogy, the parallel gives the code."
+  },
+  {
+   "name": "g3_blighted_marshes",
+   "zone": "Cfa",
+   "sources": [
+    "canon: Blighted Marshes: 'a swampy region that lies in north-western [[Tilea]]' | sources/wiki/pages/Blighted Marshes.wiki",
+    "parallel: Turin, Piedmont, Italy, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Turin"
+   ],
+   "states": [
+    {
+     "state": "STATE_BLIGHTED_MARSHES",
+     "anchor": [
+      3837,
+      1108
+     ]
+    }
+   ],
+   "note": "North-west Tilea marsh between the River Trino and the Abasko; Piedmont and Po-plain analogue, Turin Cfa. Cfa/Cs line (Genoa coast is Csa)."
+  },
+  {
+   "name": "g3_tilea_centre",
+   "zone": "Cs",
+   "sources": [
+    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | sources/wiki/pages/Tilea.wiki",
+    "canon: Tilea: 'many lands in the southernmost regions can be quite arid in high summer' | sources/wiki/pages/Tilea.wiki",
+    "canon: Remas: 'analogue of the Roman Empire' | sources/wiki/pages/Remas.wiki",
+    "parallel: Rome, Italy, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Rome"
+   ],
+   "states": [
+    {
+     "state": "STATE_REMAS",
+     "anchor": [
+      3926,
+      1209
+     ]
+    },
+    {
+     "state": "STATE_MIDDLE_TILEA",
+     "anchor": [
+      3960,
+      1215
+     ]
+    },
+    {
+     "state": "STATE_TRANTINE_HILLS",
+     "anchor": [
+      3958,
+      1166
+     ]
+    }
+   ],
+   "note": "Remas is canon's Rome analogue; Pavona is a Lazio hamlet name; olive and wine hills. Rome Csa."
+  },
+  {
+   "name": "g3_tilea_verezzi",
+   "zone": "Cs",
+   "sources": [
+    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | sources/wiki/pages/Tilea.wiki",
+    "canon: Tilea: 'many lands in the southernmost regions can be quite arid in high summer' | sources/wiki/pages/Tilea.wiki",
+    "parallel: Naples, Italy, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Naples"
+   ],
+   "states": [
+    {
+     "state": "STATE_VEREZZI",
+     "anchor": [
+      3937,
+      1259
+     ]
+    }
+   ],
+   "note": "South of Remas on a fertile plain with citrus; Naples Csa (borders Cfa). Position inference from the dossier."
+  },
+  {
+   "name": "g3_tilea_south_plains",
+   "zone": "Cs",
+   "sources": [
+    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | sources/wiki/pages/Tilea.wiki",
+    "canon: Tilea: 'many lands in the southernmost regions can be quite arid in high summer' | sources/wiki/pages/Tilea.wiki",
+    "canon: Luccini: 'a refence about [https://en.wikipedia.org/wiki/Lucania Lucania]' | sources/wiki/pages/Luccini.wiki",
+    "parallel: Bari, Apulia, Italy, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Bari"
+   ],
+   "states": [
+    {
+     "state": "STATE_PLAINS_OF_LUCCINI",
+     "anchor": [
+      3897,
+      1313
+     ]
+    },
+    {
+     "state": "STATE_SUSSURRIO_WOOD",
+     "anchor": [
+      3928,
+      1301
+     ]
+    }
+   ],
+   "note": "Luccini is modelled on Lucania in southern Italy; plains with grain and horses; Bari Csa (borders BSk)."
+  },
+  {
+   "name": "g3_monte_castello",
+   "zone": "Cs",
+   "sources": [
+    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | sources/wiki/pages/Tilea.wiki",
+    "canon: Tilea: 'many lands in the southernmost regions can be quite arid in high summer' | sources/wiki/pages/Tilea.wiki",
+    "parallel: Reggio Calabria, Italy, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Reggio_Calabria"
+   ],
+   "states": [
+    {
+     "state": "STATE_MONTE_CASTELLO",
+     "anchor": [
+      3962,
+      1303
+     ]
+    }
+   ],
+   "note": "Arid south-east frontier, Calabria analogue per the dossier (not canon text); Reggio Calabria Csa."
+  },
+  {
+   "name": "g3_sartosa_isles",
+   "zone": "Cs",
+   "sources": [
+    "canon: Sartosa: 'Sartosa is based on' | sources/wiki/pages/Sartosa.wiki",
+    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | sources/wiki/pages/Tilea.wiki",
+    "parallel: Palermo, Sicily, Italy, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Palermo"
+   ],
+   "states": [
+    {
+     "state": "STATE_SARTOSA",
+     "anchor": [
+      3832,
+      1332
+     ]
+    },
+    {
+     "state": "STATE_SOUTHERN_SIREN_ISLES",
+     "anchor": [
+      3802,
+      1232
+     ]
+    }
+   ],
+   "note": "Sartosa is canon's Sicily; Palermo Csa. Southern Siren Isles are rocky Tilean Sea isles with olives (Vedenza): same row, weak position, low confidence."
+  },
+  {
+   "name": "g3_apuccini",
+   "zone": "Cfa",
+   "sources": [
+    "canon: Tilea: 'it is still not as cold or snowbound as the higher mountain further north' | sources/wiki/pages/Tilea.wiki",
+    "parallel: Campobasso, Apennines, Italy, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Campobasso"
+   ],
+   "states": [
+    {
+     "state": "STATE_APUCCINI_MOUNTAINS",
+     "anchor": [
+      4018,
+      1174
+     ]
+    },
+    {
+     "state": "STATE_DARK_MAIDEN_PASS",
+     "anchor": [
+      4004,
+      1212
+     ]
+    }
+   ],
+   "note": "Canon: Apuccini are rugged and wooded, less cold than the Irranas and Vaults but still somewhat snowbound; the Apennine highland town Campobasso is Cfa. Cfa/Df line states: peaks reach 10,000 ft, so a genuinely uncertain call."
+  },
+  {
+   "name": "g4a_wem_north_peaks",
+   "zone": "ET",
+   "sources": [
+    "canon: Hell Pit: 'a snowy mountainside on the northern spur of the [[Worlds Edge Mountains]]' | sources/wiki/pages/Hell Pit.wiki",
+    "canon: Dwarf Mountaineer: 'These regions are covered by snow for most of the year' | sources/wiki/pages/Dwarf Mountaineer.wiki",
+    "parallel: Säntis (Alps), Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Säntis"
+   ],
+   "states": [
+    {
+     "state": "STATE_NORTHERN_WORLD_S_EDGE",
+     "anchor": [
+      4639,
+      644
+     ]
+    },
+    {
+     "state": "STATE_IRONCRAFT_MOUNTAINS",
+     "anchor": [
+      4633,
+      694
+     ]
+    },
+    {
+     "state": "STATE_NEW_LAHMIA",
+     "anchor": [
+      4630,
+      774
+     ]
+    },
+    {
+     "state": "STATE_DELVED_HEIGHTS",
+     "anchor": [
+      4554,
+      776
+     ]
+    },
+    {
+     "state": "STATE_DRAKEN_RIDGE",
+     "anchor": [
+      4541,
+      864
+     ]
+    },
+    {
+     "state": "STATE_GROM_RIDGE",
+     "anchor": [
+      4526,
+      933
+     ]
+    }
+   ],
+   "note": "Northern WEM lat 49-58: canon puts snow on the highest dwarf ranges most of the year and a snowy mountainside on the northern spur; Saentis is the Alpine high station (ET, treeless, deep snow). On the ET/Dc line: valley floors (Karak Angkul pastures, Karak Ungor) may be Dc but the states are 95%+ mountain."
+  },
+  {
+   "name": "g4a_wem_central_peaks",
+   "zone": "ET",
+   "sources": [
+    "canon: Death Pass: 'the only clear route through the snow-capped mountains to the bleak and desolate expanses of the Dark Lands beyond' | sources/wiki/pages/Death Pass.wiki",
+    "canon: Dwarf Mountaineer: 'These regions are covered by snow for most of the year' | sources/wiki/pages/Dwarf Mountaineer.wiki",
+    "canon: Goblin Wars: 'Columns of smoke rose high above snow-covered peaks' | sources/wiki/pages/Goblin Wars.wiki",
+    "parallel: Säntis (Alps), Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Säntis"
+   ],
+   "states": [
+    {
+     "state": "STATE_AGRILDRIN",
+     "anchor": [
+      4468,
+      1062
+     ]
+    },
+    {
+     "state": "STATE_BLIZZARD_PEAKS",
+     "anchor": [
+      4511,
+      1119
+     ]
+    },
+    {
+     "state": "STATE_MOUNT_SILVERSPEAR",
+     "anchor": [
+      4582,
+      1061
+     ]
+    },
+    {
+     "state": "STATE_MOUNT_GUNBAD",
+     "anchor": [
+      4477,
+      990
+     ]
+    },
+    {
+     "state": "STATE_THUNDER_PEAKS",
+     "anchor": [
+      4484,
+      1203
+     ]
+    },
+    {
+     "state": "STATE_KARAG_ZIFLIN",
+     "anchor": [
+      4418,
+      1283
+     ]
+    },
+    {
+     "state": "STATE_IRON_PEAKS",
+     "anchor": [
+      4551,
+      1316
+     ]
+    },
+    {
+     "state": "STATE_DRAGON_CRAG",
+     "anchor": [
+      4407,
+      1352
+     ]
+    },
+    {
+     "state": "STATE_WEST_DEATH_PASS",
+     "anchor": [
+      4433,
+      1243
+     ]
+    },
+    {
+     "state": "STATE_EAST_DEATH_PASS",
+     "anchor": [
+      4561,
+      1259
+     ]
+    }
+   ],
+   "note": "Central WEM lat 34-44: canon names the passes snow-capped and the mountain realms snow-covered most of the year. High-ridge states take ET (Saentis). West/East Death Pass sit on the ET/Dc line; ET chosen because canon says snow-capped."
+  },
+  {
+   "name": "g4a_wem_valley_holds",
+   "zone": "Dc",
+   "sources": [
+    "canon: Dwarf Mountaineer: 'These regions are covered by snow for most of the year' | sources/wiki/pages/Dwarf Mountaineer.wiki",
+    "canon: Karak Kadrin: 'It rises from a river valley surrounded on both sides by ranges of higher, grander mountains.' | sources/wiki/pages/Karak Kadrin.wiki",
+    "parallel: Davos (Swiss Alps), Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Davos"
+   ],
+   "states": [
+    {
+     "state": "STATE_PEAK_PASS",
+     "anchor": [
+      4450,
+      885
+     ]
+    },
+    {
+     "state": "STATE_BLACK_WATER",
+     "anchor": [
+      4414,
+      984
+     ]
+    },
+    {
+     "state": "STATE_BLACK_MOUNDS",
+     "anchor": [
+      4353,
+      1029
+     ]
+    },
+    {
+     "state": "STATE_WEST_MAD_DOG_PASS",
+     "anchor": [
+      4447,
+      1152
+     ]
+    },
+    {
+     "state": "STATE_KARAK_EIGHT_PEAKS",
+     "anchor": [
+      4456,
+      1312
+     ]
+    }
+   ],
+   "note": "Hold valleys and bowls between the peaks (Karak Kadrin river valley with grain and wool, Zhufbar, Karak Varn, Eight Peaks bowl): snow most of the year, herding and mining over farming, conifer belt like Davos (Dfc). Peak Pass sits on the Df/Dc line (grain village); Dc kept for the long winter."
+  },
+  {
+   "name": "g4a_wem_south_peaks",
+   "zone": "ET",
+   "sources": [
+    "canon: Karak Zorn: 'situated high above the surrounding jungle among the snow-capped peaks' | sources/wiki/pages/Karak Zorn.wiki",
+    "canon: Dwarf Mountaineer: 'These regions are covered by snow for most of the year' | sources/wiki/pages/Dwarf Mountaineer.wiki",
+    "parallel: Säntis (Alps), Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Säntis"
+   ],
+   "states": [
+    {
+     "state": "STATE_BLISTERING_PEAKS",
+     "anchor": [
+      4579,
+      1364
+     ]
+    },
+    {
+     "state": "STATE_SOUR_CRAGS",
+     "anchor": [
+      4431,
+      1432
+     ]
+    },
+    {
+     "state": "STATE_RED_CLOUD_MOUNTAINS",
+     "anchor": [
+      4391,
+      1559
+     ]
+    },
+    {
+     "state": "STATE_MOUNTAINS_OF_DAWN",
+     "anchor": [
+      4525,
+      1534
+     ]
+    },
+    {
+     "state": "STATE_SOUTHERN_WORLDS_EDGE",
+     "anchor": [
+      4448,
+      1665
+     ]
+    }
+   ],
+   "note": "Southern WEM lat 20-33 beside the deserts: canon says even the southern end (Karak Zorn) has snow-capped peaks above the jungle with a climate like the dwarf homeland, so the high range stays ET despite latitude. Saentis is only a stand-in for the zone; no low-latitude snowy station was fetched. Least certain row (Sour Crags and Red Cloud may be lower and drier)."
+  },
+  {
+   "name": "g4a_nagash_desert",
+   "zone": "BWh",
+   "sources": [
+    "canon: Nagashizzar: 'the castle rises nearly half a mile over the desert' | sources/wiki/pages/Nagashizzar.wiki",
+    "canon: Desolation of Nagash: 'the region of parched desert surrounding the great fortress of [[Nagashizzar]]' | sources/wiki/pages/Desolation of Nagash.wiki",
+    "parallel: Cairo (Egypt), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cairo"
+   ],
+   "states": [
+    {
+     "state": "STATE_CRIPPLE_PEAK",
+     "anchor": [
+      4582,
+      1452
+     ]
+    },
+    {
+     "state": "STATE_DESOLATION_OF_NAGASH",
+     "anchor": [
+      4519,
+      1397
+     ]
+    }
+   ],
+   "note": "Nagashizzar rises over desert and the Desolation is parched desert beside the southern range, lat 29-32 like Cairo (BWh). Cripple Peak is a mountain state but canon calls the surrounding land desert; hot desert chosen, not a snow zone."
+  },
+  {
+   "name": "g4a_nehekhara_coast",
+   "zone": "BWh",
+   "sources": [
+    "canon: Nehekhara: 'it is now a desolate kingdom of barren wasteland and searing desert' | sources/wiki/pages/Nehekhara.wiki",
+    "parallel: Cairo (Egypt), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cairo"
+   ],
+   "states": [
+    {
+     "state": "STATE_CURSED_WAY",
+     "anchor": [
+      4602,
+      1561
+     ]
+    },
+    {
+     "state": "STATE_LAHMIA",
+     "anchor": [
+      4690,
+      1607
+     ]
+    },
+    {
+     "state": "STATE_HOUSE_OF_EVERLASTING_LIFE",
+     "anchor": [
+      4663,
+      1633
+     ]
+    },
+    {
+     "state": "STATE_CLIFFS_OF_DAWN",
+     "anchor": [
+      4585,
+      1626
+     ]
+    }
+   ],
+   "note": "Nehekhara is the Egypt analogue (searing desert); the Bitter Sea coast around Lahmia matches Egypt and Cairo (BWh) for the hot-desert zone."
+  },
+  {
+   "name": "g4a_nehekhara_south",
+   "zone": "BWh",
+   "sources": [
+    "canon: Nehekhara: 'it is now a desolate kingdom of barren wasteland and searing desert' | sources/wiki/pages/Nehekhara.wiki",
+    "canon: Lybaras: 'the [[Cursed Jungle]] to the south' | sources/wiki/pages/Lybaras.wiki",
+    "parallel: Cairo (Egypt), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cairo"
+   ],
+   "states": [
+    {
+     "state": "STATE_AMBER_SKULL",
+     "anchor": [
+      4618,
+      1697
+     ]
+    },
+    {
+     "state": "STATE_SIX_WATCH_FORTS",
+     "anchor": [
+      4692,
+      1699
+     ]
+    },
+    {
+     "state": "STATE_SHANIDAAR",
+     "anchor": [
+      4736,
+      1716
+     ]
+    }
+   ],
+   "note": "Same Nehekhara desert canon; these lie lat 18-19 toward the Cursed Jungle so an Aw fringe is possible but no canon says wet here; BWh kept. Weak: Shanidaar and Six Watch Forts only by position."
+  },
+  {
+   "name": "g4a_badlands_south",
+   "zone": "BWh",
+   "sources": [
+    "canon: Badlands: 'a desolate region of barren rock, arid plains and searing desert' | sources/wiki/pages/Badlands.wiki",
+    "parallel: Sirte (Libya, Gulf of Sidra coast), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Sirte"
+   ],
+   "states": [
+    {
+     "state": "STATE_NORTH_BADLAND_HILLS",
+     "anchor": [
+      4069,
+      1419
+     ]
+    },
+    {
+     "state": "STATE_SOUTH_BADLAND_HILLS",
+     "anchor": [
+      4060,
+      1496
+     ]
+    },
+    {
+     "state": "STATE_EASTERN_BADLANDS",
+     "anchor": [
+      4322,
+      1416
+     ]
+    },
+    {
+     "state": "STATE_WESTERN_BADLANDS",
+     "anchor": [
+      3998,
+      1477
+     ]
+    },
+    {
+     "state": "STATE_WORLDS_EDGE_FOOTHILLS",
+     "anchor": [
+      4323,
+      1474
+     ]
+    },
+    {
+     "state": "STATE_BADLANDS_COAST",
+     "anchor": [
+      3973,
+      1534
+     ]
+    },
+    {
+     "state": "STATE_MARG_BEH_MARD",
+     "anchor": [
+      4004,
+      1566
+     ]
+    },
+    {
+     "state": "STATE_NORTH_BARRIER_IDOLS",
+     "anchor": [
+      4062,
+      1563
+     ]
+    },
+    {
+     "state": "STATE_EAST_BARRIER_IDOLS",
+     "anchor": [
+      4154,
+      1573
+     ]
+    },
+    {
+     "state": "STATE_GIANT_STOMPING_GROUNDS",
+     "anchor": [
+      4027,
+      1394
+     ]
+    },
+    {
+     "state": "STATE_CENTRAL_BADLANDS",
+     "anchor": [
+      4244,
+      1368
+     ]
+    },
+    {
+     "state": "STATE_MOUNT_BLOODHORN",
+     "anchor": [
+      4139,
+      1368
+     ]
+    }
+   ],
+   "note": "Badlands canon is barren, arid, searing desert; the Black Gulf coast parallels Libya's Gulf of Sidra (Sirte, BWh). Cut-off at lat 33 from the cold desert states is my choice; Mount Bloodhorn and Central Badlands (lat 32.8) sit on the BWh/BWk line."
+  },
+  {
+   "name": "g4a_badlands_swamps",
+   "zone": "BWh",
+   "sources": [
+    "canon: Strygos: 'Originally temperate, now arid and/or swamp conditions' | sources/wiki/pages/Strygos.wiki",
+    "canon: Marshes of Madness: 'a crescent of hills stretching from the [[Dragonback Mountains]] to the desert sands of [[Nehekhara]]' | sources/wiki/pages/Marshes of Madness.wiki",
+    "parallel: Sirte (Libya, Gulf of Sidra coast), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Sirte"
+   ],
+   "states": [
+    {
+     "state": "STATE_OLD_STRYGOS",
+     "anchor": [
+      4217,
+      1432
+     ]
+    },
+    {
+     "state": "STATE_MARSHES_OF_MADNESS",
+     "anchor": [
+      4174,
+      1514
+     ]
+    },
+    {
+     "state": "STATE_SUNKEN_KHEMARCH",
+     "anchor": [
+      4123,
+      1462
+     ]
+    },
+    {
+     "state": "STATE_BLIGHTWATER",
+     "anchor": [
+      4288,
+      1535
+     ]
+    }
+   ],
+   "note": "Strygos canon: originally temperate, now arid and/or swamp; the Marshes are a local wet basin among dusty plains by the Nehekhara sands. Zone follows the surrounding desert (BWh); swamp is terrain, not climate. Blightwater has no own quote here, placed by neighbours."
+  },
+  {
+   "name": "g4a_badlands_north_cold",
+   "zone": "BWk",
+   "sources": [
+    "canon: Badlands: 'a desolate region of barren rock, arid plains and searing desert' | sources/wiki/pages/Badlands.wiki",
+    "parallel: Isfahan (Iranian plateau), Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Isfahan"
+   ],
+   "states": [
+    {
+     "state": "STATE_DRAGONBACK_MOUNTAINS",
+     "anchor": [
+      4128,
+      1316
+     ]
+    },
+    {
+     "state": "STATE_STINKLANDS",
+     "anchor": [
+      4207,
+      1306
+     ]
+    },
+    {
+     "state": "STATE_THE_BLIGHT",
+     "anchor": [
+      4264,
+      1294
+     ]
+    },
+    {
+     "state": "STATE_THE_CAULDRON",
+     "anchor": [
+      4342,
+      1285
+     ]
+    },
+    {
+     "state": "STATE_CROOKED_MOUNTS",
+     "anchor": [
+      4333,
+      1332
+     ]
+    }
+   ],
+   "note": "Lat 33.5-36 interior and the Dragonback range: same arid canon but higher and cooler, cold desert like the Iranian plateau (Isfahan BWk). Dragonback may be snowier (Dc/ET) than this row says; no canon found."
+  },
+  {
+   "name": "g4a_badlands_north_steppe",
+   "zone": "BSk",
+   "sources": [
+    "canon: Badlands: 'a desolate region of barren rock, arid plains and searing desert' | sources/wiki/pages/Badlands.wiki",
+    "parallel: Ankara (Anatolian plateau), Koppen BSk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Ankara"
+   ],
+   "states": [
+    {
+     "state": "STATE_NORTHERN_BADLANDS",
+     "anchor": [
+      4261,
+      1233
+     ]
+    },
+    {
+     "state": "STATE_BLOOD_RIVER_VALLEY",
+     "anchor": [
+      4377,
+      1194
+     ]
+    }
+   ],
+   "note": "Northern edge of the Badlands (Barak Varr is its northern fortress, lat 38-40): arid plains with enough rain for steppe, like the Anatolian plateau (Ankara BSk). Blood River Valley is weak: border river, no climate text."
+  },
+  {
+   "name": "g4a_blackgulf_coast",
+   "zone": "Cs",
+   "sources": [
+    "canon: Black Peninsula: 'possessed of a mild climate' | sources/wiki/pages/Black Peninsula.wiki",
+    "canon: Border Princes: 'Temperate, with a good amount of rainfall but limited fertile land.' | sources/wiki/pages/Border Princes.wiki",
+    "parallel: Split (Dalmatian coast), Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Split,_Croatia"
+   ],
+   "states": [
+    {
+     "state": "STATE_BLACK_PENINSULA",
+     "anchor": [
+      4102,
+      1218
+     ]
+    },
+    {
+     "state": "STATE_AQUILENA",
+     "anchor": [
+      4048,
+      1208
+     ]
+    },
+    {
+     "state": "STATE_MYRMIDIA_S_COAST",
+     "anchor": [
+      4166,
+      1246
+     ]
+    },
+    {
+     "state": "STATE_VARENKA_HILLS",
+     "anchor": [
+      4288,
+      1192
+     ]
+    }
+   ],
+   "note": "Black Gulf north coast: Black Peninsula is canon-mild; Border Princes are the Balkans, so the gulf shore parallels the Dalmatian coast (Split Csa). Aquilena, Myrmidia's Coast and Varenka Hills only by position. Myrmidia's Coast is Dragonback foot and may be drier (BSk)."
+  },
+  {
+   "name": "g4a_black_mountains",
+   "zone": "Dc",
+   "sources": [
+    "canon: Black Mountains: 'prowl the blizzard-swept slopes' | sources/wiki/pages/Black Mountains.wiki",
+    "canon: Black Fire Pass: 'winter snows blanket the Pass' | sources/wiki/pages/Black Fire Pass.wiki",
+    "canon: Khypris: 'whose people can sometimes grow grain, but are generally limited to growing turnips, beets, and cabbages' | sources/wiki/pages/Khypris.wiki",
+    "parallel: Davos (Swiss Alps), Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Davos"
+   ],
+   "states": [
+    {
+     "state": "STATE_BLACK_MOUNTAINS",
+     "anchor": [
+      4244,
+      1062
+     ]
+    },
+    {
+     "state": "STATE_BLACK_FIRE_PASS",
+     "anchor": [
+      4302,
+      1043
+     ]
+    },
+    {
+     "state": "STATE_SHATTERED_TEETH",
+     "anchor": [
+      4117,
+      1092
+     ]
+    },
+    {
+     "state": "STATE_WINTERTEETH_PASS",
+     "anchor": [
+      4165,
+      1092
+     ]
+    },
+    {
+     "state": "STATE_ORTEGETA",
+     "anchor": [
+      4218,
+      1092
+     ]
+    }
+   ],
+   "note": "Black Mountains: blizzard-swept slopes, passes blanketed by winter snow, valleys that grow only hardy crops (Khypris text, for Ortegeta); Alpine subalpine Davos (Dfc). Highest ridges may be ET, not separable by state. Df/Dc line state: Ortegeta (valley grain)."
+  },
+  {
+   "name": "g4a_bp_east_df",
+   "zone": "Df",
+   "sources": [
+    "canon: Border Princes: 'Temperate, with a good amount of rainfall but limited fertile land.' | sources/wiki/pages/Border Princes.wiki",
+    "canon: Howling River: 'The water is ice-cold and has the metallic tang of minerals' | sources/wiki/pages/Howling River.wiki",
+    "parallel: Sofia (Bulgaria), Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Sofia"
+   ],
+   "states": [
+    {
+     "state": "STATE_EASTERN_BORDER_PRINCES",
+     "anchor": [
+      4286,
+      1112
+     ]
+    },
+    {
+     "state": "STATE_OLD_DWARF_ROAD",
+     "anchor": [
+      4360,
+      1092
+     ]
+    },
+    {
+     "state": "STATE_FOREST_OF_GLOOM",
+     "anchor": [
+      4362,
+      1063
+     ]
+    },
+    {
+     "state": "STATE_HOWLING_RIVER_VALLEY",
+     "anchor": [
+      4346,
+      1142
+     ]
+    },
+    {
+     "state": "STATE_LOST_KHYPNIA",
+     "anchor": [
+      4231,
+      1136
+     ]
+    }
+   ],
+   "note": "Eastern Border Princes under the WEM: canon temperate with good rainfall, ice-cold mountain rivers; inland continental Balkans like Sofia (Dfb). Sits on the Cfb/Df line; Df chosen for distance from the sea and snow-fed rivers."
+  },
+  {
+   "name": "g4a_bp_west_cfb",
+   "zone": "Cfb",
+   "sources": [
+    "canon: Border Princes: 'Temperate, with a good amount of rainfall but limited fertile land.' | sources/wiki/pages/Border Princes.wiki",
+    "parallel: Sarajevo (Bosnia), Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Sarajevo"
+   ],
+   "states": [
+    {
+     "state": "STATE_KHARNOS_FOREST",
+     "anchor": [
+      4184,
+      1145
+     ]
+    },
+    {
+     "state": "STATE_GASTONNE",
+     "anchor": [
+      4125,
+      1147
+     ]
+    }
+   ],
+   "note": "Western Border Princes nearer Tilea and Bretonnia: canon temperate with rain; Balkan interior oceanic climate (Sarajevo Cfb). Cfb/Df line states; weak, no state-specific climate text."
+  },
+  {
+   "name": "g4b_dark_lands_ash_desert",
+   "zone": "BWk",
+   "sources": [
+    "canon: Dark Lands: 'Almost nothing can grow in the Dark Lands.' | sources/wiki/pages/Dark Lands.wiki",
+    "canon: Eastern Steppes: 'The Eastern Steppes are bounded in the north by the warped [[Chaos Wastes]] and to the south by a vast and inhospitable desert.' | sources/wiki/pages/Eastern Steppes.wiki",
+    "parallel: Aral, Kazakhstan (Aralsk), Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Aralsk"
+   ],
+   "states": [
+    {
+     "state": "STATE_WEST_DARK_LANDS",
+     "anchor": [
+      4594,
+      1106
+     ]
+    },
+    {
+     "state": "STATE_WOLF_LANDS",
+     "anchor": [
+      4694,
+      1118
+     ]
+    },
+    {
+     "state": "STATE_AGRIL_MIGDHAL",
+     "anchor": [
+      4714,
+      1043
+     ]
+    },
+    {
+     "state": "STATE_GORGOTHDRINAZ",
+     "anchor": [
+      4800,
+      1097
+     ]
+    },
+    {
+     "state": "STATE_GREY_HAG_MOUNTAIN",
+     "anchor": [
+      4734,
+      1201
+     ]
+    },
+    {
+     "state": "STATE_MOUNT_AZGORH",
+     "anchor": [
+      4806,
+      1171
+     ]
+    },
+    {
+     "state": "STATE_WOLF_EDGE",
+     "anchor": [
+      4643,
+      1214
+     ]
+    },
+    {
+     "state": "STATE_OLD_SILK_ROAD",
+     "anchor": [
+      4650,
+      1300
+     ]
+    },
+    {
+     "state": "STATE_ASH_RIDGE_MOUNTAINS",
+     "anchor": [
+      4790,
+      1333
+     ]
+    },
+    {
+     "state": "STATE_NORTH_DARK_LANDS",
+     "anchor": [
+      4665,
+      844
+     ]
+    },
+    {
+     "state": "STATE_STEEL_PLAINS",
+     "anchor": [
+      4710,
+      803
+     ]
+    },
+    {
+     "state": "STATE_CAUSEWAY_OF_ZHARR",
+     "anchor": [
+      4734,
+      961
+     ]
+    },
+    {
+     "state": "STATE_NAGGRUNDRINAZ",
+     "anchor": [
+      4846,
+      994
+     ]
+    }
+   ],
+   "note": "Canon: barren ash waste, and the steppe page calls the land south of it an inhospitable desert; no temperature given, so Aral (BWk, frigid winters) places it by inland latitude 39-52. Mountain states (Grey Hag, Azgorh, Ash Ridge) have no cold-altitude canon so stay desert. Old Silk Road and Wolf Edge rest on the realm statement only (weak). Old patch also BWk."
+  },
+  {
+   "name": "g4b_plain_of_zharr",
+   "zone": "BWk",
+   "sources": [
+    "canon: Dark Lands: 'Nothing is able to grow there' | sources/wiki/pages/Dark Lands.wiki",
+    "canon: Plain of Zharrduk: 'Pits of molten tar and rivers of burning oil strew the landscape like open wounds' | sources/wiki/pages/Plain of Zharrduk.wiki",
+    "parallel: Aral, Kazakhstan (Aralsk), Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Aralsk"
+   ],
+   "states": [
+    {
+     "state": "STATE_HEART_OF_ZHARRDUK",
+     "anchor": [
+      4914,
+      823
+     ]
+    },
+    {
+     "state": "STATE_FOUNDRY_DISTRICT",
+     "anchor": [
+      4841,
+      852
+     ]
+    },
+    {
+     "state": "STATE_BLASTED_DISTRICT",
+     "anchor": [
+      4778,
+      871
+     ]
+    },
+    {
+     "state": "STATE_GATE_DISTRICT",
+     "anchor": [
+      4871,
+      905
+     ]
+    },
+    {
+     "state": "STATE_MANUFACTORY_DISTRICT",
+     "anchor": [
+      4893,
+      868
+     ]
+    },
+    {
+     "state": "STATE_RIVER_DISTRICT",
+     "anchor": [
+      4952,
+      856
+     ]
+    },
+    {
+     "state": "STATE_HOWLING_DISTRICT",
+     "anchor": [
+      4965,
+      899
+     ]
+    },
+    {
+     "state": "STATE_PITS_DISTRICT",
+     "anchor": [
+      4783,
+      813
+     ]
+    },
+    {
+     "state": "STATE_MARKET_DISTRICT",
+     "anchor": [
+      4850,
+      805
+     ]
+    },
+    {
+     "state": "STATE_FALLS_DISTRICT",
+     "anchor": [
+      4887,
+      781
+     ]
+    }
+   ],
+   "note": "Plain of Zharr: nothing grows, so desert; cold winters at lat 50-54 via Aral. Physically it sits on the Df/Dc line (zones_now Df/Dc); this row overrides. Falls District (escarpment foot under Zorn Uzkul) is the weakest member."
+  },
+  {
+   "name": "g4b_howling_wastes",
+   "zone": "BWk",
+   "sources": [
+    "canon: Howling Wastes: 'These desolate plains are plagued by near-constant gale force winds that shriek and scream across the blasted heath.' | sources/wiki/pages/Howling Wastes.wiki",
+    "canon: Eastern Steppes: 'The Eastern Steppes are bounded in the north by the warped [[Chaos Wastes]] and to the south by a vast and inhospitable desert.' | sources/wiki/pages/Eastern Steppes.wiki",
+    "parallel: Aral, Kazakhstan (Aralsk), Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Aralsk"
+   ],
+   "states": [
+    {
+     "state": "STATE_SOUTH_HOWLING_WASTES",
+     "anchor": [
+      4908,
+      1151
+     ]
+    },
+    {
+     "state": "STATE_NORTH_HOWLING_WASTES",
+     "anchor": [
+      4942,
+      1025
+     ]
+    },
+    {
+     "state": "STATE_IVORY_ROAD",
+     "anchor": [
+      4908,
+      1099
+     ]
+    },
+    {
+     "state": "STATE_THE_SENTINELS",
+     "anchor": [
+      5033,
+      1159
+     ]
+    },
+    {
+     "state": "STATE_DAEMON_S_RUIN",
+     "anchor": [
+      5067,
+      1104
+     ]
+    },
+    {
+     "state": "STATE_DIRETOWN",
+     "anchor": [
+      5044,
+      1277
+     ]
+    }
+   ],
+   "note": "Blasted, windswept plains with no grass mentioned, on the desert side of the steppe boundary; BWk over BSk is a judgment call (heath could read as steppe; BSk/Atyrau is the alternative). Daemon Ruin and Diretown ride along on adjacency."
+  },
+  {
+   "name": "g4b_blasted_wastes",
+   "zone": "BWk",
+   "sources": [
+    "canon: Dark Lands: 'The parched lands of the Blasted Wastes are a great desert that supports very little life.' | sources/wiki/pages/Dark Lands.wiki",
+    "parallel: Aral, Kazakhstan (Aralsk), Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Aralsk"
+   ],
+   "states": [
+    {
+     "state": "STATE_BLACK_WASTES",
+     "anchor": [
+      4581,
+      988
+     ]
+    }
+   ],
+   "note": "Identification with the canon Blasted Wastes is inferred (hub Da Immortulz). Canon desert with burning sun; frigid winters at lat 47 via Aral."
+  },
+  {
+   "name": "g4b_desolation_azgorh",
+   "zone": "BWk",
+   "sources": [
+    "canon: Dark Lands: 'This carved the landscape into a labyrinth of razor sharp rocks and vents of toxic steam, where no creatures or plants will live.' | sources/wiki/pages/Dark Lands.wiki",
+    "parallel: Aral, Kazakhstan (Aralsk), Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Aralsk"
+   ],
+   "states": [
+    {
+     "state": "STATE_DESOLATION_OF_AZGORH",
+     "anchor": [
+      4821,
+      1276
+     ]
+    },
+    {
+     "state": "STATE_PLAINS_OF_GRIEF",
+     "anchor": [
+      4922,
+      1247
+     ]
+    },
+    {
+     "state": "STATE_PIGBARTER_ROAD",
+     "anchor": [
+      4992,
+      1251
+     ]
+    }
+   ],
+   "note": "Desolation of Azgorh: no plants, sulphur and steam; desert, cold via Aral. Plains of Grief identification inferred; Pigbarter Road is the canon sulphur-pit road."
+  },
+  {
+   "name": "g4b_plain_of_bones",
+   "zone": "BWh",
+   "sources": [
+    "canon: Plain of Bones: 'is a desert land' | sources/wiki/pages/Plain of Bones.wiki",
+    "parallel: Bandar Abbas, Iran (Gulf coast), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Bandar_Abbas"
+   ],
+   "states": [
+    {
+     "state": "STATE_PLAIN_OF_BONES",
+     "anchor": [
+      4771,
+      1407
+     ]
+    },
+    {
+     "state": "STATE_DRAGON_BARROWS",
+     "anchor": [
+      4642,
+      1384
+     ]
+    },
+    {
+     "state": "STATE_SOUTH_DARKLANDS",
+     "anchor": [
+      4693,
+      1460
+     ]
+    }
+   ],
+   "note": "Canon desert reaching the Sea of Dread shore at lat 29-32; hot via coastal Bandar Abbas. Dragon Barrows identification moderate, South Darklands by adjacency (weak). BWk is the alternative if Chris wants the Plain cold."
+  },
+  {
+   "name": "g4b_zorn_uzkul",
+   "zone": "ET",
+   "sources": [
+    "canon: Zorn Uzkul: 'Zorn Uzkul is a vast and inhospitable plateau in the northern [[Dark Lands]] where the air is frigid and thin' | sources/wiki/pages/Zorn Uzkul.wiki",
+    "parallel: Murghob, Tajikistan (Pamir plateau), Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Murghab,_Tajikistan"
+   ],
+   "states": [
+    {
+     "state": "STATE_ZORN_DUM",
+     "anchor": [
+      4872,
+      698
+     ]
+    },
+    {
+     "state": "STATE_SKULL_CLIFFS",
+     "anchor": [
+      4778,
+      750
+     ]
+    },
+    {
+     "state": "STATE_ZORN_UZKUL",
+     "anchor": [
+      4790,
+      549
+     ]
+    },
+    {
+     "state": "STATE_SKULL_ROAD",
+     "anchor": [
+      4758,
+      632
+     ]
+    }
+   ],
+   "note": "Canon high plateau, frigid thin air, barren rock; ET via the Pamir plateau. Old patch left tundra. Least-sure call: sits on the ET/Dc/BWk lines (Dc milder alternative). Skull Cliffs identification inferred."
+  },
+  {
+   "name": "g4b_skull_steppes",
+   "zone": "BSk",
+   "sources": [
+    "canon: Eastern Steppes: 'The Eastern Steppes have cold winters, but are still warm enough for trees and grasses to grow.' | sources/wiki/pages/Eastern Steppes.wiki",
+    "parallel: Atyrau, Kazakhstan, Koppen BSk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Atyrau"
+   ],
+   "states": [
+    {
+     "state": "STATE_SKULL_STEPPES",
+     "anchor": [
+      4712,
+      693
+     ]
+    }
+   ],
+   "note": "Steppe by name and position beside the Wheatlands: grass, cold winters. BSk vs Df is the line (Kostanay Dfb the wetter alternative); zones_now said Dc."
+  },
+  {
+   "name": "g4b_wheatlands",
+   "zone": "Df",
+   "sources": [
+    "parallel: Kostanay, Kazakhstan, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Kostanay"
+   ],
+   "states": [
+    {
+     "state": "STATE_WHEATLANDS",
+     "anchor": [
+      4788,
+      685
+     ]
+    }
+   ],
+   "note": "No canon page in the local dump; Kislevite grain colony on steppe, so grain-belt Kazakhstan (Kostanay) as parallel. On the BSk/Df line with Skull Steppes."
+  },
+  {
+   "name": "g4b_mourn_valleys",
+   "zone": "Dc",
+   "sources": [
+    "canon: Mountains of Mourn: 'Amidst the lowlands and boulder-strewn vales are found the only trees that grow in the Mountains of Mourn - tall stands of pines' | sources/wiki/pages/Mountains of Mourn.wiki"
+   ],
+   "states": [
+    {
+     "state": "STATE_FIVE_RIVERS",
+     "anchor": [
+      5019,
+      984
+     ]
+    }
+   ],
+   "note": "Mourn valleys: cold, snow, pines on valley floors, rhinox herding; Dc. On the Df/Dc line; identification as a Mourn valley is inferred."
+  },
+  {
+   "name": "g4b_scalded_delta",
+   "zone": "Cfa",
+   "sources": [
+    "canon: Scalded Delta: 'The swamp smells strongly of sulphur and the waters are heated near boiling' | sources/wiki/pages/Scalded Delta.wiki",
+    "canon: Gnoblar Country: 'relatively lush-green hills' | sources/wiki/pages/Gnoblar Country.wiki",
+    "parallel: Rasht, Iran (Caspian lowland), Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Rasht"
+   ],
+   "states": [
+    {
+     "state": "STATE_RUIN_S_END",
+     "anchor": [
+      4940,
+      1444
+     ]
+    },
+    {
+     "state": "STATE_SWAMP_EATER_HOLD",
+     "anchor": [
+      5002,
+      1445
+     ]
+    },
+    {
+     "state": "STATE_DEATHTOLL_HOLD",
+     "anchor": [
+      5078,
+      1417
+     ]
+    },
+    {
+     "state": "STATE_SKRAGGLEGUTS_HOLD",
+     "anchor": [
+      5029,
+      1369
+     ]
+    },
+    {
+     "state": "STATE_BOULDERBELLIES_HOLD",
+     "anchor": [
+      5097,
+      1323
+     ]
+    },
+    {
+     "state": "STATE_ALD_GRUNGAZ",
+     "anchor": [
+      4937,
+      1419
+     ]
+    },
+    {
+     "state": "STATE_GNOBLAR_HILLS",
+     "anchor": [
+      4973,
+      1363
+     ]
+    }
+   ],
+   "note": "Warm wet swamp delta, green hills, Haunted Forest coast: humid subtropical, Rasht as parallel. Ald Grungaz, Skraggleguts, Boulderbellies by adjacency along the lower Ruin (weak). Gnoblar Hills sits on the Cfa/Cfb line."
+  },
+  {
+   "name": "g5_south_nehekhara_desert",
+   "zone": "BWh",
+   "sources": [
+    "canon: Nehekhara: 'the searing heat of the desert sun' | sources/wiki/pages/Nehekhara.wiki",
+    "parallel: Cairo, Egypt, Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cairo"
+   ],
+   "states": [
+    {
+     "state": "STATE_KHEMRIAN_DESERT",
+     "anchor": [
+      4058,
+      1628
+     ]
+    },
+    {
+     "state": "STATE_ROAD_OF_KINGS",
+     "anchor": [
+      4008,
+      1621
+     ]
+    },
+    {
+     "state": "STATE_CITY_OF_KINGS",
+     "anchor": [
+      4057,
+      1682
+     ]
+    },
+    {
+     "state": "STATE_THE_SCARAB_CITY",
+     "anchor": [
+      4195,
+      1613
+     ]
+    },
+    {
+     "state": "STATE_UPPER_ASH_RIVER",
+     "anchor": [
+      4253,
+      1707
+     ]
+    },
+    {
+     "state": "STATE_SPHINX_OF_PHAA",
+     "anchor": [
+      4127,
+      1686
+     ]
+    },
+    {
+     "state": "STATE_FALLOW_FIELDS",
+     "anchor": [
+      4263,
+      1664
+     ]
+    },
+    {
+     "state": "STATE_PYRAMID_OF_TUTANKHANUT",
+     "anchor": [
+      4109,
+      1623
+     ]
+    },
+    {
+     "state": "STATE_GREAT_MORTIS_DELTA",
+     "anchor": [
+      3945,
+      1578
+     ]
+    },
+    {
+     "state": "STATE_SWAMP_OF_TERROR",
+     "anchor": [
+      3996,
+      1644
+     ]
+    }
+   ],
+   "note": "Canon infobox climate is Desert and the heat is searing; Cairo is the Egypt parallel (river valley and delta inside hot desert). No green-valley feature proposed: canon makes the river poisoned, crops withered, so valley and delta stay BWh; Numas fields are the one irrigated exception inside BWh."
+  },
+  {
+   "name": "g5_south_nehekhara_tarn",
+   "zone": "BWh",
+   "sources": [
+    "canon: Nehekhara: 'the searing heat of the desert sun' | sources/wiki/pages/Nehekhara.wiki",
+    "parallel: Cairo, Egypt, Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cairo"
+   ],
+   "states": [
+    {
+     "state": "STATE_MORTIS_TARN",
+     "anchor": [
+      4340,
+      1621
+     ]
+    }
+   ],
+   "note": "Only the Tarn itself lies high in the World's Edge Mountains; canon gives no climate for the highland, so the state follows the realm's desert. A mountain/cold override would need a source I did not find."
+  },
+  {
+   "name": "g6_albion",
+   "zone": "Cfb",
+   "sources": [
+    "canon: Albion: 'A boggy region, ever plagued by mists and rain.' | sources/wiki/pages/Albion.wiki",
+    "canon: Albion: 'Albion is constantly bombarded by heavy rain and lashing gales which has led to the ground becoming boggy' | sources/wiki/pages/Albion.wiki",
+    "parallel: Scottish Highlands, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Scottish_Highlands"
+   ],
+   "states": [
+    {
+     "state": "STATE_THE_LOST_ROAD",
+     "anchor": [
+      3336,
+      782
+     ]
+    },
+    {
+     "state": "STATE_WHALE_COAST",
+     "anchor": [
+      3350,
+      673
+     ]
+    },
+    {
+     "state": "STATE_PLAIN_OF_BATTLES",
+     "anchor": [
+      3383,
+      609
+     ]
+    }
+   ],
+   "note": "Canon fixes wet, misty, mild-maritime; Highlands parallel gives Cfb at low ground (Cfc/Dfc/ET only high up). North Albion (59N) sits near the Cfb/Df line; Cfb chosen since canon rain all year and marsh lowland."
+  },
+  {
+   "name": "g6_dragon_isles",
+   "zone": "Af",
+   "sources": [
+    "canon: Dragon Isles: 'The primordial jungle of the Dragon Isles is a cloying, hostile swampland' | sources/wiki/pages/Dragon Isles.wiki"
+   ],
+   "states": [
+    {
+     "state": "STATE_DREAD_ROCK",
+     "anchor": [
+      5153,
+      1476
+     ]
+    }
+   ],
+   "note": "Identified as Dragon Isles by adjacency_worksheet comments at anchor (5153,1476). Jungle swamp, canopy blocking sun: rainforest Af. Map lat 28N is only the canvas; canon wins."
+  },
+  {
+   "name": "g7_great_jungle_af",
+   "zone": "Af",
+   "sources": [
+    "canon: Lustria: 'The damp rainforest jungles of Lustria.' | sources/wiki/pages/Lustria.wiki",
+    "parallel: Iquitos, Peru (Amazon basin), Koppen Af as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Iquitos"
+   ],
+   "states": [
+    {
+     "state": "STATE_TARANTULA_COAST",
+     "anchor": [
+      2431,
+      1949
+     ]
+    },
+    {
+     "state": "STATE_HIGH_SENTINEL",
+     "anchor": [
+      2330,
+      2031
+     ]
+    },
+    {
+     "state": "STATE_AMAZONIA",
+     "anchor": [
+      2056,
+      2100
+     ]
+    },
+    {
+     "state": "STATE_XAHUTEC",
+     "anchor": [
+      2495,
+      2182
+     ]
+    },
+    {
+     "state": "STATE_TLAX",
+     "anchor": [
+      2690,
+      2171
+     ]
+    },
+    {
+     "state": "STATE_POX_MARSH",
+     "anchor": [
+      2813,
+      2169
+     ]
+    },
+    {
+     "state": "STATE_TLAXTLAN",
+     "anchor": [
+      2016,
+      2210
+     ]
+    },
+    {
+     "state": "STATE_THE_AWAKENING",
+     "anchor": [
+      2734,
+      2267
+     ]
+    },
+    {
+     "state": "STATE_PILLARS_OF_UNSEEN_CONSTELLATIONS",
+     "anchor": [
+      1773,
+      2156
+     ]
+    }
+   ],
+   "note": "Canon fixes rainforest; the Great Jungle is the Amazon analogue and the equatorial wet core (Pox Marsh = Vampire Coast mangrove). Pillars is the Pacific Choco-like wet coast, weaker."
+  },
+  {
+   "name": "g7_great_jungle_am",
+   "zone": "Am",
+   "sources": [
+    "canon: Lustria: 'Tropical Lustria has only two seasons: dry and flooded.' | sources/wiki/pages/Lustria.wiki",
+    "parallel: Manaus, Brazil (Amazon basin), Koppen Am as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Manaus"
+   ],
+   "states": [
+    {
+     "state": "STATE_XLANHUAPEC",
+     "anchor": [
+      2569,
+      2294
+     ]
+    },
+    {
+     "state": "STATE_QUITTAX",
+     "anchor": [
+      2246,
+      2279
+     ]
+    },
+    {
+     "state": "STATE_WESTERN_QUITTAX",
+     "anchor": [
+      2034,
+      2344
+     ]
+    },
+    {
+     "state": "STATE_ITZA",
+     "anchor": [
+      2412,
+      2437
+     ]
+    },
+    {
+     "state": "STATE_THE_BLOOD_SWAMPS",
+     "anchor": [
+      2646,
+      2383
+     ]
+    },
+    {
+     "state": "STATE_AXLOTL",
+     "anchor": [
+      2522,
+      2456
+     ]
+    },
+    {
+     "state": "STATE_CHAQUA",
+     "anchor": [
+      2380,
+      2338
+     ]
+    }
+   ],
+   "note": "Canon: two seasons, rains continue in the dry season (short dry season = Am). Jungle south of the equatorial core, as Manaus sits in the Amazon."
+  },
+  {
+   "name": "g7_jungle_south_aw",
+   "zone": "Aw",
+   "sources": [
+    "canon: Lustria: 'Tropical Lustria has only two seasons: dry and flooded.' | sources/wiki/pages/Lustria.wiki",
+    "canon: Culchan Plains: 'the jungles give way to a vast and fertile plain' | sources/wiki/pages/Culchan Plains.wiki",
+    "parallel: Cuiaba, Brazil (southern Amazon fringe), Koppen Aw as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cuiab%C3%A1"
+   ],
+   "states": [
+    {
+     "state": "STATE_ALTAR_OF_THE_HORNED_RAT",
+     "anchor": [
+      2615,
+      2554
+     ]
+    },
+    {
+     "state": "STATE_MARKS_OF_THE_OLD_ONES",
+     "anchor": [
+      2593,
+      2671
+     ]
+    },
+    {
+     "state": "STATE_OYXL",
+     "anchor": [
+      2435,
+      2706
+     ]
+    },
+    {
+     "state": "STATE_QUETZA",
+     "anchor": [
+      2418,
+      2574
+     ]
+    }
+   ],
+   "note": "Jungle thinning toward the Culchan Plains (canon: jungle gives way to plain south of Oyxl). Long dry season is the parallel's inference. Quetza is a swamp site in canon: weakest member."
+  },
+  {
+   "name": "g7_isthmus_pacific_aw",
+   "zone": "Aw",
+   "sources": [
+    "parallel: Acapulco, Mexico (Spec: Lustria = Central America), Koppen Aw as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Acapulco"
+   ],
+   "states": [
+    {
+     "state": "STATE_ISLE_OF_THE_CRIMSON_SKULL",
+     "anchor": [
+      1702,
+      1893
+     ]
+    },
+    {
+     "state": "STATE_WELLSPRINGS_OF_ETERNITY",
+     "anchor": [
+      1765,
+      1915
+     ]
+    },
+    {
+     "state": "STATE_SPEKTAZUMA",
+     "anchor": [
+      1883,
+      1942
+     ]
+    },
+    {
+     "state": "STATE_OBSIDIAN_FACE",
+     "anchor": [
+      1913,
+      1855
+     ]
+    },
+    {
+     "state": "STATE_PAHUAX",
+     "anchor": [
+      1872,
+      1772
+     ]
+    },
+    {
+     "state": "STATE_SCORPION_COAST",
+     "anchor": [
+      2215,
+      1856
+     ]
+    },
+    {
+     "state": "STATE_LAND_756",
+     "anchor": [
+      1680,
+      1713
+     ]
+    },
+    {
+     "state": "STATE_LAND_757",
+     "anchor": [
+      1807,
+      1733
+     ]
+    },
+    {
+     "state": "STATE_LAND_758",
+     "anchor": [
+      1893,
+      1604
+     ]
+    }
+   ],
+   "note": "Isthmus lowlands as Pacific Mexico/Central America. Tampico (Aw, https://en.wikipedia.org/wiki/Tampico) matches Land 758 on the Gulf side. I could not see the map: an Atlantic-side wetter Am/Af split for Spektazuma/Obsidian Face/Pahuax is not made."
+  },
+  {
+   "name": "g7_isthmus_mountain_cfb",
+   "zone": "Cfb",
+   "sources": [
+    "canon: Spine of Sotek: 'The part of the mountain range in the tropical regions of Lustria has the same enhancements the [[Old Ones]] bequeathed on the surrounding jungles' | sources/wiki/pages/Spine of Sotek.wiki",
+    "parallel: Quito, Ecuador (tropical Andes), Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Quito"
+   ],
+   "states": [
+    {
+     "state": "STATE_MONUMENT_OF_IZZATAL",
+     "anchor": [
+      1932,
+      2021
+     ]
+    },
+    {
+     "state": "STATE_IZZATAL_PASS",
+     "anchor": [
+      1923,
+      2097
+     ]
+    },
+    {
+     "state": "STATE_CHAMBER_OF_VISIONS",
+     "anchor": [
+      1924,
+      2368
+     ]
+    },
+    {
+     "state": "STATE_PIRANHA_SWAMPS",
+     "anchor": [
+      1866,
+      2176
+     ]
+    },
+    {
+     "state": "STATE_SUBATUUN",
+     "anchor": [
+      2182,
+      2662
+     ]
+    }
+   ],
+   "note": "Canon page says the Spine is the Andes analogue. Tropical Spine uplands as Cfb highland. Piranha Swamps is a swamp inside the Spine region: weak member."
+  },
+  {
+   "name": "g7_spine_peaks_et",
+   "zone": "ET",
+   "sources": [
+    "canon: Spine of Sotek: 'Mighty glaciers are found there too, making their gradual, grinding progress down the valleys almost to the jungles.' | sources/wiki/pages/Spine of Sotek.wiki"
+   ],
+   "states": [
+    {
+     "state": "STATE_GWAKMOL_CRATER",
+     "anchor": [
+      2055,
+      2519
+     ]
+    },
+    {
+     "state": "STATE_MINE_OF_THE_BEARDED_SKULLS",
+     "anchor": [
+      2084,
+      2610
+     ]
+    },
+    {
+     "state": "STATE_THRICE_CURSED_PEAK",
+     "anchor": [
+      2371,
+      2782
+     ]
+    },
+    {
+     "state": "STATE_THE_SENTINEL_OF_TIME",
+     "anchor": [
+      2517,
+      2866
+     ]
+    }
+   ],
+   "note": "Canon only: glaciers descend almost to the jungles. ET (not EF) is my guess; no parallel page naming a code was found. Sits near the Cfb/ET line."
+  },
+  {
+   "name": "g7_south_pampas_cfa",
+   "zone": "Cfa",
+   "sources": [
+    "canon: Culchan: 'lives on the pampas grasslands of the [[Culchan Plains]] of southern [[Lustria]]' | sources/wiki/pages/Culchan.wiki",
+    "canon: Spine of Sotek: 'The southern part of the Spine of Sotek bordering the [[Culchan Plains]] has the same climate as those temperate regions.' | sources/wiki/pages/Spine of Sotek.wiki",
+    "parallel: Buenos Aires, Argentina (Pampas), Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Buenos_Aires"
+   ],
+   "states": [
+    {
+     "state": "STATE_CULCHAN_PLAINS",
+     "anchor": [
+      2648,
+      2805
+     ]
+    },
+    {
+     "state": "STATE_KAIAX",
+     "anchor": [
+      2582,
+      3028
+     ]
+    },
+    {
+     "state": "STATE_XLANZEC",
+     "anchor": [
+      2746,
+      3046
+     ]
+    },
+    {
+     "state": "STATE_DUSK_PEAKS",
+     "anchor": [
+      2762,
+      2924
+     ]
+    },
+    {
+     "state": "STATE_CITADEL_OF_DUSK",
+     "anchor": [
+      2906,
+      3035
+     ]
+    },
+    {
+     "state": "STATE_ISLES_OF_DUSK",
+     "anchor": [
+      3089,
+      3036
+     ]
+    },
+    {
+     "state": "STATE_THE_SOUTHERN_SENTINELS",
+     "anchor": [
+      2611,
+      2932
+     ]
+    }
+   ],
+   "note": "Canon: southern Lustria is pampas and the Spine's southern end shares that temperate climate; Pampas = Cfa. Southern Sentinels is mountainous (Cfb possible); grouped for the canon sentence."
+  },
+  {
+   "name": "g7_west_coast_desert",
+   "zone": "BWh",
+   "sources": [
+    "canon: Lustria: 'arid deserts, soaring mountains and a vast and fertile plain' | sources/wiki/pages/Lustria.wiki",
+    "parallel: Copiapo, Chile (Atacama coast), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Copiap%C3%B3"
+   ],
+   "states": [
+    {
+     "state": "STATE_THE_COPPER_LANDING",
+     "anchor": [
+      2251,
+      2846
+     ]
+    },
+    {
+     "state": "STATE_THE_GOLDEN_COLOSSUS",
+     "anchor": [
+      2131,
+      2718
+     ]
+    }
+   ],
+   "note": "Canon names arid deserts (Copper Desert is listed in Lustria.wiki, location not stated); Spine = Andes, so the west coast at lat -25/-30 is Atacama-like. Copiapo page infobox says BWk, text BWh."
+  },
+  {
+   "name": "g7_west_coast_bsk",
+   "zone": "BSk",
+   "sources": [
+    "parallel: Santiago, Chile, Koppen BSk with Csb patterns as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Santiago,_Chile"
+   ],
+   "states": [
+    {
+     "state": "STATE_DUST_GATE",
+     "anchor": [
+      2419,
+      2927
+     ]
+    }
+   ],
+   "note": "West coast at lat -33 = central Chile. Page leads with BSk; Csb->Cs chosen for the Mediterranean pattern. Could be BSk instead."
+  },
+  {
+   "name": "g7_northmex_bwh",
+   "zone": "BWh",
+   "sources": [
+    "parallel: La Paz, Baja California Sur, Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/La_Paz,_Baja_California_Sur"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_754",
+     "anchor": [
+      1538,
+      1615
+     ]
+    }
+   ],
+   "note": "Land 754 at lat 23 on the far west coast: Baja analogue."
+  },
+  {
+   "name": "g7_northmex_bsh",
+   "zone": "BSh",
+   "sources": [
+    "parallel: Monterrey, Mexico, Koppen BSh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Monterrey"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_755",
+     "anchor": [
+      1733,
+      1621
+     ]
+    },
+    {
+     "state": "STATE_LAND_759",
+     "anchor": [
+      1790,
+      1538
+     ]
+    }
+   ],
+   "note": "Interior northern isthmus (lat 22-26) as the Mexican plateau/north-east."
+  },
+  {
+   "name": "g7_northmex_cfa",
+   "zone": "Cfa",
+   "sources": [
+    "parallel: Oklahoma City, USA, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Oklahoma_City"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_760",
+     "anchor": [
+      1935,
+      1331
+     ]
+    }
+   ],
+   "note": "Land 760 at lat 34 as the southern Great Plains; analogy by position only."
+  },
+  {
+   "name": "g7_naggaroth_north_et",
+   "zone": "ET",
+   "sources": [
+    "canon: Naggaroth: 'The northern plains of Naggaroth are barren and windswept expanses' | sources/wiki/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'crisscrossing the ice fields, carving elaborate canyons and deep ravines in the frozen ground' | sources/wiki/pages/Naggaroth.wiki",
+    "parallel: Iqaluit, Nunavut (Canadian Arctic), Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Iqaluit"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_020",
+     "anchor": [
+      2434,
+      359
+     ]
+    },
+    {
+     "state": "STATE_LAND_021",
+     "anchor": [
+      2483,
+      464
+     ]
+    },
+    {
+     "state": "STATE_LAND_026",
+     "anchor": [
+      2309,
+      576
+     ]
+    },
+    {
+     "state": "STATE_LAND_430",
+     "anchor": [
+      2434,
+      469
+     ]
+    },
+    {
+     "state": "STATE_LAND_031",
+     "anchor": [
+      3283,
+      56
+     ]
+    }
+   ],
+   "note": "Canon: northern plains barren and windswept, ice fields, frozen ground. Land 020/026 have some Dc-like land by position; none in canon, so ET holds. Land 031 is a huge Arctic state (lat 74) that could carry EF inland."
+  },
+  {
+   "name": "g7_naggaroth_arctic_ef",
+   "zone": "EF",
+   "sources": [
+    "canon: Naggaroth: 'crisscrossing the ice fields, carving elaborate canyons and deep ravines in the frozen ground' | sources/wiki/pages/Naggaroth.wiki",
+    "parallel: Greenland ice cap, Koppen EF as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Climate_of_Greenland"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_034",
+     "anchor": [
+      3986,
+      28
+     ]
+    }
+   ],
+   "note": "Land 034 (lat 74, lon -5) is the Greenland-like polar block. EF vs ET rests on position and the seed model; I am guessing."
+  },
+  {
+   "name": "g8_nippon_north",
+   "zone": "Df",
+   "sources": [
+    "canon: Nippon: 'climate = Temperate' | sources/wiki/pages/Nippon.wiki",
+    "parallel: Sapporo, Koppen Dfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Sapporo"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_366",
+     "anchor": [
+      7471,
+      1150
+     ]
+    },
+    {
+     "state": "STATE_LAND_367",
+     "anchor": [
+      7551,
+      1044
+     ]
+    }
+   ],
+   "note": "Canon infobox says temperate (C or D group); 367 (44.4N) is Sapporo latitude (43N) and 366 (41.1N) is Aomori latitude (41N; Wikipedia gives Aomori Dfa bordering Cfa), snow lies in winter. 366 sits near the Df/Cfa line. Nippon.wiki trivia: Nippon is based on Japan, so each state takes the Earth place at its map latitude (this archipelago spans 44N to 13N, far longer than Japan)."
+  },
+  {
+   "name": "g8_nippon_sendai",
+   "zone": "Cfa",
+   "sources": [
+    "canon: Nippon: 'climate = Temperate' | sources/wiki/pages/Nippon.wiki",
+    "parallel: Sendai, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Sendai"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_365",
+     "anchor": [
+      7331,
+      1257
+     ]
+    }
+   ],
+   "note": "365 (38.4N) is Sendai latitude (38.3N), just south of the Df/Cfa line. Nippon.wiki trivia: Nippon is based on Japan, so each state takes the Earth place at its map latitude (this archipelago spans 44N to 13N, far longer than Japan)."
+  },
+  {
+   "name": "g8_nippon_kanto",
+   "zone": "Cfa",
+   "sources": [
+    "canon: Nippon: 'climate = Temperate' | sources/wiki/pages/Nippon.wiki",
+    "parallel: Tokyo, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Tokyo"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_677",
+     "anchor": [
+      7305,
+      1286
+     ]
+    }
+   ],
+   "note": "677 (35.7N) is Tokyo latitude. Nippon.wiki trivia: Nippon is based on Japan, so each state takes the Earth place at its map latitude (this archipelago spans 44N to 13N, far longer than Japan)."
+  },
+  {
+   "name": "g8_nippon_kyushu",
+   "zone": "Cfa",
+   "sources": [
+    "canon: Nippon: 'climate = Temperate' | sources/wiki/pages/Nippon.wiki",
+    "parallel: Kagoshima, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Kagoshima"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_368",
+     "anchor": [
+      7216,
+      1397
+     ]
+    },
+    {
+     "state": "STATE_LAND_742",
+     "anchor": [
+      7425,
+      1369
+     ]
+    },
+    {
+     "state": "STATE_LAND_743",
+     "anchor": [
+      7275,
+      1419
+     ]
+    },
+    {
+     "state": "STATE_LAND_741",
+     "anchor": [
+      7384,
+      1426
+     ]
+    }
+   ],
+   "note": "368 (31.4N), 743 (30.5N), 741 (30.2N) are Kagoshima latitude (31.6N); 742 (32.6N) is Fukuoka/Nagasaki latitude (also Cfa). Nippon.wiki trivia: Nippon is based on Japan, so each state takes the Earth place at its map latitude (this archipelago spans 44N to 13N, far longer than Japan)."
+  },
+  {
+   "name": "g8_nippon_ryukyu",
+   "zone": "Cfa",
+   "sources": [
+    "canon: Nippon: 'climate = Temperate' | sources/wiki/pages/Nippon.wiki",
+    "parallel: Naha, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Naha"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_745",
+     "anchor": [
+      7213,
+      1483
+     ]
+    },
+    {
+     "state": "STATE_LAND_740",
+     "anchor": [
+      7340,
+      1487
+     ]
+    },
+    {
+     "state": "STATE_LAND_744",
+     "anchor": [
+      7282,
+      1515
+     ]
+    },
+    {
+     "state": "STATE_LAND_739",
+     "anchor": [
+      7161,
+      1541
+     ]
+    },
+    {
+     "state": "STATE_LAND_747",
+     "anchor": [
+      7294,
+      1567
+     ]
+    },
+    {
+     "state": "STATE_LAND_737",
+     "anchor": [
+      7075,
+      1566
+     ]
+    }
+   ],
+   "note": "Latitudes 24.7-28.5N: Amami (745), Chichijima band (740, 744), Naha band (739), Volcano/Daito band (747, 737). Wikipedia puts Naha at Cfa bordering Af and Chichijima on the Cfa/Am line, so 747 and 737 (24.7-25.2N) are the least sure; all are frost-free so the downstream effect is nil. Nippon.wiki trivia: Nippon is based on Japan, so each state takes the Earth place at its map latitude (this archipelago spans 44N to 13N, far longer than Japan)."
+  },
+  {
+   "name": "g8_nippon_tropical_isles",
+   "zone": "Aw",
+   "sources": [
+    "parallel: Minamitorishima (Marcus Island), Japan, Koppen Aw as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Minami-Tori-shima"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_746",
+     "anchor": [
+      7233,
+      1601
+     ]
+    },
+    {
+     "state": "STATE_LAND_748",
+     "anchor": [
+      7393,
+      1625
+     ]
+    },
+    {
+     "state": "STATE_LAND_738",
+     "anchor": [
+      7142,
+      1640
+     ]
+    },
+    {
+     "state": "STATE_LAND_749",
+     "anchor": [
+      7380,
+      1684
+     ]
+    },
+    {
+     "state": "STATE_LAND_750",
+     "anchor": [
+      7318,
+      1677
+     ]
+    },
+    {
+     "state": "STATE_LAND_751",
+     "anchor": [
+      7228,
+      1711
+     ]
+    }
+   ],
+   "note": "Latitudes 19.3-23.2N, south of the Tropic: Minamitorishima (24.3N, Japan's easternmost island) is Aw per Wikipedia; Guam (Af) is the other candidate for 19-21N. Aw chosen as the nearest Japanese territory. Nippon is based on Japan (Nippon.wiki trivia)."
+  },
+  {
+   "name": "g8_nippon_marianas",
+   "zone": "Af",
+   "sources": [
+    "parallel: Guam, Koppen Af as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Guam"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_369",
+     "anchor": [
+      7305,
+      1841
+     ]
+    },
+    {
+     "state": "STATE_LAND_678",
+     "anchor": [
+      7269,
+      1834
+     ]
+    }
+   ],
+   "note": "369 (13.6N, 142.3E) and 678 (12.8N, 139.7E) lie on the Marianas/Guam latitude and longitude. Both stay in the far_ocean_islands/North East Asia realm per project scope; no canon."
+  },
+  {
+   "name": "g8_elithis_isles",
+   "zone": "Cfa",
+   "sources": [
+    "canon: Lost Isles of Elithis: 'climate = Temperate' | sources/wiki/pages/Lost Isles of Elithis.wiki",
+    "parallel: Norfolk Island, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Norfolk_Island"
+   ],
+   "states": [
+    {
+     "state": "STATE_TOR_ELITHIS",
+     "anchor": [
+      6853,
+      2837
+     ]
+    },
+    {
+     "state": "STATE_NORTH_ISLE",
+     "anchor": [
+      6991,
+      2673
+     ]
+    },
+    {
+     "state": "STATE_STARSAND_PORT",
+     "anchor": [
+      6962,
+      2861
+     ]
+    },
+    {
+     "state": "STATE_ELITHISIAN_GROVE",
+     "anchor": [
+      7033,
+      2780
+     ]
+    }
+   ],
+   "note": "Canon infobox: temperate. The isles lie at -22.6 to -29.9 on the map (southern hemisphere); Norfolk Island (-29S, a lone island) is the same latitude and Cfa. North Isle (-22.6) is warmer but still frost-free."
+  },
+  {
+   "name": "g8_gates_of_calith",
+   "zone": "Af",
+   "sources": [
+    "canon: Hinterlands of Khuresh: 'fetid jungles and deadly wastes of the far Hinterlands of Khuresh' | sources/wiki/pages/Hinterlands of Khuresh.wiki",
+    "parallel: Singapore, Koppen Af as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Singapore"
+   ],
+   "states": [
+    {
+     "state": "STATE_NORTHERN_GATE_OF_CALITH",
+     "anchor": [
+      6478,
+      2883
+     ]
+    },
+    {
+     "state": "STATE_SOUTHERN_GATE_OF_CALITH",
+     "anchor": [
+      6505,
+      2976
+     ]
+    }
+   ],
+   "note": "LOW CONFIDENCE. The Gates of Calith are the southernmost point of Khuresh (Gates of Calith.wiki), a tropical jungle land modelled on Southeast Asia; two peninsulas either side of a narrow strait is Singapore/Johor. But on this map they sit at -31 to -35 and canon also calls Khuresh partly wasteland. Drop the row if a latitude rule is preferred."
+  },
+  {
+   "name": "g7_naggaroth_far_south",
+   "zone": "Df",
+   "sources": [
+    "canon: Naggaroth: 'the [[Dark Elves]] maintain huge plantations to feed their cities' | sources/wiki/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'Further south, the thin soil is more fertile, allowing sparse pine forests to grow.' | sources/wiki/pages/Naggaroth.wiki",
+    "parallel: Winnipeg, Canada, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Winnipeg"
+   ],
+   "states": [
+    {
+     "state": "STATE_LAND_762",
+     "anchor": [
+      1610,
+      1225
+     ]
+    },
+    {
+     "state": "STATE_LAND_752",
+     "anchor": [
+      1485,
+      1278
+     ]
+    },
+    {
+     "state": "STATE_LAND_687",
+     "anchor": [
+      1446,
+      1423
+     ]
+    },
+    {
+     "state": "STATE_LAND_753",
+     "anchor": [
+      1314,
+      1396
+     ]
+    }
+   ],
+   "note": "Southern Naggaroth below the Titan Peaks to the Blackspine's south end (Claude 2026-11-28, on the reprojected globe: the 'New World' label sits on Land 762, 752 is the Blackspine, 687 its south-west foot, 753 the western peninsula, all north of the Grey Guardians). Canon: further south in Naggaroth the thin soil is fertile enough for sparse pine forests and plantations; the Winnipeg parallel picks Df as for the Naggaroth south polygon, though these states sit at 29-39N, south of its 40-50N: a stretched parallel, flagged for Chris. Blackspine Mountains.wiki gives no climate."
+  },
+  {
+   "name": "g6_nagarythe",
+   "ulthuan": "nagarythe",
+   "sources": [
+    "canon: Nagarythe: 'a dark and desolate region located in northwestern [[Ulthuan]]' | sources/wiki/pages/Nagarythe.wiki",
+    "canon: Blighted Isle: 'In the cold grey northern seas, the storm-lashed island's desolate shale' | sources/wiki/pages/Blighted Isle.wiki"
+   ],
+   "note": "Canon says only cold and desolate (wasteland), not a snow regime; Dc is Chris ruling 2026-11-20 and fits cold desolation, treeless shale might argue ET for the Blighted Isle. No parallel sought.",
+   "zone": "Dc"
+  },
+  {
+   "name": "g6_annulii",
+   "ulthuan": "mountains",
+   "sources": [
+    "canon: Annulii Mountains: 'titanic, cloud-piercing peaks' | sources/wiki/pages/Annulii Mountains.wiki",
+    "canon: Tiranoc: 'rising suddenly into snowcapped peaks' | sources/wiki/pages/Tiranoc.wiki"
+   ],
+   "note": "Canon: cloud-piercing peaks, snowcapped in Tiranoc. ET (treeless, no summer) is my reading of permanent snowcaps; canon names no zone. Fallback Dc if tree line wanted. Gate states are mostly pass land.",
+   "zone": "ET"
+  },
+  {
+   "name": "g6_ulthuan_rule",
+   "ulthuan": "rule",
+   "sources": [
+    "canon: Ulthuan: 'Mostly temperate' | sources/wiki/pages/Ulthuan.wiki",
+    "canon: Ellyrion: 'gentle summers and mild winters' | sources/wiki/pages/Ellyrion.wiki"
+   ],
+   "note": "Chris 2026-11-20 (#11805, mapgen/config/ulthuan_climate.json): Ulthuan is temperate across its entirety with no winter, except its mountains and Nagarythe; the zone is that file's. Infobox climate and Ellyrion text give mild winters and gentle summers; Cfb fits the rubric. Chris ruling (no winter) already stands. Canon contradicts it at Cothique (Ulthuan.wiki and Cothique.wiki call it a cold realm with chill NE winds) and Eataine lore of the ocean chill; ruling overrides."
+  }
+ ]
+}
