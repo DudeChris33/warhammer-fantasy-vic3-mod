@@ -1,0 +1,7 @@
+CHARACTERS = {
+	c:AAA ?= {
+		create_character = { # a template the commanders must not reuse
+			template = fx_dup_template
+		}
+	}
+}

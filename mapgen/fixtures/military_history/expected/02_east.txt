@@ -14,10 +14,18 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_east
 			name = fx_formation_ccc_fleet
+			save_scope_as = fx_formation_ccc_fleet
 			ship = {
 				type = ship_type:ship_type_frigate
 				count = 2
 			}
+		}
+		create_character = {
+			template = fx_admiral_template
+			save_scope_as = wh_commander_fx_admiral_template
+		}
+		scope:wh_commander_fx_admiral_template = {
+			transfer_to_formation = scope:fx_formation_ccc_fleet
 		}
 	}
 }

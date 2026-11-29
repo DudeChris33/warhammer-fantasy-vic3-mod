@@ -1,0 +1,37 @@
+# Fixture character templates for the commanders of config/formations.json (#12136)
+fx_general_template = {
+	first_name = Gen
+	historical = yes
+	role = general
+}
+
+fx_admiral_template = {
+	first_name = Adm
+	historical = yes
+	role = admiral
+}
+
+fx_general_spare_template = {
+	first_name = Gen2
+	historical = yes
+	role = general
+}
+
+fx_admiral_spare_template = {
+	first_name = Adm2
+	historical = yes
+	role = admiral
+}
+
+fx_politician_template = {
+	first_name = Pol
+	historical = yes
+	role = politician
+}
+
+# also created by common/history/characters/00_test.txt: a commander template must be created in one place only
+fx_dup_template = {
+	first_name = Dup
+	historical = yes
+	role = admiral
+}

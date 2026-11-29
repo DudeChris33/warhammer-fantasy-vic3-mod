@@ -39,6 +39,20 @@ detachments that leave the tag nothing else. Warnings: a name row for a region w
 unnamed chunk or fleet of a named tag, a row for a tag that fields nothing. ``check_texts`` re-reads every emitted
 ``name`` and fails on a key with no loc entry or a key used twice.
 
+COMMANDERS (#12136)
+-------------------
+A ``names`` row may carry ``commanders``: ``{<one of the row's own formation name keys>: [<character template id>, ...]}``.
+Vanilla creates a starting general or admiral inside the formations history and moves him into the formation
+(``00_military_formations_europe.txt``: ``save_scope_as`` inside ``create_military_formation``, then ``create_character``
+with a ``template`` and its own ``save_scope_as``, then ``scope:<character> = { transfer_to_formation = scope:<formation> }``;
+the effects are in ``docs/effects.log``), and this module emits exactly that after the formation, the formation's scope
+being its name key and the character's ``wh_commander_<template id in lower case>``. The template is a normal
+``common/character_templates`` entry and is created only here. Hard errors: a formation key that is none of the row's
+own names, a template id used twice or malformed, a template not under ``common/character_templates``, one that
+``common/history/characters`` also creates (he would exist twice), a fleet whose commander's role is not ``admiral``
+(an army: ``general``), a named formation the plan does not emit. ``check_texts`` re-reads the emitted blocks and fails
+on a ``save_scope_as`` or a character that is not the config's.
+
 WHO IS ARMED
 ------------
 Every tag that ``common/history/states`` creates a state for, except ``c:UNO`` and ``decentralized`` tags (no
@@ -127,6 +141,8 @@ _BARRACK_MOD_RE = re.compile(rf"^[^#\n]*\b{BARRACK_MOD}\b", re.M)
 # folders that may name the modifier without setting it on a state (its type definition), or that this module reads
 _BARRACK_MOD_OK = ("laws", "modifier_type_definitions")
 NAME_KEY = re.compile(r"[a-z0-9_]+")
+TEMPLATE_ID = re.compile(r"[A-Za-z0-9_]+")
+_TEMPLATE_USE = re.compile(r"^[^#\n]*\btemplate\s*=\s*(\w+)", re.M)
 _LOC_LINE = re.compile(r'^[ \t]+([A-Za-z0-9_.\-]+):\d*[ \t]*"(.*)"', re.M)
 LOC_DIRS = (Path("localization") / "english", Path("localization") / "replace" / "english")
 
@@ -167,6 +183,8 @@ class World:
     barracks_built: dict[tuple[str, str], int] = field(default_factory=dict)  # (state, tag) -> history barracks levels
     cap_fallback: dict[str, str] = field(default_factory=dict)   # tag -> why it took the smallest law cap
     loc_keys: dict[str, str] = field(default_factory=dict)       # loc key -> English text (localization/, #12143)
+    templates: dict[str, str | None] = field(default_factory=dict)   # character template id -> role (#12136)
+    history_templates: frozenset = frozenset()                   # templates common/history/characters creates (#12136)
 
     def room(self, state: str, tag: str) -> int:
         """Barracks levels left for starting battalions in (state, tag)."""
@@ -260,6 +278,30 @@ def load_loc_keys(root: Path) -> dict[str, str]:
     return out
 
 
+def load_templates(d: Path) -> dict[str, str | None]:
+    """``{template id: role}`` of every top-level template under ``common/character_templates`` (#12136); the role is
+    ``role =`` (``admiral``, ``general``, ...) or ``general``/``admiral`` for vanilla's ``is_general``/``is_admiral``,
+    else ``None``."""
+    out: dict[str, str | None] = {}
+    for p in sorted(Path(d).glob("*.txt")):
+        for key, _, val in bh.parse(p.read_text(encoding="utf-8-sig")):
+            if key and isinstance(val, list):
+                role = bh._get(val, "role")
+                if role is None:
+                    role = "general" if bh._get(val, "is_general") == "yes" else \
+                        "admiral" if bh._get(val, "is_admiral") == "yes" else None
+                out[key] = None if role is None else str(role)
+    return out
+
+
+def load_history_templates(d: Path) -> frozenset:
+    """Every ``template =`` of ``common/history/characters`` (#12136): the characters the start creates by hand."""
+    out: set[str] = set()
+    for p in sorted(Path(d).glob("*.txt")):
+        out |= set(_TEMPLATE_USE.findall(p.read_text(encoding="utf-8-sig")))
+    return frozenset(out)
+
+
 def load_world(root: Path) -> World:
     """The start as the game will load it. Reuses the building-history parsers (state resources and port hubs, pops,
     the tech resolver, country types and capitals); reads no province bitmap."""
@@ -326,7 +368,8 @@ def load_world(root: Path) -> World:
     return World(files, res, {t: sorted(v) for t, v in sorted(states_of.items())}, owned, pops, tags,
                  load_presets(setup), bh.load_capitals(c / "country_definitions"), region_of, regions,
                  load_unit_types(c / "combat_unit_types"), excluded, set(ctypes), names, barracks_cap,
-                 load_history_barracks(c / "history" / "buildings"), cap_fallback, load_loc_keys(root))
+                 load_history_barracks(c / "history" / "buildings"), cap_fallback, load_loc_keys(root),
+                 load_templates(c / "character_templates"), load_history_templates(c / "history" / "characters"))
 
 
 # ---------------------------------------------------------------------------
@@ -347,7 +390,7 @@ class Config:
     navies: dict[str, dict]
     fleet_mix: dict[str, int]
     ship_types: dict[str, dict]
-    names: dict[str, dict] = field(default_factory=dict)   # tag -> {armies, fleets, detachments, source, why} (#12143)
+    names: dict[str, dict] = field(default_factory=dict)   # tag -> {armies, fleets, detachments, commanders, source, why}
 
     def name_keys(self) -> list[tuple[str, str]]:
         """``[(tag, loc key)]`` of every name the config holds, in row order."""
@@ -439,6 +482,7 @@ def _load_names(names) -> dict[str, dict]:
     if not isinstance(names, dict):
         raise MilitaryHistoryError("names: must be an object keyed by tag")
     seen: set[str] = set()
+    seen_templates: set[str] = set()
 
     def key(k, where: str) -> None:
         if not isinstance(k, str) or not NAME_KEY.fullmatch(k):
@@ -452,7 +496,7 @@ def _load_names(names) -> dict[str, dict]:
         if not isinstance(row, dict):
             raise MilitaryHistoryError(f"{where}: must be an object")
         _need(row, ("source", "why"), where)
-        extra = set(row) - {"armies", "fleets", "detachments", "source", "why"}
+        extra = set(row) - {"armies", "fleets", "detachments", "commanders", "source", "why"}
         if extra:
             raise MilitaryHistoryError(f"{where}: unknown field(s) {sorted(extra)}")
         armies = row.get("armies", {})
@@ -483,6 +527,22 @@ def _load_names(names) -> dict[str, dict]:
             if d["group"] not in GROUPS:
                 raise MilitaryHistoryError(f"{dw}: group {d['group']!r} is not one of {', '.join(GROUPS)}")
             _pos_int(d["battalions"], f"{dw}: battalions")
+        cmds = row.get("commanders", {})
+        if not isinstance(cmds, dict):
+            raise MilitaryHistoryError(f"{where}: commanders must map a formation name key to a list of template ids")
+        own = {k for ks in armies.values() for k in ks} | set(fleets) | {d["name"] for d in dets}
+        for fk, tids in cmds.items():
+            cw = f"{where} commanders {fk}"
+            if fk not in own:
+                raise MilitaryHistoryError(f"{cw}: not one of this row's own formation names")
+            if not isinstance(tids, list) or not tids:
+                raise MilitaryHistoryError(f"{cw}: must be a non-empty list of character template ids")
+            for tid in tids:
+                if not isinstance(tid, str) or not TEMPLATE_ID.fullmatch(tid):
+                    raise MilitaryHistoryError(f"{cw}: template id {tid!r} must match ^[A-Za-z0-9_]+$")
+                if tid in seen_templates:
+                    raise MilitaryHistoryError(f"{cw}: template {tid} is used twice")
+                seen_templates.add(tid)
     return names
 
 
@@ -545,6 +605,7 @@ class Army:
     units: list[tuple[str, str, int]]      # (state, unit type id, count) in emit order
     name: str | None = None                # loc key (#12143)
     detachment: bool = False               # a named seat detachment, not a region army
+    commanders: list = field(default_factory=list)   # character template ids created into this formation (#12136)
 
 
 @dataclass
@@ -552,6 +613,7 @@ class Fleet:
     region: str
     ships: list[tuple[str, int]]           # (ship type id, count)
     name: str | None = None                # loc key (#12143)
+    commanders: list = field(default_factory=list)   # character template ids created into this formation (#12136)
 
 
 @dataclass
@@ -771,6 +833,28 @@ def _plan_fleets(tag: str, n: int, cfg: Config, world: World, warnings: list[str
     return out
 
 
+def _attach_commanders(tag: str, tp: TagPlan, cmds: dict[str, list[str]], world: World) -> None:
+    """Hand each ``commanders`` template to the formation of that name (#12136), refusing what the engine would
+    not take as one: an unplanned formation, an unknown or doubly created template, the wrong role."""
+    forms = {f.name: f for f in [*tp.armies, *tp.fleets] if f.name}
+    for fk, tids in cmds.items():
+        f = forms.get(fk)
+        if f is None:
+            raise MilitaryHistoryError(f"c:{tag}: commanders name {fk}, but the plan does not emit a formation of that "
+                                       f"name (a key beyond its region's formations, or a region with no army)")
+        need = "admiral" if isinstance(f, Fleet) else "general"
+        for tid in tids:
+            if tid not in world.templates:
+                raise MilitaryHistoryError(f"c:{tag}: commander template {tid} (for {fk}) is not in common/character_templates")
+            if tid in world.history_templates:
+                raise MilitaryHistoryError(f"c:{tag}: commander template {tid} is also created in common/history/characters "
+                                           f"(he would exist twice): create him in one place")
+            if world.templates[tid] != need:
+                raise MilitaryHistoryError(f"c:{tag}: {tid} would command {fk}, {'a fleet' if need == 'admiral' else 'an army'}, "
+                                           f"so its role must be {need!r}, not {world.templates[tid]!r}")
+        f.commanders = list(tids)
+
+
 def plan(cfg: Config, world: World) -> Plan:
     warnings: list[str] = []
     excluded = dict(world.excluded)
@@ -849,6 +933,9 @@ def plan(cfg: Config, world: World) -> Plan:
     for t in sorted(cfg.names):
         if t in tags and cfg.names[t].get("fleets") and not tags[t].fleets:
             warnings.append(f"names {t}: fleet names but no fleet (unused: {', '.join(cfg.names[t]['fleets'])})")
+    for t in sorted(cfg.names):
+        if t in tags and cfg.names[t].get("commanders"):
+            _attach_commanders(t, tags[t], cfg.names[t]["commanders"], world)
     files: dict[str, list[str]] = {f: [] for f in world.files}
     file_of = {s: f for f, ss in world.files.items() for s in ss}
     for t in sorted(tags):
@@ -862,23 +949,45 @@ def plan(cfg: Config, world: World) -> Plan:
 # Render
 # ---------------------------------------------------------------------------
 
+def commander_scope(template: str) -> str:
+    """The saved scope of a commander created for a formation (#12136)."""
+    return f"wh_commander_{template.lower()}"
+
+
+def _commander_lines(f) -> list[str]:
+    """``create_character`` and ``transfer_to_formation`` for each commander of a formation (vanilla
+    ``00_military_formations_europe.txt``: the character is created after the formation block, then moved into it)."""
+    L: list[str] = []
+    for tid in f.commanders:
+        sc = commander_scope(tid)
+        L += ["\t\tcreate_character = {", f"\t\t\ttemplate = {tid}", f"\t\t\tsave_scope_as = {sc}", "\t\t}",
+              f"\t\tscope:{sc} = {{", f"\t\t\ttransfer_to_formation = scope:{f.name}", "\t\t}"]
+    return L
+
+
 def render_tag(tp: TagPlan) -> list[str]:
     L = [f"\tc:{tp.tag} ?= {{"]
     for a in tp.armies:
         L += ["\t\tcreate_military_formation = {", "\t\t\ttype = army", f"\t\t\thq_region = sr:{a.region}"]
         if a.name:
             L.append(f"\t\t\tname = {a.name}")
+        if a.commanders:
+            L.append(f"\t\t\tsave_scope_as = {a.name}")
         for s, u, k in a.units:
             L += ["\t\t\tcombat_unit = {", f"\t\t\t\ttype = unit_type:{u}", f"\t\t\t\tstate_region = s:{s}",
                   f"\t\t\t\tcount = {k}", "\t\t\t}"]
         L.append("\t\t}")
+        L += _commander_lines(a)
     for fl in tp.fleets:
         L += ["\t\tcreate_military_formation = {", "\t\t\ttype = fleet", f"\t\t\thq_region = sr:{fl.region}"]
         if fl.name:
             L.append(f"\t\t\tname = {fl.name}")
+        if fl.commanders:
+            L.append(f"\t\t\tsave_scope_as = {fl.name}")
         for s, k in fl.ships:
             L += ["\t\t\tship = {", f"\t\t\t\ttype = ship_type:{s}", f"\t\t\t\tcount = {k}", "\t\t\t}"]
         L.append("\t\t}")
+        L += _commander_lines(fl)
     L.append("\t}")
     return L
 
@@ -901,9 +1010,10 @@ def render_all(p: Plan) -> dict[str, str]:
 # Checks on the emitted text (parsed back, independent of the plan objects)
 # ---------------------------------------------------------------------------
 
-def parse_emitted(text: str) -> list[tuple[str, str, str, list[tuple[str, str, int, str]], str | None]]:
-    """``[(tag, type, hq_region, [(kind, id, count, state)], name)]`` where kind is ``unit`` or ``ship`` and name the
-    formation's ``name`` loc key (``None`` when unnamed)."""
+def parse_emitted(text: str) -> list[tuple[str, str, str, list[tuple[str, str, int, str]], str | None, str | None]]:
+    """``[(tag, type, hq_region, [(kind, id, count, state)], name, scope)]`` where kind is ``unit`` or ``ship``, name the
+    formation's ``name`` loc key (``None`` when unnamed) and scope its ``save_scope_as`` (``None`` when absent). A
+    commander's ``create_character`` and ``scope:`` blocks are skipped here and read by ``parse_commanders``."""
     out = []
     root = next((v for k, _, v in bh.parse(text) if k == "MILITARY_FORMATIONS" and isinstance(v, list)), None)
     if root is None:
@@ -912,6 +1022,8 @@ def parse_emitted(text: str) -> list[tuple[str, str, str, list[tuple[str, str, i
         if not (tk and tk.startswith("c:") and isinstance(tv, list)):
             raise MilitaryHistoryError(f"unexpected entry {tk!r} in MILITARY_FORMATIONS")
         for fk, _, fv in tv:
+            if fk == "create_character" or (fk and fk.startswith("scope:")):
+                continue
             if fk != "create_military_formation" or not isinstance(fv, list):
                 raise MilitaryHistoryError(f"c:{tk[2:]}: unexpected entry {fk!r}")
             items = []
@@ -920,9 +1032,26 @@ def parse_emitted(text: str) -> list[tuple[str, str, str, list[tuple[str, str, i
                     items.append(("unit", str(bh._get(iv, "type")), int(bh._get(iv, "count") or 1), str(bh._get(iv, "state_region"))))
                 elif ik == "ship" and isinstance(iv, list):
                     items.append(("ship", str(bh._get(iv, "type")), int(bh._get(iv, "count") or 1), ""))
-            nm = bh._get(fv, "name")
+            nm, sc = bh._get(fv, "name"), bh._get(fv, "save_scope_as")
             out.append((tk[2:], str(bh._get(fv, "type")), str(bh._get(fv, "hq_region")), items,
-                        None if nm is None else str(nm)))
+                        None if nm is None else str(nm), None if sc is None else str(sc)))
+    return out
+
+
+def parse_commanders(text: str) -> list[tuple[str, list[tuple[str, str]], list[tuple[str, str]]]]:
+    """``[(tag, [(template, save_scope_as)], [(character scope, transfer_to_formation target)])]`` per tag block that
+    creates a character (#12136)."""
+    out = []
+    root = next((v for k, _, v in bh.parse(text) if k == "MILITARY_FORMATIONS" and isinstance(v, list)), None)
+    for tk, _, tv in root or []:
+        made, moved = [], []
+        for fk, _, fv in tv:
+            if fk == "create_character" and isinstance(fv, list):
+                made.append((str(bh._get(fv, "template")), str(bh._get(fv, "save_scope_as"))))
+            elif fk and fk.startswith("scope:") and isinstance(fv, list):
+                moved.append((fk[len("scope:"):], str(bh._get(fv, "transfer_to_formation"))))
+        if made or moved:
+            out.append((tk[2:], made, moved))
     return out
 
 
@@ -938,6 +1067,7 @@ def check_texts(texts: dict[str, str], cfg: Config, world: World) -> list[str]:
     armies: dict[str, int] = {}
     per_state: dict[tuple[str, str], int] = {}
     used_names: set[str] = set()
+    form_scopes: dict[str, tuple[str, str, str]] = {}          # saved formation scope -> (tag, name key, kind)
     for name, text in sorted(texts.items()):
         try:
             forms = parse_emitted(text)
@@ -946,8 +1076,14 @@ def check_texts(texts: dict[str, str], cfg: Config, world: World) -> list[str]:
             continue
         for tag in dict.fromkeys(f[0] for f in forms):
             seen_tags.append(tag)
-        for tag, kind, hq, items, fname in forms:
+        for tag, kind, hq, items, fname, fscope in forms:
             where = f"{name}: c:{tag}"
+            if fscope is not None:
+                if fscope != fname:
+                    errs.append(f"{where}: save_scope_as {fscope} must be the formation's own name key ({fname})")
+                elif fscope in form_scopes:
+                    errs.append(f"{where}: formation scope {fscope} is saved twice")
+                form_scopes[fscope] = (tag, str(fname), kind)
             if fname is not None:
                 if fname not in world.loc_keys:
                     errs.append(f"{where}: formation name {fname} has no localization entry")
@@ -1010,6 +1146,7 @@ def check_texts(texts: dict[str, str], cfg: Config, world: World) -> list[str]:
             errs.append(f"{s}/c:{tag}: {n} battalions exceed its barracks room {world.room(s, tag)} (army-law cap "
                         f"{world.barracks_cap.get(tag, 0)} less {world.barracks_built.get((s, tag), 0)} history barracks "
                         f"levels; the engine cuts the excess at load, building_manager.cpp:1579, #12114)")
+    errs += _check_commanders(texts, cfg, world, form_scopes, set(seen_tags))
     dup = sorted({t for t in seen_tags if seen_tags.count(t) > 1})
     if dup:
         errs.append(f"tags with blocks in more than one place: {', '.join(dup)}")
@@ -1017,6 +1154,62 @@ def check_texts(texts: dict[str, str], cfg: Config, world: World) -> list[str]:
         errs.append(f"emitted {bat} battalions, target_battalions is {cfg.target_battalions}")
     if ships != cfg.target_ships and any(t in world.states_of for t in cfg.navies):
         errs.append(f"emitted {ships} ships, target_ships is {cfg.target_ships}")
+    return errs
+
+
+def _check_commanders(texts: dict[str, str], cfg: Config, world: World,
+                      form_scopes: dict[str, tuple[str, str, str]], tags: set[str]) -> list[str]:
+    """The emitted commanders are exactly the config's (#12136): each character is created from a known template that
+    ``common/history/characters`` does not also create, under its own scope, with the role its formation needs, and
+    moved into the formation that saved the scope it names."""
+    errs: list[str] = []
+    got: set[tuple[str, str, str]] = set()
+    char_scopes: set[str] = set()
+    for name, text in sorted(texts.items()):
+        try:
+            blocks = parse_commanders(text)
+        except MilitaryHistoryError as exc:
+            errs.append(f"{name}: {exc}")
+            continue
+        for tag, made, moved in blocks:
+            where = f"{name}: c:{tag}"
+            scopes = {}
+            for tid, sc in made:
+                if sc != commander_scope(tid):
+                    errs.append(f"{where}: character scope {sc} must be {commander_scope(tid)}")
+                if sc in char_scopes:
+                    errs.append(f"{where}: character scope {sc} is saved twice")
+                char_scopes.add(sc)
+                scopes[sc] = tid
+                if tid not in world.templates:
+                    errs.append(f"{where}: commander template {tid} is not in common/character_templates")
+                if tid in world.history_templates:
+                    errs.append(f"{where}: commander template {tid} is also created in common/history/characters")
+            for sc, target in moved:
+                tid = scopes.get(sc)
+                if tid is None:
+                    errs.append(f"{where}: scope:{sc} transfers a character this block does not create")
+                    continue
+                ft = form_scopes.get(target[len("scope:"):]) if target.startswith("scope:") else None
+                if ft is None or ft[0] != tag:
+                    errs.append(f"{where}: {tid} is moved into {target}, which is no formation of c:{tag} that saved that scope")
+                    continue
+                need = "admiral" if ft[2] == "fleet" else "general"
+                if world.templates.get(tid) != need:
+                    errs.append(f"{where}: {tid} commands {ft[1]}, a {ft[2]}, so its role must be {need!r}")
+                got.add((tag, ft[1], tid))
+            for sc in scopes:
+                if sc not in {m[0] for m in moved}:
+                    errs.append(f"{where}: character scope {sc} is created but never moved into a formation")
+    want = {(t, fk, tid) for t, row in cfg.names.items() if t in tags
+            for fk, tids in row.get("commanders", {}).items() for tid in tids}
+    for t, fk, tid in sorted(want - got):
+        errs.append(f"c:{t}: commander {tid} of {fk} is in the config but not emitted")
+    for t, fk, tid in sorted(got - want):
+        errs.append(f"c:{t}: commander {tid} of {fk} is emitted but not in the config")
+    for sc, (tag, fk, _) in sorted(form_scopes.items()):
+        if not any(g[0] == tag and g[1] == fk for g in got):
+            errs.append(f"c:{tag}: formation {fk} saves a scope but no commander is moved into it")
     return errs
 
 
@@ -1106,6 +1299,12 @@ def markdown_report(cfg: Config, world: World, p: Plan) -> str:
                          f"{', '.join(f'{k} {_short(s)}' for s, k in fl.ships)} |")
     if not named:
         L.append("| - | - | - | none | - | - |")
+    L += ["", "## Commanders (#12136)\n",
+          "From the config's `names` rows: a character created from a template and moved into the formation.\n",
+          "| Tag | Formation | Template | Role |", "|---|---|---|---|"]
+    cmd_rows = [f"| {tp.tag} | `{f.name}` | `{tid}` | {world.templates.get(tid)} |"
+                for tp in sorted(p.tags.values(), key=lambda tp: tp.tag) for f in [*tp.armies, *tp.fleets] for tid in f.commanders]
+    L += cmd_rows or ["| - | - | none | - |"]
     L += ["", "## Tags that field nothing\n", "| Tag | Why |", "|---|---|"]
     L += [f"| {t} | {why} |" for t, why in sorted(p.excluded.items())] or ["| - | none |"]
     L += ["", "Dormant tags (defined, owning no state at start) are not listed: they have nothing to garrison.", "",

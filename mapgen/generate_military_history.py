@@ -156,6 +156,21 @@ def run_fixture_check(fixture: Path) -> None:
     assert [f.name for f in t["CCC"].fleets] == ["fx_formation_ccc_fleet"] and [f.name for f in t["AAA"].fleets] == [None]
     assert "\t\t\thq_region = sr:region_west\n\t\t\tname = fx_formation_aaa_first\n" in texts["01_west.txt"]
     assert not any(a.name for a in t["BBB"].armies), "an unnamed tag emits no name"
+    # commanders (#12136): a general in AAA's first army and an admiral in CCC's fleet, each created after the
+    # formation block and moved into it; the formation saves its own name key as its scope
+    assert (t["AAA"].armies[0].name, t["AAA"].armies[0].commanders) == ("fx_formation_aaa_first", ["fx_general_template"])
+    assert [f.commanders for f in t["CCC"].fleets] == [["fx_admiral_template"]]
+    assert not any(a.commanders for tg in ("BBB",) for a in t[tg].armies) and not t["AAA"].armies[1].commanders
+    assert "\t\t\tname = fx_formation_aaa_first\n\t\t\tsave_scope_as = fx_formation_aaa_first\n" in texts["01_west.txt"]
+    assert ("\t\tcreate_character = {\n\t\t\ttemplate = fx_admiral_template\n\t\t\tsave_scope_as = wh_commander_fx_admiral_template\n\t\t}\n"
+            "\t\tscope:wh_commander_fx_admiral_template = {\n\t\t\ttransfer_to_formation = scope:fx_formation_ccc_fleet\n\t\t}\n") in texts["02_east.txt"]
+    assert texts["01_west.txt"].count("save_scope_as") == 2 and texts["02_east.txt"].count("save_scope_as") == 2
+    assert "save_scope_as" not in texts["03_empty.txt"]
+    assert mh.parse_commanders(texts["02_east.txt"]) == [
+        ("CCC", [("fx_admiral_template", "wh_commander_fx_admiral_template")],
+         [("wh_commander_fx_admiral_template", "scope:fx_formation_ccc_fleet")])]
+    assert world.templates["fx_admiral_template"] == "admiral" and world.templates["fx_general_template"] == "general"
+    assert world.history_templates == frozenset({"fx_dup_template"}), world.history_templates
     assert any("names: ZZY is not a defined country" in w for w in p.warnings), p.warnings
     # a named tag's unnamed formations warn (AAA names no fleet, CCC no army); an unnamed tag (BBB) never does
     assert sorted(w for w in p.warnings if w.startswith("names ")) == [
@@ -254,6 +269,25 @@ def run_fixture_check(fixture: Path) -> None:
     refuses(edit(det(battalions=0)), "must be an integer >= 1")
     refuses(edit(lambda d: d["names"]["AAA"].pop("source")), "missing 'source'")
     refuses(edit(lambda d: d["names"]["AAA"].__setitem__("colour", "red")), "unknown field")
+    # commanders (#12136): the config's and the plan's hard errors
+    def cmds(tag, **kw):
+        def go(d):
+            d["names"][tag]["commanders"].update(kw)
+        return go
+
+    refuses(edit(lambda d: d["names"]["AAA"].__setitem__("commanders", {"fx_formation_ccc_fleet": ["fx_admiral_template"]})),
+            "not one of this row's own formation names")
+    refuses(edit(cmds("AAA", fx_formation_aaa_second=[])), "must be a non-empty list")
+    refuses(edit(cmds("AAA", fx_formation_aaa_second=["Bad-Id"])), "must match")
+    refuses(edit(cmds("AAA", fx_formation_aaa_second=["fx_general_template"])), "is used twice")
+    refuses(edit(cmds("AAA", fx_formation_aaa_second=["fx_missing_template"])), "is not in common/character_templates")
+    refuses(edit(cmds("AAA", fx_formation_aaa_second=["fx_dup_template"])), "also created in common/history/characters")
+    refuses(edit(cmds("AAA", fx_formation_aaa_second=["fx_admiral_spare_template"])), "so its role must be 'general'")
+    refuses(edit(cmds("AAA", fx_formation_aaa_second=["fx_politician_template"])), "so its role must be 'general'")
+    refuses(edit(cmds("CCC", fx_formation_ccc_fleet=["fx_general_spare_template"])), "so its role must be 'admiral'")
+    refuses(edit(lambda d: (d["names"]["AAA"]["armies"]["region_west"].append("fx_formation_spare"),
+                            d["names"]["AAA"]["commanders"].__setitem__("fx_formation_spare", ["fx_politician_template"]))),
+            "does not emit a formation of that name")
     # names that find no formation warn: a spare region_west key, a region with no army, a fleet name with no fleet
     tmp = Path(tempfile.mkdtemp())
     try:
@@ -281,6 +315,29 @@ def run_fixture_check(fixture: Path) -> None:
     broken(first.rstrip("\n}\n") + "\n", "balance")
     broken(first.replace("name = fx_formation_aaa_first", "name = fx_formation_unknown", 1), "has no localization entry")
     broken(first.replace("name = fx_formation_aaa_second", "name = fx_formation_aaa_first", 1), "is used twice")
+    # commanders (#12136): hand-broken scopes, templates and transfers
+    east = texts["02_east.txt"]
+
+    def broken_east(new: str, needle: str) -> None:
+        errs = mh.check_texts({**texts, "02_east.txt": new}, cfg, world)
+        assert any(needle in e for e in errs), f"check_texts missed {needle!r}: {errs}"
+
+    move = "\t\tscope:wh_commander_fx_admiral_template = {\n\t\t\ttransfer_to_formation = scope:fx_formation_ccc_fleet\n\t\t}\n"
+    broken_east(east.replace("\t\t\tsave_scope_as = fx_formation_ccc_fleet\n", "", 1), "no formation of c:CCC that saved that scope")
+    broken_east(east.replace("save_scope_as = fx_formation_ccc_fleet", "save_scope_as = fx_wrong", 1), "must be the formation's own name key")
+    broken_east(east.replace("template = fx_admiral_template", "template = fx_general_template", 1), "so its role must be 'admiral'")
+    broken_east(east.replace("template = fx_admiral_template", "template = fx_dup_template", 1), "also created in common/history/characters")
+    broken_east(east.replace("template = fx_admiral_template", "template = fx_missing_template", 1), "is not in common/character_templates")
+    broken_east(east.replace("wh_commander_fx_admiral_template = {", "wh_commander_fx_other = {", 1), "transfers a character this block does not create")
+    broken_east(east.replace("save_scope_as = wh_commander_fx_admiral_template", "save_scope_as = wh_commander_other", 1), "must be wh_commander_fx_admiral_template")
+    broken_east(east.replace(move, "", 1), "never moved into a formation")
+    broken_east(east.replace(move, "", 1).replace("\t\tcreate_character = {\n\t\t\ttemplate = fx_admiral_template\n\t\t\tsave_scope_as = wh_commander_fx_admiral_template\n\t\t}\n", "", 1),
+                "is in the config but not emitted")
+    import copy
+    cfg2 = copy.deepcopy(cfg)
+    cfg2.names["CCC"].pop("commanders")
+    errs2 = mh.check_texts(texts, cfg2, world)
+    assert any("is emitted but not in the config" in e for e in errs2), errs2
 
 
 def _write(path: Path, text: str) -> None:

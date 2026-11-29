@@ -13,8 +13,10 @@
   "AAA": {"armies": {"region_west": ["fx_formation_aaa_first", "fx_formation_aaa_second"]},
           "detachments": [{"name": "fx_formation_aaa_guard", "state": "STATE_BETA", "group": "cavalry", "battalions": 1,
                            "source": "fixture", "why": "a seat detachment reserved from BETA's cap"}],
-          "source": "fixture", "why": "two region_west chunks named in order, one cavalry detachment"},
-  "CCC": {"fleets": ["fx_formation_ccc_fleet"], "source": "fixture", "why": "a named fleet"},
+          "commanders": {"fx_formation_aaa_first": ["fx_general_template"]},
+          "source": "fixture", "why": "two region_west chunks named in order, one cavalry detachment, a general for the first army"},
+  "CCC": {"fleets": ["fx_formation_ccc_fleet"], "commanders": {"fx_formation_ccc_fleet": ["fx_admiral_template"]},
+          "source": "fixture", "why": "a named fleet with an admiral"},
   "ZZY": {"armies": {"region_west": ["fx_formation_zzy"]}, "source": "fixture", "why": "not a defined country: warns, never an error"}
  },
  "navies": {

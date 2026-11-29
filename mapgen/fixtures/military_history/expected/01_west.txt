@@ -5,6 +5,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_west
 			name = fx_formation_aaa_first
+			save_scope_as = fx_formation_aaa_first
 			combat_unit = {
 				type = unit_type:combat_unit_type_line_infantry
 				state_region = s:STATE_DELTA
@@ -20,6 +21,13 @@ MILITARY_FORMATIONS = {
 				state_region = s:STATE_DELTA
 				count = 1
 			}
+		}
+		create_character = {
+			template = fx_general_template
+			save_scope_as = wh_commander_fx_general_template
+		}
+		scope:wh_commander_fx_general_template = {
+			transfer_to_formation = scope:fx_formation_aaa_first
 		}
 		create_military_formation = {
 			type = army
