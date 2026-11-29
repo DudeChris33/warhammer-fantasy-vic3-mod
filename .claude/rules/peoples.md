@@ -210,6 +210,10 @@ TAG = {
 }
 ```
 
+`EMP` (`02_empire_formables.txt`) is the one formable with `ai_will_do = { always = no }` and a crown
+gate: its `possible` names `wh_holds_imperial_crown` through a `custom_tooltip`, closed until the
+unification journal (#12144) exists (#12134).
+
 Do **not** add `unification_play`, `leadership_play`, `geographic_region` or any other
 major-formation key until the matching plays and regions are authored. `common/diplomatic_plays` now
 holds 31 generic plays but none for unification or leadership, and `common/geographic_regions` is still

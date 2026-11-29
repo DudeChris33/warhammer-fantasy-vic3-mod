@@ -1,0 +1,4 @@
+﻿l_english:
+ # Shared by the Empire items of epic #12130; append only. Board item #12134.
+ # invented: no vanilla key says this; the formable EMP needs the crown holder.
+ wh_emp_needs_imperial_crown_tt:0 "Holds the Imperial crown"

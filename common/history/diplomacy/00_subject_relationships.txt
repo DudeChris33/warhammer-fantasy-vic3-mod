@@ -1,6 +1,7 @@
 ﻿DIPLOMACY = {
 	# Only overlordships canon states clearly. Karaz Ankor holds and Chaos Dwarf cities are bloc members, not subjects
 	# (power_blocs/00_power_blocs.txt). Mousillon is excluded from the Crown's vassals: cursed and outside royal control.
+	# [#12134] c:REI = the crown holder at the start; moving this with the crown is #12140's
 	c:REI ?= {
 		# Elector Counts under the Emperor (WFB Empire army book); Emperor = Elector of Reikland - contested.
 		# Protectorates, not vassals: the Electors rule their provinces in their own right. Carroburg is a free city, not an Elector, but sits under Imperial protection.

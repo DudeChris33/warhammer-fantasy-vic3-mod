@@ -1297,7 +1297,16 @@ diplomatic_play_has_no_relations_blocker_with_target = {
 
 diplomatic_play_has_no_relations_blocker_with_overlord = {
 	trigger_if = {
-		limit = { scope:target_country = { is_subject = yes } }
+		limit = {
+			scope:target_country = { is_subject = yes }
+			# [#12134] Electors fight each other whatever their relations with the Emperor (Stirland
+			# against Talabecland; the Turmoil of 2512), so a play between two Electors skips this
+			# blocker.
+			NAND = {
+				wh_is_imperial_elector = yes
+				scope:target_country = { wh_is_imperial_elector = yes }
+			}
+		}
 		custom_tooltip = {
 			text = DIPLO_ACTION_OVERLORD_RELATIONS_CORDIAL_OR_GREATER_NOT
 			scope:target_country.overlord.relations:root < relations_threshold:cordial

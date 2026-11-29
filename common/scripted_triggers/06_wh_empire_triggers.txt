@@ -1,0 +1,17 @@
+﻿# The Empire's crown and Electors. Board item #12134 (epic #12130).
+# Both triggers are country scope. Later Empire items call these instead of hard-coding c:REI.
+# Triggers confirmed in docs/triggers.log: has_variable. The global_var comparison follows vanilla
+# 00_diplomacy_triggers.txt (is_china_unification_pair).
+
+# True for the country that holds the Imperial crown. The marker is the global variable
+# wh_imperial_crown_holder, set only by wh_set_imperial_crown_holder. If the holder country is
+# destroyed, ?= fails closed: nobody holds the crown until it is set again.
+wh_holds_imperial_crown = {
+	global_var:wh_imperial_crown_holder ?= this
+}
+
+# True for the countries that vote for the Emperor. The country variable wh_imperial_elector is
+# set in common/history/global/00_wh_global.txt.
+wh_is_imperial_elector = {
+	has_variable = wh_imperial_elector
+}

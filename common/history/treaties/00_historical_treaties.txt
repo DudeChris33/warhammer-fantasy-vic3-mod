@@ -1,5 +1,6 @@
 ﻿TREATIES = {
 	# Only the two best-attested pacts. Plain defensive_pact articles, so nothing depends on DLC-gated article types.
+	# [#12134] c:REI = the crown holder at the start; moving this with the crown is #12140's
 	# Sigmar and Kurgan Ironbeard's oath of friendship (WFB Empire and Dwarf army books)
 	create_treaty = {
 		name = treaty_name_wh_oath_of_karaz_a_karak
@@ -17,6 +18,7 @@
 		}
 	}
 
+	# [#12134] c:REI = the crown holder at the start; moving this with the crown is #12140's
 	# Empire-Kislev alliance (WFB Empire army book)
 	create_treaty = {
 		name = treaty_name_wh_empire_kislev_alliance

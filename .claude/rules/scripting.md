@@ -84,10 +84,11 @@ such as `common/history/{states,pops,population,countries,buildings,military_for
 
 `common/ship_name_definitions` carries the cleaned vanilla fallbacks (`99_ship_name_definitions_fallbacks.txt`, a partial port without the real-world prefix template, #12074): ships are named after the owner's states and hubs, then culture surnames. National name lists are new content in that folder: `00_ship_name_definitions_empire.txt` (#12143) holds `REI` and `MAR`, in vanilla's shape (`country = <TAG>`, one `SHIP_NAMESAKE` name list, no `PREFIX`), keys `sn_wh_*` in `localization/english/ship_names_empire_l_english.yml` with a source or INVENTED comment each. Names go out in list order, so canon names lead.
 
-`common/history/global` holds only `00_wh_global.txt`, the start-of-game interest-group ideology setup (a partial port of vanilla `00_global.txt`, #12101; global history runs after all other history, so laws are already set). The IG `on_enable` blocks carry the same law-keyed swaps for countries released later; change both together.
+`common/history/global` holds only `00_wh_global.txt`, the start-of-game interest-group ideology setup (a partial port of vanilla `00_global.txt`, #12101; global history runs after all other history, so laws are already set). The IG `on_enable` blocks carry the same law-keyed swaps for countries released later; change both together. It also seats the Imperial crown and the Electors (`wh_set_imperial_crown_holder`; `wh_imperial_elector` on eleven countries, #12134).
 
 ## Patterns
 
+- **The Imperial crown and the Electors (#12134).** The global variable `wh_imperial_crown_holder` names the crown holder; only the scripted effect `wh_set_imperial_crown_holder` (`common/scripted_effects/01_wh_empire_effects.txt`, country scope) sets it, so a transfer is one call in the new holder's scope. Read it with `wh_holds_imperial_crown`, and the country variable `wh_imperial_elector` with `wh_is_imperial_elector` (both in `common/scripted_triggers/06_wh_empire_triggers.txt`); never hard-code `c:REI`.
 - Validate every effect/trigger/modifier against `docs/effects.log`, `docs/triggers.log`, or `docs/modifiers.log` before use — these logs list the exact scope requirements.
 - Validate every `event_target:` scope link against `docs/event_targets.log` (Input Scopes / Output Scopes columns). Match input/output scopes exactly — a target used in the wrong scope fails silently or crashes to desktop.
 - Validate every `on_action` hook against `docs/on_actions.log`, including its `Expected Scope`.

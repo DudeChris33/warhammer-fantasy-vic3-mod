@@ -1,0 +1,12 @@
+﻿# The Empire's crown, as an office. Board item #12134 (epic #12130).
+# The global variable wh_imperial_crown_holder names the country that holds the Imperial crown.
+# This effect is the only thing that sets it: a transfer is one call in the new holder's scope,
+# and the old holder loses the marker in the same step (one slot). The start holder is set in
+# common/history/global/00_wh_global.txt. Read it through wh_holds_imperial_crown
+# (common/scripted_triggers/06_wh_empire_triggers.txt).
+# Effect confirmed in docs/effects.log: set_global_variable. Shape after vanilla
+# 00_victoria_ip5_scripted_effects.txt (set_global_variable with value = this).
+
+wh_set_imperial_crown_holder = {
+	set_global_variable = { name = wh_imperial_crown_holder value = this }
+}

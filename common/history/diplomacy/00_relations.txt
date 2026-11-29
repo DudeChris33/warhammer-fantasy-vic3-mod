@@ -132,6 +132,7 @@
 		# Norse sea-raiders against the Nordland coast (WFB Warriors of Chaos / Norsca)
 		set_relations = { country = c:SAR value = -40 }
 	}
+	# [#12134] c:REI = the crown holder at the start; moving this with the crown is #12140's
 	c:REI ?= {
 		# Oath of Sigmar and Kurgan Ironbeard - Empire/Dwarf friendship (WFB Empire and Dwarf army books)
 		set_relations = { country = c:KAK value = 60 }
@@ -155,6 +156,7 @@
 		set_relations = { country = c:STI value = -50 }
 		# Sylvania's neighbours in the von Carstein wars (WFB Vampire Counts army book)
 		set_relations = { country = c:OSM value = -50 }
+		# [#12134] c:REI = the crown holder at the start; moving this with the crown is #12140's
 		# Von Carstein wars against the Emperors (WFB Vampire Counts army book)
 		set_relations = { country = c:REI value = -60 }
 	}

@@ -95,4 +95,21 @@ GLOBAL = {
 			add_ideology = ideology_mercantile
 		}
 	}
+
+	# [#12134] The Imperial crown and the Electors. Global history runs last, so this is the one
+	# place that sees every country. REI holds the crown at the start (Karl Franz, Altdorf); the
+	# eleven countries that vote are the ten army-book Electors and the Moot. The four cult votes
+	# are characters, handled by #12140.
+	c:REI ?= { wh_set_imperial_crown_holder = yes }
+	c:REI ?= { set_variable = wh_imperial_elector }
+	c:MID ?= { set_variable = wh_imperial_elector }
+	c:NLD ?= { set_variable = wh_imperial_elector }
+	c:HOC ?= { set_variable = wh_imperial_elector }
+	c:OST ?= { set_variable = wh_imperial_elector }
+	c:OSM ?= { set_variable = wh_imperial_elector }
+	c:TAL ?= { set_variable = wh_imperial_elector }
+	c:STI ?= { set_variable = wh_imperial_elector }
+	c:AVE ?= { set_variable = wh_imperial_elector }
+	c:WIS ?= { set_variable = wh_imperial_elector }
+	c:MOO ?= { set_variable = wh_imperial_elector }
 }

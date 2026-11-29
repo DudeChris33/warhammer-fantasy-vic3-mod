@@ -4,6 +4,7 @@
 
 	# The Empire of Sigmar: the Elector Counts and the Emperor (WFB Empire army book). Electors are REI's subjects and join
 	# automatically.
+	# [#12134] c:REI = the crown holder at the start; moving this with the crown is #12140's
 	c:REI ?= {
 		create_power_bloc = {
 			name = WH_BLOC_EMPIRE_OF_SIGMAR

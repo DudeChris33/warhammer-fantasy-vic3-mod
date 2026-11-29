@@ -12,10 +12,16 @@
 EMP = {
 	use_culture_states = yes
 	required_states_fraction = 0.75
-	ai_will_do = { always = yes }
+	# [#12134] Closed until the unification journal (#12144) exists: the computer never forms it, and
+	# only the crown holder can. Precedent: vanilla HRE has ai_will_do = no.
+	ai_will_do = { always = no }
 
 	possible = {
 		is_country_type = recognized
+		custom_tooltip = {
+			text = wh_emp_needs_imperial_crown_tt
+			wh_holds_imperial_crown = yes
+		}
 		OR = {
 			country_has_primary_culture = cu:reiklander
 			country_has_primary_culture = cu:middenlander
