@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*__create_board_item|mcp__.*__invoke_tool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/require_horizon.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

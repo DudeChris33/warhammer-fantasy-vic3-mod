@@ -39,6 +39,7 @@ Each is one line here; the detail is in the owning guide. A breach is costly or 
 - **The rendered map is the gate**: render it, send the PNG, state what you see, and wait for Chris's verdict before committing map bitmaps or calling a map done. A green offline check is a precondition, never a stopping point.
 - **Git**: no `git add -A` (stage specific files), no `git push` unless asked, no personal absolute paths in committed script, loc, gui or gfx files.
 - **No drive-by refactors**: touch only what the task needs; no new top-level folders without checking.
+- **Every board item gets a Horizon** (column `moscow`) when it is filed, by any skill or session: `next` by default, `now` only when Chris says pick it up immediately, `later` only when he defers it; a sub-item takes its parent's. A PreToolUse hook (`.claude/hooks/require_horizon.py`) blocks a `create_board_item` without one (Chris, 2026-11-29).
 
 ## Build + test gate
 
