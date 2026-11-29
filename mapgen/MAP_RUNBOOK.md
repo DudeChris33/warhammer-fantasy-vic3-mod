@@ -82,7 +82,7 @@ committed.
 
 ```
 python mapgen/worldgen/sources.py --verify   # sources match the manifest
-python mapgen/generate_coastline_mask.py      # -> mapgen/derived/land_sea_mask.png (from the traced coastline)
+python mapgen/generate_coastline_mask.py --from-fill  # -> mapgen/derived/land_sea_mask.png (from mapgen/config/coastline_fill.png)
 python mapgen/generate_heightmap.py           # -> map_data/heightmap.png (consumes the mask above)
 python mapgen/generate_rivers.py              # -> map_data/rivers.png (from the user's blue river trace; board #3703)
 python mapgen/run_fixture.py --check          # determinism + goldens + validators
@@ -93,8 +93,9 @@ python mapgen/run_fixture.py --check          # determinism + goldens + validato
 > `.ora`. Tools then read a concern (coastline trace, rivers, sea zones, state
 > borders, impassable terrain) out of it by `stack.xml` layer name, via the ref
 > in `mapgen/config/source_layers.json`. The land/sea fill is the one exception —
-> export `land_sea_mask.png` as a flat PNG, run it through `binarize_cyan_mask.py`,
-> then `sources.py --update-manifest` to pin the new hash. Flat means no
+> export `land_sea_mask.xcf` as a flat PNG to `mapgen/config/coastline_fill.png`
+> (a committed hand-authored input since 2026-11-28, outside `sources/` and the
+> manifest) and run it through `binarize_cyan_mask.py`. Flat means no
 > transparency: land opaque, sea black, coast trace cyan. The tool refuses an
 > export with transparent pixels (alpha 0 is read as sea, so transparent land
 > binarizes to an all-black mask) and a result with no land or no sea, and

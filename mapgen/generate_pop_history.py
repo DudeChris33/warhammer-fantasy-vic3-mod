@@ -445,6 +445,14 @@ def run_fixture_check(fixture: Path) -> None:
     # a pop type's own working_adult_ratio overrides the define (officers at 1/2: half the people per post)
     _, half = staffed(pt_adult={"officers": Fraction(1, 2)})
     assert half.barracks == [("STATE_ALPHA", "REI", 2, 1000, 6000)], half.barracks
+    # a from row without pop_type carves the culture's untyped row (#8465: typed peasants with no
+    # subsistence job are an engine assertion, so the surplus stays untyped)
+    untyped_row = {**staff_row, "from": {"culture": "halfling"}}
+    c2, loose = staffed(row=untyped_row, typed=False)
+    lalpha = next(u for u in loose.units if (u.key, u.tag) == ("STATE_ALPHA", "REI"))
+    assert ("halfling", None, None, 14201) in pops_of(lalpha), pops_of(lalpha)
+    assert loose.barracks == [("STATE_ALPHA", "REI", 2, 2000, 6000)], loose.barracks
+    assert shares(loose) == shares(before) and not ph.invariants(loose, c2)
 
     def staff_refuses(needle: str, **kw) -> None:
         try:

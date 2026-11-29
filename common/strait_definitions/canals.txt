@@ -128,6 +128,19 @@ canal_bay_of_uzkulak = {
 	second_sea_endpoint = x8A4CA1
 }
 
+canal_bay_of_uzkulak_ne = {
+	type = natural
+
+	total_block_requires_full_control = no
+	military_block_requires_full_control = no
+
+	first_land_endpoint = xD95CF2
+	second_land_endpoint = xE0E506
+
+	first_sea_endpoint = x450C8A
+	second_sea_endpoint = x8A4CA1
+}
+
 canal_bitter_sea = {
 	type = natural
 
@@ -238,7 +251,7 @@ canal_dragon_isles_se = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x8713DF
+	first_land_endpoint = x0E19AD
 	second_land_endpoint = xE36953
 
 	first_sea_endpoint = x23B378
@@ -266,6 +279,19 @@ canal_drakefjord_bay = {
 
 	first_land_endpoint = x2B3B8C
 	second_land_endpoint = xB16366
+
+	first_sea_endpoint = x116EBD
+	second_sea_endpoint = x450C8A
+}
+
+canal_drakefjord_bay_s = {
+	type = natural
+
+	total_block_requires_full_control = no
+	military_block_requires_full_control = no
+
+	first_land_endpoint = xB16366
+	second_land_endpoint = xF3F0DE
 
 	first_sea_endpoint = x116EBD
 	second_sea_endpoint = x450C8A
@@ -329,8 +355,8 @@ canal_elithis_n = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x632CDA
-	second_land_endpoint = xAFE730
+	first_land_endpoint = xAFE730
+	second_land_endpoint = xD33999
 
 	first_sea_endpoint = x9251D6
 	second_sea_endpoint = x9B22FB
@@ -460,7 +486,7 @@ canal_kraka_ravnsnake = {
 	military_block_requires_full_control = no
 
 	first_land_endpoint = x07A829
-	second_land_endpoint = xCB3937
+	second_land_endpoint = x9D0E7D
 
 	first_sea_endpoint = x116EBD
 	second_sea_endpoint = x4DDDAF
@@ -486,7 +512,7 @@ canal_limnala = {
 	military_block_requires_full_control = no
 
 	first_land_endpoint = xAAF13E
-	second_land_endpoint = xECE118
+	second_land_endpoint = xEB8A32
 
 	first_sea_endpoint = x4BC8AE
 	second_sea_endpoint = xB6625A
@@ -537,7 +563,7 @@ canal_maelstrom_se = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x0F880E
+	first_land_endpoint = x30CE78
 	second_land_endpoint = x49E1FF
 
 	first_sea_endpoint = x047396
@@ -628,7 +654,7 @@ canal_miragliano = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x44FEB5
+	first_land_endpoint = x7A3462
 	second_land_endpoint = x9D2A27
 
 	first_sea_endpoint = x9F4CFD
@@ -732,8 +758,8 @@ canal_rage_sw = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x3DA4F3
-	second_land_endpoint = xD2EF9D
+	first_land_endpoint = xD2EF9D
+	second_land_endpoint = xDBDC6C
 
 	first_sea_endpoint = x3D8476
 	second_sea_endpoint = x9108C5
@@ -850,7 +876,7 @@ canal_sun_and_stars = {
 	military_block_requires_full_control = no
 
 	first_land_endpoint = x0176FB
-	second_land_endpoint = x6D18BE
+	second_land_endpoint = xAA949A
 
 	first_sea_endpoint = x2D2B3D
 	second_sea_endpoint = xE27813
@@ -862,8 +888,8 @@ canal_tarantula = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x542A87
-	second_land_endpoint = xC0AAE2
+	first_land_endpoint = x3988C6
+	second_land_endpoint = x542A87
 
 	first_sea_endpoint = x699A2F
 	second_sea_endpoint = xD9A6EE
@@ -876,7 +902,7 @@ canal_turtle_1 = {
 	military_block_requires_full_control = no
 
 	first_land_endpoint = x16EFA5
-	second_land_endpoint = xBD7220
+	second_land_endpoint = x1D0056
 
 	first_sea_endpoint = x35FC62
 	second_sea_endpoint = x86229F
@@ -914,7 +940,7 @@ canal_turtle_4 = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x952DF4
+	first_land_endpoint = x3666DB
 	second_land_endpoint = xEC27D0
 
 	first_sea_endpoint = xB23858
@@ -953,7 +979,7 @@ canal_volcanic_isles = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x09E1D6
+	first_land_endpoint = x7740C9
 	second_land_endpoint = x7C5265
 
 	first_sea_endpoint = x55E2E4

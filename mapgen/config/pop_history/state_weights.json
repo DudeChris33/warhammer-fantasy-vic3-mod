@@ -3,7 +3,7 @@
  "states": {
   "STATE_AGRILDRIN": {
    "area_px": 7976,
-   "arable_milli": 375848,
+   "arable_milli": 375793,
    "cities": 1,
    "canon_cities": [
     "Karaz-a-Karak"
@@ -11,7 +11,7 @@
   },
   "STATE_AGRIL_MIGDHAL": {
    "area_px": 3273,
-   "arable_milli": 1048183,
+   "arable_milli": 1048191,
    "cities": 1,
    "canon_cities": []
   },
@@ -23,181 +23,181 @@
   },
   "STATE_ALTAR_OF_THE_HORNED_RAT": {
    "area_px": 30311,
-   "arable_milli": 2481281,
+   "arable_milli": 2481291,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_AMAZONIA": {
    "area_px": 32302,
-   "arable_milli": 7885065,
+   "arable_milli": 7885047,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_AMBER_SKULL": {
    "area_px": 2896,
-   "arable_milli": 63805,
+   "arable_milli": 63802,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_ANGERRIAL": {
    "area_px": 1717,
-   "arable_milli": 186503,
+   "arable_milli": 186501,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_ANMYR": {
    "area_px": 1786,
-   "arable_milli": 746111,
+   "arable_milli": 746103,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_APUCCINI_MOUNTAINS": {
    "area_px": 5710,
-   "arable_milli": 590560,
+   "arable_milli": 590463,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_AQUILENA": {
    "area_px": 6328,
-   "arable_milli": 1667167,
+   "arable_milli": 1667057,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_AQUITAINE": {
    "area_px": 2699,
-   "arable_milli": 2592905,
+   "arable_milli": 2592908,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_ARGWYLON": {
    "area_px": 880,
-   "arable_milli": 396302,
+   "arable_milli": 396298,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_ARTOIS": {
    "area_px": 3516,
-   "arable_milli": 2659783,
+   "arable_milli": 2659784,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_ASHEN_PLAINS": {
    "area_px": 4409,
-   "arable_milli": 1311600,
+   "arable_milli": 1311608,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_ASH_RIDGE_MOUNTAINS": {
    "area_px": 9574,
-   "arable_milli": 712596,
+   "arable_milli": 712509,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_AULD_RYDING": {
    "area_px": 2247,
-   "arable_milli": 70691,
+   "arable_milli": 70681,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_AVELORN": {
    "area_px": 8019,
-   "arable_milli": 2970433,
+   "arable_milli": 2970341,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_AVERHEIM": {
    "area_px": 2767,
-   "arable_milli": 2249666,
+   "arable_milli": 2249641,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_AXE_BITE_PASS": {
    "area_px": 1617,
-   "arable_milli": 383040,
+   "arable_milli": 382962,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_AXLOTL": {
    "area_px": 9656,
-   "arable_milli": 1565084,
+   "arable_milli": 1565090,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BADLANDS_COAST": {
    "area_px": 4395,
-   "arable_milli": 138389,
+   "arable_milli": 138384,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BASTONNE": {
    "area_px": 3249,
-   "arable_milli": 2157996,
+   "arable_milli": 2157849,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BAY_OF_BLADES": {
    "area_px": 9726,
-   "arable_milli": 1310318,
+   "arable_milli": 1310225,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_BECHAFEN": {
    "area_px": 5000,
-   "arable_milli": 1641974,
+   "arable_milli": 1641963,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BELYEROVOTA": {
    "area_px": 5198,
-   "arable_milli": 400280,
+   "arable_milli": 400205,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BJORNLING_S_GATHERING": {
    "area_px": 2211,
-   "arable_milli": 444576,
+   "arable_milli": 444550,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BLACK_BLOOD_PASS": {
    "area_px": 6589,
-   "arable_milli": 500579,
+   "arable_milli": 500486,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BLACK_FIRE_PASS": {
    "area_px": 771,
-   "arable_milli": 12744,
+   "arable_milli": 12743,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BLACK_MOUNDS": {
    "area_px": 3722,
-   "arable_milli": 198170,
+   "arable_milli": 198141,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BLACK_MOUNTAINS": {
    "area_px": 3242,
-   "arable_milli": 182012,
+   "arable_milli": 181988,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BLACK_PENINSULA": {
    "area_px": 3490,
-   "arable_milli": 1728377,
+   "arable_milli": 1728330,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BLACK_WASTES": {
    "area_px": 10587,
-   "arable_milli": 953758,
+   "arable_milli": 953675,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BLACK_WATER": {
    "area_px": 3724,
-   "arable_milli": 152357,
+   "arable_milli": 152345,
    "cities": 1,
    "canon_cities": [
     "Zhufbar"
@@ -205,91 +205,91 @@
   },
   "STATE_BLASTED_DISTRICT": {
    "area_px": 5407,
-   "arable_milli": 1929540,
+   "arable_milli": 1929548,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BLIGHTED_ISLE": {
    "area_px": 5421,
-   "arable_milli": 5297265,
+   "arable_milli": 5297293,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_BLIGHTED_MARSHES": {
    "area_px": 2592,
-   "arable_milli": 780766,
+   "arable_milli": 780748,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BLIGHTWATER": {
    "area_px": 10726,
-   "arable_milli": 298255,
+   "arable_milli": 298254,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BLISTERING_PEAKS": {
    "area_px": 7138,
-   "arable_milli": 303004,
+   "arable_milli": 302978,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BLIZZARD_PEAKS": {
    "area_px": 7041,
-   "arable_milli": 261711,
+   "arable_milli": 261674,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BLOOD_HALL": {
    "area_px": 12178,
-   "arable_milli": 3016018,
+   "arable_milli": 3016012,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BLOOD_RIVER_VALLEY": {
    "area_px": 5981,
-   "arable_milli": 2377456,
+   "arable_milli": 2377457,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BOHSENFELS": {
    "area_px": 3212,
-   "arable_milli": 1432367,
+   "arable_milli": 1432374,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BORDELEAUX": {
    "area_px": 3396,
-   "arable_milli": 3352447,
+   "arable_milli": 3352442,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BOULDERBELLIES_HOLD": {
    "area_px": 4244,
-   "arable_milli": 1472432,
+   "arable_milli": 1472441,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BREGANALLE": {
    "area_px": 2701,
-   "arable_milli": 955971,
+   "arable_milli": 955942,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BRENNUN_S_ENCAMPMENT": {
    "area_px": 7671,
-   "arable_milli": 619577,
+   "arable_milli": 619537,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BRIONNE": {
    "area_px": 2860,
-   "arable_milli": 2618596,
+   "arable_milli": 2618606,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_BROKEN_TEETH": {
    "area_px": 7687,
-   "arable_milli": 527796,
+   "arable_milli": 527778,
    "cities": 1,
    "canon_cities": []
   },
@@ -301,547 +301,547 @@
   },
   "STATE_CANTABRIO_ROAD": {
    "area_px": 3365,
-   "arable_milli": 3084460,
+   "arable_milli": 3084450,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CARCASSONNE": {
    "area_px": 2547,
-   "arable_milli": 703339,
+   "arable_milli": 703284,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CASTLE_ALEXANDRONOV": {
    "area_px": 2766,
-   "arable_milli": 1393758,
+   "arable_milli": 1393767,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CASTLE_MOUSILLON": {
    "area_px": 1742,
-   "arable_milli": 1511945,
+   "arable_milli": 1511948,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CASTLE_SANGASSE": {
    "area_px": 1441,
-   "arable_milli": 1243704,
+   "arable_milli": 1243679,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CAUSEWAY_OF_ZHARR": {
    "area_px": 30372,
-   "arable_milli": 9087866,
+   "arable_milli": 9087819,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CEFIRO_HILLS": {
    "area_px": 4485,
-   "arable_milli": 4075937,
+   "arable_milli": 4075926,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_CENTRAL_BADLANDS": {
    "area_px": 6308,
-   "arable_milli": 895749,
+   "arable_milli": 895751,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CENTRAL_ELLYRION": {
    "area_px": 3352,
-   "arable_milli": 778066,
+   "arable_milli": 778034,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_CENTRAL_MAGRITTA": {
    "area_px": 4006,
-   "arable_milli": 2379779,
+   "arable_milli": 2379725,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CHAMBER_OF_VISIONS": {
    "area_px": 17026,
-   "arable_milli": 145859,
+   "arable_milli": 145826,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CHAMON_DHAREK": {
    "area_px": 3349,
-   "arable_milli": 647117,
+   "arable_milli": 647116,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CHAQUA": {
    "area_px": 24938,
-   "arable_milli": 4084241,
+   "arable_milli": 4084255,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_CHATEAU_LOVARRE": {
    "area_px": 229,
-   "arable_milli": 12224,
+   "arable_milli": 12222,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CHRACE": {
    "area_px": 9977,
-   "arable_milli": 1430162,
+   "arable_milli": 1430070,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_CITADEL_OF_DUSK": {
    "area_px": 16499,
-   "arable_milli": 5265100,
+   "arable_milli": 5265113,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CITY_OF_KINGS": {
    "area_px": 3470,
-   "arable_milli": 122154,
+   "arable_milli": 122155,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CLAW_COAST": {
    "area_px": 4982,
-   "arable_milli": 622043,
+   "arable_milli": 621971,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CLIFFS_OF_DAWN": {
    "area_px": 10871,
-   "arable_milli": 246962,
+   "arable_milli": 246951,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CLOTHIQUE": {
    "area_px": 7984,
-   "arable_milli": 905380,
+   "arable_milli": 905290,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_COURONNE": {
    "area_px": 5407,
-   "arable_milli": 4833222,
+   "arable_milli": 4833151,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CRIPPLE_PEAK": {
    "area_px": 3834,
-   "arable_milli": 54242,
+   "arable_milli": 54237,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CROOKED_CORRIDOR": {
    "area_px": 2145,
-   "arable_milli": 665377,
+   "arable_milli": 665285,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CROOKED_MOUNTS": {
    "area_px": 5329,
-   "arable_milli": 773751,
+   "arable_milli": 773747,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CULCHAN_PLAINS": {
    "area_px": 34131,
-   "arable_milli": 2474960,
+   "arable_milli": 2474924,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_CURSED_WAY": {
    "area_px": 3329,
-   "arable_milli": 141383,
+   "arable_milli": 141375,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DAEMON_S_RUIN": {
    "area_px": 5859,
-   "arable_milli": 1998418,
+   "arable_milli": 1998425,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DARK_MAIDEN_PASS": {
    "area_px": 792,
-   "arable_milli": 51337,
+   "arable_milli": 51329,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DEATHTOLL_HOLD": {
    "area_px": 4232,
-   "arable_milli": 829701,
+   "arable_milli": 829705,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_DEATH_S_SIDE": {
    "area_px": 10097,
-   "arable_milli": 252229,
+   "arable_milli": 252200,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DELVED_HEIGHTS": {
    "area_px": 8605,
-   "arable_milli": 226347,
+   "arable_milli": 226309,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DESOLATION_OF_AZGORH": {
    "area_px": 29165,
-   "arable_milli": 5080928,
+   "arable_milli": 5080889,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DESOLATION_OF_NAGASH": {
    "area_px": 5873,
-   "arable_milli": 102554,
+   "arable_milli": 102533,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DESOLATION_OF_TETHLIS": {
    "area_px": 5610,
-   "arable_milli": 1050353,
+   "arable_milli": 1050265,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_DEVOURER_ISLANDS": {
    "area_px": 874,
-   "arable_milli": 365924,
+   "arable_milli": 365926,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_DIRETOWN": {
    "area_px": 8383,
-   "arable_milli": 1592148,
+   "arable_milli": 1592147,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DRAGONBACK_MOUNTAINS": {
    "area_px": 4851,
-   "arable_milli": 830097,
+   "arable_milli": 830012,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DRAGONS_BREATH": {
    "area_px": 2104,
-   "arable_milli": 200336,
+   "arable_milli": 200333,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DRAGONS_LANDING": {
    "area_px": 8229,
-   "arable_milli": 919595,
+   "arable_milli": 919594,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DRAGON_BARROWS": {
    "area_px": 4955,
-   "arable_milli": 446523,
+   "arable_milli": 446502,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DRAGON_CRAG": {
    "area_px": 5000,
-   "arable_milli": 400559,
+   "arable_milli": 400538,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DRAGON_ISLES": {
    "area_px": 7260,
-   "arable_milli": 3241449,
+   "arable_milli": 3241437,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DRAKENHOF": {
    "area_px": 3023,
-   "arable_milli": 331528,
+   "arable_milli": 331510,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DRAKENMOOR": {
    "area_px": 3190,
-   "arable_milli": 117846,
+   "arable_milli": 117830,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DRAKEN_RIDGE": {
    "area_px": 8306,
-   "arable_milli": 365416,
+   "arable_milli": 365380,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DRAKE_ISLES": {
    "area_px": 2824,
-   "arable_milli": 350211,
+   "arable_milli": 350215,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_DRAKWALD_FOREST": {
    "area_px": 5137,
-   "arable_milli": 4954383,
+   "arable_milli": 4954360,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_DREAD_ROCK": {
    "area_px": 3905,
-   "arable_milli": 487259,
+   "arable_milli": 487250,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DUSK_PEAKS": {
    "area_px": 18492,
-   "arable_milli": 2341299,
+   "arable_milli": 2341282,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_DUST_GATE": {
    "area_px": 31907,
-   "arable_milli": 5873320,
+   "arable_milli": 5873205,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EAGLE_GATE": {
    "area_px": 1986,
-   "arable_milli": 214304,
+   "arable_milli": 214288,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_EAGLE_S_PEAK": {
    "area_px": 7412,
-   "arable_milli": 759846,
+   "arable_milli": 759780,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EASTERN_BADLANDS": {
    "area_px": 4960,
-   "arable_milli": 457374,
+   "arable_milli": 457370,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EASTERN_BORDER_PRINCES": {
    "area_px": 4311,
-   "arable_milli": 1011614,
+   "arable_milli": 1011578,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EASTERN_COLONIES": {
    "area_px": 12618,
-   "arable_milli": 2599145,
+   "arable_milli": 2599114,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_EASTERN_EATAINE": {
    "area_px": 3504,
-   "arable_milli": 142625,
+   "arable_milli": 142612,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_EASTERN_IRRANAS": {
    "area_px": 3863,
-   "arable_milli": 236075,
+   "arable_milli": 236040,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_EASTERN_OBLAST": {
    "area_px": 5285,
-   "arable_milli": 3153789,
+   "arable_milli": 3153792,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EAST_AVERLAND": {
    "area_px": 2806,
-   "arable_milli": 432170,
+   "arable_milli": 432081,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EAST_BARRIER_IDOLS": {
    "area_px": 6040,
-   "arable_milli": 82535,
+   "arable_milli": 82534,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EAST_BILBALI": {
    "area_px": 3222,
-   "arable_milli": 1830393,
+   "arable_milli": 1830379,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EAST_DEATH_PASS": {
    "area_px": 5069,
-   "arable_milli": 162423,
+   "arable_milli": 162411,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EAST_MAD_DOG_PASS": {
    "area_px": 6013,
-   "arable_milli": 419723,
+   "arable_milli": 419668,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EAST_MAGRITTA": {
    "area_px": 4416,
-   "arable_milli": 1651906,
+   "arable_milli": 1651799,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EAST_NORDLAND": {
    "area_px": 5632,
-   "arable_milli": 3475361,
+   "arable_milli": 3475380,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EAST_STIRLAND": {
    "area_px": 3296,
-   "arable_milli": 2259209,
+   "arable_milli": 2259193,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EAST_SYLVANIA": {
    "area_px": 2169,
-   "arable_milli": 237079,
+   "arable_milli": 237035,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_EAST_TALABECLAND": {
    "area_px": 3534,
-   "arable_milli": 1698690,
+   "arable_milli": 1698692,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_ELDAGRIMM_GULF": {
    "area_px": 2569,
-   "arable_milli": 1459207,
+   "arable_milli": 1459196,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_ELITHISIAN_GROVE": {
    "area_px": 14489,
-   "arable_milli": 751980,
+   "arable_milli": 751929,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_ERENGRAD": {
    "area_px": 5482,
-   "arable_milli": 3168035,
+   "arable_milli": 3168052,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_ESTALIAN_HIGHLANDS": {
    "area_px": 2960,
-   "arable_milli": 733322,
+   "arable_milli": 733221,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_FALLOW_FIELDS": {
    "area_px": 12314,
-   "arable_milli": 237858,
+   "arable_milli": 237857,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_FALLOW_MARSH": {
    "area_px": 2608,
-   "arable_milli": 294348,
+   "arable_milli": 294326,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_FALLS_DISTRICT": {
    "area_px": 2454,
-   "arable_milli": 860906,
+   "arable_milli": 860907,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_FINUVAL_PLAIN": {
    "area_px": 4656,
-   "arable_milli": 1191741,
+   "arable_milli": 1191643,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_FIVE_RIVERS": {
    "area_px": 4563,
-   "arable_milli": 2229376,
+   "arable_milli": 2229391,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_FJORD_COAST": {
    "area_px": 6701,
-   "arable_milli": 1659826,
+   "arable_milli": 1659789,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_FLESHWARREN": {
    "area_px": 1081,
-   "arable_milli": 43998,
+   "arable_milli": 43996,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_FOREST_OF_GLOOM": {
    "area_px": 1873,
-   "arable_milli": 345398,
+   "arable_milli": 345356,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_FORGOTTEN_ISLES": {
    "area_px": 4060,
-   "arable_milli": 1950698,
+   "arable_milli": 1950713,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_FORT_STRAGHOV": {
    "area_px": 4326,
-   "arable_milli": 720572,
+   "arable_milli": 720535,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_FOUNDRY_DISTRICT": {
    "area_px": 2827,
-   "arable_milli": 991830,
+   "arable_milli": 991833,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_FROZEN_COAST": {
    "area_px": 4064,
-   "arable_milli": 1122501,
+   "arable_milli": 1122400,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GAEAN_VALE": {
    "area_px": 1555,
-   "arable_milli": 717410,
+   "arable_milli": 717414,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_GASTONNE": {
    "area_px": 3344,
-   "arable_milli": 488865,
+   "arable_milli": 488777,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GATE_DISTRICT": {
    "area_px": 4593,
-   "arable_milli": 1519998,
+   "arable_milli": 1520002,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GIANTHOME_MOUNTAINS": {
    "area_px": 3559,
-   "arable_milli": 242538,
+   "arable_milli": 242499,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GIANT_STOMPING_GROUNDS": {
    "area_px": 4584,
-   "arable_milli": 929742,
+   "arable_milli": 929679,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GISOREUX": {
    "area_px": 3684,
-   "arable_milli": 2794839,
+   "arable_milli": 2794781,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GLADE_OF_ETERNAL_MIDNIGHT": {
    "area_px": 764,
-   "arable_milli": 444580,
+   "arable_milli": 444573,
    "cities": 1,
    "canon_cities": []
   },
@@ -853,193 +853,193 @@
   },
   "STATE_GLOOMWRACK_COAST": {
    "area_px": 4700,
-   "arable_milli": 1497741,
+   "arable_milli": 1497688,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GNOBLAR_HILLS": {
    "area_px": 2536,
-   "arable_milli": 450430,
+   "arable_milli": 450432,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GORGOTHDRINAZ": {
    "area_px": 2464,
-   "arable_milli": 614925,
+   "arable_milli": 614924,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GOROMADNY_COAST": {
    "area_px": 4581,
-   "arable_milli": 1807583,
+   "arable_milli": 1807460,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GRAVE_OF_CUILEUX": {
    "area_px": 5391,
-   "arable_milli": 3548128,
+   "arable_milli": 3548082,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GREAT_MORTIS_DELTA": {
    "area_px": 2389,
-   "arable_milli": 80855,
+   "arable_milli": 80854,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_GREY_HAG_MOUNTAIN": {
    "area_px": 2583,
-   "arable_milli": 405076,
+   "arable_milli": 405045,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GREY_LADY_PASS": {
    "area_px": 285,
-   "arable_milli": 69178,
+   "arable_milli": 69165,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GRIFFON_GATE": {
    "area_px": 2553,
-   "arable_milli": 424040,
+   "arable_milli": 424010,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_GROM_RIDGE": {
    "area_px": 6461,
-   "arable_milli": 10918,
+   "arable_milli": 10916,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GRYPHON_WOOD": {
    "area_px": 1294,
-   "arable_milli": 754528,
+   "arable_milli": 754525,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_GWAKMOL_CRATER": {
    "area_px": 22078,
-   "arable_milli": 63212,
+   "arable_milli": 63199,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_HALLS_OF_EQUOS": {
    "area_px": 360,
-   "arable_milli": 107671,
+   "arable_milli": 107662,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_HEART_OF_ZHARRDUK": {
    "area_px": 3831,
-   "arable_milli": 1826343,
+   "arable_milli": 1826345,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_HELL_PIT": {
    "area_px": 868,
-   "arable_milli": 57081,
+   "arable_milli": 57078,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_HELL_PIT_DEPTHS": {
    "area_px": 1465,
-   "arable_milli": 85314,
+   "arable_milli": 85300,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_HELMGART": {
    "area_px": 332,
-   "arable_milli": 159257,
+   "arable_milli": 159233,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_HELSPIRE_COAST": {
    "area_px": 3115,
-   "arable_milli": 910295,
+   "arable_milli": 910285,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_HELSPIRE_MOUNTAINS": {
    "area_px": 3881,
-   "arable_milli": 193787,
+   "arable_milli": 193757,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_HIGH_PASS": {
    "area_px": 5686,
-   "arable_milli": 180646,
+   "arable_milli": 180599,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_HIGH_SENTINEL": {
    "area_px": 38489,
-   "arable_milli": 11907284,
+   "arable_milli": 11907365,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_HOCHLAND": {
    "area_px": 3415,
-   "arable_milli": 1466229,
+   "arable_milli": 1466182,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_HORN_OF_ARABY": {
    "area_px": 1260433,
-   "arable_milli": 143304032,
+   "arable_milli": 143302839,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_HOUSE_OF_EVERLASTING_LIFE": {
    "area_px": 2465,
-   "arable_milli": 80672,
+   "arable_milli": 80669,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_HOWLING_DISTRICT": {
    "area_px": 3874,
-   "arable_milli": 1642418,
+   "arable_milli": 1642427,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_HOWLING_RIVER_VALLEY": {
    "area_px": 4273,
-   "arable_milli": 1275821,
+   "arable_milli": 1275775,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_HUALOTAL": {
    "area_px": 37083,
-   "arable_milli": 3905861,
+   "arable_milli": 3905762,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_INNER_CALEDOR": {
    "area_px": 2612,
-   "arable_milli": 223056,
+   "arable_milli": 223044,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_INNER_SEA_CHAIN": {
    "area_px": 1571,
-   "arable_milli": 485982,
+   "arable_milli": 485987,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_IRINASGRAD": {
    "area_px": 1861,
-   "arable_milli": 1267303,
+   "arable_milli": 1267288,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_IRONCRAFT_MOUNTAINS": {
    "area_px": 5956,
-   "arable_milli": 452851,
+   "arable_milli": 452819,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_IRON_PEAKS": {
    "area_px": 3963,
-   "arable_milli": 119950,
+   "arable_milli": 119932,
    "cities": 1,
    "canon_cities": [
     "Karak Azul"
@@ -1047,67 +1047,67 @@
   },
   "STATE_ISLES_OF_DOOM": {
    "area_px": 822,
-   "arable_milli": 57825,
+   "arable_milli": 57826,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_ISLES_OF_DUSK": {
    "area_px": 3128,
-   "arable_milli": 1831586,
+   "arable_milli": 1831604,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_ISLE_OF_AESTUNIAE": {
    "area_px": 2140,
-   "arable_milli": 980653,
+   "arable_milli": 980662,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_ISLE_OF_DAWN": {
    "area_px": 4177,
-   "arable_milli": 2540953,
+   "arable_milli": 2540917,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_ISLE_OF_THE_CRIMSON_SKULL": {
    "area_px": 10519,
-   "arable_milli": 3658222,
+   "arable_milli": 3658247,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_ITZA": {
    "area_px": 28920,
-   "arable_milli": 3743743,
+   "arable_milli": 3743761,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_IVORY_ROAD": {
    "area_px": 2905,
-   "arable_milli": 735399,
+   "arable_milli": 735398,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_IZZATAL_PASS": {
    "area_px": 2177,
-   "arable_milli": 211320,
+   "arable_milli": 211284,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_KAIAX": {
    "area_px": 16313,
-   "arable_milli": 6053089,
+   "arable_milli": 6053044,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_KARAG_ZIFLIN": {
    "area_px": 4676,
-   "arable_milli": 255420,
+   "arable_milli": 255393,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_KARAK_EIGHT_PEAKS": {
    "area_px": 3389,
-   "arable_milli": 60321,
+   "arable_milli": 60311,
    "cities": 2,
    "canon_cities": [
     "Karak Eight Peaks"
@@ -1115,103 +1115,103 @@
   },
   "STATE_KHARNOS_FOREST": {
    "area_px": 3159,
-   "arable_milli": 974231,
+   "arable_milli": 974201,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_KHEMRIAN_DESERT": {
    "area_px": 5246,
-   "arable_milli": 78946,
+   "arable_milli": 78944,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_KING_S_GLADE": {
    "area_px": 1431,
-   "arable_milli": 615370,
+   "arable_milli": 615349,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_KISLEV_FOOTHILLS": {
    "area_px": 4849,
-   "arable_milli": 1389902,
+   "arable_milli": 1389854,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_KRAKA_DRAK": {
    "area_px": 4005,
-   "arable_milli": 814066,
+   "arable_milli": 813995,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_KRAKEN_COAST": {
    "area_px": 5518,
-   "arable_milli": 1591436,
+   "arable_milli": 1591396,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_KREUTZHOFEN": {
    "area_px": 2781,
-   "arable_milli": 598389,
+   "arable_milli": 598293,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_LAHMIA": {
    "area_px": 2204,
-   "arable_milli": 111243,
+   "arable_milli": 111241,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_LAND_006": {
    "area_px": 13082,
-   "arable_milli": 11918609,
+   "arable_milli": 11918656,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_009": {
    "area_px": 18698,
-   "arable_milli": 7043053,
+   "arable_milli": 7043070,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_010": {
    "area_px": 15131,
-   "arable_milli": 1392195,
+   "arable_milli": 1392200,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_018": {
    "area_px": 8126,
-   "arable_milli": 1923482,
+   "arable_milli": 1923497,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_020": {
    "area_px": 15343,
-   "arable_milli": 5892011,
+   "arable_milli": 5892040,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_021": {
    "area_px": 2936,
-   "arable_milli": 1612569,
+   "arable_milli": 1612583,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_025": {
    "area_px": 7496,
-   "arable_milli": 5311212,
+   "arable_milli": 5311208,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_026": {
    "area_px": 739,
-   "arable_milli": 526843,
+   "arable_milli": 526847,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_027": {
    "area_px": 3229,
-   "arable_milli": 2305867,
+   "arable_milli": 2305887,
    "cities": 0,
    "canon_cities": []
   },
@@ -1223,19 +1223,19 @@
   },
   "STATE_LAND_034": {
    "area_px": 15354,
-   "arable_milli": 1966542,
+   "arable_milli": 1966545,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_166": {
    "area_px": 8634,
-   "arable_milli": 1469067,
+   "arable_milli": 1469037,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_169": {
    "area_px": 126008,
-   "arable_milli": 69696284,
+   "arable_milli": 69696454,
    "cities": 0,
    "canon_cities": []
   },
@@ -1247,445 +1247,871 @@
   },
   "STATE_LAND_182": {
    "area_px": 5400,
-   "arable_milli": 222105,
+   "arable_milli": 222096,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_365": {
    "area_px": 8093,
-   "arable_milli": 3076191,
+   "arable_milli": 3076210,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_366": {
    "area_px": 4080,
-   "arable_milli": 2729591,
+   "arable_milli": 2729594,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_367": {
    "area_px": 2949,
-   "arable_milli": 2640155,
+   "arable_milli": 2640179,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_368": {
    "area_px": 2993,
-   "arable_milli": 667081,
+   "arable_milli": 667074,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_369": {
    "area_px": 5768,
-   "arable_milli": 942445,
+   "arable_milli": 942439,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_397": {
    "area_px": 9559,
-   "arable_milli": 5501691,
+   "arable_milli": 5501733,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_405": {
    "area_px": 11136,
-   "arable_milli": 9375683,
+   "arable_milli": 9375763,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_415": {
    "area_px": 6381,
-   "arable_milli": 812691,
+   "arable_milli": 812698,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_416": {
    "area_px": 11632,
-   "arable_milli": 660496,
+   "arable_milli": 660499,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_427": {
    "area_px": 7145,
-   "arable_milli": 7003833,
+   "arable_milli": 7003866,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_430": {
    "area_px": 254,
-   "arable_milli": 141896,
+   "arable_milli": 141898,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_673": {
    "area_px": 16046,
-   "arable_milli": 941238,
+   "arable_milli": 941199,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_675": {
    "area_px": 12859,
-   "arable_milli": 3106745,
+   "arable_milli": 3106645,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_676": {
    "area_px": 11926,
-   "arable_milli": 2565133,
+   "arable_milli": 2565084,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_677": {
    "area_px": 7590,
-   "arable_milli": 2837493,
+   "arable_milli": 2837476,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_678": {
    "area_px": 6578,
-   "arable_milli": 1150318,
+   "arable_milli": 1150313,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_679": {
    "area_px": 666368,
-   "arable_milli": 90917308,
+   "arable_milli": 90916690,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_687": {
    "area_px": 42945,
-   "arable_milli": 1141510,
+   "arable_milli": 1141405,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_688": {
    "area_px": 343309,
-   "arable_milli": 127274269,
+   "arable_milli": 127273106,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_689": {
-   "area_px": 425044,
-   "arable_milli": 105551469,
+   "area_px": 425043,
+   "arable_milli": 105547580,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_730": {
-   "area_px": 550080,
-   "arable_milli": 88525912,
+   "area_px": 536700,
+   "arable_milli": 92802801,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_731": {
-   "area_px": 1528700,
-   "arable_milli": 184229538,
+   "area_px": 663515,
+   "arable_milli": 77712271,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_732": {
    "area_px": 955619,
-   "arable_milli": 135809417,
+   "arable_milli": 135806000,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_733": {
-   "area_px": 298603,
-   "arable_milli": 51323040,
+   "area_px": 11772,
+   "arable_milli": 2111733,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_737": {
    "area_px": 6128,
-   "arable_milli": 167063,
+   "arable_milli": 167062,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_738": {
    "area_px": 9112,
-   "arable_milli": 228446,
+   "arable_milli": 228441,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_739": {
    "area_px": 9046,
-   "arable_milli": 345220,
+   "arable_milli": 345208,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_740": {
    "area_px": 3425,
-   "arable_milli": 426091,
+   "arable_milli": 426095,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_741": {
    "area_px": 8603,
-   "arable_milli": 1124461,
+   "arable_milli": 1124457,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_742": {
    "area_px": 5629,
-   "arable_milli": 1468203,
+   "arable_milli": 1468204,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_743": {
    "area_px": 8072,
-   "arable_milli": 1033930,
+   "arable_milli": 1033877,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_744": {
    "area_px": 4904,
-   "arable_milli": 469955,
+   "arable_milli": 469953,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_745": {
    "area_px": 9867,
-   "arable_milli": 640254,
+   "arable_milli": 640225,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_746": {
    "area_px": 12366,
-   "arable_milli": 427215,
+   "arable_milli": 427210,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_747": {
    "area_px": 3279,
-   "arable_milli": 264824,
+   "arable_milli": 264827,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_748": {
    "area_px": 6502,
-   "arable_milli": 242056,
+   "arable_milli": 242049,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_749": {
    "area_px": 6593,
-   "arable_milli": 250119,
+   "arable_milli": 250113,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_750": {
    "area_px": 5103,
-   "arable_milli": 219098,
+   "arable_milli": 219095,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_751": {
    "area_px": 9004,
-   "arable_milli": 392546,
+   "arable_milli": 392544,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_752": {
-   "area_px": 38763,
-   "arable_milli": 8069299,
+   "area_px": 38764,
+   "arable_milli": 8069444,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_753": {
    "area_px": 11066,
-   "arable_milli": 1626279,
+   "arable_milli": 1626215,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_754": {
    "area_px": 36597,
-   "arable_milli": 363597,
+   "arable_milli": 363581,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_755": {
    "area_px": 6433,
-   "arable_milli": 128352,
+   "arable_milli": 128345,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_756": {
    "area_px": 10149,
-   "arable_milli": 457198,
+   "arable_milli": 457188,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_757": {
-   "area_px": 14079,
-   "arable_milli": 665957,
+   "area_px": 14077,
+   "arable_milli": 665802,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_758": {
-   "area_px": 12301,
-   "arable_milli": 356846,
+   "area_px": 12302,
+   "arable_milli": 356877,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_759": {
    "area_px": 4572,
-   "arable_milli": 346298,
+   "arable_milli": 346299,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_760": {
    "area_px": 17199,
-   "arable_milli": 2973003,
+   "arable_milli": 2973015,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_761": {
    "area_px": 64254,
-   "arable_milli": 5679102,
+   "arable_milli": 5679020,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_762": {
    "area_px": 40170,
-   "arable_milli": 4029973,
+   "arable_milli": 4029681,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_764": {
+   "area_px": 6060,
+   "arable_milli": 84216,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_765": {
+   "area_px": 14311,
+   "arable_milli": 1459086,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_767": {
+   "area_px": 6735,
+   "arable_milli": 1316958,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_770": {
+   "area_px": 7063,
+   "arable_milli": 1630601,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_771": {
+   "area_px": 6644,
+   "arable_milli": 1633549,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_772": {
+   "area_px": 9984,
+   "arable_milli": 1188827,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_773": {
+   "area_px": 5445,
+   "arable_milli": 442631,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_774": {
+   "area_px": 12151,
+   "arable_milli": 375632,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_775": {
+   "area_px": 4923,
+   "arable_milli": 773900,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_778": {
+   "area_px": 7194,
+   "arable_milli": 904951,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_779": {
+   "area_px": 9976,
+   "arable_milli": 1755917,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_780": {
+   "area_px": 17049,
+   "arable_milli": 448488,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_781": {
+   "area_px": 9789,
+   "arable_milli": 2686318,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_782": {
+   "area_px": 8652,
+   "arable_milli": 1705226,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_783": {
+   "area_px": 4899,
+   "arable_milli": 462529,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_784": {
+   "area_px": 579773,
+   "arable_milli": 65834478,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_785": {
+   "area_px": 6647,
+   "arable_milli": 2123219,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_786": {
+   "area_px": 25156,
+   "arable_milli": 9023577,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_787": {
+   "area_px": 16539,
+   "arable_milli": 5170635,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_788": {
+   "area_px": 26848,
+   "arable_milli": 5466771,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_789": {
+   "area_px": 4781,
+   "arable_milli": 1334727,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_790": {
+   "area_px": 21161,
+   "arable_milli": 6545282,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_791": {
+   "area_px": 27299,
+   "arable_milli": 8629977,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_793": {
+   "area_px": 19983,
+   "arable_milli": 5542493,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_794": {
+   "area_px": 11674,
+   "arable_milli": 2455031,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_796": {
+   "area_px": 7041,
+   "arable_milli": 1548588,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_799": {
+   "area_px": 13549,
+   "arable_milli": 2259244,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_801": {
+   "area_px": 13975,
+   "arable_milli": 2404601,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_802": {
+   "area_px": 19316,
+   "arable_milli": 3894861,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_803": {
+   "area_px": 8272,
+   "arable_milli": 1825476,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_804": {
+   "area_px": 14647,
+   "arable_milli": 3036616,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_805": {
+   "area_px": 14549,
+   "arable_milli": 1850701,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_806": {
+   "area_px": 8882,
+   "arable_milli": 1327972,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_807": {
+   "area_px": 9491,
+   "arable_milli": 1656557,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_808": {
+   "area_px": 8243,
+   "arable_milli": 996726,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_809": {
+   "area_px": 11323,
+   "arable_milli": 1698180,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_810": {
+   "area_px": 11074,
+   "arable_milli": 1649666,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_811": {
+   "area_px": 7830,
+   "arable_milli": 904448,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_812": {
+   "area_px": 15003,
+   "arable_milli": 1193958,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_813": {
+   "area_px": 7392,
+   "arable_milli": 1299657,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_814": {
+   "area_px": 3315,
+   "arable_milli": 474651,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_815": {
+   "area_px": 9820,
+   "arable_milli": 814277,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_816": {
+   "area_px": 9069,
+   "arable_milli": 367253,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_817": {
+   "area_px": 7516,
+   "arable_milli": 838129,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_818": {
+   "area_px": 4419,
+   "arable_milli": 754585,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_821": {
+   "area_px": 5953,
+   "arable_milli": 737671,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_823": {
+   "area_px": 5490,
+   "arable_milli": 495299,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_824": {
+   "area_px": 5296,
+   "arable_milli": 213778,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_825": {
+   "area_px": 5980,
+   "arable_milli": 275744,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_826": {
+   "area_px": 2105,
+   "arable_milli": 4881,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_827": {
+   "area_px": 8358,
+   "arable_milli": 75480,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_828": {
+   "area_px": 9393,
+   "arable_milli": 657442,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_829": {
+   "area_px": 18497,
+   "arable_milli": 1013542,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_830": {
+   "area_px": 5259,
+   "arable_milli": 172837,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_831": {
+   "area_px": 7087,
+   "arable_milli": 378820,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_832": {
+   "area_px": 3687,
+   "arable_milli": 145345,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_833": {
+   "area_px": 9326,
+   "arable_milli": 275061,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_834": {
+   "area_px": 3418,
+   "arable_milli": 187597,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_835": {
+   "area_px": 2761,
+   "arable_milli": 196088,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_836": {
+   "area_px": 12519,
+   "arable_milli": 817890,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_837": {
+   "area_px": 8052,
+   "arable_milli": 559655,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_838": {
+   "area_px": 3140,
+   "arable_milli": 503080,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_839": {
+   "area_px": 4462,
+   "arable_milli": 375669,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_840": {
+   "area_px": 8373,
+   "arable_milli": 993460,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_841": {
+   "area_px": 6340,
+   "arable_milli": 819135,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_842": {
+   "area_px": 5044,
+   "arable_milli": 644284,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_843": {
+   "area_px": 9788,
+   "arable_milli": 1227524,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_844": {
+   "area_px": 4947,
+   "arable_milli": 816959,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_845": {
+   "area_px": 15846,
+   "arable_milli": 2959138,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_846": {
+   "area_px": 13780,
+   "arable_milli": 3449082,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LAND_847": {
+   "area_px": 6613,
+   "arable_milli": 1992120,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAURELORN_FOREST": {
    "area_px": 1487,
-   "arable_milli": 1272176,
+   "arable_milli": 1272180,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LOST_KHYPNIA": {
    "area_px": 3619,
-   "arable_milli": 1335989,
+   "arable_milli": 1335954,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_LOTHERN_EAST": {
    "area_px": 1630,
-   "arable_milli": 96349,
+   "arable_milli": 96346,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LOTHERN_WEST": {
    "area_px": 2512,
-   "arable_milli": 124242,
+   "arable_milli": 124230,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LUMBRIA": {
    "area_px": 3287,
-   "arable_milli": 1550418,
+   "arable_milli": 1550431,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LYONESSE": {
    "area_px": 3186,
-   "arable_milli": 3131796,
+   "arable_milli": 3131802,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_LYONESSE_HILLS": {
    "area_px": 2307,
-   "arable_milli": 2269350,
+   "arable_milli": 2269358,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_L_ANGUILLE": {
    "area_px": 4387,
-   "arable_milli": 4207446,
+   "arable_milli": 4207447,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MANUFACTORY_DISTRICT": {
    "area_px": 2094,
-   "arable_milli": 773785,
+   "arable_milli": 773787,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MARCHES_OF_COURONNE": {
    "area_px": 3622,
-   "arable_milli": 2136137,
+   "arable_milli": 2136053,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MARG_BEH_MARD": {
    "area_px": 2570,
-   "arable_milli": 43084,
+   "arable_milli": 43082,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MARIENBURG": {
    "area_px": 2728,
-   "arable_milli": 1475086,
+   "arable_milli": 1475050,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MARKET_DISTRICT": {
    "area_px": 2427,
-   "arable_milli": 695275,
+   "arable_milli": 695273,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MARKS_OF_THE_OLD_ONES": {
    "area_px": 14634,
-   "arable_milli": 609723,
+   "arable_milli": 609722,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MARSHES_OF_MADNESS": {
    "area_px": 7008,
-   "arable_milli": 173776,
+   "arable_milli": 173779,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MASSIF_ORCAL": {
    "area_px": 5248,
-   "arable_milli": 992361,
+   "arable_milli": 992173,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MAZHOROD": {
    "area_px": 2739,
-   "arable_milli": 1646008,
+   "arable_milli": 1646010,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MERMEDUS_COAST": {
    "area_px": 3599,
-   "arable_milli": 1480890,
+   "arable_milli": 1480827,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MIDDENHEIM": {
    "area_px": 4293,
-   "arable_milli": 2009678,
+   "arable_milli": 2009673,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MIDDENLAND_PROPER": {
    "area_px": 4267,
-   "arable_milli": 2777424,
+   "arable_milli": 2777340,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MIDDLE_BILBALI_01": {
    "area_px": 3450,
-   "arable_milli": 1805537,
+   "arable_milli": 1805435,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_MIDDLE_MOUNTAINS": {
    "area_px": 2778,
-   "arable_milli": 1120615,
+   "arable_milli": 1120595,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MIDDLE_TILEA": {
    "area_px": 1646,
-   "arable_milli": 593777,
+   "arable_milli": 593710,
    "cities": 1,
    "canon_cities": []
   },
@@ -1697,169 +2123,169 @@
   },
   "STATE_MONOLITH_OF_INGVAR": {
    "area_px": 7631,
-   "arable_milli": 509429,
+   "arable_milli": 509382,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MONTE_CASTELLO": {
    "area_px": 2673,
-   "arable_milli": 1120109,
+   "arable_milli": 1120082,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MONTFORT": {
    "area_px": 1205,
-   "arable_milli": 911075,
+   "arable_milli": 911008,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MONUMENT_OF_IZZATAL": {
    "area_px": 9193,
-   "arable_milli": 550098,
+   "arable_milli": 550017,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MOOTLAND": {
    "area_px": 1611,
-   "arable_milli": 606838,
+   "arable_milli": 606803,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MORTIS_TARN": {
    "area_px": 7502,
-   "arable_milli": 86772,
+   "arable_milli": 86770,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MOUNTAINS_OF_DAWN": {
    "area_px": 8820,
-   "arable_milli": 182414,
+   "arable_milli": 182387,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MOUNTAINS_OF_HEL": {
    "area_px": 6093,
-   "arable_milli": 365907,
+   "arable_milli": 365847,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MOUNT_AZGORH": {
    "area_px": 5360,
-   "arable_milli": 959887,
+   "arable_milli": 959828,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MOUNT_BLOODHORN": {
    "area_px": 6027,
-   "arable_milli": 902105,
+   "arable_milli": 902076,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MOUNT_GUNBAD": {
    "area_px": 6412,
-   "arable_milli": 60058,
+   "arable_milli": 60046,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MOUNT_SILVERSPEAR": {
    "area_px": 2879,
-   "arable_milli": 374974,
+   "arable_milli": 374961,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MOUSILLON": {
    "area_px": 3384,
-   "arable_milli": 2728200,
+   "arable_milli": 2728209,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MUD_ISLES": {
    "area_px": 3889,
-   "arable_milli": 289932,
+   "arable_milli": 289937,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_MYRMIDIA_S_COAST": {
    "area_px": 4684,
-   "arable_milli": 1493235,
+   "arable_milli": 1493134,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NAGGRUNDRINAZ": {
    "area_px": 3176,
-   "arable_milli": 1019976,
+   "arable_milli": 1019980,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NAGLFARI_COAST": {
    "area_px": 4722,
-   "arable_milli": 1213398,
+   "arable_milli": 1213399,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NAGLFARI_MOUNTAINS": {
    "area_px": 7724,
-   "arable_milli": 470595,
+   "arable_milli": 470553,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NEW_LAHMIA": {
    "area_px": 7574,
-   "arable_milli": 858015,
+   "arable_milli": 857966,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NORSVEG_PLAIN": {
    "area_px": 4326,
-   "arable_milli": 580099,
+   "arable_milli": 580083,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTHERN_BADLANDS": {
    "area_px": 6182,
-   "arable_milli": 2068100,
+   "arable_milli": 2068093,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTHERN_ELLYRION": {
    "area_px": 4305,
-   "arable_milli": 1093117,
+   "arable_milli": 1093078,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_NORTHERN_GATE_OF_CALITH": {
    "area_px": 2134,
-   "arable_milli": 485497,
+   "arable_milli": 485499,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_NORTHERN_OBLAST": {
    "area_px": 5769,
-   "arable_milli": 2131260,
+   "arable_milli": 2131257,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTHERN_SAPHERY": {
    "area_px": 4725,
-   "arable_milli": 986791,
+   "arable_milli": 986714,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_NORTHERN_WORLD_S_EDGE": {
    "area_px": 3415,
-   "arable_milli": 243615,
+   "arable_milli": 243604,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTHERN_YVRESSE": {
    "area_px": 4947,
-   "arable_milli": 314233,
+   "arable_milli": 314196,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_NORTH_BADLAND_HILLS": {
    "area_px": 4991,
-   "arable_milli": 280399,
+   "arable_milli": 280364,
    "cities": 1,
    "canon_cities": []
   },
@@ -1871,151 +2297,151 @@
   },
   "STATE_NORTH_CAPE": {
    "area_px": 4412,
-   "arable_milli": 732797,
+   "arable_milli": 732749,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTH_DARK_LANDS": {
    "area_px": 5481,
-   "arable_milli": 1582309,
+   "arable_milli": 1582270,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTH_GREY_MOUNTAINS": {
    "area_px": 2110,
-   "arable_milli": 438589,
+   "arable_milli": 438518,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTH_HOWLING_WASTES": {
    "area_px": 27410,
-   "arable_milli": 8532116,
+   "arable_milli": 8532095,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTH_ISLE": {
    "area_px": 17050,
-   "arable_milli": 535235,
+   "arable_milli": 535218,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_NORTH_LYNSK": {
    "area_px": 5784,
-   "arable_milli": 1172203,
+   "arable_milli": 1172131,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTH_NORSE_COAST": {
    "area_px": 1972,
-   "arable_milli": 344261,
+   "arable_milli": 344250,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTH_OSTLAND": {
    "area_px": 2636,
-   "arable_milli": 1202305,
+   "arable_milli": 1202311,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTH_QUENELLES": {
    "area_px": 1527,
-   "arable_milli": 717015,
+   "arable_milli": 716941,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_NORTH_SHIFTING_ISLES": {
    "area_px": 2950,
-   "arable_milli": 2579320,
+   "arable_milli": 2579342,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_NORTH_TALABECLAND": {
    "area_px": 3682,
-   "arable_milli": 2544743,
+   "arable_milli": 2544744,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTH_TILEA": {
    "area_px": 4392,
-   "arable_milli": 1618977,
+   "arable_milli": 1618867,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NOVALONE_PASS": {
    "area_px": 4487,
-   "arable_milli": 236371,
+   "arable_milli": 236337,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_NUJA": {
    "area_px": 4368,
-   "arable_milli": 3289265,
+   "arable_milli": 3289270,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_OBSIDIAN_FACE": {
-   "area_px": 15230,
-   "arable_milli": 2288100,
+   "area_px": 15229,
+   "arable_milli": 2287964,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_OIS_GAP": {
    "area_px": 487,
-   "arable_milli": 65941,
+   "arable_milli": 65924,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_OLD_DWARF_ROAD": {
    "area_px": 4818,
-   "arable_milli": 1206491,
+   "arable_milli": 1206436,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_OLD_SILK_ROAD": {
    "area_px": 6721,
-   "arable_milli": 878677,
+   "arable_milli": 878650,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_OLD_STRYGOS": {
    "area_px": 10783,
-   "arable_milli": 790298,
+   "arable_milli": 790301,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_ORTEGETA": {
    "area_px": 2443,
-   "arable_milli": 173924,
+   "arable_milli": 173886,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_OYXL": {
    "area_px": 28790,
-   "arable_milli": 618394,
+   "arable_milli": 618365,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_PAHUAX": {
-   "area_px": 2109,
-   "arable_milli": 214210,
+   "area_px": 2111,
+   "arable_milli": 214417,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_PALE_SISTERS": {
    "area_px": 3268,
-   "arable_milli": 1331622,
+   "arable_milli": 1331506,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_PARRAVON": {
    "area_px": 1240,
-   "arable_milli": 662214,
+   "arable_milli": 662113,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_PEAK_PASS": {
    "area_px": 6187,
-   "arable_milli": 585951,
+   "arable_milli": 585861,
    "cities": 1,
    "canon_cities": [
     "Karak Kadrin"
@@ -2023,121 +2449,121 @@
   },
   "STATE_PHOENIX_GATE": {
    "area_px": 4947,
-   "arable_milli": 690989,
+   "arable_milli": 690914,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_PIGBARTER_ROAD": {
    "area_px": 7100,
-   "arable_milli": 1287090,
+   "arable_milli": 1287101,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_PILLARS_OF_UNSEEN_CONSTELLATIONS": {
    "area_px": 23847,
-   "arable_milli": 3921662,
+   "arable_milli": 3921486,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_PIRANHA_SWAMPS": {
    "area_px": 12858,
-   "arable_milli": 117340,
+   "arable_milli": 117312,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_PITS_DISTRICT": {
    "area_px": 4072,
-   "arable_milli": 1190000,
+   "arable_milli": 1190003,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_PLACEHOLDER": {
-   "area_px": 1606026,
-   "arable_milli": 324550672,
+   "area_px": 1511479,
+   "arable_milli": 305215176,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_PLAINS_OF_GRIEF": {
    "area_px": 5667,
-   "arable_milli": 1128493,
+   "arable_milli": 1128500,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_PLAINS_OF_LUCCINI": {
    "area_px": 3234,
-   "arable_milli": 1736357,
+   "arable_milli": 1736371,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_PLAIN_OF_BATTLES": {
    "area_px": 9018,
-   "arable_milli": 4836401,
+   "arable_milli": 4836339,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_PLAIN_OF_BONES": {
    "area_px": 19647,
-   "arable_milli": 2049704,
+   "arable_milli": 2049683,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_POX_MARSH": {
    "area_px": 7486,
-   "arable_milli": 3453353,
+   "arable_milli": 3453364,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_PYRAMID_OF_TUTANKHANUT": {
    "area_px": 2551,
-   "arable_milli": 35653,
+   "arable_milli": 35655,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_QUENELLES": {
    "area_px": 3368,
-   "arable_milli": 1413815,
+   "arable_milli": 1413767,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_QUETZA": {
    "area_px": 22075,
-   "arable_milli": 1014158,
+   "arable_milli": 1014163,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_QUITTAX": {
    "area_px": 34532,
-   "arable_milli": 6344222,
+   "arable_milli": 6344261,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_RED_CLOUD_MOUNTAINS": {
    "area_px": 15946,
-   "arable_milli": 166697,
+   "arable_milli": 166686,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_REIKLAND_PROPER": {
    "area_px": 2779,
-   "arable_milli": 1824871,
+   "arable_milli": 1824852,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_REIKWALD_FOREST": {
    "area_px": 3243,
-   "arable_milli": 1497298,
+   "arable_milli": 1497251,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_REMAS": {
    "area_px": 2080,
-   "arable_milli": 1621437,
+   "arable_milli": 1621434,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_RIVER_DISTRICT": {
    "area_px": 1545,
-   "arable_milli": 736046,
+   "arable_milli": 736051,
    "cities": 1,
    "canon_cities": []
   },
@@ -2155,205 +2581,205 @@
   },
   "STATE_SARTOSA": {
    "area_px": 1062,
-   "arable_milli": 447691,
+   "arable_milli": 447695,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SCHADENSUMPF": {
    "area_px": 2338,
-   "arable_milli": 1839878,
+   "arable_milli": 1839884,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SCORPION_COAST": {
    "area_px": 43963,
-   "arable_milli": 12100702,
+   "arable_milli": 12100730,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SENTINELS_OF_XETI": {
    "area_px": 32597,
-   "arable_milli": 910392,
+   "arable_milli": 910374,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SEPUKZY": {
    "area_px": 5942,
-   "arable_milli": 1810345,
+   "arable_milli": 1810302,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SHADOW_MARCH": {
    "area_px": 8811,
-   "arable_milli": 2301690,
+   "arable_milli": 2301529,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_SHANIDAAR": {
    "area_px": 4268,
-   "arable_milli": 296553,
+   "arable_milli": 296555,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SHATTERED_TEETH": {
    "area_px": 4568,
-   "arable_milli": 255612,
+   "arable_milli": 255578,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_SIX_WATCH_FORTS": {
    "area_px": 3458,
-   "arable_milli": 129698,
+   "arable_milli": 129689,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SKRAGGLEGUTS_HOLD": {
    "area_px": 3982,
-   "arable_milli": 1164447,
+   "arable_milli": 1164458,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SKULL_CLIFFS": {
    "area_px": 10724,
-   "arable_milli": 2765761,
+   "arable_milli": 2765754,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SKULL_ROAD": {
    "area_px": 4267,
-   "arable_milli": 407015,
+   "arable_milli": 406974,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SKULL_STEPPES": {
    "area_px": 4959,
-   "arable_milli": 1165014,
+   "arable_milli": 1164992,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SKYHAVEN_PLATEAU": {
    "area_px": 4852,
-   "arable_milli": 498222,
+   "arable_milli": 498169,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_SOLLAND": {
    "area_px": 4481,
-   "arable_milli": 3684357,
+   "arable_milli": 3684265,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SORCERERS_ISLANDS": {
    "area_px": 1204,
-   "arable_milli": 59336,
+   "arable_milli": 59337,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_SOUR_CRAGS": {
    "area_px": 13154,
-   "arable_milli": 347990,
+   "arable_milli": 347951,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SOUTHEAST_MAGRITTA": {
    "area_px": 2490,
-   "arable_milli": 1384470,
+   "arable_milli": 1384438,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SOUTHERN_ELLYRION": {
    "area_px": 4585,
-   "arable_milli": 592319,
+   "arable_milli": 592277,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_SOUTHERN_GATE_OF_CALITH": {
    "area_px": 2246,
-   "arable_milli": 837276,
+   "arable_milli": 837266,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_SOUTHERN_OBLAST": {
    "area_px": 4697,
-   "arable_milli": 2392754,
+   "arable_milli": 2392714,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SOUTHERN_SAPHERY": {
    "area_px": 2590,
-   "arable_milli": 264625,
+   "arable_milli": 264603,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_SOUTHERN_SIREN_ISLES": {
    "area_px": 1138,
-   "arable_milli": 680634,
+   "arable_milli": 680640,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_SOUTHERN_WORLDS_EDGE": {
    "area_px": 15818,
-   "arable_milli": 127848,
+   "arable_milli": 127842,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SOUTHERN_YVRESSE": {
    "area_px": 4891,
-   "arable_milli": 320841,
+   "arable_milli": 320799,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_SOUTH_BADLAND_HILLS": {
    "area_px": 5524,
-   "arable_milli": 133140,
+   "arable_milli": 133136,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SOUTH_DARKLANDS": {
    "area_px": 1664,
-   "arable_milli": 169531,
+   "arable_milli": 169530,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SOUTH_GREY_MOUNTAINS": {
    "area_px": 1643,
-   "arable_milli": 128661,
+   "arable_milli": 128642,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SOUTH_HOWLING_WASTES": {
    "area_px": 15447,
-   "arable_milli": 3369453,
+   "arable_milli": 3369451,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SOUTH_MIDDENLAND": {
    "area_px": 3009,
-   "arable_milli": 2032774,
+   "arable_milli": 2032718,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SOUTH_OSTLAND": {
    "area_px": 4658,
-   "arable_milli": 1683547,
+   "arable_milli": 1683535,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SOUTH_SHIFTING_ISLES": {
    "area_px": 3282,
-   "arable_milli": 1811614,
+   "arable_milli": 1811630,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_SOUTH_TALABECLAND": {
    "area_px": 3679,
-   "arable_milli": 3199927,
+   "arable_milli": 3199913,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SPEKTAZUMA": {
    "area_px": 16826,
-   "arable_milli": 2755863,
+   "arable_milli": 2755845,
    "cities": 1,
    "canon_cities": []
   },
@@ -2365,43 +2791,43 @@
   },
   "STATE_STARSAND_PORT": {
    "area_px": 11737,
-   "arable_milli": 1751709,
+   "arable_milli": 1751688,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_STARS_ARCHIPELAGO": {
    "area_px": 6574,
-   "arable_milli": 1880111,
+   "arable_milli": 1880120,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_STEEL_PLAINS": {
    "area_px": 4567,
-   "arable_milli": 1400046,
+   "arable_milli": 1400031,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_STINKLANDS": {
    "area_px": 4907,
-   "arable_milli": 826897,
+   "arable_milli": 826885,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_STONESUNG_PLATEAU": {
    "area_px": 2517,
-   "arable_milli": 211138,
+   "arable_milli": 211127,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_STROVENGAARD": {
    "area_px": 3883,
-   "arable_milli": 2516452,
+   "arable_milli": 2516445,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_STUREN_RIDGE": {
    "area_px": 3586,
-   "arable_milli": 812191,
+   "arable_milli": 812188,
    "cities": 1,
    "canon_cities": []
   },
@@ -2419,13 +2845,13 @@
   },
   "STATE_SUSSURRIO_WOOD": {
    "area_px": 1301,
-   "arable_milli": 623510,
+   "arable_milli": 623505,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_SWAMP_EATER_HOLD": {
    "area_px": 6000,
-   "arable_milli": 1053718,
+   "arable_milli": 1053724,
    "cities": 1,
    "canon_cities": []
   },
@@ -2437,109 +2863,109 @@
   },
   "STATE_TALDURSFJORD": {
    "area_px": 3848,
-   "arable_milli": 1306412,
+   "arable_milli": 1306371,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_TALSYN": {
    "area_px": 535,
-   "arable_milli": 161487,
+   "arable_milli": 161476,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_TAL_ESTH": {
    "area_px": 489,
-   "arable_milli": 97493,
+   "arable_milli": 97466,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_TARANTULA_COAST": {
    "area_px": 17051,
-   "arable_milli": 6789938,
+   "arable_milli": 6789970,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_AWAKENING": {
    "area_px": 10744,
-   "arable_milli": 3810853,
+   "arable_milli": 3810851,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_BLIGHT": {
    "area_px": 4320,
-   "arable_milli": 865901,
+   "arable_milli": 865897,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_THE_BLOOD_SWAMPS": {
    "area_px": 9662,
-   "arable_milli": 2548635,
+   "arable_milli": 2548644,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_CAULDRON": {
    "area_px": 6370,
-   "arable_milli": 1226782,
+   "arable_milli": 1226783,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_COPPER_LANDING": {
    "area_px": 14705,
-   "arable_milli": 1791298,
+   "arable_milli": 1791272,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_DOBRYRION": {
    "area_px": 5911,
-   "arable_milli": 3028215,
+   "arable_milli": 3028212,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_DRAGON_SPINE": {
    "area_px": 4147,
-   "arable_milli": 136543,
+   "arable_milli": 136537,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_THE_GOLDEN_COLOSSUS": {
    "area_px": 27310,
-   "arable_milli": 802168,
+   "arable_milli": 802159,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_GOLINYI": {
    "area_px": 2970,
-   "arable_milli": 972864,
+   "arable_milli": 972832,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_GOROMADNY": {
    "area_px": 3766,
-   "arable_milli": 148916,
+   "arable_milli": 148891,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_LOST_ROAD": {
    "area_px": 2246,
-   "arable_milli": 1950762,
+   "arable_milli": 1950761,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_ROPSALS": {
    "area_px": 5612,
-   "arable_milli": 947025,
+   "arable_milli": 946987,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_SCARAB_CITY": {
    "area_px": 5449,
-   "arable_milli": 84313,
+   "arable_milli": 84312,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_THE_SENTINELS": {
    "area_px": 4048,
-   "arable_milli": 853469,
+   "arable_milli": 853462,
    "cities": 1,
    "canon_cities": []
   },
@@ -2551,337 +2977,337 @@
   },
   "STATE_THE_SOUTHERN_SENTINELS": {
    "area_px": 15949,
-   "arable_milli": 455010,
+   "arable_milli": 454946,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_TAIGA": {
    "area_px": 4337,
-   "arable_milli": 2245208,
+   "arable_milli": 2245212,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_THE_VELDT": {
    "area_px": 3163,
-   "arable_milli": 1171196,
+   "arable_milli": 1171186,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_WASTELAND": {
    "area_px": 4515,
-   "arable_milli": 4429345,
+   "arable_milli": 4429351,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THE_WHEELED_MARCH": {
    "area_px": 3348,
-   "arable_milli": 341467,
+   "arable_milli": 341440,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_THORSHAFN": {
    "area_px": 4008,
-   "arable_milli": 682320,
+   "arable_milli": 682295,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THRICE_CURSED_PEAK": {
    "area_px": 25971,
-   "arable_milli": 7977,
+   "arable_milli": 7975,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_THUNDER_PEAKS": {
    "area_px": 4068,
-   "arable_milli": 267940,
+   "arable_milli": 267904,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_TIRANOC": {
    "area_px": 4561,
-   "arable_milli": 936095,
+   "arable_milli": 936043,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_TLAX": {
    "area_px": 22502,
-   "arable_milli": 7118705,
+   "arable_milli": 7118702,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_TLAXTLAN": {
    "area_px": 30215,
-   "arable_milli": 5124792,
+   "arable_milli": 5124736,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_TOBARO": {
    "area_px": 2701,
-   "arable_milli": 446475,
+   "arable_milli": 446417,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_TORGOVANN": {
    "area_px": 1462,
-   "arable_milli": 749263,
+   "arable_milli": 749265,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_TOR_ELASOR": {
    "area_px": 2488,
-   "arable_milli": 240659,
+   "arable_milli": 240660,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_TOR_ELITHIS": {
    "area_px": 7932,
-   "arable_milli": 1364797,
+   "arable_milli": 1364793,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_TOWER_OF_THE_BLOODYTOOTH": {
    "area_px": 3720,
-   "arable_milli": 529416,
+   "arable_milli": 529415,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_TOWER_OF_THE_STARS": {
    "area_px": 3049,
-   "arable_milli": 1317675,
+   "arable_milli": 1317683,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_TRANTINE_HILLS": {
    "area_px": 4084,
-   "arable_milli": 2299706,
+   "arable_milli": 2299626,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_TROLLHEIM_MOUNTAINS": {
    "area_px": 7498,
-   "arable_milli": 229541,
+   "arable_milli": 229522,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_TROLL_COUNTRY": {
    "area_px": 3472,
-   "arable_milli": 550870,
+   "arable_milli": 550868,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_TURTLE_ISLES": {
    "area_px": 13902,
-   "arable_milli": 758420,
+   "arable_milli": 758426,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_TYR_VANNA": {
    "area_px": 419,
-   "arable_milli": 69351,
+   "arable_milli": 69339,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_ULFWRENAR_COAST": {
    "area_px": 3420,
-   "arable_milli": 1258680,
+   "arable_milli": 1258639,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_ULFWRENAR_MOUNTAINS": {
    "area_px": 5607,
-   "arable_milli": 276727,
+   "arable_milli": 276683,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_UNGOL_STEPPES": {
    "area_px": 3708,
-   "arable_milli": 1067969,
+   "arable_milli": 1067971,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_UNICORN_GATE": {
    "area_px": 3356,
-   "arable_milli": 485992,
+   "arable_milli": 485930,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_UPPER_ASH_RIVER": {
    "area_px": 3880,
-   "arable_milli": 123878,
+   "arable_milli": 123879,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_VANNHEIM_MOUNTAINS": {
    "area_px": 3720,
-   "arable_milli": 347845,
+   "arable_milli": 347802,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_VARENKA_HILLS": {
    "area_px": 4611,
-   "arable_milli": 2726704,
+   "arable_milli": 2726709,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_VARG_CAMP": {
    "area_px": 3297,
-   "arable_milli": 867857,
+   "arable_milli": 867858,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_VEREZZI": {
    "area_px": 3388,
-   "arable_milli": 1500229,
+   "arable_milli": 1500160,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_VIDARHEIM": {
    "area_px": 3033,
-   "arable_milli": 914718,
+   "arable_milli": 914696,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_VOLCANIC_ISLANDS": {
    "area_px": 8164,
-   "arable_milli": 1337525,
+   "arable_milli": 1337485,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_VOLGEN": {
    "area_px": 2553,
-   "arable_milli": 2514680,
+   "arable_milli": 2514676,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_VORBERGLAND": {
    "area_px": 3600,
-   "arable_milli": 1462675,
+   "arable_milli": 1462555,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WATERFALL_PALACE": {
    "area_px": 774,
-   "arable_milli": 320814,
+   "arable_milli": 320789,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WELLSPRINGS_OF_ETERNITY": {
    "area_px": 14201,
-   "arable_milli": 2463875,
+   "arable_milli": 2463849,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WESTERN_BADLANDS": {
    "area_px": 4631,
-   "arable_milli": 169417,
+   "arable_milli": 169402,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WESTERN_ESTALIAN_COAST": {
    "area_px": 3371,
-   "arable_milli": 2812458,
+   "arable_milli": 2812453,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WESTERN_IRRANAS": {
    "area_px": 4897,
-   "arable_milli": 608141,
+   "arable_milli": 608038,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WESTERN_OBLAST": {
    "area_px": 5600,
-   "arable_milli": 2180844,
+   "arable_milli": 2180854,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WESTERN_QUITTAX": {
    "area_px": 24681,
-   "arable_milli": 3033008,
+   "arable_milli": 3032958,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WEST_AVERLAND": {
    "area_px": 2562,
-   "arable_milli": 2195046,
+   "arable_milli": 2195022,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WEST_CARCASSONNE": {
    "area_px": 2568,
-   "arable_milli": 813010,
+   "arable_milli": 812966,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WEST_DARK_LANDS": {
    "area_px": 6884,
-   "arable_milli": 1248362,
+   "arable_milli": 1248279,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WEST_DEATH_PASS": {
    "area_px": 6360,
-   "arable_milli": 818662,
+   "arable_milli": 818621,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WEST_HELSPIRE_MOUNTAINS": {
    "area_px": 3564,
-   "arable_milli": 290561,
+   "arable_milli": 290528,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_WEST_MAD_DOG_PASS": {
    "area_px": 6106,
-   "arable_milli": 1070999,
+   "arable_milli": 1070948,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WEST_MAGRITTA": {
    "area_px": 4132,
-   "arable_milli": 3020273,
+   "arable_milli": 3020248,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WEST_MIDDENLAND": {
    "area_px": 3440,
-   "arable_milli": 2486214,
+   "arable_milli": 2486192,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_WEST_NORDLAND": {
    "area_px": 3849,
-   "arable_milli": 3298580,
+   "arable_milli": 3298590,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_WEST_OSTERMARK": {
    "area_px": 5392,
-   "arable_milli": 1794872,
+   "arable_milli": 1794865,
    "cities": 2,
    "canon_cities": []
   },
   "STATE_WEST_STIRLAND": {
    "area_px": 1668,
-   "arable_milli": 1664553,
+   "arable_milli": 1664554,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WEST_SYLVANIA": {
    "area_px": 2749,
-   "arable_milli": 1106870,
+   "arable_milli": 1106861,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WHALE_COAST": {
    "area_px": 15614,
-   "arable_milli": 11064349,
+   "arable_milli": 11064323,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WHEATLANDS": {
    "area_px": 5043,
-   "arable_milli": 1305229,
+   "arable_milli": 1305199,
    "cities": 1,
    "canon_cities": []
   },
@@ -2893,79 +3319,79 @@
   },
   "STATE_WISSENLAND": {
    "area_px": 1910,
-   "arable_milli": 1064437,
+   "arable_milli": 1064386,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WOLF_EDGE": {
    "area_px": 4821,
-   "arable_milli": 796086,
+   "arable_milli": 796063,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WOLF_LANDS": {
    "area_px": 19864,
-   "arable_milli": 5281466,
+   "arable_milli": 5281426,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WORLDS_EDGE_FOOTHILLS": {
    "area_px": 7787,
-   "arable_milli": 385579,
+   "arable_milli": 385567,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WURTBAD": {
    "area_px": 2179,
-   "arable_milli": 1897008,
+   "arable_milli": 1897009,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_WYDRIOTH": {
    "area_px": 1265,
-   "arable_milli": 465831,
+   "arable_milli": 465805,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_XAHUTEC": {
    "area_px": 19112,
-   "arable_milli": 4902414,
+   "arable_milli": 4902437,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_XHOTL": {
    "area_px": 42513,
-   "arable_milli": 2699200,
+   "arable_milli": 2699156,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_XLANHUAPEC": {
    "area_px": 27504,
-   "arable_milli": 6283576,
+   "arable_milli": 6283605,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_XLANZEC": {
    "area_px": 15341,
-   "arable_milli": 4935895,
+   "arable_milli": 4935879,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_YI_EDRI_ETERNOS": {
    "area_px": 241,
-   "arable_milli": 126078,
+   "arable_milli": 126079,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_ZORN_DUM": {
    "area_px": 5594,
-   "arable_milli": 1393737,
+   "arable_milli": 1393709,
    "cities": 1,
    "canon_cities": []
   },
   "STATE_ZORN_UZKUL": {
    "area_px": 7342,
-   "arable_milli": 1318676,
+   "arable_milli": 1318598,
    "cities": 1,
    "canon_cities": []
   }

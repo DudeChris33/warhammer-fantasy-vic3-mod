@@ -1,7 +1,7 @@
 ﻿STATE_LAND_179 = {
     id = 179
     subsistence_building = "building_subsistence_farm"
-    provinces = { x0A14FB x0E19AD x185933 x2DCDAE x343630 x54C825 x6BDD82 x6FE234 x7A21BA x8713DF x913717 xA84C74 xCDA609 xDBEA41 xEBBD57 xF2FF9E xF7209E xF7C73E }
+    provinces = { x0A14FB x0E19AD x2DCDAE x343630 x54C825 x6BDD82 x6FE234 x7A21BA xCDA609 xDBEA41 xEBBD57 xF2FF9E xF7209E xF7C73E }
     city = xF7209E
     farm = xEBBD57
     mine = xF7C73E
@@ -36,26 +36,26 @@ STATE_PLACEHOLDER = {
     mine = xC51AB1
     wood = xC51AB1
     port = xC51AB1
-    arable_land = 7982
+    arable_land = 7671
     arable_resources = { "building_livestock_ranch" "building_rye_farm" }
     capped_resources = {
-        building_coal_mine = 643
-        building_fishing_wharf = 48
-        building_gold_mine = 2
-        building_iron_mine = 321
-        building_lead_mine = 111
-        building_logging_camp = 453
-        building_sulfur_mine = 117
-        building_whaling_station = 14
+        building_coal_mine = 527
+        building_fishing_wharf = 32
+        building_gold_mine = 1
+        building_iron_mine = 261
+        building_lead_mine = 90
+        building_logging_camp = 384
+        building_sulfur_mine = 72
+        building_whaling_station = 11
     }
     resource = {
         type = "building_gold_field"
         depleted_type = "building_gold_mine"
-        undiscovered_amount = 48
+        undiscovered_amount = 41
     }
     resource = {
         type = "building_oil_rig"
-        undiscovered_amount = 330
+        undiscovered_amount = 316
     }
     naval_exit_id = 3000
 }
@@ -68,43 +68,43 @@ STATE_LAND_731 = {
     mine = x0176FB
     wood = x0176FB
     port = x0176FB
-    arable_land = 9117
+    arable_land = 5330
     arable_resources = { "building_livestock_ranch" "building_rye_farm" }
     capped_resources = {
-        building_coal_mine = 1071
-        building_fishing_wharf = 287
-        building_gold_mine = 17
-        building_iron_mine = 849
-        building_lead_mine = 255
-        building_logging_camp = 922
-        building_sulfur_mine = 325
-        building_whaling_station = 16
+        building_coal_mine = 534
+        building_fishing_wharf = 232
+        building_gold_mine = 15
+        building_iron_mine = 533
+        building_lead_mine = 144
+        building_logging_camp = 583
+        building_sulfur_mine = 156
+        building_whaling_station = 4
     }
     resource = {
         type = "building_gold_field"
         depleted_type = "building_gold_mine"
-        undiscovered_amount = 43
+        undiscovered_amount = 10
     }
     resource = {
         type = "building_oil_rig"
-        undiscovered_amount = 598
+        undiscovered_amount = 399
     }
     resource = {
         type = "building_rubber_plantation"
-        undiscovered_amount = 75
+        undiscovered_amount = 74
     }
-    naval_exit_id = 3077
+    naval_exit_id = 3119
 }
 STATE_LAND_732 = {
     id = 732
     subsistence_building = "building_subsistence_farm"
-    provinces = { x26E338 xD95CF2 xE0E506 }
+    provinces = { x26E338 xD149E8 xD95CF2 xE0E506 }
     city = x26E338
-    farm = xD95CF2
-    mine = xE0E506
-    wood = x26E338
+    farm = xD149E8
+    mine = xD95CF2
+    wood = xE0E506
     port = xD95CF2
-    arable_land = 2396
+    arable_land = 2393
     arable_resources = { "building_livestock_ranch" "building_wheat_farm" "building_vineyard" }
     capped_resources = {
         building_coal_mine = 311
@@ -127,35 +127,260 @@ STATE_LAND_732 = {
     }
     naval_exit_id = 3049
 }
-STATE_LAND_733 = {
-    id = 733
+STATE_LAND_764 = {
+    id = 764
     subsistence_building = "building_subsistence_farm"
-    provinces = { xFC03E8 }
-    city = xFC03E8
-    farm = xFC03E8
-    mine = xFC03E8
-    wood = xFC03E8
-    port = xFC03E8
-    arable_land = 3400
-    arable_resources = { "building_livestock_ranch" "building_rye_farm" }
+    provinces = { x11B3E6 x28C943 x370D7B x4E22D8 x5C6710 x737C6D x8A91CA x98D602 xA28190 xAFEB5F xBE2F97 xC700BC xD544F4 xEC5A51 xFA9E89 }
+    city = x4E22D8
+    farm = x11B3E6
+    mine = xA28190
+    wood = xFA9E89
+    arable_land = 34
+    arable_resources = { "building_livestock_ranch" "building_sugar_plantation" "building_cotton_plantation" "building_banana_plantation" "building_tobacco_plantation" "building_coffee_plantation" }
     capped_resources = {
-        building_coal_mine = 380
-        building_fishing_wharf = 50
-        building_gold_mine = 2
-        building_iron_mine = 201
-        building_lead_mine = 65
-        building_logging_camp = 225
-        building_sulfur_mine = 152
-        building_whaling_station = 10
+        building_coal_mine = 8
+        building_fishing_wharf = 1
+        building_iron_mine = 4
+        building_lead_mine = 1
+        building_logging_camp = 5
+        building_sulfur_mine = 3
+    }
+    resource = {
+        type = "building_oil_rig"
+        undiscovered_amount = 1
+    }
+}
+STATE_LAND_765 = {
+    id = 765
+    subsistence_building = "building_subsistence_farm"
+    provinces = { x06509F x0AD7E9 x0F21C4 x1494D7 x1D65FC x219E77 x2BAA34 x347B59 x39EE6C x42BF91 x4B90B6 x5103C9 x59D4EE x5F4801 x681926 x70EA4B x765D5E x7F2E83 x87FFA8 x8D72BB x9643E0 x9BB6F3 xA48818 xA90F62 xAD593D xB191B8 xBB9D75 xC11088 xC9E1AD xD2B2D2 xD825E5 xE0F70A xE9C82F xEF3B42 xF80C67 xF9359F xFD7F7A }
+    city = x5103C9
+    farm = x06509F
+    mine = x87FFA8
+    wood = xFD7F7A
+    arable_land = 74
+    arable_resources = { "building_livestock_ranch" "building_sugar_plantation" "building_cotton_plantation" "building_banana_plantation" "building_tobacco_plantation" "building_coffee_plantation" }
+    capped_resources = {
+        building_coal_mine = 18
+        building_fishing_wharf = 2
+        building_iron_mine = 10
+        building_lead_mine = 3
+        building_logging_camp = 11
+        building_sulfur_mine = 7
+        building_whaling_station = 1
     }
     resource = {
         type = "building_gold_field"
         depleted_type = "building_gold_mine"
-        undiscovered_amount = 21
+        undiscovered_amount = 1
     }
     resource = {
         type = "building_oil_rig"
-        undiscovered_amount = 44
+        undiscovered_amount = 2
     }
-    naval_exit_id = 3077
+}
+STATE_LAND_767 = {
+    id = 767
+    subsistence_building = "building_subsistence_farm"
+    provinces = { x0EA4A3 x18CD52 x25BA00 x33FE38 x4832A4 x4B1395 x5957CD x706D2A x878287 x95C6BF xA9FB2B xACDC1C xB472A9 xBB2054 xC3F179 xD235B1 xE94B0E xF78F46 }
+    city = x706D2A
+    farm = x0EA4A3
+    mine = x95C6BF
+    wood = xF78F46
+    arable_land = 35
+    arable_resources = { "building_livestock_ranch" "building_rye_farm" }
+    capped_resources = {
+        building_coal_mine = 9
+        building_fishing_wharf = 1
+        building_iron_mine = 4
+        building_lead_mine = 1
+        building_logging_camp = 5
+        building_sulfur_mine = 3
+    }
+    resource = {
+        type = "building_oil_rig"
+        undiscovered_amount = 1
+    }
+}
+STATE_LAND_770 = {
+    id = 770
+    subsistence_building = "building_subsistence_farm"
+    provinces = { x0A7AA1 x0BC3B2 x2FD436 x552DCB x63807C x6D8C39 x835885 x8B3DE1 x919CBD xA77782 xA7C651 xA8B21A xB6F652 xC239C0 xCE0BAF xCF54C0 xE5210C xF36544 }
+    city = xF36544
+    farm = x0A7AA1
+    mine = x919CBD
+    wood = xE5210C
+    arable_land = 57
+    arable_resources = { "building_livestock_ranch" "building_rye_farm" }
+    capped_resources = {
+        building_coal_mine = 9
+        building_fishing_wharf = 1
+        building_iron_mine = 5
+        building_lead_mine = 2
+        building_logging_camp = 5
+        building_sulfur_mine = 4
+    }
+    resource = {
+        type = "building_gold_field"
+        depleted_type = "building_gold_mine"
+        undiscovered_amount = 1
+    }
+    resource = {
+        type = "building_oil_rig"
+        undiscovered_amount = 1
+    }
+}
+STATE_LAND_771 = {
+    id = 771
+    subsistence_building = "building_subsistence_farm"
+    provinces = { x05D37E x1417B6 x1CE8DB x2B2D13 x2B8A5B x424270 x5086A8 x679C05 x75E03D x7EB162 x8CF59A xA40AF7 xB048A7 xB24F2F xC9648C xE079E9 xEEBE21 xF654AE }
+    city = xEEBE21
+    farm = x05D37E
+    mine = x75E03D
+    wood = xF654AE
+    arable_land = 85
+    arable_resources = { "building_livestock_ranch" "building_rye_farm" }
+    capped_resources = {
+        building_coal_mine = 8
+        building_fishing_wharf = 1
+        building_iron_mine = 4
+        building_lead_mine = 1
+        building_logging_camp = 5
+        building_sulfur_mine = 3
+    }
+    resource = {
+        type = "building_oil_rig"
+        undiscovered_amount = 1
+    }
+}
+STATE_LAND_772 = {
+    id = 772
+    subsistence_building = "building_subsistence_farm"
+    provinces = { x03415C x118594 x1A56B9 x1FC9CC x289AF1 x36DF29 x3FB04E x4DF486 x537612 x56C5AB x5C38BE x6509E3 x734E1B x7C1F40 x819253 x8A6378 x98A7B0 xA178D5 xAFBD0D xB88E32 xBE0145 xC6D26A xD516A2 xDDE7C7 xEC2BFF xFA7037 }
+    city = x6509E3
+    farm = x03415C
+    mine = x7C1F40
+    wood = xFA7037
+    arable_land = 128
+    arable_resources = { "building_livestock_ranch" "building_rye_farm" }
+    capped_resources = {
+        building_coal_mine = 13
+        building_fishing_wharf = 2
+        building_iron_mine = 7
+        building_lead_mine = 2
+        building_logging_camp = 7
+        building_sulfur_mine = 5
+    }
+    resource = {
+        type = "building_gold_field"
+        depleted_type = "building_gold_mine"
+        undiscovered_amount = 1
+    }
+    resource = {
+        type = "building_oil_rig"
+        undiscovered_amount = 1
+    }
+}
+STATE_LAND_773 = {
+    id = 773
+    subsistence_building = "building_subsistence_farm"
+    provinces = { x02756C x10B9A4 x27CF01 x361339 x3EE45E x4D2896 x643DF3 x72822B x899788 x99FF3A xA0ACE5 xAEF11D xC6067A xD44AB2 xEB600F }
+    city = x27CF01
+    farm = x02756C
+    mine = x899788
+    wood = xEB600F
+    arable_land = 58
+    arable_resources = { "building_livestock_ranch" "building_rye_farm" }
+    capped_resources = {
+        building_coal_mine = 7
+        building_fishing_wharf = 1
+        building_iron_mine = 4
+        building_lead_mine = 1
+        building_logging_camp = 4
+        building_sulfur_mine = 3
+    }
+    resource = {
+        type = "building_oil_rig"
+        undiscovered_amount = 1
+    }
+}
+STATE_LAND_775 = {
+    id = 775
+    subsistence_building = "building_subsistence_farm"
+    provinces = { x01A97C x18BED9 x25C879 x270311 x3E186E x4C5CA6 x637203 x7A8760 x88CB98 x9FE0F5 xC53A8A xDC4FE7 xEA941F }
+    city = x01A97C
+    farm = x18BED9
+    mine = x7A8760
+    wood = xEA941F
+    arable_land = 14
+    arable_resources = { "building_livestock_ranch" "building_wheat_farm" "building_vineyard" }
+    capped_resources = {
+        building_coal_mine = 6
+        building_fishing_wharf = 1
+        building_iron_mine = 3
+        building_lead_mine = 1
+        building_logging_camp = 4
+        building_sulfur_mine = 2
+    }
+    resource = {
+        type = "building_oil_rig"
+        undiscovered_amount = 1
+    }
+}
+STATE_LAND_778 = {
+    id = 778
+    subsistence_building = "building_subsistence_farm"
+    provinces = { x071C8F x098ED8 x0FEDB4 x1E31EC x354749 x438B81 x5AA0DE x71B63B x7FFA73 x90D0CD x970FD0 x9DDA6D xA55408 xACEA95 xAE252D xD37EC2 xE1C2FA xF8D857 }
+    city = x354749
+    farm = x071C8F
+    mine = x90D0CD
+    wood = xF8D857
+    arable_land = 34
+    arable_resources = { "building_livestock_ranch" "building_rye_farm" }
+    capped_resources = {
+        building_coal_mine = 9
+        building_fishing_wharf = 1
+        building_iron_mine = 5
+        building_lead_mine = 2
+        building_logging_camp = 5
+        building_sulfur_mine = 4
+    }
+    resource = {
+        type = "building_gold_field"
+        depleted_type = "building_gold_mine"
+        undiscovered_amount = 1
+    }
+    resource = {
+        type = "building_oil_rig"
+        undiscovered_amount = 1
+    }
+}
+STATE_LAND_794 = {
+    id = 794
+    subsistence_building = "building_subsistence_farm"
+    provinces = { x08B46F x0E2782 x16F8A7 x253CDF x2E0E04 x338117 x3C523C x452361 x4A9674 x536799 x61ABD1 x61BA4A x6A7CF6 x6FF009 x78C12E x870566 x8FD68B x95499E x9E1AC3 xA6EBE8 xAC5EFB xB53020 xC37458 xCC457D xD1B890 xDA89B5 xE35ADA xE8CDED xF19F12 xF71225 xFFE34A }
+    city = xB53020
+    farm = x08B46F
+    mine = x8FD68B
+    wood = xFFE34A
+    arable_land = 133
+    arable_resources = { "building_livestock_ranch" "building_rye_farm" }
+    capped_resources = {
+        building_coal_mine = 15
+        building_fishing_wharf = 2
+        building_iron_mine = 8
+        building_lead_mine = 3
+        building_logging_camp = 9
+        building_sulfur_mine = 6
+        building_whaling_station = 1
+    }
+    resource = {
+        type = "building_gold_field"
+        depleted_type = "building_gold_mine"
+        undiscovered_amount = 1
+    }
+    resource = {
+        type = "building_oil_rig"
+        undiscovered_amount = 2
+    }
 }

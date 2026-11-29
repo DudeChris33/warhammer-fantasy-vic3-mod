@@ -303,13 +303,14 @@ def _carve_barracks(u: "Unit", merged: dict, row: dict, world: "World", carved: 
         return q.numerator // q.denominator + (1 if q.denominator != 1 else 0)
 
     n_off, n_sol = people(wf_officers, "officers"), people(wf_soldiers, "soldiers")
-    src_key = (row["from"]["culture"], None, row["from"]["pop_type"])
+    from_pt = row["from"].get("pop_type")   # None = the culture's untyped row (#8465: peasants cannot be unemployed)
+    src_key = (row["from"]["culture"], None, from_pt)
     src = merged.get(src_key)
     have = src.size if src else 0
     if have < n_off + n_sol:
         raise PopHistoryError(f"{where}: {sum(cells.values())} battalion(s) need {n_off + n_sol:,} "
                               f"{row['from']['culture']} people ({n_off:,} officers, {n_sol:,} soldiers) but the "
-                              f"{row['from']['pop_type']} row holds {have:,}")
+                              f"{from_pt or 'untyped'} row holds {have:,}")
     src.size -= n_off + n_sol
     for pt, n in (("officers", n_off), ("soldiers", n_sol)):
         k = (row["officers"] if pt == "officers" else row["soldiers"][0], None, pt)
@@ -344,7 +345,7 @@ class Config:
     # (state key, culture) -> the same rule dicts plus the state's naming ``anchor``; the rule covers
     # every owner of the state
     state_religion_splits: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
-    # state_overrides.json barracks_staff rows (#8465): {tags, pm, officers, soldiers, from {culture, pop_type}, source, why}
+    # state_overrides.json barracks_staff rows (#8465): {tags, pm, officers, soldiers, from {culture[, pop_type]}, source, why}
     barracks_staff: list[dict] = field(default_factory=list)
 
 
@@ -483,8 +484,8 @@ def load_config(config_dir: Path) -> Config:
         if not isinstance(r["soldiers"], list) or not r["soldiers"] or len(set(r["soldiers"])) != len(r["soldiers"]):
             raise PopHistoryError(f"{where}: 'soldiers' must be a non-empty list of distinct cultures")
         if not isinstance(r["from"], dict):
-            raise PopHistoryError(f"{where}: 'from' must be {{culture, pop_type}}")
-        _need(r["from"], ("culture", "pop_type"), f"{where} from")
+            raise PopHistoryError(f"{where}: 'from' must be {{culture[, pop_type]}}")
+        _need(r["from"], ("culture",), f"{where} from")   # pop_type optional: absent = the untyped row
         # the carve moves people between jobs, never between cultures: every staff pop is the from row's culture
         cu = r["from"]["culture"]
         if r["officers"] != cu or any(s != cu for s in r["soldiers"]):
@@ -814,8 +815,8 @@ def plan(cfg: Config, world: World) -> Plan:
             staff_of[tag] = r
         if r["from"]["culture"] not in world.cultures:
             raise PopHistoryError(f"{where}: culture '{r['from']['culture']}' is not defined in this mod")
-        for pt in ("officers", "soldiers", r["from"]["pop_type"]):
-            if pt not in world.pop_types:
+        for pt in ("officers", "soldiers", r["from"].get("pop_type")):
+            if pt is not None and pt not in world.pop_types:
                 raise PopHistoryError(f"{where}: pop type '{pt}' is not defined in this mod")
     if staff_of and world.battalions is None:
         warnings.append("barracks_staff: no common/history/military_formations yet; barracks carve skipped "

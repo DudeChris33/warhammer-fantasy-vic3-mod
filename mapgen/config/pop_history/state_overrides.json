@@ -297,9 +297,8 @@
     {
      "culture": "saurus",
      "share": 37,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465). Typed peasants: day-1 subsistence work; the barracks carve (barracks_staff) moves the temple-cities' garrison into officers and soldiers."
+     "why": "Saurus: the warrior species (#8465). Untyped: peasants cannot be unemployed and the temple-city core states have almost no subsistence work, so typed peasants tripped an engine assertion (2026-11-28 load); the rest start as laborers (DEFAULT_POP_TYPE) and drift to subsistence work as it opens. The barracks carve (barracks_staff) moves the garrison out of this row into officers and soldiers."
     },
     {
      "culture": "kroxigor",
@@ -321,9 +320,8 @@
     {
      "culture": "saurus",
      "share": 37,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465). Typed peasants: day-1 subsistence work; the barracks carve (barracks_staff) moves the temple-cities' garrison into officers and soldiers."
+     "why": "Saurus: the warrior species (#8465). Untyped: peasants cannot be unemployed and the temple-city core states have almost no subsistence work, so typed peasants tripped an engine assertion (2026-11-28 load); the rest start as laborers (DEFAULT_POP_TYPE) and drift to subsistence work as it opens. The barracks carve (barracks_staff) moves the garrison out of this row into officers and soldiers."
     },
     {
      "culture": "kroxigor",
@@ -345,9 +343,8 @@
     {
      "culture": "saurus",
      "share": 37,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465). Typed peasants: day-1 subsistence work; the barracks carve (barracks_staff) moves the temple-cities' garrison into officers and soldiers."
+     "why": "Saurus: the warrior species (#8465). Untyped: peasants cannot be unemployed and the temple-city core states have almost no subsistence work, so typed peasants tripped an engine assertion (2026-11-28 load); the rest start as laborers (DEFAULT_POP_TYPE) and drift to subsistence work as it opens. The barracks carve (barracks_staff) moves the garrison out of this row into officers and soldiers."
     },
     {
      "culture": "kroxigor",
@@ -369,9 +366,8 @@
     {
      "culture": "saurus",
      "share": 37,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465). Typed peasants: day-1 subsistence work; the barracks carve (barracks_staff) moves the temple-cities' garrison into officers and soldiers."
+     "why": "Saurus: the warrior species (#8465). Untyped: peasants cannot be unemployed and the temple-city core states have almost no subsistence work, so typed peasants tripped an engine assertion (2026-11-28 load); the rest start as laborers (DEFAULT_POP_TYPE) and drift to subsistence work as it opens. The barracks carve (barracks_staff) moves the garrison out of this row into officers and soldiers."
     },
     {
      "culture": "kroxigor",
@@ -393,9 +389,8 @@
     {
      "culture": "saurus",
      "share": 37,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465). Typed peasants: day-1 subsistence work; the barracks carve (barracks_staff) moves the temple-cities' garrison into officers and soldiers."
+     "why": "Saurus: the warrior species (#8465). Untyped: peasants cannot be unemployed and the temple-city core states have almost no subsistence work, so typed peasants tripped an engine assertion (2026-11-28 load); the rest start as laborers (DEFAULT_POP_TYPE) and drift to subsistence work as it opens. The barracks carve (barracks_staff) moves the garrison out of this row into officers and soldiers."
     },
     {
      "culture": "kroxigor",
@@ -417,16 +412,14 @@
     {
      "culture": "saurus",
      "share": 22,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465). Typed peasants: a decentralized holding has no barracks or buildings, so its Saurus start on the land."
+     "why": "Saurus: the warrior species (#8465). Untyped: a decentralized holding has no buildings, so typed peasants would be unemployed peasants, which the engine rejects (2026-11-28 load)."
     },
     {
      "culture": "kroxigor",
      "share": 8,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed peasants: a decentralized holding has no buildings to labour in."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Untyped: a decentralized holding has no buildings, so typed peasants would be unemployed peasants, which the engine rejects (2026-11-28 load)."
     }
    ]
   },
@@ -441,16 +434,14 @@
     {
      "culture": "saurus",
      "share": 22,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465). Typed peasants: a decentralized holding has no barracks or buildings, so its Saurus start on the land."
+     "why": "Saurus: the warrior species (#8465). Untyped: a decentralized holding has no buildings, so typed peasants would be unemployed peasants, which the engine rejects (2026-11-28 load)."
     },
     {
      "culture": "kroxigor",
      "share": 8,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed peasants: a decentralized holding has no buildings to labour in."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Untyped: a decentralized holding has no buildings, so typed peasants would be unemployed peasants, which the engine rejects (2026-11-28 load)."
     }
    ]
   },
@@ -465,16 +456,14 @@
     {
      "culture": "saurus",
      "share": 22,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465). Typed peasants: a decentralized holding has no barracks or buildings, so its Saurus start on the land."
+     "why": "Saurus: the warrior species (#8465). Untyped: a decentralized holding has no buildings, so typed peasants would be unemployed peasants, which the engine rejects (2026-11-28 load)."
     },
     {
      "culture": "kroxigor",
      "share": 8,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed peasants: a decentralized holding has no buildings to labour in."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Untyped: a decentralized holding has no buildings, so typed peasants would be unemployed peasants, which the engine rejects (2026-11-28 load)."
     }
    ]
   },
@@ -489,16 +478,14 @@
     {
      "culture": "saurus",
      "share": 22,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465). Typed peasants: a decentralized holding has no barracks or buildings, so its Saurus start on the land."
+     "why": "Saurus: the warrior species (#8465). Untyped: a decentralized holding has no buildings, so typed peasants would be unemployed peasants, which the engine rejects (2026-11-28 load)."
     },
     {
      "culture": "kroxigor",
      "share": 8,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed peasants: a decentralized holding has no buildings to labour in."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Untyped: a decentralized holding has no buildings, so typed peasants would be unemployed peasants, which the engine rejects (2026-11-28 load)."
     }
    ]
   },
@@ -513,16 +500,14 @@
     {
      "culture": "saurus",
      "share": 22,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465). Typed peasants: a decentralized holding has no barracks or buildings, so its Saurus start on the land."
+     "why": "Saurus: the warrior species (#8465). Untyped: a decentralized holding has no buildings, so typed peasants would be unemployed peasants, which the engine rejects (2026-11-28 load)."
     },
     {
      "culture": "kroxigor",
      "share": 8,
-     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed peasants: a decentralized holding has no buildings to labour in."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Untyped: a decentralized holding has no buildings, so typed peasants would be unemployed peasants, which the engine rejects (2026-11-28 load)."
     }
    ]
   },
@@ -736,8 +721,7 @@
     "saurus"
    ],
    "from": {
-    "culture": "saurus",
-    "pop_type": "peasants"
+    "culture": "saurus"
    },
    "source": "Chris, 2026-11-28 (#8465 note 226014: Saurus-only day-1 barracks); canon: Saurus are the warrior caste of the temple-cities (WFB 8e Lizardmen); engine: pm_samurai_training (common/production_methods/05_military.txt, unlocked by law_warrior_caste) staffs 75 soldiers : 25 officers",
    "why": "The engine spawns every untyped starting pop as a laborer and staffs the barracks from whoever qualifies, so Skinks took the soldier and officer posts. Pinning the garrison to Saurus pops from day 1 keeps the species on the work they were spawned for."

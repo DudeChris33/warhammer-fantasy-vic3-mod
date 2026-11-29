@@ -8,8 +8,8 @@ would help rather than the build silently coarsening.
 ## Density
 
 - Target: **659 land states** (vanilla's own count) at a mean
-  of **16,956 canvas px** each, plus **103 sea zones**.
-- Achieved: **1116 land cells** (mean 10,013 px, median 8,540 px, min 6, max 43,102) and **115 sea zones**.
+  of **16,967 canvas px** each, plus **103 sea zones**.
+- Achieved: **1111 land cells** (mean 10,064 px, median 8,554 px, min 6, max 43,102) and **115 sea zones**.
 - Cells traced from a source before filling: **1,816**.
 
 ## Lettering bridge (the parchment master)
@@ -20,7 +20,7 @@ would help rather than the build silently coarsening.
 
 - Within the parchment master's own footprint, **73.5%** of land carries a traced cell (the rest falls through to the mask-wide seeded fallback below, same as everywhere else).
 
-- **Drawn versus tessellated**: **67.5%** of final land area belongs to a cell that carries a traced source boundary (an upper bound — `split_large` can still cut a synthetic border through a traced cell's interior if it comes out oversized, so the true drawn share is this number or lower, never higher). The rest is seeded fallback or nearest-label fill: tessellated, not drawn.
+- **Drawn versus tessellated**: **67.7%** of final land area belongs to a cell that carries a traced source boundary (an upper bound — `split_large` can still cut a synthetic border through a traced cell's interior if it comes out oversized, so the true drawn share is this number or lower, never higher). The rest is seeded fallback or nearest-label fill: tessellated, not drawn.
 
 ## Old World density (this request's gate)
 
