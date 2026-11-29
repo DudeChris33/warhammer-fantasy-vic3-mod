@@ -196,11 +196,6 @@ STATE_LOWER_TALABEC_RIVER = {
 	provinces = { x231107 }
 }
 
-STATE_SEA_OF_WRATH_01 = {
-	id = 3042
-	provinces = { xC14880 }
-}
-
 STATE_LOWER_RIVER_GRISMERIE = {
 	id = 3043
 	provinces = { x5F7FF9 }
@@ -264,6 +259,11 @@ STATE_WISSENLAND_ESTUARY = {
 STATE_MIDDLE_RIVER_RUIN = {
 	id = 3054
 	provinces = { x2BE22C }
+}
+
+STATE_SEA_OF_WRATH_01 = {
+	id = 3042
+	provinces = { xC14880 }
 }
 
 STATE_CLAWED_COAST = {
@@ -373,11 +373,6 @@ STATE_BLEAK_COAST = {
 	provinces = { xC4A692 }
 }
 
-STATE_SEA_OF_WRATH_03 = {
-	id = 3077
-	provinces = { x62DE0B }
-}
-
 STATE_SUNKEN_LANDS = {
 	id = 3078
 	provinces = { x011584 }
@@ -442,6 +437,11 @@ STATE_SEA_OF_DREAMS = {
 STATE_SOUTHERN_SHIFTING_ISLES = {
 	id = 3092
 	provinces = { xA81E22 }
+}
+
+STATE_SEA_OF_WRATH_03 = {
+	id = 3077
+	provinces = { x62DE0B }
 }
 
 STATE_PIRATES_CURRENT = {

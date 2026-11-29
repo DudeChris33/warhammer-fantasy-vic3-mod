@@ -141,8 +141,6 @@
     {
      "owner": "ART",
      "provinces": [
-      "x164905",
-      "x1714F5",
       "x5383E7",
       "x6F4067",
       "x78DD7C",
@@ -608,94 +606,70 @@
       "x0E3EFD",
       "x143D06",
       "x19B019",
-      "x1DE7F0",
       "x22813E",
       "x30C576",
-      "x34FD4D",
       "x39969B",
       "x3F09AE",
-      "x434185",
       "x47DAD3",
       "x561F0B",
-      "x5A56E2",
       "x5EF030",
       "x6D3468",
       "x76058D",
       "x7B78A0",
       "x8449C5",
-      "x928DFD",
       "x96C5D4",
       "x9B5F22",
       "xA0D235",
-      "xA50A0C",
       "xA9A35A",
       "xB2747F",
       "xB7E792",
-      "xBC1F69",
-      "xC0B8B7",
       "xCEFCEF",
       "xD334C6",
       "xD7CE14",
       "xDD4127",
-      "xE178FE",
       "xE6124C",
       "xF45684",
-      "xF88E5B",
       "xFD27A9"
      ]
     },
     {
      "owner": "XLA",
      "provinces": [
-      "x058982",
       "x06C4BE",
       "x0C37D1",
       "x1508F6",
-      "x1C9EDF",
       "x1DDA1B",
       "x234D2E",
       "x2C1E53",
       "x319166",
-      "x33B43C",
       "x3A628B",
-      "x41F874",
       "x4333B0",
       "x48A6C3",
       "x5177E8",
       "x56EAFB",
-      "x590DD1",
       "x5A490D",
       "x5FBC20",
       "x66C240",
       "x688D45",
       "x6E0058",
       "x76D17D",
-      "x7E6766",
       "x7FA2A2",
       "x8515B5",
       "x8DE6DA",
       "x9359ED",
-      "x957CC3",
       "x9CE92D",
-      "xA3C0FB",
       "xA4FC37",
       "xAA6F4A",
       "xB3406F",
-      "xBAD658",
       "xBC1194",
       "xC184A7",
-      "xC88AC7",
-      "xC91A90",
       "xCA55CC",
       "xCFC8DF",
-      "xD1EBB5",
       "xD89A04",
-      "xE02FED",
       "xE16B29",
       "xE6DE3C",
       "xEFAF61",
       "xF52274",
-      "xF7454A",
       "xF88086",
       "xFDF399"
      ]
@@ -1020,10 +994,8 @@
       "xA19523",
       "xA2DE34",
       "xB81F8A",
-      "xC837C9",
       "xD87E5A",
       "xDE0415",
-      "xDF4D26",
       "xEC484D"
      ]
     },
@@ -1336,7 +1308,6 @@
     {
      "owner": "GRA",
      "provinces": [
-      "x1058D1",
       "x199942",
       "x30AE9F",
       "x32C3A0",
@@ -1348,7 +1319,6 @@
       "x927726",
       "xB076F9",
       "xB7D0BB",
-      "xD1F55B",
       "xD3101A"
      ]
     },
@@ -1359,9 +1329,7 @@
       "x0A0BF9",
       "x0E35FB",
       "x212156",
-      "x37E7E4",
       "x57A014",
-      "x6B85B1",
       "xCC53F6"
      ]
     }
@@ -2298,8 +2266,8 @@
   "STATE_LAND_733": {
    "id": 733,
    "naming_anchor": null,
-   "owner": "placeholder",
-   "scope": "placeholder"
+   "owner": "unowned",
+   "scope": "drawn"
   },
   "STATE_LAND_737": {
    "id": 737,
@@ -2453,6 +2421,432 @@
   },
   "STATE_LAND_762": {
    "id": 762,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_764": {
+   "id": 764,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_765": {
+   "id": 765,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_767": {
+   "id": 767,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_770": {
+   "id": 770,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_771": {
+   "id": 771,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_772": {
+   "id": 772,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_773": {
+   "id": 773,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_774": {
+   "id": 774,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_775": {
+   "id": 775,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_778": {
+   "id": 778,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_779": {
+   "id": 779,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_780": {
+   "id": 780,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_781": {
+   "id": 781,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_782": {
+   "id": 782,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_783": {
+   "id": 783,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_784": {
+   "id": 784,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_785": {
+   "id": 785,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_786": {
+   "id": 786,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_787": {
+   "id": 787,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_788": {
+   "id": 788,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_789": {
+   "id": 789,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_790": {
+   "id": 790,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_791": {
+   "id": 791,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_793": {
+   "id": 793,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_794": {
+   "id": 794,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_796": {
+   "id": 796,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_799": {
+   "id": 799,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_801": {
+   "id": 801,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_802": {
+   "id": 802,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_803": {
+   "id": 803,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_804": {
+   "id": 804,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_805": {
+   "id": 805,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_806": {
+   "id": 806,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_807": {
+   "id": 807,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_808": {
+   "id": 808,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_809": {
+   "id": 809,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_810": {
+   "id": 810,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_811": {
+   "id": 811,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_812": {
+   "id": 812,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_813": {
+   "id": 813,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_814": {
+   "id": 814,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_815": {
+   "id": 815,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_816": {
+   "id": 816,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_817": {
+   "id": 817,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_818": {
+   "id": 818,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_821": {
+   "id": 821,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_823": {
+   "id": 823,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_824": {
+   "id": 824,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_825": {
+   "id": 825,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_826": {
+   "id": 826,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_827": {
+   "id": 827,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_828": {
+   "id": 828,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_829": {
+   "id": 829,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_830": {
+   "id": 830,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_831": {
+   "id": 831,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_832": {
+   "id": 832,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_833": {
+   "id": 833,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_834": {
+   "id": 834,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_835": {
+   "id": 835,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_836": {
+   "id": 836,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_837": {
+   "id": 837,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_838": {
+   "id": 838,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_839": {
+   "id": 839,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_840": {
+   "id": 840,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_841": {
+   "id": 841,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_842": {
+   "id": 842,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_843": {
+   "id": 843,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_844": {
+   "id": 844,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_845": {
+   "id": 845,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_846": {
+   "id": 846,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_847": {
+   "id": 847,
    "naming_anchor": null,
    "owner": "unowned",
    "scope": "drawn"
@@ -3062,11 +3456,9 @@
      "owner": "CNT",
      "provinces": [
       "x05035F",
-      "x294235",
       "x2A5CF4",
       "x417251",
       "x5DFAC1",
-      "x7B2EA4",
       "x823997",
       "x8C257B",
       "x9A69B3",
@@ -4122,8 +4514,6 @@
     {
      "owner": "THG",
      "provinces": [
-      "x0A8447",
-      "x350220",
       "x800419",
       "x9F9BCC",
       "xBEBB31",
@@ -4136,7 +4526,6 @@
       "x18C87F",
       "x7357C1",
       "xA50EDF",
-      "xB2AC77",
       "xBAB1AC",
       "xFA38E3",
       "xFBC2EE"
@@ -4300,23 +4689,17 @@
      "owner": "ESC",
      "provinces": [
       "x07340A",
-      "x09E1D6",
-      "x0FA3B8",
-      "x157842",
       "x1E4967",
       "x26B915",
       "x2C8D9F",
       "x3AD1D7",
-      "x4C12AA",
       "x5AB859",
       "x602B6C",
       "x68FC91",
       "x7740C9",
       "x84FEDE",
-      "x88819C",
       "x8E5626",
       "xA56B83",
-      "xADDB31",
       "xB5EA0C",
       "xC1F3F3",
       "xCAC518",
@@ -4328,7 +4711,6 @@
     {
      "owner": "LOT",
      "provinces": [
-      "x0964B5",
       "x2ADA15",
       "x720EB0",
       "x9AE6D4",
@@ -4515,16 +4897,13 @@
      "owner": "BLV",
      "provinces": [
       "x063E9B",
-      "x08BE15",
-      "x8C94C7"
+      "x08BE15"
      ]
     },
     {
      "owner": "MID",
      "provinces": [
-      "x2B8A5B",
       "x2B9830",
-      "x64509B",
       "x651389",
       "x680722",
       "xA6D9E4",
@@ -4556,7 +4935,6 @@
      "owner": "OSM",
      "provinces": [
       "x0291BA",
-      "x199D71",
       "x19A717",
       "x27EB4F",
       "x2B1B0F",
@@ -4564,22 +4942,18 @@
       "x45E64F",
       "x89B3D6",
       "xA0C933",
-      "xB7D4EA",
       "xC2B20E",
       "xCE27FD",
       "xD46700",
       "xD5536D",
-      "xDD3825",
       "xE64A44",
-      "xF38192"
+      "xFF74A2"
      ]
     },
     {
      "owner": "VSY",
      "provinces": [
-      "x5A4DE0",
-      "x6EB571",
-      "xFF74A2"
+      "x6EB571"
      ]
     }
    ],
@@ -4704,31 +5078,22 @@
      "owner": "ITZ",
      "provinces": [
       "x0085BB",
-      "x04BD92",
       "x05F8CE",
       "x0741DF",
       "x08AB6D",
-      "x0956E0",
-      "x0A30A5",
       "x0CB4F2",
-      "x0DCADE",
       "x0EC9F3",
       "x101304",
       "x109DFA",
       "x122805",
-      "x179B18",
-      "x1874DD",
       "x1D0E2B",
       "x1E573C",
       "x1EE232",
-      "x206C3D",
       "x214602",
       "x23CA4F",
-      "x24E03B",
       "x272861",
       "x293D62",
       "x29C858",
-      "x2A1727",
       "x2B5263",
       "x2D266A",
       "x2F8A3A",
@@ -4744,20 +5109,13 @@
       "x43B0D1",
       "x443BC7",
       "x45C5D2",
-      "x469F97",
-      "x4923E4",
-      "x4A39D0",
       "x4B38E5",
-      "x4C81F6",
       "x4E96F7",
       "x50ABF8",
       "x51F509",
-      "x540A0A",
       "x57681C",
-      "x5841E1",
       "x597D1D",
       "x5AC62E",
-      "x5CDB2F",
       "x603941",
       "x614F2D",
       "x624E42",
@@ -4769,7 +5127,6 @@
       "x6E7D79",
       "x6F086F",
       "x72F64A",
-      "x79639F",
       "x7A3D64",
       "x7CC1B1",
       "x7D9B76",
@@ -4777,26 +5134,16 @@
       "x801FC3",
       "x8234C4",
       "x830E89",
-      "x8592D6",
       "x85E1A5",
-      "x86A8C2",
-      "x87A7D7",
-      "x88F0E8",
-      "x893FB7",
       "x8B05E9",
       "x8B90DF",
       "x8BDFAE",
       "x8D1AEA",
-      "x9078FC",
-      "x9152C1",
       "x93D70E",
-      "x95EC0F",
       "x994A21",
-      "x9A23E6",
       "x9CA833",
       "x9D3329",
       "x9EBD34",
-      "x9F96F9",
       "xA21B46",
       "xA2F50B",
       "xA43047",
@@ -4808,24 +5155,17 @@
       "xAC7676",
       "xAD016C",
       "xAE4A7D",
-      "xB13943",
       "xB3BD90",
       "xB5D291",
-      "xB6AC56",
-      "xB76A71",
       "xB7A698",
       "xB930A3",
       "xBB45A4",
       "xBC8EB5",
-      "xBF7D7B",
       "xC201C8",
       "xC28CBE",
-      "xC317B4",
       "xC416C9",
       "xC4F08E",
       "xC55FDA",
-      "xC774DB",
-      "xC7FFD1",
       "xCAD2ED",
       "xCCE7EE",
       "xD04600",
@@ -4835,35 +5175,26 @@
       "xD692D8",
       "xD91725",
       "xDB2C26",
-      "xDC05EB",
       "xDE8A38",
-      "xDF63FD",
       "xE09F39",
       "xE1E84A",
       "xE27340",
       "xE4D710",
       "xE75B5D",
-      "xE87149",
       "xE9705E",
       "xEAB96F",
-      "xEDA835",
       "xEEE371",
       "xF02C82",
-      "xF24183",
-      "xF59F95",
       "xF7B496",
       "xF8FDA7",
       "xFAE456",
-      "xFB12A8",
-      "xFBEC6D",
-      "xFE70BA"
+      "xFBEC6D"
      ]
     },
     {
      "owner": "XLA",
      "provinces": [
-      "xD111F0",
-      "xEC5F24"
+      "xD111F0"
      ]
     }
    ],

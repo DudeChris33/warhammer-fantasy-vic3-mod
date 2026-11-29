@@ -22,7 +22,7 @@
         255
       ],
       "land_px": 1417815,
-      "land_share": 0.12688
+      "land_share": 0.1268
     },
     {
       "id": 1,
@@ -34,7 +34,7 @@
         255
       ],
       "land_px": 269251,
-      "land_share": 0.02409
+      "land_share": 0.02408
     },
     {
       "id": 2,
@@ -46,7 +46,7 @@
         250
       ],
       "land_px": 589409,
-      "land_share": 0.05275
+      "land_share": 0.05271
     },
     {
       "id": 3,
@@ -58,7 +58,7 @@
         0
       ],
       "land_px": 751640,
-      "land_share": 0.06726
+      "land_share": 0.06722
     },
     {
       "id": 4,
@@ -69,8 +69,8 @@
         150,
         150
       ],
-      "land_px": 479290,
-      "land_share": 0.04289
+      "land_px": 485853,
+      "land_share": 0.04345
     },
     {
       "id": 5,
@@ -81,8 +81,8 @@
         165,
         0
       ],
-      "land_px": 260195,
-      "land_share": 0.02328
+      "land_px": 261709,
+      "land_share": 0.02341
     },
     {
       "id": 6,
@@ -93,8 +93,8 @@
         220,
         100
       ],
-      "land_px": 1715772,
-      "land_share": 0.15354
+      "land_px": 1715771,
+      "land_share": 0.15344
     },
     {
       "id": 7,
@@ -106,7 +106,7 @@
         0
       ],
       "land_px": 108578,
-      "land_share": 0.00972
+      "land_share": 0.00971
     },
     {
       "id": 8,
@@ -117,7 +117,7 @@
         255,
         80
       ],
-      "land_px": 803368,
+      "land_px": 803901,
       "land_share": 0.07189
     },
     {
@@ -129,8 +129,8 @@
         255,
         80
       ],
-      "land_px": 469067,
-      "land_share": 0.04198
+      "land_px": 469606,
+      "land_share": 0.042
     },
     {
       "id": 10,
@@ -141,8 +141,8 @@
         255,
         255
       ],
-      "land_px": 1033003,
-      "land_share": 0.09244
+      "land_px": 1033111,
+      "land_share": 0.09239
     },
     {
       "id": 11,
@@ -153,8 +153,8 @@
         125,
         125
       ],
-      "land_px": 1336847,
-      "land_share": 0.11963
+      "land_px": 1334624,
+      "land_share": 0.11936
     },
     {
       "id": 12,
@@ -166,7 +166,7 @@
         178
       ],
       "land_px": 1896003,
-      "land_share": 0.16967
+      "land_share": 0.16956
     },
     {
       "id": 13,
@@ -178,18 +178,18 @@
         102
       ],
       "land_px": 44423,
-      "land_share": 0.00398
+      "land_share": 0.00397
     }
   ],
   "inputs": {
-    "land_sea_mask.png": "9beec87ac3f5585aefcc39bcf74a879fb792c8bdc8277769154e768e81664b62",
-    "heightmap.png": "23aa7c9f09d6d17ab6a2bfe8f70dbad0ad50ea4c91967bcb7a6cd16100116852",
+    "land_sea_mask.png": "402ecc01d562b6dd18c5ec842146be9dafda8f2c1d298dd55f9c2f187944bc53",
+    "heightmap.png": "8f8c5845fa4abcec8eb8dae1a4595088f236d86260cfacebaa17a9fce52f7bfc",
     "winds_and_currents.png": "a19d25fd52da4ccde9a6126d4d81f1d2d70e22fa02d7a20b16b2c7589f2ea9bf",
     "climate_settings.json": "ac4e66705207cfe625cf14aee18085bd624e94aaa8b03f1c3191b81aa8d18796",
     "climate_assignment.json": "5ec277ab2ceccc8048a79e83dc1aa2dea0b1e03adcf2cbf00cdbd62f09f5b327",
     "ulthuan_climate.json": "4b58e9da964379a205e90615d20ce93d0869755d200448f11d1157fd55186a89",
-    "assignment_sha256": "97f86b11307fdd74de584f1121456167a731a0644194a134d96d5e2e5ebce318",
-    "tww3_grid_sha256": "7de1767c461d651506be30e9ec09f303dfd1bacbe2967136ee7292d6d31b101a"
+    "assignment_sha256": "948eaae7e41d18f5060923fca062ba8c8d844e9d9d577f80fd93bdcc3e8515a7",
+    "tww3_grid_sha256": "f9342827c21f736d56cbf30ce35ad54caa187513db78808002c130f5e4fe363e"
   },
   "tww3": {
     "source": "tww3: sources/originals/tww3_climate.jpg (the Total War: Warhammer III campaign climate map, a ground map, not Koppen), as composed by generate_terrain_masks.compose_biome with the model blanked (the Old World mod settlement classes and climate_overrides.json included). The class-to-zone bands are the #11869 Approach's starting values, a ruling Chris sees applied at Stop 1.",
@@ -321,18 +321,18 @@
     "majority_sigma_px": 3.0,
     "min_component_px": 1200,
     "applies_to": "the lower tiers (majority); every land pixel no states or ulthuan row selects (specks)",
-    "small_before": 312,
+    "small_before": 317,
     "small_after": 0,
-    "merged_px": 33548,
+    "merged_px": 33990,
     "passes": 2
   },
   "kinds": {
-    "canon": 0.1913,
-    "canon+parallel": 0.59609,
+    "canon": 0.19118,
+    "canon+parallel": 0.59608,
     "parallel": 0.09258,
-    "tww3_placed": 0.06808,
-    "tww3_frame": 0.03547,
-    "physics": 0.01648
+    "tww3_placed": 0.06817,
+    "tww3_frame": 0.03553,
+    "physics": 0.01647
   },
   "rows": [
     {
@@ -367,8 +367,8 @@
       "rank": "canon",
       "selector": "polygon",
       "zone": "BWk",
-      "selected_px": 158108,
-      "won_px": 155203,
+      "selected_px": 162158,
+      "won_px": 159237,
       "lost_to": "ph_cathay_north"
     },
     {
@@ -376,8 +376,8 @@
       "rank": "parallel",
       "selector": "polygon",
       "zone": "Df",
-      "selected_px": 427685,
-      "won_px": 440672,
+      "selected_px": 427782,
+      "won_px": 440779,
       "lost_to": null
     },
     {
@@ -385,8 +385,8 @@
       "rank": "parallel",
       "selector": "polygon",
       "zone": "Cfa",
-      "selected_px": 178369,
-      "won_px": 115563,
+      "selected_px": 178753,
+      "won_px": 116096,
       "lost_to": "ph_cathay_south"
     },
     {
@@ -1546,8 +1546,8 @@
       "rank": "canon",
       "selector": "states",
       "zone": "Df",
-      "selected_px": 132944,
-      "won_px": 132975,
+      "selected_px": 132945,
+      "won_px": 132976,
       "lost_to": null
     },
     {
@@ -1585,14 +1585,14 @@
     {
       "name": "",
       "centroid": [
-        5918,
-        1074
+        5838,
+        1588
       ],
       "kind": "placeholder",
-      "land_px": 1528700,
+      "land_px": 663515,
       "physics_px": 20555,
-      "tww3_px": 515993,
-      "physics_share": 0.0134
+      "tww3_px": 314802,
+      "physics_share": 0.031
     },
     {
       "name": "",
@@ -1913,13 +1913,24 @@
         875
       ],
       "kind": "placeholder",
-      "land_px": 425044,
+      "land_px": 425043,
       "physics_px": 1,
-      "tww3_px": 25994,
+      "tww3_px": 25993,
       "physics_share": 0.0
     }
   ],
   "uncovered_drawn_regions": [
+    {
+      "name": "",
+      "centroid": [
+        5880,
+        429
+      ],
+      "land_px": 579773,
+      "no_row_px": 71511,
+      "tww3_px": 71511,
+      "physics_px": 0
+    },
     {
       "name": "",
       "centroid": [
@@ -1966,6 +1977,17 @@
     },
     {
       "name": "",
+      "centroid": [
+        6199,
+        830
+      ],
+      "land_px": 21161,
+      "no_row_px": 20667,
+      "tww3_px": 20667,
+      "physics_px": 0
+    },
+    {
+      "name": "",
       "anchor": [
         1117,
         1334
@@ -1974,6 +1996,17 @@
       "no_row_px": 18510,
       "tww3_px": 467,
       "physics_px": 18043
+    },
+    {
+      "name": "",
+      "centroid": [
+        5915,
+        917
+      ],
+      "land_px": 17049,
+      "no_row_px": 16206,
+      "tww3_px": 16206,
+      "physics_px": 0
     },
     {
       "name": "",
@@ -2020,6 +2053,17 @@
       "physics_px": 12618
     },
     {
+      "name": "",
+      "centroid": [
+        6062,
+        1263
+      ],
+      "land_px": 14311,
+      "no_row_px": 12206,
+      "tww3_px": 12206,
+      "physics_px": 0
+    },
+    {
       "name": "Blood Hall",
       "anchor": [
         1653,
@@ -2050,6 +2094,17 @@
       "land_px": 10097,
       "no_row_px": 10003,
       "tww3_px": 10003,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        6058,
+        828
+      ],
+      "land_px": 8652,
+      "no_row_px": 8652,
+      "tww3_px": 8652,
       "physics_px": 0
     },
     {
@@ -2097,6 +2152,17 @@
       "physics_px": 0
     },
     {
+      "name": "",
+      "centroid": [
+        5926,
+        1027
+      ],
+      "land_px": 12151,
+      "no_row_px": 7539,
+      "tww3_px": 7539,
+      "physics_px": 0
+    },
+    {
       "name": "Dragon Isles",
       "anchor": [
         1653,
@@ -2105,6 +2171,17 @@
       "land_px": 7260,
       "no_row_px": 7260,
       "tww3_px": 7260,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        5933,
+        1219
+      ],
+      "land_px": 7194,
+      "no_row_px": 7194,
+      "tww3_px": 7194,
       "physics_px": 0
     },
     {
@@ -2141,6 +2218,28 @@
       "physics_px": 6381
     },
     {
+      "name": "",
+      "centroid": [
+        6015,
+        888
+      ],
+      "land_px": 9976,
+      "no_row_px": 6358,
+      "tww3_px": 6358,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        6103,
+        1349
+      ],
+      "land_px": 6060,
+      "no_row_px": 6060,
+      "tww3_px": 6060,
+      "physics_px": 0
+    },
+    {
       "name": "East Mad Dog Pass",
       "anchor": [
         4575,
@@ -2152,6 +2251,50 @@
       "physics_px": 0
     },
     {
+      "name": "",
+      "centroid": [
+        6269,
+        1455
+      ],
+      "land_px": 5980,
+      "no_row_px": 5980,
+      "tww3_px": 5980,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        6199,
+        1412
+      ],
+      "land_px": 5296,
+      "no_row_px": 5296,
+      "tww3_px": 5296,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        6337,
+        1503
+      ],
+      "land_px": 9069,
+      "no_row_px": 4901,
+      "tww3_px": 4901,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        6053,
+        777
+      ],
+      "land_px": 4899,
+      "no_row_px": 4899,
+      "tww3_px": 4899,
+      "physics_px": 0
+    },
+    {
       "name": "Dread Rock Skerries",
       "anchor": [
         5212,
@@ -2160,6 +2303,28 @@
       "land_px": 4770,
       "no_row_px": 4770,
       "tww3_px": 4770,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        6248,
+        1360
+      ],
+      "land_px": 5953,
+      "no_row_px": 4702,
+      "tww3_px": 4702,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        6429,
+        1597
+      ],
+      "land_px": 8358,
+      "no_row_px": 4591,
+      "tww3_px": 4591,
       "physics_px": 0
     },
     {
@@ -2196,6 +2361,17 @@
       "physics_px": 0
     },
     {
+      "name": "",
+      "centroid": [
+        6310,
+        1304
+      ],
+      "land_px": 11772,
+      "no_row_px": 4117,
+      "tww3_px": 4117,
+      "physics_px": 0
+    },
+    {
       "name": "Forgotten Isles",
       "anchor": [
         2239,
@@ -2205,6 +2381,17 @@
       "no_row_px": 4060,
       "tww3_px": 1468,
       "physics_px": 2592
+    },
+    {
+      "name": "",
+      "centroid": [
+        6167,
+        1331
+      ],
+      "land_px": 5490,
+      "no_row_px": 3962,
+      "tww3_px": 3962,
+      "physics_px": 0
     },
     {
       "name": "Mud Isles",
@@ -2218,6 +2405,17 @@
       "physics_px": 1310
     },
     {
+      "name": "",
+      "centroid": [
+        5963,
+        1174
+      ],
+      "land_px": 4923,
+      "no_row_px": 3846,
+      "tww3_px": 3846,
+      "physics_px": 0
+    },
+    {
       "name": "Tower of the Bloodytooth",
       "anchor": [
         4882,
@@ -2226,6 +2424,17 @@
       "land_px": 3720,
       "no_row_px": 3717,
       "tww3_px": 3717,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        6331,
+        1392
+      ],
+      "land_px": 7516,
+      "no_row_px": 3503,
+      "tww3_px": 3503,
       "physics_px": 0
     },
     {
@@ -2262,6 +2471,28 @@
       "physics_px": 3049
     },
     {
+      "name": "",
+      "centroid": [
+        6167,
+        941
+      ],
+      "land_px": 19983,
+      "no_row_px": 2974,
+      "tww3_px": 2974,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        6267,
+        766
+      ],
+      "land_px": 4781,
+      "no_row_px": 2566,
+      "tww3_px": 2566,
+      "physics_px": 0
+    },
+    {
       "name": "Tor Elasor",
       "anchor": [
         5088,
@@ -2271,6 +2502,28 @@
       "no_row_px": 2488,
       "tww3_px": 0,
       "physics_px": 2488
+    },
+    {
+      "name": "",
+      "centroid": [
+        6363,
+        878
+      ],
+      "land_px": 27299,
+      "no_row_px": 2344,
+      "tww3_px": 2344,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        5952,
+        1112
+      ],
+      "land_px": 5445,
+      "no_row_px": 2258,
+      "tww3_px": 2258,
+      "physics_px": 0
     },
     {
       "name": "Dragons' Breath",
@@ -2304,8 +2557,63 @@
       "no_row_px": 822,
       "tww3_px": 0,
       "physics_px": 822
+    },
+    {
+      "name": "",
+      "centroid": [
+        6033,
+        1160
+      ],
+      "land_px": 6735,
+      "no_row_px": 744,
+      "tww3_px": 744,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        6111,
+        1204
+      ],
+      "land_px": 7063,
+      "no_row_px": 570,
+      "tww3_px": 570,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        6273,
+        1211
+      ],
+      "land_px": 13549,
+      "no_row_px": 560,
+      "tww3_px": 560,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        6406,
+        1485
+      ],
+      "land_px": 9820,
+      "no_row_px": 265,
+      "tww3_px": 265,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        6203,
+        1247
+      ],
+      "land_px": 7041,
+      "no_row_px": 15,
+      "tww3_px": 15,
+      "physics_px": 0
     }
   ],
-  "grid_sha256": "45ec391316abfbcb492ef427a82be70b76b6edf56c40a8d2e610a2108ddcee0b",
-  "layer_sha256": "3151ac6f6c741ca4799f2044db8d98efe2bdb84172aa01355d1f236b90bb61f9"
+  "grid_sha256": "60b1c3b36ce5044ccaca1ed370f901d44cd5cd170e6c138589b69c0f755a3b18",
+  "layer_sha256": "678a2638c9d0184f991133b43a5c5d46605d87eb41dc0cdd6e7285aad991a6cd"
 }
