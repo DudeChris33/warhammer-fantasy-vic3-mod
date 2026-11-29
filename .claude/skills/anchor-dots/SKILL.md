@@ -4,6 +4,8 @@ description: Propose paired anchor dots between any source image and the canvas 
 user-invocable: true
 ---
 
+**Read `.claude/skills/dot-warp/SKILL.md` first**: it is the home of the whole dot-warp method (this tool is its path B), the standing rulings and the lessons of later runs, such as never reading a pixel off a crop by eye.
+
 `/anchor-dots <source image> [canvas image]` places paired anchor dots between a source map and the canvas (default `sources/originals/terraqueous_globe_reprojected.png`). The output is a review set for Chris: the dot list, two dot sheets, renders and a fit report. It never registers anything. Distilled from the 2026-10-19 run on `warhammer-world-map-8k-cropped.png` (three passes; Chris set the dot standard below). Background: `mapgen/SOURCES.md` (paired-anchor-dot sheets, the `ulthuan/` section) and `.claude/rules/testing.md`.
 
 ## What a dot is (Chris, 2026-10-19)
@@ -49,6 +51,12 @@ Name these in the report.
 | `set name sx sy cx cy [conf] [kind] [--note]` | Add or move a pick (`-` keeps a value). Kind `coast` snaps to the nearest coast pixel (source 4 px, canvas 10 px); `point` stays exact (river, lake end, islet, bend). |
 | `del name ...` | Remove picks. |
 | `all` | `build` (dots.json, unique flat colours, overlap check), `fit`, `render`, `sheets`. |
+| `init ... --dark-water X0 Y0 X1 Y1 [--water-t T]` | Sepia parchment (the TWW3 IE map): water is dark and smooth, not blue. Box-limited; may leak inland, so snap only on open coast. |
+| `extreme s\|c water\|land\|coast x0 y0 x1 y1 DIR` | The exact extreme pixel of a landmark in a box (bay head = water `N`, cape = land `S`, ...). Use it instead of reading a crop by eye; it warns when the answer is on the box edge. |
+| `ascii s\|c x0 y0 x1 y1 [--step]` | The source water mask or canvas coast as text, to check a mask or an extreme. |
+| `wcrop X0 Y0 X1 Y1 [--scale]` / `wside ...` | The source warped into a canvas box with our coast and rivers on top / beside the canvas. A stretched sliver means a mispaired dot. |
+| `zoom [name ...] [--r R]` | One montage of tight pairs around each dot. Every pick passes it before a report. |
+| `overlay PATH --scale SX SY [--offset] --rgb R G B [--draw]` | Draws an image aligned to the source (a debug export's rivers) on every source panel. |
 
 Chris can hand-edit `picks.json` and re-run `all`.
 
