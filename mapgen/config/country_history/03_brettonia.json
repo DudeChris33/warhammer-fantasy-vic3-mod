@@ -25,7 +25,8 @@
       "lawgroup_welfare": "law_no_social_security",
       "lawgroup_migration": "law_migration_controls",
       "lawgroup_slavery": "law_slavery_banned",
-      "lawgroup_labour_associations": "law_guild_system"
+      "lawgroup_labour_associations": "law_guild_system",
+      "lawgroup_bretonnian_estates": "law_peasants_duty_enforced"
     },
     "ruling_igs": [
       "ig_landowners",
@@ -41,7 +42,7 @@
       "ig_devout": "Cult of the Lady (Damsels and Grail Pilgrims)"
     },
     "source": "canon: WFB 8e Bretonnia army book (knightly caste over peasant serfs, Lady of the Lake, dukes and barons)",
-    "why": "Hereditary knightly warrior caste over bound peasants, hereditary feudal offices, the Lady as state cult, land tax, guilds only in the port cities, and knights' disdain for gunpowder Taxed goods are liquor, not wine: the check in validate_taxed_goods.py finds no vineyard in the tag's own market, while subsistence home workshops make liquor everywhere (#6638 phase A)."
+    "why": "Hereditary knightly warrior caste over bound peasants, hereditary feudal offices, the Lady as state cult, land tax, guilds only in the port cities, and knights' disdain for gunpowder Taxed goods are liquor, not wine: the check in validate_taxed_goods.py finds no vineyard in the tag's own market, while subsistence home workshops make liquor everywhere (#6638 phase A). The Peasant's Duty (TW name) is enforced in every dukedom: the peasant-born may not rise into the nobility or the knighthood, and the peasantry is unlettered by law (#12183; the 14 tags whose definition names bretonnian_estates take it from this baseline row, decision 3 of #12183, open with Chris)."
   },
   "tags": {
     "ANM": {

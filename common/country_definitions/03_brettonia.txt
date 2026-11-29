@@ -19,6 +19,14 @@
 # regeneration, grep "capital =" in common/country_definitions/ against map_data/state_regions/.
 # Country display names/adjectives live in localization/english/countries_brettonia_l_english.yml.
 # The BRE formation rule lives in common/country_formation/03_brettonia_formables.txt.
+# [#12183] social_hierarchy = bretonnian_estates (the estates of Bretonnia; its law group is
+# lawgroup_bretonnian_estates, start law law_peasants_duty_enforced) sits after tier, as in 19_lustria.txt, on BRE,
+# the thirteen dukedoms and MOU; MOR, SKZ and the wood-elf realms do not take it. A releasable Bretonnian tag takes
+# it too, or it loses the law group on release. Two lines are decisions of #12183, open with Chris, built on their
+# first option: MOU keeps the estates (decision 3; inert until its commoners carry heritage_bretonnian_human, #12191;
+# to drop it, delete MOU's line here and give the 13 other tags their own laws row in
+# mapgen/config/country_history/03_brettonia.json instead of the baseline row), and a formed BRE keeps them
+# (decision 4; to drop it, delete BRE's line).
 
 ################ BRE — Bretonnia; the formable kingdom of the united dukedoms ################
 # Formable only: bretonnian ONLY. The mousillon culture is excluded — the cursed dukedom is
@@ -28,6 +36,7 @@ BRE = {
 	color = { 46 80 148 }
 	country_type = recognized
 	tier = kingdom
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_COURONNE # Couronne, held by COU at start
 }
@@ -41,6 +50,7 @@ COU = {
 	color = { 66 104 168 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_COURONNE
 }
@@ -51,6 +61,7 @@ LYO = {
 	color = { 96 140 196 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	# C1: the Lyonesse city hub is in STATE_LYONESSE.
 	capital = STATE_LYONESSE
@@ -62,6 +73,7 @@ ART = {
 	color = { 157 143 68 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_ARTOIS
 }
@@ -74,6 +86,7 @@ GIS = {
 	color = { 122 92 150 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_GISOREUX
 }
@@ -84,6 +97,7 @@ MNF = {
 	color = { 88 112 128 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	# C1: the Montfort city hub is in STATE_MONTFORT.
 	capital = STATE_MONTFORT
@@ -95,6 +109,7 @@ BAS = {
 	color = { 196 168 72 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_BASTONNE
 }
@@ -105,6 +120,7 @@ AQU = {
 	color = { 42 122 138 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_AQUITAINE
 }
@@ -115,6 +131,7 @@ QUE = {
 	color = { 76 132 90 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_QUENELLES
 }
@@ -125,6 +142,7 @@ CAR = {
 	color = { 176 96 52 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_WEST_CARCASSONNE # Carcassonne
 }
@@ -135,6 +153,7 @@ BRI = {
 	color = { 148 62 74 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_BRIONNE
 }
@@ -145,6 +164,7 @@ BOR = {
 	color = { 122 48 96 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_BORDELEAUX
 }
@@ -155,6 +175,7 @@ LAN = {
 	color = { 60 148 164 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_L_ANGUILLE
 }
@@ -165,6 +186,7 @@ PAR = {
 	color = { 158 158 178 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_PARRAVON
 }
@@ -178,6 +200,7 @@ MOU = {
 	color = { 46 58 46 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { mousillon }
 	# The city of Mousillon is the city hub of STATE_CASTLE_MOUSILLON; there is no plain
 	# STATE_MOUSILLON. LORE FLAG.
