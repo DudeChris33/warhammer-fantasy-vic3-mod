@@ -55,3 +55,17 @@
  # Fleet
  # canon: Magnus renamed the Reikland navy the Imperial First Fleet; in 2502 the only Imperial fleet, at the Reiksport in Altdorf, mostly wargalleys, river-bound by Marienburg's tolls (C4; wiki 'Imperial Navy', WFRP2 Shades of Empire)
  wh_formation_rei_first_fleet:0 "The First Fleet"
+
+ # Marienburg (#12141): canon, via the wiki and written for 2512 (WFRP1 Marienburg: Sold Down the River pp.28, 35-42; research A9, C4, D3)
+ # canon: the private militias of the Ten, permanent since 2378
+ wh_formation_mar_house_militias:0 "Militias of the Ten"
+ # canon: the Watch is the core of the militia and each ward owes crossbowmen
+ wh_formation_mar_black_caps:0 "Black Caps and Ward Crossbowmen"
+ # canon: the Directorate hires Tilean mercenaries (research D3; MSDtR)
+ wh_formation_mar_free_companies:0 "Tilean Free Companies"
+ # INVENTED: canon names no force outside the city; the Wasteland's levy in the Wasteland state
+ wh_formation_mar_wasteland_militia:0 "Wasteland Militia"
+ # canon: the Imperial Second Fleet passed to the house fleets in 2378 (research A9, C4)
+ wh_formation_mar_house_fleets:0 "House Fleets of the Ten"
+ # canon: van de Kuypers keeps twelve or more war carracks and 500 marines (MSDtR pp.35-42); the flotilla's 30 ships are INVENTED scale
+ wh_formation_mar_kuypers_flotilla:0 "Van de Kuypers Flotilla"
