@@ -4,10 +4,10 @@
   "Faction weights, unit mixes and the navy list are drafted lore calls (#12074); Chris reviews them as the report table (--report-md) and can change any of them here without touching code."
  ],
  "totals": {
-  "target_battalions": 3272,
+  "target_battalions": 1636,
   "target_ships": 658,
   "source": "vanilla 1.15 common/history/military_formations/0*.txt, measured 2026-11-25 (#12074): 3,272 battalions over 207 armies, 658 ships over 53 fleets",
-  "why": "Starting military unit and fleet counts target vanilla's world totals (.claude/rules/testing.md, 'Global starting totals'). Population parity is density since 2026-11-22; these two are still world totals, so the mod puts about 3.7x vanilla's share of people under arms. Density parity would be about 885 battalions: change these two numbers to switch."
+  "why": "Battalions are half of vanilla's world total of 3,272 (Chris, 2026-11-29, after the first in-game look: at vanilla's total the mod put about 3.7x vanilla's share of people under arms, Marienburg fielded 86 battalions and unified Kislev 235, which made Kislev the first Great Power and cost more than its revenue; his ruling was half for every country). That is still about 1.85x vanilla's share; density parity would be about 885. Ships still target vanilla's world total of 658 (.claude/rules/testing.md, 'Global starting totals'). Change these two numbers to retune."
  },
  "limits": {
   "min_battalions": 1,
