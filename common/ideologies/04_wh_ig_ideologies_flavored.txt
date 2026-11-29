@@ -1,0 +1,95 @@
+﻿# [#12102] Warhammer-native flavoured interest-group ideologies (epic #9459).
+# Each block copies the law stances of its vanilla ancestor, cited by file:line in vanilla
+# common/ideologies/, minus law_state_atheism (law removed, #3410). Ids name the role,
+# ideology_<flavour>_<generic replaced>, so a rename is a loc change only; display text is in
+# localization/english/wh_ideologies_flavored_l_english.yml. They are attached in the interest
+# groups' on_enable (common/interest_groups/00_*.txt).
+
+# [#12102] Devout of a Sigmarite state. Stances: vanilla ideology_papal_moralist (00_ig_ideologies_flavored.txt:174).
+ideology_sigmarite_moralist = {
+	icon = "gfx/interface/icons/ideology_icons/moralist.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = approve
+		law_theocracy = strongly_approve
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = approve
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_church_and_state = {
+		law_state_religion = strongly_approve
+		law_freedom_of_conscience = neutral
+		law_total_separation = strongly_disapprove
+		# [#3410] dropped law_state_atheism = strongly_disapprove (law removed)
+	}
+}
+
+# [#12102] Devout of an Ulrican state. Stances: vanilla ideology_papal_moralist (00_ig_ideologies_flavored.txt:174).
+ideology_ulrican_moralist = {
+	icon = "gfx/interface/icons/ideology_icons/traditionalist.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = approve
+		law_theocracy = strongly_approve
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = approve
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_church_and_state = {
+		law_state_religion = strongly_approve
+		law_freedom_of_conscience = neutral
+		law_total_separation = strongly_disapprove
+		# [#3410] dropped law_state_atheism = strongly_disapprove (law removed)
+	}
+}
+
+# [#12102] Devout of a state of the Lady. Stances: vanilla ideology_papal_moralist (00_ig_ideologies_flavored.txt:174).
+ideology_grail_moralist = {
+	icon = "gfx/interface/icons/ideology_icons/legitimist.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = approve
+		law_theocracy = strongly_approve
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = approve
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_church_and_state = {
+		law_state_religion = strongly_approve
+		law_freedom_of_conscience = neutral
+		law_total_separation = strongly_disapprove
+		# [#3410] dropped law_state_atheism = strongly_disapprove (law removed)
+	}
+}
+
+# [#12102] Devout of a state of the Ancestors. Vanilla has no ancestor-cult ideology, so the stances are
+# the mod's ideology_moralist (common/ideologies/00_ig_ideologies.txt:395), the ideology this one replaces.
+ideology_ancestor_moralist = {
+	icon = "gfx/interface/icons/ideology_icons/traditionalist.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = strongly_approve
+		law_theocracy = approve
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = neutral
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_church_and_state = {
+		law_state_religion = strongly_approve
+		law_freedom_of_conscience = neutral
+		law_total_separation = strongly_disapprove
+		# [#3410] dropped law_state_atheism = strongly_disapprove (law removed)
+	}
+}

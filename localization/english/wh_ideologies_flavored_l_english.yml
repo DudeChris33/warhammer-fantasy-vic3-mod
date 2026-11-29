@@ -1,0 +1,20 @@
+﻿l_english:
+ # Warhammer-native flavoured interest-group ideologies (epic #9459; names approved by Chris, 2026-11-29).
+ # Defined in common/ideologies/04_wh_ig_ideologies_flavored.txt. Ids name the role, so a rename is a loc change only.
+ # Each pair carries a source comment: "# Source: ..." for a canon name, "# invented; <element>: ..." for a name built on a canon element.
+
+ # [#12102] Source: Lexicanum "Cult of Sigmar"
+ ideology_sigmarite_moralist:0 "Sigmarite"
+ ideology_sigmarite_moralist_desc:0 "#lore This group holds that the realm stands by Sigmar's grace, and that his temple, whose high priests help choose the Emperor, must guide its laws.#!"
+
+ # [#12102] Source: Lexicanum "Cult of Ulric"
+ ideology_ulrican_moralist:0 "Ulrican"
+ ideology_ulrican_moralist_desc:0 "#lore This group keeps faith with Ulric, god of winter, war and wolves, and guards the old northern ways and the Ar-Ulric's temple against the rival cult of Sigmar.#!"
+
+ # [#12102] invented; the Grail: wiki "Cult of the Lady" (Knights of the Grail pp.36-40)
+ ideology_grail_moralist:0 "Grail Faithful"
+ ideology_grail_moralist_desc:0 "#lore This group holds that the will of the Lady of the Lake, spoken by the Fay Enchantress and her Grail Damsels, is the highest law of the land, and that knight and peasant must keep the places she gave them.#!"
+
+ # [#12102] invented; Grudgebearer, High King Thorgrim's epithet: Lexicanum "Great Book of Grudges"
+ ideology_ancestor_moralist:0 "Grudgebearer"
+ ideology_ancestor_moralist_desc:0 "#lore This group holds that the ancestors judge the living, that no oath may be broken, and that every wrong done to the folk must be written down and avenged.#!"

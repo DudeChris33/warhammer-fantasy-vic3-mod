@@ -2,7 +2,7 @@
  # Ideology renames (#9197). Ids stay (has_ideology = ideology:ideology_fascist is used across common/); only display text changes.
  # Overrides of vanilla keys in laws_l_english.yml, content_204_l_english.yml, parties_l_english.yml, political_movements_l_english.yml and content_104_l_english.yml.
  # The *_movement names and the state_pop_support_movement_fascist_* modifier names inherit through $...$ and need no key here.
- # Kept as-is by Chris's verdict (2026-10-29): Communist, Anarchist, Social Democrat, Vanguardist, Luddite, Utilitarian; fasces icons stay.
+ # Kept as-is by Chris's verdict (2026-10-29): Communist, Anarchist, State Socialist (ideology_state_socialist, the 1.15 id), Vanguardist, Luddite, Utilitarian; fasces icons stay.
  ideology_fascist:0 "Ironist"
  ideology_fascist_desc:0 "#lore This leader holds that order is iron and obedience a virtue, and that the realm must be hammered into a single will.#!"
  ideology_fascist_movement_desc:0 "#lore This movement seeks a realm hammered into a single will, ruled by iron order and unquestioning obedience.#!"
