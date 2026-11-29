@@ -35,7 +35,7 @@ Filed by epic #3414 (child #3415).
 - [x] 18 Naggaroth (7)
 - [x] 19 Lustria (30)
 
-**Total: 268 tags** (16 formables, 232 starts, 20 reserved; recounted from the roster rows in #12082, UNO included) — all 20 regions resolved (17 with tags; Ind, Khuresh,
+**Total: 268 tags** (15 formables, 232 starts, 21 reserved; recounted from the roster rows in #12082, UNO included) — all 20 regions resolved (17 with tags; Ind, Khuresh,
 Nippon deferred with 0), plus the `98_unclaimed` placeholder owner `UNO` (#6391). Content is **honest, well-attested Warhammer
 Fantasy Battle canon** — Total War video-game inventions excluded unless explicitly folded into
 Warhammer: The Old World (2023+) and confirmed by Chris.
@@ -467,7 +467,7 @@ oblast depth is wanted. United Kislev (KIS) carries both founding cultures. (App
 | DOL | `01_kislev` | Dolgan | reserved | `ungol` | — | retired (#12082), never reuse |
 | ROP | `01_kislev` | Roppsmenn | reserved | `ungol` | — | retired (#12082), never reuse |
 
-### 02 EMPIRE (per province culture, wood_elf) — 24 tags; EMP + VEM formable
+### 02 EMPIRE (per province culture, wood_elf) — 24 tags; EMP formable; VEM retired
 
 10 Electoral provinces + Solland + The Moot + Sylvania + Marienburg (the seceded Wasteland). Sylvania
 split into a human tag (`SYL`) and a Vampire tag (`VSY`, von Carstein) per Chris. Marienburg (`MAR`)
@@ -480,11 +480,9 @@ reiklander, middenlander, nordlander, hochlander, ostlander, ostermarker, talabe
 averlander, wissenlander, sollander, sylvanian (human). **Excludes** halfling (the Moot),
 sylvanian_vampire, and marienburger (Marienburg seceded — reintegration is a future journal event).
 
-**`VEM` The Von Carstein Empire** (name is a placeholder — TODO, revisit for a better in-world
-name) — a second, later-added formable (manual audit, 2026-09-03): VSY conquers the whole Empire
-and seats itself on Altdorf instead of the human Electorates unifying. Purely `sylvanian_vampire`
-in culture (a conquest tag, not a cultural unification like EMP), `empire` tier, `unrecognized`
-type like its parent VSY. Reikland, Middenland and Wissenland are `grand_principality`; the other
+**`VEM` The Von Carstein Empire** is retired (#12132, Chris 2026-11-28): the second formable, where VSY
+conquered the whole Empire, is gone with its definition, formation rule, arms, flag and loc. The code is frozen
+and never reused. Reikland, Middenland and Wissenland are `grand_principality`; the other
 seven Electors, Marienburg and Solland are `principality` (Chris, 2026-09-04); Sylvania (human) stays
 `grand_principality`; Sylvania (Vampire) is `kingdom` (Chris, 2026-09-04); the Moot is `principality`
 and `unrecognized` (not a recognized Electorate).
@@ -519,7 +517,7 @@ Phase B added two wood-elf realms filed here by the geography of their states: `
 | MOO | `02_empire` | The Moot | start | `halfling` | Eicheschatten | halfling homeland |
 | SYL | `02_empire` | Sylvania (human) | start | `sylvanian` | Drakenhof | the living population of Sylvania |
 | VSY | `02_empire` | House von Carstein | start | `sylvanian_vampire` | Drakenhof | von Carstein undead start |
-| VEM | `02_empire` | The Von Carstein Empire | formable | `sylvanian_vampire` | Altdorf | VSY conquers the whole Empire; name TODO |
+| VEM | `02_empire` | The Von Carstein Empire | reserved | `sylvanian_vampire` | — | retired (#12132), never reuse |
 | MAR | `02_empire` | Marienburg (the Wasteland) | start | `marienburger` | Marienburg | seceded province Westerland; mercantile city-state |
 | BRK | `02_empire` | Brass Keep | start | `norscan` | Brass Keep | Nurgle-held fortress, Middle Mountains; captured 2302 IC, never retaken; contained by the Empire's "the Picket"; `norscan` is a disclosed stand-in culture (#6373) |
 | CRB | `02_empire` | Carroburg | start | `middenlander` | Carroburg | `recognized`/`city_state`; Middenland free city on the Reik (#6373) |
