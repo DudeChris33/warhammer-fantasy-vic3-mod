@@ -54,6 +54,10 @@
  # Source: the Elder of the Moot (Sigmar's Heirs, Archives of the Empire I); one word for both genders
  RULER_TITLE_ELDER:0 "Elder"
 
- # Source: the Staadtholder of Marienburg, chosen yearly from the ten houses (Marienburg: Sold Down the River pp.26-29). Shown only once #12141's
- # gov_wh_marienburg_directorate uses it; no type of this item does
+ # Source: the Staadtholder of Marienburg, chosen yearly from the ten houses (Marienburg: Sold Down the River pp.26-29). Used by
+ # gov_wh_marienburg_directorate (#12141); the yearly term is not modelled, the election interval is a global define
  RULER_TITLE_STAADTHOLDER:0 "Staadtholder"
+ # Source: the Directorate, executive council of the Stadsraad; its Boardroom at the Exchange is the real seat of power; the
+ # Staadtholder is regent "until a true heir to the House of van de Maacht can be found" (MSDtR pp.26-29, written for 2512)
+ gov_wh_marienburg_directorate:0 "Directorate"
+ gov_wh_marienburg_directorate_desc:0 "This is a [concept_government_type] where the power rests with the Directorate of the ten richest merchant houses and the high priests of the city, presided over by a [Concept('concept_ruler','$RULER_TITLE_STAADTHOLDER|q$')] they choose from among themselves, as regent until a true heir to the House of van de Maacht is found.\n\n$TRANSFER_OF_POWER_NAME_DESC$"

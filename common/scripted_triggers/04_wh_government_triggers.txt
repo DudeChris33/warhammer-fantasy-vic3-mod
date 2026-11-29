@@ -85,3 +85,8 @@ wh_country_has_count_style = {
 wh_country_is_the_moot = {
 	c:MOO ?= this
 }
+
+# Marienburg's Directorate: the Staadtholder of the ten houses (#12141). Tag, not culture: the seat holds the type.
+wh_country_is_marienburg = {
+	c:MAR ?= this
+}

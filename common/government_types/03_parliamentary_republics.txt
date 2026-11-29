@@ -1,4 +1,31 @@
-﻿gov_technate_parliamentary = {
+﻿# [#12141] Order (#6642, first match wins): first in the file so it wins for MAR's parliamentary republic with a
+# franchise; gated on one tag, so it shadows no other country. Canon: the Directorate, the Stadsraad's executive council
+# of the high priests of Manann, Verena, Shallya and Haendryk, the Rector of Baron Henryk's College and the heads of the
+# ten richest houses, chaired by a Staadtholder (MSDtR pp.26-29, as the wiki cites it; written for 2512).
+gov_wh_marienburg_directorate = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_STAADTHOLDER"
+	female_ruler = "RULER_TITLE_STAADTHOLDER"
+
+	possible = {
+		has_law_or_variant = law_type:law_parliamentary_republic
+		country_has_voting_franchise = yes
+		NOT = { has_law_or_variant = law_type:law_single_party_state }
+		NOT = { has_law_or_variant = law_type:law_technocracy }
+		wh_country_is_marienburg = yes
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+gov_technate_parliamentary = {
 	transfer_of_power = dictatorial
 
 	male_ruler = "RULER_TITLE_CHIEF_ENGINEER"
