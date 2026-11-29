@@ -1,0 +1,39 @@
+﻿l_english:
+ # Shared by every item of epic #12180 (Bretonnia): append only, one section per item, and never rename a key another item uses.
+
+ # #12181 -------------------------------------------------------------------------------------------------------------
+ # invented: canon calls a duchy a "great fief" held of the King; "Dukedom" is the tag registry's word (Chris's decision 5, on the scope's recommendation; to rename, change concept_wh_dukedom and the two action name keys below).
+ # The icon is vanilla's protectorate icon, reused until the type has art of its own.
+ subject_type_wh_dukedom:0 "@protectorate! $subject_type_wh_dukedom_no_icon$"
+ subject_type_wh_dukedom_no_icon:0 "$concept_wh_dukedom$"
+ concept_wh_dukedom:0 "Dukedom"
+ concept_wh_dukedom_desc:0 "A $concept_wh_dukedom$ ([concept_subject]) is a great fief held of the crown of Bretonnia. Its duke rules it in his own right and may start [Concept('concept_diplomatic_play','$concept_diplomatic_plays|q$')] of his own, but never against a fellow duke, and he must answer the King's summons to every war. A duke who wins his freedom by war is a traitor, and the King may take him back."
+
+ # invented: the pact's action texts, modelled on vanilla's protectorate keys (diplomacy_l_english.yml:1449-1490); the pact cannot be broken by either side, so the break texts show only if a script ends it
+ wh_dukedom:0 "Dukedom"
+ wh_dukedom_action_name:0 "[concept_wh_dukedom]"
+ wh_dukedom_action_propose_name:0 "Make into [concept_wh_dukedom]"
+ wh_dukedom_action_break_name:0 "Release from the Crown"
+ wh_dukedom_action_ask_to_break_name:0 "Renounce the Crown"
+ wh_dukedom_desc:0 "Establishes a [concept_wh_dukedom] [concept_subject_type] relationship between two [Concept('concept_country', '$concept_countries|q$')]."
+ wh_dukedom_pact_desc:0 "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] is a [concept_wh_dukedom] of [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]."
+ wh_dukedom_action_notification_break_name:0 "Dukedom released"
+ wh_dukedom_action_notification_break_desc:0 "[INITIATOR_COUNTRY.GetName] have ended our [concept_wh_dukedom] status. We hold our lands of no one."
+ wh_dukedom_action_notification_third_party_break_name:0 "[TARGET_COUNTRY.GetName] leaves the Crown"
+ wh_dukedom_action_notification_third_party_break_desc:0 "The [concept_wh_dukedom] of [TARGET_COUNTRY.GetName] under [INITIATOR_COUNTRY.GetName] has ended."
+ wh_dukedom_effect_desc_global:0 "Becomes a [concept_wh_dukedom]"
+ wh_dukedom_trigger_desc_global:0 "Is a [concept_wh_dukedom]"
+ wh_dukedom_trigger_false_desc_global:0 "Is #b not#! a [concept_wh_dukedom]"
+
+ # invented: the war goal and play that take back a duke who broke faith (common/war_goal_types/40_wh_restore_dukedom.txt); modelled on vanilla's make_protectorate keys (diplomatic_plays_l_english.yml:373-375, 705-709), as the Empire's restore-Elector keys
+ dp_wh_restore_dukedom:0 "$war_goal_wh_restore_dukedom_type_name$"
+ dp_wh_restore_dukedom_tooltip:0 "#header Start a $dp_wh_restore_dukedom$ [concept_diplomatic_play]#!\n$TOOLTIP_DELIMITER$\n$dp_wh_restore_dukedom_desc$"
+ dp_wh_restore_dukedom_desc:0 "Sets the initiating [concept_war_goal] to force a traitor duke to hold his lands of the crown again as a [concept_wh_dukedom]. Costs no [concept_infamy], and no other [concept_war_goal] can be added."
+ war_goal_wh_restore_dukedom_type_name:0 "Restore Dukedom"
+ war_goal_wh_restore_dukedom_type_desc:0 "Force a duke who broke faith with the crown to become a [concept_wh_dukedom] again."
+ war_goal_wh_restore_dukedom:0 "[WAR_GOAL_DRAFT.GetTarget.GetName] [concept_wh_dukedom]"
+ war_goal_wh_restore_dukedom_desc:0 "[WAR_GOAL_DRAFT.GetHolder.GetName] forces [WAR_GOAL_DRAFT.GetTarget.GetName] to hold its lands of the crown again as a [concept_wh_dukedom]."
+ war_goal_wh_restore_dukedom_sway_desc:0 "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join your side by forcing [WAR_GOAL_DRAFT.GetTarget.GetName] back under the crown as a [concept_wh_dukedom]."
+
+ # invented: why a hostile play between two dukes is refused (wh_not_a_war_between_dukes); canon: Rules of Honour, AB5 p37, as the epic dossier cites it
+ wh_no_war_between_dukes_tt:0 "Not a war between two dukes of Bretonnia: no knight draws his sword on a fellow knight of the realm"

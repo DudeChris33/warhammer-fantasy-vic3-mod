@@ -1,0 +1,4 @@
+﻿# Bretonnia's game concepts. Board item #12181 (epic #12180); loc in localization/english/wh_bretonnia_l_english.yml.
+
+# [#12181] the Dukedom, the display name of subject_type_wh_dukedom; as vanilla's concept_protectorate = {}
+concept_wh_dukedom = {}

@@ -1,0 +1,84 @@
+﻿# Bretonnia's subject type. Vanilla's common/subject_types/00_subject_types.txt still loads (the folder is not in replace_paths).
+# Board item #12181 (epic #12180). Every key below is one a vanilla type uses (vanilla 00_subject_types.txt); each line
+# was checked against vanilla, not copied on trust from the Elector type (01_wh_subject_types.txt, never loaded in game).
+
+# The Dukedom: the twelve great fiefs under the crown holder (COU, King Louen Leoncoeur, at the start).
+# Why not a vanilla type: every vanilla type but the personal union has overlord_must_be_higher_rank = yes, and every rank
+# from minor_power up sets enforce_subject_rank_check (vanilla common/country_ranks/00_country_ranks.txt), so no duke could
+# rank at or above the King (Bordeleaux and Couronne are of a size); protectorate also caps the subject at minor_power and
+# keeps it out of the overlord's wars. This type takes the personal union's missing rank rule (vanilla :374) and the
+# dominion's war flags (join_overlord_wars = yes and can_start_own_diplomatic_plays = yes, vanilla :249-250).
+#
+# What a duke may do (canon, as the epic dossier's section 3a cites it: wiki footnotes, not first-hand reads):
+#   - rule his duchy in his own right, with his own diplomacy, fleet and vassals (royal power inside the duchy; barons and
+#     marquises hold from the King or the duke): can_start_own_diplomatic_plays, can_have_subjects;
+#   - feud with a fellow duke (the WFRP2 2522 hooks: Bordeleaux against L'Anguille, Gisoreux against Bastonne): feuds are
+#     events (#12198), not plays;
+#   - answer the King's feudal summons: there is no standing army, the King calls his vassals to war (join_overlord_wars).
+# What a duke may not do:
+#   - make open war on a fellow duke: no knight draws his sword on a fellow Bretonnian knight outside trial by combat or
+#     tourney (Rules of Honour, AB5 p37). Every hostile play in common/diplomatic_plays/00_diplomatic_plays.txt refuses a
+#     play between two dukes (wh_not_a_war_between_dukes, common/scripted_triggers/07_wh_bretonnia_triggers.txt);
+#   - call an Errantry War: only the King declares one (#12196 gates it on wh_holds_bretonnian_crown);
+#   - leave the realm lawfully: there is no secession in canon. A duke who breaks faith is a traitor, as Maldred of
+#     Mousillon was stripped of title and nobility (2297). He leaves only by the independence war; winning it marks him
+#     wh_ducal_traitor (common/war_goal_types/10_independence.txt on_enforced), and the crown's infamy-free road back is
+#     the war goal wh_restore_dukedom (re_establish_war_goal below). The pact itself cannot be broken by either side
+#     (common/diplomatic_actions/60_subject_wh_dukedom.txt).
+subject_type_wh_dukedom = {
+	allow_change_country_flag = no	# the great fiefs keep their own arms (vanilla protectorate)
+	# Chris's call, pending (#12181): yes shows one Bretonnia on the political map; flip to no for thirteen colours
+	use_overlord_map_color = yes
+	use_overlord_ruler = no	# each duke is his own lord
+	annex_on_country_formation = no	# forming BRE swallows no duke; #12201 decides by script
+	can_start_own_diplomatic_plays = yes	# dukes keep their own diplomacy (vanilla dominion :249)
+	join_overlord_wars = yes	# the feudal summons (vanilla dominion :250)
+	can_have_subjects = yes	# a duke may hold vassals of his own
+	overlord_must_be_higher_rank = no	# no rank rule: a duke may outrank the King (vanilla personal union :374)
+	overlord_must_be_same_country_type = no	# as every vanilla type
+	use_for_release_country = no	# a released country is never made a Dukedom by the engine (#12202 does it by script)
+	gives_prestige_to_overlord = yes	# the King's standing rests on his dukes
+	can_offer_to_become_in_sway_offers = no	# outsiders cannot buy a duke (vanilla protectorate has yes; the key's default is unknown, so it is written out)
+	can_be_used_in_sway_offers = no	# as vanilla personal union :379
+	can_target_with_transfer_wargoal = no	# nor take one by war (as vanilla personal union :378)
+
+	diplomatic_action = wh_dukedom
+	re_establish_war_goal = wh_restore_dukedom	# a duke freed by war is retaken as a Dukedom, infamy-free
+
+	autonomy_level = 2	# as protectorate and dominion
+	category = same_as_puppet	# as protectorate (the type the pacts used before); what category drives is undocumented
+
+	# No lower_, higher_ or same_autonomy_subject_type_alternatives: each list is omitted by some vanilla type (dominion and
+	# protectorate have no higher list, puppet and colony no lower list), and none writes an empty one. So the King cannot
+	# reduce a duke and a duke cannot raise or swap his status; #12201 adds alternatives if one kingdom needs them.
+
+	valid_overlord_country_types = {
+		recognized	# the crown is a recognized realm
+	}
+
+	valid_subject_country_types = {
+		recognized
+		unrecognized
+	}
+
+	valid_overlord_ranks = {	# any recognized rank (vanilla personal union's list, minus the unrecognized ranks)
+		great_power
+		major_power
+		minor_power
+		insignificant_power
+	}
+
+	valid_subject_ranks = {	# no rank cap on a duke (vanilla personal union's list)
+		great_power
+		major_power
+		minor_power
+		insignificant_power
+		unrecognized_major_power
+		unrecognized_regional_power
+		unrecognized_power
+	}
+
+	ai_value = {
+		value = 1	# as protectorate
+	}
+}
