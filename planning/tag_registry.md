@@ -35,7 +35,7 @@ Filed by epic #3414 (child #3415).
 - [x] 18 Naggaroth (7)
 - [x] 19 Lustria (30)
 
-**Total: 268 tags** (15 formables, 232 starts, 21 reserved; recounted from the roster rows in #12082, UNO included) — all 20 regions resolved (17 with tags; Ind, Khuresh,
+**Total: 268 tags** (15 formables, 228 starts, 4 releasables, 21 reserved; recounted from the roster rows in #12149, UNO included) — all 20 regions resolved (17 with tags; Ind, Khuresh,
 Nippon deferred with 0), plus the `98_unclaimed` placeholder owner `UNO` (#6391). Content is **honest, well-attested Warhammer
 Fantasy Battle canon** — Total War video-game inventions excluded unless explicitly folded into
 Warhammer: The Old World (2023+) and confirmed by Chris.
@@ -63,7 +63,7 @@ Warhammer: The Old World (2023+) and confirmed by Chris.
 - **3 uppercase ASCII letters**, mnemonic per polity (Vic3 vanilla convention: `GBR`, `FRA`).
 - **Formable = the iconic national code; start fragments = polity codes.** `EMP` is the formable
   *The Empire*; `REI` (Reikland) etc. are the start tags that form it.
-- **One row per tag**, columns: `TAG | region file | polity | kind (formable/start/reserved) | primary culture
+- **One row per tag**, columns: `TAG | region file | polity | kind (formable/start/releasable/reserved) | primary culture
   | placeholder capital | notes`. `reserved` (#9032) means the code is taken and frozen but no polity
   exists at 2502: no `country_history` entry (`dormant/` included) and no legend colour; the validator
   does not load it.
@@ -85,6 +85,12 @@ Warhammer: The Old World (2023+) and confirmed by Chris.
   2026-11-04): no city or Council polity. A clan whose state has no `skaven` homeland gets a Skaven share through
   `mapgen/config/pop_history/state_overrides.json` `add` rows (#9026, 50% by default, pending Chris's
   confirmation), not through `state_homelands.json`.
+- **`releasable`** (#12082) is a kind for a tag that is defined, owns nothing at the start and has an entry in
+  `common/country_creation/`, so a player can release it from the country holding its land (convention in
+  `.claude/rules/peoples.md`). Like a formable it needs no `country_history` entry: `validate_country_history.py`
+  errors on one (`dormant/` included is not read). Today `PRA`, `UNG`, `ERE` and `CRB` (#12149); `KIS` and `SYL` stay `start` (they own land and
+  also have a release entry). `SOL`'s entry waits on Chris. `VSY` has none on purpose (it appears through the Sylvania
+  story). Talabheim and Nuln as city-states were considered and left out (#12149).
 - **Six Kislev tags retired** (#12082, 2026-11-28). When #12081 unified Kislev as `KIS`, the six tags
   `KSV`, `TRO`, `BOL`, `VOL`, `DOL` and `ROP` were left owning nothing and were retired. They are now `reserved`
   rows: the codes are frozen and never reused or renamed, and their definitions, arms, flags, loc and per-tag
@@ -456,11 +462,11 @@ oblast depth is wanted. United Kislev (KIS) carries both founding cultures. (App
 
 | TAG | Region file | Polity | Kind | Primary culture | Placeholder capital | Notes |
 |-----|-------------|--------|------|-----------------|---------------------|-------|
-| KIS | `01_kislev` | Kislev (Tzardom) | start | `gospodar`, `ungol` | Kislev (The Dobryrion) | United Kislev — both founding peoples; owns 17 states at start (Chris, 2026-11-28, #12081), `ERE`, `PRA` and `UNG` own nothing and are kept for release; the six other tags are retired (#12082) |
+| KIS | `01_kislev` | Kislev (Tzardom) | start | `gospodar`, `ungol` | Kislev (The Dobryrion) | United Kislev — both founding peoples; owns 17 states at start (Chris, 2026-11-28, #12081), `ERE`, `PRA` and `UNG` own nothing and are kept for release (kind `releasable`); the six other tags are retired (#12082) |
 | KSV | `01_kislev` | Kislev | reserved | `gospodar` | — | retired (#12082), never reuse |
-| ERE | `01_kislev` | Erengrad | start | `gospodar`, `ungol` | Erengrad | western port city, gospodar-founded amid Ungol lands |
-| PRA | `01_kislev` | Praag | start | `gospodar` | Praag | northern frontier city |
-| UNG | `01_kislev` | Ungol Horse-Tribes | start | `ungol` | Ungol Steppes (non-canon) | nomadic steppe Ungols |
+| ERE | `01_kislev` | Erengrad | releasable | `gospodar`, `ungol` | Erengrad | western port city, gospodar-founded amid Ungol lands; release list `STATE_ERENGRAD` |
+| PRA | `01_kislev` | Praag | releasable | `gospodar` | Praag | northern frontier city; release list `STATE_EASTERN_OBLAST`, `STATE_THE_TAIGA` |
+| UNG | `01_kislev` | Ungol Horse-Tribes | releasable | `ungol` | Ungol Steppes (non-canon) | nomadic steppe Ungols; release list `STATE_UNGOL_STEPPES`, `STATE_FORT_STRAGHOV`, `STATE_NORTH_LYNSK` |
 | TRO | `01_kislev` | Troll Country | reserved | `ungol` | — | retired (#12082), never reuse |
 | BOL | `01_kislev` | Bolgasgrad | reserved | `gospodar` | — | retired (#12082), never reuse |
 | VOL | `01_kislev` | Volksgrad | reserved | `gospodar` | — | retired (#12082), never reuse |
@@ -513,14 +519,14 @@ Phase B added two wood-elf realms filed here by the geography of their states: `
 | STI | `02_empire` | Stirland | start | `stirlander` | Wurtbad |  |
 | AVE | `02_empire` | Averland | start | `averlander` | Averheim |  |
 | WIS | `02_empire` | Wissenland | start | `wissenlander` | Nuln |  |
-| SOL | `02_empire` | Solland | start | `sollander` | Sudenburg | destroyed province claimant |
+| SOL | `02_empire` | Solland | start | `sollander` | Sudenburg | destroyed province claimant; owns nothing. Its release entry (name Sudenland or Solland, and which states) waits on Chris (#12149 table rows 1 and 2), so the kind stays `start` for now |
 | MOO | `02_empire` | The Moot | start | `halfling` | Eicheschatten | halfling homeland |
-| SYL | `02_empire` | Sylvania (human) | start | `sylvanian` | Drakenhof | the mortal County of Sylvania; owns West and East Sylvania, Drakenhof and Auld Ryding as Stirland's `protectorate` (#12146, Chris 2026-11-28); ruler random |
+| SYL | `02_empire` | Sylvania (human) | start | `sylvanian` | Drakenhof | the mortal County of Sylvania; owns West and East Sylvania, Drakenhof and Auld Ryding as Stirland's `protectorate` (#12146, Chris 2026-11-28); ruler random; also has a release entry (list `STATE_DRAKENHOF`, `STATE_EAST_SYLVANIA`, `STATE_WEST_SYLVANIA`, `STATE_AULD_RYDING`) so it can return if annexed, as `KIS` (#12149); stays `start` |
 | VSY | `02_empire` | House von Carstein | start | `sylvanian_vampire` | Drakenhof | von Carstein vampires; owns nothing at start since #12146 (Sylvania is `SYL`'s), entry in `dormant/`; Vlad not created |
 | VEM | `02_empire` | The Von Carstein Empire | reserved | `sylvanian_vampire` | — | retired (#12132), never reuse |
 | MAR | `02_empire` | Marienburg (the Wasteland) | start | `marienburger` | Marienburg | seceded province Westerland; mercantile city-state |
 | BRK | `02_empire` | Brass Keep | start | `norscan` | Brass Keep | Nurgle-held fortress, Middle Mountains; captured 2302 IC, never retaken; contained by the Empire's "the Picket"; `norscan` is a disclosed stand-in culture (#6373) |
-| CRB | `02_empire` | Carroburg | start | `middenlander` | Carroburg | `recognized`/`city_state`; Middenland free city on the Reik (#6373) |
+| CRB | `02_empire` | Carroburg | releasable | `middenlander` | Carroburg | `recognized`/`principality`: the Duchy of Carroburg, von Bildhofens (WFRP4), no longer a free city (#12149; first a Middenland free city, #6373); release list `STATE_DRAKWALD_FOREST`, from Middenland |
 | ESH | `02_empire` | Clan Eshin | start | `skaven` | — (owns nothing at start; Mordheim slice returned to OSM, 2026-11-09) | Skaven clan; assassins near Mordheim (soft); `principality`/`unrecognized` (#10199). Owns no land so no HQ port-travel error; entry in `dormant/` |
 | XSA | `02_empire` | Skaven Clan A (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by ESH (#10199); never reuse |
 | SCU | `02_empire` | Clan Scruten | start | `skaven` | Drakwald Forest (non-canon) | Skaven clan; Under-Middenheim enclave (canon-firm), Drakwald placement inferred; `principality`/`unrecognized` (#10199) |

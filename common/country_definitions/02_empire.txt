@@ -146,7 +146,7 @@ SOL = {
 	country_type = recognized
 	tier = principality
 	cultures = { sollander }
-	# Sudenburg is not on the map; Solland (WIS-held at start) stands for the seat. LORE FLAG.
+	# Sudenburg is not on the map and Pfeildorf left it (#12139); STATE_SOLLAND (Moasach, WIS-held at start) stands for the seat. LORE FLAG.
 	capital = STATE_SOLLAND
 }
 
@@ -217,15 +217,17 @@ BRK = {
 	capital = STATE_MIDDLE_MOUNTAINS # Brass Keep
 }
 
-################ CRB — Carroburg; the Middenland free city on the Reik ################
-# A city-state within Middenland's sphere, famed for the Carroburg Greatswords' stand in its siege.
+################ CRB — the Duchy of Carroburg (WFRP4 von Bildhofens), releasable from Middenland ################
+# Owns nothing at the start; common/country_creation/02_empire_releasables.txt releases it on STATE_DRAKWALD_FOREST (#12149).
+# principality, not city_state: a Duke under the middenlander ducal government types (the von Bildhofens were Dukes of
+# Carroburg, WFRP4). Famed for the Carroburg Greatswords' stand in its siege.
 
 CRB = {
 	color = { 112 122 154 }
 	country_type = recognized
-	tier = city_state
+	tier = principality
 	cultures = { middenlander }
-	capital = STATE_DRAKWALD_FOREST # Carroburg, CRB's canon seat (C1); who holds the state's provinces at start is #12132's paint
+	capital = STATE_DRAKWALD_FOREST # Carroburg, CRB's canon seat; inside its release list, so the capital exception to C3 applies (peoples.md)
 }
 
 ################ ESH — Clan Eshin; West Ostermark ################

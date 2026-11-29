@@ -20,8 +20,44 @@ british_empire_clothes_pop_trigger = { always = no }
 british_empire_clothes_p_trigger = { always = no }
 french_empire_clothes_trigger = { always = no }
 french_empire_clothes_pop_trigger = { always = no }
-russian_empire_clothes_trigger = { always = no }
-russian_empire_clothes_pop_trigger = { always = no }
+# [#12083] Partial port of vanilla 00_clothes_triggers.txt:127 and :152, restored for Kislev (was: always = no): the
+# Russian royal and military uniform sets and headgear. In vanilla the home country passes `exists = c:RUS` and
+# `c:RUS = this` while not a subject, or is a subject of c:RUS; here `c:RUS = this` becomes wh_country_is_tzardom
+# (04_wh_government_triggers.txt, tag KIS) and `is_subject_of = c:RUS` becomes `is_subject_of = c:KIS`. Dropped the
+# `has_variable = russian_warlord_country` branch (a real-world flag nothing in this mod sets, #6573). Prunes: a
+# released Praag or Erengrad keeps the generic European uniforms, as every country but Kislev does. The pop variant
+# changes nothing until the pop stratum triggers further down are restored: every entry that reads it also needs one.
+russian_empire_clothes_trigger = {
+	exists = scope:character
+	scope:character = {
+		exists = home_country
+		exists = c:KIS
+		home_country = {
+			OR = {
+				AND = {
+					wh_country_is_tzardom = yes
+					is_subject = no # preventing uniform conflicts if KIS becomes a subject of another country with puppet uniforms
+				}
+				is_subject_of = c:KIS
+			}
+		}
+	}
+}
+russian_empire_clothes_pop_trigger = {
+	exists = scope:pop
+	scope:pop = {
+		exists = c:KIS
+		owner ?= {
+			OR = {
+				AND = {
+					wh_country_is_tzardom = yes
+					is_subject = no # preventing uniform conflicts if KIS becomes a subject of another country with puppet uniforms
+				}
+				is_subject_of = c:KIS
+			}
+		}
+	}
+}
 german_clothes_trigger = { always = no }
 german_clothes_pop_trigger = { always = no }
 austrian_empire_clothes_trigger = { always = no }
@@ -329,8 +365,26 @@ japanese_clothes_trigger = {
 	}
 }
 indian_clothes_pop_trigger = { always = no }
-slavic_clothes_pop_trigger = { always = no }
-slavic_clothes_trigger = { always = no }
+# [#12083] Partial port of vanilla 00_clothes_triggers.txt:2292 and :2304, restored for the Kislevite peoples (was:
+# always = no): the Slavic agitator outfits (and their absence from the European agitator set) for gospodar and ungol.
+# Vanilla's test is `language_group_slavic` or cu:ugrian or cu:kalmyk (a steppe people, the precedent for putting the
+# Ungols in the same set); here it is the heritage trait heritage_kislevite_human, which holds exactly those two
+# cultures and takes any Kislevite culture added later. Dropped the language group and both real-world cultures.
+# Nobody else gets the Slavic set. The pop variant changes nothing until the pop stratum triggers below are restored.
+slavic_clothes_pop_trigger = {
+	scope:pop ?= {
+		culture = {
+			has_discrimination_trait = heritage_kislevite_human
+		}
+	}
+}
+slavic_clothes_trigger = {
+	scope:character ?= {
+		culture = {
+			has_discrimination_trait = heritage_kislevite_human
+		}
+	}
+}
 nordic_clothes_pop_trigger = { always = no }
 korean_clothes_pop_trigger = { always = no }
 korean_clothes_trigger = { always = no }

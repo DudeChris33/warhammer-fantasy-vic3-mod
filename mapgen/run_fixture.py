@@ -9199,7 +9199,7 @@ COUNTRY_HISTORY_EXPECTED = COUNTRY_HISTORY_DIR / "expected" / "report.txt"
 #: files; ``--update`` cannot silently drop one by regenerating the golden report.
 COUNTRY_HISTORY_NEEDLES = (
     "duplicate key", "baseline missing", "unknown field tech_tier", "ruling_igs must be", "missing law group",
-    "not in the tag registry", "is a formable", "registry places it in", "owner has no entry", "owns no state at start",
+    "not in the tag registry", "is a formable", "is releasable (a releasable tag", "registry places it in", "owner has no entry", "owns no state at start",
     "more than one law for", "unknown law group", "unknown law ", "unknown tech ", "unknown interest group",
     "unknown tax_level", "unknown good", "unknown institution", "is locked: needs tech",
     "is locked: needs law", "extra tech currency_standards needs", "is disallowed alongside",
@@ -9207,6 +9207,7 @@ COUNTRY_HISTORY_NEEDLES = (
     "repeats the baseline", "unknown field", "unknown profile", "confidence must be",
     "tech not evaluable", "unknown tech tech_zzz in starting_tech_extras.json",
     "is a formable; starting_tech_extras.json keys only start tags",
+    "is releasable; starting_tech_extras.json keys only start tags",
     "native_conscription must be an integer 1-12", "no effect_native_conscription_11",
     "native_conscription is set but the tag is recognized", "a decentralized owner needs native_conscription",
     # #12148: start companies

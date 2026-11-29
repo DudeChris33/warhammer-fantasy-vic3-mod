@@ -3070,7 +3070,7 @@ clothes = {
                 mode = add
                 gene = epaulettes
                 template = all_epaulettes
-                accessory = male_epaulettes_04
+                accessory = male_epaulettes_03 # [#12083] was: accessory = male_epaulettes_04 -- its gold roundel holds five stars round a saltire cross
             }
         }
         weight = {
@@ -3133,7 +3133,7 @@ clothes = {
                 mode = add
                 gene = epaulettes
                 template = all_epaulettes
-                accessory = male_epaulettes_04
+                accessory = male_epaulettes_03 # [#12083] was: accessory = male_epaulettes_04 -- its gold roundel holds five stars round a saltire cross
             }
         }
         weight = {
@@ -3200,7 +3200,7 @@ clothes = {
                 mode = add
                 gene = epaulettes
                 template = all_epaulettes
-                accessory = male_epaulettes_04
+                accessory = male_epaulettes_03 # [#12083] was: accessory = male_epaulettes_04 -- its gold roundel holds five stars round a saltire cross
             }
         }
         weight = {
@@ -3249,7 +3249,7 @@ clothes = {
                 mode = add
                 gene = epaulettes
                 template = all_epaulettes
-                accessory = male_epaulettes_04
+                accessory = male_epaulettes_03 # [#12083] was: accessory = male_epaulettes_04 -- its gold roundel holds five stars round a saltire cross
             }
         }
         weight = {
@@ -3304,7 +3304,7 @@ clothes = {
                 mode = add
                 gene = epaulettes
                 template = all_epaulettes
-                range = { 0 1 } # For the randomness to work correctly
+                range = { 0 0.61 } # [#12083] was: range = { 0 1 } -- all_epaulettes is weighted empty 1, _01 _02 _03 _04 _08 4 each, so 0.61 ends inside _03 and drops _04 (star roundel round a saltire cross) and _08
             }
         }
         weight = {

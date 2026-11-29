@@ -1,0 +1,39 @@
+﻿# Country creation -- the Empire's releasable countries. Board item #12149 (epic #12130).
+# Follows 01_kislev_releasables.txt (#12082): explicit `states` lists, as vanilla's same-culture releases (BAV, BAD, SAX).
+# Every entry carries two guards, both for "the computer never releases these by itself unless a story says so"
+# (Chris, 2026-11-29):
+#   ai_will_do = { always = no }   -- the AI never offers the release.
+#   possible = { OR = { NOT = { exists = scope:war_goal_holder } scope:war_goal_holder ?= { is_ai = no } } }
+#                                  -- an AI war goal holder cannot force it (scope:war_goal_holder is vanilla's documented
+#                                     scope, 00_releasable_countries.txt header; unset outside a war goal, so a player's own
+#                                     release passes the first branch and a player's war goal the second).
+# A story that must create one of these does so by its own event, not through this folder.
+# SOL (Solland / Sudenland) has no entry yet: its name and land wait on Chris (#12149 table rows 1 and 2).
+# VSY (the vampire county) has no entry on purpose: it appears only through the Sylvania story (#12146).
+# Talabheim and Nuln as city-states were considered and left out.
+
+# CRB -- the Duchy of Carroburg, the von Bildhofens' seat (WFRP4), released from Middenland.
+CRB = {
+	# STATE_DRAKWALD_FOREST holds Carroburg's city province; Middenland owns 13 of its 14 provinces at the start (#12132).
+	states = { STATE_DRAKWALD_FOREST }
+	ai_will_do = { always = no }
+	possible = {
+		OR = {
+			NOT = { exists = scope:war_goal_holder }
+			scope:war_goal_holder ?= { is_ai = no }
+		}
+	}
+}
+
+# SYL -- the mortal County of Sylvania, so it can return if Stirland ever loses it. It owns these states at the start as
+# Stirland's protectorate (#12146), so the entry does nothing until someone else holds them (as KIS in 01_kislev_releasables.txt).
+SYL = {
+	states = { STATE_DRAKENHOF STATE_EAST_SYLVANIA STATE_WEST_SYLVANIA STATE_AULD_RYDING }
+	ai_will_do = { always = no }
+	possible = {
+		OR = {
+			NOT = { exists = scope:war_goal_holder }
+			scope:war_goal_holder ?= { is_ai = no }
+		}
+	}
+}

@@ -17,6 +17,8 @@ warning: 01_bad.json: FXI: tech not evaluable: no country definition
 warning: 01_bad.json: FXI: government type not fully decidable (4 undecided and no entry passes: gov_kingdom, gov_absolute_kingdom, gov_tribal ...; no country definition (tier/type unknown); unsupported trigger(s) any_scope_state)
 warning: 01_bad.json: FXK: tech not evaluable: no country definition
 warning: 01_bad.json: FXK: government type not fully decidable (3 undecided and no entry passes: gov_constitutional_kingdom, gov_tribal, gov_scripted; no country definition (tier/type unknown))
+warning: 01_bad.json: FXU: tech not evaluable: no country definition
+warning: 01_bad.json: FXU: government type not fully decidable (4 undecided and no entry passes: gov_kingdom, gov_absolute_kingdom, gov_tribal ...; no country definition (tier/type unknown); unsupported trigger(s) any_scope_state)
 warning: 01_bad.json: FXZ: tech not evaluable: no country definition
 warning: 01_bad.json: FXZ: government type not fully decidable (4 undecided and no entry passes: gov_kingdom, gov_absolute_kingdom, gov_tribal ...; no country definition (tier/type unknown); unsupported trigger(s) any_scope_state)
 ERROR: 01_bad.json: FXG: owns no state at start; move the entry to dormant/
@@ -24,10 +26,13 @@ ERROR: 01_bad.json: FXH: is a formable (formables are out of scope)
 ERROR: 01_bad.json: FXH: owns no state at start; move the entry to dormant/
 ERROR: 01_bad.json: FXI: registry places it in 02_bad_baseline
 ERROR: 01_bad.json: FXI: owns no state at start; move the entry to dormant/
+ERROR: 01_bad.json: FXU: is releasable (a releasable tag owns nothing at the start and needs no entry)
+ERROR: 01_bad.json: FXU: owns no state at start; move the entry to dormant/
 ERROR: 01_bad.json: FXZ: not in the tag registry
 ERROR: 01_bad.json: FXZ: owns no state at start; move the entry to dormant/
 ERROR: 01_bad.json: FXH: is a formable; starting_tech_extras.json keys only start tags
 ERROR: 01_bad.json: FXJ: owner has no entry
+ERROR: 01_bad.json: FXU: is releasable; starting_tech_extras.json keys only start tags
 ERROR: 01_bad.json: FXD: non-default institutions needs justify.institutions.source and .why
 ERROR: 01_bad.json: FXD: non-default laws.lawgroup_bogus needs justify.laws.lawgroup_bogus.source and .why
 ERROR: 01_bad.json: FXD: non-default laws.lawgroup_land_reform needs justify.laws.lawgroup_land_reform.source and .why
@@ -73,7 +78,7 @@ ERROR: 01_bad.json: FXQ: a decentralized owner needs native_conscription (its on
 ERROR: 01_bad.json: FXR: native_conscription is set but the tag is recognized, not decentralized; the effect only acts on decentralized countries
 ERROR: 01_bad.json: FXS: native_conscription must be an integer 1-12 (got 13)
 ERROR: 01_bad.json: FXT: native_conscription 11: no effect_native_conscription_11 in common/scripted_effects
-FAIL 01_bad.json: 54 error(s)
+FAIL 01_bad.json: 57 error(s)
 warning: 02_bad_baseline.json: FXI: tech not evaluable: no country definition
 ERROR: 02_bad_baseline.json: baseline missing why
 ERROR: 02_bad_baseline.json: baseline has unknown field extra_techs

@@ -24,7 +24,8 @@ Hard errors (exit 1):
   formable. The preset and extras come from ``worldgen/country_history.py`` (the generator's own
   inputs), so linter and generator cannot disagree;
 * two chosen laws where one lists the other in ``disallowing_laws``;
-* a tag that is not in the registry, is a formable, is in another region, owns no state at the
+* a tag that is not in the registry, is a formable or a releasable (kind ``releasable``, #12082: defined, owns
+  nothing at the start, has a ``common/country_creation`` entry), is in another region, owns no state at the
   start (move it to ``dormant/``), or an owner with no entry; a profile that is not a full package;
 * a non-zero institution level that no chosen law grants (``institution =`` on the law);
 * laws for which no government type matches (see below);
@@ -331,7 +332,7 @@ class GameData:
 def load_registry(path: Path) -> dict[str, tuple[str, str]]:
     """``tag -> (region file stem, kind)`` from the roster tables."""
     reg: dict[str, tuple[str, str]] = {}
-    row = re.compile(r"^\| ([A-Z]{3}) \| `(\d\d_\w+)` \| .*? \| (start|formable) \|")
+    row = re.compile(r"^\| ([A-Z]{3}) \| `(\d\d_\w+)` \| .*? \| (start|formable|releasable) \|")
     for line in path.read_text(encoding="utf-8").splitlines():
         m = row.match(line)
         if m:
@@ -742,6 +743,8 @@ def validate_region_file(path: Path, game: GameData, registry: dict, inp: Inputs
             errors.append(f"{name}: {tag}: registry places it in {registry[tag][0]}")
         elif registry[tag][1] == "formable":
             errors.append(f"{name}: {tag}: is a formable (formables are out of scope)")
+        elif registry[tag][1] == "releasable":
+            errors.append(f"{name}: {tag}: is releasable (a releasable tag owns nothing at the start and needs no entry)")
         if inp.owners is not None and tag not in inp.owners:
             errors.append(f"{name}: {tag}: owns no state at start; move the entry to dormant/")
     for tag, kind in sorted(region_tags.items()):
@@ -749,6 +752,8 @@ def validate_region_file(path: Path, game: GameData, registry: dict, inp: Inputs
             errors.append(f"{name}: {tag}: owner has no entry")
         if kind == "formable" and tag in inp.extras:
             errors.append(f"{name}: {tag}: is a formable; starting_tech_extras.json keys only start tags")
+        if kind == "releasable" and tag in inp.extras:
+            errors.append(f"{name}: {tag}: is releasable; starting_tech_extras.json keys only start tags")
 
     for tag in sorted(data["tags"]):
         entry = data["tags"][tag]

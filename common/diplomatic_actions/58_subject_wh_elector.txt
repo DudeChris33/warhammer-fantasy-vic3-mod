@@ -6,7 +6,9 @@
 #     (Chris, 2026-11-28: "elector pacts should be breakable, like how marienburg did"); hostile, and no truce, so the
 #     crown may answer at once with the war goal wh_restore_elector;
 #   - the Emperor cannot free an Elector (actor_can_break = no);
-#   - empty break effects (no 60-month truces), so a crown move (#12140) can move pacts without them.
+#   - no truce on a break (no 60-month truces). The break is NOT empty: manual_break_effect marks an Elector who walks out
+#     as a seceder (wh_mark_imperial_secession). Whether an effect-driven removal of the pact (a crown move, #12140) runs
+#     that effect is unproven: the #12140 pilot checks it (row P8b).
 wh_elector = {
 	groups = {
 		general

@@ -69,3 +69,30 @@ wh_impose_imperial_peace = {
 		end_play = yes
 	}
 }
+
+# [#12149] State scope: Westerland. The state called The Wasteland reads "Westerland" while an Imperial country owns it
+# (wh_is_imperial_country), and its own name otherwise. Westerland was the Imperial province; Marienburg left in 2429.
+# It covers "retaken by arms": then MAR no longer exists and only the land can carry the name (the country name is
+# common/dynamic_country_names/02_empire.txt). STATE_MARIENBURG keeps its name in every case.
+# Called from on_state_owner_change, on_state_created, on_become_subject and on_become_independent
+# (common/on_actions/00_code_on_actions.txt), the four hooks vanilla uses for its dynamic state names.
+# Effects confirmed in docs/effects.log: set_state_name (4669), reset_state_name (4413). has_game_rule is vanilla's
+# no_dynamic_naming game rule (vanilla 00_dynamic_state_names.txt). The name key has no STATE_ prefix so
+# validate_references.py does not read it as a state (localization/english/wh_dynamic_names_empire_l_english.yml).
+wh_assign_empire_state_names = {
+	if = {
+		limit = {
+			state_region = s:STATE_THE_WASTELAND
+		}
+		if = {
+			limit = {
+				NOT = { has_game_rule = no_dynamic_naming }
+				owner ?= { wh_is_imperial_country = yes }
+			}
+			set_state_name = wh_state_name_westerland
+		}
+		else = {
+			reset_state_name = yes
+		}
+	}
+}

@@ -1,5 +1,5 @@
 {
-  "_note": "Dormant: these start tags own no state at the start date (mapgen/derived/state_ownership.json), so the validator and the generators do not read this folder and the entries may be stale. When a tag gains land, move its entry back into the region file (and its baseline here if the region file is gone).",
+  "_note": "Dormant: these start tags own no state at the start date (mapgen/derived/state_ownership.json), so the validator and the generators do not read this folder and the entries may be stale. When a tag gains land, move its entry back into the region file (and its baseline here if the region file is gone). SOL is a start tag that owns nothing; CRB is releasable (common/country_creation/02_empire_releasables.txt, #12149), so its entry here is a stale baseline and is never read.",
   "region": "02_empire",
   "baseline": {
     "laws": {
@@ -73,7 +73,7 @@
     },
     "CRB": {
       "confidence": "low",
-      "note": "Baseline unchanged: Middenland free city on the Reik.",
+      "note": "Releasable since #12149 (kind releasable, no country_history entry once it is read): the Duchy of Carroburg, WFRP4 von Bildhofens, released from Middenland.",
       "justify": {
         "suggested_ig_names": {
           "source": "canon: WFB 8e Empire army book (Middenheim, city of Ulric; Middenland is Ulric's heartland)",

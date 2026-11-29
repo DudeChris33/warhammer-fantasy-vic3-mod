@@ -20,26 +20,6 @@
    "building": "building_gold_mine",
    "source": "canon: Warhammer Armies: Dwarfs (Karak Hirn)",
    "why": "Karak Hirn's vaults and gold."
-  },
-  {
-   "key": "STATE_HEART_OF_ZHARRDUK",
-   "anchor": [
-    4914,
-    823
-   ],
-   "building": "building_iron_mine",
-   "source": "canon: Warhammer Armies: Dwarfs (Chaos Dwarfs)",
-   "why": "Ore for the Hellforges."
-  },
-  {
-   "key": "STATE_HEART_OF_ZHARRDUK",
-   "anchor": [
-    4914,
-    823
-   ],
-   "building": "building_sulfur_mine",
-   "source": "canon: Warhammer Armies: Dwarfs (Chaos Dwarfs)",
-   "why": "Sulphur for the fire-works."
   }
  ],
  "blocked_by_tech": [
@@ -215,20 +195,9 @@
     823
    ],
    "tag": "MZN",
-   "building": "building_arms_industry",
-   "source": "canon: Warhammer Armies: Dwarfs (Chaos Dwarfs)",
-   "why": "The Hellforges: need gunsmithing."
-  },
-  {
-   "key": "STATE_HEART_OF_ZHARRDUK",
-   "anchor": [
-    4914,
-    823
-   ],
-   "tag": "MZN",
    "building": "building_steel_mill",
    "source": "canon: Warhammer Armies: Dwarfs (Chaos Dwarfs)",
-   "why": "Zharr-Naggrund's smelting works: need steelworking."
+   "why": "Zharr-Naggrund's smelting works: building_steel_mill has a `possible` trigger the generator cannot prove, so it is never emitted (MZN has the techs since 2026-11-29 at the latest)."
   },
   {
    "key": "STATE_CENTRAL_MAGRITTA",
@@ -268,11 +237,11 @@
   },
   {
    "concept": "Skaven under-cities and warrens",
-   "why": "No building models the Under-Empire; clan states keep only barracks."
+   "why": "No building models the Under-Empire; clan states keep barracks, the top-up's mines where the state has the resource, and inferred light industry in the Hell Pit and Clan Skaar holdings (#11870)."
   },
   {
    "concept": "Chaos Dwarf slave pits and Hellforge foundries",
-   "why": "Only reachable as barracks / construction sector here; slavery is a law, not a building."
+   "why": "The slave pits have no building; the Hellforges stand in as arms industry, artillery foundry and tooling workshops (#11870); slavery is a law."
   },
   {
    "concept": "Elven waystones, Athel Loren's heart and Ulthuan's Vortex",

@@ -39,13 +39,15 @@ Each is one line here; the detail is in the owning guide. A breach is costly or 
 - **The rendered map is the gate**: render it, send the PNG, state what you see, and wait for Chris's verdict before committing map bitmaps or calling a map done. A green offline check is a precondition, never a stopping point.
 - **Git**: no `git add -A` (stage specific files), no `git push` unless asked, no personal absolute paths in committed script, loc, gui or gfx files.
 - **No drive-by refactors**: touch only what the task needs; no new top-level folders without checking.
+- **Every board item gets a Horizon** (column `moscow`) when it is filed, by any skill or session: `next` by default, `now` only when Chris says pick it up immediately, `later` only when he defers it; a sub-item takes its parent's. A PreToolUse hook (`.claude/hooks/require_horizon.py`) blocks a `create_board_item` without one (Chris, 2026-11-29).
+- **Only humans launch the game.** No AI of any kind (Claude sessions, sub-agents, Maestro agents, any other tool or model) starts Victoria 3, its launcher or the map editor (no `victoria3.exe`, Steam link or computer-use `open_application`); Chris launches it. A session deploys when its task allows (`deploy.ps1` refuses while the game runs), then hands the in-game check to Chris and moves the item to `review` with the check listed. When Chris asks a session to drive the game he already has open, it refocuses that window and never starts another. A PreToolUse hook (`.claude/hooks/block_game_launch.py`) blocks the launch commands (Chris, 2026-11-29: a session's own launch put a second copy beside his map editor, which ran out of memory).
 
 ## Build + test gate
 
 There is no compiler and no automated test suite for Clausewitz script — validation is loading the mod in Victoria 3.
 
 1. If the change touches `map_data/`, `common/strategic_regions/`, map loc or source-registration data, run the offline map gate first (see [testing.md](testing.md)).
-2. Run `.\deploy.ps1` (repo root) to mirror the shipping folders into the game's mod folder, then launch Victoria 3 with this mod enabled. Get into a game session if the change touches `events/` or `history/` — main-menu parsing alone won't catch every error.
+2. Run `.\deploy.ps1` (repo root) to mirror the shipping folders into the game's mod folder, then ask Chris to launch Victoria 3 with this mod enabled (only humans launch it, see Guardrails). He gets into a game session if the change touches `events/` or `history/` — main-menu parsing alone won't catch every error.
 3. Check `logs/error.log` (`Documents/Paradox Interactive/Victoria 3/logs/error.log`; the deployed mod is `.../Victoria 3/mod/warhammer-fantasy/`) after every change touching `common/`, `events/`, `gui/`, `localization/` or `map_data/`.
 4. Any new line referencing a file of this mod is a failure. Fix the **script**, never the log; never edit `error.log` or any game-owned file to make an error disappear.
 5. Never claim a change is "tested" without having loaded the mod in-game and checked the log.

@@ -109,6 +109,9 @@
         }
       }
     },
+    "FXU": {
+      "confidence": "low"
+    },
     "FXI": {
       "confidence": "low",
       "companies": [],
