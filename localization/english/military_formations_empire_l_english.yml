@@ -63,8 +63,6 @@
  wh_formation_mar_black_caps:0 "Black Caps and Ward Crossbowmen"
  # canon: the Directorate hires Tilean mercenaries (research D3; MSDtR)
  wh_formation_mar_free_companies:0 "Tilean Free Companies"
- # INVENTED: canon names no force outside the city; the Wasteland's levy in the Wasteland state
- wh_formation_mar_wasteland_militia:0 "Wasteland Militia"
  # canon: the Imperial Second Fleet passed to the house fleets in 2378 (research A9, C4)
  wh_formation_mar_house_fleets:0 "House Fleets of the Ten"
  # canon: van de Kuypers keeps twelve or more war carracks and 500 marines (MSDtR pp.35-42); the flotilla's 30 ships are INVENTED scale
