@@ -269,7 +269,8 @@
     62,
     52,
     72
-   ]
+   ],
+   "note": "Holds the four Sylvanian states at start as Stirland's puppet (#12146, option b2)."
   },
   "VSY": {
    "name": "Sylvania (Vampire)",
@@ -277,7 +278,8 @@
     94,
     32,
     44
-   ]
+   ],
+   "note": "Owns nothing at start since #12146 (Sylvania is SYL's); no VSY-coloured pixel in the paint."
   },
   "MAR": {
    "name": "Marienburg (the Wasteland)",

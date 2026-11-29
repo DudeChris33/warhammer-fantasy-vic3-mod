@@ -47,6 +47,16 @@
 			type = protectorate
 		}
 	}
+	c:STI ?= {
+		# [#12146] The mortal County of Sylvania under the Elector Count of Stirland, "Overlord of Sylvania" (SH pp85-89):
+		# a subject of a subject (STI is REI's protectorate, which may hold subjects). Puppet, not protectorate: the county
+		# has no diplomacy of its own and joins Stirland's wars. Holds on day 1 only while STI ranks minor_power or higher and
+		# above SYL (rank is prestige-based); unproven until a game load shows no initializefrombookmark.cpp:1430 line.
+		create_diplomatic_pact = {
+			country = c:SYL
+			type = puppet
+		}
+	}
 	c:COU ?= {
 		# Ducal vassal of the King of Bretonnia (WFB Bretonnia army book)
 		# Engine type is protectorate, not vassal: vanilla subject_type_vassal needs an unrecognized overlord and COU is recognized,

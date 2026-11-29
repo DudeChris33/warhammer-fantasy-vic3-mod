@@ -4,7 +4,7 @@
 	# error.log initializefrombookmark.cpp:1430). It only holds between two independent countries on the same
 	# recognized/unrecognized rank ladder, with the other maintain rules met (countries_are_valid_rivals).
 	# Cross-ladder enmity (recognized vs unrecognized) lives in 00_relations.txt as negative set_relations (#6576).
-	# dropped: REI-VSY - recognized vs unrecognized, cannot be valid rivals; enmity carried by set_relations in 00_relations.txt (-60)
+	# dropped: REI-VSY - recognized vs unrecognized, cannot be valid rivals; VSY owns nothing at the start since #12146, so no relations row either
 	# dropped: REI-BRK - recognized vs unrecognized, cannot be valid rivals; enmity carried by set_relations in 00_relations.txt (-60)
 	# dropped: NLD-SAR - NLD is a REI protectorate (not independent) and recognized vs unrecognized SAR; enmity carried by set_relations in 00_relations.txt (-40)
 	# dropped: KIS-KVE - recognized vs unrecognized, cannot be valid rivals; enmity carried by set_relations in 00_relations.txt (-50)

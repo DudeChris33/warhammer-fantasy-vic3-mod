@@ -9,8 +9,12 @@
     "that is the sole owner of the whole state, a row on a state that emits no create_state. No file = no claims."
   ],
   "states": {
+    "STATE_AULD_RYDING": {"anchor": [4333, 984], "claims": ["STI"]},
     "STATE_CHAMON_DHAREK": {"anchor": [4233, 522], "claims": ["KIS"]},
+    "STATE_DRAKENHOF": {"anchor": [4353, 945], "claims": ["STI"]},
+    "STATE_EAST_SYLVANIA": {"anchor": [4385, 915], "claims": ["STI"]},
     "STATE_STUREN_RIDGE": {"anchor": [4332, 496], "claims": ["KIS"]},
-    "STATE_TROLL_COUNTRY": {"anchor": [4281, 504], "claims": ["KIS"]}
+    "STATE_TROLL_COUNTRY": {"anchor": [4281, 504], "claims": ["KIS"]},
+    "STATE_WEST_SYLVANIA": {"anchor": [4314, 912], "claims": ["STI"]}
   }
 }

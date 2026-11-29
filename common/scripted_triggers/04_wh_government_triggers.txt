@@ -73,7 +73,7 @@ wh_country_has_league_style = {
 }
 
 # Count of Sylvania: the von Carsteins' County of Sylvania, a fief of Stirland (NDM). VSY is the vampire county and SYL
-# the mortal one, released later.
+# the mortal one, Stirland's subject at the start (#12146).
 wh_country_has_count_style = {
 	OR = {
 		c:SYL ?= this

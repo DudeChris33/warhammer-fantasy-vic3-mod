@@ -231,6 +231,28 @@
     }
    ]
   },
+  "SYL": {
+   "mix": [
+    {
+     "culture": "sylvanian",
+     "share": 95,
+     "source": "INVENTED: canon gives no shares for Sylvania in 2502 (#12146); its people are Sylvanian peasants under poor Stirland-appointed nobles (SH pp85-89, NDM pp84-91)",
+     "why": "The mortal county's own peasantry."
+    },
+    {
+     "culture": "stirlander",
+     "share": 3,
+     "source": "INVENTED: canon gives no shares for Sylvania in 2502 (#12146); Stirland's nobles run the county (SH pp85-89)",
+     "why": "Stirland's appointed nobles and their households."
+    },
+    {
+     "culture": "sylvanian_vampire",
+     "share": 2,
+     "source": "INVENTED: canon gives no shares for Sylvania in 2502 (#12146); no Vampire Count reigns, but the von Carstein blood lingers (dossier section 3d)",
+     "why": "A hidden few: vampires and their thralls waiting on Mannfred."
+    }
+   ]
+  },
   "HKN": {
    "mix": [
     {

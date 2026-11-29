@@ -64,9 +64,6 @@
 			template = WIS_emmanuelle_von_liebwitz_template
 		}
 	}
-	c:VSY ?= {
-		create_character = { # Vlad von Carstein (non-canon at 2502, #10450)
-			template = VSY_vlad_template
-		}
-	}
+	# [#12146] No c:SYL block: the mortal County of Sylvania's ruler is left random (Chris, 2026-11-28, as for BRK and SCU).
+	# VSY owns nothing at the start, so Vlad (VSY_vlad_template, #10450) is not created; his template is kept.
 }

@@ -257,6 +257,30 @@
     "STI": {
       "confidence": "medium"
     },
+    "SYL": {
+      "confidence": "low",
+      "laws": {
+        "lawgroup_army_model": "law_professional_army",
+        "lawgroup_health_system": "law_no_health_system"
+      },
+      "justify": {
+        "laws.lawgroup_army_model": {
+          "source": "inferred",
+          "why": "Tier 4 has no mandatory_service."
+        },
+        "laws.lawgroup_health_system": {
+          "source": "inferred",
+          "why": "Tier 4 has no medical_degrees."
+        },
+        "institutions": {
+          "source": "derived: an institution exists only under a law that names it (law_no_health_system grants none)",
+          "why": "Drops the baseline's health-system level; keeps schools (#12146, the entry left dormant/)."
+        }
+      },
+      "institutions": {
+        "institution_schools": 1
+      }
+    },
     "TAL": {
       "confidence": "medium",
       "note": "Talabheim, the Eye of the Empire, fortified city in a crater.",
@@ -268,86 +292,6 @@
         "suggested_ig_names": {
           "source": "inferred (unverified): Talabheim as the centre of the cult of Taal is from memory of WFRP 2e Sigmar's Heirs",
           "why": "Taal's cult is strong in Talabecland beside Sigmar."
-        }
-      }
-    },
-    "VSY": {
-      "confidence": "high",
-      "laws": {
-        "lawgroup_distribution_of_power": "law_autocracy",
-        "lawgroup_army_model": "law_peasant_levies",
-        "lawgroup_citizenship": "law_national_supremacy",
-        "lawgroup_land_reform": "law_serfdom",
-        "lawgroup_education_system": "law_no_schools",
-        "lawgroup_health_system": "law_no_health_system",
-        "lawgroup_policing": "law_no_police",
-        "lawgroup_slavery": "law_debt_slavery",
-        "lawgroup_migration": "law_closed_borders",
-        "lawgroup_trade_policy": "law_isolationism",
-        "lawgroup_bureaucracy": "law_hereditary_bureaucrats"
-      },
-      "ruling_igs": [
-        "ig_armed_forces",
-        "ig_devout"
-      ],
-      "tax_level": "low",
-      "institutions": {},
-      "justify": {
-        "laws.lawgroup_distribution_of_power": {
-          "source": "canon: WFB 8e Vampire Counts (the Count of Sylvania rules absolutely)",
-          "why": "A vampire lord answers to no assembly."
-        },
-        "laws.lawgroup_army_model": {
-          "source": "canon: WFB 8e Vampire Counts (raised dead and press-ganged levies)",
-          "why": "Levies raised by necromancy."
-        },
-        "laws.lawgroup_citizenship": {
-          "source": "inferred",
-          "why": "The living are subjects of the blood-line."
-        },
-        "laws.lawgroup_land_reform": {
-          "source": "canon: WFB 8e Vampire Counts (peasants are cattle bound to the land)",
-          "why": "Serfdom is the mildest fit for feudal terror."
-        },
-        "laws.lawgroup_education_system": {
-          "source": "inferred",
-          "why": "No public schooling."
-        },
-        "laws.lawgroup_health_system": {
-          "source": "inferred",
-          "why": "No health system."
-        },
-        "laws.lawgroup_policing": {
-          "source": "inferred",
-          "why": "The dead are the police."
-        },
-        "laws.lawgroup_slavery": {
-          "source": "canon: WFB 8e Vampire Counts (the living serve as blood-stock)",
-          "why": "Debt slavery is the closest law to bondage of the living."
-        },
-        "laws.lawgroup_migration": {
-          "source": "canon: WFB Vampire Counts (Sylvania is closed off by cursed borders)",
-          "why": "Closed borders."
-        },
-        "laws.lawgroup_trade_policy": {
-          "source": "inferred",
-          "why": "Isolationist realm."
-        },
-        "laws.lawgroup_bureaucracy": {
-          "source": "inferred",
-          "why": "Hereditary retainers."
-        },
-        "ruling_igs": {
-          "source": "canon: WFB 8e Vampire Counts (vampire lords and their necromantic cult)",
-          "why": "Undead soldiery and the cult are the ruling blocs."
-        },
-        "tax_level": {
-          "source": "inferred",
-          "why": "A poor agrarian land."
-        },
-        "institutions": {
-          "source": "inferred",
-          "why": "No public schools or health."
         }
       }
     },

@@ -149,6 +149,7 @@ Hand-authored starting characters, one template per character in `common/charact
 | SOT | Naestra | — | Arahan (IG leader) | Warhammer Armies: Wood Elves (Sisters of Twilight) | medium |
 | SRT | no canon ruler found | — | — | — | — |
 | STI | Alberich Haupt-Anderssen | — | — | https://whfb.lexicanum.com/wiki/Alberich_Haupt-Anderssen | high |
+| SYL | no ruler authored: left random (Chris, 2026-11-28, as for BRK and SCU; #12146). Canon names no 2502 Count; the mortal von Carsteins claim the name (dossier 3d) | — | — | — | — |
 | TAL | Helmut Feuerbach | — | — | https://whfb.lexicanum.com/wiki/Helmut_Feuerbach | medium |
 | TEH | Ingmir | — | — | Lexicanum "Tor Elithis"; High Elf Players Guide p.31 (rule is our reading) | low |
 | TEL | Amon | — | — | Lexicanum "Tor Elasor"; High Elf Players Guide pp.30-31 | medium |
@@ -169,7 +170,7 @@ Hand-authored starting characters, one template per character in `common/charact
 | VER | no canon ruler found | — | — | — | — |
 | VLG | no canon ruler found | — | — | — | — |
 | VMP | Heinrich Kemmler | — | — | Warhammer Armies: Vampire Counts (Heinrich Kemmler, the Lichemaster) | high |
-| VSY | Vlad von Carstein | — | — | Lexicanum "Vlad von Carstein" / "Von Carstein". NON-CANON placement at 2502 (Chris, #10450): Vlad died at Altdorf in 2051 and returns only in 2524 (End Times). Mannfred's template is held for #7820 | low |
+| VSY | none at start: Vlad von Carstein's template kept, not created since #12146 (VSY owns nothing; Sylvania is `SYL`'s) | — | — | Lexicanum "Vlad von Carstein" / "Von Carstein". NON-CANON placement at 2502 (Chris, #10450): Vlad died at Altdorf in 2051 and returns only in 2524 (End Times). Mannfred's template is held for #7820 | low |
 | WIS | Emmanuelle von Liebwitz | — | — | Lexicanum "Elector Countess of Wissenland" / Warhammer Fantasy Roleplay (Emmanuelle von Liebwitz, Countess of Nuln) | low |
 | WYD | no canon ruler found | — | — | — | — |
 | XLA | Huinitenuchli | — | — | Warhammer Armies: Lizardmen (Lord Huinitenuchli of Xlanhuapec); Lexicanum | medium |

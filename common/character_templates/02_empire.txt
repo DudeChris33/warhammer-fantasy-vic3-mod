@@ -316,6 +316,7 @@ WIS_emmanuelle_von_liebwitz_template = {
 # Source: Lexicanum "Vlad von Carstein", "Von Carstein" (https://whfb.lexicanum.com/wiki/Vlad_von_Carstein)
 # Confidence: low
 # Note: NON-CANON PLACEMENT (Chris's request, #10450). Vlad died at the Siege of Altdorf in 2051 IC and is restored only in 2524 IC (End Times, out of scope), so he is dead at 2502 in every edition. Traits from Lexicanum ("feral charm", "ferocious temper"; led every Vampire War campaign). Immortal with a prime-of-life birth_date.
+# Note: NOT CREATED AT START since #12146 (Chris, 2026-11-28: Sylvania starts as the mortal county SYL under Stirland; VSY owns nothing). Kept for later vampire content.
 VSY_vlad_template = {
 	first_name = WHCHAR_VSY_vlad_first
 	last_name = WHCHAR_VSY_vlad_last

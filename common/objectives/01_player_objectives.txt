@@ -46,7 +46,7 @@ objective_hegemon = {
 	icon = "gfx/interface/icons/objectives/hegemon.dds"
 	illustration = "gfx/interface/illustrations/journal/game_obj_illu_hegemony.dds"
 
-	recommended_tags = { REI VSY ICL KHM MZN }
+	recommended_tags = { REI ICL KHM MZN } # [#12146] VSY dropped: it owns nothing at the start
 
 	objective_subgoals = {
 		sg_colonization_laws

@@ -829,6 +829,12 @@
    "why": "Sylvania is a blighted province; its human peasantry is cowed rather than extinct. Hunger of Kemmler's host and the Forest of Gloom are small.",
    "confidence": "low"
   },
+  "SYL": {
+   "canon": 112000,
+   "source": "INVENTED: canon gives no population for Sylvania in 2502 (#12146)",
+   "why": "Keeps the four Sylvanian states at about the 2.8M people they held under VSY before #12132 moved West Ostermark's slice to OSM: a poor, thin county, below Stirland (190,000).",
+   "confidence": "low"
+  },
   "WIS": {
    "canon": 300000,
    "source": "inferred: Empire provinces ranked by canon prominence (WFRP 4e Empire in Flames / Sigmar's Heirs, Total War)",
