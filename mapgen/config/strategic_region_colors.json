@@ -66,7 +66,11 @@
     "north_east_asia (new paint over the far-east mainland plus 13% of the old far_ocean_islands,",
     "states 369 and 678 among it). far_ocean_islands is now (57, 111, 160) (87% of its old paint,",
     "extended). Stubs: middle_dark_lands dark_lands, north_east_asia nippon (Claude's pick, where",
-    "369 and 678 already were); Chris to confirm."
+    "369 and 678 already were); Chris to confirm.",
+    "",
+    "Split 2026-11-29 (Chris): the two kislev swatches are two distinct strategic regions, not",
+    "shades of one; the 2026-11-26 reading folded them into one realm by mistake. (84, 152, 160) is",
+    "northern_kislev, (133, 143, 182) southern_kislev, both stub kislev. Names are placeholders."
   ],
   "source_image": "sources/oldworld-first/terraqueous_globe_reprojected - full.ora#strategic_regions",
   "fills": [
@@ -76,8 +80,8 @@
     { "rgb": [50, 255, 0], "realm": "athel_loren", "file_stem": "brettonia", "continent": "old_world" },
     { "rgb": [46, 80, 148], "realm": "southern_realms", "file_stem": "southern_realms", "continent": "old_world" },
     { "rgb": [40, 250, 120], "realm": "southern_realms", "file_stem": "southern_realms", "continent": "old_world" },
-    { "rgb": [133, 143, 182], "realm": "kislev", "file_stem": "kislev", "continent": "old_world" },
-    { "rgb": [84, 152, 160], "realm": "kislev", "file_stem": "kislev", "continent": "old_world" },
+    { "rgb": [133, 143, 182], "realm": "southern_kislev", "file_stem": "kislev", "continent": "old_world" },
+    { "rgb": [84, 152, 160], "realm": "northern_kislev", "file_stem": "kislev", "continent": "old_world" },
     { "rgb": [0, 0, 140], "realm": "norsca", "file_stem": "norsca", "continent": "old_world" },
     { "rgb": [100, 0, 140], "realm": "norsca", "file_stem": "norsca", "continent": "old_world" },
     { "rgb": [180, 120, 0], "realm": "northern_badlands", "file_stem": "badlands", "continent": "old_world" },
