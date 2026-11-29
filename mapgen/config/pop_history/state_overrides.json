@@ -4,7 +4,8 @@
   "Default mix: the state's homelands (common/history/states add_homeland, from mapgen/config/state_homelands.json; none = owner's primary cultures only), the owner's primary cultures counting double.",
   "'tags': a tag-wide default mix (shares sum to exactly 100). 'states': mode 'add' = minorities (shares sum < 100) are carved out of the default; mode 'replace' = the full mix (sum exactly 100).",
   "religion only where it differs from the culture's default; pop_type only where deliberate ('slaves' only where the owner's slavery law allows it).",
-  "'religion_splits': per listed tag or state (exactly one of 'tags' or 'states'; a state is {key, anchor}), 'share' percent of that culture's default-faith people (not of the state) follow 'religion'; the rest keep the culture default. Applied after the mix is rounded, so no other pop moves."
+  "'religion_splits': per listed tag or state (exactly one of 'tags' or 'states'; a state is {key, anchor}), 'share' percent of that culture's default-faith people (not of the state) follow 'religion'; the rest keep the culture default. Applied after the mix is rounded, so no other pop moves.",
+  "'barracks_staff': per listed tag, the day-1 barracks garrison is carved out of one typed row (culture 'from.culture', pop_type 'from.pop_type') of each (state, tag) that fields battalions in the emitted common/history/military_formations: battalions x the unit type's max_manpower / WORKING_ADULT_RATIO_BASE people, split by the production method's profession_ratio into 'officers' and 'soldiers' of the from row's culture. Totals and culture shares never move; a from row too small is a hard error; with no military history the carve is skipped with a warning (the pop pass runs again after generate_military_history.py)."
  ],
  "tags": {
   "BNR": {
@@ -274,14 +275,16 @@
     {
      "culture": "saurus",
      "share": 37,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465)."
+     "why": "Saurus: the warrior species (#8465). Typed peasants: day-1 subsistence work; the barracks carve (barracks_staff) moves the temple-cities' garrison into officers and soldiers."
     },
     {
      "culture": "kroxigor",
      "share": 8,
+     "pop_type": "laborers",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed laborers: the temple-cities' haulers."
     }
    ]
   },
@@ -296,14 +299,16 @@
     {
      "culture": "saurus",
      "share": 37,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465)."
+     "why": "Saurus: the warrior species (#8465). Typed peasants: day-1 subsistence work; the barracks carve (barracks_staff) moves the temple-cities' garrison into officers and soldiers."
     },
     {
      "culture": "kroxigor",
      "share": 8,
+     "pop_type": "laborers",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed laborers: the temple-cities' haulers."
     }
    ]
   },
@@ -318,14 +323,16 @@
     {
      "culture": "saurus",
      "share": 37,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465)."
+     "why": "Saurus: the warrior species (#8465). Typed peasants: day-1 subsistence work; the barracks carve (barracks_staff) moves the temple-cities' garrison into officers and soldiers."
     },
     {
      "culture": "kroxigor",
      "share": 8,
+     "pop_type": "laborers",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed laborers: the temple-cities' haulers."
     }
    ]
   },
@@ -340,14 +347,16 @@
     {
      "culture": "saurus",
      "share": 37,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465)."
+     "why": "Saurus: the warrior species (#8465). Typed peasants: day-1 subsistence work; the barracks carve (barracks_staff) moves the temple-cities' garrison into officers and soldiers."
     },
     {
      "culture": "kroxigor",
      "share": 8,
+     "pop_type": "laborers",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed laborers: the temple-cities' haulers."
     }
    ]
   },
@@ -362,14 +371,16 @@
     {
      "culture": "saurus",
      "share": 37,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465)."
+     "why": "Saurus: the warrior species (#8465). Typed peasants: day-1 subsistence work; the barracks carve (barracks_staff) moves the temple-cities' garrison into officers and soldiers."
     },
     {
      "culture": "kroxigor",
      "share": 8,
+     "pop_type": "laborers",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed laborers: the temple-cities' haulers."
     }
    ]
   },
@@ -384,14 +395,16 @@
     {
      "culture": "saurus",
      "share": 22,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465)."
+     "why": "Saurus: the warrior species (#8465). Typed peasants: a decentralized holding has no barracks or buildings, so its Saurus start on the land."
     },
     {
      "culture": "kroxigor",
      "share": 8,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed peasants: a decentralized holding has no buildings to labour in."
     }
    ]
   },
@@ -406,14 +419,16 @@
     {
      "culture": "saurus",
      "share": 22,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465)."
+     "why": "Saurus: the warrior species (#8465). Typed peasants: a decentralized holding has no barracks or buildings, so its Saurus start on the land."
     },
     {
      "culture": "kroxigor",
      "share": 8,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed peasants: a decentralized holding has no buildings to labour in."
     }
    ]
   },
@@ -428,14 +443,16 @@
     {
      "culture": "saurus",
      "share": 22,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465)."
+     "why": "Saurus: the warrior species (#8465). Typed peasants: a decentralized holding has no barracks or buildings, so its Saurus start on the land."
     },
     {
      "culture": "kroxigor",
      "share": 8,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed peasants: a decentralized holding has no buildings to labour in."
     }
    ]
   },
@@ -450,14 +467,16 @@
     {
      "culture": "saurus",
      "share": 22,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465)."
+     "why": "Saurus: the warrior species (#8465). Typed peasants: a decentralized holding has no barracks or buildings, so its Saurus start on the land."
     },
     {
      "culture": "kroxigor",
      "share": 8,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed peasants: a decentralized holding has no buildings to labour in."
     }
    ]
   },
@@ -472,14 +491,16 @@
     {
      "culture": "saurus",
      "share": 22,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Saurus: the warrior species (#8465)."
+     "why": "Saurus: the warrior species (#8465). Typed peasants: a decentralized holding has no barracks or buildings, so its Saurus start on the land."
     },
     {
      "culture": "kroxigor",
      "share": 8,
+     "pop_type": "peasants",
      "source": "canon: Skinks most numerous, Kroxigor few (Lexicanum; loremaster note 173888 on #10188); inferred: shares (#8465)",
-     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465)."
+     "why": "Kroxigor: few, the heavy labourers and shock troops (#8465). Typed peasants: a decentralized holding has no buildings to labour in."
     }
    ]
   },
@@ -678,6 +699,28 @@
    ]
   }
  },
+ "barracks_staff": [
+  {
+   "tags": [
+    "HEX",
+    "ITZ",
+    "XLA",
+    "TLX",
+    "PAH"
+   ],
+   "pm": "pm_samurai_training",
+   "officers": "saurus",
+   "soldiers": [
+    "saurus"
+   ],
+   "from": {
+    "culture": "saurus",
+    "pop_type": "peasants"
+   },
+   "source": "Chris, 2026-11-28 (#8465 note 226014: Saurus-only day-1 barracks); canon: Saurus are the warrior caste of the temple-cities (WFB 8e Lizardmen); engine: pm_samurai_training (common/production_methods/05_military.txt, unlocked by law_warrior_caste) staffs 75 soldiers : 25 officers",
+   "why": "The engine spawns every untyped starting pop as a laborer and staffs the barracks from whoever qualifies, so Skinks took the soldier and officer posts. Pinning the garrison to Saurus pops from day 1 keeps the species on the work they were spawned for."
+  }
+ ],
  "states": [
   {
    "key": "STATE_REIKLAND_PROPER",
