@@ -17,6 +17,19 @@ venv. Subcommands (see SKILL.md for the workflow):
   sheets                                      the two flat 12 px dot sheets (copies, never the originals)
   all                                         build + fit + render + sheets
 
+Picking aids (added 2026-11-29 from the Southlands run; see .claude/skills/dot-warp/SKILL.md):
+  init ... --dark-water X0 Y0 X1 Y1 [--water-t T]   sepia parchment: water = dark smooth areas joined
+                                              to the box edge (the blue-water rule finds nothing there)
+  extreme  s|c water|land|coast x0 y0 x1 y1 N|S|E|W|NE|NW|SE|SW   exact extreme pixel of a landmark
+  ascii    s|c x0 y0 x1 y1 [--step N]         print the source water mask or canvas coast as text
+  wcrop    X0 Y0 X1 Y1 [--scale S]            source warped into a canvas box, canvas coast and rivers on top
+  wside    X0 Y0 X1 Y1 [--scale S]            warped source | canvas, same box and grid
+  zoom     [name ...] [--r R]                 one montage of tight pairs around each dot: the check every
+                                              pick must pass before a report
+  overlay  PATH --scale SX SY [--offset OX OY] --rgb R G B [--draw R G B]
+                                              draw an image aligned to the source (e.g. a debug export's
+                                              rivers) on every source panel: source px = image px * scale + offset
+
 --work DIR selects the work folder on every subcommand (default: the most recently initialised one,
 recorded in scratchpad/dots/.current).
 """
@@ -84,6 +97,8 @@ def cmd_init(a):
     cfg.setdefault('water_br', 12)
     cfg.setdefault('water_gr', 8)
     cfg.setdefault('regions', {})
+    if a.dark_water:
+        cfg['dark_water'] = dict(box=a.dark_water, t=a.water_t)
     json.dump(cfg, open(cfg_path, 'w'), indent=1)
     os.makedirs(ROOT_SCRATCH, exist_ok=True)
     open(os.path.join(ROOT_SCRATCH, '.current'), 'w').write(W)
@@ -119,12 +134,30 @@ def cmd_init(a):
 
 
 def src_water(s, cfg):
+    if cfg.get('dark_water'):
+        return src_water_dark(s, cfg['dark_water'])
     r, g, b, al = (s[..., i].astype(int) for i in range(4))
     water = ((b - r) > cfg['water_br']) & ((g - r) > cfg['water_gr']) & (al > 0)
     land = ~water & (al > 0)
     lab, _ = nd.label(land); ar = np.bincount(lab.ravel()); land = (ar[lab] >= 40) & (lab > 0)
     lab, _ = nd.label(~land & (al > 0)); ar = np.bincount(lab.ravel()); water = (ar[lab] >= 25) & (lab > 0)
     return water, ~water & (al > 0)
+
+
+def src_water_dark(s, dw):
+    """Sepia parchment (the TWW3 Immortal Empires map): sea is darker and smoother than land, with a dark rim
+    at the coast. Inside the box only: smoothed brightness <= t is water, region-border lines are closed off
+    (6 px disk), and only water joined to the box edge counts. Dark mountains or jungle stipple can still leak
+    in through gaps: kind 'coast' snapping is safe on open coast, inland picks use kind 'point'."""
+    x0, y0, x1, y1 = dw['box']; H, Wd = s.shape[:2]
+    L = s[y0:y1, x0:x1, :3].astype(float).mean(2); land = nd.gaussian_filter(L, 2.0) > dw['t']
+    yy, xx = np.mgrid[-6:7, -6:7]; land = nd.binary_closing(land, structure=(xx * xx + yy * yy) <= 36) | land
+    lab, _ = nd.label(~land); ar = np.bincount(lab.ravel())
+    edge = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])); edge = edge[edge > 0]
+    w = np.isin(lab, edge) & (ar[lab] >= 20000)
+    water = np.zeros((H, Wd), bool); water[y0:y1, x0:x1] = w
+    land_all = np.zeros((H, Wd), bool); land_all[y0:y1, x0:x1] = ~w
+    return water, land_all
 
 
 # ---------------------------------------------------------------- drawing helpers
@@ -175,9 +208,30 @@ def draw_dots(d, dots, key, b, k, label='name'):
             d.text((X + 8, Y - 8), t, fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0))
 
 
+_OVERLAY_CACHE = {}
+
+
+def source_crop(W, im, b):
+    """Source crop with every configured overlay (an image aligned to the source frame) drawn on."""
+    ov = load_cfg(W).get('src_overlays', [])
+    if not ov:
+        return im.crop(b)
+    a = np.array(im.crop(b)); ys, xs = np.mgrid[b[1]:b[3], b[0]:b[2]]
+    for o in ov:
+        if o['path'] not in _OVERLAY_CACHE:
+            _OVERLAY_CACHE[o['path']] = np.array(Image.open(o['path']).convert('RGB')).astype(int)
+        src = _OVERLAY_CACHE[o['path']]
+        u = ((xs - o['offset'][0]) / o['scale'][0]).astype(int); v = ((ys - o['offset'][1]) / o['scale'][1]).astype(int)
+        ok = (u >= 0) & (u < src.shape[1]) & (v >= 0) & (v < src.shape[0])
+        px = src[np.clip(v, 0, src.shape[0] - 1), np.clip(u, 0, src.shape[1] - 1)]
+        m = ok & (np.abs(px - np.array(o['rgb'])).max(-1) <= o.get('tol', 10))
+        a[m] = o['draw']
+    return Image.fromarray(a)
+
+
 def panel(W, im, b, H, dots, key, canvas=False, label='name'):
     k = H / (b[3] - b[1])
-    base = canvas_crop(W, im, b) if canvas else im.crop(b)
+    base = canvas_crop(W, im, b) if canvas else source_crop(W, im, b)
     p = base.resize((max(1, int((b[2] - b[0]) * k)), H), Image.LANCZOS)
     d = draw_grid(p, b, k); draw_dots(d, dots, key, b, k, label)
     return p
@@ -213,10 +267,11 @@ def cmd_pair(a):
 def cmd_water(a):
     W = work_dir(a); cfg = load_cfg(W)
     s = load_rgba(cfg['src'])[a.y0:a.y1, a.x0:a.x1]
-    water, _ = src_water(np.pad(s, ((1, 1), (1, 1), (0, 0)), mode='edge'), cfg)
-    water = water[1:-1, 1:-1]
-    r, g, b = (s[..., i].astype(int) for i in range(3))
-    raw = ((b - r) > cfg['water_br']) & ((g - r) > cfg['water_gr'])
+    if cfg.get('dark_water'):  # the saved mask is the classification snapping uses
+        raw = np.asarray(np.load(os.path.join(W, 'src_water.npy'), mmap_mode='r')[a.y0:a.y1, a.x0:a.x1])
+    else:
+        r, g, b = (s[..., i].astype(int) for i in range(3))
+        raw = ((b - r) > cfg['water_br']) & ((g - r) > cfg['water_gr'])
     o = s[..., :3].astype(float); o[raw] = o[raw] * 0.4 + np.array([255, 0, 0]) * 0.6
     im = Image.fromarray(o.astype(np.uint8)).resize(((a.x1 - a.x0) * a.k, (a.y1 - a.y0) * a.k), Image.NEAREST)
     draw_grid(im, (a.x0, a.y0, a.x1, a.y1), a.k)
@@ -487,11 +542,128 @@ def cmd_all(a):
     cmd_build(a); cmd_fit(a); cmd_render(a); cmd_sheets(a)
 
 
+# ---------------------------------------------------------------- picking aids (2026-11-29)
+DIRS = {'N': (0, -1), 'S': (0, 1), 'E': (1, 0), 'W': (-1, 0), 'NE': (1, -1), 'NW': (-1, -1), 'SE': (1, 1), 'SW': (-1, 1)}
+
+
+def side_mask(W, side, what):
+    if side == 'c':
+        return np.load(os.path.join(W, 'canvas_coasts.npy'), mmap_mode='r')
+    w = np.load(os.path.join(W, 'src_water.npy'), mmap_mode='r')
+    return w if what == 'water' else ~np.asarray(w)
+
+
+def cmd_extreme(a):
+    """Reading a pixel off a gridded crop by eye was off by 15-90 px in the Southlands run; this is exact.
+    Source 'land'/'water' take the pixels of that class that touch the other one (the coast on its side)."""
+    W = work_dir(a); x0, y0, x1, y1 = a.box
+    if a.side == 's':
+        w = np.asarray(np.load(os.path.join(W, 'src_water.npy'), mmap_mode='r')[y0 - 1:y1 + 1, x0 - 1:x1 + 1])
+        m = (~w & nd.binary_dilation(w)) if a.what == 'land' else (w & nd.binary_dilation(~w))
+        m = m[1:-1, 1:-1]
+    else:
+        m = np.asarray(np.load(os.path.join(W, 'canvas_coasts.npy'), mmap_mode='r')[y0:y1, x0:x1])
+    ys, xs = np.nonzero(m)
+    if not len(xs):
+        sys.exit('nothing of that kind in the box')
+    dx, dy = DIRS[a.dir]; s = xs * dx + ys * dy; i = np.flatnonzero(s == s.max()); j = i[len(i) // 2]
+    x, y = int(xs[j] + x0), int(ys[j] + y0)
+    edge = x in (x0, x1 - 1) or y in (y0, y1 - 1)
+    print(x, y, '  <- ON THE BOX EDGE: the extreme lies outside, or a border line leaked into the mask; widen or check with ascii' if edge else '')
+
+
+def cmd_ascii(a):
+    W = work_dir(a); x0, y0, x1, y1 = a.box
+    m = np.asarray(side_mask(W, a.side, 'water')[y0:y1, x0:x1]); ch = '~' if a.side == 's' else '#'
+    print('cols every', a.step, 'px from x', x0)
+    for y in range(0, m.shape[0], a.step):
+        print(y0 + y, ''.join(ch if v else '.' for v in m[y, ::a.step]))
+
+
+def warped_canvas_box(W, b, sc):
+    cfg = load_cfg(W); dots = load_dots(W)
+    if len(dots) < 4:
+        sys.exit('needs at least 4 dots')
+    Sx = np.array([o['src'] for o in dots], float); Cx = np.array([o['canvas'] for o in dots], float)
+    inv = tps(Cx, Sx); X0, Y0, X1, Y1 = b; w, h = int((X1 - X0) * sc), int((Y1 - Y0) * sc); st = 4
+    gy, gx = np.mgrid[0:h:st, 0:w:st]; sm = inv(np.c_[X0 + gx.ravel() / sc, Y0 + gy.ravel() / sc]).reshape(gy.shape + (2,))
+    yy, xx = np.mgrid[0:h, 0:w]
+    mx = nd.map_coordinates(sm[..., 0], [yy / st, xx / st], order=1); my = nd.map_coordinates(sm[..., 1], [yy / st, xx / st], order=1)
+    lo = np.floor([mx.min(), my.min()]).astype(int) - 2; hi = np.ceil([mx.max(), my.max()]).astype(int) + 2
+    S = Image.open(cfg['src']).convert('RGB'); lo = np.maximum(lo, 0); hi = np.minimum(hi, [S.width, S.height])
+    if (hi <= lo).any():
+        sys.exit('that canvas box maps outside the source')
+    sb = (int(lo[0]), int(lo[1]), int(hi[0]), int(hi[1]))
+    S = np.array(source_crop(W, S, sb)).astype(float)
+    a = np.stack([nd.map_coordinates(S[..., c], [my - sb[1], mx - sb[0]], order=1, cval=40) for c in range(3)], -1)
+    return a.clip(0, 255).astype(np.uint8), dots, (w, h)
+
+
+def grid_dots(im, b, sc, dots):
+    d = draw_grid(im, b, sc); draw_dots(d, dots, 'canvas', b, sc); return im
+
+
+def cmd_wcrop(a):
+    W = work_dir(a); b = tuple(a.box); arr, dots, (w, h) = warped_canvas_box(W, b, a.scale)
+    for nm, col in (('canvas_rivers.npy', (40, 90, 255)), ('canvas_coasts.npy', (0, 230, 255))):
+        p = os.path.join(W, nm)
+        if os.path.exists(p):
+            m = np.asarray(np.load(p, mmap_mode='r')[b[1]:b[3], b[0]:b[2]]).astype(np.uint8) * 255
+            m = np.array(Image.fromarray(m).resize((w, h), Image.NEAREST)) > 0
+            arr[nd.binary_dilation(m) if a.scale > 1.5 else m] = col
+    out = os.path.join(W, 'wcrop.png'); grid_dots(Image.fromarray(arr), b, a.scale, dots).save(out); print(out, (w, h))
+
+
+def cmd_wside(a):
+    W = work_dir(a); b = tuple(a.box); arr, dots, (w, h) = warped_canvas_box(W, b, a.scale)
+    C = canvas_crop(W, Image.open(load_cfg(W)['canvas']).convert('RGB'), b).resize((w, h), Image.LANCZOS)
+    out = side_by_side(grid_dots(Image.fromarray(arr), b, a.scale, dots), grid_dots(C, b, a.scale, dots), os.path.join(W, 'wside.png'))
+    print(out)
+
+
+def cmd_zoom(a):
+    W = work_dir(a); cfg = load_cfg(W); S, C = images(cfg); dots = load_dots(W)
+    sel = [o for o in dots if not a.names or o['name'] in a.names]
+    if not sel:
+        sys.exit('no such dots (run build after set)')
+    tiles = []
+    for o in sel:
+        sx, sy = o['src']; cx, cy = o['canvas']; r, rc = a.r, int(a.r * 0.8)
+        t = side_by_side(panel(W, S, (sx - r, sy - r, sx + r, sy + r), 300, dots, 'src'),
+                         panel(W, C, (cx - rc, cy - rc, cx + rc, cy + rc), 300, dots, 'canvas', True), os.path.join(W, 'pair.png'))
+        im = Image.open(t).convert('RGB'); d = ImageDraw.Draw(im); d.rectangle([0, 0, 220, 16], fill=(0, 0, 0))
+        d.text((4, 2), f'{o["name"]} ({o["confidence"]})', fill=(255, 255, 0)); tiles.append(im)
+    cols = 2; tw = max(t.width for t in tiles); th = max(t.height for t in tiles); rows = (len(tiles) + cols - 1) // cols
+    M = Image.new('RGB', (tw * cols, th * rows), (30, 30, 30))
+    for i, t in enumerate(tiles):
+        M.paste(t, ((i % cols) * tw, (i // cols) * th))
+    k = min(1.0, 1400 / M.width); M = M.resize((int(M.width * k), int(M.height * k)), Image.LANCZOS)
+    out = os.path.join(W, 'zoom_montage.png'); M.save(out); print(out, len(tiles), 'dots: each dot must sit ON its landmark on both sides')
+
+
+def cmd_overlay(a):
+    W = work_dir(a); cfg = load_cfg(W)
+    o = dict(path=a.path, scale=a.scale, offset=a.offset, rgb=a.rgb, draw=a.draw or a.rgb, tol=a.tol)
+    cfg['src_overlays'] = [x for x in cfg.get('src_overlays', []) if x['path'] != a.path] + [o]
+    json.dump(cfg, open(os.path.join(W, 'config.json'), 'w'), indent=1); print('overlay set:', o)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--work')
     sp = ap.add_subparsers(dest='cmd', required=True)
-    p = sp.add_parser('init'); p.add_argument('--src', required=True); p.add_argument('--canvas'); p.add_argument('--ora'); p.set_defaults(f=cmd_init)
+    p = sp.add_parser('init'); p.add_argument('--src', required=True); p.add_argument('--canvas'); p.add_argument('--ora')
+    p.add_argument('--dark-water', type=int, nargs=4, metavar=('X0', 'Y0', 'X1', 'Y1')); p.add_argument('--water-t', type=float, default=150)
+    p.set_defaults(f=cmd_init)
+    p = sp.add_parser('extreme'); p.add_argument('side', choices='sc'); p.add_argument('what', choices=('water', 'land', 'coast'))
+    p.add_argument('box', type=int, nargs=4); p.add_argument('dir', choices=list(DIRS)); p.set_defaults(f=cmd_extreme)
+    p = sp.add_parser('ascii'); p.add_argument('side', choices='sc'); p.add_argument('box', type=int, nargs=4); p.add_argument('--step', type=int, default=2); p.set_defaults(f=cmd_ascii)
+    for nm, f in (('wcrop', cmd_wcrop), ('wside', cmd_wside)):
+        p = sp.add_parser(nm); p.add_argument('box', type=int, nargs=4); p.add_argument('--scale', type=float, default=1.0); p.set_defaults(f=f)
+    p = sp.add_parser('zoom'); p.add_argument('names', nargs='*'); p.add_argument('--r', type=int, default=50); p.set_defaults(f=cmd_zoom)
+    p = sp.add_parser('overlay'); p.add_argument('path'); p.add_argument('--scale', type=float, nargs=2, required=True)
+    p.add_argument('--offset', type=float, nargs=2, default=[0, 0]); p.add_argument('--rgb', type=int, nargs=3, required=True)
+    p.add_argument('--draw', type=int, nargs=3); p.add_argument('--tol', type=int, default=10); p.set_defaults(f=cmd_overlay)
     p = sp.add_parser('crop'); p.add_argument('which', choices='sc'); [p.add_argument(x, type=int) for x in ('x0', 'y0', 'x1', 'y1')]; p.add_argument('--h', type=int, default=700); p.set_defaults(f=cmd_crop)
     p = sp.add_parser('pair'); [p.add_argument(x, type=int) for x in ('sx0', 'sy0', 'sx1', 'sy1', 'cx0', 'cy0', 'cx1', 'cy1')]; p.add_argument('--h', type=int, default=700); p.set_defaults(f=cmd_pair)
     p = sp.add_parser('tile'); [p.add_argument(x, type=int) for x in ('sx0', 'sy0', 'size')]; p.set_defaults(f=cmd_tile)
