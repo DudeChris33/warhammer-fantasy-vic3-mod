@@ -425,20 +425,44 @@ ESH = {
 	}
 }
 
-# SCU — Clan Scruten. A key, for the clan that holds the under-city enclaves.
-# Heraldry (#10199): soft: no canon blazon read. Disclosed substitution: ce_key_bremen (also KHI in 04_karaz_ankor, golden on green) for the keys to the cities above
-# Texture and colour-slot count confirmed from existing usage in this mod's COA files. Own charge,
-# shared by no other tag.
+# SCU — Clan Scruten, the Grey Seers' Warlord Clan of Seerlord Kritislik (wiki and Lexicanum "Clan
+# Scruten", Uniforms & Heraldry of the Skaven p. 56). Canon-firm: white and grey ragged robes, and
+# Kritislik's personal rune is common in the clan's iconography; the generic Warlord Clan banner is a
+# ragged cloth with the Horned Rat's rough triangle (wiki "Skaven", "Horned Rat"). Soft: the rune is
+# read from Lexicanum's banner image as a gold diamond with an eye; drawn here as a gold lozenge with
+# a grey pierced centre, on a white triangle, inside a ragged white-toothed edge on grey. Redrawn
+# 2026-11-29 (#3622; Chris rejected the key and a first rune draft, picked this from a sheet).
+# Disclosed reuse: ce_triangle is also 04_karaz_ankor.txt's KAK and SAA (SAA's is the same Horned Rat
+# triangle, black on dirty iron); ce_rhombus also in 04_karaz_ankor.txt and 19_lustria.txt.
+# Slots: pattern_border_triangles has no vanilla usage; its blue channel carries a third colour (read
+# from the texture, 2026-11-29), so color3 is set, the same white as color2. ce_triangle 2 (vanilla
+# common/coat_of_arms/coat_of_arms/02_countries.txt:11627); ce_rhombus 3 (vanilla 02_countries.txt:18669);
+# ce_frame_circle 3 (vanilla 03_random_communist.txt:373).
 SCU = {
-	pattern = "pattern_solid.tga"
-	color1 = "brown"
-	color2 = "brown"
+	pattern = "pattern_border_triangles.dds"
+	color1 = "grey"
+	color2 = "white"
+	color3 = "white"
 
 	colored_emblem = {
-		texture = "ce_key_bremen.dds"
-		color1 = "golden"
-		color2 = "golden"
-		instance = { position = { 0.5 0.5 } scale = { 0.6 0.6 } }
+		texture = "ce_triangle.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.55 } scale = { 0.85 0.85 } }
+	}
+	colored_emblem = {
+		texture = "ce_rhombus.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "yellow"
+		instance = { position = { 0.5 0.58 } scale = { 0.2 0.3 } }
+	}
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		color1 = "grey"
+		color2 = "grey"
+		color3 = "grey"
+		instance = { position = { 0.5 0.58 } scale = { 0.09 0.09 } }
 	}
 }
 

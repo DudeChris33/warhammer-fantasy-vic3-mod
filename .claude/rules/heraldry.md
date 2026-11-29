@@ -43,8 +43,10 @@ mod's own files gets no coat of arms and no flag.
   	}
   }
   ```
-  `pattern` always takes exactly `color1`+`color2` (no `color3`) across every
-  pattern in the vanilla catalog. A `colored_emblem`'s colour-slot count
+  A `pattern` takes `color1`+`color2`, plus `color3` where the pattern's blue
+  channel carries a third colour (vanilla sets `color3` on 288 pattern blocks;
+  `pattern_border_triangles` and `pattern_border_double` are such patterns —
+  read the texture's channels when no usage exists). A `colored_emblem`'s colour-slot count
   (2 or 3) is emblem-specific and must be confirmed from a real vanilla (or
   vendored) usage — never guessed; where only a partial usage is found, the
   unconfirmed slot is set defensively to the same tone as slot 1 (the
