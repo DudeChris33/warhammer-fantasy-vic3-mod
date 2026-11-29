@@ -61,6 +61,11 @@ buildings (else ``topup_default``: capped, non-arable resource buildings only) f
 the ordinary gate, until it reaches the target; an ``accepted_idle`` row skips it, and a unit left over is warned with
 the reason.
 
+With ``topup_mine_budget`` (a world cap on starting levels per mine type) the plan runs twice: the first pass tops up
+uncapped and measures each holding's need in mine levels; ``mine_quotas`` gives each type's room (its cap less the
+levels overrides and profiles place) first to the holdings that pass brings to the target, whole and fewest levels
+first, then shares the rest in proportion to need; the second pass tops up within those quotas.
+
 Pure and deterministic: no clock, no filesystem beyond the paths handed in.
 """
 
@@ -622,6 +627,7 @@ class Config:
     idle_target: float = 0.5                                    # idle top-up (#11821): target idle share of the workforce
     topup_default: list[str] = field(default_factory=list)      # top-up order of an archetype without its own ``topup``
     accepted_idle: list[dict] = field(default_factory=list)     # (state, tag) units Chris accepts over the target, by name
+    mine_budget: dict[str, int] = field(default_factory=dict)   # world cap on starting levels per mine type ({} = none)
 
 
 def _need(d: dict, keys, where: str) -> None:
@@ -692,8 +698,19 @@ def load_config(d: Path) -> Config:
         if (o["key"], o["tag"]) in seen:
             raise BuildingHistoryError(f"state_overrides.json accepted_idle {n}: {o['key']} / {o['tag']} is listed twice")
         seen.add((o["key"], o["tag"]))
+    budget: dict[str, int] = {}
+    mb = prof.get("topup_mine_budget")
+    if mb is not None:
+        if not isinstance(mb, dict) or not isinstance(mb.get("levels"), dict) or not mb["levels"]:
+            raise BuildingHistoryError("profiles.json topup_mine_budget: needs a non-empty 'levels' object {mine id: levels}")
+        _need(mb, ("source", "why"), "profiles.json topup_mine_budget")
+        for b, n in mb["levels"].items():
+            if not isinstance(b, str) or isinstance(n, bool) or not isinstance(n, int) or n < 0:
+                raise BuildingHistoryError(f"profiles.json topup_mine_budget: {b!r} must map to levels >= 0 (got {n!r})")
+            budget[b] = n
     return Config(cap, prof["archetypes"], prof["tags"], ov["states"], bl["blocked_by_resources"],
-                  bl["blocked_by_tech"], bl.get("gaps", []), float(target), list(prof["topup_default"]), accepted)
+                  bl["blocked_by_tech"], bl.get("gaps", []), float(target), list(prof["topup_default"]), accepted,
+                  budget)
 
 
 # ---------------------------------------------------------------------------
@@ -725,6 +742,18 @@ class Unit:
     accepted: bool = False                                          # an ``accepted_idle`` row names this unit
     topup: list[tuple[str, int]] = field(default_factory=list)      # (building, levels) the top-up added
     topup_short: str = ""                                           # why the unit stays over the target, "" otherwise
+    mine_cut: dict[str, int] = field(default_factory=dict)          # mine levels the world mine budget withheld
+
+
+@dataclass
+class MineBudgetRow:
+    """One mine type under ``topup_mine_budget`` (#11821): the world cap, the levels overrides and profiles place
+    (``fixed``), what the top-up wanted with no cap (``demand``) and what it placed."""
+    building: str
+    budget: int
+    fixed: int
+    demand: int
+    placed: int
 
 
 @dataclass
@@ -734,6 +763,7 @@ class Plan:
     warnings: list[str]
     coverage: list["PortPiece"] = field(default_factory=list)
     idle_target: float = 0.5
+    mines: list[MineBudgetRow] = field(default_factory=list)
 
 
 def _ownership_mode(b: Building, laws: frozenset[str], resolved: bool) -> str | None:
@@ -794,6 +824,12 @@ def _check_topup_ids(cfg: Config, world: World) -> None:
                 raise BuildingHistoryError(f"{where}: topup names unknown building {bid!r}")
             if b.file not in RESOURCE_FILES or b.file in ARABLE_FILES:
                 raise BuildingHistoryError(f"{where}: topup building {bid!r} is not a capped (non-arable) resource building")
+            if cfg.mine_budget and b.file == MINE_FILE and bid not in cfg.mine_budget:
+                raise BuildingHistoryError(f"{where}: topup mine {bid!r} has no entry in profiles.json topup_mine_budget")
+    for bid in cfg.mine_budget:
+        b = world.buildings.get(bid)
+        if b is None or b.file != MINE_FILE:
+            raise BuildingHistoryError(f"profiles.json topup_mine_budget: {bid!r} is not a mine ({MINE_FILE}) building")
 
 
 def subsistence_jobs_per_level(world: World, key: str, tag: str) -> int:
@@ -895,13 +931,37 @@ def plan(cfg: Config, world: World) -> Plan:
         elif b.file not in RESOURCE_FILES:
             raise BuildingHistoryError(f"blocked.json: {o['building']} is not a resource building")
 
-    coverage: list[PortPiece] = []
-    for tag in sorted(by_tag):
-        units = sorted(by_tag[tag], key=lambda u: (-u.pop, u.key))
-        ts = world.tags.get(tag) or TagState(frozenset(), frozenset(), False, "no country history block")
-        prof = dict(cfg.archetypes[cfg.tags[tag]["archetype"]])
-        prof.update(cfg.tags[tag].get("set", {}))
-        coverage += _plan_tag(tag, units, ts, prof, cfg, world)
+    def run(quotas):
+        units_by_tag = {t: [Unit(u.key, u.tag, u.pop) for u in us] for t, us in by_tag.items()}
+        cov: list[PortPiece] = []
+        for tag in sorted(units_by_tag):
+            units = sorted(units_by_tag[tag], key=lambda u: (-u.pop, u.key))
+            ts = world.tags.get(tag) or TagState(frozenset(), frozenset(), False, "no country history block")
+            prof = dict(cfg.archetypes[cfg.tags[tag]["archetype"]])
+            prof.update(cfg.tags[tag].get("set", {}))
+            cov += _plan_tag(tag, units, ts, prof, cfg, world, quotas)
+        return units_by_tag, cov
+
+    mines: list[MineBudgetRow] = []
+    if cfg.mine_budget:
+        # world mine budget (#11821): pass 1 runs the top-up uncapped to measure each holding's need in mine levels;
+        # mine_quotas shares the room each type has left under its budget out by that need; pass 2 runs capped
+        first, _ = run(None)
+        quotas, mines = mine_quotas(cfg, [u for us in first.values() for u in us])
+        by_tag, coverage = run(quotas)
+        wanted = {(u.key, u.tag): dict(u.topup) for us in first.values() for u in us}
+        for us in by_tag.values():
+            for u in us:
+                got = dict(u.topup)
+                u.mine_cut = {b: wanted[(u.key, u.tag)].get(b, 0) - got.get(b, 0) for b in sorted(cfg.mine_budget)
+                              if wanted[(u.key, u.tag)].get(b, 0) > got.get(b, 0)}
+        for row in mines:
+            row.placed = sum(n for us in by_tag.values() for u in us for b, n in u.topup if b == row.building)
+            if row.placed > max(row.budget - row.fixed, 0):
+                raise BuildingHistoryError(f"topup_mine_budget: {row.building} top-up placed {row.placed} levels, over the "
+                                           f"{max(row.budget - row.fixed, 0)} left under its budget")
+    else:
+        by_tag, coverage = run(None)
     for u in sorted((u for us in by_tag.values() for u in us), key=lambda u: (u.key, u.tag)):
         over = u.idle_after > cfg.idle_target * u.workforce
         if u.accepted and not over:
@@ -915,7 +975,53 @@ def plan(cfg: Config, world: World) -> Plan:
     allu = [u for us in by_tag.values() for u in us]
     for u in sorted(allu, key=lambda u: (u.key, u.tag)):
         files[file_of[u.key]].append(u)
-    return Plan(files, sorted(allu, key=lambda u: (u.key, u.tag)), warnings, coverage, cfg.idle_target)
+    return Plan(files, sorted(allu, key=lambda u: (u.key, u.tag)), warnings, coverage, cfg.idle_target, mines)
+
+
+def share_budget(demand: dict[tuple[str, str], int], room: int) -> dict[tuple[str, str], int]:
+    """Share ``room`` levels out over the holdings in proportion to their ``demand`` (largest remainder; ties by
+    (state, tag)). Everyone gets their whole demand when it fits; nobody gets more than it."""
+    total = sum(demand.values())
+    if total <= room:
+        return dict(demand)
+    room = max(room, 0)
+    out = {k: room * d // total for k, d in demand.items()}
+    rest = room - sum(out.values())
+    for k in sorted(demand, key=lambda k: (-(room * demand[k] % total), k))[:rest]:
+        out[k] += 1
+    return out
+
+
+def mine_quotas(cfg: Config, units: list[Unit]) -> tuple[dict[tuple[str, str], dict[str, int]], list[MineBudgetRow]]:
+    """Per-holding top-up mine quotas under ``topup_mine_budget`` (#11821), from an uncapped pass's ``units``.
+
+    A type's room is its budget less the levels overrides and profiles already place (never below 0); a holding's need
+    of a type is the levels the uncapped top-up placed. First, the holdings the uncapped pass brings to the idle target
+    are funded whole, fewest mine levels first (ties by state, tag), while every type they need still has the room:
+    a partial top-up that leaves a holding over the target closes nothing and still adds ore. Then each type's room
+    left is shared out in proportion to need over every holding not funded (``share_budget``)."""
+    need = {(u.key, u.tag): {b: n for b, n in u.topup if b in cfg.mine_budget and n > 0} for u in units}
+    rows: list[MineBudgetRow] = []
+    room: dict[str, int] = {}
+    for bid in sorted(cfg.mine_budget):
+        demand = sum(n.get(bid, 0) for n in need.values())
+        fixed = sum(x.levels for u in units for x in u.placed if x.building == bid) - demand
+        room[bid] = max(cfg.mine_budget[bid] - fixed, 0)
+        rows.append(MineBudgetRow(bid, cfg.mine_budget[bid], fixed, demand, 0))
+    quotas: dict[tuple[str, str], dict[str, int]] = {k: {} for k in need}
+    reach = {(u.key, u.tag) for u in units if u.idle_after <= cfg.idle_target * u.workforce}
+    funded: set[tuple[str, str]] = set()
+    for k in sorted((k for k in need if need[k] and k in reach), key=lambda k: (sum(need[k].values()), k)):
+        if all(room[b] >= n for b, n in need[k].items()):
+            for b, n in need[k].items():
+                room[b] -= n
+                quotas[k][b] = n
+            funded.add(k)
+    for bid in sorted(cfg.mine_budget):
+        demand = {k: n[bid] for k, n in need.items() if k not in funded and n.get(bid)}
+        for k, q in share_budget(demand, room[bid]).items():
+            quotas[k][bid] = q
+    return quotas, rows
 
 
 class _Ctx:
@@ -994,7 +1100,7 @@ def _try_place(u: Unit, bid: str, levels: int, ctx: _Ctx, remaining: list[int], 
         u.owner_levels[private] = u.owner_levels.get(private, 0) + levels
 
 
-def _plan_tag(tag, units, ts, prof, cfg, world) -> list[PortPiece]:
+def _plan_tag(tag, units, ts, prof, cfg, world, quotas=None) -> list[PortPiece]:
     ctx = _Ctx(tag, ts, world, cfg)
     state: dict[str, dict] = {}
     for u in units:
@@ -1078,7 +1184,7 @@ def _plan_tag(tag, units, ts, prof, cfg, world) -> list[PortPiece]:
         if len(u.placed) == placed_before:
             del u.dropped[mark:]
             u.dropped.append(("small-state minimum", "nothing fits within the job cap (rest stays on subsistence)"))
-    _topup(units, ts, prof, cfg, world, ctx, state)
+    _topup(units, ts, prof, cfg, world, ctx, state, quotas)
     # the game creates the owner buildings (manor house / financial district) from add_ownership; their
     # employment still counts against the job share, so add it here without emitting them
     for u in units:
@@ -1119,7 +1225,7 @@ def _topup_tiers(order: list[str], world: World) -> list[list[str]]:
     return tiers
 
 
-def _topup(units, ts, prof, cfg, world, ctx, state) -> None:
+def _topup(units, ts, prof, cfg, world, ctx, state, quotas=None) -> None:
     """Idle top-up (#11821). A unit whose idle estimate is over ``idle_target`` of its workforce gets levels of the
     archetype's ``topup`` buildings (else ``topup_default``) from its own unused capped resources, until the estimate
     reaches the target. The order is taken tier by tier (``_topup_tiers``): a fishing wharf or logging camp is a tier of
@@ -1129,7 +1235,9 @@ def _topup(units, ts, prof, cfg, world, ctx, state) -> None:
     of raising; the budget is what is left of the unit's ``workforce_share`` and of the 40 % hard cap, counting the
     owner-building jobs each level adds. Levels of a building the unit already has (profile or override) are added to
     that entry, so there is one ``create_building`` per building. A unit an ``accepted_idle`` row names is skipped. Why a
-    unit stays over the target is kept in ``Unit.topup_short``."""
+    unit stays over the target is kept in ``Unit.topup_short``. With ``quotas`` (the world mine budget's second pass,
+    ``mine_quotas``) a budgeted mine type is also limited to the unit's quota of it; the levels withheld go to
+    ``Unit.mine_cut``."""
     tiers = _topup_tiers(prof.get("topup") or cfg.topup_default, world)
     order = [bid for t in tiers for bid in t]
     accepted = {(o["key"], o["tag"]) for o in cfg.accepted_idle}
@@ -1147,13 +1255,22 @@ def _topup(units, ts, prof, cfg, world, ctx, state) -> None:
         s = state[u.key]
         capped = dict(r.capped)
         reasons: list[str] = []
+        held: list[str] = []
         budget_out = False
 
         def excess() -> float:
             return idle_estimate(world, u, u.jobs + _owner_jobs(u, world, ts), sj) - goal
 
-        def left(bid: str) -> int:
+        quota = quotas.get((u.key, u.tag), {}) if quotas is not None else None
+
+        def resource_left(bid: str) -> int:
             return capped.get(bid, 0) - s["cap"].get(bid, 0)
+
+        def left(bid: str) -> int:
+            n = resource_left(bid)
+            if quota is not None and bid in cfg.mine_budget:
+                n = min(n, quota.get(bid, 0) - dict(u.topup).get(bid, 0))
+            return n
 
         def hard() -> int:
             return int(JOB_SHARE_CAP * u.pop) - u.jobs - _owner_jobs(u, world, ts)
@@ -1201,7 +1318,7 @@ def _topup(units, ts, prof, cfg, world, ctx, state) -> None:
             cands = []
             for bid in tier:
                 if left(bid) <= 0:
-                    continue                                # no such resource, or used up already
+                    continue                                # no such resource, used up already, or no quota left
                 j = jobs_of(bid)
                 if j is not None:
                     cands.append((bid, *j))
@@ -1222,7 +1339,15 @@ def _topup(units, ts, prof, cfg, world, ctx, state) -> None:
                     if not place(bid, step, jpl, ojpl) or left(bid) <= 0:
                         cands.remove(c)
         if excess() > 0:
-            if not budget_out:
+            if quota is not None and not budget_out:
+                # budgeted mines the unit could still place (resource left, gate open) but its quota withholds
+                held = [b_ for b_ in order if b_ in cfg.mine_budget and left(b_) <= 0 < resource_left(b_)
+                        and jobs_of(b_) is not None]
+            if held:
+                reasons.append("world mine budget (topup_mine_budget) holds back resource left: "
+                               + ", ".join(f"{b_} {resource_left(b_)}" for b_ in dict.fromkeys(held))
+                               + "; the rest of the top-up order is used up")
+            elif not budget_out:
                 unused = {b_: left(b_) for b_ in order if left(b_) > 0}
                 reasons.append("resources: no unused capacity left in the top-up order's buildings"
                                + (f" (left but not placeable: {', '.join(f'{k} {v}' for k, v in unused.items())})" if unused else ""))
@@ -1521,16 +1646,28 @@ def markdown_report(cfg: Config, world: World, p: Plan) -> str:
           f"unworked arable levels, 0); jobs include the owner buildings, the subsistence jobs come from the state's "
           f"subsistence building's methods, the arable land is the owner's share. Over {p.idle_target:.0%} of the workforce, a "
           f"holding gets the top-up (its archetype's `topup` order, else `topup_default`) from its own unused capped "
-          f"resources, unless `accepted_idle` names it. Sorted by idle share before the top-up.\n",
-          "| State | Owner | Pops | Workforce | Idle before | Idle after | Top-up levels | Over target because |",
-          "|---|---|---|---|---|---|---|---|"]
+          f"resources, unless `accepted_idle` names it. *Mines held back* are the levels the world mine budget "
+          f"(`topup_mine_budget`) withheld from what the uncapped top-up would place. Sorted by idle share before the "
+          f"top-up.\n",
+          "| State | Owner | Pops | Workforce | Idle before | Idle after | Top-up levels | Mines held back | Over target because |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for u in sorted(p.units, key=lambda u: (-(u.idle_before / u.workforce if u.workforce else 0), u.key, u.tag)):
         if not u.workforce:
             continue
         add = ", ".join(f"{b.removeprefix('building_')} {n}" for b, n in u.topup) or "-"
+        cut = ", ".join(f"{b.removeprefix('building_')} {n}" for b, n in u.mine_cut.items()) or "-"
         why = "accepted (`accepted_idle`)" if u.accepted else (u.topup_short or "-")
         L.append(f"| {u.key} | {u.tag} | {u.pop:,} | {u.workforce:,.0f} | {u.idle_before / u.workforce:.1%} | "
-                 f"{u.idle_after / u.workforce:.1%} | {add} | {why} |")
+                 f"{u.idle_after / u.workforce:.1%} | {add} | {cut} | {why} |")
+    if p.mines:
+        L += ["", "### World mine budget (`topup_mine_budget`)\n",
+              "Per mine type: the world cap on starting levels, the levels overrides and profiles place (*fixed*), what the "
+              "top-up would place with no cap (*wanted*), and what it placed. The top-up's room is the cap less *fixed*; it "
+              "funds whole the holdings an uncapped top-up brings to the target, fewest mine levels first, then shares the "
+              "rest in proportion to need.\n",
+              "| Mine | Budget | Fixed | Top-up wanted | Top-up placed | Start total |", "|---|---|---|---|---|---|"]
+        for r in p.mines:
+            L.append(f"| {r.building} | {r.budget} | {r.fixed} | {r.demand} | {r.placed} | {r.fixed + r.placed} |")
     L += ["", idle_summary(p)]
     L += ["", "**Warnings:**", ""] + ([f"- {w}" for w in p.warnings] or ["- none"])
     return "\n".join(L) + "\n"
@@ -1554,6 +1691,11 @@ def idle_summary(p: Plan) -> str:
     over_a = [u for u in p.units if u.idle_after > p.idle_target * u.workforce]
     acc = sum(1 for u in over_a if u.accepted)
     lv = sum(n for u in p.units for _, n in u.topup)
-    return (f"idle estimate (#11821): {after:,.0f} of {wf:,.0f} working adults idle ({after / wf:.1%}; {before / wf:.1%} "
-            f"before the top-up); holdings over {p.idle_target:.0%}: {over_b} -> {len(over_a)} ({acc} accepted); "
-            f"top-up {lv} levels in {sum(1 for u in p.units if u.topup)} holdings")
+    s = (f"idle estimate (#11821): {after:,.0f} of {wf:,.0f} working adults idle ({after / wf:.1%}; {before / wf:.1%} "
+         f"before the top-up); holdings over {p.idle_target:.0%}: {over_b} -> {len(over_a)} ({acc} accepted); "
+         f"top-up {lv} levels in {sum(1 for u in p.units if u.topup)} holdings")
+    if p.mines:
+        s += ("; mines at start " + ", ".join(f"{r.building.removeprefix('building_')} {r.fixed + r.placed}/{r.budget}"
+                                              for r in p.mines)
+              + f" (top-up wanted {sum(r.demand for r in p.mines)}, placed {sum(r.placed for r in p.mines)})")
+    return s

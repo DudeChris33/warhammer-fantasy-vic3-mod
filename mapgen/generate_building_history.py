@@ -240,6 +240,40 @@ def run_fixture_check(fixture: Path) -> None:
         assert logs == [(2, "profile logging")], logs
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    # world mine budget (#11821): uncapped, the top-up wants iron MU 8, OMICRON 4, XI 3 (15) and coal OMICRON 4. With
+    # iron capped at 10: MU and OMICRON both reach the target uncapped (8 mine levels each, MU first by key), MU is funded
+    # whole (8), OMICRON's 4 iron no longer fit the 2 left, so the 2 are shared 4:3 over OMICRON and XI (1 + 1, the
+    # remainder to XI's larger fraction). Coal fits whole. OMICRON then stays over the target, held back by the budget.
+    budget = {"levels": {"building_iron_mine": 10, "building_coal_mine": 10}, "source": "fixture", "why": "fixture"}
+    tmp = Path(tempfile.mkdtemp())
+    try:
+        shutil.copytree(cfgdir, tmp / "config")
+        edit("profiles.json", lambda d: d.__setitem__("topup_mine_budget", budget))(tmp / "config")
+        p3 = bh.plan(bh.load_config(tmp / "config"), world)
+        by3 = {(u.key, u.tag): u for u in p3.units}
+        mu3, om3, xi3 = by3[("STATE_MU", "FFF")], by3[("STATE_OMICRON", "FFF")], by3[("STATE_XI", "FFF")]
+        assert [(r.building, r.budget, r.fixed, r.demand, r.placed) for r in p3.mines] == [
+            ("building_coal_mine", 10, 0, 4, 4), ("building_iron_mine", 10, 0, 15, 10)], p3.mines
+        assert mu3.topup == [("building_iron_mine", 8)] and mu3.idle_after == 12500 and not mu3.mine_cut, mu3.topup
+        assert om3.topup == [("building_iron_mine", 1), ("building_coal_mine", 4)], om3.topup
+        assert om3.mine_cut == {"building_iron_mine": 3} and om3.idle_after == 20900 - 5 * 1050, (om3.mine_cut, om3.idle_after)
+        assert "world mine budget" in om3.topup_short and "building_iron_mine 9" in om3.topup_short, om3.topup_short
+        assert xi3.topup == [("building_iron_mine", 1), ("building_logging_camp", 2)] and xi3.mine_cut == {"building_iron_mine": 2}
+        assert sum(n for u in p3.units for b, n in u.topup if b == "building_iron_mine") == 10
+        assert "mines at start" in bh.summary(p3, world) and "World mine budget" in bh.markdown_report(
+            bh.load_config(tmp / "config"), world, p3)
+        assert bh.share_budget({("A", "X"): 4, ("B", "X"): 3}, 2) == {("A", "X"): 1, ("B", "X"): 1}
+        assert bh.share_budget({("A", "X"): 4}, 9) == {("A", "X"): 4}, "nobody gets more than its need"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    with_budget = lambda f: lambda d: (d.__setitem__("topup_mine_budget", json.loads(json.dumps(budget))), f(d))  # noqa: E731
+    refuses(edit("profiles.json", with_budget(lambda d: d["topup_mine_budget"]["levels"].__setitem__("building_logging_camp", 1))),
+            "topup_mine_budget", "is not a mine")
+    refuses(edit("profiles.json", with_budget(lambda d: d["topup_mine_budget"]["levels"].pop("building_coal_mine"))),
+            "building_coal_mine", "has no entry in profiles.json topup_mine_budget")
+    refuses(edit("profiles.json", with_budget(lambda d: d["topup_mine_budget"]["levels"].__setitem__("building_iron_mine", -1))),
+            "levels >= 0")
+    refuses(edit("profiles.json", with_budget(lambda d: d["topup_mine_budget"].pop("why"))), "topup_mine_budget", "why")
     # the verifier catches hand-broken output files
     first = next(f for f, t in texts.items() if "region_state:BBB" in t)
     base = texts[first]
