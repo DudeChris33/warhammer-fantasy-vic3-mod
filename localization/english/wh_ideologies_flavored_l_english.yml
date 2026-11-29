@@ -18,3 +18,15 @@
  # [#12102] invented; Grudgebearer, High King Thorgrim's epithet: Lexicanum "Great Book of Grudges"
  ideology_ancestor_moralist:0 "Grudgebearer"
  ideology_ancestor_moralist_desc:0 "#lore This group holds that the ancestors judge the living, that no oath may be broken, and that every wrong done to the folk must be written down and avenged.#!"
+
+ # [#12103] Source: Lexicanum "Elector Count"
+ ideology_elector_paternalistic:0 "Elector"
+ ideology_elector_paternalistic_desc:0 "#lore This group holds that the great provincial houses, not the Emperor, are the pillars of the realm: they choose the Emperor, and what they give they can take away.#!"
+
+ # [#12103] Source: Lexicanum "Bretonnian Chivalry" ("Code Chivalric")
+ ideology_chivalric_paternalistic:0 "Chivalric"
+ ideology_chivalric_paternalistic_desc:0 "#lore This group lives by the Code Chivalric: the knight holds and defends his domain in the Lady's name, the peasant serves, and the order she blessed must not change.#!"
+
+ # [#12103] Source: Lexicanum "Errantry Crusade"; wiki "Errantry War"
+ ideology_errantry:0 "Errantry"
+ ideology_errantry_desc:0 "#lore This group speaks for knights who must still win their spurs, and presses the King and the dukes to call errantry wars against the realm's foes, near and far.#!"

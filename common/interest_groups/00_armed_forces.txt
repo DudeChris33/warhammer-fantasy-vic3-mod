@@ -44,6 +44,13 @@
 				set_interest_group_name = ig_kislev_rotamasters
 			}
 		}
+		else_if = {
+			# [#12103] Bretonnian knights' Errantry, added beside the generic ideologies (common/ideologies/04_wh_ig_ideologies_flavored.txt).
+			limit = { wh_pb_leader_bretonnian = yes }
+			ig:ig_armed_forces ?= {
+				add_ideology = ideology_errantry
+			}
+		}
 	}
 	on_disable = {}
 
