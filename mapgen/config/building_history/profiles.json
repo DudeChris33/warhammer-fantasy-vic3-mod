@@ -291,6 +291,26 @@
     "building_furniture_manufactory": 1
    }
   },
+  "kislev_tzardom": {
+   "admin": 3,
+   "barracks_levels": 10,
+   "barracks_states": 5,
+   "construction": 3,
+   "port_level": 0,
+   "port_states": 0,
+   "trade_level": 1,
+   "trade_states": 3,
+   "farm_share": 0.6,
+   "logging_share": 0.6,
+   "workforce_share": 0.3,
+   "source": "canon: Warhammer Armies: Kislev (the Tzar's court, the Kossars and winged lancers, the Great City); every level count INVENTED",
+   "why": "One 17-state Tzardom (#12081) instead of nine small realms (#12086): three administrations and three construction sectors in the capital with one more administration each in Erengrad and Praag (state overrides), ten barracks levels over the five most populous states plus overrides in the northern marches, one trade centre each in Kislev city and Praag besides Erengrad's. No port here: Erengrad is the one sea port (state override), and Kislev has no navy in canon. Food, textile and furniture in Kislev city, where the technology allows. Level counts are INVENTED (canon gives no building levels).",
+   "industry": {
+    "building_food_industry": 2,
+    "building_textile_mill": 1,
+    "building_furniture_manufactory": 1
+   }
+  },
   "kislev_tribe": {
    "admin": 0,
    "barracks_levels": 1,
@@ -789,7 +809,7 @@
    "archetype": "norse_dwarf_hold"
   },
   "KIS": {
-   "archetype": "kislev_oblast"
+   "archetype": "kislev_tzardom"
   },
   "KVE": {
    "archetype": "norse_tribe"
