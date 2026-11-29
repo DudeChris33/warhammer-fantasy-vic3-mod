@@ -977,16 +977,6 @@
       }
     },
     {
-      "state_key": "STATE_DUSHYKA",
-      "worksheet_name": "Dushyka",
-      "name": "Dushyka",
-      "land_px": 2970,
-      "dominant": "Dc",
-      "shares": {
-        "Dc": 1.0
-      }
-    },
-    {
       "state_key": "STATE_DUSK_PEAKS",
       "worksheet_name": "Dusk Peaks",
       "name": "Dusk Peaks",
@@ -1467,16 +1457,6 @@
       "dominant": "Dc",
       "shares": {
         "Dc": 1.0
-      }
-    },
-    {
-      "state_key": "STATE_GOROMADNY_HOLD",
-      "worksheet_name": "Goromadny Hold",
-      "name": "Goromadny Hold",
-      "land_px": 517,
-      "dominant": "ET",
-      "shares": {
-        "ET": 1.0
       }
     },
     {
@@ -2513,6 +2493,16 @@
       }
     },
     {
+      "state_key": "STATE_NORTH_LYNSK",
+      "worksheet_name": "North Lynsk",
+      "name": "North Lynsk",
+      "land_px": 5784,
+      "dominant": "Dc",
+      "shares": {
+        "Dc": 1.0
+      }
+    },
+    {
       "state_key": "STATE_NORTH_NORSE_COAST",
       "worksheet_name": "North Norse Coast",
       "name": "North Norse Coast",
@@ -3499,10 +3489,20 @@
       "state_key": "STATE_THE_GOLINYI",
       "worksheet_name": "The Golinyi",
       "name": "The Golinyi",
-      "land_px": 5784,
+      "land_px": 2970,
       "dominant": "Dc",
       "shares": {
         "Dc": 1.0
+      }
+    },
+    {
+      "state_key": "STATE_THE_GOROMADNY",
+      "worksheet_name": "The Goromadny",
+      "name": "The Goromadny",
+      "land_px": 517,
+      "dominant": "ET",
+      "shares": {
+        "ET": 1.0
       }
     },
     {

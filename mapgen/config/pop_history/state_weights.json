@@ -587,12 +587,6 @@
    "cities": 1,
    "canon_cities": []
   },
-  "STATE_DUSHYKA": {
-   "area_px": 2970,
-   "arable_milli": 972864,
-   "cities": 1,
-   "canon_cities": []
-  },
   "STATE_DUSK_PEAKS": {
    "area_px": 18492,
    "arable_milli": 2341299,
@@ -878,12 +872,6 @@
   "STATE_GOROMADNY_COAST": {
    "area_px": 4581,
    "arable_milli": 1807583,
-   "cities": 1,
-   "canon_cities": []
-  },
-  "STATE_GOROMADNY_HOLD": {
-   "area_px": 3766,
-   "arable_milli": 148916,
    "cities": 1,
    "canon_cities": []
   },
@@ -1911,6 +1899,12 @@
    "cities": 0,
    "canon_cities": []
   },
+  "STATE_NORTH_LYNSK": {
+   "area_px": 5784,
+   "arable_milli": 1172203,
+   "cities": 1,
+   "canon_cities": []
+  },
   "STATE_NORTH_NORSE_COAST": {
    "area_px": 1972,
    "arable_milli": 344261,
@@ -2514,8 +2508,14 @@
    "canon_cities": []
   },
   "STATE_THE_GOLINYI": {
-   "area_px": 5784,
-   "arable_milli": 1172203,
+   "area_px": 2970,
+   "arable_milli": 972864,
+   "cities": 1,
+   "canon_cities": []
+  },
+  "STATE_THE_GOROMADNY": {
+   "area_px": 3766,
+   "arable_milli": 148916,
    "cities": 1,
    "canon_cities": []
   },

@@ -1618,7 +1618,7 @@
      ]
     },
     {
-     "state": "STATE_DUSHYKA",
+     "state": "STATE_THE_GOLINYI",
      "anchor": [
       4416,
       591
@@ -1639,7 +1639,7 @@
      ]
     },
     {
-     "state": "STATE_THE_GOLINYI",
+     "state": "STATE_NORTH_LYNSK",
      "anchor": [
       4458,
       550
@@ -1653,7 +1653,7 @@
      ]
     }
    ],
-   "note": "Northernmost oblast: longer winters, no agriculture, grazing steppe, Troll Country border. Dc (herding, short summers); Syktyvkar Dfc. Df/Dc line runs near map lat ~59. Golinyi (60.9) and Sepukzy are on the Dc/ET line."
+   "note": "Northernmost oblast: longer winters, no agriculture, grazing steppe, Troll Country border. Dc (herding, short summers); Syktyvkar Dfc. Df/Dc line runs near map lat ~59. North Lynsk (60.9; The Golinyi until #12079) and Sepukzy are on the Dc/ET line."
   },
   {
    "name": "g1_kislev_east_dc",
@@ -1704,7 +1704,7 @@
    ],
    "states": [
     {
-     "state": "STATE_GOROMADNY_HOLD",
+     "state": "STATE_THE_GOROMADNY",
      "anchor": [
       4556,
       526

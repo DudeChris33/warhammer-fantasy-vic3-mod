@@ -2,6 +2,13 @@
 
 Board item #3681 (Kislev half), epic #3675. Run 2026-11-19/20. Status: **in progress — saved as I go** (see "Progress" at the end).
 
+**Renamed 2026-11-28 (#12079).** Three states were renamed, keys included, to the names the Old World map gives
+them; ids, provinces and anchors are unchanged. Dushyka (`STATE_DUSHYKA`, anchor 4416,591) is now The Golinyi
+(`STATE_THE_GOLINYI`); the former The Golinyi (anchor 4458,550) is now North Lynsk (`STATE_NORTH_LYNSK`); Goromadny
+Hold (`STATE_GOROMADNY_HOLD`, anchor 4556,526) is now The Goromadny (`STATE_THE_GOROMADNY`). The headings below carry
+the new keys; the body text, the row block and the old owners (DOL, VOL, BOL; all KIS or unowned since #12081) are
+the 2026-11-19/20 record and keep the old names.
+
 The file `map_data/state_regions/01_kislev.txt` holds **33 states**: 20 Kislevite / steppe / mountain states and
 13 states of the northern Empire (Nordland, Laurelorn, Middenland's Schadensumpf, the northern Wasteland, Ostland,
 Talabecland, Ostermark). All 33 are covered below.
@@ -455,7 +462,7 @@ Conventions used in every entry:
   grazed grass, and that is the part this state covers.
 - **Tier**: A.
 
-### STATE_THE_GOLINYI — The Golinyi (owner DOL; 22 provinces; 5,784 px; anchor 4458,550)
+### STATE_NORTH_LYNSK — North Lynsk, formerly The Golinyi (owner DOL; 22 provinces; 5,784 px; anchor 4458,550)
 
 - **Identity**: the far north beyond Praag and the Lynsk, toward the Goromadny range; owned by the Dolgan tag.
   The name is not in either wiki; hubs are TW. Confidence: low (identity inferred from position and owner).
@@ -588,7 +595,7 @@ Conventions used in every entry:
   all-Ungol horse country; rye kept second because the town is settled and caravans provision here. Indicative 18.
 - **Tier**: B.
 
-### STATE_GOROMADNY_HOLD — Goromadny Hold (owner VOL; 5 provinces, 2 impassable; 517 px in the climate index; anchor 4556,526)
+### STATE_THE_GOROMADNY — The Goromadny, formerly Goromadny Hold (owner VOL; 5 provinces, 2 impassable; 517 px in the climate index; anchor 4556,526)
 
 - **Identity**: a small mountain state in the Goromadny range, north of Sepukzy. TW name. The wikis know the
   Goromadny mountains only as the range that links the Norse dwarf mountains to the World's Edge on the Old World
@@ -682,7 +689,7 @@ Conventions used in every entry:
   Treated as Northern Oblast (border of the Troll Country, not inside it): grazed plain, no crops. Indicative 8.
 - **Tier**: B.
 
-### STATE_DUSHYKA — Dushyka (owner BOL; 12 provinces; 2,970 px; anchor 4416,591)
+### STATE_THE_GOLINYI — The Golinyi, formerly Dushyka (owner BOL; 12 provinces; 2,970 px; anchor 4416,591)
 
 - **Identity**: between the Northern Oblast state and Praag, north of the Lynsk. TW name, no page, no hubs.
   Confidence: low.
