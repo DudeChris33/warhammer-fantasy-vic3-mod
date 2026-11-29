@@ -166,7 +166,7 @@ MOO = {
 SYL = {
 	color = { 62 52 72 }
 	country_type = recognized
-	# principality: a county of Stirland, held as Stirland's puppet at the start (#12146, option b2)
+	# principality: a county of Stirland, held as Stirland's protectorate at the start (#12146, option b2)
 	tier = principality
 	cultures = { sylvanian }
 	# Drakenhof, SYL's own at the start (#12146); the canon seat (C1). LORE FLAG.

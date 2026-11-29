@@ -483,7 +483,7 @@ sylvanian_vampire, and marienburger (Marienburg seceded — reintegration is a f
 **`VEM` The Von Carstein Empire** is retired (#12132, Chris 2026-11-28): the second formable, where VSY
 conquered the whole Empire, is gone with its definition, formation rule, arms, flag and loc. The code is frozen
 and never reused. Reikland, Middenland and Wissenland are `grand_principality`; the other
-seven Electors, Marienburg and Solland are `principality` (Chris, 2026-09-04); Sylvania (human) is `principality`, Stirland's puppet at the start
+seven Electors, Marienburg and Solland are `principality` (Chris, 2026-09-04); Sylvania (human) is `principality`, Stirland's protectorate at the start
 (#12146, Chris 2026-11-28); Sylvania (Vampire) is `kingdom` (Chris, 2026-09-04); the Moot is `principality`
 and `unrecognized` (not a recognized Electorate).
 
@@ -515,7 +515,7 @@ Phase B added two wood-elf realms filed here by the geography of their states: `
 | WIS | `02_empire` | Wissenland | start | `wissenlander` | Nuln |  |
 | SOL | `02_empire` | Solland | start | `sollander` | Sudenburg | destroyed province claimant |
 | MOO | `02_empire` | The Moot | start | `halfling` | Eicheschatten | halfling homeland |
-| SYL | `02_empire` | Sylvania (human) | start | `sylvanian` | Drakenhof | the mortal County of Sylvania; owns West and East Sylvania, Drakenhof and Auld Ryding as Stirland's `puppet` (#12146, Chris 2026-11-28); ruler random |
+| SYL | `02_empire` | Sylvania (human) | start | `sylvanian` | Drakenhof | the mortal County of Sylvania; owns West and East Sylvania, Drakenhof and Auld Ryding as Stirland's `protectorate` (#12146, Chris 2026-11-28); ruler random |
 | VSY | `02_empire` | House von Carstein | start | `sylvanian_vampire` | Drakenhof | von Carstein vampires; owns nothing at start since #12146 (Sylvania is `SYL`'s), entry in `dormant/`; Vlad not created |
 | VEM | `02_empire` | The Von Carstein Empire | reserved | `sylvanian_vampire` | — | retired (#12132), never reuse |
 | MAR | `02_empire` | Marienburg (the Wasteland) | start | `marienburger` | Marienburg | seceded province Westerland; mercantile city-state |
