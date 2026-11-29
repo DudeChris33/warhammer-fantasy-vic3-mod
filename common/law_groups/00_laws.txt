@@ -176,3 +176,12 @@ lawgroup_lizardmen_caste = {
 	regime_change_min_progressiveness_difference = 50
 	linked_social_hierarchy = lizardmen_caste_system
 }
+
+# [#12183] The Peasant's Duty, linked to the estates of Bretonnia: only a country with that hierarchy has the group.
+# Keys as lawgroup_lizardmen_caste above.
+lawgroup_bretonnian_estates = {
+	law_group_category = power_structure
+	ideological_opinion_impact = 0.5
+	regime_change_min_progressiveness_difference = 50
+	linked_social_hierarchy = bretonnian_estates
+}

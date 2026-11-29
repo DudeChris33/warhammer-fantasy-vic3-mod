@@ -14,3 +14,18 @@ lizardmen_caste_system = {
 		}
 	}
 }
+
+# [#12183] The estates of Bretonnia: every pop of a culture with heritage_bretonnian_human living in a country whose
+# definition names it (common/country_definitions/03_brettonia.txt: BRE, the thirteen dukedoms and MOU). Keyed on the
+# heritage, not a culture id, so a later Bretonnian culture joins by taking that heritage; mousillon
+# (heritage_mousillon) stays outside. Any other pop there falls back to the default hierarchy. Classes:
+# common/social_classes/02_bretonnian_estates.txt, keyed on profession; law group: lawgroup_bretonnian_estates.
+# Shape: lizardmen_caste_system above.
+bretonnian_estates = {
+	pop_criteria = {
+		custom_tooltip = {
+			text = bretonnian_estates_trigger_desc
+			culture = { has_discrimination_trait = heritage_bretonnian_human }
+		}
+	}
+}
