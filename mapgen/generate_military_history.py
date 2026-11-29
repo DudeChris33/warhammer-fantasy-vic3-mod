@@ -4,7 +4,8 @@
 Reads the hand-authored ``mapgen/config/military_history/formations.json`` (see its README), the emitted
 ``common/history/{states,pops,countries,buildings}`` (the last for the barracks levels already placed, #12114), the
 army-model laws' barracks cap in ``common/laws``, the state ports in ``map_data/state_regions``, the land strategic
-regions in ``common/strategic_regions`` and the unit types in ``common/combat_unit_types``; writes one file per land
+regions in ``common/strategic_regions``, the unit types in ``common/combat_unit_types`` and, for the formation names
+of the config's ``names`` block (#12143), the loc keys in ``localization/{english,replace/english}``; writes one file per land
 ``map_data/state_regions/NN_*.txt`` (the same names), header-only where no tag is placed. Sizes, homes, unit types
 (the tech gate, failing closed), fleets and every hard error are documented in ``worldgen/military_history.py``.
 ``--check`` regenerates in memory, re-reads the result through ``check_texts`` and compares it with the files on
@@ -99,7 +100,8 @@ def update_fixture(fixture: Path) -> int:
 
 def run_fixture_check(fixture: Path) -> None:
     """Regression-check the generator on ``mapgen/fixtures/military_history/`` (see its README): golden output,
-    determinism, the tech gate, the region merge, the port rule and the hard errors."""
+    determinism, the tech gate, the region merge, the port rule, formation names and detachments (#12143) and the
+    hard errors."""
     game, cfgdir = fixture / "game", fixture / "config"
     cfg, world, p, texts = build(game, cfgdir)
     names = sorted(f.name for f in (fixture / "expected").glob("*.txt"))
@@ -143,8 +145,21 @@ def run_fixture_check(fixture: Path) -> None:
     # region merge: AAA's lone battalion in region_east would be a token garrison, so it joins the capital's region
     # (DELTA's 16 history barracks leave room 9, BETA 4: exactly the 13)
     assert {a.region for a in t["AAA"].armies} == {"region_west"} and t["AAA"].merged == ["region_east"]
-    # chunking: AAA's 13 battalions exceed max_formation_battalions 8 -> two near-equal armies
-    assert [sum(k for _, _, k in a.units) for a in t["AAA"].armies] == [7, 6]
+    # chunking: AAA's 13 battalions less its 1-battalion detachment exceed max_formation_battalions 8 -> two
+    # near-equal armies, then the detachment as its own army
+    assert [sum(k for _, _, k in a.units) for a in t["AAA"].armies] == [6, 6, 1]
+    # names (#12143): region_west's two chunks take the row's keys in order; the BETA detachment is reserved from
+    # BETA's cap (pops 4), so BETA still holds 4 in all and DELTA 9: the barracks rule and the total are unchanged
+    assert [(a.name, a.detachment) for a in t["AAA"].armies] == [
+        ("fx_formation_aaa_first", False), ("fx_formation_aaa_second", False), ("fx_formation_aaa_guard", True)]
+    assert t["AAA"].armies[2].units == [("STATE_BETA", "combat_unit_type_cuirassiers", 1)]
+    assert [f.name for f in t["CCC"].fleets] == ["fx_formation_ccc_fleet"] and [f.name for f in t["AAA"].fleets] == [None]
+    assert "\t\t\thq_region = sr:region_west\n\t\t\tname = fx_formation_aaa_first\n" in texts["01_west.txt"]
+    assert not any(a.name for a in t["BBB"].armies), "an unnamed tag emits no name"
+    assert any("names: ZZY is not a defined country" in w for w in p.warnings), p.warnings
+    # a named tag's unnamed formations warn (AAA names no fleet, CCC no army); an unnamed tag (BBB) never does
+    assert sorted(w for w in p.warnings if w.startswith("names ")) == [
+        "names AAA: fleet 1 of 1 has no name", "names CCC: army 1 of 1 in region_east has no name"], p.warnings
     # split state GAMMA: units only for the owner that holds the slice, and pops keyed by (state, tag)
     for tp in t.values():
         for a in tp.armies:
@@ -202,18 +217,55 @@ def run_fixture_check(fixture: Path) -> None:
         g / "common" / "static_modifiers" / "00_x.txt", "x = {\n\tstate_building_barrack_max_level_add = 5\n}\n"))
     refuses(None, "the barracks cap is unknown",
             game_mutate=lambda g: (g / "common" / "laws" / "00_army_model.txt").unlink())
-    # a small region the main region's barracks cannot absorb keeps its own formation (DELTA room 8: west holds 12)
+    # a small region the main region's barracks cannot absorb keeps its own formation (DELTA room 8, BETA 4 less
+    # the reserved detachment: west holds 11 of the 12 left after the detachment; the detachment stays last)
     tmp = Path(tempfile.mkdtemp())
     try:
         shutil.copytree(game, tmp / "game")
         _replace(tmp / "game" / "common" / "history" / "buildings" / "01_west.txt", "levels = 16", "levels = 17")
         a2 = mh.plan(cfg, mh.load_world(tmp / "game")).tags["AAA"]
         got = (a2.battalions, a2.merged, [(a.region, sum(k for _, _, k in a.units)) for a in a2.armies])
-        assert got == (13, [], [("region_west", 6), ("region_west", 6), ("region_east", 1)]), got
+        assert got == (13, [], [("region_west", 6), ("region_west", 5), ("region_east", 1), ("region_west", 1)]), got
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     # a config error in the ship roles
     refuses(edit(lambda d: d["ship_types"]["ship_type_frigate"].__setitem__("techs", ["drydocks"])), "screen type")
+    # names (#12143): the config's hard errors
+    def det(**kw):
+        def go(d):
+            d["names"]["AAA"]["detachments"][0].update(kw)
+        return go
+
+    def add_bbb_det(**kw):
+        def go(d):
+            d["names"]["BBB"] = {"detachments": [{"name": "fx_formation_spare", "state": "STATE_GAMMA", "group": "cavalry",
+                                                  "battalions": 1, "source": "fixture", "why": "test", **kw}],
+                                 "source": "fixture", "why": "test"}
+        return go
+
+    refuses(edit(det(state="STATE_ALPHA")), "not a state it owns")
+    refuses(edit(add_bbb_det(state="STATE_ALPHA")), "its room there is 0")          # ALPHA: 5 history barracks, cap 5
+    refuses(edit(add_bbb_det(group="artillery")), "no artillery unit type")       # BBB lacks the artillery tech
+    refuses(edit(add_bbb_det(battalions=2)), "leaving none for its state army")   # BBB fields 2 in all
+    refuses(edit(det(name="fx_formation_missing")), "no localization entry for fx_formation_missing")
+    refuses(edit(det(name="fx_formation_aaa_first")), "is used twice")
+    refuses(edit(det(name="Bad-Key")), "must match")
+    refuses(edit(det(group="marines")), "is not one of")
+    refuses(edit(det(battalions=0)), "must be an integer >= 1")
+    refuses(edit(lambda d: d["names"]["AAA"].pop("source")), "missing 'source'")
+    refuses(edit(lambda d: d["names"]["AAA"].__setitem__("colour", "red")), "unknown field")
+    # names that find no formation warn: a spare region_west key, a region with no army, a fleet name with no fleet
+    tmp = Path(tempfile.mkdtemp())
+    try:
+        shutil.copytree(cfgdir, tmp / "config")
+        edit(lambda d: d["names"]["AAA"]["armies"].update(
+            {"region_west": ["fx_formation_aaa_first", "fx_formation_aaa_second", "fx_formation_spare"],
+             "region_north": ["fx_formation_zzy"]}) or d["names"].pop("ZZY"))(tmp / "config")
+        w2 = mh.plan(mh.load_config(tmp / "config"), world).warnings
+        assert any("unused: fx_formation_spare" in w for w in w2), w2
+        assert any("region_north has names but no army" in w for w in w2), w2
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     # the text re-check catches hand-broken output
     first = texts["01_west.txt"]
 
@@ -223,10 +275,12 @@ def run_fixture_check(fixture: Path) -> None:
 
     broken(first.replace("combat_unit_type_irregular_infantry", "combat_unit_type_line_infantry", 1), "needs tech line_infantry")
     broken(first.replace("s:STATE_GAMMA", "s:STATE_DELTA", 1), "is not a state it owns")
-    broken(first.replace("count = 4\n", "count = 14\n", 1), "barracks room")
+    broken(first.replace("count = 3\n", "count = 13\n", 1), "barracks room")
     broken(first.replace("hq_region = sr:region_west", "hq_region = sr:region_nowhere", 1), "not a land strategic region")
     broken(first.replace("count = 1\n", "count = 2\n", 1), "target_battalions")
     broken(first.rstrip("\n}\n") + "\n", "balance")
+    broken(first.replace("name = fx_formation_aaa_first", "name = fx_formation_unknown", 1), "has no localization entry")
+    broken(first.replace("name = fx_formation_aaa_second", "name = fx_formation_aaa_first", 1), "is used twice")
 
 
 def _write(path: Path, text: str) -> None:

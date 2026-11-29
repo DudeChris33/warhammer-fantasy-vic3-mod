@@ -9,6 +9,14 @@
  "tags": {
   "ZZZ": {"weight": 1, "source": "fixture", "why": "not a defined country: warns, never an error"}
  },
+ "names": {
+  "AAA": {"armies": {"region_west": ["fx_formation_aaa_first", "fx_formation_aaa_second"]},
+          "detachments": [{"name": "fx_formation_aaa_guard", "state": "STATE_BETA", "group": "cavalry", "battalions": 1,
+                           "source": "fixture", "why": "a seat detachment reserved from BETA's cap"}],
+          "source": "fixture", "why": "two region_west chunks named in order, one cavalry detachment"},
+  "CCC": {"fleets": ["fx_formation_ccc_fleet"], "source": "fixture", "why": "a named fleet"},
+  "ZZY": {"armies": {"region_west": ["fx_formation_zzy"]}, "source": "fixture", "why": "not a defined country: warns, never an error"}
+ },
  "navies": {
   "AAA": {"weight": 3, "source": "fixture", "why": "has drydocks: capital ships"},
   "CCC": {"weight": 1, "source": "fixture", "why": "holds the hub of split GAMMA; unresolved techs, so screens only"},

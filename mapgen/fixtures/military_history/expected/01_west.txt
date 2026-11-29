@@ -4,10 +4,11 @@ MILITARY_FORMATIONS = {
 		create_military_formation = {
 			type = army
 			hq_region = sr:region_west
+			name = fx_formation_aaa_first
 			combat_unit = {
 				type = unit_type:combat_unit_type_line_infantry
 				state_region = s:STATE_DELTA
-				count = 4
+				count = 3
 			}
 			combat_unit = {
 				type = unit_type:combat_unit_type_cuirassiers
@@ -23,10 +24,11 @@ MILITARY_FORMATIONS = {
 		create_military_formation = {
 			type = army
 			hq_region = sr:region_west
+			name = fx_formation_aaa_second
 			combat_unit = {
 				type = unit_type:combat_unit_type_line_infantry
 				state_region = s:STATE_DELTA
-				count = 1
+				count = 2
 			}
 			combat_unit = {
 				type = unit_type:combat_unit_type_cuirassiers
@@ -36,7 +38,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = {
 				type = unit_type:combat_unit_type_line_infantry
 				state_region = s:STATE_BETA
-				count = 2
+				count = 1
 			}
 			combat_unit = {
 				type = unit_type:combat_unit_type_cuirassiers
@@ -45,6 +47,16 @@ MILITARY_FORMATIONS = {
 			}
 			combat_unit = {
 				type = unit_type:combat_unit_type_cannon_artillery
+				state_region = s:STATE_BETA
+				count = 1
+			}
+		}
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_west
+			name = fx_formation_aaa_guard
+			combat_unit = {
+				type = unit_type:combat_unit_type_cuirassiers
 				state_region = s:STATE_BETA
 				count = 1
 			}

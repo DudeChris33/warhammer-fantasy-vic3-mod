@@ -9,19 +9,35 @@ Turns the hand-authored ``mapgen/config/military_history/formations.json`` (see 
     		create_military_formation = {
     			type = army
     			hq_region = sr:region_x
+    			name = <loc key>                  # only where the config names it
     			combat_unit = { type = unit_type:<id> state_region = s:STATE_X count = N }
     		}
     		create_military_formation = {
     			type = fleet
     			hq_region = sr:region_x
+    			name = <loc key>
     			ship = { type = ship_type:<id> count = N }
     		}
     	}
     }
 
-(vanilla ``00_military_formations_europe.txt``; ``create_military_formation`` in ``docs/effects.log``). No formation
-``name``, ``supply_hub``, ``service_type`` or ``mobilization_options``: all optional, and ships take their names from
-``common/ship_name_definitions/99_ship_name_definitions_fallbacks.txt``.
+(vanilla ``00_military_formations_europe.txt``, ``name = 1_Armee`` after ``hq_region`` at :6;
+``create_military_formation`` in ``docs/effects.log``). No ``supply_hub`` (vanilla sets it on no fleet),
+``service_type`` or ``mobilization_options``. Ships take their names from ``common/ship_name_definitions`` (a national
+list where one exists for the tag, else the fallbacks).
+
+NAMES (#12143)
+--------------
+The config's optional ``names`` block, per tag: ``armies`` (``{land region: [loc key, ...]}``, given to that region's
+formations in chunk order), ``fleets`` (loc keys in fleet order) and ``detachments`` (``{name, state, group,
+battalions}``: a named formation of one group at one owned state, such as a knightly order at its seat). Detachments
+are carved out of the tag's own share before the rest is placed: their battalions are reserved from the seat's cap
+(pops and barracks room), so the tag's total and the barracks rule are unchanged; each is its own army, emitted after
+the region armies. Hard errors: a bad or duplicate key, a key with no entry in ``localization/{english,replace/english}``,
+a seat the tag does not own, a group the tag has no unit type for, a seat whose room is smaller than its detachments,
+detachments that leave the tag nothing else. Warnings: a name row for a region with no army, unused names, an
+unnamed chunk or fleet of a named tag, a row for a tag that fields nothing. ``check_texts`` re-reads every emitted
+``name`` and fails on a key with no loc entry or a key used twice.
 
 WHO IS ARMED
 ------------
@@ -110,6 +126,9 @@ BARRACK_MOD = "state_building_barrack_max_level_add"
 _BARRACK_MOD_RE = re.compile(rf"^[^#\n]*\b{BARRACK_MOD}\b", re.M)
 # folders that may name the modifier without setting it on a state (its type definition), or that this module reads
 _BARRACK_MOD_OK = ("laws", "modifier_type_definitions")
+NAME_KEY = re.compile(r"[a-z0-9_]+")
+_LOC_LINE = re.compile(r'^[ \t]+([A-Za-z0-9_.\-]+):\d*[ \t]*"(.*)"', re.M)
+LOC_DIRS = (Path("localization") / "english", Path("localization") / "replace" / "english")
 
 
 class MilitaryHistoryError(Exception):
@@ -147,6 +166,7 @@ class World:
     barracks_cap: dict[str, int] = field(default_factory=dict)   # tag -> barracks max level per state (army law)
     barracks_built: dict[tuple[str, str], int] = field(default_factory=dict)  # (state, tag) -> history barracks levels
     cap_fallback: dict[str, str] = field(default_factory=dict)   # tag -> why it took the smallest law cap
+    loc_keys: dict[str, str] = field(default_factory=dict)       # loc key -> English text (localization/, #12143)
 
     def room(self, state: str, tag: str) -> int:
         """Barracks levels left for starting battalions in (state, tag)."""
@@ -230,6 +250,16 @@ def load_history_barracks(d: Path) -> dict[tuple[str, str], int]:
     return out
 
 
+def load_loc_keys(root: Path) -> dict[str, str]:
+    """``{key: text}`` of every ``.yml`` under ``localization/english`` and ``localization/replace/english``."""
+    out: dict[str, str] = {}
+    for rel in LOC_DIRS:
+        for p in sorted((Path(root) / rel).rglob("*.yml")):
+            for m in _LOC_LINE.finditer(p.read_text(encoding="utf-8-sig", errors="replace")):
+                out.setdefault(m.group(1), m.group(2))
+    return out
+
+
 def load_world(root: Path) -> World:
     """The start as the game will load it. Reuses the building-history parsers (state resources and port hubs, pops,
     the tech resolver, country types and capitals); reads no province bitmap."""
@@ -296,7 +326,7 @@ def load_world(root: Path) -> World:
     return World(files, res, {t: sorted(v) for t, v in sorted(states_of.items())}, owned, pops, tags,
                  load_presets(setup), bh.load_capitals(c / "country_definitions"), region_of, regions,
                  load_unit_types(c / "combat_unit_types"), excluded, set(ctypes), names, barracks_cap,
-                 load_history_barracks(c / "history" / "buildings"), cap_fallback)
+                 load_history_barracks(c / "history" / "buildings"), cap_fallback, load_loc_keys(root))
 
 
 # ---------------------------------------------------------------------------
@@ -317,6 +347,16 @@ class Config:
     navies: dict[str, dict]
     fleet_mix: dict[str, int]
     ship_types: dict[str, dict]
+    names: dict[str, dict] = field(default_factory=dict)   # tag -> {armies, fleets, detachments, source, why} (#12143)
+
+    def name_keys(self) -> list[tuple[str, str]]:
+        """``[(tag, loc key)]`` of every name the config holds, in row order."""
+        out = []
+        for t, row in self.names.items():
+            out += [(t, k) for ks in row.get("armies", {}).values() for k in ks]
+            out += [(t, k) for k in row.get("fleets", [])]
+            out += [(t, d["name"]) for d in row.get("detachments", [])]
+        return out
 
 
 def _need(d: dict, keys, where: str) -> None:
@@ -386,11 +426,64 @@ def load_config(d: Path) -> Config:
             raise MilitaryHistoryError(f"ship_types: exactly one type per role needed ({role})")
     if [e for e in st.values() if e["role"] == "screen"][0]["techs"]:
         raise MilitaryHistoryError("ship_types: the screen type must need no technology (it is every fleet's fallback)")
+    names = _load_names(doc.get("names", {}))
     return Config(_pos_int(tot["target_battalions"], "target_battalions"), _pos_int(tot["target_ships"], "target_ships", True),
                   _pos_int(lim["min_battalions"], "min_battalions"), _pos_int(lim["max_formation_battalions"], "max_formation_battalions"),
                   _pos_int(lim["min_region_battalions"], "min_region_battalions"), _pos_int(lim["max_fleet_ships"], "max_fleet_ships"),
                   _pos_int(lim["pops_per_battalion"], "pops_per_battalion"), doc["factions"], doc.get("tags", {}),
-                  doc["navies"], {"capital": fm["capital"], "troop": fm["troop"]}, st)
+                  doc["navies"], {"capital": fm["capital"], "troop": fm["troop"]}, st, names)
+
+
+def _load_names(names) -> dict[str, dict]:
+    """The ``names`` block (#12143), validated: every key well-formed and used once, every row cited."""
+    if not isinstance(names, dict):
+        raise MilitaryHistoryError("names: must be an object keyed by tag")
+    seen: set[str] = set()
+
+    def key(k, where: str) -> None:
+        if not isinstance(k, str) or not NAME_KEY.fullmatch(k):
+            raise MilitaryHistoryError(f"{where}: name key {k!r} must match ^[a-z0-9_]+$")
+        if k in seen:
+            raise MilitaryHistoryError(f"{where}: name key {k!r} is used twice")
+        seen.add(k)
+
+    for t, row in names.items():
+        where = f"names {t}"
+        if not isinstance(row, dict):
+            raise MilitaryHistoryError(f"{where}: must be an object")
+        _need(row, ("source", "why"), where)
+        extra = set(row) - {"armies", "fleets", "detachments", "source", "why"}
+        if extra:
+            raise MilitaryHistoryError(f"{where}: unknown field(s) {sorted(extra)}")
+        armies = row.get("armies", {})
+        if not isinstance(armies, dict):
+            raise MilitaryHistoryError(f"{where}: armies must map a land region to a list of name keys")
+        for r, ks in armies.items():
+            if not isinstance(ks, list) or not ks:
+                raise MilitaryHistoryError(f"{where}: armies {r} must be a non-empty list of name keys")
+            for k in ks:
+                key(k, f"{where} armies {r}")
+        fleets = row.get("fleets", [])
+        if not isinstance(fleets, list):
+            raise MilitaryHistoryError(f"{where}: fleets must be a list of name keys")
+        for k in fleets:
+            key(k, f"{where} fleets")
+        dets = row.get("detachments", [])
+        if not isinstance(dets, list):
+            raise MilitaryHistoryError(f"{where}: detachments must be a list")
+        for i, d in enumerate(dets):
+            dw = f"{where} detachments[{i}]"
+            if not isinstance(d, dict):
+                raise MilitaryHistoryError(f"{dw}: must be an object")
+            _need(d, ("name", "state", "group", "battalions", "source", "why"), dw)
+            extra = set(d) - {"name", "state", "group", "battalions", "source", "why"}
+            if extra:
+                raise MilitaryHistoryError(f"{dw}: unknown field(s) {sorted(extra)}")
+            key(d["name"], dw)
+            if d["group"] not in GROUPS:
+                raise MilitaryHistoryError(f"{dw}: group {d['group']!r} is not one of {', '.join(GROUPS)}")
+            _pos_int(d["battalions"], f"{dw}: battalions")
+    return names
 
 
 # ---------------------------------------------------------------------------
@@ -450,12 +543,15 @@ def spread(counts: list[tuple[str, int]], n: int) -> list[str]:
 class Army:
     region: str
     units: list[tuple[str, str, int]]      # (state, unit type id, count) in emit order
+    name: str | None = None                # loc key (#12143)
+    detachment: bool = False               # a named seat detachment, not a region army
 
 
 @dataclass
 class Fleet:
     region: str
     ships: list[tuple[str, int]]           # (ship type id, count)
+    name: str | None = None                # loc key (#12143)
 
 
 @dataclass
@@ -508,13 +604,18 @@ def _main_region(tag: str, by_region: dict[str, int], world: World) -> str:
     return sorted(by_region, key=lambda r: (-by_region[r], r))[0]
 
 
-def state_caps(tag: str, states: list[str], cfg: Config, world: World) -> dict[str, int]:
-    """Battalions each (state, tag) can hold: the pops cap and the barracks room, whichever is lower."""
-    return {s: min(world.pops.get((s, tag), 0) // cfg.pops_per_battalion, world.room(s, tag)) for s in states}
+def state_caps(tag: str, states: list[str], cfg: Config, world: World,
+               reserved: dict[str, int] | None = None) -> dict[str, int]:
+    """Battalions each (state, tag) can hold: the pops cap and the barracks room, whichever is lower, less what
+    ``reserved`` (the tag's named detachments, #12143) already holds there."""
+    r = reserved or {}
+    return {s: max(0, min(world.pops.get((s, tag), 0) // cfg.pops_per_battalion, world.room(s, tag)) - r.get(s, 0))
+            for s in states}
 
 
-def _homes(tag: str, n: int, states: list[str], cfg: Config, world: World) -> dict[str, int]:
-    caps = state_caps(tag, states, cfg, world)
+def _homes(tag: str, n: int, states: list[str], cfg: Config, world: World,
+           reserved: dict[str, int] | None = None) -> dict[str, int]:
+    caps = state_caps(tag, states, cfg, world, reserved)
     if sum(caps.values()) < n:
         raise MilitaryHistoryError(f"c:{tag}: {n} battalions exceed its recruitment cap of {sum(caps.values())} "
                                    f"(1 per {cfg.pops_per_battalion:,} pops and at most its barracks room, army-law "
@@ -523,19 +624,49 @@ def _homes(tag: str, n: int, states: list[str], cfg: Config, world: World) -> di
     return apportion(n, w, caps)
 
 
-def _plan_army(tag: str, n: int, mix: dict[str, int], cfg: Config, world: World) -> TagPlan:
+def _plan_army(tag: str, n: int, mix: dict[str, int], cfg: Config, world: World,
+               warnings: list[str] | None = None) -> TagPlan:
     states = world.states_of[tag]
     for s in states:
         if s not in world.region_of:
             raise MilitaryHistoryError(f"c:{tag}: {s} is in no land strategic region")
-    homes = _homes(tag, n, states, cfg, world)
+    warnings = warnings if warnings is not None else []
+    row = cfg.names.get(tag)
+    ts = world.tags.get(tag)
+    types = {g: unit_type_for(g, world, ts) for g in GROUPS}
+    if types["infantry"] is None:
+        raise MilitaryHistoryError(f"c:{tag}: no infantry type it can field (a tech-free infantry type is required)")
+    # named detachments (#12143): reserved from their seats' caps before the rest is placed
+    reserved: dict[str, int] = {}
+    det_armies: list[Army] = []
+    det_groups = {g: 0 for g in GROUPS}
+    for d in (row or {}).get("detachments", []):
+        s, g, k = d["state"], d["group"], d["battalions"]
+        if s not in states:
+            raise MilitaryHistoryError(f"c:{tag}: detachment {d['name']} sits at {s}, which is not a state it owns")
+        if types[g] is None:
+            raise MilitaryHistoryError(f"c:{tag}: detachment {d['name']}: no {g} unit type it has the techs for")
+        reserved[s] = reserved.get(s, 0) + k
+        det_armies.append(Army(world.region_of[s], [(s, types[g], k)], d["name"], True))
+        det_groups[g] += k
+    seat_room = state_caps(tag, sorted(reserved), cfg, world)
+    for s, k in sorted(reserved.items()):
+        if k > seat_room[s]:
+            raise MilitaryHistoryError(
+                f"c:{tag}: its detachments at {s} need {k} battalions but its room there is {seat_room[s]} (1 per "
+                f"{cfg.pops_per_battalion:,} pops and the barracks room, #12114): move the seat, never loosen the check")
+    if reserved and sum(reserved.values()) >= n:
+        raise MilitaryHistoryError(f"c:{tag}: its detachments take {sum(reserved.values())} of its {n} battalions, "
+                                   f"leaving none for its state army")
+    n_rest = n - sum(reserved.values())
+    homes = _homes(tag, n_rest, states, cfg, world, reserved)
     by_region: dict[str, int] = {}
     for s, k in homes.items():
         if k:
             by_region[world.region_of[s]] = by_region.get(world.region_of[s], 0) + k
     main = _main_region(tag, by_region, world)
     main_states = [s for s in states if world.region_of[s] == main]
-    main_room = sum(state_caps(tag, main_states, cfg, world).values()) - by_region.get(main, 0)
+    main_room = sum(state_caps(tag, main_states, cfg, world, reserved).values()) - by_region.get(main, 0)
     small = []
     for r in sorted((r for r, k in by_region.items() if r != main and k < cfg.min_region), key=lambda r: (by_region[r], r)):
         if by_region[r] <= main_room:      # fold only what the main region's barracks can hold (#12114)
@@ -545,21 +676,26 @@ def _plan_army(tag: str, n: int, mix: dict[str, int], cfg: Config, world: World)
     if small:
         moved = sum(by_region[r] for r in small)
         keep = {s: k for s, k in homes.items() if world.region_of[s] not in small and world.region_of[s] != main}
-        homes = {**keep, **_homes(tag, by_region.get(main, 0) + moved, main_states, cfg, world)}
+        homes = {**keep, **_homes(tag, by_region.get(main, 0) + moved, main_states, cfg, world, reserved)}
         by_region = {r: k for r, k in by_region.items() if r not in small}
         by_region[main] = sum(k for s, k in homes.items() if world.region_of[s] == main)
-    ts = world.tags.get(tag)
-    types = {g: unit_type_for(g, world, ts) for g in GROUPS}
-    if types["infantry"] is None:
-        raise MilitaryHistoryError(f"c:{tag}: no infantry type it can field (a tech-free infantry type is required)")
     armies: list[Army] = []
     by_group = {g: 0 for g in GROUPS}
+    region_names = (row or {}).get("armies", {})
     for region in [main] + sorted(r for r in by_region if r != main):
         slots = sorted(((s, k) for s, k in homes.items() if k and world.region_of[s] == region),
                        key=lambda sk: (-world.pops.get((sk[0], tag), 0), sk[0]))
         flat = [s for s, k in slots for _ in range(k)]
         i = 0
-        for size in split(len(flat), cfg.max_formation):
+        keys = region_names.get(region, [])
+        chunks = split(len(flat), cfg.max_formation)
+        if row is not None and len(keys) > len(chunks):
+            warnings.append(f"names {tag}: {region} has {len(chunks)} army formation(s) for {len(keys)} names; "
+                            f"unused: {', '.join(keys[len(chunks):])}")
+        for ci, size in enumerate(chunks):
+            name = keys[ci] if ci < len(keys) else None
+            if row is not None and name is None:
+                warnings.append(f"names {tag}: army {ci + 1} of {len(chunks)} in {region} has no name")
             part = flat[i:i + size]
             i += size
             g = apportion(size, [(gr, Fraction(mix[gr])) for gr in GROUPS])
@@ -575,9 +711,15 @@ def _plan_army(tag: str, n: int, mix: dict[str, int], cfg: Config, world: World)
             seen_states = list(dict.fromkeys(part))
             units = sorted(((s, t, k) for (s, t), k in cells.items()),
                            key=lambda x: (seen_states.index(x[0]), order[x[1]]))
-            armies.append(Army(region, units))
+            armies.append(Army(region, units, name))
             for gr in GROUPS:
                 by_group[gr] += g[gr]
+    for region in sorted(set(region_names) - set(by_region)):
+        warnings.append(f"names {tag}: {region} has names but no army of the tag "
+                        f"(unused: {', '.join(region_names[region])})")
+    armies += det_armies
+    for gr in GROUPS:
+        by_group[gr] += det_groups[gr]
     used = {gr: types[gr] for gr in GROUPS if by_group[gr]}
     return TagPlan(tag, "", Fraction(0), sum(world.pops.get((s, tag), 0) for s in states), n, by_group, used,
                    armies, merged=small)
@@ -600,7 +742,10 @@ def _fleet_region(tag: str, world: World) -> str:
     return sorted(count, key=lambda r: (-count[r], r != cap, r))[0]
 
 
-def _plan_fleets(tag: str, n: int, cfg: Config, world: World) -> list[Fleet]:
+def _plan_fleets(tag: str, n: int, cfg: Config, world: World, warnings: list[str] | None = None) -> list[Fleet]:
+    warnings = warnings if warnings is not None else []
+    row = cfg.names.get(tag)
+    keys = (row or {}).get("fleets", [])
     region = _fleet_region(tag, world)
     ts = world.tags.get(tag)
     have = ts.techs if ts is not None else frozenset()
@@ -608,14 +753,21 @@ def _plan_fleets(tag: str, n: int, cfg: Config, world: World) -> list[Fleet]:
     capital_ok = all(t in have for t in cfg.ship_types[by_role["capital"]]["techs"])
     troop_ok = all(t in have for t in cfg.ship_types[by_role["troop"]]["techs"])
     out = []
-    for size in split(n, cfg.max_fleet):
+    chunks = split(n, cfg.max_fleet)
+    if len(keys) > len(chunks):
+        warnings.append(f"names {tag}: {len(chunks)} fleet(s) for {len(keys)} fleet names; unused: "
+                        f"{', '.join(keys[len(chunks):])}")
+    for fi, size in enumerate(chunks):
+        name = keys[fi] if fi < len(keys) else None
+        if row is not None and name is None:
+            warnings.append(f"names {tag}: fleet {fi + 1} of {len(chunks)} has no name")
         mix = apportion(size, [("capital", Fraction(cfg.fleet_mix["capital"])), ("troop", Fraction(cfg.fleet_mix["troop"])),
                                ("screen", Fraction(100 - cfg.fleet_mix["capital"] - cfg.fleet_mix["troop"]))])
         if not capital_ok:
             mix["screen"] += mix.pop("capital")
         if not troop_ok:
             mix["screen"] += mix.pop("troop")
-        out.append(Fleet(region, [(by_role[r], mix[r]) for r in ROLES if mix.get(r)]))
+        out.append(Fleet(region, [(by_role[r], mix[r]) for r in ROLES if mix.get(r)], name))
     return out
 
 
@@ -634,6 +786,16 @@ def plan(cfg: Config, world: World) -> Plan:
             warnings.append(f"formations.json tags: {t} is not a defined country")
         elif t not in world.states_of:
             warnings.append(f"formations.json tags: {t} owns no state at start (row unused)")
+    missing = [f"{k} (names {t})" for t, k in cfg.name_keys() if k not in world.loc_keys]
+    if missing:
+        raise MilitaryHistoryError(f"formations.json names: no localization entry for {', '.join(missing)} "
+                                   f"(localization/english or localization/replace/english)")
+    for t in sorted(cfg.names):
+        if t not in world.known_tags:
+            warnings.append(f"formations.json names: {t} is not a defined country (row unused)")
+        elif t not in armed:
+            warnings.append(f"formations.json names: {t} fields nothing at start "
+                            f"({excluded.get(t, 'owns no state')}); row unused")
     if not armed:
         raise MilitaryHistoryError("no tag to arm")
     if cfg.min_battalions * len(armed) > cfg.target_battalions:
@@ -665,7 +827,7 @@ def plan(cfg: Config, world: World) -> Plan:
     tags: dict[str, TagPlan] = {}
     for t in sorted(armed):
         f, w, mix, _ = info[t]
-        tp = _plan_army(t, cfg.min_battalions + share[t], mix, cfg, world)
+        tp = _plan_army(t, cfg.min_battalions + share[t], mix, cfg, world, warnings)
         tp.faction, tp.weight = f, w
         tags[t] = tp
     navy = []
@@ -682,8 +844,11 @@ def plan(cfg: Config, world: World) -> Plan:
             if ships[t] == 0:
                 warnings.append(f"c:{t}: its navy weight rounds to 0 ships")
                 continue
-            tags[t].fleets = _plan_fleets(t, ships[t], cfg, world)
+            tags[t].fleets = _plan_fleets(t, ships[t], cfg, world, warnings)
             tags[t].ships = ships[t]
+    for t in sorted(cfg.names):
+        if t in tags and cfg.names[t].get("fleets") and not tags[t].fleets:
+            warnings.append(f"names {t}: fleet names but no fleet (unused: {', '.join(cfg.names[t]['fleets'])})")
     files: dict[str, list[str]] = {f: [] for f in world.files}
     file_of = {s: f for f, ss in world.files.items() for s in ss}
     for t in sorted(tags):
@@ -701,12 +866,16 @@ def render_tag(tp: TagPlan) -> list[str]:
     L = [f"\tc:{tp.tag} ?= {{"]
     for a in tp.armies:
         L += ["\t\tcreate_military_formation = {", "\t\t\ttype = army", f"\t\t\thq_region = sr:{a.region}"]
+        if a.name:
+            L.append(f"\t\t\tname = {a.name}")
         for s, u, k in a.units:
             L += ["\t\t\tcombat_unit = {", f"\t\t\t\ttype = unit_type:{u}", f"\t\t\t\tstate_region = s:{s}",
                   f"\t\t\t\tcount = {k}", "\t\t\t}"]
         L.append("\t\t}")
     for fl in tp.fleets:
         L += ["\t\tcreate_military_formation = {", "\t\t\ttype = fleet", f"\t\t\thq_region = sr:{fl.region}"]
+        if fl.name:
+            L.append(f"\t\t\tname = {fl.name}")
         for s, k in fl.ships:
             L += ["\t\t\tship = {", f"\t\t\t\ttype = ship_type:{s}", f"\t\t\t\tcount = {k}", "\t\t\t}"]
         L.append("\t\t}")
@@ -732,8 +901,9 @@ def render_all(p: Plan) -> dict[str, str]:
 # Checks on the emitted text (parsed back, independent of the plan objects)
 # ---------------------------------------------------------------------------
 
-def parse_emitted(text: str) -> list[tuple[str, str, str, list[tuple[str, str, int]]]]:
-    """``[(tag, type, hq_region, [(kind, id, count, state)])]`` where kind is ``unit`` or ``ship``."""
+def parse_emitted(text: str) -> list[tuple[str, str, str, list[tuple[str, str, int, str]], str | None]]:
+    """``[(tag, type, hq_region, [(kind, id, count, state)], name)]`` where kind is ``unit`` or ``ship`` and name the
+    formation's ``name`` loc key (``None`` when unnamed)."""
     out = []
     root = next((v for k, _, v in bh.parse(text) if k == "MILITARY_FORMATIONS" and isinstance(v, list)), None)
     if root is None:
@@ -750,7 +920,9 @@ def parse_emitted(text: str) -> list[tuple[str, str, str, list[tuple[str, str, i
                     items.append(("unit", str(bh._get(iv, "type")), int(bh._get(iv, "count") or 1), str(bh._get(iv, "state_region"))))
                 elif ik == "ship" and isinstance(iv, list):
                     items.append(("ship", str(bh._get(iv, "type")), int(bh._get(iv, "count") or 1), ""))
-            out.append((tk[2:], str(bh._get(fv, "type")), str(bh._get(fv, "hq_region")), items))
+            nm = bh._get(fv, "name")
+            out.append((tk[2:], str(bh._get(fv, "type")), str(bh._get(fv, "hq_region")), items,
+                        None if nm is None else str(nm)))
     return out
 
 
@@ -765,6 +937,7 @@ def check_texts(texts: dict[str, str], cfg: Config, world: World) -> list[str]:
     bat = ships = 0
     armies: dict[str, int] = {}
     per_state: dict[tuple[str, str], int] = {}
+    used_names: set[str] = set()
     for name, text in sorted(texts.items()):
         try:
             forms = parse_emitted(text)
@@ -773,8 +946,14 @@ def check_texts(texts: dict[str, str], cfg: Config, world: World) -> list[str]:
             continue
         for tag in dict.fromkeys(f[0] for f in forms):
             seen_tags.append(tag)
-        for tag, kind, hq, items in forms:
+        for tag, kind, hq, items, fname in forms:
             where = f"{name}: c:{tag}"
+            if fname is not None:
+                if fname not in world.loc_keys:
+                    errs.append(f"{where}: formation name {fname} has no localization entry")
+                if fname in used_names:
+                    errs.append(f"{where}: formation name {fname} is used twice")
+                used_names.add(fname)
             have = world.tags[tag].techs if tag in world.tags else frozenset()
             if tag in world.excluded or tag not in world.states_of:
                 errs.append(f"{where}: has a formation but owns no state or is excluded ({world.excluded.get(tag, 'landless')})")
@@ -862,6 +1041,12 @@ def _short(uid: str) -> str:
     return uid.removeprefix("combat_unit_type_").removeprefix("ship_type_")
 
 
+def _named(tp: TagPlan) -> str:
+    forms = [*tp.armies, *tp.fleets]
+    k = sum(1 for f in forms if f.name)
+    return f"{k} of {len(forms)}" if k else "-"
+
+
 def markdown_report(cfg: Config, world: World, p: Plan) -> str:
     tps = sorted(p.tags.values(), key=lambda tp: (-tp.battalions, tp.tag))
     nb = sum(tp.battalions for tp in tps)
@@ -878,9 +1063,10 @@ def markdown_report(cfg: Config, world: World, p: Plan) -> str:
          f"{cfg.min_battalions} each), within the tag's capacity (*Capacity*: per state the lower of the pops cap and the "
          "barracks room, its army law's *Cap/state* less the history barracks; overflow goes to tags with room). "
          "*Mix* is infantry/cavalry/artillery as emitted (a group with no type the tag has "
-         "the tech for goes to infantry). *Merged*: regions below the minimum, folded into the main region.\n",
-         "| Tag | Name | Faction | Pops | Weight | Battalions | Capacity | Cap/state | Inf/Cav/Art | Unit types | Armies | Regions | Merged | Ships (cap/troop/screen) | Fleet HQ |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         "the tech for goes to infantry). *Merged*: regions below the minimum, folded into the main region. *Named*: "
+         "formations with a `name` of all the tag's formations (#12143; detail under Named formations).\n",
+         "| Tag | Name | Faction | Pops | Weight | Battalions | Capacity | Cap/state | Inf/Cav/Art | Unit types | Armies | Regions | Merged | Ships (cap/troop/screen) | Fleet HQ | Named |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for tp in tps:
         regions = ", ".join(dict.fromkeys(a.region.removeprefix("region_") for a in tp.armies))
         types = ", ".join(_short(tp.types[g]) for g in GROUPS if g in tp.types)
@@ -898,7 +1084,28 @@ def markdown_report(cfg: Config, world: World, p: Plan) -> str:
         L.append(f"| {tp.tag} | {world.names.get(tp.tag, '')} | {tp.faction} | {tp.pop:,} | {float(tp.weight):g} | {tp.battalions} | "
                  f"{cap} | {world.barracks_cap.get(tp.tag, 0)} | "
                  f"{g['infantry']}/{g['cavalry']}/{g['artillery']} | {types} | {len(tp.armies)} | {regions} | "
-                 f"{', '.join(r.removeprefix('region_') for r in tp.merged) or '-'} | {sh_} | {hq} |")
+                 f"{', '.join(r.removeprefix('region_') for r in tp.merged) or '-'} | {sh_} | {hq} | {_named(tp)} |")
+    L += ["", "## Named formations (#12143)\n",
+          "From the config's `names` block. *Detachment*: a named formation carved out of the tag's own share at its "
+          "seat. Names show as the loc text.\n",
+          "| Tag | Kind | Key | Name | HQ region | Contents |", "|---|---|---|---|---|---|"]
+    named = 0
+    for tp in sorted(p.tags.values(), key=lambda tp: tp.tag):
+        for a in tp.armies:
+            if a.name:
+                named += 1
+                what = "; ".join(f"{k} {_short(u)} at {s}" for s, u, k in a.units) if a.detachment else \
+                    f"{sum(k for _, _, k in a.units)} battalions in {len({s for s, _, _ in a.units})} states"
+                L.append(f"| {tp.tag} | {'detachment' if a.detachment else 'army'} | `{a.name}` | "
+                         f"{world.loc_keys.get(a.name, '?')} | {a.region.removeprefix('region_')} | {what} |")
+        for fl in tp.fleets:
+            if fl.name:
+                named += 1
+                L.append(f"| {tp.tag} | fleet | `{fl.name}` | {world.loc_keys.get(fl.name, '?')} | "
+                         f"{fl.region.removeprefix('region_')} | "
+                         f"{', '.join(f'{k} {_short(s)}' for s, k in fl.ships)} |")
+    if not named:
+        L.append("| - | - | - | none | - | - |")
     L += ["", "## Tags that field nothing\n", "| Tag | Why |", "|---|---|"]
     L += [f"| {t} | {why} |" for t, why in sorted(p.excluded.items())] or ["| - | none |"]
     L += ["", "Dormant tags (defined, owning no state at start) are not listed: they have nothing to garrison.", "",
