@@ -55,6 +55,7 @@
 			limit = { wh_is_imperial_elector = yes }
 			wh_mark_imperial_secession = yes
 		}
+		if = { limit = { wh_is_bretonnian_duke = yes } wh_mark_ducal_treason = yes }	# [#12181] a duke who wins his freedom is a traitor; the crown may take him back by wh_restore_dukedom
 	}
 
 	mirrored_wargoal = {

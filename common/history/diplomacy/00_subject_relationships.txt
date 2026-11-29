@@ -61,56 +61,59 @@
 		}
 	}
 	c:COU ?= {
-		# Ducal vassal of the King of Bretonnia (WFB Bretonnia army book)
-		# Engine type is protectorate, not vassal: vanilla subject_type_vassal needs an unrecognized overlord and COU is recognized,
-		# so a vassal pact breaks on day 1 (#6576). Protectorate takes a recognized overlord; autonomy 2, subjects keep their own diplomatic plays.
+		# [#12181] The twelve dukes hold their great fiefs of the King of Bretonnia (WFB Bretonnia army book) as Dukedoms
+		# (subject_type_wh_dukedom, common/subject_types/02_wh_bretonnia_subject_types.txt; action common/diplomatic_actions/
+		# 60_subject_wh_dukedom.txt), not protectorates: no rank rule (a duke may outrank the King), every duke answers the King's
+		# summons to war, keeps his own plays and may hold vassals. Neither side can break the pact; a duke leaves only by the
+		# independence war and is then a traitor. MOU, MOR, SKZ and the wood elves stay outside. c:COU = the crown holder at the
+		# start (wh_bretonnian_crown_holder, common/history/global/01_wh_bretonnia_global.txt); moving this with the crown is #12197's.
 		create_diplomatic_pact = {
 			country = c:LYO
-			type = protectorate
+			type = wh_dukedom
 		}
 		create_diplomatic_pact = {
 			country = c:ART
-			type = protectorate
+			type = wh_dukedom
 		}
 		create_diplomatic_pact = {
 			country = c:GIS
-			type = protectorate
+			type = wh_dukedom
 		}
 		create_diplomatic_pact = {
 			country = c:MNF
-			type = protectorate
+			type = wh_dukedom
 		}
 		create_diplomatic_pact = {
 			country = c:BAS
-			type = protectorate
+			type = wh_dukedom
 		}
 		create_diplomatic_pact = {
 			country = c:AQU
-			type = protectorate
+			type = wh_dukedom
 		}
 		create_diplomatic_pact = {
 			country = c:QUE
-			type = protectorate
+			type = wh_dukedom
 		}
 		create_diplomatic_pact = {
 			country = c:CAR
-			type = protectorate
+			type = wh_dukedom
 		}
 		create_diplomatic_pact = {
 			country = c:BRI
-			type = protectorate
+			type = wh_dukedom
 		}
 		create_diplomatic_pact = {
 			country = c:BOR
-			type = protectorate
+			type = wh_dukedom
 		}
 		create_diplomatic_pact = {
 			country = c:LAN
-			type = protectorate
+			type = wh_dukedom
 		}
 		create_diplomatic_pact = {
 			country = c:PAR
-			type = protectorate
+			type = wh_dukedom
 		}
 	}
 	c:LOT ?= {
@@ -119,7 +122,7 @@
 		# The six colonies are colonial tags, so they take subject_type_colony (vanilla precedent: c:SPA -> CUB/PCO/PHI); puppet/protectorate accept only recognized/unrecognized subjects.
 		# Both types need LOT at least minor_power and higher-ranked than each subject (vanilla common/subject_types/00_subject_types.txt: overlord_must_be_higher_rank).
 		# Rank is prestige-based (tier + GDP + subject GDP + power projection, vanilla defines); enforce_subject_rank_check (common/country_ranks) makes a rank invalid for a subject whose overlord holds that rank or higher.
-		# Precedent: COU holds BOR and CAR above. If error.log shows initializefrombookmark.cpp:1430 for these pacts, the agreed fallback drops the nine
+		# Precedent: COU held BOR and CAR above as protectorates until #12181 made them Dukedoms. If error.log shows initializefrombookmark.cpp:1430 for these pacts, the agreed fallback drops the nine
 		# protectorates first, then (if the colony pacts also break) makes the colonies recognized with no pact.
 		create_diplomatic_pact = {
 			country = c:CAL
