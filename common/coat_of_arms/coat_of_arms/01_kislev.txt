@@ -23,35 +23,39 @@
 # were missing the required UTF-8 BOM despite the #3625 build claiming a clean
 # offline read-back — the same lexer.cpp failure mode that bit #3622 Empire.
 
-# KIS — canon-firm: the united Tzardom's paramount device. Gold double-headed eagle
-# (Gospodar/imperial) charged with a bear (Ungol/Ursun) — the tag's own
-# cultures = { gospodar ungol } rendered as heraldry. No substitution: this eagle
-# texture is distinct from the Empire's ce_eagle_double_headed.dds (#3622's EMP) so
-# Kislev does not read as a recoloured Empire; pb_bear.dds is already an
-# appropriately flat, heraldic bear silhouette. Bear recoloured brown/golden
-# (TWW3-alignment pass, 2026-09-22): Ursun is canonically depicted by the
-# Gospodars as a great brown cave bear, "sometimes wearing a golden crown and
-# often with golden teeth or golden claws" — the earlier white/pearl bear read
-# as Ursun's own wild-god form (also attested in lore) rather than the
-# Gospodars' own heraldic convention; brown/golden is the more correct
-# heraldic reading for the Tzardom's paramount device specifically.
+# KIS — the united Tzardom. Canon-firm: Ursun's symbol is the bear (wiki "Ursun", "Cult of Ursun").
+# Disclosed invention: the white-over-azure field (snow over the Lynsk; no canon national colours
+# were found), the gold crown and the gold border. The earlier double-headed eagle is dropped: no
+# canon source gives it to Kislev. Redrawn 2026-11-29 (#3625; Chris: "needs another pass", picked
+# from a candidate sheet).
+# Disclosed reuse: pb_bear is KIS's own earlier bear, used by no other tag. ce_border_thin in golden
+# is the Lizardmen temple-city frame (heraldry.md); kept on Chris's pick, on a non-green field so
+# the two do not read alike.
+# Slots: pb_bear 2 (vanilla common/coat_of_arms/coat_of_arms/03_random_power_bloc.txt:183);
+# ce_border_thin 2 (vanilla 99_countries_IP2.txt:420); ce_crown_simple 3 (vanilla 01_subs.txt:2709).
 KIS = {
-	pattern = "pattern_solid.tga"
-	color1 = "azure"
+	pattern = "pattern_horizontal_split_01.tga"
+	color1 = "white"
 	color2 = "azure"
 
 	colored_emblem = {
-		texture = "ce_eagle_doubleheaded_base.dds"
+		texture = "ce_border_thin.dds"
 		color1 = "golden"
 		color2 = "golden"
-		color3 = "red_dark"
-		instance = { position = { 0.5 0.5 } scale = { 0.85 0.85 } }
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
 	}
 	colored_emblem = {
 		texture = "pb_bear.dds"
 		color1 = "brown"
 		color2 = "golden"
-		instance = { position = { 0.5 0.52 } scale = { 0.3 0.3 } }
+		instance = { position = { 0.5 0.58 } scale = { 0.86 0.86 } }
+	}
+	colored_emblem = {
+		texture = "ce_crown_simple.dds"
+		color1 = "golden"
+		color2 = "golden"
+		color3 = "golden"
+		instance = { position = { 0.5 0.2 } scale = { 0.3 0.3 } }
 	}
 }
 

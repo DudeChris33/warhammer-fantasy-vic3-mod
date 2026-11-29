@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Land/sea mask from the hand-traced coastline — the coastline authority.
 
-The input is the finished black/white land fill ``oldworld-first/land_sea_mask.png``
+The input is the finished black/white land fill ``mapgen/config/coastline_fill.png``
 (8192×3616 = the mod canvas, binarized first via ``binarize_cyan_mask.py`` — see
-``--from-fill`` below). The same coastline is also carried as a cyan (0,255,255)
+``--from-fill`` below). It is a committed, hand-authored input that Claude may edit
+too (Chris, 2026-11-28, #12156 regen); before that it was the manifested source
+``sources/oldworld-first/land_sea_mask.png``, and Chris's GIMP master
+``land_sea_mask.xcf`` stays in ``sources/``. The same coastline is also carried as a cyan (0,255,255)
 trace-only layer in ``terraqueous_globe_reprojected - full.ora#coasts``, but that
 layer has no land fill of its own and cannot replace the flat PNG here (board
 #5399: trace-parity between the two differs by ~145k px, while the flat PNG's
@@ -34,7 +37,7 @@ Navigable rivers the user drew as thin channels off the coast are continuous wit
 the world ocean, so they fall out as ocean-connected sea automatically (they become
 their own navigable sea zones downstream — user note, 2026-08-14).
 
-Everything it reads is committed (or the manifested source), and every step is a
+Everything it reads is committed, and every step is a
 pure function of the pixels, so a re-run reproduces the same mask.
 """
 from __future__ import annotations
@@ -51,12 +54,12 @@ from scipy import ndimage
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import map_config  # noqa: E402
-from worldgen import cells, lakes, raster, sources  # noqa: E402
+from worldgen import cells, lakes, raster  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 
 TOOLS_DIR = Path(__file__).resolve().parent
-DEFAULT_SOURCE = sources.source_ref("coastline_fill")
+DEFAULT_SOURCE = TOOLS_DIR / "config" / "coastline_fill.png"
 DEFAULT_OUT = TOOLS_DIR / "derived" / "land_sea_mask.png"
 #: The companion inland-lake layer (board #3742), written alongside the mask in
 #: --from-fill mode only. A boolean sibling of land_sea_mask.png (True where a
@@ -193,13 +196,10 @@ def land_mask(rgb: np.ndarray, log=print) -> np.ndarray:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--source", default=DEFAULT_SOURCE,
-                   help="traced-coastline source in sources/ (manifested)")
+    p.add_argument("--source", type=Path, default=DEFAULT_SOURCE,
+                   help="coastline input (default: the committed mapgen/config/coastline_fill.png)")
     p.add_argument("--out", type=Path, default=DEFAULT_OUT,
                    help="output mask path (default: the committed land_sea_mask.png)")
-    p.add_argument("--direct", action="store_true",
-                   help="read the source file directly, bypassing the manifest guard "
-                        "(for a candidate run before the source is manifested)")
     p.add_argument("--from-fill", action="store_true",
                    help="the source is a finished black/white land fill (white=land), "
                         "not a cyan coastline trace — use it directly, no flood-fill")
@@ -212,13 +212,9 @@ def main(argv: list[str] | None = None) -> int:
                         "the degenerate-province floor; 0/1 disables)")
     args = p.parse_args(argv)
 
-    if args.direct:
-        rgba = sources.read_source_rgba(args.source, allow_empty=True)
-        if rgba is None:
-            raise SystemExit(f"--direct: '{args.source}' not found under sources/ or its searched subfolders")
-        rgb = rgba[..., :3]
-    else:
-        rgb = sources.load_source_image(args.source)
+    if not args.source.is_file():
+        raise SystemExit(f"coastline input not found: {args.source}")
+    rgb = raster.read_rgb_png(args.source)  # alpha 0 is never paint
     land = filled_mask(rgb) if args.from_fill else land_mask(rgb)
     # Reclassify tiny anti-aliased land specks as water before anything downstream
     # reads the mask, so a stray 1-px "island" never becomes a permanent micro

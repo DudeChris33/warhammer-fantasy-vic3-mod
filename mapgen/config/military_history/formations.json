@@ -7,7 +7,7 @@
   "target_battalions": 3272,
   "target_ships": 658,
   "source": "vanilla 1.15 common/history/military_formations/0*.txt, measured 2026-11-25 (#12074): 3,272 battalions over 207 armies, 658 ships over 53 fleets",
-  "why": "Starting military unit and fleet counts target vanilla's world totals (.claude/rules/testing.md, 'Global starting totals'). Population parity is density since 2026-11-22; these two are still world totals, so the mod puts about 3.7x vanilla's share of people under arms. Density parity would be about 885 battalions: change these two numbers to switch."
+  "why": "Starting military unit and fleet counts target vanilla's world totals (.claude/rules/testing.md, 'Global starting totals'). Population parity is density since 2026-11-22; these two are still world totals, so the mod puts about 3.7x vanilla's share of people under arms. Density parity would be about 885 battalions: change these two numbers to switch. Chris kept vanilla's total after the first in-game look (2026-11-29): a halving to 1,636 was tried and taken back the same day, since unified Kislev's 235 battalions and first-rank standing should even out once Ind and Cathay have owners."
  },
  "limits": {
   "min_battalions": 1,

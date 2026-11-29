@@ -366,6 +366,81 @@
    },
    "source": "canon: Karaz-a-Karak Industry \"Arms and armour manufacture\"; Karak Kadrin \"cannons from the Karaz-a-Karak foundry\" | sources/wiki/pages/Karaz-a-Karak.wiki, Karak Kadrin.wiki",
    "why": "The Everpeak's arms and armour (arms industry) and its cannon foundry (artillery foundry); its gemstone and gold mining and jewellery have no resource or building (blocked.json). Levels inferred: each type at most vanilla's largest single holding of it (#12166: arms industry 6, artillery foundry 2, food industry 16, textile mill 22; mapgen/config/building_history/vanilla_buildings.json; Chris 2026-11-28: no holding-cap exceptions for these rows). #11821 had filled them to 41 levels of industry to close the city's idle estimate; what the caps leave idle is #12160's population density."
+  },
+  {
+   "key": "STATE_ERENGRAD",
+   "anchor": [
+    4332,
+    646
+   ],
+   "owner": "KIS",
+   "buildings": {
+    "building_government_administration": 1,
+    "building_construction_sector": 1,
+    "building_port": 3,
+    "building_trade_center": 3,
+    "building_shipyard": 2,
+    "building_artillery_foundry": 1,
+    "building_food_industry": 1,
+    "building_fishing_wharf": 1
+   },
+   "source": "canon: Erengrad is Kislev's one great harbour, shipyards and cannon foundry (WFRP Realm of the Ice Queen pp.10, 65-67, via the wiki); levels INVENTED",
+   "why": "Kislev's one sea port and its trade centre; Kislev city loses its port. No naval base: Kislev has no navy in canon."
+  },
+  {
+   "key": "STATE_EASTERN_OBLAST",
+   "anchor": [
+    4473,
+    623
+   ],
+   "owner": "KIS",
+   "buildings": {
+    "building_government_administration": 1,
+    "building_textile_mill": 1,
+    "building_furniture_manufactory": 1,
+    "building_tooling_workshop": 1
+   },
+   "source": "canon: Praag is Kislev's second city and a crafts town (WFRP Realm of the Ice Queen p.72, via the wiki); levels INVENTED",
+   "why": "Praag's crafts: textile, furniture and tooling, with a second administration."
+  },
+  {
+   "key": "STATE_NORTHERN_OBLAST",
+   "anchor": [
+    4363,
+    594
+   ],
+   "owner": "KIS",
+   "buildings": {
+    "building_barrack": 2
+   },
+   "source": "canon: the Kossars and Ungol levies muster in the northern marches (Warhammer Armies: Kislev); levels INVENTED",
+   "why": "Northern garrison, outside the five most populous states the profile covers."
+  },
+  {
+   "key": "STATE_CASTLE_ALEXANDRONOV",
+   "anchor": [
+    4266,
+    599
+   ],
+   "owner": "KIS",
+   "buildings": {
+    "building_barrack": 2
+   },
+   "source": "canon: Castle Alexandronov is a frontier fortress (WFRP Realm of the Ice Queen, via the wiki); levels INVENTED",
+   "why": "Border fortress garrison."
+  },
+  {
+   "key": "STATE_FORT_STRAGHOV",
+   "anchor": [
+    4384,
+    525
+   ],
+   "owner": "KIS",
+   "buildings": {
+    "building_barrack": 1
+   },
+   "source": "canon: Fort Straghov is a frontier fortress (WFRP Realm of the Ice Queen, via the wiki); level INVENTED",
+   "why": "Border fortress garrison; one level because the state is thin."
   }
  ]
 }

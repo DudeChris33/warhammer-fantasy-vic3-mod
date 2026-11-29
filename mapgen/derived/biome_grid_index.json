@@ -19,12 +19,12 @@
     {
       "id": 1,
       "name": "temperate",
-      "land_cells": 105598
+      "land_cells": 105814
     },
     {
       "id": 2,
       "name": "mountain",
-      "land_cells": 96190
+      "land_cells": 96134
     },
     {
       "id": 3,
@@ -59,12 +59,12 @@
     {
       "id": 9,
       "name": "savannah",
-      "land_cells": 29493
+      "land_cells": 29579
     },
     {
       "id": 10,
       "name": "desert",
-      "land_cells": 56335
+      "land_cells": 56567
     },
     {
       "id": 11,
@@ -79,15 +79,15 @@
   ],
   "seed": 20260720,
   "inputs": {
-    "provinces_index.json": "e624573e234f883ebd0afdb5030c8f3607e52574cde0459db1bd9132bac3de20",
-    "land_regions_index.json": "5073af3d6367ba5b7147d9e8a5bff7c79dc7b072c179e300d434caf1272ebabb",
+    "provinces_index.json": "495fa0087e5a340eae8a60c2855ab7a0dcca92d471bb5cd2aa4867497e2df697",
+    "land_regions_index.json": "d04227e510ae91ebf54af8a73c798059092ba4c6795920dbde5d57f61d32ac77",
     "hub_worksheet.json": "d75494d6ddddbdfad0c5bbee0a135da75219d939306e1709856d0a25aadd5b7b",
     "climate_overrides.json": "2dd6c2e3119fafca22580b36194501e76efa4bc63e68abe82a22d9b00a2da294",
     "climate_oldworld_pairs.json": "0644eb6e887302c207b9cf75265520b217bc1af65e1b08b74a1998d05eb48399",
-    "land_sea_mask.png": "9beec87ac3f5585aefcc39bcf74a879fb792c8bdc8277769154e768e81664b62",
+    "land_sea_mask.png": "402ecc01d562b6dd18c5ec842146be9dafda8f2c1d298dd55f9c2f187944bc53",
     "lake_mask.png": "6ca50fc417fb052fa4361894a45fdf83a0d75efe998da7879229d1179e5813d1",
-    "heightmap.png": "23aa7c9f09d6d17ab6a2bfe8f70dbad0ad50ea4c91967bcb7a6cd16100116852",
-    "climate_zones.png layer_sha256": "3151ac6f6c741ca4799f2044db8d98efe2bdb84172aa01355d1f236b90bb61f9"
+    "heightmap.png": "8f8c5845fa4abcec8eb8dae1a4595088f236d86260cfacebaa17a9fce52f7bfc",
+    "climate_zones.png layer_sha256": "678a2638c9d0184f991133b43a5c5d46605d87eb41dc0cdd6e7285aad991a6cd"
   },
-  "grid_sha256": "a754e482502ceb776ee0f4d931af4ca8e3d06e8064b50bd5981bdc89a4ad2f08"
+  "grid_sha256": "7a37c1bcafb278fbcbc1bd56528f9256d830606fefe7a3be791695abdce09fed"
 }

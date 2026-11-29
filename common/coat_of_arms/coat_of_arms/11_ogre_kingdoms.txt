@@ -3,8 +3,9 @@
 # Ogre Kingdoms tags defined in common/country_definitions/11_ogre_kingdoms.txt (same order).
 # Composed from vanilla gfx/coat_of_arms/ art (patterns + colored_emblems, neither blanked by
 # replace_paths) and this mod's named_colors palette (common/named_colors/00_coa_colors.txt +
-# 01_wh_coa_colors.txt). Ogre house style (.claude/rules/heraldry.md): two tinctures, one
-# gut-plate or maw (or, for THG, blast) motif per tribe. Every texture, pattern and colour-slot
+# 01_wh_coa_colors.txt). Ogre house style (.claude/rules/heraldry.md): two tinctures (three when
+# the charge sits on a gut-plate), one gut-plate, maw or gut-cannon motif per tribe; EYB bears
+# its own landmark instead (redrawn 2026-11-29). Every texture, pattern and colour-slot
 # count below is confirmed against a real vanilla (or this mod's own) usage, cited per block.
 # Requires common/flag_definitions/11_ogre_kingdoms.txt (this mod's DEFAULT flag_definitions
 # block is unconditional at priority = 0 and would otherwise mask every one of these — see that
@@ -12,10 +13,10 @@
 
 # IRN — Ironskin, Ghark Ironskin's tribe. Disclosed invention, name-derived: a plain iron
 # gut-plate (the ogres' belly armour) in iron grey on dark red. Disclosed reuse: ce_circle.dds is
-# 06_badlands.txt's RED (three concentric rings forming the reserved eye device) and
-# 02_empire.txt's BRK (three small brass rings in a triad); IRN is a single solid grey disc set low,
-# at the belly, which reads as neither. Confirmed 2 colour slots (vanilla usage,
-# common/coat_of_arms/coat_of_arms/02_countries.txt:297, ACE_dictatorship; also RED, BRK).
+# 06_badlands.txt's RED (three concentric rings forming the reserved eye device); IRN is a single
+# solid grey disc set low, at the belly, which does not read as one. MAW and THG (this file) carry
+# the same gut-plate under their own charges. Confirmed 2 colour slots (vanilla usage,
+# common/coat_of_arms/coat_of_arms/02_countries.txt:297, ACE_dictatorship; also RED).
 IRN = {
 	pattern = "pattern_solid.tga"
 	color1 = "red_dark"
@@ -30,65 +31,91 @@ IRN = {
 }
 
 # MAW — Disciples of the Maw, Skrag the Slaughterer's following. Disclosed invention: the Great
-# Maw itself as a horns-up crescent, a gaping jaw in bone on black. Adjusted from the scoping
-# suggestion (ce_crescent_large, already the moon of STI, SYL, VSY, KHN and HGK) to the unused
-# ce_crescent_pale, whose upturned horns read as a mouth rather than a moon; it is a different
-# texture from the reserved crooked moon (CRM's ce_crescent_rotated). ce_crescent_pale is used
-# nowhere else in this mod; confirmed 2 colour slots (vanilla usage,
-# common/coat_of_arms/coat_of_arms/02_countries.txt:3366, BRU_theocracy).
+# Maw (canon: a gaping mouth of razor-sharp teeth) as a black toothed jaw on a bone gut-plate, on a
+# gore-red field. Redrawn 2026-11-29 (#6373; Chris rejected the earlier bone crescent on black and
+# picked this from a candidate sheet). The jaw is two ce_top_spikes instances, one flipped, so the
+# teeth meet in the middle. Disclosed reuse: ce_circle is IRN's gut-plate (this file; also RED,
+# THG); ce_top_spikes is 17_ulthuan.txt's ELL (a peak row there), here a closed jaw inside a disc.
+# Slots: ce_circle 2 (vanilla common/coat_of_arms/coat_of_arms/02_countries.txt:297,
+# ACE_dictatorship); ce_top_spikes 1 (RoE common/coat_of_arms/coat_of_arms/00_noricum.txt:637;
+# slot 2 set to slot 1's tone).
+# emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_top_spikes.dds), reuse grant 2026-09-07
 MAW = {
 	pattern = "pattern_solid.tga"
-	color1 = "black_light"
-	color2 = "black_light"
+	color1 = "gore_red"
+	color2 = "gore_red"
 
 	colored_emblem = {
-		texture = "ce_crescent_pale.dds"
+		texture = "ce_circle.dds"
 		color1 = "bone"
 		color2 = "bone"
 		instance = { position = { 0.5 0.5 } scale = { 0.85 0.85 } }
 	}
+	colored_emblem = {
+		texture = "ce_top_spikes.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 0.38 0.55 } }
+		instance = { position = { 0.5 0.5 } scale = { 0.38 -0.55 } }
+	}
 }
 
-# EYB — Eyebiter, Malron Eyebiter's tribe. Disclosed invention: a grey gut-plate bearing a red maw
-# — the house style's two motifs together — on a red field, in two tinctures (the maw is cut in
-# the field colour). Deliberately no eye, which is RED's reserved device. Disclosed reuse: the
-# gut-plate is IRN's ce_circle (this file; also RED, BRK) and the maw is MAW's ce_crescent_pale
-# (this file), told apart from both by combining them. Confirmed 2 colour slots each (ce_circle:
-# vanilla 02_countries.txt:297, ACE_dictatorship; ce_crescent_pale: vanilla
-# 02_countries.txt:3366, BRU_theocracy).
+# EYB — Eyebiter, Malron Eyebiter's tribe, which holds the Sentinels, the great rocks over the
+# crossroads of the Silver Road, Spice Route and Ivory Road (local wiki scrape, Eyebiter Tribe,
+# citing Warhammer Armies: Ogre Kingdoms 8th ed. p.21). Disclosed invention, place-derived: the
+# two Sentinels as iron standing stones with a red sun low between them, on black. Redrawn
+# 2026-11-29 (#6373; Chris rejected the earlier gut-plate-and-maw and a first round of options,
+# then picked this). The house style's motifs give way to the tribe's own landmark here, on
+# Chris's pick. Deliberately no eye (RED's reserved device): the sun is a plain solid disc, not
+# concentric rings. Composed: each stone is a ce_solid bar, the sun a ce_circle (IRN's gut-plate
+# texture, this file; also RED, MAW, THG). Slots: ce_solid 3 (vanilla
+# common/coat_of_arms/coat_of_arms/01_subs.txt:846); ce_circle 2 (vanilla
+# common/coat_of_arms/coat_of_arms/02_countries.txt:297, ACE_dictatorship).
 EYB = {
 	pattern = "pattern_solid.tga"
-	color1 = "red"
-	color2 = "red"
+	color1 = "black"
+	color2 = "black"
 
 	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "grey"
-		color2 = "grey"
-		instance = { position = { 0.5 0.5 } scale = { 0.85 0.85 } }
+		texture = "ce_solid.dds"
+		color1 = "dirty_iron"
+		color2 = "dirty_iron"
+		color3 = "dirty_iron"
+		instance = { position = { 0.36 0.55 } scale = { 0.1 0.75 } }
+		instance = { position = { 0.64 0.55 } scale = { 0.1 0.75 } }
 	}
 	colored_emblem = {
-		texture = "ce_crescent_pale.dds"
-		color1 = "red"
-		color2 = "red"
-		instance = { position = { 0.5 0.5 } scale = { 0.42 0.42 } }
+		texture = "ce_circle.dds"
+		color1 = "gore_red"
+		color2 = "gore_red"
+		instance = { position = { 0.5 0.62 } scale = { 0.3 0.3 } }
 	}
 }
 
-# THG — Thunderguts. Disclosed invention, name-derived: a sixteen-rayed burst for the thunder of
-# the gut (the ogres' gut-cannon blast), saffron on brown. Deliberately not a lightning bolt
+# THG — Thunderguts. Disclosed invention, name-derived: the thunder of the gut as a gut-cannon in
+# saffron on an iron gut-plate, on brown. Redrawn 2026-11-29 (#6373; Chris rejected the earlier
+# sixteen-rayed burst and picked this from a candidate sheet). Deliberately not a lightning bolt
 # (ce_lightning_bolt_nacista is on the heraldry ban list, and the plain bolt sits too close to
-# it). ce_star_16_bright is used nowhere else in this mod; its only vanilla usage sets 1 colour
-# slot, so 1 is set here (vanilla usage, common/coat_of_arms/coat_of_arms/02_countries.txt:15782,
-# MYS_theocracy).
+# it). Disclosed reuse: ce_circle is IRN's gut-plate (this file; also RED, MAW), recoloured iron
+# on brown; ce_cannon is 02_empire.txt's WIS (Nuln's gunnery), here set on a gut-plate. Slots: ce_circle 2
+# (vanilla common/coat_of_arms/coat_of_arms/02_countries.txt:297, ACE_dictatorship); ce_cannon 3
+# (vanilla common/coat_of_arms/coat_of_arms/02_countries.txt:6869).
 THG = {
 	pattern = "pattern_solid.tga"
 	color1 = "brown"
 	color2 = "brown"
 
 	colored_emblem = {
-		texture = "ce_star_16_bright.dds"
-		color1 = "saffron"
+		texture = "ce_circle.dds"
+		color1 = "dirty_iron"
+		color2 = "dirty_iron"
 		instance = { position = { 0.5 0.5 } scale = { 0.85 0.85 } }
+	}
+	colored_emblem = {
+		texture = "ce_cannon.dds"
+		color1 = "saffron"
+		color2 = "saffron"
+		color3 = "saffron"
+		instance = { position = { 0.5 0.5 } scale = { 0.55 0.55 } }
 	}
 }

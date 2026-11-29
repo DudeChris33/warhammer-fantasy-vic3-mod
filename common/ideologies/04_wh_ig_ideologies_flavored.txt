@@ -1,0 +1,259 @@
+﻿# [#12102] Warhammer-native flavoured interest-group ideologies (epic #9459).
+# Each block copies the law stances of its vanilla ancestor, cited by file:line in vanilla
+# common/ideologies/, minus law_state_atheism (law removed, #3410). Ids name the role,
+# ideology_<flavour>_<generic replaced>, so a rename is a loc change only; display text is in
+# localization/english/wh_ideologies_flavored_l_english.yml. They are attached in the interest
+# groups' on_enable (common/interest_groups/00_*.txt).
+
+# [#12102] Devout of a Sigmarite state. Stances: vanilla ideology_papal_moralist (00_ig_ideologies_flavored.txt:174).
+ideology_sigmarite_moralist = {
+	icon = "gfx/interface/icons/ideology_icons/moralist.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = approve
+		law_theocracy = strongly_approve
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = approve
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_church_and_state = {
+		law_state_religion = strongly_approve
+		law_freedom_of_conscience = neutral
+		law_total_separation = strongly_disapprove
+		# [#3410] dropped law_state_atheism = strongly_disapprove (law removed)
+	}
+}
+
+# [#12102] Devout of an Ulrican state. Stances: vanilla ideology_papal_moralist (00_ig_ideologies_flavored.txt:174).
+ideology_ulrican_moralist = {
+	icon = "gfx/interface/icons/ideology_icons/traditionalist.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = approve
+		law_theocracy = strongly_approve
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = approve
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_church_and_state = {
+		law_state_religion = strongly_approve
+		law_freedom_of_conscience = neutral
+		law_total_separation = strongly_disapprove
+		# [#3410] dropped law_state_atheism = strongly_disapprove (law removed)
+	}
+}
+
+# [#12102] Devout of a state of the Lady. Stances: vanilla ideology_papal_moralist (00_ig_ideologies_flavored.txt:174).
+ideology_grail_moralist = {
+	icon = "gfx/interface/icons/ideology_icons/legitimist.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = approve
+		law_theocracy = strongly_approve
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = approve
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_church_and_state = {
+		law_state_religion = strongly_approve
+		law_freedom_of_conscience = neutral
+		law_total_separation = strongly_disapprove
+		# [#3410] dropped law_state_atheism = strongly_disapprove (law removed)
+	}
+}
+
+# [#12102] Devout of a state of the Ancestors. Vanilla has no ancestor-cult ideology, so the stances are
+# the mod's ideology_moralist (common/ideologies/00_ig_ideologies.txt:395), the ideology this one replaces.
+ideology_ancestor_moralist = {
+	icon = "gfx/interface/icons/ideology_icons/traditionalist.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = strongly_approve
+		law_theocracy = approve
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = neutral
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_church_and_state = {
+		law_state_religion = strongly_approve
+		law_freedom_of_conscience = neutral
+		law_total_separation = strongly_disapprove
+		# [#3410] dropped law_state_atheism = strongly_disapprove (law removed)
+	}
+}
+
+# [#12103] Landowners of an Imperial people. Stances: vanilla ideology_junker_paternalistic (00_ig_ideologies_flavored.txt:90), verbatim.
+ideology_elector_paternalistic = {
+	icon = "gfx/interface/icons/ideology_icons/paternalistic.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = strongly_approve
+		law_theocracy = neutral
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = approve
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_distribution_of_power = {
+		law_single_party_state = neutral
+		law_landed_voting = strongly_approve
+		law_autocracy = strongly_approve
+		law_oligarchy = approve
+		law_wealth_voting = neutral
+		law_census_voting = disapprove
+		law_universal_suffrage = strongly_disapprove
+		law_anarchy = strongly_disapprove
+		law_technocracy = strongly_disapprove
+		law_labour_suffrage = strongly_disapprove
+	}
+
+	lawgroup_bureaucracy = {
+		law_hereditary_bureaucrats = approve
+		law_military_bureaucrats = approve
+		law_appointed_bureaucrats = approve
+		law_elected_bureaucrats = disapprove
+		law_communal_administration = strongly_disapprove
+	}
+
+	lawgroup_policing = {
+		law_local_police = approve
+		law_dedicated_police = neutral
+		law_militarized_police = neutral
+		law_no_police = disapprove
+	}
+}
+
+# [#12103] Landowners of a Bretonnian people. Stances: vanilla ideology_papal_paternalistic (00_ig_ideologies_flavored.txt:132), verbatim.
+ideology_chivalric_paternalistic = {
+	icon = "gfx/interface/icons/ideology_icons/royalist.dds"
+
+	lawgroup_governance_principles = {
+		law_theocracy = strongly_approve
+		law_monarchy = approve
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = approve
+		law_council_republic = disapprove
+	}
+
+	lawgroup_distribution_of_power = {
+		law_single_party_state = neutral
+		law_landed_voting = strongly_approve
+		law_autocracy = strongly_approve
+		law_oligarchy = approve
+		law_wealth_voting = neutral
+		law_census_voting = disapprove
+		law_universal_suffrage = strongly_disapprove
+		law_anarchy = strongly_disapprove
+		law_technocracy = strongly_disapprove
+		law_labour_suffrage = strongly_disapprove
+	}
+
+	lawgroup_bureaucracy = {
+		law_hereditary_bureaucrats = approve
+		law_military_bureaucrats = neutral
+		law_appointed_bureaucrats = neutral
+		law_elected_bureaucrats = disapprove
+		law_communal_administration = strongly_disapprove
+	}
+
+	lawgroup_policing = {
+		law_local_police = approve
+		law_dedicated_police = neutral
+		law_militarized_police = neutral
+		law_no_police = disapprove
+	}
+}
+
+# [#12103] Armed forces of a Bretonnian people, added beside the generic ideologies (vanilla adds tsarist the same way).
+# Stances: vanilla ideology_tsarist (00_ig_ideologies_flavored.txt:1767).
+ideology_errantry = {
+	icon = "gfx/interface/icons/ideology_icons/sovereignist.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = strongly_approve
+		law_theocracy = approve
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = approve
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_distribution_of_power = {
+		law_anarchy = strongly_disapprove
+		law_universal_suffrage = strongly_disapprove
+		law_census_voting = strongly_disapprove
+		law_wealth_voting = disapprove
+		law_landed_voting = neutral
+		law_technocracy = neutral
+		law_oligarchy = neutral
+		law_autocracy = strongly_approve
+		law_single_party_state = disapprove
+		law_labour_suffrage = strongly_disapprove
+	}
+
+	lawgroup_church_and_state = {
+		law_state_religion = approve
+		law_freedom_of_conscience = neutral
+		law_total_separation = disapprove
+		# [#3410] dropped law_state_atheism = strongly_disapprove (law removed)
+	}
+}
+
+# [#12104] Devout of a state of the Kislevite Pantheon, in place of patriarchal.
+# Stances: vanilla ideology_russian_patriarch (00_ig_ideologies_flavored.txt:363), verbatim.
+# law_free_stanitsas inherits law_tenant_farmers' stance through its parent (common/laws/01_land_reform.txt).
+ideology_pantheon_patriarch = {
+	icon = "gfx/interface/icons/ideology_icons/traditionalist.dds"
+
+	lawgroup_distribution_of_power = {
+		law_anarchy = strongly_disapprove
+		law_universal_suffrage = strongly_disapprove
+		law_census_voting = strongly_disapprove
+		law_wealth_voting = disapprove
+		law_landed_voting = neutral
+		law_technocracy = neutral
+		law_oligarchy = neutral
+		law_autocracy = strongly_approve
+		law_single_party_state = disapprove
+		law_labour_suffrage = strongly_disapprove
+	}
+
+	lawgroup_land_reform = {
+		law_serfdom = approve
+		law_tenant_farmers = neutral
+		law_commercialized_agriculture = disapprove
+		law_peasant_proprietorship = disapprove
+		law_collectivized_agriculture = strongly_disapprove
+	}
+
+	lawgroup_free_speech = {
+		law_outlawed_dissent = strongly_approve
+		law_censorship = approve
+		law_right_of_assembly = neutral
+		law_protected_speech = disapprove
+	}
+
+	lawgroup_rights_of_women = {
+		law_no_womens_rights = neutral
+		law_women_own_property = approve
+		law_women_in_the_workplace = disapprove
+		law_womens_suffrage = strongly_disapprove
+	}
+}

@@ -43,8 +43,10 @@ mod's own files gets no coat of arms and no flag.
   	}
   }
   ```
-  `pattern` always takes exactly `color1`+`color2` (no `color3`) across every
-  pattern in the vanilla catalog. A `colored_emblem`'s colour-slot count
+  A `pattern` takes `color1`+`color2`, plus `color3` where the pattern's blue
+  channel carries a third colour (vanilla sets `color3` on 288 pattern blocks;
+  `pattern_border_triangles` and `pattern_border_double` are such patterns —
+  read the texture's channels when no usage exists). A `colored_emblem`'s colour-slot count
   (2 or 3) is emblem-specific and must be confirmed from a real vanilla (or
   vendored) usage — never guessed; where only a partial usage is found, the
   unconfirmed slot is set defensively to the same tone as slot 1 (the
@@ -143,10 +145,12 @@ Established by #6373 for the `wood_elf` and `ogre` tags; binding on later tags o
   hunt charge per realm: trees, leaves, forest beasts, the hunter's arrowhead or falcon. No crowns,
   crosses or fleurs: the Asrai realms are not feudal kingdoms. A charge with a non-wood-elf detail
   (the unicorn's collar and chain) sets that slot to the body's tone.
-- **Ogres.** Two tinctures per coat (one field colour, one charge colour) and a motif from the
-  tribes' own culture: the gut-plate (a plain disc), the Great Maw (a horns-up crescent), or a
-  blast for a gut-cannon tribe. Never an eye (RED's reserved device) and never a lightning bolt
-  (too close to the banned `ce_lightning_bolt_nacista`).
+- **Ogres.** Two tinctures per coat (one field colour, one charge colour), or three when the
+  charge sits on a gut-plate disc (`MAW`, `THG`; Chris's picks, 2026-11-29), and a motif from the
+  tribes' own culture: the gut-plate (a plain disc), the Great Maw (a toothed jaw, `ce_top_spikes`
+  twice, one flipped), or a gut-cannon. A tribe tied to a named landmark may bear that instead
+  (`EYB`: the Sentinels as two standing stones; Chris's pick, 2026-11-29). Never an eye (RED's
+  reserved device) and never a lightning bolt (too close to the banned `ce_lightning_bolt_nacista`).
 
 ## High Elf (Asur) house style
 

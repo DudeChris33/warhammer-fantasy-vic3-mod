@@ -275,19 +275,33 @@ RDV = {
 	}
 }
 
-# STR — Strigoi Remnants. Disclosed invention: no Strigoi banner is recorded, so the winged beast
-# stands for the bat-shaped Strigoi. Disclosed reuse: ce_ahom_winged_lion.dds is 02_empire.txt's VSY
-# (red_dark on black); here bone on a green_dark field. Confirmed 2 colour slots (as VSY).
-# Not greenskin house style: this is an undead tag filed in the Badlands by geography.
+# STR — Strigoi Remnants. Disclosed invention: no Strigoi or Strigos device is recorded (only the
+# Royal Standard of Strigos exists, colours unstated: Armies: Vampire Counts 7th p. 87). A broken
+# column under a crown stands for the fallen kingdom of Strigos, bone on black over dark red.
+# Redrawn 2026-11-29 (#3628; Chris: "needs another look", picked from a candidate sheet). Not
+# greenskin house style: this is an undead tag filed in the Badlands by geography.
+# Disclosed reuse: ce_emblem_column_ancient_broken is 17_ulthuan.txt's TEL (pearl on lapis_blue);
+# STR adds the crown and the black/red field.
+# Slots: ce_emblem_column_ancient_broken 3 (Realms of Exether
+# common/coat_of_arms/coat_of_arms/04_west_zalaron.txt:700); ce_crown_oudh 2 (vanilla
+# common/coat_of_arms/coat_of_arms/02_countries.txt:1743).
+# emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_emblem_column_ancient_broken.dds), reuse grant 2026-09-07
 STR = {
-	pattern = "pattern_solid.tga"
-	color1 = "green_dark"
-	color2 = "green_dark"
+	pattern = "pattern_horizontal_split_01.tga"
+	color1 = "black"
+	color2 = "red_dark"
 
 	colored_emblem = {
-		texture = "ce_ahom_winged_lion.dds"
+		texture = "ce_emblem_column_ancient_broken.dds"
 		color1 = "bone"
 		color2 = "bone"
-		instance = { position = { 0.5 0.5 } scale = { 0.75 0.75 } }
+		color3 = "bone"
+		instance = { position = { 0.5 0.55 } scale = { 0.9 0.9 } }
+	}
+	colored_emblem = {
+		texture = "ce_crown_oudh.dds"
+		color1 = "bone"
+		color2 = "bone"
+		instance = { position = { 0.5 0.15 } scale = { 0.26 0.26 } }
 	}
 }

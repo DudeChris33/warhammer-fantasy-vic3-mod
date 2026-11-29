@@ -87,7 +87,7 @@ CAL = {
 	}
 }
 
-# SAP - Saphery, land of mages. Canon-firm: a golden horns-up crescent under a white four-point star on dark blue, symbols of Lileath (UHHE emblems, Saphery_Banner.JPG; Saphery, Military). Disclosed omission: Lileath's figure between the horns. Disclosed reuse: 11_ogre_kingdoms.txt uses ce_crescent_pale for the Great Maw in its own tinctures.
+# SAP - Saphery, land of mages. Canon-firm: a golden horns-up crescent under a white four-point star on dark blue, symbols of Lileath (UHHE emblems, Saphery_Banner.JPG; Saphery, Military). Disclosed omission: Lileath's figure between the horns. ce_crescent_pale is used nowhere else in this mod since the ogre arms were redrawn (#6373, 2026-11-29).
 # Slots: ce_crescent_pale 2 (vanilla common/coat_of_arms/coat_of_arms/02_countries.txt:3397); ce_star_04 3 (RoE common/coat_of_arms/coat_of_arms/01_settlers_coast.txt:1143).
 SAP = {
 	pattern = "pattern_solid.tga"

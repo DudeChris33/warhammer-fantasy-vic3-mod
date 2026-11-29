@@ -123,9 +123,9 @@
     4442,
     734
    ],
-   "multiplier": "2.5",
-   "source": "canon: Kislev city (the Great City, WFRP Realm of the Ice Queen)",
-   "why": "Capital city above area share."
+   "multiplier": "3.0",
+   "source": "canon: Kislev city (the Great City, WFRP Realm of the Ice Queen); multiplier INVENTED",
+   "why": "Capital city above its area share; raised from 2.5 so the one Kislev city outweighs the merged realm's farmland (#12086)."
   },
   {
    "key": "STATE_EASTERN_OBLAST",
@@ -136,6 +136,106 @@
    "multiplier": "1.8",
    "source": "canon: Praag is Kislev's second city (WFB Kislev)",
    "why": "Praag above area share."
+  },
+  {
+   "key": "STATE_FORT_STRAGHOV",
+   "anchor": [
+    4384,
+    525
+   ],
+   "multiplier": "0.4",
+   "source": "inferred: fortress on the northern frontier; multiplier INVENTED",
+   "why": "Thinnest state (#12086)."
+  },
+  {
+   "key": "STATE_UNGOL_STEPPES",
+   "anchor": [
+    4305,
+    569
+   ],
+   "multiplier": "0.5",
+   "source": "inferred: open steppe; multiplier INVENTED",
+   "why": "Very thin population (#12086)."
+  },
+  {
+   "key": "STATE_NORTH_LYNSK",
+   "anchor": [
+    4458,
+    550
+   ],
+   "multiplier": "0.5",
+   "source": "inferred: far-north steppe (formerly The Golinyi); multiplier INVENTED",
+   "why": "Very thin population (#12086)."
+  },
+  {
+   "key": "STATE_THE_ROPSALS",
+   "anchor": [
+    4579,
+    622
+   ],
+   "multiplier": "0.6",
+   "source": "inferred: hill country, sparse; multiplier INVENTED",
+   "why": "Thin population (#12086)."
+  },
+  {
+   "key": "STATE_KISLEV_FOOTHILLS",
+   "anchor": [
+    4530,
+    716
+   ],
+   "multiplier": "0.7",
+   "source": "inferred: foothills, sparse; multiplier INVENTED",
+   "why": "Thin population (#12086)."
+  },
+  {
+   "key": "STATE_THE_GOLINYI",
+   "anchor": [
+    4416,
+    591
+   ],
+   "multiplier": "0.7",
+   "source": "inferred: thin steppe state (formerly Dushyka); multiplier INVENTED",
+   "why": "Thin population (#12086)."
+  },
+  {
+   "key": "STATE_CASTLE_ALEXANDRONOV",
+   "anchor": [
+    4266,
+    599
+   ],
+   "multiplier": "0.7",
+   "source": "inferred: thin frontier state; multiplier INVENTED",
+   "why": "Thin population (#12086)."
+  },
+  {
+   "key": "STATE_SEPUKZY",
+   "anchor": [
+    4538,
+    598
+   ],
+   "multiplier": "0.8",
+   "source": "inferred: thin steppe state; multiplier INVENTED",
+   "why": "Thin population (#12086)."
+  },
+  {
+   "key": "STATE_SOUTHERN_OBLAST",
+   "anchor": [
+    4446,
+    786
+   ],
+   "multiplier": "1.5",
+   "source": "canon: the main Kislevite farmland (RotIQ p.54, via the wiki); multiplier INVENTED",
+   "why": "Kislev's breadbasket above its area share (#12086)."
+  },
+  {
+   "key": "STATE_ERENGRAD",
+   "anchor": [
+    4332,
+    646
+   ],
+   "multiplier": "1.6",
+   "source": "canon: Erengrad is Kislev's great harbour and river port (RotIQ pp.65-67, via the wiki); multiplier INVENTED",
+   "why": "Third city of the realm above its area share (#12086)."
   },
   {
    "key": "STATE_THE_TAIGA",
