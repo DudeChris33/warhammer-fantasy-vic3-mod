@@ -1,0 +1,158 @@
+{
+  "_comment": "Hand-authored exceptions for mapgen/validate_references.py (#12156). An 'entries' row covers the findings of one id (kind, id, class = the finding's class before the allowlist: live, stale, unused, ...; file optional, any file when absent). A 'files' row covers every dangling reference of the listed kinds in one file. Every row needs a reason; an entries row also names the board item that owns it. A row that matches nothing warns, so a fixed finding means deleting its row.",
+  "entries": [
+    {
+      "kind": "state",
+      "id": "STATE_FOREST_OF_SIGHS",
+      "file": "common/character_templates/00_norsca.txt",
+      "class": "live",
+      "reason": "SOT twins' home_region; #12097 retires SOT and removes these templates and their characters, so a remap here would be thrown away",
+      "item": "#12097"
+    },
+    {
+      "kind": "state",
+      "id": "STATE_FOREST_OF_SIGHS",
+      "file": "common/country_definitions/00_norsca.txt",
+      "class": "stale",
+      "reason": "accurate history: the comment says the state no longer exists and names SOT's current slice",
+      "item": "#12156"
+    },
+    {
+      "kind": "state",
+      "id": "STATE_OAK_OF_PROPHECY",
+      "file": "common/country_definitions/03_brettonia.txt",
+      "class": "stale",
+      "reason": "accurate history: the comment says the state was merged into STATE_ARTOIS (#10449)",
+      "item": "#12156"
+    },
+    {
+      "kind": "state",
+      "id": "STATE_MIRAMAR_HILLS",
+      "file": "common/country_definitions/05_southern_realms.txt",
+      "class": "stale",
+      "reason": "accurate history: the comment says the state no longer exists and names the tag's current slice",
+      "item": "#12156"
+    },
+    {
+      "kind": "religion",
+      "id": "cult_of_khorne",
+      "class": "unused",
+      "reason": "defined, no culture or start tag holds it yet; religion is to be redone mod-wide from the top (Chris, 2026-11-28), which decides it",
+      "item": "#12156"
+    },
+    {
+      "kind": "religion",
+      "id": "cult_of_nurgle",
+      "class": "unused",
+      "reason": "defined, no culture or start tag holds it yet; religion is to be redone mod-wide from the top (Chris, 2026-11-28), which decides it",
+      "item": "#12156"
+    },
+    {
+      "kind": "religion",
+      "id": "cult_of_tzeentch",
+      "class": "unused",
+      "reason": "defined, no culture or start tag holds it yet; religion is to be redone mod-wide from the top (Chris, 2026-11-28), which decides it",
+      "item": "#12156"
+    },
+    {
+      "kind": "religion",
+      "id": "cult_of_slaanesh",
+      "class": "unused",
+      "reason": "defined, no culture or start tag holds it yet; religion is to be redone mod-wide from the top (Chris, 2026-11-28), which decides it",
+      "item": "#12156"
+    },
+    {
+      "kind": "religion",
+      "id": "cult_of_isha",
+      "class": "unused",
+      "reason": "defined, no culture or start tag holds it yet; religion is to be redone mod-wide from the top (Chris, 2026-11-28), which decides it",
+      "item": "#12156"
+    },
+    {
+      "kind": "religion",
+      "id": "cult_of_vaul",
+      "class": "unused",
+      "reason": "defined, no culture or start tag holds it yet; religion is to be redone mod-wide from the top (Chris, 2026-11-28), which decides it",
+      "item": "#12156"
+    },
+    {
+      "kind": "religion",
+      "id": "cult_of_hoeth",
+      "class": "unused",
+      "reason": "defined, no culture or start tag holds it yet; religion is to be redone mod-wide from the top (Chris, 2026-11-28), which decides it",
+      "item": "#12156"
+    },
+    {
+      "kind": "religion",
+      "id": "cult_of_kurnous",
+      "class": "unused",
+      "reason": "defined, no culture or start tag holds it yet; religion is to be redone mod-wide from the top (Chris, 2026-11-28), which decides it",
+      "item": "#12156"
+    },
+    {
+      "kind": "character_template",
+      "id": "VSY_mannfred_template",
+      "class": "unused",
+      "reason": "held for Mannfred's return arc; not created at start since #10450 (comment above the template)",
+      "item": "#7820"
+    },
+    {
+      "kind": "scripted_trigger",
+      "id": "wh_pop_lizardmen_not_skink_or_kroxigor",
+      "class": "unused",
+      "reason": "one of the two *_or_kroxigor bars the 05_wh_species_triggers.txt header calls a pending probe; no pop type applies it yet",
+      "item": "#8465"
+    },
+    {
+      "kind": "scripted_trigger",
+      "id": "ideology_social_democrat_valid_trigger",
+      "class": "unused",
+      "reason": "removed by vanilla in 1.15 and kept for 01_character_ideologies.txt (#10327), which no longer calls it; #10331 removes it once no caller is left (comment above it)",
+      "item": "#10331"
+    },
+    {
+      "kind": "scripted_trigger",
+      "id": "ideology_communist_valid_trigger",
+      "class": "unused",
+      "reason": "removed by vanilla in 1.15 and kept for 01_character_ideologies.txt (#10327), which no longer calls it; #10331 removes it once no caller is left (comment above it)",
+      "item": "#10331"
+    },
+    {
+      "kind": "event",
+      "id": "generic_laws.2",
+      "class": "unused",
+      "reason": "restored vanilla law event, unwired: vanilla fires it only from events/iberia_events/negotiation_events.txt, a blanked folder",
+      "item": "#11809"
+    },
+    {
+      "kind": "event",
+      "id": "technocracy.4",
+      "class": "unused",
+      "reason": "restored vanilla law event, unwired: vanilla fires it only from common/journal_entries/05_technocracy.txt, a blanked folder",
+      "item": "#11809"
+    },
+    {
+      "kind": "loc",
+      "id": "QUALIFICATIONS_WH_SPECIES_DESC",
+      "class": "unused",
+      "reason": "long text of the Lizardmen species bar; no pop type names it (the bar's desc is QUALIFICATIONS_WH_SPECIES)",
+      "item": "#8465"
+    }
+  ],
+  "files": [
+    {
+      "path": "mapgen/config/state_ownership_proposal.json",
+      "kinds": [
+        "state"
+      ],
+      "reason": "finished bootstrap input: render_state_ownership.py only seeds state_ownership.png from it and refuses to overwrite an existing map without --force; its keys are the region cut it was proposed for"
+    },
+    {
+      "path": "mapgen/config/vanilla_state_climate_classes.csv",
+      "kinds": [
+        "state"
+      ],
+      "reason": "vanilla's own land states with their climate class; only measure_vanilla_arable.py reads it"
+    }
+  ]
+}
