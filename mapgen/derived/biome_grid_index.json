@@ -19,7 +19,7 @@
     {
       "id": 1,
       "name": "temperate",
-      "land_cells": 109796
+      "land_cells": 105598
     },
     {
       "id": 2,
@@ -29,7 +29,7 @@
     {
       "id": 3,
       "name": "wasteland",
-      "land_cells": 42738
+      "land_cells": 42745
     },
     {
       "id": 4,
@@ -44,7 +44,7 @@
     {
       "id": 6,
       "name": "frozen",
-      "land_cells": 171493
+      "land_cells": 177606
     },
     {
       "id": 7,
@@ -54,17 +54,17 @@
     {
       "id": 8,
       "name": "jungle",
-      "land_cells": 117416
+      "land_cells": 132028
     },
     {
       "id": 9,
       "name": "savannah",
-      "land_cells": 41739
+      "land_cells": 29493
     },
     {
       "id": 10,
       "name": "desert",
-      "land_cells": 60623
+      "land_cells": 56335
     },
     {
       "id": 11,
@@ -87,7 +87,7 @@
     "land_sea_mask.png": "9beec87ac3f5585aefcc39bcf74a879fb792c8bdc8277769154e768e81664b62",
     "lake_mask.png": "6ca50fc417fb052fa4361894a45fdf83a0d75efe998da7879229d1179e5813d1",
     "heightmap.png": "23aa7c9f09d6d17ab6a2bfe8f70dbad0ad50ea4c91967bcb7a6cd16100116852",
-    "climate_zones.png layer_sha256": "395946f14e2631da9ca679394c9b91816f7d08113152c510a388ca6ef0415506"
+    "climate_zones.png layer_sha256": "3151ac6f6c741ca4799f2044db8d98efe2bdb84172aa01355d1f236b90bb61f9"
   },
-  "grid_sha256": "ac04775961a18b55c9fbf00061ec93493acf748877a86b5b0894c578f569e116"
+  "grid_sha256": "a754e482502ceb776ee0f4d931af4ca8e3d06e8064b50bd5981bdc89a4ad2f08"
 }

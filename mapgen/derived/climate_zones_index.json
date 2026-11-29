@@ -1,6 +1,7 @@
 {
-  "schema": 1,
+  "schema": 2,
   "board": 8202,
+  "method": "#11869: cited assignment rows (canon over parallel), else the Total War class table, else the physical model",
   "canvas": [
     8192,
     3616
@@ -20,8 +21,8 @@
         0,
         255
       ],
-      "land_px": 499233,
-      "land_share": 0.04468
+      "land_px": 1417815,
+      "land_share": 0.12688
     },
     {
       "id": 1,
@@ -32,8 +33,8 @@
         120,
         255
       ],
-      "land_px": 142423,
-      "land_share": 0.01275
+      "land_px": 269251,
+      "land_share": 0.02409
     },
     {
       "id": 2,
@@ -44,8 +45,8 @@
         170,
         250
       ],
-      "land_px": 1208957,
-      "land_share": 0.10819
+      "land_px": 589409,
+      "land_share": 0.05275
     },
     {
       "id": 3,
@@ -56,8 +57,8 @@
         0,
         0
       ],
-      "land_px": 858149,
-      "land_share": 0.07679
+      "land_px": 751640,
+      "land_share": 0.06726
     },
     {
       "id": 4,
@@ -68,8 +69,8 @@
         150,
         150
       ],
-      "land_px": 594485,
-      "land_share": 0.0532
+      "land_px": 479290,
+      "land_share": 0.04289
     },
     {
       "id": 5,
@@ -80,8 +81,8 @@
         165,
         0
       ],
-      "land_px": 592459,
-      "land_share": 0.05302
+      "land_px": 260195,
+      "land_share": 0.02328
     },
     {
       "id": 6,
@@ -92,8 +93,8 @@
         220,
         100
       ],
-      "land_px": 726132,
-      "land_share": 0.06498
+      "land_px": 1715772,
+      "land_share": 0.15354
     },
     {
       "id": 7,
@@ -104,8 +105,8 @@
         255,
         0
       ],
-      "land_px": 73010,
-      "land_share": 0.00653
+      "land_px": 108578,
+      "land_share": 0.00972
     },
     {
       "id": 8,
@@ -116,8 +117,8 @@
         255,
         80
       ],
-      "land_px": 529921,
-      "land_share": 0.04742
+      "land_px": 803368,
+      "land_share": 0.07189
     },
     {
       "id": 9,
@@ -128,8 +129,8 @@
         255,
         80
       ],
-      "land_px": 603354,
-      "land_share": 0.05399
+      "land_px": 469067,
+      "land_share": 0.04198
     },
     {
       "id": 10,
@@ -140,8 +141,8 @@
         255,
         255
       ],
-      "land_px": 910991,
-      "land_share": 0.08152
+      "land_px": 1033003,
+      "land_share": 0.09244
     },
     {
       "id": 11,
@@ -152,8 +153,8 @@
         125,
         125
       ],
-      "land_px": 1560857,
-      "land_share": 0.13968
+      "land_px": 1336847,
+      "land_share": 0.11963
     },
     {
       "id": 12,
@@ -164,8 +165,8 @@
         178,
         178
       ],
-      "land_px": 1507534,
-      "land_share": 0.13491
+      "land_px": 1896003,
+      "land_share": 0.16967
     },
     {
       "id": 13,
@@ -176,8 +177,8 @@
         102,
         102
       ],
-      "land_px": 1367156,
-      "land_share": 0.12234
+      "land_px": 44423,
+      "land_share": 0.00398
     }
   ],
   "inputs": {
@@ -185,113 +186,2126 @@
     "heightmap.png": "23aa7c9f09d6d17ab6a2bfe8f70dbad0ad50ea4c91967bcb7a6cd16100116852",
     "winds_and_currents.png": "a19d25fd52da4ccde9a6126d4d81f1d2d70e22fa02d7a20b16b2c7589f2ea9bf",
     "climate_settings.json": "ac4e66705207cfe625cf14aee18085bd624e94aaa8b03f1c3191b81aa8d18796",
-    "climate_lore.json": "39624f927bade3ab680ffff1936c585c6a44c1a2474f4258a0f49b58ca77bc73",
-    "ulthuan_climate.json": "52d7edc6159f3c32a9110eb10a2fba7147f0b6aa430e8f6816472f1a507438cd"
+    "climate_assignment.json": "3c93031e01ac9f153e1c34658a14206136792a47d357e0620c9d9f44ffcf806f",
+    "ulthuan_climate.json": "4b58e9da964379a205e90615d20ce93d0869755d200448f11d1157fd55186a89",
+    "assignment_sha256": "97f86b11307fdd74de584f1121456167a731a0644194a134d96d5e2e5ebce318",
+    "tww3_grid_sha256": "7de1767c461d651506be30e9ec09f303dfd1bacbe2967136ee7292d6d31b101a"
   },
-  "lore_patches": [
+  "tww3": {
+    "source": "tww3: sources/originals/tww3_climate.jpg (the Total War: Warhammer III campaign climate map, a ground map, not Koppen), as composed by generate_terrain_masks.compose_biome with the model blanked (the Old World mod settlement classes and climate_overrides.json included). The class-to-zone bands are the #11869 Approach's starting values, a ruling Chris sees applied at Stop 1.",
+    "classes": {
+      "temperate": [
+        {
+          "max_abs_lat": 30.0,
+          "zone": "Cfa"
+        },
+        {
+          "max_abs_lat": 55.0,
+          "zone": "Cfb"
+        },
+        {
+          "zone": "Df"
+        }
+      ],
+      "mountain": [
+        {
+          "max_abs_lat": 30.0,
+          "zone": "Cfb"
+        },
+        {
+          "max_abs_lat": 60.0,
+          "zone": "Dc"
+        },
+        {
+          "zone": "ET"
+        }
+      ],
+      "wasteland": [
+        {
+          "max_abs_lat": 30.0,
+          "zone": "BSh"
+        },
+        {
+          "zone": "BSk"
+        }
+      ],
+      "magic_forest": [
+        {
+          "zone": "Cfb"
+        }
+      ],
+      "island": [
+        {
+          "zone": "Cfb"
+        }
+      ],
+      "frozen": [
+        {
+          "max_abs_lat": 60.0,
+          "zone": "Dc"
+        },
+        {
+          "zone": "ET"
+        }
+      ],
+      "chaotic_waste": [
+        {
+          "max_abs_lat": 70.0,
+          "zone": "ET"
+        },
+        {
+          "zone": "EF"
+        }
+      ],
+      "jungle": [
+        {
+          "max_abs_lat": 12.0,
+          "zone": "Af"
+        },
+        {
+          "max_abs_lat": 25.0,
+          "zone": "Am"
+        },
+        {
+          "zone": "Cfa"
+        }
+      ],
+      "savannah": [
+        {
+          "max_abs_lat": 30.0,
+          "zone": "Aw"
+        },
+        {
+          "zone": "BSh"
+        }
+      ],
+      "desert": [
+        {
+          "max_abs_lat": 35.0,
+          "zone": "BWh"
+        },
+        {
+          "zone": "BWk"
+        }
+      ],
+      "swamp": [
+        {
+          "max_abs_lat": 55.0,
+          "zone": "Cfb"
+        },
+        {
+          "zone": "Df"
+        }
+      ],
+      "hills": [
+        {
+          "max_abs_lat": 55.0,
+          "zone": "Cfb"
+        },
+        {
+          "zone": "Df"
+        }
+      ]
+    }
+  },
+  "soften": {
+    "amplitude_px": 25.0,
+    "sigma_px": 40.0,
+    "min_fragment_px": 1200,
+    "close_gaps_px": 24.0,
+    "seed": 20260720,
+    "field_step_px": 8,
+    "applies_to": "polygon rows on land no states or ulthuan row selects"
+  },
+  "cleanup": {
+    "majority_sigma_px": 3.0,
+    "min_component_px": 1200,
+    "applies_to": "the lower tiers (majority); every land pixel no states or ulthuan row selects (specks)",
+    "small_before": 312,
+    "small_after": 0,
+    "merged_px": 33548,
+    "passes": 2
+  },
+  "kinds": {
+    "canon": 0.1913,
+    "canon+parallel": 0.59609,
+    "parallel": 0.09258,
+    "tww3_placed": 0.06808,
+    "tww3_frame": 0.03547,
+    "physics": 0.01648
+  },
+  "rows": [
     {
-      "name": "nagarythe_shadowlands",
-      "target": [
-        "Dc",
-        "ET"
-      ],
-      "temp_c": -13.0,
-      "rain_factor": 0.7,
-      "feather_px": 60.0,
-      "polygon": [
-        [
-          2480,
-          1090
-        ],
-        [
-          2700,
-          1030
-        ],
-        [
-          2770,
-          1040
-        ],
-        [
-          2770,
-          1160
-        ],
-        [
-          2700,
-          1215
-        ],
-        [
-          2620,
-          1290
-        ],
-        [
-          2560,
-          1330
-        ],
-        [
-          2480,
-          1330
-        ]
-      ],
-      "source": "canon: Warhammer Armies: High Elves (the Sundering of Nagarythe, the Shadowlands)",
-      "reason": "After the Sundering, Nagarythe became the Shadowlands: cold, barren and mist-bound. North-west arc of Ulthuan's outer ring from Anlec to the Eagle Gate, Chrace, Ellyrion and Tiranoc left out.",
-      "core_cells": 1674,
-      "target_share": 0.822
+      "name": "ph_north_chaos_wastes",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "ET",
+      "selected_px": 505997,
+      "won_px": 462203,
+      "lost_to": "g7_naggaroth_north_et"
     },
     {
-      "name": "dark_lands_desolation",
-      "target": [
-        "BWk",
-        "BWh"
-      ],
-      "temp_c": 0.0,
-      "rain_factor": 0.55,
-      "feather_px": 60.0,
-      "polygon": [
-        [
-          4610,
-          1000
-        ],
-        [
-          4800,
-          1010
-        ],
-        [
-          5000,
-          1100
-        ],
-        [
-          5000,
-          1400
-        ],
-        [
-          4880,
-          1440
-        ],
-        [
-          4700,
-          1480
-        ],
-        [
-          4660,
-          1420
-        ],
-        [
-          4620,
-          1250
-        ]
-      ],
-      "source": "canon: Warhammer Armies: Chaos Dwarfs / Tamurkhan (the Dark Lands)",
-      "reason": "The Dark Lands are a volcanic ash waste poisoned by Chaos Dwarf industry. Plateau east of the Worlds Edge Mountains; the tundra around Zorn Uzkul and the mountains are left physical.",
-      "core_cells": 9686,
-      "target_share": 0.8432
+      "name": "ph_eastern_steppes",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "BSk",
+      "selected_px": 1569963,
+      "won_px": 1572367,
+      "lost_to": null
+    },
+    {
+      "name": "ph_mountains_of_mourn",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "Dc",
+      "selected_px": 602883,
+      "won_px": 597971,
+      "lost_to": "ph_eastern_steppes"
+    },
+    {
+      "name": "ph_warpstone_desert",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "BWk",
+      "selected_px": 158108,
+      "won_px": 155203,
+      "lost_to": "ph_cathay_north"
+    },
+    {
+      "name": "ph_cathay_north",
+      "rank": "parallel",
+      "selector": "polygon",
+      "zone": "Df",
+      "selected_px": 427685,
+      "won_px": 440672,
+      "lost_to": null
+    },
+    {
+      "name": "ph_cathay_heartland",
+      "rank": "parallel",
+      "selector": "polygon",
+      "zone": "Cfa",
+      "selected_px": 178369,
+      "won_px": 115563,
+      "lost_to": "ph_cathay_south"
+    },
+    {
+      "name": "ph_cathay_south",
+      "rank": "parallel",
+      "selector": "polygon",
+      "zone": "Cfa",
+      "selected_px": 48581,
+      "won_px": 55916,
+      "lost_to": null
+    },
+    {
+      "name": "ph_jungles_of_chian",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "Af",
+      "selected_px": 78986,
+      "won_px": 78183,
+      "lost_to": "ph_cathay_south"
+    },
+    {
+      "name": "ph_khuresh",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "Af",
+      "selected_px": 524639,
+      "won_px": 507702,
+      "lost_to": "ph_jungles_of_chian"
+    },
+    {
+      "name": "ph_ind_north",
+      "rank": "parallel",
+      "selector": "polygon",
+      "zone": "Cfa",
+      "selected_px": 68177,
+      "won_px": 65423,
+      "lost_to": "ph_ind_plains"
+    },
+    {
+      "name": "ph_ind_plains",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "Aw",
+      "selected_px": 192340,
+      "won_px": 97086,
+      "lost_to": "ph_ind_rainforest"
+    },
+    {
+      "name": "ph_ind_rainforest",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "Af",
+      "selected_px": 84006,
+      "won_px": 86504,
+      "lost_to": null
+    },
+    {
+      "name": "ph_southern_wastes",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "ET",
+      "selected_px": 128009,
+      "won_px": 96939,
+      "lost_to": "ph_abyssal_glacier"
+    },
+    {
+      "name": "ph_abyssal_glacier",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "EF",
+      "selected_px": 24306,
+      "won_px": 29069,
+      "lost_to": null
+    },
+    {
+      "name": "ph_araby_great_desert",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "BWh",
+      "selected_px": 171681,
+      "won_px": 138667,
+      "lost_to": "ph_southlands_desert"
+    },
+    {
+      "name": "ph_araby_south",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "BSh",
+      "selected_px": 86468,
+      "won_px": 89834,
+      "lost_to": null
+    },
+    {
+      "name": "ph_araby_coast",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "Cs",
+      "selected_px": 27438,
+      "won_px": 28578,
+      "lost_to": null
+    },
+    {
+      "name": "ph_southlands_desert",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "BWh",
+      "selected_px": 258482,
+      "won_px": 257796,
+      "lost_to": "g5_south_nehekhara_desert"
+    },
+    {
+      "name": "ph_southlands_jungle",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "Af",
+      "selected_px": 554065,
+      "won_px": 460927,
+      "lost_to": "ph_southlands_savannah"
+    },
+    {
+      "name": "ph_southlands_savannah",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "Aw",
+      "selected_px": 61622,
+      "won_px": 92189,
+      "lost_to": null
+    },
+    {
+      "name": "ph_naggaroth_arctic",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "ET",
+      "selected_px": 845982,
+      "won_px": 832467,
+      "lost_to": "g7_naggaroth_north_et"
+    },
+    {
+      "name": "ph_naggaroth_black_forests",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "Dc",
+      "selected_px": 380838,
+      "won_px": 366058,
+      "lost_to": "ph_naggaroth_south"
+    },
+    {
+      "name": "ph_naggaroth_south",
+      "rank": "canon",
+      "selector": "polygon",
+      "zone": "Df",
+      "selected_px": 286210,
+      "won_px": 271371,
+      "lost_to": "g7_naggaroth_far_south"
+    },
+    {
+      "name": "g1_norsca_arctic_north",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "ET",
+      "selected_px": 63984,
+      "won_px": 63984,
+      "lost_to": null
+    },
+    {
+      "name": "g1_norsca_ice_ranges",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "ET",
+      "selected_px": 43351,
+      "won_px": 43351,
+      "lost_to": null
+    },
+    {
+      "name": "g1_norsca_vannheim",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "ET",
+      "selected_px": 3720,
+      "won_px": 3720,
+      "lost_to": null
+    },
+    {
+      "name": "g1_norsca_hell_pit",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "ET",
+      "selected_px": 3414,
+      "won_px": 3414,
+      "lost_to": null
+    },
+    {
+      "name": "g1_norsca_west_coast_dc",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Dc",
+      "selected_px": 36088,
+      "won_px": 36088,
+      "lost_to": null
+    },
+    {
+      "name": "g1_norsca_east_coast_dc",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Dc",
+      "selected_px": 16498,
+      "won_px": 16498,
+      "lost_to": null
+    },
+    {
+      "name": "g1_troll_country_dc",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Dc",
+      "selected_px": 14733,
+      "won_px": 14733,
+      "lost_to": null
+    },
+    {
+      "name": "g1_high_pass",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "ET",
+      "selected_px": 5198,
+      "won_px": 5198,
+      "lost_to": null
+    },
+    {
+      "name": "g1_kislev_south_df",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 12469,
+      "won_px": 12469,
+      "lost_to": null
+    },
+    {
+      "name": "g1_kislev_west_df",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 8339,
+      "won_px": 8339,
+      "lost_to": null
+    },
+    {
+      "name": "g1_erengrad",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 5482,
+      "won_px": 5482,
+      "lost_to": null
+    },
+    {
+      "name": "g1_kislev_north_dc",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Dc",
+      "selected_px": 26939,
+      "won_px": 26939,
+      "lost_to": null
+    },
+    {
+      "name": "g1_kislev_east_dc",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Dc",
+      "selected_px": 20083,
+      "won_px": 20083,
+      "lost_to": null
+    },
+    {
+      "name": "g1_kislev_far_north",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "ET",
+      "selected_px": 9452,
+      "won_px": 9452,
+      "lost_to": null
+    },
+    {
+      "name": "g1_empire_nw_cfb",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 17821,
+      "won_px": 17821,
+      "lost_to": null
+    },
+    {
+      "name": "g1_empire_ostland_df",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 5848,
+      "won_px": 5848,
+      "lost_to": null
+    },
+    {
+      "name": "g1_empire_ostermark_df",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 14849,
+      "won_px": 14849,
+      "lost_to": null
+    },
+    {
+      "name": "g1_empire_talabec_df",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 13448,
+      "won_px": 13448,
+      "lost_to": null
+    },
+    {
+      "name": "g2_marienburg",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 2728,
+      "won_px": 2728,
+      "lost_to": null
+    },
+    {
+      "name": "g2_west_middenland",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 3440,
+      "won_px": 3440,
+      "lost_to": null
+    },
+    {
+      "name": "g2_middenland_core",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 16706,
+      "won_px": 16706,
+      "lost_to": null
+    },
+    {
+      "name": "g2_hochland_ostland",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 8073,
+      "won_px": 8073,
+      "lost_to": null
+    },
+    {
+      "name": "g2_middle_mountains",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 2778,
+      "won_px": 2778,
+      "lost_to": null
+    },
+    {
+      "name": "g2_sylvania",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 10188,
+      "won_px": 10188,
+      "lost_to": null
+    },
+    {
+      "name": "g2_stirland_averland_moot",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 16889,
+      "won_px": 16889,
+      "lost_to": null
+    },
+    {
+      "name": "g2_wissenland",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 9172,
+      "won_px": 9172,
+      "lost_to": null
+    },
+    {
+      "name": "g2_reikland",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 9954,
+      "won_px": 9954,
+      "lost_to": null
+    },
+    {
+      "name": "g2_grey_passes",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Dc",
+      "selected_px": 1902,
+      "won_px": 1902,
+      "lost_to": null
+    },
+    {
+      "name": "g2_couronne",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 3622,
+      "won_px": 3622,
+      "lost_to": null
+    },
+    {
+      "name": "g3_bretonnia_atlantic",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 18522,
+      "won_px": 18522,
+      "lost_to": null
+    },
+    {
+      "name": "g3_bretonnia_north",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 9578,
+      "won_px": 9578,
+      "lost_to": null
+    },
+    {
+      "name": "g3_bretonnia_east_inland",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 14976,
+      "won_px": 14976,
+      "lost_to": null
+    },
+    {
+      "name": "g3_bretonnia_southwest",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 8955,
+      "won_px": 8955,
+      "lost_to": null
+    },
+    {
+      "name": "g3_massif_orcal",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 5248,
+      "won_px": 5248,
+      "lost_to": null
+    },
+    {
+      "name": "g3_grey_mountains_df",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 11611,
+      "won_px": 11611,
+      "lost_to": null
+    },
+    {
+      "name": "g3_athel_loren",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 11274,
+      "won_px": 11274,
+      "lost_to": null
+    },
+    {
+      "name": "g3_carcassonne",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfa",
+      "selected_px": 7816,
+      "won_px": 7816,
+      "lost_to": null
+    },
+    {
+      "name": "g3_irranas",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 8989,
+      "won_px": 8989,
+      "lost_to": null
+    },
+    {
+      "name": "g3_vaults_pass",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Dc",
+      "selected_px": 4487,
+      "won_px": 4487,
+      "lost_to": null
+    },
+    {
+      "name": "g3_estalia_cantabrian",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 3365,
+      "won_px": 3365,
+      "lost_to": null
+    },
+    {
+      "name": "g3_estalia_galicia",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 4485,
+      "won_px": 4485,
+      "lost_to": null
+    },
+    {
+      "name": "g3_estalian_highlands",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 2960,
+      "won_px": 2960,
+      "lost_to": null
+    },
+    {
+      "name": "g3_estalia_east_bilbali",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "Cfa",
+      "selected_px": 3222,
+      "won_px": 3222,
+      "lost_to": null
+    },
+    {
+      "name": "g3_estalia_meseta",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BSk",
+      "selected_px": 3450,
+      "won_px": 3450,
+      "lost_to": null
+    },
+    {
+      "name": "g3_estalia_west_coast",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cs",
+      "selected_px": 3371,
+      "won_px": 3371,
+      "lost_to": null
+    },
+    {
+      "name": "g3_estalia_nuja",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cs",
+      "selected_px": 4368,
+      "won_px": 4368,
+      "lost_to": null
+    },
+    {
+      "name": "g3_estalia_south_coast",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cs",
+      "selected_px": 8138,
+      "won_px": 8138,
+      "lost_to": null
+    },
+    {
+      "name": "g3_estalia_southeast",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BSh",
+      "selected_px": 2490,
+      "won_px": 2490,
+      "lost_to": null
+    },
+    {
+      "name": "g3_estalia_zaragoz",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BSk",
+      "selected_px": 4416,
+      "won_px": 4416,
+      "lost_to": null
+    },
+    {
+      "name": "g3_tobaro",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cs",
+      "selected_px": 2701,
+      "won_px": 2701,
+      "lost_to": null
+    },
+    {
+      "name": "g3_tilea_north",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfa",
+      "selected_px": 4392,
+      "won_px": 4392,
+      "lost_to": null
+    },
+    {
+      "name": "g3_blighted_marshes",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfa",
+      "selected_px": 2592,
+      "won_px": 2592,
+      "lost_to": null
+    },
+    {
+      "name": "g3_tilea_centre",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cs",
+      "selected_px": 7810,
+      "won_px": 7810,
+      "lost_to": null
+    },
+    {
+      "name": "g3_tilea_verezzi",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cs",
+      "selected_px": 3388,
+      "won_px": 3388,
+      "lost_to": null
+    },
+    {
+      "name": "g3_tilea_south_plains",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cs",
+      "selected_px": 4535,
+      "won_px": 4535,
+      "lost_to": null
+    },
+    {
+      "name": "g3_monte_castello",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cs",
+      "selected_px": 2673,
+      "won_px": 2673,
+      "lost_to": null
+    },
+    {
+      "name": "g3_sartosa_isles",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cs",
+      "selected_px": 2200,
+      "won_px": 2200,
+      "lost_to": null
+    },
+    {
+      "name": "g3_apuccini",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfa",
+      "selected_px": 6502,
+      "won_px": 6502,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_wem_north_peaks",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "ET",
+      "selected_px": 40317,
+      "won_px": 40331,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_wem_central_peaks",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "ET",
+      "selected_px": 53444,
+      "won_px": 53444,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_wem_valley_holds",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Dc",
+      "selected_px": 23128,
+      "won_px": 23128,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_wem_south_peaks",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "ET",
+      "selected_px": 60876,
+      "won_px": 60876,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_nagash_desert",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWh",
+      "selected_px": 9707,
+      "won_px": 9712,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_nehekhara_coast",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWh",
+      "selected_px": 18869,
+      "won_px": 18869,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_nehekhara_south",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWh",
+      "selected_px": 10622,
+      "won_px": 10622,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_badlands_south",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWh",
+      "selected_px": 61242,
+      "won_px": 61242,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_badlands_swamps",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWh",
+      "selected_px": 34107,
+      "won_px": 34107,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_badlands_north_cold",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWk",
+      "selected_px": 25777,
+      "won_px": 25777,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_badlands_north_steppe",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BSk",
+      "selected_px": 12163,
+      "won_px": 12163,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_blackgulf_coast",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cs",
+      "selected_px": 19113,
+      "won_px": 19113,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_black_mountains",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Dc",
+      "selected_px": 11287,
+      "won_px": 11287,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_bp_east_df",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 18894,
+      "won_px": 18894,
+      "lost_to": null
+    },
+    {
+      "name": "g4a_bp_west_cfb",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 6503,
+      "won_px": 6503,
+      "lost_to": null
+    },
+    {
+      "name": "g4b_dark_lands_ash_desert",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWk",
+      "selected_px": 105140,
+      "won_px": 105161,
+      "lost_to": null
+    },
+    {
+      "name": "g4b_plain_of_zharr",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWk",
+      "selected_px": 33124,
+      "won_px": 33124,
+      "lost_to": null
+    },
+    {
+      "name": "g4b_howling_wastes",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWk",
+      "selected_px": 64052,
+      "won_px": 64094,
+      "lost_to": null
+    },
+    {
+      "name": "g4b_blasted_wastes",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWk",
+      "selected_px": 10587,
+      "won_px": 10600,
+      "lost_to": null
+    },
+    {
+      "name": "g4b_desolation_azgorh",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWk",
+      "selected_px": 41932,
+      "won_px": 42572,
+      "lost_to": null
+    },
+    {
+      "name": "g4b_plain_of_bones",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWh",
+      "selected_px": 26266,
+      "won_px": 26329,
+      "lost_to": null
+    },
+    {
+      "name": "g4b_zorn_uzkul",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "ET",
+      "selected_px": 27927,
+      "won_px": 28021,
+      "lost_to": null
+    },
+    {
+      "name": "g4b_skull_steppes",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BSk",
+      "selected_px": 4959,
+      "won_px": 4959,
+      "lost_to": null
+    },
+    {
+      "name": "g4b_wheatlands",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 5043,
+      "won_px": 5043,
+      "lost_to": null
+    },
+    {
+      "name": "g4b_mourn_valleys",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Dc",
+      "selected_px": 4563,
+      "won_px": 4563,
+      "lost_to": null
+    },
+    {
+      "name": "g4b_scalded_delta",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfa",
+      "selected_px": 23798,
+      "won_px": 23930,
+      "lost_to": null
+    },
+    {
+      "name": "g5_south_nehekhara_desert",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWh",
+      "selected_px": 39075,
+      "won_px": 39075,
+      "lost_to": null
+    },
+    {
+      "name": "g5_south_nehekhara_tarn",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWh",
+      "selected_px": 7502,
+      "won_px": 7502,
+      "lost_to": null
+    },
+    {
+      "name": "g6_albion",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 26878,
+      "won_px": 26878,
+      "lost_to": null
+    },
+    {
+      "name": "g6_dragon_isles",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Af",
+      "selected_px": 3905,
+      "won_px": 3905,
+      "lost_to": null
+    },
+    {
+      "name": "g7_great_jungle_af",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Af",
+      "selected_px": 201748,
+      "won_px": 201748,
+      "lost_to": null
+    },
+    {
+      "name": "g7_great_jungle_am",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Am",
+      "selected_px": 159893,
+      "won_px": 159893,
+      "lost_to": null
+    },
+    {
+      "name": "g7_jungle_south_aw",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Aw",
+      "selected_px": 95810,
+      "won_px": 95810,
+      "lost_to": null
+    },
+    {
+      "name": "g7_isthmus_pacific_aw",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "Aw",
+      "selected_px": 139377,
+      "won_px": 139377,
+      "lost_to": null
+    },
+    {
+      "name": "g7_isthmus_mountain_cfb",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfb",
+      "selected_px": 52406,
+      "won_px": 52406,
+      "lost_to": null
+    },
+    {
+      "name": "g7_spine_peaks_et",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "ET",
+      "selected_px": 50712,
+      "won_px": 50712,
+      "lost_to": null
+    },
+    {
+      "name": "g7_south_pampas_cfa",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfa",
+      "selected_px": 119853,
+      "won_px": 119853,
+      "lost_to": null
+    },
+    {
+      "name": "g7_west_coast_desert",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "BWh",
+      "selected_px": 42015,
+      "won_px": 42015,
+      "lost_to": null
+    },
+    {
+      "name": "g7_west_coast_bsk",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "BSk",
+      "selected_px": 31907,
+      "won_px": 31907,
+      "lost_to": null
+    },
+    {
+      "name": "g7_northmex_bwh",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "BWh",
+      "selected_px": 36597,
+      "won_px": 37720,
+      "lost_to": null
+    },
+    {
+      "name": "g7_northmex_bsh",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "BSh",
+      "selected_px": 11005,
+      "won_px": 11055,
+      "lost_to": null
+    },
+    {
+      "name": "g7_northmex_cfa",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "Cfa",
+      "selected_px": 17199,
+      "won_px": 17073,
+      "lost_to": "ph_naggaroth_south"
+    },
+    {
+      "name": "g7_naggaroth_north_et",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "ET",
+      "selected_px": 66970,
+      "won_px": 66970,
+      "lost_to": null
+    },
+    {
+      "name": "g7_naggaroth_arctic_ef",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "EF",
+      "selected_px": 15354,
+      "won_px": 15354,
+      "lost_to": null
+    },
+    {
+      "name": "g8_nippon_north",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 7029,
+      "won_px": 7029,
+      "lost_to": null
+    },
+    {
+      "name": "g8_nippon_sendai",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfa",
+      "selected_px": 8093,
+      "won_px": 8093,
+      "lost_to": null
+    },
+    {
+      "name": "g8_nippon_kanto",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfa",
+      "selected_px": 7590,
+      "won_px": 7590,
+      "lost_to": null
+    },
+    {
+      "name": "g8_nippon_kyushu",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfa",
+      "selected_px": 25297,
+      "won_px": 25297,
+      "lost_to": null
+    },
+    {
+      "name": "g8_nippon_ryukyu",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfa",
+      "selected_px": 36649,
+      "won_px": 36649,
+      "lost_to": null
+    },
+    {
+      "name": "g8_nippon_tropical_isles",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "Aw",
+      "selected_px": 48680,
+      "won_px": 48680,
+      "lost_to": null
+    },
+    {
+      "name": "g8_nippon_marianas",
+      "rank": "parallel",
+      "selector": "states",
+      "zone": "Af",
+      "selected_px": 12346,
+      "won_px": 12346,
+      "lost_to": null
+    },
+    {
+      "name": "g8_elithis_isles",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Cfa",
+      "selected_px": 51208,
+      "won_px": 51208,
+      "lost_to": null
+    },
+    {
+      "name": "g8_gates_of_calith",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Af",
+      "selected_px": 4380,
+      "won_px": 4380,
+      "lost_to": null
+    },
+    {
+      "name": "g7_naggaroth_far_south",
+      "rank": "canon",
+      "selector": "states",
+      "zone": "Df",
+      "selected_px": 132944,
+      "won_px": 132975,
+      "lost_to": null
+    },
+    {
+      "name": "g6_nagarythe",
+      "rank": "canon",
+      "selector": "ulthuan",
+      "zone": "Dc",
+      "selected_px": 19842,
+      "won_px": 19842,
+      "lost_to": null
+    },
+    {
+      "name": "g6_annulii",
+      "rank": "canon",
+      "selector": "ulthuan",
+      "zone": "ET",
+      "selected_px": 33746,
+      "won_px": 33746,
+      "lost_to": null
+    },
+    {
+      "name": "g6_ulthuan_rule",
+      "rank": "canon",
+      "selector": "ulthuan",
+      "zone": "Cfb",
+      "selected_px": 87457,
+      "won_px": 87457,
+      "lost_to": null
     }
   ],
-  "ulthuan": {
-    "zone": "Cfb",
-    "assigned_px": 87457,
-    "source": "mapgen/config/ulthuan_climate.json (Chris 2026-11-20, #11805)",
-    "rule_mask_sha256": "7638d3d5a95d459d5c430253c295d95b3316c05ca9dbfa0f7884fc112955e57e"
+  "polygon_over_states": {
+    "ph_naggaroth_south": 126
   },
-  "grid_sha256": "9ed69f9891d8bc74b45f64722187b661ef3cec4e6a184a5b5a71e68fee850e8b",
-  "layer_sha256": "395946f14e2631da9ca679394c9b91816f7d08113152c510a388ca6ef0415506"
+  "fallback_regions": [
+    {
+      "name": "",
+      "centroid": [
+        5918,
+        1074
+      ],
+      "kind": "placeholder",
+      "land_px": 1528700,
+      "physics_px": 20555,
+      "tww3_px": 515993,
+      "physics_share": 0.0134
+    },
+    {
+      "name": "",
+      "anchor": [
+        1117,
+        1334
+      ],
+      "kind": "drawn",
+      "land_px": 18698,
+      "physics_px": 18043,
+      "tww3_px": 467,
+      "physics_share": 0.965
+    },
+    {
+      "name": "",
+      "anchor": [
+        6947,
+        2493
+      ],
+      "kind": "drawn",
+      "land_px": 16046,
+      "physics_px": 16046,
+      "tww3_px": 0,
+      "physics_share": 1.0
+    },
+    {
+      "name": "",
+      "centroid": [
+        5463,
+        2292
+      ],
+      "kind": "drawn",
+      "land_px": 12859,
+      "physics_px": 12859,
+      "tww3_px": 0,
+      "physics_share": 1.0
+    },
+    {
+      "name": "Eastern Colonies",
+      "anchor": [
+        5271,
+        2510
+      ],
+      "kind": "drawn",
+      "land_px": 12618,
+      "physics_px": 12618,
+      "tww3_px": 0,
+      "physics_share": 1.0
+    },
+    {
+      "name": "",
+      "anchor": [
+        894,
+        639
+      ],
+      "kind": "placeholder",
+      "land_px": 13082,
+      "physics_px": 12189,
+      "tww3_px": 0,
+      "physics_share": 0.9317
+    },
+    {
+      "name": "",
+      "anchor": [
+        5437,
+        2343
+      ],
+      "kind": "drawn",
+      "land_px": 11926,
+      "physics_px": 11926,
+      "tww3_px": 0,
+      "physics_share": 1.0
+    },
+    {
+      "name": "",
+      "anchor": [
+        926,
+        1011
+      ],
+      "kind": "placeholder",
+      "land_px": 11136,
+      "physics_px": 9717,
+      "tww3_px": 1419,
+      "physics_share": 0.8726
+    },
+    {
+      "name": "",
+      "anchor": [
+        904,
+        1220
+      ],
+      "kind": "placeholder",
+      "land_px": 9559,
+      "physics_px": 9559,
+      "tww3_px": 0,
+      "physics_share": 1.0
+    },
+    {
+      "name": "",
+      "anchor": [
+        7094,
+        2370
+      ],
+      "kind": "drawn",
+      "land_px": 8634,
+      "physics_px": 8634,
+      "tww3_px": 0,
+      "physics_share": 1.0
+    },
+    {
+      "name": "",
+      "anchor": [
+        1224,
+        1514
+      ],
+      "kind": "placeholder",
+      "land_px": 15131,
+      "physics_px": 6656,
+      "tww3_px": 8475,
+      "physics_share": 0.4399
+    },
+    {
+      "name": "Stars Archipelago",
+      "anchor": [
+        5162,
+        2390
+      ],
+      "kind": "drawn",
+      "land_px": 6574,
+      "physics_px": 6574,
+      "tww3_px": 0,
+      "physics_share": 1.0
+    },
+    {
+      "name": "",
+      "anchor": [
+        1001,
+        1475
+      ],
+      "kind": "drawn",
+      "land_px": 6381,
+      "physics_px": 6381,
+      "tww3_px": 0,
+      "physics_share": 1.0
+    },
+    {
+      "name": "",
+      "anchor": [
+        1019,
+        954
+      ],
+      "kind": "drawn",
+      "land_px": 7145,
+      "physics_px": 4785,
+      "tww3_px": 2360,
+      "physics_share": 0.6697
+    },
+    {
+      "name": "",
+      "anchor": [
+        5147,
+        1610
+      ],
+      "kind": "placeholder",
+      "land_px": 5400,
+      "physics_px": 3771,
+      "tww3_px": 1629,
+      "physics_share": 0.6983
+    },
+    {
+      "name": "",
+      "anchor": [
+        7815,
+        2297
+      ],
+      "kind": "drawn",
+      "land_px": 3287,
+      "physics_px": 3287,
+      "tww3_px": 0,
+      "physics_share": 1.0
+    },
+    {
+      "name": "Isle of Dawn",
+      "anchor": [
+        4374,
+        3116
+      ],
+      "kind": "drawn",
+      "land_px": 4177,
+      "physics_px": 3122,
+      "tww3_px": 1055,
+      "physics_share": 0.7474
+    },
+    {
+      "name": "Tower of the Stars",
+      "anchor": [
+        5235,
+        2249
+      ],
+      "kind": "drawn",
+      "land_px": 3049,
+      "physics_px": 3049,
+      "tww3_px": 0,
+      "physics_share": 1.0
+    },
+    {
+      "name": "",
+      "anchor": [
+        2219,
+        369
+      ],
+      "kind": "placeholder",
+      "land_px": 343309,
+      "physics_px": 2717,
+      "tww3_px": 3603,
+      "physics_share": 0.0079
+    },
+    {
+      "name": "Forgotten Isles",
+      "anchor": [
+        2239,
+        2999
+      ],
+      "kind": "drawn",
+      "land_px": 4060,
+      "physics_px": 2592,
+      "tww3_px": 1468,
+      "physics_share": 0.6384
+    },
+    {
+      "name": "Tor Elasor",
+      "anchor": [
+        5088,
+        2772
+      ],
+      "kind": "drawn",
+      "land_px": 2488,
+      "physics_px": 2488,
+      "tww3_px": 0,
+      "physics_share": 1.0
+    },
+    {
+      "name": "Turtle Isles",
+      "anchor": [
+        1769,
+        2613
+      ],
+      "kind": "drawn",
+      "land_px": 13902,
+      "physics_px": 1650,
+      "tww3_px": 12252,
+      "physics_share": 0.1187
+    },
+    {
+      "name": "",
+      "anchor": [
+        1289,
+        1639
+      ],
+      "kind": "placeholder",
+      "land_px": 11632,
+      "physics_px": 1573,
+      "tww3_px": 10059,
+      "physics_share": 0.1352
+    },
+    {
+      "name": "Mud Isles",
+      "anchor": [
+        1846,
+        2713
+      ],
+      "kind": "drawn",
+      "land_px": 3889,
+      "physics_px": 1310,
+      "tww3_px": 2579,
+      "physics_share": 0.3368
+    },
+    {
+      "name": "",
+      "anchor": [
+        7225,
+        2258
+      ],
+      "kind": "drawn",
+      "land_px": 874,
+      "physics_px": 874,
+      "tww3_px": 0,
+      "physics_share": 1.0
+    },
+    {
+      "name": "Isles of Doom",
+      "anchor": [
+        3698,
+        2582
+      ],
+      "kind": "drawn",
+      "land_px": 822,
+      "physics_px": 822,
+      "tww3_px": 0,
+      "physics_share": 1.0
+    },
+    {
+      "name": "Horn of Araby",
+      "anchor": [
+        4193,
+        2127
+      ],
+      "kind": "placeholder",
+      "land_px": 1260433,
+      "physics_px": 337,
+      "tww3_px": 193309,
+      "physics_share": 0.0003
+    },
+    {
+      "name": "Amazonia",
+      "anchor": [
+        1464,
+        875
+      ],
+      "kind": "placeholder",
+      "land_px": 425044,
+      "physics_px": 1,
+      "tww3_px": 25994,
+      "physics_share": 0.0
+    }
+  ],
+  "uncovered_drawn_regions": [
+    {
+      "name": "",
+      "centroid": [
+        1673,
+        1441
+      ],
+      "land_px": 64254,
+      "no_row_px": 63049,
+      "tww3_px": 63049,
+      "physics_px": 0
+    },
+    {
+      "name": "Xhotl",
+      "anchor": [
+        2204,
+        2509
+      ],
+      "land_px": 42513,
+      "no_row_px": 42513,
+      "tww3_px": 42513,
+      "physics_px": 0
+    },
+    {
+      "name": "Hualotal",
+      "anchor": [
+        1808,
+        2386
+      ],
+      "land_px": 37083,
+      "no_row_px": 37083,
+      "tww3_px": 37083,
+      "physics_px": 0
+    },
+    {
+      "name": "Sentinels of Xeti",
+      "anchor": [
+        1959,
+        2582
+      ],
+      "land_px": 32597,
+      "no_row_px": 32597,
+      "tww3_px": 32597,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "anchor": [
+        1117,
+        1334
+      ],
+      "land_px": 18698,
+      "no_row_px": 18510,
+      "tww3_px": 467,
+      "physics_px": 18043
+    },
+    {
+      "name": "",
+      "anchor": [
+        6947,
+        2493
+      ],
+      "land_px": 16046,
+      "no_row_px": 16046,
+      "tww3_px": 0,
+      "physics_px": 16046
+    },
+    {
+      "name": "Turtle Isles",
+      "anchor": [
+        1769,
+        2613
+      ],
+      "land_px": 13902,
+      "no_row_px": 13902,
+      "tww3_px": 12252,
+      "physics_px": 1650
+    },
+    {
+      "name": "",
+      "centroid": [
+        5463,
+        2292
+      ],
+      "land_px": 12859,
+      "no_row_px": 12859,
+      "tww3_px": 0,
+      "physics_px": 12859
+    },
+    {
+      "name": "Eastern Colonies",
+      "anchor": [
+        5271,
+        2510
+      ],
+      "land_px": 12618,
+      "no_row_px": 12618,
+      "tww3_px": 0,
+      "physics_px": 12618
+    },
+    {
+      "name": "Blood Hall",
+      "anchor": [
+        1653,
+        2290
+      ],
+      "land_px": 12178,
+      "no_row_px": 12178,
+      "tww3_px": 12178,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "anchor": [
+        5437,
+        2343
+      ],
+      "land_px": 11926,
+      "no_row_px": 11926,
+      "tww3_px": 0,
+      "physics_px": 11926
+    },
+    {
+      "name": "Death's Side",
+      "anchor": [
+        4855,
+        606
+      ],
+      "land_px": 10097,
+      "no_row_px": 10003,
+      "tww3_px": 10003,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "anchor": [
+        7094,
+        2370
+      ],
+      "land_px": 8634,
+      "no_row_px": 8634,
+      "tww3_px": 0,
+      "physics_px": 8634
+    },
+    {
+      "name": "Dragons' Landing",
+      "anchor": [
+        4783,
+        1493
+      ],
+      "land_px": 8229,
+      "no_row_px": 8224,
+      "tww3_px": 8224,
+      "physics_px": 0
+    },
+    {
+      "name": "Volcanic Islands",
+      "anchor": [
+        2781,
+        2405
+      ],
+      "land_px": 8164,
+      "no_row_px": 8164,
+      "tww3_px": 8164,
+      "physics_px": 0
+    },
+    {
+      "name": "Broken Teeth",
+      "anchor": [
+        4647,
+        1485
+      ],
+      "land_px": 7687,
+      "no_row_px": 7624,
+      "tww3_px": 7624,
+      "physics_px": 0
+    },
+    {
+      "name": "Dragon Isles",
+      "anchor": [
+        1653,
+        2185
+      ],
+      "land_px": 7260,
+      "no_row_px": 7260,
+      "tww3_px": 7260,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "anchor": [
+        1019,
+        954
+      ],
+      "land_px": 7145,
+      "no_row_px": 7145,
+      "tww3_px": 2360,
+      "physics_px": 4785
+    },
+    {
+      "name": "Stars Archipelago",
+      "anchor": [
+        5162,
+        2390
+      ],
+      "land_px": 6574,
+      "no_row_px": 6574,
+      "tww3_px": 0,
+      "physics_px": 6574
+    },
+    {
+      "name": "",
+      "anchor": [
+        1001,
+        1475
+      ],
+      "land_px": 6381,
+      "no_row_px": 6381,
+      "tww3_px": 0,
+      "physics_px": 6381
+    },
+    {
+      "name": "East Mad Dog Pass",
+      "anchor": [
+        4575,
+        1196
+      ],
+      "land_px": 6013,
+      "no_row_px": 6013,
+      "tww3_px": 6013,
+      "physics_px": 0
+    },
+    {
+      "name": "Dread Rock Skerries",
+      "anchor": [
+        5212,
+        1444
+      ],
+      "land_px": 4770,
+      "no_row_px": 4770,
+      "tww3_px": 4770,
+      "physics_px": 0
+    },
+    {
+      "name": "Ashen Plains",
+      "anchor": [
+        5111,
+        1171
+      ],
+      "land_px": 4409,
+      "no_row_px": 4394,
+      "tww3_px": 4394,
+      "physics_px": 0
+    },
+    {
+      "name": "Isle of Dawn",
+      "anchor": [
+        4374,
+        3116
+      ],
+      "land_px": 4177,
+      "no_row_px": 4177,
+      "tww3_px": 1055,
+      "physics_px": 3122
+    },
+    {
+      "name": "Bury Bone Hills",
+      "anchor": [
+        5097,
+        1222
+      ],
+      "land_px": 4190,
+      "no_row_px": 4163,
+      "tww3_px": 4163,
+      "physics_px": 0
+    },
+    {
+      "name": "Forgotten Isles",
+      "anchor": [
+        2239,
+        2999
+      ],
+      "land_px": 4060,
+      "no_row_px": 4060,
+      "tww3_px": 1468,
+      "physics_px": 2592
+    },
+    {
+      "name": "Mud Isles",
+      "anchor": [
+        1846,
+        2713
+      ],
+      "land_px": 3889,
+      "no_row_px": 3889,
+      "tww3_px": 2579,
+      "physics_px": 1310
+    },
+    {
+      "name": "Tower of the Bloodytooth",
+      "anchor": [
+        4882,
+        1435
+      ],
+      "land_px": 3720,
+      "no_row_px": 3717,
+      "tww3_px": 3717,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "anchor": [
+        7815,
+        2297
+      ],
+      "land_px": 3287,
+      "no_row_px": 3287,
+      "tww3_px": 0,
+      "physics_px": 3287
+    },
+    {
+      "name": "Drakenmoor",
+      "anchor": [
+        4584,
+        889
+      ],
+      "land_px": 3190,
+      "no_row_px": 3144,
+      "tww3_px": 3144,
+      "physics_px": 0
+    },
+    {
+      "name": "Tower of the Stars",
+      "anchor": [
+        5235,
+        2249
+      ],
+      "land_px": 3049,
+      "no_row_px": 3049,
+      "tww3_px": 0,
+      "physics_px": 3049
+    },
+    {
+      "name": "Tor Elasor",
+      "anchor": [
+        5088,
+        2772
+      ],
+      "land_px": 2488,
+      "no_row_px": 2488,
+      "tww3_px": 0,
+      "physics_px": 2488
+    },
+    {
+      "name": "Dragons' Breath",
+      "anchor": [
+        4895,
+        1397
+      ],
+      "land_px": 2104,
+      "no_row_px": 1462,
+      "tww3_px": 1462,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "anchor": [
+        7225,
+        2258
+      ],
+      "land_px": 874,
+      "no_row_px": 874,
+      "tww3_px": 0,
+      "physics_px": 874
+    },
+    {
+      "name": "Isles of Doom",
+      "anchor": [
+        3698,
+        2582
+      ],
+      "land_px": 822,
+      "no_row_px": 822,
+      "tww3_px": 0,
+      "physics_px": 822
+    }
+  ],
+  "grid_sha256": "45ec391316abfbcb492ef427a82be70b76b6edf56c40a8d2e610a2108ddcee0b",
+  "layer_sha256": "3151ac6f6c741ca4799f2044db8d98efe2bdb84172aa01355d1f236b90bb61f9"
 }
