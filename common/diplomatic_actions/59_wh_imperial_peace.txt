@@ -1,0 +1,74 @@
+﻿# The Emperor's Peace. Board item #12134 (epic #12130).
+# Chris, 2026-11-28: "allow the emperor to enforce peace between two electors at the cost of liberty desire". The Peace is
+# IMPOSED, not offered: no approval step and no refusal, so there is no decline effect. Shape of vanilla's imposed subject
+# actions (38_subjects_increase_autonomy.txt da_increase_autonomy_of_subject, 01_expel_diplomats.txt): requires_approval = no,
+# the effect in accept_effect, show_effect_in_tooltip = yes.
+# The crown holder commands the Elector who opened a play against a fellow Elector (target_country = that aggressor; the other
+# Elector is the play's target); the effect wh_impose_imperial_peace (common/scripted_effects/01_wh_empire_effects.txt) ends
+# every such feud the aggressor started, puts a truce between the two, and charges liberty desire.
+# Every number is INVENTED (canon gives none): aggressor +10 before war and +15 at war, defender +5 at war, 36-month truce,
+# a 365-day cooldown on the Emperor. From the pact's start liberty desire (50) two imposed peaces at war put an aggressor at the
+# walk-out line (80, actions/58_subject_wh_elector.txt): an Emperor who stamps on every feud loses Electors.
+wh_imperial_peace = {
+	groups = {
+		overlord
+	}
+
+	requires_approval = no
+	should_notify_third_parties = yes
+	show_effect_in_tooltip = yes
+
+	texture = "gfx/interface/icons/diplomatic_action_icons/guarantee_independence.dds"
+
+	selectable = {
+		wh_holds_imperial_crown = yes
+	}
+
+	potential = {
+		scope:target_country = { wh_is_imperial_elector = yes }
+		NOT = { scope:target_country = root }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = wh_imperial_peace_needs_feud_tt
+			any_diplomatic_play = {
+				initiator_is = scope:target_country
+				wh_is_imperial_feud_play = yes
+			}
+		}
+		custom_tooltip = {
+			text = wh_imperial_peace_on_cooldown_tt
+			NOT = { has_variable = wh_imperial_peace_cooldown }
+		}
+	}
+
+	accept_effect = {
+		set_variable = { name = wh_imperial_peace_cooldown days = 365 }	# INVENTED: one command a year; in a Turmoil the Emperor must choose
+		scope:target_country = { wh_impose_imperial_peace = yes }
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.25
+		}
+
+		will_propose = {	# root = the AI Emperor; steps in only when an Elector is being destroyed or bled, and never pushes anyone to the walk-out line
+			scope:target_country = { liberty_desire < 65 }	# +15 must not reach 80
+			any_diplomatic_play = {
+				initiator_is = scope:target_country
+				wh_is_imperial_feud_play = yes
+				is_war = yes
+				target = { liberty_desire < 75 }	# +5 must not reach 80 either
+				OR = {
+					target = { enemy_occupation >= 0.25 }	# an Elector being destroyed
+					war = { war_duration_months >= 24 }	# or bled
+				}
+			}
+		}
+
+		propose_score = {
+			value = 50
+		}
+	}
+}

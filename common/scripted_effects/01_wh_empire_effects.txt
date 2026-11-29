@@ -36,3 +36,36 @@ wh_mark_imperial_secession = {
 		change_relations = { country = scope:wh_seceder value = -30 }
 	}
 }
+
+# [#12134] Country scope: the aggressor of one or more Elector feuds. Ends every feud he started against a fellow Elector
+# (wh_is_imperial_feud_play), priced in liberty desire, with a truce between the two so the fight cannot resume at once.
+# Called by the Emperor's Peace (common/diplomatic_actions/59_wh_imperial_peace.txt). Every number is INVENTED (canon gives
+# none): aggressor +10 before war, +15 at war; defender +5 at war only; truce 36 months (shorter than vanilla's 60: an imposed
+# peace settles nothing, and #12147's feuds may return in the same reign).
+# Effects confirmed in docs/effects.log: every_diplomatic_play, end_play, add_liberty_desire, create_bidirectional_truce
+# (the log's example names the key tcountry; every vanilla use, and the mod's pact breaks, write country =), save_scope_as.
+# Unverified until a load: that end_play ends a running war as well as a play (vanilla's Texan war events do it,
+# events/texan_war_of_independence_events.txt:241-248), what it leaves behind (no goal enforced, occupation returns) and
+# whether it refunds infamy.
+wh_impose_imperial_peace = {
+	save_scope_as = wh_peace_aggressor
+	every_diplomatic_play = {
+		limit = {
+			initiator_is = scope:wh_peace_aggressor
+			wh_is_imperial_feud_play = yes
+		}
+		target = { save_scope_as = wh_peace_defender }
+		if = {
+			limit = { is_war = yes }
+			scope:wh_peace_aggressor = { add_liberty_desire = 15 }
+			scope:wh_peace_defender = { add_liberty_desire = 5 }
+		}
+		else = {
+			scope:wh_peace_aggressor = { add_liberty_desire = 10 }
+		}
+		scope:wh_peace_aggressor = {
+			create_bidirectional_truce = { country = scope:wh_peace_defender months = 36 }
+		}
+		end_play = yes
+	}
+}

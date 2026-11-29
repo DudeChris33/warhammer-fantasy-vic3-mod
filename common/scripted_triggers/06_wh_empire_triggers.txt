@@ -15,3 +15,20 @@ wh_holds_imperial_crown = {
 wh_is_imperial_elector = {
 	has_variable = wh_imperial_elector
 }
+
+# [#12134] Diplomatic play scope: a play between two Electors in which the Emperor takes no part, neither as a primary nor
+# as an ally on either side. The Emperor's Peace (common/diplomatic_actions/59_wh_imperial_peace.txt) ends only these.
+# Triggers confirmed in docs/triggers.log: any_scope_initiator_ally, any_scope_target_ally (diplomatic_play scope); the
+# initiator and target links in docs/event_targets.log.
+wh_is_imperial_feud_play = {
+	initiator = {
+		wh_is_imperial_elector = yes
+		wh_holds_imperial_crown = no
+	}
+	target = {
+		wh_is_imperial_elector = yes
+		wh_holds_imperial_crown = no
+	}
+	NOT = { any_scope_initiator_ally = { wh_holds_imperial_crown = yes } }
+	NOT = { any_scope_target_ally = { wh_holds_imperial_crown = yes } }
+}

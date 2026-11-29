@@ -39,3 +39,16 @@
  war_goal_wh_restore_elector:0 "[WAR_GOAL_DRAFT.GetTarget.GetName] [concept_wh_elector]"
  war_goal_wh_restore_elector_desc:0 "[WAR_GOAL_DRAFT.GetHolder.GetName] forces [WAR_GOAL_DRAFT.GetTarget.GetName] back into the Empire as an [concept_wh_elector]."
  war_goal_wh_restore_elector_sway_desc:0 "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join your side by forcing [WAR_GOAL_DRAFT.GetTarget.GetName] back into the Empire as an [concept_wh_elector]."
+
+ # invented: the Emperor's Peace (common/diplomatic_actions/59_wh_imperial_peace.txt), imposed with no refusal (Chris, 2026-11-28: "enforce peace between two electors at the cost of liberty desire"); modelled on vanilla's da_increase_autonomy_of_subject keys (diplomacy_l_english.yml:2026-2032) and expel_diplomats. The numbers in the description are the INVENTED ones in the script
+ wh_imperial_peace:0 "Impose the Emperor's Peace"
+ wh_imperial_peace_action_name:0 "Impose the Emperor's Peace"
+ wh_imperial_peace_action_propose_name:0 "Impose the Emperor's Peace"
+ wh_imperial_peace_desc:0 "Commands an [concept_wh_elector] who has opened a [concept_diplomatic_play] against a fellow Elector to stand down. The play, or the war it became, ends, and a 3-year [concept_truce] follows. The aggressor's [concept_liberty_desire] rises sharply (more once war has begun), the defender's a little. The Emperor can command the peace once a year."
+ wh_imperial_peace_action_notification_name:0 "The Emperor's Peace"
+ wh_imperial_peace_action_notification_desc:0 "[INITIATOR_COUNTRY.GetName] has commanded us to end our feud."
+ wh_imperial_peace_action_notification_third_party_name:0 "The Emperor's Peace"
+ wh_imperial_peace_action_notification_third_party_desc:0 "[INITIATOR_COUNTRY.GetName] has commanded [TARGET_COUNTRY.GetName] to end a feud with a fellow Elector."
+ # invented: the reasons the action is unavailable
+ wh_imperial_peace_needs_feud_tt:0 "Has opened a [concept_diplomatic_play] against a fellow Elector that the Emperor takes no part in"
+ wh_imperial_peace_on_cooldown_tt:0 "The Emperor has not commanded a peace in the last year"
