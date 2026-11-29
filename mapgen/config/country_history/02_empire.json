@@ -259,27 +259,7 @@
     },
     "SYL": {
       "confidence": "low",
-      "laws": {
-        "lawgroup_army_model": "law_professional_army",
-        "lawgroup_health_system": "law_no_health_system"
-      },
-      "justify": {
-        "laws.lawgroup_army_model": {
-          "source": "inferred",
-          "why": "Tier 4 has no mandatory_service."
-        },
-        "laws.lawgroup_health_system": {
-          "source": "inferred",
-          "why": "Tier 4 has no medical_degrees."
-        },
-        "institutions": {
-          "source": "derived: an institution exists only under a law that names it (law_no_health_system grants none)",
-          "why": "Drops the baseline's health-system level; keeps schools (#12146, the entry left dormant/)."
-        }
-      },
-      "institutions": {
-        "institution_schools": 1
-      }
+      "note": "A mortal county under Stirland (#12146). No law of its own: it takes Stirland's baseline laws, institutions and army model, so it fields the barracks a county of Stirland would (the retired tier system had given it professional army and no health system)."
     },
     "TAL": {
       "confidence": "medium",
