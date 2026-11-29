@@ -253,6 +253,14 @@ TAG = {
   `validate_country_history.py` errors on a `country_history` entry for such a tag, as for a formable.
   `validate_map.py` (`_check_country_creation`) lints every entry: a defined non-dynamic tag, land states only, none
   twice, no tag twice in the folder. It cannot tell whether a key points at the right land after a rename or redraw.
+- **AI guard** (#12149, `02_empire_releasables.txt`): a release the computer must never make carries, besides
+  `ai_will_do = { always = no }`, `possible = { OR = { NOT = { exists = scope:war_goal_holder } scope:war_goal_holder ?= { is_ai = no } } }`
+  (vanilla's documented `scope:war_goal_holder` idiom, `00_releasable_countries.txt` header), so an AI cannot force the
+  release by a war goal either. Unverified in game: that a player still sees the liberate war goal.
+- **The Empire's entries** (#12149, `02_empire_releasables.txt`): `CRB` (`STATE_DRAKWALD_FOREST`, a duchy: tier
+  `principality`) and `SYL` (its four states, a dead entry until Stirland loses them, as `KIS`). `SOL`'s entry waits on
+  Chris (name and states). `VSY` has none on purpose: it appears only through the Sylvania story. A released country
+  gets no `wh_imperial_elector`, so no vote. Talabheim and Nuln as city-states were considered and left out.
 - **Open, pilot owed** (not observed; do not state as fact): what an actual release gives the new country (laws,
   government type, ruler, technology, money, interest-group names); the subject pact and which units move; the
   war-goal path; which `on_country_released_*` hook fires; what overlapping lists do. `ai_will_do = { always = no }`

@@ -222,6 +222,16 @@ The same technique is used outside `gfx/`. Neutralized `# was:` sites: `gfx/port
 (1) and `common/political_movements/` (1) — counts from `git grep -c "was:"` at audit time,
 so re-measure rather than trust them.
 
+### Dynamic names (first file, #12149)
+
+`common/dynamic_country_names/` is in `replace_paths`; its first file is `02_empire.txt` (shape of vanilla's `BEL`
+block: `name`, `adjective`, `is_main_tag_only`, `priority`, `trigger`). A dynamic country name renames a country, not its
+land: the land needs `set_state_name` (`reset_state_name` to undo), done in a scripted effect
+(`wh_assign_empire_state_names`, `01_wh_empire_effects.txt`) that `common/on_actions/00_code_on_actions.txt` calls from
+`on_state_owner_change`, `on_state_created`, `on_become_subject` and `on_become_independent`, the four hooks vanilla uses
+for its own state names (the last two through `every_scope_state`). The loc key of a state name must not start with
+`STATE_`, or `validate_references.py` reads it as a state. The game rule `no_dynamic_naming` resets names.
+
 ### Neutralize, don't delete
 
 The mod will **repurpose most of these entries** for WH content later, so **preserve all scaffolding**
