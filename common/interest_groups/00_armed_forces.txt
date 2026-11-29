@@ -37,11 +37,12 @@
 		}
 
 		# [#12085] Kislev's own name (localization/english/wh_interest_groups_l_english.yml). Country scope, after the trait block.
-		# #12104 adds its ideology lines inside this branch, after the name.
 		if = {
 			limit = { wh_pb_leader_kislevite = yes }
 			ig:ig_armed_forces ?= {
 				set_interest_group_name = ig_kislev_rotamasters
+				# [#12104] The Tzar's men, added beside the generic ideologies (vanilla adds tsarist the same way).
+				add_ideology = ideology_autocratic
 			}
 		}
 		else_if = {

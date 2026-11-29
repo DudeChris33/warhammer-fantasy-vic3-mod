@@ -30,3 +30,7 @@
  # [#12103] Source: Lexicanum "Errantry Crusade"; wiki "Errantry War"
  ideology_errantry:0 "Errantry"
  ideology_errantry_desc:0 "#lore This group speaks for knights who must still win their spurs, and presses the King and the dukes to call errantry wars against the realm's foes, near and far.#!"
+
+ # [#12104] invented; Patriarch: Lexicanum "Patriarch" (Total War); Pantheon: the faith's name (#12080)
+ ideology_pantheon_patriarch:0 "Pantheon Patriarchy"
+ ideology_pantheon_patriarch_desc:0 "#lore This group holds that Ursun, Dazh and Tor watch over the Motherland, that the Tzar rules by their favour, and that their priests must stand beside the throne.#!"

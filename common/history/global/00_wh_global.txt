@@ -75,6 +75,7 @@ GLOBAL = {
 				OR = {
 					has_ideology = ideology:ideology_elector_paternalistic
 					has_ideology = ideology:ideology_chivalric_paternalistic
+					has_ideology = ideology:ideology_magnatial  # [#12104]
 				}
 			}
 		}
@@ -86,6 +87,10 @@ GLOBAL = {
 			if = {
 				limit = { has_ideology = ideology:ideology_chivalric_paternalistic }
 				remove_ideology = ideology_chivalric_paternalistic
+			}
+			if = { # [#12104]
+				limit = { has_ideology = ideology:ideology_magnatial }
+				remove_ideology = ideology_magnatial
 			}
 			add_ideology = ideology_republican_paternalistic
 		}

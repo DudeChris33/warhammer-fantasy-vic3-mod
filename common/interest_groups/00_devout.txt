@@ -78,10 +78,12 @@
 		}
 		else_if = {
 			# [#12085] Kislev's own name (localization/english/wh_interest_groups_l_english.yml). Country scope, after the trait block and the corporatism swap.
-			# #12104 adds its ideology lines after the name.
 			limit = { country_has_state_religion = rel:kislevite_pantheon }
 			ig:ig_devout ?= {
 				set_interest_group_name = ig_kislev_cults
+				# [#12104] The Pantheon's priests in place of the generic patriarchal.
+				remove_ideology = ideology_patriarchal
+				add_ideology = ideology_pantheon_patriarch
 			}
 		}
 	}

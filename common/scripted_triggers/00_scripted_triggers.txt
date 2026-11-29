@@ -634,6 +634,7 @@ has_patriarchal_ideology = {
 	OR = {
 		has_ideology = ideology:ideology_patriarchal
 		always = no  # [#10327] was: has_ideology = ideology:ideology_russian_patriarchal
+		has_ideology = ideology:ideology_pantheon_patriarch  # [#12104]
 	}
 }
 
