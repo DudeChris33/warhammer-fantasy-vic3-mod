@@ -180,7 +180,9 @@ TAG = {
   - **C3 no canon seat, owns nothing.** Omit `capital` and write `# capital: none - <reason>`.
   - Never use a `STATE_LAND_<n>` key: it is an unnamed state's key and changes on regeneration.
   - Full `validate_map.py` fails a `capital` that names no land state in `map_data/state_regions`
-    (#11541; the game logs it as `country_definition.cpp:266` "invalid capital"). It checks the key
+    (#11541; the game logs it as `country_definition.cpp:266` "invalid capital"), and
+    `validate_references.py` fails a character template's `home_region` that names no state (#12156).
+    Both check the key
     exists, not that it is the right land: a key remap or redraw can leave a capital resolving to
     other land, silently. After one, remap capitals (and character `home_region`s) by seat hub,
     reading `wh_hub_names_l_english.yml`, not by old key or state id (#11541: the Lustria TWW3
