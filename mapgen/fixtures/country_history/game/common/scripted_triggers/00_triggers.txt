@@ -12,3 +12,6 @@ test_tag_gate = {
 	}
 	NOT = { exists = c:FXG }
 }
+test_holds_crown = {
+	global_var:fx_crown_holder ?= this
+}

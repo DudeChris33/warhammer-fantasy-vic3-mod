@@ -8911,6 +8911,7 @@ def check_country_history() -> int:
             "FXC": None,                  # no definition: the tier trigger cannot be decided
             "FXE": "gov_protected",       # a protectorate in common/history/diplomacy
             "FXM": "gov_tribal", "FXN": "gov_scripted",
+            "FXV": "gov_fx_crown",        # start global marker (#12135): fx_set_crown_holder in common/history/global seats FXV, test_holds_crown reads it
             "FXW": "gov_fx_gated",        # tag gate (#12083): exists = c:FXW, c:FXW ?= this, and NOT exists = c:FXG (FXG owns nothing)
             "FXP": "gov_kingdom",         # a decentralized owner with native_conscription (#10182) is a plain tag otherwise
             "FXO": None}                  # no entry passes: an error
@@ -8918,7 +8919,7 @@ def check_country_history() -> int:
         print(f"country_history: computed government types are {picked}, expected {want}", file=sys.stderr)
         return 1
     good_code, good_report = _country_history_run(["00_test.json"])
-    if good_code != 0 or "OK 00_test.json: 6 tag(s)" not in good_report:
+    if good_code != 0 or "OK 00_test.json: 7 tag(s)" not in good_report:
         print("country_history: the valid fixture region file was rejected:\n" + good_report, file=sys.stderr)
         return 1
     expected = COUNTRY_HISTORY_EXPECTED.read_text(encoding="utf-8")

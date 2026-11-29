@@ -43,7 +43,10 @@ file order, whose ``possible`` passes (the engine's rule), from the laws, the de
 type, the ruling IGs, the subject type (``common/history/diplomacy`` pacts), the owned-state
 count (``any_scope_state = { count <= N }``) and a tag gate: ``exists = c:X`` is true when X owns land at the
 start (unknown when the owners are not loaded) and ``c:X ?= ROOT`` (or ``this`` / ``root``) is true when the
-tag being evaluated is X (#12083). Scripted triggers are resolved through their definitions.
+tag being evaluated is X (#12083). Scripted triggers are resolved through their definitions. A start-time global
+marker is read too (#12135): a scripted effect whose body is ``set_global_variable = { name = N value = this }``, called as
+``c:TAG ?= { <effect> = yes }`` in ``common/history/global``, makes ``global_var:N ?= this`` true for TAG and false for every
+other tag; an N no history sets is undecided.
 
 Warnings never change the exit code: a government-type trigger that cannot be fully
 evaluated before the pick (ruler- or market-dependent), a tag with no country definition (its tech is not
@@ -218,6 +221,8 @@ class GameData:
         self.triggers = {k: v for k, v in _read_dir(game_root, "common/scripted_triggers")
                          if isinstance(v, list)}
 
+        self.start_globals = self._load_start_globals(game_root)
+
         self.definitions: dict[str, dict] = {}
         for key, body in _read_dir(game_root, "common/country_definitions"):
             if isinstance(body, list) and any(k == "tier" for k, _ in body):
@@ -232,6 +237,29 @@ class GameData:
         self.goods = self._id_set([vanilla_root, game_root], "common/goods", BUNDLED_GOODS, "goods")
         self.institutions = self._id_set([vanilla_root, game_root], "common/institutions",
                                          BUNDLED_INSTITUTIONS, "institutions")
+
+    @staticmethod
+    def _load_start_globals(game_root: Path) -> dict[str, str]:
+        """``{global variable name: tag}`` the start history sets (#12135). A scripted effect counts when its whole body
+        is ``set_global_variable = { name = N value = this }``; it is read where ``common/history/global`` calls it as
+        ``c:TAG ?= { <effect> = yes }`` directly under a top-level block. Later calls win, as the engine's last write would."""
+        setters: dict[str, str] = {}
+        for key, body in _read_dir(game_root, "common/scripted_effects"):
+            if isinstance(body, list) and len(body) == 1 and body[0][0] == "set_global_variable" \
+                    and isinstance(body[0][1], list):
+                fields = dict((k, v) for k, v in body[0][1] if k is not None)
+                if fields.get("value") == "this" and isinstance(fields.get("name"), str):
+                    setters[key] = fields["name"]
+        out: dict[str, str] = {}
+        for _, block in _read_dir(game_root, "common/history/global"):
+            if not isinstance(block, list):
+                continue
+            for k, v in block:
+                if k and k.startswith("c:") and isinstance(v, list):
+                    for ek, ev in v:
+                        if ek in setters and ev == "yes":
+                            out[setters[ek]] = k[2:]
+        return out
 
     def _id_set(self, roots, rel: str, fallback: frozenset, what: str) -> frozenset:
         for root in roots:
@@ -372,6 +400,9 @@ def _eval_one(key: str, value, ctx: Ctx):
         return None if ctx.owners is None else value[2:] in ctx.owners
     if key.startswith("c:") and isinstance(value, str) and value in ("ROOT", "root", "this"):
         return None if ctx.tag is None else ctx.tag == key[2:]
+    if key.startswith("global_var:") and isinstance(value, str) and value in ("ROOT", "root", "this"):
+        holder = ctx.game.start_globals.get(key[len("global_var:"):])
+        return None if holder is None or ctx.tag is None else ctx.tag == holder
     if key.startswith("ig:") and isinstance(value, list):
         ruling = key[3:] in ctx.igs
         inner = [(k, v) for k, v in value if k != "is_in_government"]

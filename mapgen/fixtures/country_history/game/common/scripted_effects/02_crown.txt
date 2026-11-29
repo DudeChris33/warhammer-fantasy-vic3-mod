@@ -1,0 +1,3 @@
+fx_set_crown_holder = {
+	set_global_variable = { name = fx_crown_holder value = this }
+}
