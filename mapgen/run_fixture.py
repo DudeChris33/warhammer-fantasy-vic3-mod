@@ -2983,6 +2983,45 @@ def _selfcheck_hub_loc_coverage() -> None:
         assert vm._check_hub_loc_coverage(states, set(), None)[0], "coverage is checked without a path"
 
 
+def _selfcheck_state_loc_retention() -> None:
+    """#12156: the shipped state-name loc carries live keys only (no Retained block); a real
+    name the cut stops emitting moves to the unshipped retired-name archive, a ``Land NNN``
+    (# AUTOGEN) line is dropped, a key emitted again leaves the archive, existing archive
+    entries stay, the newest name wins, and the output is deterministic."""
+    import json
+    import generate_land_regions as glr
+
+    text = glr._render_loc(["STATE_B", "STATE_A", "STATE_LAND_001"], {"STATE_A": 'Say "A"', "STATE_B": "Bee"})
+    assert text == ('l_english:\n STATE_B:0 "Bee"\n STATE_A:0 "Say \\"A\\""\n'
+                    f' STATE_LAND_001:0 "Land 001" {map_config.AUTOGEN_MARKER}\n'), text
+    assert "Retained" not in text and "#" not in text.replace(map_config.AUTOGEN_MARKER, ""), text
+
+    shipped = text + (' STATE_GONE:0 "Gone \\"Old\\""\n'
+                      f' STATE_LAND_009:0 "Land 009" {map_config.AUTOGEN_MARKER}\n'
+                      ' STATE_RENAMED:0 "Newest"\n')
+    with tempfile.TemporaryDirectory() as td:
+        path = Path(td) / "states_l_english.yml"
+        path.write_text(shipped, encoding="utf-8-sig")
+        existing = glr._read_existing_loc(path)
+        assert glr._read_retired_names(Path(td) / "absent.json") == {}, "an absent archive is empty"
+    archive = {"STATE_KEPT": "Kept", "STATE_RENAMED": "Older", "STATE_A": "Back again"}
+    emitted = {"STATE_A", "STATE_B", "STATE_LAND_001"}
+    got = glr.retired_state_names(existing, archive, emitted)
+    assert got == {"STATE_GONE": 'Gone "Old"', "STATE_KEPT": "Kept", "STATE_RENAMED": "Newest"}, got
+    assert list(got) == sorted(got), "the archive is sorted by key"
+    assert "STATE_LAND_009" not in got, "an AUTOGEN placeholder is not archived"
+    assert glr.retired_state_names(existing, archive, emitted) == got, "deterministic"
+    out = glr._render_retired_names(got)
+    assert out == glr._render_retired_names(dict(reversed(list(got.items())))), "byte-stable"
+    assert out.endswith("}\n") and "\r" not in out and json.loads(out)["names"] == got, out
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td) / "retired.json"
+        p.write_text(out, encoding="utf-8")
+        assert glr._read_retired_names(p) == got, "the archive round-trips"
+        # A second run with nothing new keeps the archive as it is.
+        assert glr.retired_state_names({}, glr._read_retired_names(p), emitted) == got
+
+
 def _selfcheck_hub_names() -> None:
     """#9823: floating hub names (``hub_names.json``): loader, generator resolution and
     the validator's errors and drift warning, each with failing cases."""
@@ -9266,6 +9305,13 @@ def run_check() -> int:
     _selfcheck_hub_names()
     print("hub names (#9823): every emitted slot keyed, provisional '<state> (<slot>)' "
           "# AUTOGEN lines, missing-key failures, per-file provisional count self-check passed.")
+    _selfcheck_state_loc_retention()
+    print("state loc (#12156): live keys only, retired real names to the unshipped archive (AUTOGEN dropped, "
+          "re-emitted key leaves, archive kept, newest name wins, byte-stable) self-check passed.")
+    from worldgen import references
+    references.selftest()
+    print("validate_references (#12156): synthetic tree, one finding of each class, the STATE_ token rule "
+          "and the allowlist self-check passed.")
     _selfcheck_hub_stack()
     _selfcheck_hub_equal_join()
     _selfcheck_hub_unstack()
