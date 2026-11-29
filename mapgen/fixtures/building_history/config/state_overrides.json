@@ -8,7 +8,11 @@
    ],
    "owner": "AAA",
    "buildings": {
-    "building_barrack": 1
+    "building_barrack": 1,
+    "building_fix_mill": 1
+   },
+   "companies": {
+    "building_fix_mill": "company_fixture_mill"
    },
    "source": "inferred",
    "why": "fixture override"

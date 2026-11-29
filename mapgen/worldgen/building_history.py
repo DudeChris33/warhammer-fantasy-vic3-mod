@@ -27,7 +27,8 @@ starting tech and laws allow it, and every failure goes *closed*:
   (``common/scripted_effects``), ``activate_law`` (last law of a group wins) and
   ``if``/``else`` on ``is_country_type``. The lines that gate nothing are skipped: tax and taxed goods,
   ``add_modifier`` and the package's ruling IGs (``ig:<ig> ?= { ... }``), institution levels and next
-  election (#6638 phase B). Any other construct it cannot evaluate, a missing tag
+  election (#6638 phase B), and ``add_company`` with its ``company:<id> = { ... }`` block (#12148; the company types
+  are read into ``TagState.companies``). Any other construct it cannot evaluate, a missing tag
   block or a duplicated block makes the tag **unresolved**: it then has no techs and no
   laws (so only tech-free buildings and law-free methods can be placed).
 * A building needs **every** tech in its ``unlocking_technologies``, and is skipped
@@ -43,6 +44,15 @@ starting tech and laws allow it, and every failure goes *closed*:
 * A hand-authored override asking for a building or method the owner has not unlocked is a
   :class:`BuildingHistoryError` naming tag, state, building / method and the missing tech.
 * ``validate_building_history.py`` re-checks the *emitted* files with separate code.
+
+START COMPANIES (#12148)
+------------------------
+A ``state_overrides.json`` row may map some of its buildings to a company type (``companies``); that building is
+emitted with ``add_ownership = { company = { type = <id> country = "c:TAG" levels = N } }`` (vanilla's Krupp shape).
+The company owns **every** level the row places: it replaces the manor house, financial district or country owner the
+laws would give, never splits with it (vanilla's start companies own their buildings whole), so no owner-building
+jobs are counted for it. Fails closed: a mapped building missing from the row's ``buildings``, a company type not
+defined in ``common/company_types``, or one the owner's ``common/history/countries`` block does not ``add_company``.
 
 PORT COVERAGE (#10453)
 ----------------------
@@ -323,10 +333,12 @@ def _run_effects(items, ctype, techs: set, laws: dict, defs, law_groups, stack: 
         if k == "add_technology_researched" and isinstance(v, str):
             techs.add(v)
         elif (k == "add_era_researched" or k in ("set_tax_level", "add_taxed_goods", "add_modifier",
-                                                 "set_institution_investment_level", "set_next_election_date")
-              or (k or "").startswith("ig:")):
+                                                 "set_institution_investment_level", "set_next_election_date",
+                                                 "add_company")
+              or (k or "").startswith(("ig:", "company:"))):
             pass   # no effect on the techs or laws a building is gated on (add_modifier: effect_native_conscription_N;
-            # ig:/institutions/election: the country-history package, #6638 phase B)
+            # ig:/institutions/election: the country-history package, #6638 phase B; add_company and its company:
+            # block, #12148: resolve_tags reads the companies separately)
         elif k == "activate_law" and isinstance(v, str) and v.startswith("law_type:"):
             law = v[len("law_type:"):]
             laws[law_groups.get(law, law)] = law
@@ -357,6 +369,7 @@ class TagState:
     laws: frozenset[str]
     resolved: bool
     why: str = ""
+    companies: frozenset[str] = frozenset()   # company types its block adds (``add_company``, #12148)
 
 
 def resolve_tags(setup_text: str | None, defs, law_groups, ctypes) -> dict[str, TagState]:
@@ -388,7 +401,9 @@ def resolve_tags(setup_text: str | None, defs, law_groups, ctypes) -> dict[str, 
         except _Unresolved as exc:
             out[tag] = TagState(frozenset(), frozenset(), False, str(exc))
             continue
-        out[tag] = TagState(frozenset(techs), frozenset(laws.values()), True)
+        companies = frozenset(x[len("company_type:"):] for k2, _, x in v
+                              if k2 == "add_company" and isinstance(x, str) and x.startswith("company_type:"))
+        out[tag] = TagState(frozenset(techs), frozenset(laws.values()), True, companies=companies)
     return out
 
 
@@ -483,6 +498,7 @@ class World:
     capitals: dict[str, str] = field(default_factory=dict)
     owned: dict[tuple[str, str], frozenset[str]] = field(default_factory=dict)
     main_landmass: frozenset[str] = frozenset()
+    company_types: frozenset[str] = frozenset()   # ids defined in common/company_types (#12148)
 
     def res_for(self, key: str, tag: str) -> StateRes:
         """The state's resources as one owner of a split state gets them.
@@ -590,7 +606,14 @@ def load_world(root: Path) -> World:
     return World(files, res, anchors, owners, pops, load_buildings(c / "buildings"),
                  load_groups(c / "production_method_groups"), load_pms(c / "production_methods"), tags,
                  load_tech_eras(c / "technology" / "technologies"), set(load_country_types(c / "country_definitions")),
-                 shares, neighbours, load_capitals(c / "country_definitions"), owned, largest_group(neighbours))
+                 shares, neighbours, load_capitals(c / "country_definitions"), owned, largest_group(neighbours),
+                 load_company_types(c / "company_types"))
+
+
+def load_company_types(d: Path) -> frozenset[str]:
+    """The company type ids defined in ``common/company_types/*.txt`` (empty when the folder is absent)."""
+    return frozenset(k for p in sorted(Path(d).glob("*.txt"))
+                     for k, _, v in parse(p.read_text(encoding="utf-8-sig")) if k and isinstance(v, list))
 
 
 @dataclass
@@ -646,6 +669,16 @@ def load_config(d: Path) -> Config:
                 _check_industry(val, f"profiles.json tag {t}")
     for n, o in enumerate(ov["states"]):
         _need(o, ("key", "anchor", "buildings", "source", "why"), f"state_overrides.json state {n}")
+        if "companies" in o:
+            c = o["companies"]
+            if not isinstance(c, dict) or not c or not all(isinstance(b, str) and isinstance(i, str) and i
+                                                           for b, i in c.items()):
+                raise BuildingHistoryError(f"state_overrides.json state {n}: companies must be a non-empty object "
+                                           f"{{building id: company type}}")
+            for b in c:
+                if b not in o["buildings"]:
+                    raise BuildingHistoryError(f"state_overrides.json state {n}: companies names {b!r}, which is not "
+                                               f"in the row's buildings")
     for n, o in enumerate(bl["blocked_by_resources"]):
         _need(o, ("key", "anchor", "building", "source", "why"), f"blocked.json blocked_by_resources {n}")
     for n, o in enumerate(bl["blocked_by_tech"]):
@@ -665,6 +698,7 @@ class Placed:
     pms: list[str]
     private: str | None = None      # ownership building id, or None for country-owned
     why: str = ""
+    company: str | None = None      # company type that owns every level (an override's ``companies``, #12148)
 
 
 @dataclass
@@ -718,6 +752,10 @@ def _check_override_keys(cfg: Config, world: World) -> None:
             for b in ([o["building"]] if "building" in o else list(o.get("buildings", {}))):
                 if b not in world.buildings:
                     raise BuildingHistoryError(f"{where} {n}: unknown building {b!r}")
+            for b, cid in sorted(o.get("companies", {}).items()):
+                if cid not in world.company_types:
+                    raise BuildingHistoryError(f"{where} {n}: {b}: company type {cid!r} is not defined in "
+                                               f"common/company_types")
 
 
 def _check_industry_ids(cfg: Config, world: World) -> None:
@@ -820,8 +858,9 @@ class _Ctx:
 
 
 def _try_place(u: Unit, bid: str, levels: int, ctx: _Ctx, remaining: list[int], arable_left: dict, capped_left: dict,
-               override: bool, why: str) -> None:
-    """Place ``levels`` of ``bid`` in ``u`` or record why not. Overrides raise instead of dropping."""
+               override: bool, why: str, company: str | None = None) -> None:
+    """Place ``levels`` of ``bid`` in ``u`` or record why not. Overrides raise instead of dropping. A ``company``
+    owns every level, in place of the manor house, financial district or country the laws would give (#12148)."""
     w, ts = ctx.world, ctx.ts
     b = w.buildings[bid]
     res = w.res_for(u.key, u.tag)
@@ -871,7 +910,7 @@ def _try_place(u: Unit, bid: str, levels: int, ctx: _Ctx, remaining: list[int], 
             levels = fit
         if levels <= 0:
             return fail("workforce share exhausted (rest stays on subsistence)")
-    private = _ownership_mode(b, ts.laws, ts.resolved)
+    private = None if company else _ownership_mode(b, ts.laws, ts.resolved)
     if private is not None:
         ob = w.buildings.get(private)
         og = building_gate(ob, ts) if ob else "missing"
@@ -885,7 +924,7 @@ def _try_place(u: Unit, bid: str, levels: int, ctx: _Ctx, remaining: list[int], 
         arable_left["n"] -= levels
     elif b.file in RESOURCE_FILES:
         capped_left[bid] = capped_left.get(bid, 0) + levels
-    u.placed.append(Placed(bid, levels, pms, private, why))
+    u.placed.append(Placed(bid, levels, pms, private, why, company))
     if private:
         u.owner_levels[private] = u.owner_levels.get(private, 0) + levels
 
@@ -897,9 +936,9 @@ def _plan_tag(tag, units, ts, prof, cfg, world) -> list[PortPiece]:
         r = world.res_for(u.key, u.tag)
         state[u.key] = {"rem": [int(prof["workforce_share"] * u.pop)], "ar": {"n": r.arable_land}, "cap": {}}
 
-    def put(u, bid, levels, override=False, why=""):
+    def put(u, bid, levels, override=False, why="", company=None):
         s = state[u.key]
-        _try_place(u, bid, levels, ctx, s["rem"], s["ar"], s["cap"], override, why)
+        _try_place(u, bid, levels, ctx, s["rem"], s["ar"], s["cap"], override, why, company)
 
     by_key = {u.key: u for u in units}
     # 1. overrides first: they are the canon specifics and are errors when impossible.
@@ -909,8 +948,14 @@ def _plan_tag(tag, units, ts, prof, cfg, world) -> list[PortPiece]:
         if o.get("owner") and o["owner"] != tag:
             continue
         u = by_key[o["key"]]
+        companies = o.get("companies", {})
+        for bid, cid in sorted(companies.items()):
+            if cid not in ts.companies:   # fail closed: the company must exist in the tag's country history
+                raise BuildingHistoryError(f"override {u.key} / c:{tag}: {bid}: company {cid} is not added by c:{tag}'s "
+                                           f"common/history/countries block (add it to the tag's companies in "
+                                           f"mapgen/config/country_history and regenerate)")
         for bid, lv in o["buildings"].items():
-            put(u, bid, int(lv), True, f"override ({o['source']})")
+            put(u, bid, int(lv), True, f"override ({o['source']})", companies.get(bid))
     taken = {(u.key, p.building) for u in units for p in u.placed}
 
     def auto(u, bid, levels, why):
@@ -1039,7 +1084,15 @@ def render_file(units: list[Unit]) -> str:
         for p in u.placed:
             L.append("\t\t\tcreate_building = {")
             L.append(f'\t\t\t\tbuilding = "{p.building}"')
-            if p.private:
+            if p.company:   # vanilla 00_west_europe.txt (Krupp): type unquoted, the country that holds the company
+                L.append("\t\t\t\tadd_ownership = {")
+                L.append("\t\t\t\t\tcompany = {")
+                L.append(f"\t\t\t\t\t\ttype = {p.company}")
+                L.append(f'\t\t\t\t\t\tcountry = "c:{u.tag}"')
+                L.append(f"\t\t\t\t\t\tlevels = {p.levels}")
+                L.append("\t\t\t\t\t}")
+                L.append("\t\t\t\t}")
+            elif p.private:
                 L.append("\t\t\t\tadd_ownership = {")
                 L.append("\t\t\t\t\tbuilding = {")
                 L.append(f'\t\t\t\t\t\ttype = "{p.private}"')
@@ -1073,7 +1126,8 @@ def render_all(p: Plan) -> dict[str, str]:
 # ---------------------------------------------------------------------------
 
 def parse_emitted(text: str) -> list[tuple[str, str, list[dict]]]:
-    """``[(state, tag, [{building, levels, pms, owner_type, owner_levels}])]`` of one emitted file."""
+    """``[(state, tag, [{building, levels, pms, owner_type, owner_levels}])]`` of one emitted file (``owner_type``: the
+    owner building or company type, None for country ownership)."""
     out = []
     root = next((v for k, _, v in parse(text) if k == "BUILDINGS" and isinstance(v, list)), [])
     for sk, _, sv in root:

@@ -80,10 +80,44 @@
       "tech_tier": 2
     },
     "FXH": {
-      "confidence": "low"
+      "confidence": "low",
+      "companies": [
+        {
+          "type": "company_fx_nope",
+          "state": "STATE_A",
+          "established": "2600.1.1"
+        },
+        {
+          "type": "company_fx_guild",
+          "state": "STATE_H",
+          "established": "2400.13.1"
+        },
+        {
+          "type": "company_fx_guild",
+          "state": "STATE_H",
+          "established": null
+        },
+        {
+          "type": "company_fx_traders",
+          "state": "STATE_H"
+        }
+      ],
+      "justify": {
+        "companies": {
+          "source": "fixture",
+          "why": "every company error class (#12148)"
+        }
+      }
     },
     "FXI": {
-      "confidence": "low"
+      "confidence": "low",
+      "companies": [],
+      "justify": {
+        "companies": {
+          "source": "fixture",
+          "why": "an empty list"
+        }
+      }
     },
     "FXK": {
       "confidence": "low",

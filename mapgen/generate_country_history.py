@@ -11,7 +11,8 @@ starting-technology preset of its first culture (``worldgen/country_history.CULT
 from ``mapgen/config/starting_tech_extras.json``, ``effect_native_conscription_<N>`` for a decentralized tag (#10182),
 ``set_tax_level`` and ``add_taxed_goods`` (#6638 phase A; none for a decentralized tag), one ``activate_law`` per law
 group (no navy law for a tag with no coastal state; a trade law locked without ``international_trade`` replaced in
-place by ``law_isolationism``, #9256) and its institutions. ``UNO`` (no package) keeps
+place by ``law_isolationism``, #9256), its institutions and its start companies (``add_company`` and the
+``company:<id>`` block, #12148). ``UNO`` (no package) keeps
 ``effect_starting_politics_traditional`` and ``law_slavery_banned``. Rules are in ``worldgen/country_history.py``.
 
 Runs after ``read_state_ownership.py`` (the same input as
@@ -101,10 +102,11 @@ def main(argv: list[str] | None = None) -> int:
         conscription = None if resolved is None else country_config.starting_conscription(resolved)
         politics = None if resolved is None else country_config.starting_politics(resolved)
         coastal = None if resolved is None else ch.load_coastal_owners(args.state_regions, doc)
+        companies = None if resolved is None else country_config.starting_companies(resolved)
         p = ch.plan(doc, ch.load_country_cultures(args.country_definitions), extras, laws,
                     ch.load_preset_techs(args.scripted_effects), ch.load_trade_gate(args.laws), budget,
                     ch.load_country_types(args.country_definitions), conscription,
-                    politics=politics, coastal=coastal, law_ids=ch.load_law_ids(args.laws))
+                    politics=politics, coastal=coastal, law_ids=ch.load_law_ids(args.laws), companies=companies)
     except OwnershipError as exc:
         print(f"generate_country_history: ERROR: {exc}", file=sys.stderr)
         return 1

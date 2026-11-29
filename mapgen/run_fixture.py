@@ -8589,7 +8589,8 @@ def _selfcheck_country_package(ownership_doc: dict, tiers: dict, effects: set, n
     """The full country-history package (#6638 phase B), on the golden ownership of
     :func:`_selfcheck_country_history`: election, ruling IGs, technology, tax, every law sorted by group and the
     institutions replace the politics effect; UNO keeps the old shape byte for byte; the navy rule; the trade
-    fallback replacing in place; the new lines round-tripping through the parser and check()."""
+    fallback replacing in place; the new lines round-tripping through the parser and check(); the start companies
+    (#12148)."""
     import tempfile
 
     from worldgen import country_config as cc
@@ -8711,7 +8712,46 @@ def _selfcheck_country_package(ownership_doc: dict, tiers: dict, effects: set, n
     assert any("not a scripted effect" in e for e in
                errs({**crlf, "rei - reikland.txt": crlf["rei - reikland.txt"].replace(rei_ig, "add_ruling_interest_group = yes")})), \
         "a bare add_ruling_interest_group outside an ig: block is not a scripted effect"
-    assert old_laws == {"REI": ["law_slave_trade"], "MID": ["law_slavery_banned"]}
+
+    # (g) start companies (#12148): last in the block, data order, a date line only when the data gives one;
+    # they round-trip, check() is clean, a changed company line is stale, and a company on a non-package tag raises
+    firms_r = {**resolved, "REI": cc.Resolved(laws=resolved["REI"].laws, package={
+        **resolved["REI"].package, "companies": [{"type": "company_x", "state": "STATE_ALPHA", "established": "2012.1.1"},
+                                                 {"type": "company_y", "state": "STATE_GAMMA", "established": None}]})}
+    firms = cc.starting_companies(firms_r)
+    assert firms == {"REI": [("company_x", "STATE_ALPHA", "2012.1.1"), ("company_y", "STATE_GAMMA", None)]}, firms
+    cp = ch.plan(ownership_doc, tiers, None, laws, None, None, budget, politics=politics, coastal=coastal,
+                 law_ids=full_ids, companies=firms)
+    company_lines = ["add_company = company_type:company_x",
+                     "company:company_x = { set_company_establishment_date = 2012.1.1 set_company_state_region = s:STATE_ALPHA }",
+                     "add_company = company_type:company_y",
+                     "company:company_y = { set_company_state_region = s:STATE_GAMMA }"]
+    assert cp.blocks[1][1] == np_.blocks[1][1] + company_lines, cp.blocks[1][1]
+    assert cp.blocks[0] == np_.blocks[0] and cp.blocks[2] == np_.blocks[2], "only REI's block moves"
+    ccrlf = {n: "﻿" + t.replace("\n", "\r\n") for n, t in ch.render(cp.blocks, names).items()}
+    assert [b for f in sorted(ccrlf) for b in ch.parse_history_text(ccrlf[f])] == cp.blocks, "company lines round-trip"
+    loose_c = ccrlf["rei - reikland.txt"].replace(
+        company_lines[1], "company:company_x = {\r\n\t\t\tset_company_establishment_date = 2012.1.1\r\n"
+                          "\t\t\tset_company_state_region = s:STATE_ALPHA\r\n\t\t}")
+    assert ch.parse_history_text(loose_c) == [cp.blocks[1]], "vanilla's multi-line company block parses the same"
+
+    def cerrs(texts_: dict) -> list[str]:
+        return ch.check(texts_, ownership_doc, tiers, effects, names, None, None, laws, full_ids, None, None, budget,
+                        politics=politics, coastal=coastal, companies=firms)[0]
+    assert cerrs(ccrlf) == [], cerrs(ccrlf)
+    assert any(stale in e for e in cerrs(crlf)), "files without the company lines are stale under companies"
+    for broken in (ccrlf["rei - reikland.txt"].replace("s:STATE_ALPHA", "s:STATE_BETA"),
+                   ccrlf["rei - reikland.txt"].replace("2012.1.1", "2013.1.1"),
+                   ccrlf["rei - reikland.txt"].replace(company_lines[2] + "\r\n", "")):
+        assert any(stale in e for e in cerrs({**ccrlf, "rei - reikland.txt": broken})), "a changed company line is stale"
+    try:
+        ch.plan(ownership_doc, tiers, None, laws, None, None, budget, politics={"MID": politics["MID"], "REI": politics["REI"]},
+                companies={"UNO": [("company_x", "STATE_ALPHA", None)]})
+    except so.OwnershipError as exc:
+        assert "c:UNO: start companies but no politics package" in str(exc), exc
+    else:
+        raise AssertionError("plan() must raise for companies on a tag with no package")
+    assert old_laws =={"REI": ["law_slave_trade"], "MID": ["law_slavery_banned"]}
 
 
 def _selfcheck_taxed_goods() -> None:
@@ -8820,6 +8860,9 @@ COUNTRY_HISTORY_NEEDLES = (
     "is a formable; starting_tech_extras.json keys only start tags",
     "native_conscription must be an integer 1-12", "no effect_native_conscription_11",
     "native_conscription is set but the tag is recognized", "a decentralized owner needs native_conscription",
+    # #12148: start companies
+    "companies is tag-level only", "companies must be a non-empty list", "malformed company entry",
+    "unknown company type", "is listed twice", "is not a land state the tag owns", "must be null or YYYY.M.D",
 )
 
 

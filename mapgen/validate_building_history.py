@@ -12,7 +12,10 @@ and fails on:
 
 * a tag whose techs / laws cannot be fully resolved from its start-setup block and that
   still has a building or method needing any tech or law (unresolved = no techs, no laws; the
-  tax, ruling-IG, institution and election lines are skipped, they gate nothing);
+  tax, ruling-IG, institution and election lines, ``add_company`` and its ``company:<id>`` block are skipped,
+  they gate nothing);
+* a company ownership (``add_ownership = { company = { ... } }``, #12148) whose type the owner's country-history block
+  does not ``add_company``, or whose country is not the owner;
 * a building whose ``unlocking_technologies`` are not all researched by the owner, or that
   has a ``possible`` trigger;
 * a production method whose techs are not all researched, whose ``unlocking_laws`` are not
@@ -168,11 +171,11 @@ def _run(body: str, ctype, techs: set, laws: dict, effects, law_group, stack=())
         was, prev = prev, None
         if key == "add_technology_researched" and kind == "=":
             techs.add(val)
-        elif (key == "add_era_researched" or key.startswith("ig:")
+        elif (key == "add_era_researched" or key.startswith(("ig:", "company:"))
               or key in ("set_tax_level", "add_taxed_goods", "add_modifier", "set_institution_investment_level",
-                         "set_next_election_date")):
+                         "set_next_election_date", "add_company")):
             pass   # effect_native_conscription_N adds a modifier; ruling IGs, institutions and the election date
-            # (#6638 phase B); no effect on techs or laws
+            # (#6638 phase B); a start company and its company: block (#12148); no effect on techs or laws
         elif key == "activate_law" and kind == "=" and val.startswith("law_type:"):
             law = val.split(":", 1)[1]
             laws[law_group.get(law, law)] = law
@@ -228,6 +231,20 @@ def tag_sets(root: Path, ctypes, effects, law_group) -> dict[str, tuple[set, set
     return out
 
 
+def tag_companies(root: Path) -> dict[str, set[str]]:
+    """``{tag: company types}`` its ``common/history/countries`` block adds with ``add_company`` (#12148)."""
+    out: dict[str, set[str]] = {}
+    for p in sorted((root / "common" / "history" / "countries").glob("*.txt")):
+        for key, kind, val in _statements(_clean(p.read_text(encoding="utf-8"))):
+            if key == "COUNTRIES" and kind == "{":
+                for k2, kd2, v2 in _statements(val):
+                    if k2.startswith("c:") and kd2 == "{":
+                        out.setdefault(k2[2:], set()).update(
+                            v.split(":", 1)[1] for k, kd, v in _statements(v2)
+                            if k == "add_company" and kd == "=" and v.startswith("company_type:"))
+    return out
+
+
 # --- emitted buildings --------------------------------------------------------------------------
 
 def _owners(root: Path) -> dict[str, set[str]]:
@@ -249,6 +266,7 @@ def _owners(root: Path) -> dict[str, set[str]]:
 def verify_texts(texts: dict[str, str], root: Path) -> list[str]:
     buildings, groups, pms, law_group, ctypes, effects = load_defs(root)
     sets = tag_sets(root, ctypes, effects, law_group)
+    firms = tag_companies(root)
     owners = _owners(root)
     errs: list[str] = []
     for name, text in sorted(texts.items()):
@@ -289,11 +307,12 @@ def verify_texts(texts: dict[str, str], root: Path) -> list[str]:
                         if bk != "create_building" or bd != "{":
                             errs.append(f"{where}: unexpected entry {bk!r}")
                             continue
-                        errs += _check_building(where, tag, s is not None, techs, laws, bv, buildings, groups, pms)
+                        errs += _check_building(where, tag, s is not None, techs, laws, bv, buildings, groups, pms,
+                                                firms.get(tag, set()))
     return errs
 
 
-def _check_building(where, tag, resolved, techs, laws, body, buildings, groups, pms) -> list[str]:
+def _check_building(where, tag, resolved, techs, laws, body, buildings, groups, pms, companies=frozenset()) -> list[str]:
     errs: list[str] = []
     st = _statements(body)
     bid = next((v for k, kd, v in st if k == "building" and kd == "="), None)
@@ -325,6 +344,12 @@ def _check_building(where, tag, resolved, techs, laws, body, buildings, groups, 
                         errs.append(f"{where}: ownership country {inner.get('country')!r} is not c:{tag}")
                 elif k == "country" and inner.get("country") != f"c:{tag}":
                     errs.append(f"{where}: ownership country {inner.get('country')!r} is not c:{tag}")
+                elif k == "company":
+                    if inner.get("type") not in companies:
+                        errs.append(f"{where}: ownership company {inner.get('type')!r} is not added by c:{tag}'s "
+                                    f"common/history/countries block")
+                    if inner.get("country") != f"c:{tag}":
+                        errs.append(f"{where}: ownership country {inner.get('country')!r} is not c:{tag}")
     apm = next((v for k, kd, v in st if k == "activate_production_methods" and kd == "{"), None)
     chosen = _words(apm) if apm is not None else []
     for m in chosen:
