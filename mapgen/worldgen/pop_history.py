@@ -62,6 +62,18 @@ Rules
   state, and shares its error rules with tag rules. A (state, owner) unit that has a
   state rule and a tag rule on the same culture is a hard error, so no rule silently
   wins. The "no rule" warning counts only units with a rule of neither kind.
+* ``state_overrides.json`` ``barracks_staff`` (#8465) staffs the day-1 barracks of the listed tags from one
+  typed row: for each (state, tag) that fields battalions in the emitted
+  ``common/history/military_formations`` (read back with the military generator's parser), battalions x the
+  unit type's ``max_manpower`` (``common/combat_unit_types``) is the workforce, split by the row's production
+  method's ``profession_ratio`` (``common/production_methods``) into officers and soldiers by largest
+  remainder, and each part is divided by the pop type's ``working_adult_ratio`` or else NPops
+  ``WORKING_ADULT_RATIO_BASE`` (the mod's ``common/defines``, else vanilla's) and rounded up. Those people move
+  out of the ``from`` row (culture + pop type, default faith) into ``officers`` and ``soldiers`` pops of the
+  same culture, after the merge and before the drop pass, so no total and no culture share moves. Staff of
+  another culture, an unknown id and a ``from`` row too small are hard errors; with no military history yet
+  the carve is skipped with a warning. Building and military history read only pop totals per (state,
+  owner), so the second pop pass the pipeline runs after ``generate_military_history.py`` is a fixed point.
 * ``UNO`` (the owner of unowned and out-of-scope land, #6391) is not a start nation
   and has no calibration total. Each (state, ``UNO``) pair instead gets one fixed
   pop, ``calibration.json`` ``unclaimed_pop`` (``culture``, ``size``; #6395), so no
@@ -196,6 +208,118 @@ def load_slavery(country_history_dir: Path | None) -> dict[str, str] | None:
     return {tag: slavery_law(resolved, tag) for tag in resolved}
 
 
+# --- the barracks carve's inputs (#8465) --------------------------------------
+
+_NUM = r"(-?\d+(?:\.\d+)?)"
+
+
+def load_manpower(unit_types_dir: Path) -> dict[str, int]:
+    """``{combat unit type: max_manpower}`` over ``common/combat_unit_types/*.txt``."""
+    out: dict[str, int] = {}
+    for path in sorted(Path(unit_types_dir).glob("*.txt")):
+        for name, body in top_level_blocks(path.read_text(encoding="utf-8-sig")):
+            m = re.search(r"(?m)^\s*max_manpower\s*=\s*(\d+)", body)
+            if m:
+                out[name] = int(m.group(1))
+    return out
+
+
+def load_profession_ratios(pm_dir: Path) -> dict[str, dict[str, int]]:
+    """``{production method: {pop type: share}}`` for every method with a ``profession_ratio`` block."""
+    out: dict[str, dict[str, int]] = {}
+    for path in sorted(Path(pm_dir).glob("*.txt")):
+        for name, body in top_level_blocks(path.read_text(encoding="utf-8-sig")):
+            m = re.search(r"\bprofession_ratio\s*=\s*\{([^}]*)\}", body)
+            if m:
+                out[name] = {k: int(v) for k, v in re.findall(r"(\w+)\s*=\s*(\d+)", m.group(1))}
+    return out
+
+
+def load_define(files: list[Path], name: str) -> Fraction | None:
+    """The first ``name = <number>`` in ``files`` (in order; missing files skipped), or None."""
+    pat = re.compile(rf"(?m)^\s*{re.escape(name)}\s*=\s*{_NUM}")
+    for f in files:
+        if Path(f).is_file():
+            m = pat.search(sh._strip_comments(Path(f).read_text(encoding="utf-8-sig")))
+            if m:
+                return Fraction(m.group(1))
+    return None
+
+
+def load_pop_type_adult_ratios(pop_types_dir: Path) -> dict[str, Fraction]:
+    """``{pop type: working_adult_ratio}`` for the pop types that override the define."""
+    out: dict[str, Fraction] = {}
+    for path in sorted(Path(pop_types_dir).glob("*.txt")):
+        for name, body in top_level_blocks(path.read_text(encoding="utf-8-sig")):
+            m = re.search(rf"(?m)^\s*working_adult_ratio\s*=\s*{_NUM}", body)
+            if m:
+                out[name] = Fraction(m.group(1))
+    return out
+
+
+def load_battalions(formations_dir: Path) -> dict[tuple[str, str], dict[str, int]] | None:
+    """``{(state, tag): {unit type: battalions}}`` from the emitted ``common/history/military_formations``,
+    parsed by the military generator's own reader; ``None`` when no such file exists yet."""
+    files = sorted(Path(formations_dir).glob("*.txt")) if Path(formations_dir).is_dir() else []
+    if not files:
+        return None
+    from . import military_history as mh   # deferred: only the carve needs it
+    out: dict[tuple[str, str], dict[str, int]] = {}
+    for f in files:
+        for tag, _kind, _hq, items in mh.parse_emitted(f.read_text(encoding="utf-8-sig")):
+            for kind, uid, count, state in items:
+                if kind != "unit":
+                    continue
+                cell = out.setdefault((state.removeprefix("s:"), tag), {})
+                t = uid.removeprefix("unit_type:")
+                cell[t] = cell.get(t, 0) + count
+    return out
+
+
+def _carve_barracks(u: "Unit", merged: dict, row: dict, world: "World", carved: list) -> None:
+    """Move one (state, owner)'s day-1 barracks garrison out of the ``from`` row into officers and soldiers of
+    the same culture (#8465). ``merged`` is the unit's ``{(culture, religion, pop_type): Pop}``; totals and
+    culture shares never move."""
+    cells = (world.battalions or {}).get((u.key, u.tag))
+    if not cells:
+        return
+    where = f"state_overrides.json barracks_staff c:{u.tag} {u.key}"
+    workforce = 0
+    for t, n in sorted(cells.items()):
+        if t not in world.manpower:
+            raise PopHistoryError(f"{where}: unit type {t} has no max_manpower in common/combat_unit_types")
+        workforce += n * world.manpower[t]
+    ratio = world.pm_ratios.get(row["pm"])
+    if ratio is None or not ratio.get("soldiers") or not ratio.get("officers"):
+        raise PopHistoryError(f"{where}: production method {row['pm']} has no soldiers/officers profession_ratio "
+                              "in common/production_methods")
+    if world.adult_ratio is None:
+        raise PopHistoryError(f"{where}: no NPops WORKING_ADULT_RATIO_BASE in the mod's or vanilla's common/defines")
+    wf_soldiers, wf_officers = largest_remainder(workforce, [Fraction(ratio["soldiers"]), Fraction(ratio["officers"])])
+
+    def people(wf: int, pt: str) -> int:   # workforce -> pops (dependents included), rounded up to staff fully
+        r = world.pop_type_adult_ratio.get(pt, world.adult_ratio)
+        q = Fraction(wf) / r
+        return q.numerator // q.denominator + (1 if q.denominator != 1 else 0)
+
+    n_off, n_sol = people(wf_officers, "officers"), people(wf_soldiers, "soldiers")
+    src_key = (row["from"]["culture"], None, row["from"]["pop_type"])
+    src = merged.get(src_key)
+    have = src.size if src else 0
+    if have < n_off + n_sol:
+        raise PopHistoryError(f"{where}: {sum(cells.values())} battalion(s) need {n_off + n_sol:,} "
+                              f"{row['from']['culture']} people ({n_off:,} officers, {n_sol:,} soldiers) but the "
+                              f"{row['from']['pop_type']} row holds {have:,}")
+    src.size -= n_off + n_sol
+    for pt, n in (("officers", n_off), ("soldiers", n_sol)):
+        k = (row["officers"] if pt == "officers" else row["soldiers"][0], None, pt)
+        if k in merged:
+            merged[k].size += n
+        else:
+            merged[k] = Pop(k[0], n, None, pt)
+    carved.append((u.key, u.tag, sum(cells.values()), n_off, n_sol))
+
+
 # ---------------------------------------------------------------------------
 # Inputs
 # ---------------------------------------------------------------------------
@@ -220,6 +344,8 @@ class Config:
     # (state key, culture) -> the same rule dicts plus the state's naming ``anchor``; the rule covers
     # every owner of the state
     state_religion_splits: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
+    # state_overrides.json barracks_staff rows (#8465): {tags, pm, officers, soldiers, from {culture, pop_type}, source, why}
+    barracks_staff: list[dict] = field(default_factory=list)
 
 
 def _need(d: dict, keys: tuple[str, ...], where: str) -> None:
@@ -343,6 +469,28 @@ def load_config(config_dir: Path) -> Config:
             raise PopHistoryError(f"state_overrides.json religion_splits: {key} {cu} shares sum to "
                                   f"{float(total)}, over 100")
 
+    staff = so.get("barracks_staff", [])
+    staffed: set[str] = set()
+    for n, r in enumerate(staff):
+        where = f"state_overrides.json barracks_staff {n}"
+        _need(r, ("tags", "pm", "officers", "soldiers", "from", "source", "why"), where)
+        if not isinstance(r["tags"], list) or not r["tags"]:
+            raise PopHistoryError(f"{where}: 'tags' must be a non-empty list")
+        for tag in r["tags"]:
+            if tag in staffed:
+                raise PopHistoryError(f"{where}: c:{tag} is listed in two barracks_staff rows")
+            staffed.add(tag)
+        if not isinstance(r["soldiers"], list) or not r["soldiers"] or len(set(r["soldiers"])) != len(r["soldiers"]):
+            raise PopHistoryError(f"{where}: 'soldiers' must be a non-empty list of distinct cultures")
+        if not isinstance(r["from"], dict):
+            raise PopHistoryError(f"{where}: 'from' must be {{culture, pop_type}}")
+        _need(r["from"], ("culture", "pop_type"), f"{where} from")
+        # the carve moves people between jobs, never between cultures: every staff pop is the from row's culture
+        cu = r["from"]["culture"]
+        if r["officers"] != cu or any(s != cu for s in r["soldiers"]):
+            raise PopHistoryError(f"{where}: officers and soldiers must be of the from row's culture '{cu}' "
+                                  "(the carve never moves people between cultures)")
+
     pop = _expand_groups(rd("population.json"), ("wealth", "literacy", "source", "why"), "population.json")
     for tag, e in pop.items():
         if e["wealth"] not in WEALTH_LEVELS:
@@ -358,7 +506,7 @@ def load_config(config_dir: Path) -> Config:
         canon_city_boost=frac(dist.get("canon_city_boost", "0"), "distribution.json canon_city_boost"),
         dist_overrides=ovr, tag_mixes=tag_mixes, state_mixes=states, population=pop,
         weights=w.get("states", {}), unclaimed=unclaimed, religion_splits=splits,
-        state_religion_splits=state_splits,
+        state_religion_splits=state_splits, barracks_staff=staff,
     )
 
 
@@ -374,6 +522,15 @@ class World:
     pop_types: set[str]
     slavery: dict[str, str] | None             # None: country_history data absent
     homelands: dict[str, list[str]] = field(default_factory=dict)   # state key -> add_homeland culture ids
+    # the barracks carve's inputs (#8465): (state, tag) -> {unit type: battalions} from the emitted
+    # common/history/military_formations (None: no such files yet), max_manpower per unit type
+    # (common/combat_unit_types), profession_ratio per production method (common/production_methods),
+    # NPops WORKING_ADULT_RATIO_BASE (mod defines, else vanilla's) and each pop type's own working_adult_ratio
+    battalions: dict[tuple[str, str], dict[str, int]] | None = None
+    manpower: dict[str, int] = field(default_factory=dict)
+    pm_ratios: dict[str, dict[str, int]] = field(default_factory=dict)
+    adult_ratio: Fraction | None = None
+    pop_type_adult_ratio: dict[str, Fraction] = field(default_factory=dict)
 
 
 # ---------------------------------------------------------------------------
@@ -411,6 +568,8 @@ class Plan:
     warnings: list[str]
     # (tag or state key, culture, religion) -> people: a tag rule's first element is a tag, a state rule's a state key
     split_moved: dict[tuple[str, str, str], int] = field(default_factory=dict)
+    # barracks carve (#8465): (state key, tag, battalions, officers, soldiers) per staffed (state, owner)
+    barracks: list[tuple[str, str, int, int, int]] = field(default_factory=list)
 
 
 def _anchors(world: World) -> dict[str, list[int]]:
@@ -645,6 +804,23 @@ def plan(cfg: Config, world: World) -> Plan:
     no_rule_pool: dict[tuple[str, str], int] = {}  # (tag, culture) -> default-faith people of a unit with neither rule
     slavery = world.slavery
     co_owner = _co_owner_cultures(units, world)
+    # barracks carve (#8465): a deliberate authoring step, so every id must resolve
+    staff_of: dict[str, dict] = {}
+    for n, r in enumerate(cfg.barracks_staff):
+        where = f"state_overrides.json barracks_staff {n}"
+        for tag in r["tags"]:
+            if tag not in world.countries:
+                raise PopHistoryError(f"{where}: c:{tag} has no country definition")
+            staff_of[tag] = r
+        if r["from"]["culture"] not in world.cultures:
+            raise PopHistoryError(f"{where}: culture '{r['from']['culture']}' is not defined in this mod")
+        for pt in ("officers", "soldiers", r["from"]["pop_type"]):
+            if pt not in world.pop_types:
+                raise PopHistoryError(f"{where}: pop type '{pt}' is not defined in this mod")
+    if staff_of and world.battalions is None:
+        warnings.append("barracks_staff: no common/history/military_formations yet; barracks carve skipped "
+                        "(run generate_military_history.py, then this generator again)")
+    carved: list[tuple[str, str, int, int, int]] = []
     for u in units:
         entries = _mix_shares(u, cfg, world, smix.get((u.key, u.tag)), co_owner.get((u.key, u.tag), frozenset()))
         sizes = largest_remainder(u.allot, [p for _, p in entries]) if u.allot else [0] * len(entries)
@@ -696,6 +872,8 @@ def plan(cfg: Config, world: World) -> Plan:
                 merged[k].size += size
             else:
                 merged[k] = Pop(cu, size, rel, pt)
+        if u.tag in staff_of and world.battalions is not None:
+            _carve_barracks(u, merged, staff_of[u.tag], world, carved)
         for p in merged.values():
             if p.size == 0:
                 continue
@@ -711,6 +889,10 @@ def plan(cfg: Config, world: World) -> Plan:
     for (tag, cu), n in sorted(no_rule_pool.items()):
         if n:
             warnings.append(f"religion_splits: c:{tag} has {n:,} {cu} people but no rule (all default faith)")
+    if world.battalions is not None:
+        for tag in sorted(set(staff_of) - {t for _, t, *_ in carved}):
+            warnings.append(f"barracks_staff: c:{tag} fields no battalion in common/history/military_formations; "
+                            "row unused for it")
 
     # --- unclaimed land (UNO): one fixed pop per state, outside calibration ---
     if uno_units:
@@ -744,7 +926,7 @@ def plan(cfg: Config, world: World) -> Plan:
     for tag in cfg.population:
         if tag not in tag_units:
             warnings.append(f"population.json: c:{tag} owns no emitted state; entry unused")
-    return Plan(units, files, population, skipped_owners, sorted(set(unowned)), warnings, split_moved)
+    return Plan(units, files, population, skipped_owners, sorted(set(unowned)), warnings, split_moved, carved)
 
 
 # ---------------------------------------------------------------------------
@@ -941,6 +1123,9 @@ def summary(p: Plan, cfg: Config) -> str:
     lines.append(f"dropped pops under {cfg.min_pop}: {len(dropped)}, {sum(d.size for _, d in dropped):,} people")
     lines += [f"  {u.key}/{u.tag}: {d.culture} {d.size}" for u, d in dropped]
     lines.append(f"religion splits: {len(p.split_moved)} rules, {sum(p.split_moved.values()):,} people moved")
+    lines.append(f"barracks carve: {len(p.barracks)} (state, owner) pairs, {sum(b[2] for b in p.barracks)} battalions, "
+                 f"{sum(b[3] for b in p.barracks):,} officers, {sum(b[4] for b in p.barracks):,} soldiers")
+    lines += [f"  {k}/{t}: {b} battalions -> {o:,} officers, {s:,} soldiers" for k, t, b, o, s in p.barracks]
     lines += [f"warning: {w}" for w in p.warnings]
     return "\n".join(lines)
 

@@ -1,0 +1,16 @@
+﻿# [#8465] Social-class modifier types the mod's laws use. Vanilla's file of this name declares one set per vanilla
+# class (brahmins ... strata_outcastes); modifier_type_definitions is in replace_paths, so a class modifier exists
+# here only when declared. Shape: vanilla 09_social_class_modifier_types.txt:569-573 (_qualification_growth_same_class_mult)
+# and :637-641 (_qualification_growth_other_class_mult). Used by law_lizardmen_caste_enforced (common/laws/00_lizardmen_caste.txt).
+
+country_lizardmen_casteless_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_lizardmen_casteless_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
