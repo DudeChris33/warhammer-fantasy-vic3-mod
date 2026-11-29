@@ -54,48 +54,66 @@ KAZ = {
 	}
 }
 
-# KAK — Karaz-a-Karak, Everpeak. Confirmed hold colour "Blue & Yellow" (the
-# earlier invented red field is corrected) — a single great hammer in yellow
-# gold on the true blue field. No border/crown deliberately separates it from
-# KAZ above, which still keeps the blue/yellow pairing but adds the crown and
-# gold border — flagging this KAK/KAZ near-shared field for the visual gate,
-# same as before, now on the corrected canon colour rather than an invented
-# one.
+# KAK — Karaz-a-Karak, Everpeak. Canon-firm: the hold marches in blue and yellow/gold, and its
+# name-rune depicts the Everpeak (Lexicanum: Karaz-a-Karak, Uniforms & Heraldry ref 15b). The peak
+# is drawn as a steep pale-blue triangle with the hold's hammer upon it. Disclosed invention: the
+# High King's crown above and the gold bordure (the throne's hold, not a canon blazon). Redrawn
+# 2026-11-29 (#3624; Chris: "need more stuff", picked from a candidate sheet).
+# Disclosed reuse: ce_triangle is also used by 06_badlands.txt, 07_nehekhara.txt, 17_ulthuan.txt's
+# ULT and 19_lustria.txt, and SAA (this file) draws the Horned Rat's triangle with it.
+# Slots: ce_triangle 2 (vanilla common/coat_of_arms/coat_of_arms/02_countries.txt:11627);
+# ce_hammer_ddr 2 (vanilla 02_countries.txt:10783); ce_crown_swedish 2 (vanilla 01_subs.txt:2783).
 KAK = {
-	pattern = "pattern_solid.tga"
+	pattern = "pattern_border_of_4.dds"
 	color1 = "blue"
-	color2 = "blue"
+	color2 = "yellow"
 
+	colored_emblem = {
+		texture = "ce_triangle.dds"
+		color1 = "blue_light"
+		color2 = "blue_light"
+		instance = { position = { 0.5 0.66 } scale = { 0.9 0.9 } }
+	}
 	colored_emblem = {
 		texture = "ce_hammer_ddr.dds"
 		color1 = "yellow"
 		color2 = "yellow"
-		instance = { position = { 0.5 0.5 } scale = { 0.7 0.7 } }
+		instance = { position = { 0.5 0.6 } scale = { 0.72 0.72 } }
+	}
+	colored_emblem = {
+		texture = "ce_crown_swedish.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.22 } scale = { 0.32 0.32 } }
 	}
 }
 
-# ZHU — Zhufbar, hold of the endless water-wheels above the falls. Field
-# corrected to blue/dark red (confirmed hold colour, the "Grudgebearer"/more
-# recent Black Library scheme — see file header; an older source gives blue &
-# white instead, but that would collide with BVR's confirmed light-blue/white
-# below, so the dark-red variant is kept). No water-wheel art exists in
-# vanilla — disclosed substitution: a spoked wheel over waves, unchanged.
+# ZHU — Zhufbar, hold of the water-wheels above the falls. Field kept from the 2026-09-22 pass:
+# blue over dark red (see file header). Disclosed invention: a great mill-wheel for the hold's
+# water-driven forges, over white waves for the falls (the wheels and falls are canon setting,
+# wiki "Zhufbar"; no canon device). Redrawn 2026-11-29 (#3624; Chris: "need more stuff", picked
+# option 2 from a candidate sheet).
+# Slots: ce_emblem_millwheel has no usage line in vanilla or Realms of Exether; its red and green
+# channels are empty (read from the texture, 2026-11-29), so only slot 1 shows and all three are
+# set to slot 1's tone. ce_waves 2 (vanilla common/coat_of_arms/coat_of_arms/02_countries.txt:496).
+# emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_emblem_millwheel.dds), reuse grant 2026-09-07
 ZHU = {
-	pattern = "pattern_solid.tga"
+	pattern = "pattern_horizontal_split_01.tga"
 	color1 = "blue"
-	color2 = "blue"
+	color2 = "red_dark"
 
-	colored_emblem = {
-		texture = "ce_ship_wheel.dds"
-		color1 = "red_dark"
-		color2 = "red_dark"
-		instance = { position = { 0.5 0.45 } scale = { 0.62 0.62 } }
-	}
 	colored_emblem = {
 		texture = "ce_waves.dds"
 		color1 = "white"
-		color2 = "red_dark"
-		instance = { position = { 0.5 0.88 } scale = { 1.0 0.3 } }
+		color2 = "blue_light"
+		instance = { position = { 0.5 0.88 } scale = { 1.0 0.28 } }
+	}
+	colored_emblem = {
+		texture = "ce_emblem_millwheel.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "yellow"
+		instance = { position = { 0.5 0.48 } scale = { 0.78 0.78 } }
 	}
 }
 
@@ -534,20 +552,39 @@ NGZ = {
 	}
 }
 
-# SAA — Clan Skaar. A pair of raking claws, for the pale clan of the Apuccini mine.
-# Heraldry (#10199): soft: no canon blazon read. Disclosed substitution: ce_eagle_claws stands in for rat claws
-# Texture and colour-slot count confirmed from existing usage in this mod's COA files. Own charge,
-# shared by no other tag.
+# SAA — Clan Skaar. Canon-firm: a mining clan that digs warpstone for Skryre and Moulder (wiki "Clan
+# Skaar"; WFRP2 Children of the Horned Rat pp 50-57), and the generic Warlord Clan banner shows the
+# Horned Rat's rough triangle (wiki "Skaven", "Horned Rat"). No clan rune or colours are recorded.
+# Disclosed invention: crossed mining hammers on the black triangle with a warpstone shard above,
+# on dirty iron. Redrawn 2026-11-29 (#3624; Chris rejected the claws, approved this from a candidate
+# sheet).
+# Disclosed reuse: ce_triangle is also KAK's peak (this file); ce_mining_hammers is also carried
+# by five dwarf holds in this file and by 07_nehekhara.txt; SAA's are bone on the black triangle.
+# Slots: ce_triangle 2 (vanilla common/coat_of_arms/coat_of_arms/02_countries.txt:11627);
+# ce_mining_hammers 2 (vanilla 01_subs.txt:1667); ce_rhombus 3 (vanilla 02_countries.txt:18669).
 SAA = {
 	pattern = "pattern_solid.tga"
-	color1 = "grey"
-	color2 = "grey"
+	color1 = "dirty_iron"
+	color2 = "dirty_iron"
 
 	colored_emblem = {
-		texture = "ce_eagle_claws.dds"
+		texture = "ce_triangle.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.52 } scale = { 0.95 0.95 } }
+	}
+	colored_emblem = {
+		texture = "ce_mining_hammers.dds"
 		color1 = "bone"
 		color2 = "bone"
-		instance = { position = { 0.5 0.5 } scale = { 0.72 0.72 } }
+		instance = { position = { 0.5 0.62 } scale = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_rhombus.dds"
+		color1 = "morrslieb_green"
+		color2 = "morrslieb_green"
+		color3 = "morrslieb_green"
+		instance = { position = { 0.5 0.33 } scale = { 0.1 0.16 } }
 	}
 }
 

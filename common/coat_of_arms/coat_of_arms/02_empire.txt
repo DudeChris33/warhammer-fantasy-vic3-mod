@@ -54,25 +54,42 @@ REI = {
 	}
 }
 
-# MID — Ulric's device is canon-firm a white wolf; the earlier ce_lion_rampant
-# fallback is now replaced with a literal wolf via Realms of Exether's
-# ce_wolf.dds (already vendored in this mod's gfx/coat_of_arms/colored_emblems/
-# by #3626 Norsca's VAR) — a direct match instead of a generic rampant-beast
-# silhouette. Unused elsewhere in RoE's own script, so all 3 slots specified
-# defensively (matches VAR's own convention). Blue/white stays Middenheim's
-# canon state colour.
+# MID — Middenland, Ulric's province. Canon-firm: blue and white livery (Lexicanum: Middenheim,
+# Uniforms & Heraldry of the Empire pp 22-25), and the province banner carries a white wolf's head
+# and a castle for Middenheim (Lexicanum: Middenland, Heraldry). Soft: the arrangement, a white wolf
+# on blue over a grey castle on white with a red border, follows Lexicanum's Middenheim emblem as
+# read from the image. The castle covers the small cross under ce_wolf's chin. Redrawn 2026-11-29
+# (#3622; Chris: "need more stuff", picked from a candidate sheet).
+# Disclosed reuse: ce_castle is also used by 01_kislev, 03_brettonia, 04_karaz_ankor,
+# 05_southern_realms, 10_dark_lands, 17_ulthuan and 19_lustria; ce_border_thin is the Lizardmen
+# temple-city cue in golden (heraldry.md), red here.
+# Slots: ce_border_thin 2 (vanilla common/coat_of_arms/coat_of_arms/99_countries_IP2.txt:420);
+# ce_wolf 3 (Realms of Exether texture; slot 3 is its outline); ce_castle 3 (vanilla 01_subs.txt:804).
 # emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_wolf.dds), reuse grant 2026-09-07
 MID = {
-	pattern = "pattern_solid.tga"
+	pattern = "pattern_horizontal_split_01.tga"
 	color1 = "blue"
-	color2 = "blue"
+	color2 = "white"
 
+	colored_emblem = {
+		texture = "ce_border_thin.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
 	colored_emblem = {
 		texture = "ce_wolf.dds"
 		color1 = "white"
-		color2 = "pearl"
-		color3 = "white"
-		instance = { position = { 0.5 0.5 } scale = { 0.7 0.7 } }
+		color2 = "white"
+		color3 = "blue_light"
+		instance = { position = { 0.5 0.4 } scale = { 1.45 1.45 } }
+	}
+	colored_emblem = {
+		texture = "ce_castle.dds"
+		color1 = "grey"
+		color2 = "grey"
+		color3 = "black_light"
+		instance = { position = { 0.5 0.72 } scale = { 0.52 0.52 } }
 	}
 }
 
@@ -281,27 +298,30 @@ SYL = {
 	}
 }
 
-# VSY — the von Carstein regime: same Morrslieb-crescent motif as SYL, corrupted —
-# black field (vs. SYL's purple), plus a black/blood-red winged-beast charge
-# (bat-adjacent per the loremaster's guidance) layered in, so it reads as SYL's
-# identity gone wrong, not an unrelated design.
+# VSY — House von Carstein. Soft: a bat on dark red is plausible for the bloodline (Lexicanum's
+# Sylvania infobox reads as a dark winged beast on red), not a canon blazon. A black bat-winged
+# dragon fills a dark-red field, with a small Morrslieb-green crescent at its head to keep SYL's
+# moon cue. Redrawn 2026-11-29 (#3622; Chris: "needs another pass", picked from a candidate sheet).
+# Disclosed reuse: ce_crescent_large is also SYL's and STI's moon (this file) and 10_dark_lands.txt's.
+# Slots: ce_roe_dumonian_dragon 2 (Realms of Exether common/coat_of_arms/coat_of_arms/00_noricum.txt:33);
+# ce_crescent_large 2 (vanilla common/coat_of_arms/coat_of_arms/02_countries.txt:225).
+# emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_roe_dumonian_dragon.dds), reuse grant 2026-09-07
 VSY = {
 	pattern = "pattern_solid.tga"
-	color1 = "black"
-	color2 = "black"
+	color1 = "red_dark"
+	color2 = "red_dark"
 
+	colored_emblem = {
+		texture = "ce_roe_dumonian_dragon.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.52 } scale = { 1.05 1.05 } }
+	}
 	colored_emblem = {
 		texture = "ce_crescent_large.dds"
 		color1 = "morrslieb_green"
 		color2 = "morrslieb_green"
-		instance = { position = { 0.5 0.5 } scale = { 0.8 0.8 } }
-	}
-	colored_emblem = {
-		texture = "ce_ahom_winged_lion.dds"
-		color1 = "red_dark"
-		color2 = "red_dark"
-		color3 = "black"
-		instance = { position = { 0.72 0.3 } scale = { 0.5 0.5 } }
+		instance = { position = { 0.5 0.16 } scale = { 0.22 0.22 } rotation = 90 }
 	}
 }
 

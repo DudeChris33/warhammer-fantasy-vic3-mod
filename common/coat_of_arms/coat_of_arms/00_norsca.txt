@@ -232,21 +232,47 @@ URS = {
 	}
 }
 
-# MDR — Clan Moulder. A horned beast-head, for the stitched flesh-beasts of the Hell Pit.
-# Heraldry (#10199): soft: no canon blazon read; device from the clan's beastmaster trade. Disclosed substitution: ce_aurochs_head for the Moulder beast-trade; BNR (06_badlands) also uses it, recoloured bone on red, not black
-# Texture and colour-slot count confirmed from existing usage in this mod's COA files. Own charge,
-# shared by no other tag.
+# MDR — Clan Moulder. Canon-firm: a glowing-green rat is among the clan's symbols (Uniforms and
+# Heraldry of the Skaven, via wiki "Clan Moulder"). Soft, after Lexicanum's Moulder banner as read
+# from the image: a red-and-black patterned upper part with a green ring enclosing a rat, over a pale
+# point. Redrawn 2026-11-29 (#3626; Chris rejected the aurochs head, approved this from a candidate
+# sheet).
+# Disclosed reuse: ce_rat_emblem is also 19_lustria.txt's PST and 05_southern_realms.txt's SRY;
+# MDR's is green inside a green ring on gironny red and black.
+# Slots: ce_triangle 2 (vanilla common/coat_of_arms/coat_of_arms/02_countries.txt:11627; negative y
+# scale flips it, as vanilla does); ce_frame_circle 3 (vanilla 03_random_communist.txt:373);
+# ce_frame_circle_outline 2 (vanilla 02_countries.txt:21909); ce_rat_emblem 1 (Realms of Exether
+# common/coat_of_arms/coat_of_arms/01_settlers_coast.txt:316; slot 2 = slot 1).
+# emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_rat_emblem.dds), reuse grant 2026-09-07
 MDR = {
-	pattern = "pattern_solid.tga"
+	pattern = "pattern_gironny_8.dds"
 	color1 = "red_dark"
-	color2 = "red_dark"
+	color2 = "black"
 
 	colored_emblem = {
-		texture = "ce_aurochs_head.dds"
+		texture = "ce_triangle.dds"
 		color1 = "bone"
 		color2 = "bone"
-		color3 = "black_light"
-		instance = { position = { 0.5 0.5 } scale = { 0.7 0.7 } }
+		instance = { position = { 0.5 0.86 } scale = { 0.7 -0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		color1 = "black"
+		color2 = "black"
+		color3 = "black"
+		instance = { position = { 0.5 0.44 } scale = { 0.62 0.62 } }
+	}
+	colored_emblem = {
+		texture = "ce_frame_circle_outline.dds"
+		color1 = "morrslieb_green"
+		color2 = "morrslieb_green"
+		instance = { position = { 0.5 0.44 } scale = { 0.62 0.62 } }
+	}
+	colored_emblem = {
+		texture = "ce_rat_emblem.dds"
+		color1 = "morrslieb_green"
+		color2 = "morrslieb_green"
+		instance = { position = { 0.5 0.46 } scale = { 0.9 0.9 } }
 	}
 }
 
