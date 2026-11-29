@@ -35,3 +35,52 @@ wh_not_a_war_between_dukes = {
 		}
 	}
 }
+
+# #12183 -------------------------------------------------------------------------------------------------------------
+# The estates of Bretonnia and the Peasant's Duty. All pop scope; the pop types' qualifications run in the candidate
+# pop's scope (common/pop_types/aristocrats.txt and officers.txt, last branch, tagged [#12183]).
+# Triggers confirmed in docs/triggers.log: has_social_class (pop), has_law (country), is_peasant_under_serfdom
+# (common/scripted_triggers/00_scripted_triggers.txt). Event target owner (pop -> country) in docs/event_targets.log.
+# The rule beside the start laws: law_serfdom owns the land and the peasants pop (is_peasant_under_serfdom zeroes its
+# aristocrat and officer qualification), law_warrior_caste owns the officers while it stands (only the upper stratum
+# qualifies); the Duty bars only what neither does, so no pop is zeroed twice. If a duke drops serfdom or the warrior
+# caste, the Duty's bar takes those cases over with no edit.
+
+# True for a pop of the peasant-born estates: the peasantry and the yeomen. False for any pop outside the estates.
+# FALLBACK (has_social_class is used nowhere in vanilla script; if the in-game tooltip check shows it does not resolve
+# in a qualification, replace the trigger below with this one, which tests the same pops by profession):
+# wh_pop_is_peasant_born = {
+# 	OR = {
+# 		is_pop_type = laborers
+# 		is_pop_type = peasants
+# 		is_pop_type = slaves
+# 		is_pop_type = soldiers
+# 		is_pop_type = farmers
+# 	}
+# 	culture = { has_discrimination_trait = heritage_bretonnian_human }
+# 	owner ?= { has_social_hierarchy = bretonnian_estates }
+# }
+wh_pop_is_peasant_born = {
+	OR = {
+		has_social_class = bretonnian_peasantry
+		has_social_class = bretonnian_yeomen
+	}
+}
+
+# Aristocrats: a peasant-born pop not already zeroed by serfdom, while its owner enforces the Duty.
+# Who is barred is decision 2 of #12183, open with Chris, built on its first option (the peasant-born only). Option (b),
+# every commoner, replaces the first line below with
+#	OR = { wh_pop_is_peasant_born = yes  has_social_class = bretonnian_freemen }
+# (under the fallback above, is_pop_type tests for the freemen's eight professions instead).
+wh_pop_estates_bar_aristocrats = {
+	wh_pop_is_peasant_born = yes
+	is_peasant_under_serfdom = no
+	owner ?= { has_law = law_type:law_peasants_duty_enforced }
+}
+
+# Officers: the aristocrats bar, only while the owner does not keep law_warrior_caste (which already bars every
+# non-upper candidate, the peasant-born included).
+wh_pop_estates_bar_officers = {
+	wh_pop_estates_bar_aristocrats = yes
+	owner ?= { NOT = { has_law = law_type:law_warrior_caste } }
+}

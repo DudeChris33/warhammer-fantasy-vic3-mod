@@ -126,6 +126,13 @@
 				desc = "QUALIFICATIONS_WH_SPECIES"
 			}
 		}
+		if = {  # [#12183] estates bar: last branch, see common/scripted_triggers/07_wh_bretonnia_triggers.txt
+			limit = { wh_pop_estates_bar_aristocrats = yes }
+			multiply = {
+				value = 0
+				desc = "QUALIFICATIONS_WH_ESTATES"
+			}
+		}
 	}
 
 	portrait_age = {
