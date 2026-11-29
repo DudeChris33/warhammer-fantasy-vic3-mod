@@ -2,4 +2,7 @@
  # Pop-type qualification descs added by this mod. Board item #8465.
  # The Lizardmen species bar: the last branch of a pop type's qualifications (common/pop_types/*.txt).
  QUALIFICATIONS_WH_SPECIES:0 "from not being spawned for this work"
+ # The soldiers probe (#8465): soldiers need a qualification once can_always_hire is off.
+ SOLDIERS_QUALIFICATIONS_DESC:0 "Any pop can become #v $soldiers$#!, except that under #v $law_lizardmen_caste_enforced$#! only Saurus and Kroxigor can."
+ QUALIFICATIONS_WH_SOLDIERS_BASE:0 "from the base rate for #v $soldiers$#!"
  QUALIFICATIONS_WH_SPECIES_DESC:0 "Under #v $law_lizardmen_caste_enforced$#!, Lizardmen pops gain [concept_pop_qualifications] only for the work their species was spawned for: Skinks for the civilian professions, Saurus for #v $officers$#!"
