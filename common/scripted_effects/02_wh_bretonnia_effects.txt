@@ -1,0 +1,34 @@
+﻿# Bretonnia's scripted effects. Shared by every item of epic #12180: append only, one section per item, and never
+# rename or change the meaning of an effect another item calls.
+
+# #12181 -------------------------------------------------------------------------------------------------------------
+# The crown of Bretonnia, as an office. The global variable wh_bretonnian_crown_holder names the country that holds it.
+# This effect is the only thing that sets it: a crown move (#12197) is one call in the new holder's scope, and the old
+# holder loses the marker in the same step (one slot). The start holder is set in
+# common/history/global/01_wh_bretonnia_global.txt. Read it through wh_holds_bretonnian_crown
+# (common/scripted_triggers/07_wh_bretonnia_triggers.txt).
+# Keep the body to the one set_global_variable: mapgen/validate_country_history.py reads the start crown only from a
+# setter of that shape (beside, at most, add_modifier/remove_modifier and global_var: blocks).
+# Effects confirmed in docs/effects.log: set_global_variable. Shape after vanilla 00_victoria_ip5_scripted_effects.txt
+# (set_global_variable with value = this), as the Empire's wh_set_imperial_crown_holder.
+wh_set_bretonnian_crown_holder = {
+	set_global_variable = { name = wh_bretonnian_crown_holder value = this }
+}
+
+# Country scope: a duke who has broken faith with the crown (independence won by war, common/war_goal_types/
+# 10_independence.txt on_enforced). He is no longer a duke (wh_bretonnian_duke removed) and carries the marker
+# wh_ducal_traitor, which has no expiry and is what the war goal wh_restore_dukedom reads: the crown's claim is never
+# dropped. Canon: a duke who breaks faith is a traitor, not a seceding state (Maldred of Mousillon, stripped of title
+# and nobility in 2297, as the epic dossier cites it).
+# INVENTED: the -30 relations with the crown holder (vanilla's refused-request price, 38_subjects_increase_autonomy.txt,
+# as the Empire's wh_mark_imperial_secession).
+# Effects confirmed in docs/effects.log: save_scope_as, remove_variable, set_variable, change_relations (the log's
+# example names the key tcountry; every vanilla use writes country =).
+wh_mark_ducal_treason = {
+	save_scope_as = wh_traitor_duke
+	remove_variable = wh_bretonnian_duke
+	set_variable = wh_ducal_traitor
+	global_var:wh_bretonnian_crown_holder ?= {
+		change_relations = { country = scope:wh_traitor_duke value = -30 }
+	}
+}

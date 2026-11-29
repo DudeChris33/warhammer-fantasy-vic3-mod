@@ -1,0 +1,37 @@
+﻿# Bretonnia's scripted triggers. Shared by every item of epic #12180: append only, one section per item, and never
+# rename or change the meaning of a trigger another item calls.
+
+# #12181 -------------------------------------------------------------------------------------------------------------
+# The crown and the dukes. Later Bretonnia items call these instead of hard-coding c:COU.
+# Triggers confirmed in docs/triggers.log: has_variable, custom_tooltip, nand. The global_var comparison follows
+# vanilla 00_diplomacy_triggers.txt (is_china_unification_pair), as the Empire's 06_wh_empire_triggers.txt does.
+
+# Country scope. True for the country that holds the crown of Bretonnia (COU at the start). The marker is the global
+# variable wh_bretonnian_crown_holder, set only by wh_set_bretonnian_crown_holder
+# (common/scripted_effects/02_wh_bretonnia_effects.txt). If the holder country is destroyed, ?= fails closed: nobody
+# holds the crown until it is set again.
+wh_holds_bretonnian_crown = {
+	global_var:wh_bretonnian_crown_holder ?= this
+}
+
+# Country scope. True for the twelve dukes who hold a great fief of the crown. The country variable wh_bretonnian_duke
+# is set in common/history/global/01_wh_bretonnia_global.txt, removed by wh_mark_ducal_treason and set again by the war
+# goal wh_restore_dukedom.
+wh_is_bretonnian_duke = {
+	has_variable = wh_bretonnian_duke
+}
+
+# Country scope (the initiator) with scope:target_country set, as in a diplomatic play's possible. False when both
+# sides are dukes: no knight draws his sword on a fellow Bretonnian knight outside trial by combat or tourney (Rules of
+# Honour, AB5 p37, as the epic dossier cites it). Called by every hostile play in
+# common/diplomatic_plays/00_diplomatic_plays.txt (Chris's decision 2, on the scope's recommendation; to let dukes
+# fight, delete those 20 lines tagged [#12181]). Feuds between dukes are events (#12198).
+wh_not_a_war_between_dukes = {
+	custom_tooltip = {
+		text = wh_no_war_between_dukes_tt
+		NAND = {
+			wh_is_bretonnian_duke = yes
+			scope:target_country ?= { wh_is_bretonnian_duke = yes }
+		}
+	}
+}
