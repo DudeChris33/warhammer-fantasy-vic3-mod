@@ -8,8 +8,8 @@
   {
    "state": "West Nordland",
    "hub": "port",
-   "name": "Se Athil",
-   "source": "canon: cr_oldworld_campaign/se_athil (TWW3 Old World mod region table)",
+   "name": "Hargendorf",
+   "source": "canon: Hargendorf, a large walled town and busy port of Nordland on the Sea of Claws (Lexicanum Hargendorf, citing Salzenmund: Grand Barony of Nordland p. 107)",
    "anchor": [
     4029,
     635
@@ -358,7 +358,7 @@
    "province_hex": "xB81F8A"
   },
   {
-   "state": "Drakwald Forest",
+   "state": "Marienburg",
    "hub": "farm",
    "name": "Klessen",
    "source": "canon: cr_oldworld_campaign/klessen (TWW3 Old World mod region table)",
@@ -371,7 +371,7 @@
     785
    ],
    "region": 109,
-   "province_label": 3338,
+   "province_label": 3339,
    "province_color": [
     174,
     144,
@@ -380,7 +380,7 @@
    "province_hex": "xAE904A"
   },
   {
-   "state": "Drakwald Forest",
+   "state": "Marienburg",
    "hub": "mine",
    "name": "Erlach",
    "source": "canon: cr_oldworld_campaign/erlach (TWW3 Old World mod region table)",
@@ -558,7 +558,7 @@
   {
    "state": "Reikwald Forest",
    "hub": "mine",
-   "name": "Dukelberg",
+   "name": "Dunkelberg",
    "source": "canon: cr_oldworld_campaign/dukelberg (TWW3 Old World mod region table)",
    "anchor": [
     4105,
@@ -954,7 +954,7 @@
   {
    "state": "East Stirland",
    "hub": "farm",
-   "name": "Worden",
+   "name": "W\u00f6rden",
    "source": "canon: cr_oldworld_campaign/worden (TWW3 Old World mod region table)",
    "anchor": [
     4219,
@@ -998,8 +998,8 @@
   {
    "state": "East Stirland",
    "hub": "wood",
-   "name": "Hagenholz",
-   "source": "invented",
+   "name": "Heldenhame",
+   "source": "canon: Heldenhame Keep, seat of the Knights of Sigmar's Blood (Warhammer Fantasy lore); ChaosRobie's table lists it in Stirh\u00fcgel",
    "anchor": [
     4276,
     940
@@ -1724,8 +1724,8 @@
   {
    "state": "South Middenland",
    "hub": "mine",
-   "name": "Grauh\u00fcgel",
-   "source": "invented",
+   "name": "Middenstag",
+   "source": "canon: Middenstag, castle in the Howling Hills on the Delberz-Hergig road, Middenland (Sigmar's Heirs; Total War)",
    "anchor": [
     4202,
     798
@@ -1767,7 +1767,7 @@
   },
   {
    "state": "North Talabecland",
-   "hub": "city",
+   "hub": "farm",
    "name": "Lochrafurt",
    "source": "canon: cr_oldworld_campaign/lochrafurt (TWW3 Old World mod region table)",
    "anchor": [
@@ -1779,7 +1779,7 @@
     820
    ],
    "region": 129,
-   "province_label": 3601,
+   "province_label": 3600,
    "province_color": [
     219,
     239,
@@ -1790,40 +1790,18 @@
   {
    "state": "North Talabecland",
    "hub": "port",
-   "name": "Talabhafen",
-   "source": "invented",
+   "name": "Talagaad",
+   "source": "canon: Talagaad, Talabheim's river port, Talabecland (Warhammer Fantasy lore; Sigmar's Heirs)",
    "anchor": [
-    4307,
-    794
+    4198,
+    818
    ],
    "resolved": [
-    4306,
-    795
+    4198,
+    818
    ],
    "region": 129,
-   "province_label": 3598,
-   "province_color": [
-    159,
-    128,
-    34
-   ],
-   "province_hex": "x9F8022"
-  },
-  {
-   "state": "North Talabecland",
-   "hub": "farm",
-   "name": "Kornau",
-   "source": "invented",
-   "anchor": [
-    4200,
-    820
-   ],
-   "resolved": [
-    4200,
-    820
-   ],
-   "region": 129,
-   "province_label": 3602,
+   "province_label": 3601,
    "province_color": [
     24,
     94,
@@ -1845,7 +1823,7 @@
     823
    ],
    "region": 129,
-   "province_label": 3603,
+   "province_label": 3602,
    "province_color": [
     1,
     72,
@@ -2252,8 +2230,8 @@
   {
    "state": "Land 331 (near Castle von Rauken)",
    "hub": "farm",
-   "name": "Ostfeld",
-   "source": "invented",
+   "name": "Sch\u00f6nfeld",
+   "source": "canon: Sch\u00f6nfeld, seat of the Margraves of the North, Ostland (Warhammer Fantasy lore)",
    "anchor": [
     4206,
     657
@@ -2405,7 +2383,7 @@
   },
   {
    "state": "Middle Mountains",
-   "hub": "city",
+   "hub": "wood",
    "name": "Castle Lenkster",
    "source": "canon: cr_oldworld_campaign/castle_lenkster (TWW3 Old World mod region table)",
    "anchor": [
@@ -2449,7 +2427,7 @@
   },
   {
    "state": "Middle Mountains",
-   "hub": "wood",
+   "hub": "city",
    "name": "Brass Keep",
    "source": "canon: cr_oldworld_campaign/brass_keep (TWW3 Old World mod region table)",
    "anchor": [
@@ -2490,7 +2468,7 @@
     225
    ],
    "province_hex": "xFA2FE1",
-   "stack_on": "city"
+   "stack_on": "wood"
   },
   {
    "state": "Land 334 (near Middenheim)",
@@ -2693,7 +2671,7 @@
   {
    "state": "Land 370 (near the Bleeding Stone)",
    "hub": "city",
-   "name": "Bleeding Stone",
+   "name": "Pass of Stone",
    "source": "canon: cr_oldworld_campaign/bleeding_stone (TWW3 Old World mod region table)",
    "anchor": [
     4073,
@@ -2779,8 +2757,8 @@
    "province_hex": "xAAB517"
   },
   {
-   "state": "West Nordland",
-   "hub": "farm",
+   "state": "Laurelorn Forest",
+   "hub": "city",
    "name": "Tor Lithanel",
    "source": "canon: cr_oldworld_campaign/tor_lithanel (TWW3 Old World mod region table)",
    "anchor": [
@@ -2824,26 +2802,26 @@
    "promoted": "city"
   },
   {
-   "state": "Land 485 (near Glimdwarrow)",
+   "state": "Drakwald Forest",
    "hub": "wood",
-   "name": "Glimmwald",
-   "source": "invented",
+   "name": "Grossfurre",
+   "source": "canon: cr_oldworld_campaign/grossfurre (TWW3 Old World mod region table)",
    "anchor": [
-    4071,
-    821
+    4060,
+    790
    ],
    "resolved": [
-    4071,
-    821
+    4060,
+    790
    ],
    "region": 118,
-   "province_label": 3460,
+   "province_label": 3455,
    "province_color": [
-    101,
-    38,
-    49
+    78,
+    16,
+    212
    ],
-   "province_hex": "x652631"
+   "province_hex": "x4E10D4"
   },
   {
    "state": "Reikland Proper",
@@ -3220,7 +3198,7 @@
    "province_hex": "x2D0F93"
   },
   {
-   "state": "West Sylvania",
+   "state": "West Ostermark",
    "hub": "port",
    "name": "Mordheim",
    "source": "canon: cr_oldworld_campaign/mordheim (TWW3 Old World mod region table)",
@@ -3731,28 +3709,6 @@
    "name": "Hergig",
    "source": "canon: cr_oldworld_campaign/hergig (TWW3 Old World mod region table)",
    "anchor": [
-    4226,
-    780
-   ],
-   "resolved": [
-    4226,
-    780
-   ],
-   "region": 105,
-   "province_label": 3293,
-   "province_color": [
-    101,
-    242,
-    33
-   ],
-   "province_hex": "x65F221"
-  },
-  {
-   "state": "Hochland",
-   "hub": "port",
-   "name": "Talabheim",
-   "source": "canon: cr_oldworld_campaign/talabheim (TWW3 Old World mod region table)",
-   "anchor": [
     4215,
     806
    ],
@@ -3761,13 +3717,57 @@
     806
    ],
    "region": 105,
-   "province_label": 3295,
+   "province_label": 3294,
    "province_color": [
     222,
     208,
     5
    ],
    "province_hex": "xDED005"
+  },
+  {
+   "state": "North Talabecland",
+   "hub": "city",
+   "name": "Talabheim",
+   "source": "canon: cr_oldworld_campaign/talabheim (TWW3 Old World mod region table)",
+   "anchor": [
+    4216,
+    818
+   ],
+   "resolved": [
+    4216,
+    818
+   ],
+   "region": 129,
+   "province_label": 3603,
+   "province_color": [
+    195,
+    223,
+    117
+   ],
+   "province_hex": "xC3DF75"
+  },
+  {
+   "state": "Hochland",
+   "hub": "port",
+   "name": "Talabec Ferry",
+   "source": "canon: Talabec Ferry, Hochland (Sigmar's Heirs pp. 49-52, as cited in the #12139 scoping table)",
+   "anchor": [
+    4234,
+    805
+   ],
+   "resolved": [
+    4234,
+    805
+   ],
+   "region": 105,
+   "province_label": 3295,
+   "province_color": [
+    138,
+    113,
+    241
+   ],
+   "province_hex": "x8A71F1"
   },
   {
    "state": "Hochland",
@@ -3783,7 +3783,7 @@
     789
    ],
    "region": 105,
-   "province_label": 3294,
+   "province_label": 3293,
    "province_color": [
     64,
     152,
@@ -3805,7 +3805,7 @@
     758
    ],
    "region": 105,
-   "province_label": 3289,
+   "province_label": 3288,
    "province_color": [
     139,
     75,
@@ -3970,15 +3970,15 @@
   {
    "state": "Wissenland",
    "hub": "port",
-   "name": "Pfeildorf",
-   "source": "canon: cr_oldworld_campaign/pfeildorf (TWW3 Old World mod region table)",
+   "name": "Wissenburg",
+   "source": "canon: cr_oldworld_campaign/wissenburg (TWW3 Old World mod region table); Wissenburg, provincial capital of Wissenland, ~9,000 (Sigmar's Heirs)",
    "anchor": [
-    4144,
-    988
+    4137,
+    975
    ],
    "resolved": [
-    4144,
-    988
+    4137,
+    975
    ],
    "region": 182,
    "province_label": 4292,
@@ -4102,24 +4102,24 @@
   {
    "state": "Marienburg",
    "hub": "wood",
-   "name": "Kruiersgat",
-   "source": "canon: Kruiersgat, Marienburg (Warhammer Fantasy lore)",
+   "name": "Broekwater",
+   "source": "canon: cr_oldworld_campaign/broekwater (TWW3 Old World mod region table); Broekwater, Wasteland village (Marienburg: Sold Down the River pp. 8-10)",
    "anchor": [
-    3962,
-    771
+    3968,
+    756
    ],
    "resolved": [
-    3962,
-    771
+    3968,
+    756
    ],
    "region": 109,
-   "province_label": 3336,
+   "province_label": 140,
    "province_color": [
-    26,
-    115,
-    7
+    222,
+    82,
+    228
    ],
-   "province_hex": "x1A7307"
+   "province_hex": "xDE52E4"
   },
   {
    "state": "L'Anguille",
@@ -37252,7 +37252,7 @@
    "held_by": {
     "state": "Land 370 (near the Bleeding Stone)",
     "hub": "city",
-    "name": "Bleeding Stone",
+    "name": "Pass of Stone",
     "anchor": [
      4073,
      696
@@ -37735,28 +37735,6 @@
    }
   },
   {
-   "state": "East Sylvania",
-   "hub": "farm",
-   "name": "Kr\u00e4henfeld",
-   "source": "invented",
-   "anchor": [
-    4359,
-    901
-   ],
-   "region": 138,
-   "member_region": 174,
-   "reason": "slot_held",
-   "held_by": {
-    "state": "West Ostermark",
-    "hub": "farm",
-    "name": "Hazelhof",
-    "anchor": [
-     4296,
-     854
-    ]
-   }
-  },
-  {
    "state": "Land 376 (near Krugenheim)",
    "hub": "mine",
    "name": "Tonberg",
@@ -37792,7 +37770,7 @@
    "member_region": 174,
    "reason": "slot_held",
    "held_by": {
-    "state": "West Sylvania",
+    "state": "West Ostermark",
     "hub": "port",
     "name": "Mordheim",
     "anchor": [
@@ -37815,7 +37793,7 @@
    "member_region": 174,
    "reason": "slot_held",
    "held_by": {
-    "state": "West Sylvania",
+    "state": "West Ostermark",
     "hub": "port",
     "name": "Mordheim",
     "anchor": [

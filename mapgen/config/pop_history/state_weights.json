@@ -577,7 +577,7 @@
   },
   "STATE_DRAKWALD_FOREST": {
    "area_px": 5137,
-   "arable_milli": 4954360,
+   "arable_milli": 4954361,
    "cities": 2,
    "canon_cities": []
   },
@@ -979,7 +979,7 @@
   },
   "STATE_HOCHLAND": {
    "area_px": 3415,
-   "arable_milli": 1466182,
+   "arable_milli": 1466181,
    "cities": 1,
    "canon_cities": []
   },
@@ -1980,7 +1980,7 @@
   "STATE_LAURELORN_FOREST": {
    "area_px": 1487,
    "arable_milli": 1272180,
-   "cities": 0,
+   "cities": 1,
    "canon_cities": []
   },
   "STATE_LOST_KHYPNIA": {
@@ -2045,7 +2045,7 @@
   },
   "STATE_MARIENBURG": {
    "area_px": 2728,
-   "arable_milli": 1475050,
+   "arable_milli": 1475049,
    "cities": 1,
    "canon_cities": []
   },

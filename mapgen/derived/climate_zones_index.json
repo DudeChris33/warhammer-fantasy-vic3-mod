@@ -189,7 +189,7 @@
     "climate_assignment.json": "5ec277ab2ceccc8048a79e83dc1aa2dea0b1e03adcf2cbf00cdbd62f09f5b327",
     "ulthuan_climate.json": "4b58e9da964379a205e90615d20ce93d0869755d200448f11d1157fd55186a89",
     "assignment_sha256": "948eaae7e41d18f5060923fca062ba8c8d844e9d9d577f80fd93bdcc3e8515a7",
-    "tww3_grid_sha256": "f9342827c21f736d56cbf30ce35ad54caa187513db78808002c130f5e4fe363e"
+    "tww3_grid_sha256": "64851bafd1f475bc1d97d47d2f10f08c18c9889d23f32027605bcb611ab897e8"
   },
   "tww3": {
     "source": "tww3: sources/originals/tww3_climate.jpg (the Total War: Warhammer III campaign climate map, a ground map, not Koppen), as composed by generate_terrain_masks.compose_biome with the model blanked (the Old World mod settlement classes and climate_overrides.json included). The class-to-zone bands are the #11869 Approach's starting values, a ruling Chris sees applied at Stop 1.",
