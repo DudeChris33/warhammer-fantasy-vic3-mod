@@ -6,6 +6,7 @@ paths:
   - "common/discrimination_traits/**/*"
   - "common/country_definitions/**/*"
   - "common/country_formation/**/*"
+  - "common/country_creation/**/*"
   - "common/modifier_type_definitions/{culture,religion}_*"
   - "common/static_modifiers/{culture,religion}_*"
   - "planning/tag_registry.md"
@@ -221,6 +222,37 @@ holds 31 generic plays but none for unification or leadership, and `common/geogr
 empty, so such a reference would dangle.
 `is_country_type` and `country_has_primary_culture` are both confirmed country-scope triggers in
 `docs/triggers.log`.
+
+**Releasable tags** (#12082). A tag that is defined, owns nothing at the start and can be released from its
+conqueror needs an entry in `common/country_creation/` (the mod's first file is `01_kislev_releasables.txt`;
+the folder is in `replace_paths`, so vanilla's entries never load). Shape, from vanilla's same-culture releases
+(`BAV`, `BAD`, `SAX`):
+
+```
+TAG = {
+	states = { STATE_<KEY> ... }
+	ai_will_do = { always = no }
+}
+```
+
+- **No entry, not releasable** (observed in game 2026-11-29): a defined, landless tag showed "No Releasable Countries"
+  in the Diplomacy panel's Release Subject tab. With an entry, the tab lists the tag, offers release as a subject or as
+  an independent country, names the states the list hands over, and shows the definition's `cultures` in the order
+  written. No `error.log` line named `country_creation`.
+- **List or `use_culture_states`.** A list (`states = { }`) when the tag's cultures are shared by other tags, since
+  `use_culture_states = yes` (with `required_num_states`, as vanilla `RUS`) offers every state with a homeland of the
+  tag's cultures. Kislev's `PRA`, `ERE` and `UNG` use lists because every Kislev homeland is `gospodar` and/or `ungol`;
+  `KIS` uses culture states so a conquered Tzardom can return.
+- **Capital exception to C3.** A releasable tag keeps its `capital` although it owns nothing, because its list gives it
+  land by rule; the capital must lie inside the list (`UNG` keeps `STATE_UNGOL_STEPPES`). Comment it in the definition.
+- **Registry kind `releasable`** (`planning/tag_registry.md`, Conventions): the row notes carry the state list.
+  `validate_country_history.py` errors on a `country_history` entry for such a tag, as for a formable.
+  `validate_map.py` (`_check_country_creation`) lints every entry: a defined non-dynamic tag, land states only, none
+  twice, no tag twice in the folder. It cannot tell whether a key points at the right land after a rename or redraw.
+- **Open, pilot owed** (not observed; do not state as fact): what an actual release gives the new country (laws,
+  government type, ruler, technology, money, interest-group names); the subject pact and which units move; the
+  war-goal path; which `on_country_released_*` hook fires; what overlapping lists do. `ai_will_do = { always = no }`
+  stops the AI releasing it; the `liberate_country` strategy weights are a separate path.
 
 Loc lives in `localization/english/countries_<region>_l_english.yml`, one file per script file, with
 two keys per tag: the bare tag (display name) and `<TAG>_ADJ` (adjective).
