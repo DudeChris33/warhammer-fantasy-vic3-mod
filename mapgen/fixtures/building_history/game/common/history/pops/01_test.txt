@@ -60,4 +60,24 @@ POPS = {
 			create_pop = { culture = test size = 20000 }
 		}
 	}
+	s:STATE_MU = {
+		region_state:FFF = {
+			create_pop = { culture = test size = 100000 }
+		}
+	}
+	s:STATE_NU = {
+		region_state:FFF = {
+			create_pop = { culture = test size = 100000 }
+		}
+	}
+	s:STATE_XI = {
+		region_state:FFF = {
+			create_pop = { culture = test size = 100000 }
+		}
+	}
+	s:STATE_OMICRON = {
+		region_state:FFF = {
+			create_pop = { culture = test size = 100000 }
+		}
+	}
 }

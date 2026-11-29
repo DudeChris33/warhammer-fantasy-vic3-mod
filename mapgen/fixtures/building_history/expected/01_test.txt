@@ -357,6 +357,96 @@ BUILDINGS = {
 			}
 		}
 	}
+	s:STATE_MU = {
+		region_state:FFF = {
+			create_building = {
+				building = "building_wheat_farm"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:FFF"
+						levels = 2
+						region = "STATE_MU"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_farming" }
+			}
+			create_building = {
+				building = "building_iron_mine"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:FFF"
+						levels = 8
+						region = "STATE_MU"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_mining" }
+			}
+		}
+	}
+	s:STATE_NU = {
+		region_state:FFF = {
+			create_building = {
+				building = "building_wheat_farm"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:FFF"
+						levels = 2
+						region = "STATE_NU"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_farming" }
+			}
+		}
+	}
+	s:STATE_OMICRON = {
+		region_state:FFF = {
+			create_building = {
+				building = "building_wheat_farm"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:FFF"
+						levels = 2
+						region = "STATE_OMICRON"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_farming" }
+			}
+			create_building = {
+				building = "building_iron_mine"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:FFF"
+						levels = 4
+						region = "STATE_OMICRON"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_mining" }
+			}
+			create_building = {
+				building = "building_coal_mine"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:FFF"
+						levels = 4
+						region = "STATE_OMICRON"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_mining" }
+			}
+		}
+	}
 	s:STATE_THETA = {
 		region_state:EEE = {
 			create_building = {
@@ -413,6 +503,49 @@ BUILDINGS = {
 						country = "c:EEE"
 						levels = 4
 						region = "STATE_THETA"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_logging_simple" }
+			}
+		}
+	}
+	s:STATE_XI = {
+		region_state:FFF = {
+			create_building = {
+				building = "building_wheat_farm"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:FFF"
+						levels = 2
+						region = "STATE_XI"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_basic_farming" }
+			}
+			create_building = {
+				building = "building_iron_mine"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:FFF"
+						levels = 3
+						region = "STATE_XI"
+					}
+				}
+				reserves = 1
+				activate_production_methods = { "pm_mining" }
+			}
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					building = {
+						type = "building_manor_house"
+						country = "c:FFF"
+						levels = 2
+						region = "STATE_XI"
 					}
 				}
 				reserves = 1

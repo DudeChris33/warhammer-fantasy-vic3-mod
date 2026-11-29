@@ -1,0 +1,5 @@
+building_subsistence_farm = {
+	production_method_groups = { pmg_subsistence pmg_subsistence_serfdom }
+	buildable = no
+	ownership_type = self
+}

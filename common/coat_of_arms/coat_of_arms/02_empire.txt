@@ -54,25 +54,42 @@ REI = {
 	}
 }
 
-# MID — Ulric's device is canon-firm a white wolf; the earlier ce_lion_rampant
-# fallback is now replaced with a literal wolf via Realms of Exether's
-# ce_wolf.dds (already vendored in this mod's gfx/coat_of_arms/colored_emblems/
-# by #3626 Norsca's VAR) — a direct match instead of a generic rampant-beast
-# silhouette. Unused elsewhere in RoE's own script, so all 3 slots specified
-# defensively (matches VAR's own convention). Blue/white stays Middenheim's
-# canon state colour.
+# MID — Middenland, Ulric's province. Canon-firm: blue and white livery (Lexicanum: Middenheim,
+# Uniforms & Heraldry of the Empire pp 22-25), and the province banner carries a white wolf's head
+# and a castle for Middenheim (Lexicanum: Middenland, Heraldry). Soft: the arrangement, a white wolf
+# on blue over a grey castle on white with a red border, follows Lexicanum's Middenheim emblem as
+# read from the image. The castle covers the small cross under ce_wolf's chin. Redrawn 2026-11-29
+# (#3622; Chris: "need more stuff", picked from a candidate sheet).
+# Disclosed reuse: ce_castle is also used by 01_kislev, 03_brettonia, 04_karaz_ankor,
+# 05_southern_realms, 10_dark_lands, 17_ulthuan and 19_lustria; ce_border_thin is the Lizardmen
+# temple-city cue in golden (heraldry.md), red here.
+# Slots: ce_border_thin 2 (vanilla common/coat_of_arms/coat_of_arms/99_countries_IP2.txt:420);
+# ce_wolf 3 (Realms of Exether texture; slot 3 is its outline); ce_castle 3 (vanilla 01_subs.txt:804).
 # emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_wolf.dds), reuse grant 2026-09-07
 MID = {
-	pattern = "pattern_solid.tga"
+	pattern = "pattern_horizontal_split_01.tga"
 	color1 = "blue"
-	color2 = "blue"
+	color2 = "white"
 
+	colored_emblem = {
+		texture = "ce_border_thin.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
 	colored_emblem = {
 		texture = "ce_wolf.dds"
 		color1 = "white"
-		color2 = "pearl"
-		color3 = "white"
-		instance = { position = { 0.5 0.5 } scale = { 0.7 0.7 } }
+		color2 = "white"
+		color3 = "blue_light"
+		instance = { position = { 0.5 0.4 } scale = { 1.45 1.45 } }
+	}
+	colored_emblem = {
+		texture = "ce_castle.dds"
+		color1 = "grey"
+		color2 = "grey"
+		color3 = "black_light"
+		instance = { position = { 0.5 0.72 } scale = { 0.52 0.52 } }
 	}
 }
 
@@ -281,27 +298,30 @@ SYL = {
 	}
 }
 
-# VSY — the von Carstein regime: same Morrslieb-crescent motif as SYL, corrupted —
-# black field (vs. SYL's purple), plus a black/blood-red winged-beast charge
-# (bat-adjacent per the loremaster's guidance) layered in, so it reads as SYL's
-# identity gone wrong, not an unrelated design.
+# VSY — House von Carstein. Soft: a bat on dark red is plausible for the bloodline (Lexicanum's
+# Sylvania infobox reads as a dark winged beast on red), not a canon blazon. A black bat-winged
+# dragon fills a dark-red field, with a small Morrslieb-green crescent at its head to keep SYL's
+# moon cue. Redrawn 2026-11-29 (#3622; Chris: "needs another pass", picked from a candidate sheet).
+# Disclosed reuse: ce_crescent_large is also SYL's and STI's moon (this file) and 10_dark_lands.txt's.
+# Slots: ce_roe_dumonian_dragon 2 (Realms of Exether common/coat_of_arms/coat_of_arms/00_noricum.txt:33);
+# ce_crescent_large 2 (vanilla common/coat_of_arms/coat_of_arms/02_countries.txt:225).
+# emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_roe_dumonian_dragon.dds), reuse grant 2026-09-07
 VSY = {
 	pattern = "pattern_solid.tga"
-	color1 = "black"
-	color2 = "black"
+	color1 = "red_dark"
+	color2 = "red_dark"
 
+	colored_emblem = {
+		texture = "ce_roe_dumonian_dragon.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.52 } scale = { 1.05 1.05 } }
+	}
 	colored_emblem = {
 		texture = "ce_crescent_large.dds"
 		color1 = "morrslieb_green"
 		color2 = "morrslieb_green"
-		instance = { position = { 0.5 0.5 } scale = { 0.8 0.8 } }
-	}
-	colored_emblem = {
-		texture = "ce_ahom_winged_lion.dds"
-		color1 = "red_dark"
-		color2 = "red_dark"
-		color3 = "black"
-		instance = { position = { 0.72 0.3 } scale = { 0.5 0.5 } }
+		instance = { position = { 0.5 0.16 } scale = { 0.22 0.22 } rotation = 90 }
 	}
 }
 
@@ -330,25 +350,26 @@ MAR = {
 # Matching flag_definitions blocks are in common/flag_definitions/02_empire.txt.
 ################################################################################
 
-# BRK — Brass Keep. Canon-firm for the holder, disclosed invention for the keep: no heraldry of
-# the keep itself is recorded, so it bears the mark of the god whose followers hold it — Nurgle's
-# three circles, built from three ce_circle instances in a triangle — in brass (yellow_dark, the
-# keep's own name) on a plague-green field. ce_circle is RED's charge in 06_badlands.txt (three
-# concentric rings there, an eye); here three separate small rings in a triad, a different shape.
-# Confirmed 2 colour slots (vanilla usage, common/coat_of_arms/coat_of_arms/02_countries.txt:298;
-# also RED).
+# BRK — Brass Keep. Disclosed invention: no heraldry of the keep is recorded. The keep is an
+# ancient, derelict fortress of unknown builders (local wiki scrape, Brass Keep), so it bears a
+# broken column, in brass (yellow_dark, the keep's own name) on near-black. Redrawn 2026-11-29
+# (#6373; Chris rejected the earlier Nurgle triad on green and picked this from a candidate
+# sheet). Disclosed reuse: ce_emblem_column_ancient_broken is 17_ulthuan.txt's TEL (pearl on
+# lapis_blue) and 06_badlands.txt's STR (bone, crowned, on black over dark red); BRK's is brass,
+# uncrowned, on a plain black_light field.
+# Slots: ce_emblem_column_ancient_broken 3 (RoE common/coat_of_arms/coat_of_arms/04_west_zalaron.txt:700).
+# emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_emblem_column_ancient_broken.dds), reuse grant 2026-09-07
 BRK = {
 	pattern = "pattern_solid.tga"
-	color1 = "green_dark"
-	color2 = "green_dark"
+	color1 = "black_light"
+	color2 = "black_light"
 
 	colored_emblem = {
-		texture = "ce_circle.dds"
+		texture = "ce_emblem_column_ancient_broken.dds"
 		color1 = "yellow_dark"
 		color2 = "yellow_dark"
-		instance = { position = { 0.5 0.36 } scale = { 0.3 0.3 } }
-		instance = { position = { 0.37 0.6 } scale = { 0.3 0.3 } }
-		instance = { position = { 0.63 0.6 } scale = { 0.3 0.3 } }
+		color3 = "yellow_dark"
+		instance = { position = { 0.5 0.5 } scale = { 0.8 0.8 } }
 	}
 }
 
@@ -387,20 +408,44 @@ ESH = {
 	}
 }
 
-# SCU — Clan Scruten. A key, for the clan that holds the under-city enclaves.
-# Heraldry (#10199): soft: no canon blazon read. Disclosed substitution: ce_key_bremen (also KHI in 04_karaz_ankor, golden on green) for the keys to the cities above
-# Texture and colour-slot count confirmed from existing usage in this mod's COA files. Own charge,
-# shared by no other tag.
+# SCU — Clan Scruten, the Grey Seers' Warlord Clan of Seerlord Kritislik (wiki and Lexicanum "Clan
+# Scruten", Uniforms & Heraldry of the Skaven p. 56). Canon-firm: white and grey ragged robes, and
+# Kritislik's personal rune is common in the clan's iconography; the generic Warlord Clan banner is a
+# ragged cloth with the Horned Rat's rough triangle (wiki "Skaven", "Horned Rat"). Soft: the rune is
+# read from Lexicanum's banner image as a gold diamond with an eye; drawn here as a gold lozenge with
+# a grey pierced centre, on a white triangle, inside a ragged white-toothed edge on grey. Redrawn
+# 2026-11-29 (#3622; Chris rejected the key and a first rune draft, picked this from a sheet).
+# Disclosed reuse: ce_triangle is also 04_karaz_ankor.txt's KAK and SAA (SAA's is the same Horned Rat
+# triangle, black on dirty iron); ce_rhombus also in 04_karaz_ankor.txt and 19_lustria.txt.
+# Slots: pattern_border_triangles has no vanilla usage; its blue channel carries a third colour (read
+# from the texture, 2026-11-29), so color3 is set, the same white as color2. ce_triangle 2 (vanilla
+# common/coat_of_arms/coat_of_arms/02_countries.txt:11627); ce_rhombus 3 (vanilla 02_countries.txt:18669);
+# ce_frame_circle 3 (vanilla 03_random_communist.txt:373).
 SCU = {
-	pattern = "pattern_solid.tga"
-	color1 = "brown"
-	color2 = "brown"
+	pattern = "pattern_border_triangles.dds"
+	color1 = "grey"
+	color2 = "white"
+	color3 = "white"
 
 	colored_emblem = {
-		texture = "ce_key_bremen.dds"
-		color1 = "golden"
-		color2 = "golden"
-		instance = { position = { 0.5 0.5 } scale = { 0.6 0.6 } }
+		texture = "ce_triangle.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.55 } scale = { 0.85 0.85 } }
+	}
+	colored_emblem = {
+		texture = "ce_rhombus.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "yellow"
+		instance = { position = { 0.5 0.58 } scale = { 0.2 0.3 } }
+	}
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		color1 = "grey"
+		color2 = "grey"
+		color3 = "grey"
+		instance = { position = { 0.5 0.58 } scale = { 0.09 0.09 } }
 	}
 }
 
@@ -433,20 +478,21 @@ GRW = {
 	}
 }
 
-# LAU — Laurelorn. Soft: the unicorns of the elven forests, dark green on dark gold; the unicorn's
-# collar-and-chain detail (slot 2) is set to the body's tone so it reads as a free beast. Disclosed
-# reuse: ce_unicorn.dds is 03_brettonia.txt's QUE (white on green); LAU is a green_dark unicorn on
-# a yellow_dark field. Confirmed 3 colour slots (vanilla usage,
-# common/coat_of_arms/coat_of_arms/02_countries.txt:16514, NEW_coa; also QUE).
+# LAU — Laurelorn. Soft: the unicorns of the elven forests, a pearl unicorn on forest green; every
+# slot is pearl, so the collar-and-chain detail takes the body's tone and it reads as a free beast.
+# Redrawn 2026-11-29 (#6373; Chris rejected the earlier green unicorn on dark gold and picked this
+# from a candidate sheet). Disclosed reuse: ce_unicorn.dds is 03_brettonia.txt's QUE (white on
+# green), so LAU's arms sit close to QUE's; kept on Chris's pick. Confirmed 3 colour slots (vanilla
+# usage, common/coat_of_arms/coat_of_arms/02_countries.txt:16514, NEW_coa; also QUE).
 LAU = {
 	pattern = "pattern_solid.tga"
-	color1 = "yellow_dark"
-	color2 = "yellow_dark"
+	color1 = "green_dark"
+	color2 = "green_dark"
 
 	colored_emblem = {
 		texture = "ce_unicorn.dds"
-		color1 = "green_dark"
-		color2 = "green_dark"
+		color1 = "pearl"
+		color2 = "pearl"
 		color3 = "pearl"
 		instance = { position = { 0.5 0.5 } scale = { 0.75 0.75 } }
 	}

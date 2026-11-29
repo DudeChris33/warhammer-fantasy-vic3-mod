@@ -550,20 +550,44 @@ PON = {
 # Matching flag_definitions blocks are in common/flag_definitions/05_southern_realms.txt.
 ################################################################################
 
-# SRY — Clan Skryre. A cogwheel in warpstone green, for the clan of warlock-engineers.
-# Heraldry (#10199): soft: Skryre's engineer-sorcerer identity is canon, the blazon is invented. Disclosed substitution: ce_ship_wheel stands in for a cogwheel (no vanilla cog texture has confirmed slots)
-# Texture and colour-slot count confirmed from existing usage in this mod's COA files. Own charge,
-# shared by no other tag.
+# SRY — Clan Skryre. Soft, after Lexicanum's Clan Skryre banner as read from the image: cream cloth,
+# a black horned head with a green glow in the centre, a clan rune on each side and dark bands along
+# the top and bottom edges. Disclosed substitution: a black rat's head on a warpstone-green disc for
+# the glowing head, and two dark-red cogs for the side runes (Skryre's engineer identity, canon).
+# Redrawn 2026-11-29 (#3627; Chris rejected the ship's wheel, approved this from a candidate sheet).
+# Disclosed reuse: ce_rat_emblem is also 19_lustria.txt's PST and 00_norsca.txt's MDR; SRY's is black
+# on a green disc between cogs.
+# Slots: ce_frame_circle 3 (vanilla common/coat_of_arms/coat_of_arms/03_random_communist.txt:373);
+# ce_rat_emblem 1 (Realms of Exether common/coat_of_arms/coat_of_arms/01_settlers_coast.txt:316; slot 2
+# = slot 1); ce_COG has no usage line in vanilla or Realms of Exether; its red and green channels are
+# empty (read from the texture, 2026-11-29), so all three slots take slot 1's tone.
+# emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_rat_emblem.dds), reuse grant 2026-09-07
+# emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_COG.dds), reuse grant 2026-09-07
 SRY = {
-	pattern = "pattern_solid.tga"
-	color1 = "black"
+	pattern = "pattern_border_of_2.dds"
+	color1 = "bone"
 	color2 = "black"
 
 	colored_emblem = {
-		texture = "ce_ship_wheel.dds"
+		texture = "ce_frame_circle.dds"
 		color1 = "morrslieb_green"
 		color2 = "morrslieb_green"
-		instance = { position = { 0.5 0.5 } scale = { 0.7 0.7 } }
+		color3 = "morrslieb_green"
+		instance = { position = { 0.5 0.5 } scale = { 0.62 0.62 } }
+	}
+	colored_emblem = {
+		texture = "ce_rat_emblem.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.52 } scale = { 0.95 0.95 } }
+	}
+	colored_emblem = {
+		texture = "ce_COG.dds"
+		color1 = "red_dark"
+		color2 = "red_dark"
+		color3 = "red_dark"
+		instance = { position = { 0.16 0.5 } scale = { 0.3 0.3 } }
+		instance = { position = { 0.84 0.5 } scale = { 0.3 0.3 } }
 	}
 }
 

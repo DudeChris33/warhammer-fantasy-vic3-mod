@@ -94,3 +94,29 @@ pm_mill = {
 		}
 	}
 }
+pm_mining = {
+	building_modifiers = {
+		level_scaled = {
+			building_employment_laborers_add = 1000
+		}
+	}
+}
+pm_subsistence_fixture = {
+	building_modifiers = {
+		level_scaled = {
+			building_employment_peasants_add = 1000
+		}
+	}
+}
+pm_subsistence_serfdom = {
+	unlocking_laws = { law_serfdom }
+	building_modifiers = {
+		level_scaled = {
+			building_employment_peasants_add = -100
+			building_employment_serfs_add = 100
+		}
+	}
+}
+pm_subsistence_no_serfdom = {
+	disallowing_laws = { law_serfdom }
+}

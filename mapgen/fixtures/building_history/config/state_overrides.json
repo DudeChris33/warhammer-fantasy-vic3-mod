@@ -17,5 +17,17 @@
    "source": "inferred",
    "why": "fixture override"
   }
+ ],
+ "accepted_idle": [
+  {
+   "key": "STATE_NU",
+   "anchor": [
+    75,
+    75
+   ],
+   "tag": "FFF",
+   "source": "fixture",
+   "why": "fixture: accepted by name, never topped up"
+  }
  ]
 }

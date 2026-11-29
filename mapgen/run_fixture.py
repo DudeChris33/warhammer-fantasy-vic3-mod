@@ -5990,6 +5990,113 @@ def _selfcheck_ie_network() -> None:
     assert np.array_equal(ien.paint_guide(C3["guide"], cl, cls, is_own=C3["is_own"]), g)
 
 
+def _selfcheck_ie_integration() -> None:
+    """The IE network split by Chris's drawn land (#12159), on synthetic rasters only.
+
+    Canvas 200x120, sea from y = 110, drawn land x < 80 except an undrawn pocket at x 10..19,
+    y 95..109 (open to the sea). Five faces: 1 wholly drawn (x < 40); 2 straddling, a 10 px
+    strip outside (x 80..89, y < 50); 3 wholly undrawn (x >= 90 above y 50, x >= 140 below);
+    4 straddling with a 60 x 60 remainder (x 40..139, y >= 50); 5 straddling the pocket, its
+    undrawn remainder enclosed by drawn land and the sea. Seam thresholds 8 px / 50 px: the strip
+    is shared between faces 3 and 4 by nearest px, the remainder of 5 is dropped.
+    """
+    from worldgen import ie_integration as iei
+
+    H, W = 120, 200
+    land = np.zeros((H, W), bool)
+    land[:110] = True
+    drawn = np.zeros((H, W), bool)
+    drawn[:110, :80] = True
+    drawn[95:110, 10:20] = False
+    faces = np.zeros((H, W), np.int32)
+    faces[:110, :40] = 1
+    faces[:50, 40:90] = 2
+    faces[:50, 90:] = 3
+    faces[50:110, 140:] = 3
+    faces[50:110, 40:140] = 4
+    faces[95:110, 10:30] = 5
+    faces[~land] = 0
+
+    def run():
+        return iei.split_guide(faces, land, drawn, 8, 50, wrap_x=False, sliver_px=0)
+
+    before, after, seam = run()
+    at = lambda m, x, y: int(m[y, x])  # noqa: E731
+    strip, f3, f4, pocket = at(before, 85, 20), at(before, 150, 20), at(before, 100, 80), at(before, 15, 100)
+    assert len({strip, f3, f4, pocket}) == 4 and 0 not in {strip, f3, f4, pocket}
+    assert not before[drawn].any(), "drawn land carries no piece"
+    assert at(after, 85, 20) == f3 and at(after, 87, 48) == f4, "the 10 px strip goes to its nearest neighbours"
+    assert not (after == strip).any() and at(after, 15, 100) == 0, "a remainder with no undrawn neighbour is dropped"
+    assert np.array_equal(after[before != strip], before[before != strip] * (before[before != strip] != pocket)), \
+        "only seam pieces change"
+    assert [(s["face"], s["action"], [t["face"] for t in s["into"]]) for s in seam] == \
+        [(2, "split", [3, 4]), (5, "drop", [])], seam
+    gone, stay, added = iei.seam_lines(before, after, land & ~drawn, wrap_x=False)
+    assert gone[:40, 90].all() and not gone[:, 100:].any(), "the strip's line is gone, nothing else"
+    assert stay[50, 95:140].all() and not stay[:40, 90].any(), "the kept border stays"
+    assert added[:50, 80:90].any() and not added[:, 90:].any(), "the f3/f4 border is carried across the strip"
+    b2, a2, s2 = run()
+    assert np.array_equal(b2, before) and np.array_equal(a2, after) and s2 == seam, "deterministic"
+
+    # --- sliver: face 1's 3 px strip along the drawn edge (x 20..22, y < 30) goes to face 2;
+    # its body (y >= 30) and face 2 off the seam stay
+    sl_land = np.ones((60, 80), bool)
+    sl_drawn = np.zeros((60, 80), bool)
+    sl_drawn[:, :20] = True
+    sl_faces = np.zeros((60, 80), np.int32)
+    sl_faces[:30, 20:23] = 1
+    sl_faces[30:, 20:] = 1
+    sl_faces[:30, 23:] = 2
+    sl_faces[40:46, 20:26] = 0         # an unguided pocket on the seam inside face 1
+    sb, sa, ss = iei.split_guide(sl_faces, sl_land, sl_drawn, 8, 50, wrap_x=False, sliver_px=4)
+    X, Y = int(sb[50, 50]), int(sb[10, 50])
+    assert (sa[:20, 20:23] == Y).all() and (sa[35:55, 25:75] == X).all() and (sa[:30, 23:] == Y).all(), \
+        "the sliver goes to its neighbour, nothing else moves"
+    assert (sa[40:46, 20:26] == X).all(), "the unguided pocket on the seam is shared out like a face"
+    assert [(s["face"], s["action"], [t["face"] for t in s["into"]]) for s in ss] == \
+        [(0, "split", [1]), (1, "sliver", [2])], ss
+
+    # --- a thin band that touches drawn land only at its end is a face, not a seam strip
+    bd_drawn = np.zeros((50, 80), bool)
+    bd_drawn[:, :10] = True
+    bd_faces = np.ones((50, 80), np.int32)
+    bd_faces[20:30, 10:] = 2
+    bd_faces[30:, 10:] = 3
+    bb, ba, bs = iei.split_guide(bd_faces, np.ones((50, 80), bool), bd_drawn, 8, 50, wrap_x=False, sliver_px=0)
+    assert np.array_equal(bb, ba) and not bs, bs
+
+    # --- agreement: parallel lines 5 px apart agree fully, above the shifted baseline
+    a = np.zeros((H, W), bool)
+    b = np.zeros((H, W), bool)
+    a[20:100, 50] = True
+    b[:, 55] = True
+    ag = iei.agreement(a, b, np.ones((H, W), bool), tol_px=10, shift_px=30)
+    assert ag["within"] == 1.0 and ag["baseline_within"] < 1.0 and ag["median"] == 5.0, ag
+    assert iei.agreement(a, np.zeros((H, W), bool), np.ones((H, W), bool))["count"] == 0
+
+    # --- drawn_zone: the majority rule per region
+    reg = np.zeros((H, W), np.int32)
+    reg[:110, :60], reg[:110, 60:130], reg[:110, 130:] = 1, 2, 3
+    dm = np.zeros((H, W), bool)
+    dm[:110, :60] = True
+    dm[:110, 60:102] = True            # 42 of 70 columns: 60%
+    dm[:110, 130:158] = True           # 28 of 70: 40%
+    dz = iei.drawn_zone(reg, dm, land)
+    assert dz[:110, :130].all() and not dz[:, 130:].any() and not dz[110:].any(), "majority rule"
+
+    # --- roundtrip: identical passes; a drawn region gaining 100 px or a shared label fails
+    rt = iei.roundtrip(reg, reg.copy(), dz, 60)
+    assert rt["ok"] and rt["drawn_regions"] == 2 and len(rt["worst"]) == 2, rt
+    r1 = reg.copy()
+    r1[:10, 130:140] = 2
+    rt = iei.roundtrip(reg, r1, dz, 60)
+    assert not rt["ok"] and rt["over_tolerance"][0]["region"] == 2 and rt["over_tolerance"][0]["gained"] == 100, rt
+    r1 = reg.copy()
+    r1[r1 == 2] = 1
+    rt = iei.roundtrip(reg, r1, dz, 60)
+    assert not rt["ok"] and rt["shared_labels"] == [[1, 2, 1]], rt
+
+
 def _selfcheck_arable() -> None:
     """Arable-potential field (board #4921), in isolation — the pure core
     ``worldgen.arable`` and ``schema.load_arable_lore``, on a small synthetic
@@ -9190,10 +9297,13 @@ def _selfcheck_pop_history() -> None:
 def _selfcheck_building_history() -> None:
     """Starting buildings: golden output, determinism, the tech gate (a railway for a tag without
     ``railways`` is a hard error, a tech-locked method is never chosen, an unresolvable tech set gets
-    tech-free buildings only), the other hard errors and the independent verifier catching hand-broken
-    output, on ``mapgen/fixtures/building_history/``."""
+    tech-free buildings only), the other hard errors, the vanilla parity caps (#12166) and the independent verifier
+    catching hand-broken output, on ``mapgen/fixtures/building_history/``; and the vanilla measurement's counting rule
+    on a synthetic text (``measure_vanilla_buildings.selftest``, no install needed)."""
     import generate_building_history
+    import measure_vanilla_buildings
 
+    measure_vanilla_buildings.selftest()
     generate_building_history.run_fixture_check(TOOLS_DIR / "fixtures" / "building_history")
 
 
@@ -9263,7 +9373,12 @@ def run_check() -> int:
     _selfcheck_building_history()
     print("building_history: tech-gated building emission (railway without the tech refused, locked method "
           "never chosen, unresolved tech set -> tech-free only, resource/anchor/id/job-cap errors, "
-          "independent verifier on hand-broken output and changed country history, port coverage of cut-off pieces) self-check passed.")
+          "independent verifier on hand-broken output and changed country history, port coverage of cut-off pieces, "
+          "idle top-up to target / accepted / short of resources and its config errors, vanilla parity caps (#12166: "
+          "holding cap clamps incl. a top-up merge, world cap structural-first / floor / whole-first / proportional "
+          "with the leftover pool, a type missing from the table capped at 0, the canon exception path, overrides over "
+          "the world total refused, the verifier on over-cap and duplicate blocks; the measurement's counting rule)) "
+          "self-check passed.")
     _selfcheck_military_history()
     print("military_history: starting armies and fleets (exact world totals by pops x weight, tech-gated unit "
           "types, small regions merged into the main one, fleets only at an owned port hub, hard errors, text "
@@ -9431,6 +9546,13 @@ def run_check() -> int:
           "and near islet joined, far islet listed, squeezed face merged below the floor (the only "
           "adjacency and coast change), border snapped to a river, two-colour guide on land only, "
           "deterministic self-check passed.")
+    _selfcheck_ie_integration()
+    print("ie integration: drawn land by the majority rule, seam strip shared out to its nearest undrawn "
+          "neighbours, its line gone and theirs carried across it, enclosed scrap dropped, sliver along drawn "
+          "land moved, unguided pocket shared out, a band touching drawn land at its end kept, faces off the "
+          "seam unchanged, "
+          "parallel lines agree above the shifted baseline, round trip passes identical and fails a "
+          "100 px gain and a shared label, deterministic self-check passed.")
     _selfcheck_arable()
     print("arable: field core (water/lake/impassable=0, climate peak/arid-trough/pole-taper, "
           "terrain suppression, river+coast boost, lore lift/suppress + smooth falloff + "

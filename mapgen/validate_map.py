@@ -563,6 +563,9 @@ def validate(
     # Capitals (#11541): None under --fixture.
     if country_definitions_dir is not None:
         errors += _check_capitals(country_definitions_dir, state_regions_dir)
+        # Country creation (#12082): the releasable-country entries, same condition.
+        errors += _check_country_creation(country_definitions_dir.parents[1] / "common" / "country_creation",
+                                          country_definitions_dir, state_regions_dir)
     return errors
 
 
@@ -637,6 +640,47 @@ def _check_capitals(country_definitions_dir: Path, state_regions_dir: Path) -> l
     keys = {s.key for states in load_states_by_file(state_regions_dir).values() for s in states}
     return [f"country_definitions: {tag} capital {cap} is not a land state in map_data/state_regions"
             for tag, cap in sorted(load_capitals(country_definitions_dir).items()) if cap not in keys]
+
+
+def _check_country_creation(creation_dir: Path, country_definitions_dir: Path,
+                            state_regions_dir: Path) -> list[str]:
+    """``common/country_creation/*.txt`` (the releasable-country entries, #12082): an entry
+    key must be a defined non-dynamic tag, each ``states = { }`` key a land state in
+    ``map_data/state_regions`` (seas excluded), no state twice in one entry, no tag
+    defined twice across the folder. ``use_culture_states = yes`` without a ``states``
+    list is legal; an absent or empty folder is legal. Syntax and trigger content of
+    ``possible`` / ``ai_will_do`` is the game log's, not checked here."""
+    from worldgen.building_history import _get, parse
+    from worldgen.state_history import load_country_tags, load_states_by_file
+
+    creation_dir = Path(creation_dir)
+    if not creation_dir.is_dir():
+        return []
+    tags = load_country_tags(country_definitions_dir)
+    keys = {s.key for states in load_states_by_file(state_regions_dir).values() for s in states}
+    errors: list[str] = []
+    seen: dict[str, str] = {}
+    for path in sorted(creation_dir.glob("*.txt")):
+        for tag, _, body in parse(path.read_text(encoding="utf-8-sig")):
+            if not isinstance(body, list) or tag is None:
+                continue
+            where = f"country_creation {path.name}: {tag}"
+            if tag not in tags:
+                errors.append(f"{where} is not a defined non-dynamic tag in common/country_definitions")
+            if tag in seen:
+                errors.append(f"{where} is defined twice in common/country_creation ({seen[tag]} and {path.name})")
+            else:
+                seen[tag] = path.name
+            states = _get(body, "states")
+            names = [v for k, _, v in states if k is None and isinstance(v, str)] if isinstance(states, list) else []
+            dupes = set()
+            for name in names:
+                if name not in keys:
+                    errors.append(f"{where} states key {name} is not a land state in map_data/state_regions")
+                elif names.count(name) > 1 and name not in dupes:
+                    dupes.add(name)
+                    errors.append(f"{where} lists state {name} twice")
+    return errors
 
 
 def _check_country_history(history_path: Path, ownership_path: Path, country_definitions_dir: Path,

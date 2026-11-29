@@ -620,6 +620,8 @@ has_paternalist_ideology = {
 		has_ideology = ideology:ideology_paternalistic
 		has_ideology = ideology:ideology_magnatial
 		has_ideology = ideology:ideology_scholar_paternalistic
+		has_ideology = ideology:ideology_elector_paternalistic  # [#12103]
+		has_ideology = ideology:ideology_chivalric_paternalistic  # [#12103]
 	}
 }
 
@@ -632,6 +634,7 @@ has_patriarchal_ideology = {
 	OR = {
 		has_ideology = ideology:ideology_patriarchal
 		always = no  # [#10327] was: has_ideology = ideology:ideology_russian_patriarchal
+		has_ideology = ideology:ideology_pantheon_patriarch  # [#12104]
 	}
 }
 

@@ -77,11 +77,41 @@
 		}
 
 		# [#12085] Kislev's own name (localization/english/wh_interest_groups_l_english.yml). Country scope, after the trait block and the law-keyed republic swap (#12101).
-		# #12104 adds its ideology lines inside this branch, after the name.
+		# [#12103] Heritage chain: Kislev (name, then Magnatial, #12104), then the Imperial and Bretonnian landowner ideologies
+		# (common/ideologies/04_wh_ig_ideologies_flavored.txt). At game start, global history turns these
+		# into republican_paternalistic under a republic or theocracy law (common/history/global/00_wh_global.txt).
 		if = {
 			limit = { wh_pb_leader_kislevite = yes }
 			ig:ig_landowners ?= {
 				set_interest_group_name = ig_kislev_boyars
+				if = {
+					# [#12104] The boyars take Magnatial; a released republic keeps republican_paternalistic.
+					limit = { has_ideology = ideology:ideology_paternalistic }
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_magnatial
+				}
+			}
+		}
+		else_if = {
+			limit = { wh_pb_leader_imperial = yes }
+			ig:ig_landowners ?= {
+				if = {
+					# [#12103] A released republic already swapped paternalistic in the block above, so it keeps republican_paternalistic.
+					limit = { has_ideology = ideology:ideology_paternalistic }
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_elector_paternalistic
+				}
+			}
+		}
+		else_if = {
+			limit = { wh_pb_leader_bretonnian = yes }
+			ig:ig_landowners ?= {
+				if = {
+					# [#12103] As above: a released republic keeps republican_paternalistic.
+					limit = { has_ideology = ideology:ideology_paternalistic }
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_chivalric_paternalistic
+				}
 			}
 		}
 	}

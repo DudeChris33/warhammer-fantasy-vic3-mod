@@ -1,6 +1,16 @@
 {
- "_comment": "Hand-authored per-tag development profile at 2502 IC. See README.md. Techs are never read from here: the tech gate uses only the files in common/history/countries/.",
+ "_comment": "Hand-authored per-tag development profile at 2502 IC. See README.md. Techs are never read from here: the tech gate uses only the files in common/history/countries/. idle_target / topup_default / an archetype's topup: the idle top-up (#11821, README.md): a holding whose estimated idle workers exceed idle_target of its workforce gets levels of its topup buildings, in order, from its own unused capped resources. Every level placed from here is held to the vanilla parity caps in vanilla_buildings.json (#12166, README.md).",
  "job_share_cap": 0.4,
+ "idle_target": 0.5,
+ "topup_default": [
+  "building_fishing_wharf",
+  "building_logging_camp",
+  "building_coal_mine",
+  "building_iron_mine",
+  "building_lead_mine",
+  "building_sulfur_mine",
+  "building_gold_mine"
+ ],
  "archetypes": {
   "imperial_rich": {
    "admin": 1,
@@ -221,6 +231,21 @@
    "industry": {
     "building_food_industry": 1,
     "building_furniture_manufactory": 1
+   },
+   "topup": [
+    "building_fishing_wharf",
+    "building_coal_mine",
+    "building_iron_mine",
+    "building_lead_mine",
+    "building_sulfur_mine",
+    "building_gold_mine",
+    "building_logging_camp"
+   ],
+   "justify": {
+    "topup": {
+     "source": "canon: Warhammer Armies: Dwarfs",
+     "why": "Dwarf holds are mining realms: their idle hands go down the mines before they go into the forests. Fish still comes first where a sea-hold has it, as food before ore (#11821)."
+    }
    }
   },
   "dwarf_hold_besieged": {
@@ -237,7 +262,22 @@
    "workforce_share": 0.2,
    "source": "canon: Warhammer Armies: Dwarfs",
    "why": "Contested or beleaguered holds keep a garrison and little else. Construction stays 0 although the tags may have urbanization: a besieged garrison builds nothing (#6637).",
-   "industry": {}
+   "industry": {},
+   "topup": [
+    "building_fishing_wharf",
+    "building_coal_mine",
+    "building_iron_mine",
+    "building_lead_mine",
+    "building_sulfur_mine",
+    "building_gold_mine",
+    "building_logging_camp"
+   ],
+   "justify": {
+    "topup": {
+     "source": "canon: Warhammer Armies: Dwarfs",
+     "why": "Dwarf holds are mining realms: their idle hands go down the mines before they go into the forests. Fish still comes first where a sea-hold has it, as food before ore (#11821)."
+    }
+   }
   },
   "dwarf_hold_ruined": {
    "admin": 0,
@@ -253,7 +293,22 @@
    "workforce_share": 0.1,
    "source": "canon: Warhammer Armies: Dwarfs",
    "why": "Ruined holds: no garrison or works, a trickle of farming by squatters, the rest subsistence. Construction stays 0 although the tags may have urbanization: exiles with no workshops to organise building (#6637).",
-   "industry": {}
+   "industry": {},
+   "topup": [
+    "building_fishing_wharf",
+    "building_coal_mine",
+    "building_iron_mine",
+    "building_lead_mine",
+    "building_sulfur_mine",
+    "building_gold_mine",
+    "building_logging_camp"
+   ],
+   "justify": {
+    "topup": {
+     "source": "canon: Warhammer Armies: Dwarfs",
+     "why": "Dwarf holds are mining realms: their idle hands go down the mines before they go into the forests. Fish still comes first where a sea-hold has it, as food before ore (#11821)."
+    }
+   }
   },
   "norse_dwarf_hold": {
    "admin": 0,
@@ -269,7 +324,22 @@
    "workforce_share": 0.3,
    "source": "canon: Warhammer Armies: Dwarfs (Norse Dwarfs)",
    "why": "Norse holds: warriors and little else. One construction sector: its tags have urbanization (#6637).",
-   "industry": {}
+   "industry": {},
+   "topup": [
+    "building_fishing_wharf",
+    "building_coal_mine",
+    "building_iron_mine",
+    "building_lead_mine",
+    "building_sulfur_mine",
+    "building_gold_mine",
+    "building_logging_camp"
+   ],
+   "justify": {
+    "topup": {
+     "source": "canon: Warhammer Armies: Dwarfs",
+     "why": "Dwarf holds are mining realms: their idle hands go down the mines before they go into the forests. Fish still comes first where a sea-hold has it, as food before ore (#11821)."
+    }
+   }
   },
   "kislev_oblast": {
    "admin": 1,
@@ -416,6 +486,21 @@
    "industry": {
     "building_food_industry": 1,
     "building_furniture_manufactory": 1
+   },
+   "topup": [
+    "building_fishing_wharf",
+    "building_coal_mine",
+    "building_iron_mine",
+    "building_lead_mine",
+    "building_sulfur_mine",
+    "building_gold_mine",
+    "building_logging_camp"
+   ],
+   "justify": {
+    "topup": {
+     "source": "canon: Warhammer Armies: Dwarfs (Chaos Dwarfs); Tamurkhan: The Throne of Chaos",
+     "why": "The Chaos Dwarfs' slave-worked mines and pits feed the Hellforges: ore before timber. Fish still comes first where a holding has it, as food before ore (#11821)."
+    }
    }
   },
   "ogre_tribe": {

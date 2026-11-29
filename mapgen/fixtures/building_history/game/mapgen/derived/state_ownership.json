@@ -113,6 +113,38 @@
     }
    ],
    "scope": "drawn"
+  },
+  "STATE_MU": {
+   "naming_anchor": [
+    70,
+    70
+   ],
+   "owner": "FFF",
+   "scope": "drawn"
+  },
+  "STATE_NU": {
+   "naming_anchor": [
+    75,
+    75
+   ],
+   "owner": "FFF",
+   "scope": "drawn"
+  },
+  "STATE_XI": {
+   "naming_anchor": [
+    80,
+    80
+   ],
+   "owner": "FFF",
+   "scope": "drawn"
+  },
+  "STATE_OMICRON": {
+   "naming_anchor": [
+    85,
+    85
+   ],
+   "owner": "FFF",
+   "scope": "drawn"
   }
  }
 }

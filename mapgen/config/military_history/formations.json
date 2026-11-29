@@ -8,7 +8,7 @@
   "target_battalions": 3272,
   "target_ships": 658,
   "source": "vanilla 1.15 common/history/military_formations/0*.txt, measured 2026-11-25 (#12074): 3,272 battalions over 207 armies, 658 ships over 53 fleets",
-  "why": "Starting military unit and fleet counts target vanilla's world totals (.claude/rules/testing.md, 'Global starting totals'). Population parity is density since 2026-11-22; these two are still world totals, so the mod puts about 3.7x vanilla's share of people under arms. Density parity would be about 885 battalions: change these two numbers to switch."
+  "why": "Starting military unit and fleet counts target vanilla's world totals (.claude/rules/testing.md, 'Global starting totals'). Population parity is density since 2026-11-22; these two are still world totals, so the mod puts about 3.7x vanilla's share of people under arms. Density parity would be about 885 battalions: change these two numbers to switch. Chris kept vanilla's total after the first in-game look (2026-11-29): a halving to 1,636 was tried and taken back the same day, since unified Kislev's 235 battalions and first-rank standing should even out once Ind and Cathay have owners."
  },
  "limits": {
   "min_battalions": 1,
@@ -57,7 +57,7 @@
  },
  "names": {
   "REI": {
-   "armies": {"region_the_empire": ["wh_formation_rei_state_troops"]},
+   "armies": {"region_western_empire": ["wh_formation_rei_state_troops"]},
    "fleets": ["wh_formation_rei_first_fleet"],
    "detachments": [
     {"name": "wh_formation_rei_reiksguard", "state": "STATE_REIKLAND_PROPER", "group": "cavalry", "battalions": 1, "source": "canon: the Reiksguard, Grand Order at Altdorf, HQ Castle Reikguard (research C2; Warhammer Armies: The Empire 7th/8th ed.)", "why": "The Emperor's own order at Altdorf; Reikland Proper's one slot of room."},
@@ -68,7 +68,7 @@
    "why": "The Emperor's state army, his two orders and the only Imperial fleet of 2502, with its admiral (#12136; Chris, 2026-11-28: \"sure\"): created with the fleet because characters history cannot attach him to a formation."
   },
   "MID": {
-   "armies": {"region_the_empire": ["wh_formation_mid_state_troops"], "region_kislev": ["wh_formation_mid_schadensumpf"]},
+   "armies": {"region_western_empire": ["wh_formation_mid_state_troops"], "region_northern_kislev": ["wh_formation_mid_schadensumpf"]},
    "detachments": [
     {"name": "wh_formation_mid_white_wolf", "state": "STATE_MIDDENHEIM", "group": "cavalry", "battalions": 1, "source": "canon: Knights of the White Wolf, High Temple of Ulric, Middenheim (research C2)", "why": "Ulric's templars at their temple."},
     {"name": "wh_formation_mid_knights_panther", "state": "STATE_MIDDENHEIM", "group": "cavalry", "battalions": 1, "source": "canon: Knights Panther, Middenheim chapter, tied to House Todbringer (research C2; WFRP1 Middenheim: City of Chaos)", "why": "The Graf's order at Middenheim."}
@@ -76,10 +76,10 @@
    "source": "canon: Middenland state troops (research C1, Uniforms & Heraldry p.26); Schadensumpf Watch INVENTED: Middenland's Schadensumpf slice cannot fold into its main region (no room), so it is a second formation, and canon names no garrison there",
    "why": "Middenland's state army, its northern watch and Middenheim's two orders."
   },
-  "NLD": {"armies": {"region_kislev": ["wh_formation_nld_state_troops"]}, "source": "canon: Nordland state troops (research C1, Uniforms & Heraldry p.28)", "why": "Nordland's state army."},
-  "HOC": {"armies": {"region_the_empire": ["wh_formation_hoc_state_troops"]}, "source": "canon: Hochland state troops (research C1, Uniforms & Heraldry p.18)", "why": "Hochland's state army."},
+  "NLD": {"armies": {"region_northern_kislev": ["wh_formation_nld_state_troops"]}, "source": "canon: Nordland state troops (research C1, Uniforms & Heraldry p.28)", "why": "Nordland's state army."},
+  "HOC": {"armies": {"region_western_empire": ["wh_formation_hoc_state_troops"]}, "source": "canon: Hochland state troops (research C1, Uniforms & Heraldry p.18)", "why": "Hochland's state army."},
   "OST": {
-   "armies": {"region_the_empire": ["wh_formation_ost_state_troops"], "region_kislev": ["wh_formation_ost_border_watch"]},
+   "armies": {"region_western_empire": ["wh_formation_ost_state_troops"], "region_northern_kislev": ["wh_formation_ost_border_watch"]},
    "detachments": [
     {"name": "wh_formation_ost_knights_bull", "state": "STATE_SOUTH_OSTLAND", "group": "cavalry", "battalions": 1, "source": "canon: Knights of the Bull, Ostland, Grandmaster Leopold von Raukov (research C2); seat state INVENTED within canon: canon says Ostland only, so the capital's state (Wolfenburg)", "why": "Ostland's order at the Elector's seat."}
    ],
@@ -87,7 +87,7 @@
    "why": "Ostland's state army, its northern watch and the Knights of the Bull."
   },
   "OSM": {
-   "armies": {"region_kislev": ["wh_formation_osm_state_troops"]},
+   "armies": {"region_southern_kislev": ["wh_formation_osm_state_troops"]},
    "detachments": [
     {"name": "wh_formation_osm_everlasting_light", "state": "STATE_WEST_OSTERMARK", "group": "cavalry", "battalions": 1, "source": "canon: Knights of the Everlasting Light, Essen, Ostermark (research C2)", "why": "The order at Essen."}
    ],
@@ -95,7 +95,7 @@
    "why": "Ostermark's state army and the Knights of the Everlasting Light."
   },
   "TAL": {
-   "armies": {"region_kislev": ["wh_formation_tal_state_troops"]},
+   "armies": {"region_southern_kislev": ["wh_formation_tal_state_troops"]},
    "detachments": [
     {"name": "wh_formation_tal_blazing_sun", "state": "STATE_NORTH_TALABECLAND", "group": "cavalry", "battalions": 1, "source": "canon: Knights of the Blazing Sun, shrine in Talabheim (research C2; WFRP2 Career Compendium pp.124-125)", "why": "Myrmidia's order at Talabheim's state."},
     {"name": "wh_formation_tal_sigmars_blood", "state": "STATE_NORTH_TALABECLAND", "group": "cavalry", "battalions": 1, "source": "canon: Order of Sigmar's Blood, Heldenhame Keep, Talabecland (research C2); seat state INVENTED: Heldenhame is on no hub of our map, so the order sits in the Elector's capital state", "why": "The Sigmarite order of Talabecland."}
@@ -103,18 +103,18 @@
    "source": "canon: Talabecland state troops (research C1, Uniforms & Heraldry p.46)",
    "why": "Talabecland's state army and its two orders."
   },
-  "STI": {"armies": {"region_the_empire": ["wh_formation_sti_state_troops"]}, "source": "canon: Stirland state troops (research C1, Uniforms & Heraldry pp.42-43)", "why": "Stirland's state army."},
+  "STI": {"armies": {"region_southern_empire": ["wh_formation_sti_state_troops"]}, "source": "canon: Stirland state troops (research C1, Uniforms & Heraldry pp.42-43)", "why": "Stirland's state army."},
   "AVE": {
-   "armies": {"region_the_empire": ["wh_formation_ave_state_troops"]},
+   "armies": {"region_southern_empire": ["wh_formation_ave_state_troops"]},
    "detachments": [
     {"name": "wh_formation_ave_black_bear", "state": "STATE_AVERHEIM", "group": "cavalry", "battalions": 1, "source": "canon: Order of the Black Bear, chapter house Averheim; its fortress on Averland's border is unplaced (research C2)", "why": "Averland's order at its chapter house."}
    ],
    "source": "canon: Averland state troops (research C1, Uniforms & Heraldry pp.14-15)",
    "why": "Averland's state army and the Order of the Black Bear."
   },
-  "WIS": {"armies": {"region_the_empire": ["wh_formation_wis_state_troops"]}, "source": "canon: Wissenland state troops (research C1, Uniforms & Heraldry p.52)", "why": "Wissenland's state army."},
-  "MOO": {"armies": {"region_the_empire": ["wh_formation_moo_militia"]}, "source": "canon: 'Moot: militias' (research C1, Uniforms & Heraldry p.56)", "why": "The halflings' militia."},
-  "MAR": {"armies": {"region_the_empire": ["wh_formation_mar_house_militias", "wh_formation_mar_black_caps", "wh_formation_mar_free_companies"]}, "fleets": ["wh_formation_mar_house_fleets", "wh_formation_mar_kuypers_flotilla"], "source": "canon, via the wiki and written for 2512 (WFRP1 Marienburg: Sold Down the River pp.28, 35-42; research A9, C4, D3): the Ten's private militias, permanent since 2378; the Watch and the ward crossbowmen; the Directorate's hired Tilean mercenaries; the house fleets that took over the Imperial Second Fleet in 2378; van de Kuypers' twelve war carracks. INVENTED: the 30-ship scale of the Van de Kuypers Flotilla", "why": "#12141: the five formations MAR fields on this branch (three armies, all in region_the_empire since the Cathay regen moved STATE_THE_WASTELAND there, named in the order the generator chunks them; two fleets), named for who really holds arms in Marienburg: the houses, the Watch, mercenaries and the house fleets. Ten one-battalion house detachments were rejected as ten tiny armies for flavour. The 87-battalion size is #12074's, not edited here."}
+  "WIS": {"armies": {"region_southern_empire": ["wh_formation_wis_state_troops"]}, "source": "canon: Wissenland state troops (research C1, Uniforms & Heraldry p.52)", "why": "Wissenland's state army."},
+  "MOO": {"armies": {"region_southern_empire": ["wh_formation_moo_militia"]}, "source": "canon: 'Moot: militias' (research C1, Uniforms & Heraldry p.56)", "why": "The halflings' militia."},
+  "MAR": {"armies": {"region_western_empire": ["wh_formation_mar_house_militias", "wh_formation_mar_black_caps", "wh_formation_mar_free_companies"]}, "fleets": ["wh_formation_mar_house_fleets", "wh_formation_mar_kuypers_flotilla"], "source": "canon, via the wiki and written for 2512 (WFRP1 Marienburg: Sold Down the River pp.28, 35-42; research A9, C4, D3): the Ten's private militias, permanent since 2378; the Watch and the ward crossbowmen; the Directorate's hired Tilean mercenaries; the house fleets that took over the Imperial Second Fleet in 2378; van de Kuypers' twelve war carracks. INVENTED: the 30-ship scale of the Van de Kuypers Flotilla", "why": "#12141: the five formations MAR fields on this branch (three armies, all in region_western_empire since main split the Empire's region (b6f20a05; region_the_empire before it, since the Cathay regen moved STATE_THE_WASTELAND there), named in the order the generator chunks them; two fleets), named for who really holds arms in Marienburg: the houses, the Watch, mercenaries and the house fleets. Ten one-battalion house detachments were rejected as ten tiny armies for flavour. The 87-battalion size is #12074's, not edited here."}
  },
  "navies": {
   "LOT": {"weight": 120, "source": "wiki 'Lothern': it is invariably the ships of Lothern that bear the armies of Ulthuan; its ships trade with every part of the globe", "why": "Eataine holds the Phoenix King's war fleet, the largest navy of the world."},

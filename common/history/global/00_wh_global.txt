@@ -58,6 +58,44 @@ GLOBAL = {
 		}
 	}
 
+	# [#12103] The heritage landowner ideologies (common/interest_groups/00_landowners.txt on_enable) give way to
+	# republican_paternalistic under the same republic and theocracy laws. on_enable runs before laws are set at
+	# game start, so only this block can see the republic. MAR is the 2502 case.
+	every_country = {
+		limit = {
+			OR = {
+				has_law = law_type:law_colonial_administration
+				has_law_or_variant = law_type:law_presidential_republic
+				has_law_or_variant = law_type:law_parliamentary_republic
+				has_law_or_variant = law_type:law_corporate_state
+				has_law_or_variant = law_type:law_council_republic
+				has_law_or_variant = law_type:law_theocracy
+			}
+			ig:ig_landowners ?= {
+				OR = {
+					has_ideology = ideology:ideology_elector_paternalistic
+					has_ideology = ideology:ideology_chivalric_paternalistic
+					has_ideology = ideology:ideology_magnatial  # [#12104]
+				}
+			}
+		}
+		ig:ig_landowners ?= {
+			if = {
+				limit = { has_ideology = ideology:ideology_elector_paternalistic }
+				remove_ideology = ideology_elector_paternalistic
+			}
+			if = {
+				limit = { has_ideology = ideology:ideology_chivalric_paternalistic }
+				remove_ideology = ideology_chivalric_paternalistic
+			}
+			if = { # [#12104]
+				limit = { has_ideology = ideology:ideology_magnatial }
+				remove_ideology = ideology_magnatial
+			}
+			add_ideology = ideology_republican_paternalistic
+		}
+	}
+
 	every_country = { # Republican ideology for Intelligentsia
 		limit = {
 			OR = {

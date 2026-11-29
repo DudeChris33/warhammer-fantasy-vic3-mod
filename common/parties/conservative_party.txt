@@ -89,6 +89,11 @@ conservative_party = {
 					has_hierarchic_ideology = yes
 					has_patriarchal_ideology = yes
 					has_ideology = ideology:ideology_moralist
+					# [#12102] the faith ideologies replace moralist
+					has_ideology = ideology:ideology_sigmarite_moralist
+					has_ideology = ideology:ideology_ulrican_moralist
+					has_ideology = ideology:ideology_grail_moralist
+					has_ideology = ideology:ideology_ancestor_moralist
 					has_ideology = ideology:ideology_corporatist
 				}
 			}

@@ -24,4 +24,7 @@ COUNTRIES = {
 	c:EEE ?= {
 		effect_fixture_tier_7 = yes
 	}
+	c:FFF ?= {
+		effect_fixture_tier_6 = yes
+	}
 }

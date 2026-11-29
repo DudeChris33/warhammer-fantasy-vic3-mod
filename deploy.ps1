@@ -10,6 +10,8 @@
   propagate) and removes anything else from it.
 
   Run it after every change you want to test in-game, and before publishing.
+  It refuses while Victoria 3 is running (close the game first); -Pull and
+  -WhatIf still work, since neither writes the mod folder.
 
 .PARAMETER Dest
   Mod folder to deploy into. Default: <Documents>\Paradox Interactive\Victoria 3\mod\warhammer-fantasy
@@ -44,6 +46,12 @@ if (Test-Path (Join-Path $destFull '.git')) {
 }
 
 New-Item -ItemType Directory -Force $destFull | Out-Null
+
+# 0a. Running-game guard. In debug mode the game's file watcher hot-reloads deployed script into
+#     the live session, which has corrupted its database and crashed it (#6572, #12167).
+if (-not $Pull -and -not $WhatIf -and (Get-Process -Name victoria3 -ErrorAction SilentlyContinue)) {
+    throw "Victoria 3 is running. Its file watcher hot-reloads deployed script into the live game, which has corrupted the database and crashed it (#6572, #12167). Close the game, then deploy."
+}
 
 # 0. Drift guard. The game and the in-game map editor write INTO the deployed folder
 #    (packed heightmap, nodes.dat, generated locators...). Anything there that is

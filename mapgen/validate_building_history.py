@@ -25,7 +25,13 @@ and fails on:
   ``unlocking_geographic_regions`` entry;
 * a building without exactly one method per production method group;
 * a ``region_state`` the state history does not create, a ``c:UNO`` block, an owner that is
-  not a defined country, an unknown building / method id.
+  not a defined country, an unknown building / method id;
+* the vanilla parity caps (#12166), read from ``vanilla_buildings.json`` and the ``cap_exceptions`` of
+  ``state_overrides.json`` in the config folder: a type whose levels summed over the world exceed vanilla's world total
+  of it (a type the table lacks is capped at 0), a (state, owner) holding above vanilla's largest holding of a type
+  with no exception recording at least its levels, and two ``create_building`` blocks of one type in one holding (the
+  engine keeps the larger level, so the second would not add). A block's level is the sum of every ownership entry's
+  ``levels``, or its ``level``.
 
 Gate semantics are deliberately the strict reading (every listed tech / law / method is
 required) so that the verifier can only reject more than the engine, never less.
@@ -34,10 +40,12 @@ Usage::
 
     python mapgen/validate_building_history.py            # exit 1 on any violation
     python mapgen/validate_building_history.py --root DIR # another mod root (fixtures)
+    python mapgen/validate_building_history.py --config-dir DIR  # another building_history config folder
 """
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -263,12 +271,44 @@ def _owners(root: Path) -> dict[str, set[str]]:
     return res
 
 
-def verify_texts(texts: dict[str, str], root: Path) -> list[str]:
+def _parity(config_dir: Path, owners: dict[str, set[str]]):
+    """``({building: (world total, largest holding)}, {(state, tag, building): accepted levels}, errors)``."""
+    pf = config_dir / "vanilla_buildings.json"
+    if not pf.exists():
+        return {}, {}, [f"{pf.name}: missing in {config_dir} -- run mapgen/measure_vanilla_buildings.py (#12166)"]
+    caps = {}
+    for b, r in (json.loads(pf.read_text(encoding="utf-8-sig")).get("types") or {}).items():
+        caps[b] = (int(r["total"]), int(r["largest"]))
+    accepted = {}
+    ov = config_dir / "state_overrides.json"
+    rows = json.loads(ov.read_text(encoding="utf-8-sig")).get("states", []) if ov.exists() else []
+    for o in rows:
+        tags = [o["owner"]] if o.get("owner") else sorted(owners.get(o["key"], set()))
+        for b, e in (o.get("cap_exceptions") or {}).items():
+            for t in tags:
+                accepted[(o["key"], t, b)] = max(accepted.get((o["key"], t, b), 0), int(e.get("levels", 0)))
+    return caps, accepted, []
+
+
+def _block_level(body: str) -> int:
+    total = 0
+    for k, kd, v in _statements(body):
+        if k == "add_ownership" and kd == "{":
+            for _, od, ov in _statements(v):
+                if od == "{":
+                    total += sum(int(x) for a, ad, x in _statements(ov) if a == "levels" and ad == "=")
+        elif k == "level" and kd == "=" and v.lstrip("-").isdigit():
+            total += int(v)
+    return total
+
+
+def verify_texts(texts: dict[str, str], root: Path, config_dir: Path | None = None) -> list[str]:
     buildings, groups, pms, law_group, ctypes, effects = load_defs(root)
     sets = tag_sets(root, ctypes, effects, law_group)
     firms = tag_companies(root)
     owners = _owners(root)
-    errs: list[str] = []
+    caps, accepted, errs = _parity(config_dir or root / "mapgen" / "config" / "building_history", owners)
+    held: dict[tuple[str, str, str], list[int]] = {}
     for name, text in sorted(texts.items()):
         try:
             top = [(k, kd, v) for k, kd, v in _statements(_clean(text))]
@@ -309,6 +349,24 @@ def verify_texts(texts: dict[str, str], root: Path) -> list[str]:
                             continue
                         errs += _check_building(where, tag, s is not None, techs, laws, bv, buildings, groups, pms,
                                                 firms.get(tag, set()))
+                        bid = next((x for kk, kdd, x in _statements(bv) if kk == "building" and kdd == "="), None)
+                        if bid:
+                            held.setdefault((state, tag, bid), []).append(_block_level(bv))
+    world: dict[str, int] = {}
+    for (state, tag, bid), lvs in sorted(held.items()):
+        if len(lvs) > 1:
+            errs.append(f"{state}/c:{tag}: {len(lvs)} create_building blocks of {bid} (the engine keeps the larger "
+                        f"level; emit one block per building)")
+        lv = max(lvs)
+        world[bid] = world.get(bid, 0) + lv
+        largest = caps.get(bid, (0, 0))[1]
+        if caps and lv > largest and accepted.get((state, tag, bid), 0) < lv:
+            errs.append(f"{state}/c:{tag}: {bid} {lv} levels, over vanilla's largest holding {largest} "
+                        f"(vanilla_buildings.json) with no accepted cap_exceptions row (#12166)")
+    for bid, lv in sorted(world.items()):
+        if caps and lv > caps.get(bid, (0, 0))[0]:
+            errs.append(f"{bid}: {lv} levels over the world, over vanilla's world total {caps.get(bid, (0, 0))[0]} "
+                        f"(vanilla_buildings.json, #12166)")
     return errs
 
 
@@ -389,24 +447,26 @@ def _check_building(where, tag, resolved, techs, laws, body, buildings, groups, 
     return errs
 
 
-def verify(root: Path) -> list[str]:
+def verify(root: Path, config_dir: Path | None = None) -> list[str]:
     d = root / "common" / "history" / "buildings"
     texts = {p.name: p.read_text(encoding="utf-8") for p in sorted(d.glob("*.txt"))}
-    return verify_texts(texts, root)
+    return verify_texts(texts, root, config_dir)
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", type=Path, default=DEFAULT_ROOT)
+    ap.add_argument("--config-dir", type=Path, default=None,
+                    help="the building_history config folder (default <root>/mapgen/config/building_history)")
     args = ap.parse_args(argv)
-    errs = verify(args.root)
+    errs = verify(args.root, args.config_dir)
     for e in errs:
         print(f"ERROR: {e}", file=sys.stderr)
     if errs:
         print(f"validate_building_history: {len(errs)} violation(s)", file=sys.stderr)
         return 1
     n = len(list((args.root / "common" / "history" / "buildings").glob("*.txt")))
-    print(f"validate_building_history: {n} files pass the tech gate")
+    print(f"validate_building_history: {n} files pass the tech gate and the vanilla parity caps")
     return 0
 
 
