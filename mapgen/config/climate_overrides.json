@@ -11,7 +11,8 @@
     {"slug": "the_bears_teeth", "class": "temperate", "canon": "not found on Fandom or Lexicanum: treated as a TW name"},
     {"slug": "haunted_grove", "class": "temperate", "canon": "not found on Fandom or Lexicanum: treated as a TW name"},
     {"slug": "forest_of_knives", "class": "frozen", "canon": "Fandom Forest of Knives: a Norscan forest at the edge of the Wastes, corrupted, not an Elf wood"},
-    {"slug": "drakenmoor", "class": "hills", "canon": "Fandom Battle of Drakenmoor (11 IC), Nightmare of Drakenmoor (2037 IC, Tamurkhan): the warp storm died away within a year; no standing Chaos land at 2502"}
+    {"slug": "drakenmoor", "class": "hills", "canon": "Fandom Battle of Drakenmoor (11 IC), Nightmare of Drakenmoor (2037 IC, Tamurkhan): the warp storm died away within a year; no standing Chaos land at 2502"},
+    {"slug": "broekwater", "class": "swamp", "canon": "Lexicanum Broekwater (Marienburg: Sold Down the River, The Wasteland p. 10; Gazetteer p. 155): a fishing village of the Wasteland beside Marienburg; TWW3 tags it temperate and Marienburg swamp. Classed with Marienburg so that naming the hub does not dry the fen around the city (Chris 2026-11-29, #12139)"}
   ],
   "states": [
     {"state": "STATE_PLAIN_OF_BATTLES", "anchor": [3341, 616], "class": "swamp", "canon": "Fandom + Lexicanum Albion: predominantly bogs, marshes and fens under mist and rain (north Albion); the Forge jungle is 2520 IC, after the start"},

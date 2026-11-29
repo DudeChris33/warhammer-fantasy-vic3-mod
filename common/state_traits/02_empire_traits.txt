@@ -1,0 +1,28 @@
+﻿# Empire state traits (#12141). Assigned per state by mapgen/config/state_traits.json, which generate_land_regions.py
+# emits into map_data/state_regions (#10270). Vanilla traits carry a name key only, no description.
+
+# Port of Marienburg (#12141): the Old World's greatest harbour and entrepot, its Exchange the real seat of power
+# (Marienburg: Sold Down the River). Modifiers modelled on state_trait_natural_harbors (00_generic_traits.txt, vanilla's
+# shape for a named harbour, cf. vanilla state_trait_hamburger_hafen) plus the Exchange's trade; magnitudes INVENTED.
+state_trait_wh_port_of_marienburg = {
+	icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+
+	modifier = {
+		building_port_throughput_add = 0.1
+		building_shipyard_throughput_add = 0.1
+		building_trade_center_throughput_add = 0.1
+		state_trade_capacity_mult = 0.15
+		state_market_access_price_impact = 0.05
+	}
+}
+
+# Elftown (#12141): Sith Rionnasc, the Sea Elf quarter of Marienburg under the 2150 Treaty of Amity and Commerce
+# (exclusive Lothern trade; Marienburg: Sold Down the River p. 21). Traits have no description key, so the treaty lives
+# in the name. Magnitude INVENTED: the Sea Elves' carrying trade.
+state_trait_wh_elftown = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_exotic.dds"
+
+	modifier = {
+		state_trade_advantage_mult = 0.05
+	}
+}
