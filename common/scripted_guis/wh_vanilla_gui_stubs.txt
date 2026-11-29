@@ -29,3 +29,12 @@ je_meiji_restoration_get_faction_sgui = {
 	is_shown = { always = no }
 	is_valid = { always = no }
 }
+
+# Read by vanilla gui/character_panel.gui:35 and :64 (the Captain Nemo portrait branch, 1.15.2). Without it every
+# character panel and tooltip logged two lines: 1,234 pairs in one session (error.log 2026-11-29).
+character_is_captain_nemo_sgui = {
+	scope = character
+
+	is_shown = { always = no }
+	is_valid = { always = no }
+}
