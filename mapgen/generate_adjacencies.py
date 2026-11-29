@@ -482,9 +482,13 @@ def write(check: bool) -> int:
     straits_data = BOM + straits_text.encode("utf-8")
     loc_data = BOM + loc_text.encode("utf-8")
     if check:
-        cur = CSV_PATH.read_bytes() if CSV_PATH.is_file() else b""
-        cur_straits = STRAITS_PATH.read_bytes() if STRAITS_PATH.is_file() else b""
-        cur_loc = CANAL_LOC_PATH.read_bytes() if CANAL_LOC_PATH.is_file() else b""
+        # core.autocrlf checks the committed LF files out as CRLF: fold \r\n before comparing (the BOM
+        # stays significant, since the game needs it on loc and git never strips one)
+        def cur_bytes(path: Path) -> bytes:
+            return path.read_bytes().replace(b"\r\n", b"\n") if path.is_file() else b""
+        cur = cur_bytes(CSV_PATH)
+        cur_straits = cur_bytes(STRAITS_PATH)
+        cur_loc = cur_bytes(CANAL_LOC_PATH)
         stale = []
         if cur != data:
             stale.append(str(CSV_PATH.relative_to(MOD_ROOT)))

@@ -621,6 +621,16 @@
       }
     },
     {
+      "state_key": "STATE_CHAQUA",
+      "worksheet_name": "Chaqua",
+      "name": "Chaqua",
+      "land_px": 24938,
+      "dominant": "Am",
+      "shares": {
+        "Am": 1.0
+      }
+    },
+    {
       "state_key": "STATE_CHATEAU_LOVARRE",
       "worksheet_name": "Chateau Lovarre",
       "name": "Chateau Lovarre",
@@ -1932,26 +1942,6 @@
       }
     },
     {
-      "state_key": "STATE_LAND_735",
-      "worksheet_name": "",
-      "name": "",
-      "land_px": 1527,
-      "dominant": "Cfb",
-      "shares": {
-        "Cfb": 1.0
-      }
-    },
-    {
-      "state_key": "STATE_LAND_736",
-      "worksheet_name": "",
-      "name": "",
-      "land_px": 9018,
-      "dominant": "Cfb",
-      "shares": {
-        "Cfb": 1.0
-      }
-    },
-    {
       "state_key": "STATE_LAURELORN_FOREST",
       "worksheet_name": "Laurelorn Forest",
       "name": "Laurelorn Forest",
@@ -2543,6 +2533,16 @@
       }
     },
     {
+      "state_key": "STATE_NORTH_QUENELLES",
+      "worksheet_name": "North Quenelles",
+      "name": "North Quenelles",
+      "land_px": 1527,
+      "dominant": "Cfb",
+      "shares": {
+        "Cfb": 1.0
+      }
+    },
+    {
       "state_key": "STATE_NORTH_SHIFTING_ISLES",
       "worksheet_name": "North Shifting Isles",
       "name": "North Shifting Isles",
@@ -2770,6 +2770,16 @@
       "dominant": "Cs",
       "shares": {
         "Cs": 1.0
+      }
+    },
+    {
+      "state_key": "STATE_PLAIN_OF_BATTLES",
+      "worksheet_name": "Plain of Battles",
+      "name": "Plain of Battles",
+      "land_px": 9018,
+      "dominant": "Cfb",
+      "shares": {
+        "Cfb": 1.0
       }
     },
     {

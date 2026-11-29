@@ -189,7 +189,7 @@ STATE_LAND_034 = {
         undiscovered_amount = 5
     }
 }
-STATE_LAND_126 = {
+STATE_SORCERERS_ISLANDS = {
     id = 126
     subsistence_building = "building_subsistence_farm"
     provinces = { x36EDA2 x3D5AF7 x45BCD0 x729E79 x9C9F31 xB4CA7A }

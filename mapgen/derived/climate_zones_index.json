@@ -186,7 +186,7 @@
     "heightmap.png": "23aa7c9f09d6d17ab6a2bfe8f70dbad0ad50ea4c91967bcb7a6cd16100116852",
     "winds_and_currents.png": "a19d25fd52da4ccde9a6126d4d81f1d2d70e22fa02d7a20b16b2c7589f2ea9bf",
     "climate_settings.json": "ac4e66705207cfe625cf14aee18085bd624e94aaa8b03f1c3191b81aa8d18796",
-    "climate_assignment.json": "3c93031e01ac9f153e1c34658a14206136792a47d357e0620c9d9f44ffcf806f",
+    "climate_assignment.json": "2911d4bd5356d473f5b1b5ca5321c46a797879854e5b0bba6df244dcd31aaa3b",
     "ulthuan_climate.json": "4b58e9da964379a205e90615d20ce93d0869755d200448f11d1157fd55186a89",
     "assignment_sha256": "97f86b11307fdd74de584f1121456167a731a0644194a134d96d5e2e5ebce318",
     "tww3_grid_sha256": "7de1767c461d651506be30e9ec09f303dfd1bacbe2967136ee7292d6d31b101a"
@@ -1763,10 +1763,10 @@
       "physics_share": 0.6983
     },
     {
-      "name": "",
+      "name": "Lumbria",
       "anchor": [
-        7815,
-        2297
+        7909,
+        2255
       ],
       "kind": "drawn",
       "land_px": 3287,
@@ -1871,7 +1871,7 @@
       "physics_share": 0.3368
     },
     {
-      "name": "",
+      "name": "Devourer Islands",
       "anchor": [
         7225,
         2258
@@ -2229,10 +2229,10 @@
       "physics_px": 0
     },
     {
-      "name": "",
+      "name": "Lumbria",
       "anchor": [
-        7815,
-        2297
+        7909,
+        2255
       ],
       "land_px": 3287,
       "no_row_px": 3287,
@@ -2284,7 +2284,7 @@
       "physics_px": 0
     },
     {
-      "name": "",
+      "name": "Devourer Islands",
       "anchor": [
         7225,
         2258

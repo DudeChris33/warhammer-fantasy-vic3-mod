@@ -2304,7 +2304,7 @@
      ]
     },
     {
-     "state": "STATE_LAND_735",
+     "state": "STATE_NORTH_QUENELLES",
      "anchor": [
       3975,
       922
@@ -4286,21 +4286,21 @@
    ],
    "states": [
     {
-     "state": "STATE_LAND_078",
+     "state": "STATE_THE_LOST_ROAD",
      "anchor": [
       3336,
       782
      ]
     },
     {
-     "state": "STATE_LAND_079",
+     "state": "STATE_WHALE_COAST",
      "anchor": [
       3350,
       673
      ]
     },
     {
-     "state": "STATE_LAND_736",
+     "state": "STATE_PLAIN_OF_BATTLES",
      "anchor": [
       3383,
       609
@@ -4451,7 +4451,7 @@
      ]
     },
     {
-     "state": "STATE_LAND_763",
+     "state": "STATE_CHAQUA",
      "anchor": [
       2380,
       2338
