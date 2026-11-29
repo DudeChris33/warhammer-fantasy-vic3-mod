@@ -370,6 +370,22 @@
   {
    "concept": "Lizardmen spawning pools / Old Ones' geomantic web",
    "why": "The Slann's spawning pools and the Old Ones' geomantic web have no fitting building; none are placed."
+  },
+  {
+   "concept": "Vitevo's salt works (Kislev)",
+   "why": "Canon salt pans have no building in this mod (no salt mine), and capped resources are real-world stand-ins until #3690; not placed (#12086)."
+  },
+  {
+   "concept": "Kislevite peat cutting",
+   "why": "No peat building exists; fuel is carried by logging and coal mines, and capped resources are stand-ins until #3690; not placed (#12086)."
+  },
+  {
+   "concept": "Praag's silver",
+   "why": "No silver mine building exists (the closest are gold and lead mines, which say something else), and capped resources are stand-ins until #3690; not placed (#12086)."
+  },
+  {
+   "concept": "Kislev city's distilling (the Great City's vodka)",
+   "why": "Distilling is a production method of building_food_industry, but an override cannot pick a method and the food industry defaults to pm_disabled_distillery, so the distillery cannot be asked for; Kislev city's food industry is placed by the archetype with the default methods (#12086)."
   }
  ]
 }

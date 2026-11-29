@@ -959,20 +959,20 @@
     {
      "culture": "ungol",
      "share": 10,
-     "source": "canon: Kislev city hosts steppe folk (WFRP Realm of the Ice Queen)",
-     "why": "Ungol traders."
+     "source": "canon: Kislev city hosts steppe folk (WFRP Realm of the Ice Queen); share INVENTED",
+     "why": "Ungol traders and the steppe-born in the Great City; Gospodar stays 82% of a southern, farmed state (#12086)."
     },
     {
      "culture": "reiklander",
-     "share": 3,
-     "source": "canon: Imperial merchants trade at Kislev (WFRP)",
-     "why": "Imperial merchants."
+     "share": 5,
+     "source": "canon: Imperial merchants trade at Kislev (RotIQ p.12, via the wiki); share INVENTED",
+     "why": "Imperial merchants; raised from 3 to 5 for the one big Kislevite trade city (#12086)."
     },
     {
      "culture": "dawi",
-     "share": 2,
-     "source": "canon: dwarfs and halflings are common minorities in Imperial cities (WFRP Empire)",
-     "why": "Dwarf traders."
+     "share": 3,
+     "source": "canon: about 4,000 dwarfs live in Kislev city (kislev-lore-dossier; wiki footnote); share INVENTED",
+     "why": "4,000 x 25 = 100,000 is about 3% of the state; min_pop_size is 100, so the enclave places (#12086)."
     }
    ]
   },
@@ -986,15 +986,287 @@
    "mix": [
     {
      "culture": "gospodar",
-     "share": 80,
-     "source": "canon: Erengrad is a Kislevite port (WFRP Realm of the Ice Queen)",
-     "why": "Gospodar majority."
+     "share": 68,
+     "source": "canon: Erengrad is a Gospodar-majority port (RotIQ p.61, via the wiki); share INVENTED",
+     "why": "Gospodar-majority per the roleplay book, not Ungol as Total War has it (#12086 ruling)."
     },
     {
      "culture": "ungol",
      "share": 20,
-     "source": "inferred",
-     "why": "Steppe folk at the port."
+     "source": "inferred: steppe folk at the port; share INVENTED",
+     "why": "Ungol traders and boatmen."
+    },
+    {
+     "culture": "reiklander",
+     "share": 5,
+     "source": "canon: Imperial merchants at Erengrad (RotIQ p.66, via the wiki); share INVENTED",
+     "why": "Erengrad trades with Marienburg and the Empire."
+    },
+    {
+     "culture": "tilean",
+     "share": 5,
+     "source": "canon: Tilean merchants at Erengrad (RotIQ p.62, via the wiki); share INVENTED",
+     "why": "Tilean traders on the Sea of Claws."
+    },
+    {
+     "culture": "dawi",
+     "share": 2,
+     "source": "canon: about 2,000 dwarfs live in Erengrad (kislev-lore-dossier; wiki footnote); share INVENTED",
+     "why": "2,000 x 25 = 50,000 is about 2% of the state."
+    }
+   ]
+  },
+  {
+   "key": "STATE_EASTERN_OBLAST",
+   "anchor": [
+    4473,
+    623
+   ],
+   "mode": "replace",
+   "mix": [
+    {
+     "culture": "gospodar",
+     "share": 35,
+     "source": "canon: Praag is the Ungol-majority second city (RotIQ pp.69-70, via the wiki); share INVENTED",
+     "why": "Praag and its oblast are largely Ungol; a large Gospodar minority."
+    },
+    {
+     "culture": "ungol",
+     "share": 60,
+     "source": "canon: Praag is the Ungol-majority second city (RotIQ pp.69-70, via the wiki); share INVENTED",
+     "why": "Praag and its oblast are largely Ungol."
+    },
+    {
+     "culture": "reiklander",
+     "share": 3,
+     "source": "inferred: Imperial merchants in Praag; share INVENTED",
+     "why": "Small Imperial colony."
+    },
+    {
+     "culture": "dawi",
+     "share": 2,
+     "source": "inferred: dwarf craftsmen in Praag; share INVENTED",
+     "why": "Small dwarf quarter."
+    }
+   ]
+  },
+  {
+   "key": "STATE_WESTERN_OBLAST",
+   "anchor": [
+    4330,
+    716
+   ],
+   "mode": "add",
+   "mix": [
+    {
+     "culture": "ungol",
+     "share": 10,
+     "source": "canon: Ungols hold the north and west of Kislev (RotIQ p.57, via the wiki); share INVENTED",
+     "why": "Western Oblast stays 90% Gospodar, with an Ungol border minority (#12086)."
+    }
+   ]
+  },
+  {
+   "key": "STATE_MAZHOROD",
+   "anchor": [
+    4397,
+    687
+   ],
+   "mode": "replace",
+   "mix": [
+    {
+     "culture": "gospodar",
+     "share": 70,
+     "source": "inferred: Gospodar south, Ungol north; share INVENTED",
+     "why": "Mazhorod lies between the Gospodar farmland and the Ungol north (no canon ratio; was 50/50 by default)."
+    },
+    {
+     "culture": "ungol",
+     "share": 30,
+     "source": "inferred: Gospodar south, Ungol north; share INVENTED",
+     "why": "Mazhorod lies between the Gospodar farmland and the Ungol north (no canon ratio; was 50/50 by default)."
+    }
+   ]
+  },
+  {
+   "key": "STATE_THE_TAIGA",
+   "anchor": [
+    4472,
+    682
+   ],
+   "mode": "replace",
+   "mix": [
+    {
+     "culture": "gospodar",
+     "share": 60,
+     "source": "inferred: forest between Gospodar and Ungol land; share INVENTED",
+     "why": "Taiga between the farmed south and the steppe north (no canon ratio; was 50/50 by default)."
+    },
+    {
+     "culture": "ungol",
+     "share": 40,
+     "source": "inferred: forest between Gospodar and Ungol land; share INVENTED",
+     "why": "Taiga between the farmed south and the steppe north (no canon ratio; was 50/50 by default)."
+    }
+   ]
+  },
+  {
+   "key": "STATE_NORTHERN_OBLAST",
+   "anchor": [
+    4363,
+    594
+   ],
+   "mode": "replace",
+   "mix": [
+    {
+     "culture": "gospodar",
+     "share": 35,
+     "source": "canon: Gospodar and Ungol both live in the north (RotIQ pp.58, 105, via the wiki); share INVENTED",
+     "why": "Ungol-majority north with a real Gospodar minority; was all Ungol (#12086)."
+    },
+    {
+     "culture": "ungol",
+     "share": 65,
+     "source": "canon: Ungols hold the north (RotIQ pp.58, 105, via the wiki); share INVENTED",
+     "why": "Ungol-majority north with a real Gospodar minority; was all Ungol (#12086)."
+    }
+   ]
+  },
+  {
+   "key": "STATE_THE_GOLINYI",
+   "anchor": [
+    4416,
+    591
+   ],
+   "mode": "replace",
+   "mix": [
+    {
+     "culture": "gospodar",
+     "share": 30,
+     "source": "inferred: Gospodar settlers among the steppe tribes; share INVENTED",
+     "why": "The state formerly Dushyka: Ungol-majority, with Gospodar settlers; was all Ungol (#12086)."
+    },
+    {
+     "culture": "ungol",
+     "share": 70,
+     "source": "inferred: Ungol steppe tribes (TW Kislev rosters; RotIQ); share INVENTED",
+     "why": "The state formerly Dushyka: Ungol-majority, with Gospodar settlers; was all Ungol (#12086)."
+    }
+   ]
+  },
+  {
+   "key": "STATE_CASTLE_ALEXANDRONOV",
+   "anchor": [
+    4266,
+    599
+   ],
+   "mode": "add",
+   "mix": [
+    {
+     "culture": "gospodar",
+     "share": 20,
+     "source": "inferred: the garrison town draws Gospodar settlers; share INVENTED",
+     "why": "Ungol-majority north-west with a Gospodar garrison minority; was all Ungol (#12086)."
+    }
+   ]
+  },
+  {
+   "key": "STATE_FORT_STRAGHOV",
+   "anchor": [
+    4384,
+    525
+   ],
+   "mode": "add",
+   "mix": [
+    {
+     "culture": "gospodar",
+     "share": 15,
+     "source": "inferred: the fortress draws Gospodar garrison families; share INVENTED",
+     "why": "Ungol-majority northern frontier with a Gospodar garrison minority; was all Ungol (#12086)."
+    }
+   ]
+  },
+  {
+   "key": "STATE_NORTH_LYNSK",
+   "anchor": [
+    4458,
+    550
+   ],
+   "mode": "add",
+   "mix": [
+    {
+     "culture": "gospodar",
+     "share": 15,
+     "source": "inferred: Gospodar settlers in the Ungol north; share INVENTED",
+     "why": "The state formerly The Golinyi: Ungol-majority with a small Gospodar minority; was all Ungol (#12086)."
+    }
+   ]
+  },
+  {
+   "key": "STATE_KISLEV_FOOTHILLS",
+   "anchor": [
+    4530,
+    716
+   ],
+   "mode": "replace",
+   "mix": [
+    {
+     "culture": "gospodar",
+     "share": 55,
+     "source": "inferred: Gospodar settlers in the south-eastern foothills; share INVENTED",
+     "why": "Foothills settled from the Gospodar south."
+    },
+    {
+     "culture": "ungol",
+     "share": 30,
+     "source": "inferred: Ungol herders in the foothills; share INVENTED",
+     "why": "Ungol herders."
+    },
+    {
+     "culture": "mountain_orc",
+     "share": 10,
+     "source": "canon: orc and goblin tribes sit in the eastern foothills (RotIQ pp.6-8, 56, via the wiki); share INVENTED",
+     "why": "Down from a third of the state (was 33%) to a tenth (#12086)."
+    },
+    {
+     "culture": "goblin",
+     "share": 5,
+     "source": "canon: orc and goblin tribes sit in the eastern foothills (RotIQ pp.6-8, 56, via the wiki); share INVENTED",
+     "why": "Goblin tribes beside the orcs."
+    }
+   ]
+  },
+  {
+   "key": "STATE_THE_ROPSALS",
+   "anchor": [
+    4579,
+    622
+   ],
+   "mode": "replace",
+   "mix": [
+    {
+     "culture": "gospodar",
+     "share": 25,
+     "source": "inferred: Gospodar settlers among the Roppsmenn; share INVENTED",
+     "why": "Roppsmenn are absorbed into Gospodar and Ungol; no culture of their own (#12086)."
+    },
+    {
+     "culture": "ungol",
+     "share": 55,
+     "source": "inferred: Ungol herders and the absorbed Roppsmenn; share INVENTED",
+     "why": "Ungol-majority hill country."
+    },
+    {
+     "culture": "mountain_orc",
+     "share": 12,
+     "source": "canon: orc and goblin tribes sit in the eastern foothills (RotIQ pp.6-8, 56, via the wiki); share INVENTED",
+     "why": "Down from a third of the state (was 33%) to an eighth (#12086)."
+    },
+    {
+     "culture": "goblin",
+     "share": 8,
+     "source": "canon: orc and goblin tribes sit in the eastern foothills (RotIQ pp.6-8, 56, via the wiki); share INVENTED",
+     "why": "Goblin tribes beside the orcs."
     }
    ]
   },
