@@ -1,0 +1,70 @@
+﻿# The Imperial Elector pact. Board item #12134 (epic #12130). Type: common/subject_types/01_wh_subject_types.txt.
+# Shape of 19_subject_protectorate.txt (the history rows read `type = wh_elector`; mapgen/validate_country_history.py maps that
+# to subject_type_wh_elector). Differences from the protectorate:
+#   - no income transfer (canon: the Emperor lives on his own province, not on the Electors' taxes);
+#   - the Elector may break the pact himself at liberty desire 80 or more and not committed to a play
+#     (Chris, 2026-11-28: "elector pacts should be breakable, like how marienburg did"); hostile, and no truce, so the
+#     crown may answer at once with the war goal wh_restore_elector;
+#   - the Emperor cannot free an Elector (actor_can_break = no);
+#   - empty break effects (no 60-month truces), so a crown move (#12140) can move pacts without them.
+wh_elector = {
+	groups = {
+		general
+	}
+	show_in_lens = no
+
+	potential = {	# only history and the war goal wh_restore_elector create it
+		always = no
+	}
+
+	pact = {
+		cost = 10	# influence per Elector: today's balance (the protectorate's); Chris did not rule on it, default kept
+		has_junior_participant = yes
+		maintenance_paid_by = first_country
+
+		relations_progress_per_day = 1
+		relations_improvement_max = 50
+
+		max_target_involvement = 5000
+		target_involvement_applies_to = source_country
+
+		subject_type = subject_type_wh_elector
+
+		second_modifier = {}
+
+		is_target_breaking_hostile = yes
+
+		actor_can_break = {	# the Emperor cannot free an Elector
+			always = no
+		}
+
+		# INVENTED threshold: 80 is below the war route's 90 (vanilla WAR_GOAL_INDEPENDENCE_MIN_LIBERTY_DESIRE), so a province
+		# leaves before it must fight to leave, as Westerland did in 2429. Unverified: that a subject sees a break button on
+		# its own overlord pact (no vanilla subject pact opens target_can_break) and which scope root is here; the check
+		# reads scope:target_country, which fails closed.
+		target_can_break = {
+			scope:target_country ?= {
+				liberty_desire >= 80
+				is_diplomatic_play_committed_participant = no
+			}
+		}
+
+		manual_break_effect = {	# no truce: the crown may answer at once
+			if = {
+				limit = {
+					scope:target_country ?= { wh_holds_imperial_crown = no }	# #12140 seats the crown before it removes the winner's pact
+				}
+				scope:target_country = { wh_mark_imperial_secession = yes }
+			}
+		}
+
+		auto_break_effect = {}	# no truce
+	}
+
+	ai = {
+		will_break = {	# root = the AI deciding; only the Elector can break
+			wh_holds_imperial_crown = no
+			liberty_desire >= 85	# INVENTED: an AI Elector walks out five points above the line a player may
+		}
+	}
+}

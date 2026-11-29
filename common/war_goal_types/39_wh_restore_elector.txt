@@ -1,0 +1,69 @@
+﻿# The crown's road back for an Elector who left the Empire. Board item #12134 (epic #12130).
+# Chris, 2026-11-28: breaking an Elector pact "should give an infamy-free wargoal for the empire to re-add them to the empire".
+# Shape of 16_make_protectorate.txt (kind = make_subject), with:
+#   - subject_type_wh_elector: winning restores the pact (a new pact, so liberty desire starts at the engine's initial value);
+#   - infamy = 0, and a flat 10 maneuvers (make_protectorate also scales them by the target's population);
+#   - only the crown holder, only against a country marked wh_imperial_seceded (set by wh_mark_imperial_secession);
+#   - make_protectorate's settings minus can_add_for_other_country (allies get nothing) and requires_interest.
+# Play: common/diplomatic_plays/01_wh_empire_plays.txt (dp_wh_restore_elector).
+wh_restore_elector = {
+	icon = "gfx/interface/icons/war_goals/make_protectorate.dds"
+
+	kind = make_subject
+	subject_type = subject_type_wh_elector
+
+	settings = {
+		require_target_be_part_of_war
+		turns_into_subject
+
+		# Validation
+		conflicts_with_make_subject
+		validate_subject_relation
+		validate_conflicts_make_subject
+	}
+
+	execution_priority = 12
+
+	contestion_type = control_half_target_country_states	# as make_protectorate (the value is vanilla's; war_goal_types.md omits it from its list)
+
+	side_switch = on_capitulation
+
+	target_type = country
+
+	possible = {	# listed only for the crown holder against a country that walked out
+		wh_holds_imperial_crown = yes
+		scope:target_country = { has_variable = wh_imperial_seceded }
+	}
+
+	valid = {	# the mirror spawned after a won independence war exists before the marker can be read: holder check only
+		wh_holds_imperial_crown = yes
+	}
+
+	maneuvers = {
+		value = 0
+
+		add = {
+			desc = "MANEUVERS_BASE_VALUE"
+			value = 10
+		}
+	}
+
+	infamy = {	# Chris, 2026-11-28: infamy-free
+		value = 0
+	}
+
+	on_enforced = {	# the vote returns with the pact
+		scope:target_country = {
+			remove_variable = wh_imperial_seceded
+			set_variable = wh_imperial_elector
+		}
+	}
+
+	mirrored_wargoal = {
+		method = subjugate
+	}
+
+	ai = {
+		is_significant_demand = yes
+	}
+}

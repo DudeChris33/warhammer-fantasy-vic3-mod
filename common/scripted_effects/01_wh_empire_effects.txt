@@ -4,9 +4,35 @@
 # and the old holder loses the marker in the same step (one slot). The start holder is set in
 # common/history/global/00_wh_global.txt. Read it through wh_holds_imperial_crown
 # (common/scripted_triggers/06_wh_empire_triggers.txt).
-# Effect confirmed in docs/effects.log: set_global_variable. Shape after vanilla
-# 00_victoria_ip5_scripted_effects.txt (set_global_variable with value = this).
+# Effects confirmed in docs/effects.log: set_global_variable, add_modifier, remove_modifier. Shape after vanilla
+# 00_victoria_ip5_scripted_effects.txt (set_global_variable with value = this); the global_var ?= { } scope is vanilla's idiom
+# (events/karl_marx_events.txt:190).
+# [#12134] The crown holder also carries the static modifier wh_imperial_muster (common/static_modifiers/wh_empire_modifiers.txt),
+# which lets only him call the Electors into a defensive play. It moves with the crown: removed from the old holder first,
+# then set, then added to the new one.
 
 wh_set_imperial_crown_holder = {
+	global_var:wh_imperial_crown_holder ?= { remove_modifier = wh_imperial_muster }
 	set_global_variable = { name = wh_imperial_crown_holder value = this }
+	add_modifier = { name = wh_imperial_muster }
+}
+
+# [#12134] Country scope: an Elector leaving the Empire (his pact broken, common/diplomatic_actions/58_subject_wh_elector.txt,
+# or independence won, common/war_goal_types/10_independence.txt on_enforced). He loses the vote (#12140 reads
+# wh_imperial_elector), leaves the bloc and carries the marker wh_imperial_seceded, which has no expiry: the crown's claim is
+# never dropped (Marienburg, 2429), and it is what the war goal wh_restore_elector reads. Chris, 2026-11-28: breaking gives the
+# Empire an infamy-free war goal to take the Elector back.
+# INVENTED: the -30 relations with the crown holder (vanilla's refused-request price, 38_subjects_increase_autonomy.txt).
+# Unverified: that a freed subject still counts as a core bloc member, so the leave_power_bloc call is guarded by is_in_power_bloc.
+wh_mark_imperial_secession = {
+	save_scope_as = wh_seceder
+	remove_variable = wh_imperial_elector
+	set_variable = wh_imperial_seceded
+	if = {
+		limit = { is_in_power_bloc = yes }
+		leave_power_bloc = yes
+	}
+	global_var:wh_imperial_crown_holder ?= {
+		change_relations = { country = scope:wh_seceder value = -30 }
+	}
 }

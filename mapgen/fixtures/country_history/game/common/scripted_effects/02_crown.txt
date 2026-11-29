@@ -1,3 +1,7 @@
+# Same shape as the mod's wh_set_imperial_crown_holder (#12134): the muster modifier moves with the crown, so the setter is one
+# set_global_variable beside add_modifier / remove_modifier and a global_var scope block.
 fx_set_crown_holder = {
+	global_var:fx_crown_holder ?= { remove_modifier = fx_crown_muster }
 	set_global_variable = { name = fx_crown_holder value = this }
+	add_modifier = { name = fx_crown_muster }
 }

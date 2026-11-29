@@ -46,7 +46,8 @@ type, the ruling IGs, the subject type (``common/history/diplomacy`` pacts), the
 count (``any_scope_state = { count <= N }``) and a tag gate: ``exists = c:X`` is true when X owns land at the
 start (unknown when the owners are not loaded) and ``c:X ?= ROOT`` (or ``this`` / ``root``) is true when the
 tag being evaluated is X (#12083). Scripted triggers are resolved through their definitions. A start-time global
-marker is read too (#12135): a scripted effect whose body is ``set_global_variable = { name = N value = this }``, called as
+marker is read too (#12135): a scripted effect whose body holds one ``set_global_variable = { name = N value = this }``
+(beside, at most, ``add_modifier``/``remove_modifier`` and ``global_var:...`` scope blocks, #12134), called as
 ``c:TAG ?= { <effect> = yes }`` in ``common/history/global``, makes ``global_var:N ?= this`` true for TAG and false for every
 other tag; an N no history sets is undecided.
 
@@ -252,14 +253,20 @@ class GameData:
 
     @staticmethod
     def _load_start_globals(game_root: Path) -> dict[str, str]:
-        """``{global variable name: tag}`` the start history sets (#12135). A scripted effect counts when its whole body
-        is ``set_global_variable = { name = N value = this }``; it is read where ``common/history/global`` calls it as
+        """``{global variable name: tag}`` the start history sets (#12135). A scripted effect counts when its body holds
+        exactly one ``set_global_variable = { name = N value = this }`` and nothing else but ``add_modifier`` /
+        ``remove_modifier`` and ``global_var:...`` scope blocks (the crown's muster moves with it, #12134); it is read
+        where ``common/history/global`` calls it as
         ``c:TAG ?= { <effect> = yes }`` directly under a top-level block. Later calls win, as the engine's last write would."""
         setters: dict[str, str] = {}
         for key, body in _read_dir(game_root, "common/scripted_effects"):
-            if isinstance(body, list) and len(body) == 1 and body[0][0] == "set_global_variable" \
-                    and isinstance(body[0][1], list):
-                fields = dict((k, v) for k, v in body[0][1] if k is not None)
+            if not isinstance(body, list):
+                continue
+            sets = [e for e in body if e[0] == "set_global_variable"]
+            others_ok = all(e[0] in ("set_global_variable", "add_modifier", "remove_modifier")
+                            or (isinstance(e[0], str) and e[0].startswith("global_var:")) for e in body)
+            if len(sets) == 1 and others_ok and isinstance(sets[0][1], list):
+                fields = dict((k, v) for k, v in sets[0][1] if k is not None)
                 if fields.get("value") == "this" and isinstance(fields.get("name"), str):
                     setters[key] = fields["name"]
         out: dict[str, str] = {}

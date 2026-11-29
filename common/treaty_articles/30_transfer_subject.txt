@@ -65,6 +65,7 @@
 		}
 		scope:input = {
 			NOT = { this = scope:other_country }
+			NOT = { is_subject_type = subject_type_wh_elector }	# [#12134] an Elector cannot be traded away by treaty (the crown moves them by script)
 			OR = {
 				scope:other_country = { is_adjacent_to_country = prev }
 				AND = {

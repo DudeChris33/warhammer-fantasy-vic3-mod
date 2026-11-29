@@ -1,0 +1,11 @@
+﻿# Static modifiers of the Empire items (epic #12130); the folder merges with vanilla's. Board item #12134.
+
+# The Emperor's muster: only the crown holder has it (wh_set_imperial_crown_holder adds it and moves it with the crown).
+# It lets him call every power bloc member (the Electors, who are all members of his bloc) into a defensive diplomatic
+# play with the Call Ally sway (docs/modifiers.log: country_join_power_bloc_member_in_defensive_plays_bool).
+# Canon: Electors owe troops for the Emperor's wars and may ignore other demands (ACotE pp26, 115). A principle giving it to
+# every member was rejected: every feud would become a war of the whole Empire.
+wh_imperial_muster = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_join_power_bloc_member_in_defensive_plays_bool = yes
+}

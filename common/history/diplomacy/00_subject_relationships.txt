@@ -4,55 +4,57 @@
 	# [#12134] c:REI = the crown holder at the start; moving this with the crown is #12140's
 	c:REI ?= {
 		# Elector Counts under the Emperor (WFB Empire army book); Emperor = Elector of Reikland - contested.
-		# Protectorates, not vassals: the Electors rule their provinces in their own right.
+		# Imperial Electors (subject_type_wh_elector, actions/58_subject_wh_elector.txt, #12134), not vassals or protectorates:
+		# the Electors rule their provinces in their own right, sit under no rank cap and may walk out at liberty desire 80.
 		create_diplomatic_pact = {
 			country = c:MID
-			type = protectorate
+			type = wh_elector
 		}
 		create_diplomatic_pact = {
 			country = c:NLD
-			type = protectorate
+			type = wh_elector
 		}
 		create_diplomatic_pact = {
 			country = c:HOC
-			type = protectorate
+			type = wh_elector
 		}
 		create_diplomatic_pact = {
 			country = c:OST
-			type = protectorate
+			type = wh_elector
 		}
 		create_diplomatic_pact = {
 			country = c:OSM
-			type = protectorate
+			type = wh_elector
 		}
 		create_diplomatic_pact = {
 			country = c:TAL
-			type = protectorate
+			type = wh_elector
 		}
 		create_diplomatic_pact = {
 			country = c:STI
-			type = protectorate
+			type = wh_elector
 		}
 		create_diplomatic_pact = {
 			country = c:AVE
-			type = protectorate
+			type = wh_elector
 		}
 		create_diplomatic_pact = {
 			country = c:WIS
-			type = protectorate
+			type = wh_elector
 		}
-		# The Moot lives under the Emperor's protection (WFB Halfling lore) - contested
+		# The Moot lives under the Emperor's protection (WFB Halfling lore) - contested; it votes as an Elector (wh_imperial_elector)
 		create_diplomatic_pact = {
 			country = c:MOO
-			type = protectorate
+			type = wh_elector
 		}
 	}
 	c:STI ?= {
 		# [#12146] The mortal County of Sylvania under the Elector Count of Stirland, "Overlord of Sylvania" (SH pp85-89):
 		# a subject of a subject (Chris, 2026-11-28: protectorate). Vanilla protectorate meets: overlord recognized, overlord rank
 		# minor_power or higher, SYL recognized/unrecognized and minor_power or lower, overlord above SYL, can_have_subjects = yes.
-		# Chris expects this pact NOT to hold while STI is itself REI's protectorate (the Electors' model is reopened on #12134),
-		# so an initializefrombookmark.cpp:1430 line for it on load is expected until then.
+		# STI is REI's Imperial Elector (#12134): that type has overlord_must_be_higher_rank = no and no rank cap, so STI can hold
+		# SYL. Chris ruled (2026-11-28) there is no second type for Sylvania: if this pact still fails to hold on load
+		# (an initializefrombookmark.cpp:1430 line), the cause is STI's rank against the vanilla protectorate's minor_power floor.
 		create_diplomatic_pact = {
 			country = c:SYL
 			type = protectorate

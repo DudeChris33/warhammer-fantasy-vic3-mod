@@ -4,3 +4,5 @@
 concept_raiding = {
     shown_in_encyclopedia = no
 }
+# [#12134] the Imperial Elector, the display name of subject_type_wh_elector (loc: wh_empire_l_english.yml); as vanilla's concept_protectorate = {}
+concept_wh_elector = {}

@@ -2,3 +2,40 @@
  # Shared by the Empire items of epic #12130; append only. Board item #12134.
  # invented: no vanilla key says this; the formable EMP needs the crown holder.
  wh_emp_needs_imperial_crown_tt:0 "Holds the Imperial crown"
+
+ # invented: canon names no subject type for the Electors; "Imperial Elector" is the office (Chris left the display name to the default, 2026-11-28).
+ # The icon is vanilla's protectorate icon, reused until the type has art of its own (#12134 step 11, waits on an in-game look).
+ subject_type_wh_elector:0 "@protectorate! $subject_type_wh_elector_no_icon$"
+ subject_type_wh_elector_no_icon:0 "$concept_wh_elector$"
+ concept_wh_elector:0 "Imperial Elector"
+ concept_wh_elector_desc:0 "An $concept_wh_elector$ ([concept_subject]) is a [concept_country] that votes for the Emperor and owes him troops in defence of the Empire, but keeps its own armies, taxes, courts and coin. It may start [Concept('concept_diplomatic_play','$concept_diplomatic_plays|q$')] of its own, even against another Elector, and may break away from the Empire once its [concept_liberty_desire] is high enough."
+
+ # invented: the pact's action texts, modelled on vanilla's protectorate keys (diplomacy_l_english.yml:1449-1494); the break wording follows Chris's ruling that an Elector may walk out
+ wh_elector:0 "Imperial Elector"
+ wh_elector_action_name:0 "[concept_wh_elector]"
+ wh_elector_action_propose_name:0 "Make into [concept_wh_elector]"
+ wh_elector_action_break_name:0 "Release from the Empire"
+ wh_elector_action_ask_to_break_name:0 "Leave the Empire"
+ wh_elector_desc:0 "Establishes an [concept_wh_elector] [concept_subject_type] relationship between two [Concept('concept_country', '$concept_countries|q$')]."
+ wh_elector_pact_desc:0 "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] is an [concept_wh_elector] of [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]."
+ wh_elector_action_notification_break_name:0 "Elector released"
+ wh_elector_action_notification_break_desc:0 "[INITIATOR_COUNTRY.GetName] have ended our [concept_wh_elector] status. We are independent once again."
+ wh_elector_action_notification_third_party_break_name:0 "[TARGET_COUNTRY.GetName] leaves the Empire"
+ wh_elector_action_notification_third_party_break_desc:0 "[TARGET_COUNTRY.GetName] has ended its [concept_wh_elector] status and left the Empire."
+ wh_elector_effect_desc_global:0 "Becomes an [concept_wh_elector]"
+ wh_elector_trigger_desc_global:0 "Is an [concept_wh_elector]"
+ wh_elector_trigger_false_desc_global:0 "Is #b not#! an [concept_wh_elector]"
+
+ # invented: the crown holder's muster (the static modifier wh_imperial_muster). Canon: Electors owe troops for the Emperor's wars and may ignore other demands (ACotE pp26, 115, as the epic dossier cites them: wiki footnotes, not first-hand reads)
+ wh_imperial_muster:0 "The Emperor's Muster"
+ wh_imperial_muster_desc:0 "The Imperial crown can call the Electors to arms when the Empire is attacked."
+
+ # invented: the war goal and play that take back an Elector who left (common/war_goal_types/39_wh_restore_elector.txt); modelled on vanilla's make_protectorate keys (diplomatic_plays_l_english.yml:373-375, 705-709)
+ dp_wh_restore_elector:0 "$war_goal_wh_restore_elector_type_name$"
+ dp_wh_restore_elector_tooltip:0 "#header Start a $dp_wh_restore_elector$ [concept_diplomatic_play]#!\n$TOOLTIP_DELIMITER$\n$dp_wh_restore_elector_desc$"
+ dp_wh_restore_elector_desc:0 "Sets the initiating [concept_war_goal] to force a former Elector back into the Empire as an [concept_wh_elector]. Costs no [concept_infamy], and no other [concept_war_goal] can be added."
+ war_goal_wh_restore_elector_type_name:0 "Restore Elector"
+ war_goal_wh_restore_elector_type_desc:0 "Force a [concept_country] that left the Empire to become an [concept_wh_elector] again."
+ war_goal_wh_restore_elector:0 "[WAR_GOAL_DRAFT.GetTarget.GetName] [concept_wh_elector]"
+ war_goal_wh_restore_elector_desc:0 "[WAR_GOAL_DRAFT.GetHolder.GetName] forces [WAR_GOAL_DRAFT.GetTarget.GetName] back into the Empire as an [concept_wh_elector]."
+ war_goal_wh_restore_elector_sway_desc:0 "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join your side by forcing [WAR_GOAL_DRAFT.GetTarget.GetName] back into the Empire as an [concept_wh_elector]."

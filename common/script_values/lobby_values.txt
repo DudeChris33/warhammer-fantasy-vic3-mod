@@ -222,6 +222,7 @@ pro_overlord_lobby_starting_appeasement = {
 					is_subject_type = subject_type_chartered_company
 					is_subject_type = subject_type_dominion
 					is_subject_type = subject_type_protectorate
+					is_subject_type = subject_type_wh_elector	# [#12134] counted with protectorates
 					is_subject_type = subject_type_tributary
 				}
 			}
@@ -278,6 +279,7 @@ anti_overlord_lobby_starting_appeasement = {
 					is_subject_type = subject_type_chartered_company
 					is_subject_type = subject_type_dominion
 					is_subject_type = subject_type_protectorate
+					is_subject_type = subject_type_wh_elector	# [#12134] counted with protectorates
 					is_subject_type = subject_type_tributary
 				}
 			}
