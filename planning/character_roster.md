@@ -2,7 +2,7 @@
 
 Hand-authored starting characters, one template per character in `common/character_templates/<region>.txt` and one `create_character` per template in `common/history/characters/<region>.txt`. Display names are in `localization/english/wh_characters_l_english.yml`. **Not loaded in-game**: nothing here is tested; Chris still has to check `logs/error.log`.
 
-**Coverage:** 94 characters across 74 tags (the Kislev court of #12084 adds five: 7 characters under KIS replace the 2 under KSV; the other counts below were not recounted; #12082 retired `BOL DOL ROP TRO VOL`, five tags with no canon ruler, which cut the no-ruler count from 90 to 85) (the 58 of the original 140 start tags, plus the 16 High Elf realms and colonies added by #10456 (every `c:TAG` block in `00_start_setup.txt` except the placeholder owner `UNO`; the 140 and the 89 below predate the Ulthuan tags)). The other 85 tags have no attested canon ruler and fall back to the culture-based `default` template.
+**Coverage:** 94 characters across 74 tags (the Kislev court of #12084 adds five: 7 characters under KIS replace the 2 under KSV; the other counts below were not recounted; #12082 retired `BOL DOL ROP TRO VOL`, five tags with no canon ruler, which cut the no-ruler count from 90 to 85) (the 58 of the original 140 start tags, plus the 16 High Elf realms and colonies added by #10456 (every `c:TAG` block in `00_start_setup.txt` except the placeholder owner `UNO`; the 140 and the 89 below predate the Ulthuan tags)). The other 82 tags have no authored ruler and fall back to the culture-based `default` template (82 recounted from the rows below after #12136: the rows reading "no canon ruler found" or "no ruler authored"; the 85 above predates #12136, which gave `MOO`, `MAR` and `LAU` rulers; `SYL`, `BRK` and `SCU` are left random by ruling). #12136 adds nine characters: Luitpold, Immanuel-Ferrand, Lotte, Agatha and Adalmann under `REI`, and one ruler each for `MOO` and `LAU`, two for `MAR`.
 
 **Start date:** 2502 IC, from `mapgen/config/country_history/README.md`; no separate defines entry pins it.
 
@@ -18,7 +18,7 @@ Hand-authored starting characters, one template per character in `common/charact
 | ESH | no canon ruler found | — | — | — | — |
 | MDR | no canon ruler found | — | — | — | — |
 | SAA | no canon ruler found | — | — | — | — |
-| SCU | no canon ruler found | — | — | — | — |
+| SCU | no ruler authored: left random (Chris, 2026-11-28: "random, we will return to them when we do the skaven deep dive"). Canon does name one: Thaumkrittle, Grey Seer and leader of Clan Scruten (C.L. Werner, Grey Seer ch.2, via the wiki; tenure undated for 2502) | — | — | Warhammer Fantasy Wiki "Thaumkrittle", "Clan Scruten" | — |
 | SKB | no canon ruler found | — | — | — | — |
 | SRY | no canon ruler found | — | — | — | — |
 | TAG | Ruler | Heir | Others | Source | Confidence |
@@ -43,7 +43,7 @@ Hand-authored starting characters, one template per character in `common/charact
 | BOR | Alberic de Bordeleaux | — | — | Warhammer Armies: Bretonnia | high |
 | BPR | no canon ruler found | — | — | — | — |
 | BRI | Theoderic de Brionne | — | — | https://whfb.lexicanum.com/wiki/Brionne (Duke Theodoric of Brionne) | medium |
-| BRK | no canon ruler found | — | — | — | — |
+| BRK | no canon ruler found: left random (Chris, 2026-11-28; an INVENTED Nurglite chieftain was the alternative) | — | — | — | — |
 | BRN | no canon ruler found | — | — | — | — |
 | BSB | Grumlok | — | Gazbag (general) | planning/tag_registry.md BSB row (Bloody Sunz, Grumlok & Gazbag) | low |
 | BTO | no canon ruler found | — | — | — | — |
@@ -100,21 +100,21 @@ Hand-authored starting characters, one template per character in `common/charact
 | KZF | no canon ruler found | — | — | — | — |
 | LAH | Neferata | — | — | Warhammer Armies: Vampire Counts (Neferata, Queen of Mysteries) | high |
 | LAN | no canon ruler found | — | — | — | — |
-| LAU | no canon ruler found | — | — | — | — |
+| LAU | Queen Marrisith | — | — | Warhammer Fantasy Wiki "Marrisith" (WFRP4 Archives of the Empire I pp.77, 80, 81, written for 2512); Lexicanum "Laurelorn Forest": "the current Queen, Marrisith", citing Archives of the Empire Vol I, "Laurelorn Forest", pp.72-86 (checked 2026-11-28, #12136) | medium |
 | LOT | Finubar the Seafarer | — | Korhil Lionmane (general), Aislinn (admiral) | Lexicanum "Finubar", "Korhil", "Aislinn"; Warhammer Armies: High Elves 4e p.27, 7e pp.50,70, 8e pp.28-31 | high |
 | LUC | no canon ruler found | — | — | — | — |
 | LYB | Khalida Neferher | — | — | Warhammer Armies: Tomb Kings (Queen Khalida of Lybaras) | medium |
 | LYO | Adalhard de Lyonesse | — | — | https://warhammerfantasy.fandom.com/wiki/Lyonesse (Duke Adalhard) | medium |
 | MAG | no canon ruler found | — | — | — | — |
 | MAH | no canon ruler found | — | — | — | — |
-| MAR | no canon ruler found | — | — | — | — |
+| MAR | Luitpold van Raemerswijk (Staadtholder) | — | Jaan van de Kuypers (IG leader, industrialists: the Merchant Houses) | Warhammer Fantasy Wiki "Luitpold van Rasmerswijk" and "House van Raemerswijk", "Jaan van de Kuypers" (WFRP1 Marienburg: Sold Down the River pp.26, 30-32, 68, all written for 2512; the Staadtholder is chosen yearly from the Ten, MSDtR pp.26-29, so a 2502 tenure is an assumption) | medium |
 | MAW | Skrag the Slaughterer | — | — | Total War: Warhammer III (Skrag the Slaughterer, Prophet of the Great Maw) | medium |
 | MGL | no canon ruler found | — | — | — | — |
 | MID | Boris Todbringer | — | Emil Valgeir (IG leader) | Warhammer Armies: Empire / Storm of Chaos (Ar-Ulric of Middenheim); https://whfb.lexicanum.com/wiki/Elector_Count_of_Middenland | low |
 | MIR | no canon ruler found | — | — | — | — |
 | MNF | no canon ruler found | — | — | — | — |
 | MON | no canon ruler found | — | — | — | — |
-| MOO | no canon ruler found | — | — | — | — |
+| MOO | Hisme Stoutheart (Elder of the Moot) | — | — | Warhammer Fantasy Wiki "Hisme Stoutheart" (Warhammer Armies: The Empire 6th ed. pp.4, 56; 7th ed. p.22, the Halfling Rebellion of 2502; 8th ed. p.13; WFRP2 Sigmar's Heirs pp.24, 59-61; The Prince of Altdorf) | medium |
 | MOR | no canon ruler found | — | — | — | — |
 | MOU | no canon ruler found | — | — | — | — |
 | MZN | Astragoth Ironhand | — | Zhatan the Black (general) | Chaos Dwarfs lore (Astragoth Ironhand, High Priest of Hashut); Chaos Dwarfs lore (Zhatan the Black, commander of the Tower of Zharr) | low |
@@ -135,7 +135,7 @@ Hand-authored starting characters, one template per character in `common/charact
 | RAS | no canon ruler found | — | — | — | — |
 | RDV | Snagla Grobspit | — | — | planning/tag_registry.md RDV row (Redvenom, Snagla Grobspit) | medium |
 | RED | Grimgor Ironhide | — | — | Warhammer Armies: Orcs & Goblins (Grimgor Ironhide) | high |
-| REI | Karl-Franz Holswig-Schliestein | — | Volkmar the Grim (IG leader), Balthasar Gelt (IG leader), Kurt Helborg (general), Ludwig Schwarzhelm (general) | Warhammer Armies: Empire (Emperor's Champion Ludwig Schwarzhelm); Warhammer Armies: Empire (Grand Theogonist Volkmar the Grim); Warhammer Armies: Empire (Reiksmarshal Kurt Helborg); Warhammer Armies: Empire (Supreme Patriarch Balthasar Gelt); https://whfb.lexicanum.com/wiki/Karl-Franz (crowned 2502 IC) | high |
+| REI | Karl-Franz Holswig-Schliestein | Prince Luitpold Holswig-Schliestein (Crown Prince) | Volkmar the Grim (IG leader), Balthasar Gelt (IG leader), Kurt Helborg (general), Ludwig Schwarzhelm (general), Immanuel-Ferrand Holswig-Schliestein (IG leader, landowners), Lotte Hochsvoll (IG leader, industrialists), Agatha von Böhrn (IG leader, petty bourgeoisie), Adalmann von Hopfberg (admiral of the First Fleet; created by the military-history generator, not in characters history) | Warhammer Armies: Empire (Emperor's Champion Ludwig Schwarzhelm); Warhammer Armies: Empire (Grand Theogonist Volkmar the Grim); Warhammer Armies: Empire (Reiksmarshal Kurt Helborg); Warhammer Armies: Empire (Supreme Patriarch Balthasar Gelt); https://whfb.lexicanum.com/wiki/Karl-Franz (crowned 2502 IC); #12136 (all written for 2512 unless noted): Luitpold: The Prince of Altdorf (Total War tie-in, set 2502) and WFRP4 Altdorf: Crown of the Empire p.18, Empire in Ruins p.5; Immanuel-Ferrand: WFRP4 Empire in Ruins p.12; Lotte Hochsvoll: WFRP4 Altdorf: Crown of the Empire p.20; Agatha von Böhrn: WFRP2 Sigmar's Heirs p.24, WFRP4 Core pp.55, 277-278; Adalmann von Hopfberg: WFRP4 Core p.277, WFRP2 Shades of Empire p.77 (all via the wiki, not read first-hand) | high for the Emperor, medium for the court |
 | REM | no canon ruler found | — | — | — | — |
 | RFG | Gorfang Rotgut | — | — | planning/tag_registry.md RFG row (Red Fangs, Gorfang Rotgut) | medium |
 | SAP | Teclis | — | — | Lexicanum "Teclis", "Tower of Hoeth" (ruling Saphery is our reading) | medium |
@@ -209,11 +209,30 @@ The mod's trait and ideology lists are vanilla's industrial-era set. Substitutio
 ## Canon that cannot be represented
 
 - **Lifespans.** Age handling is not tuned for long-lived races, so birth dates were shortened to a prime-of-life age: Dwarfs (Thorgrim, Ungrim, Belegar, Barundin, Byrrnoth, Alrik, Brokk, Kazador, Kazran, Burlok) have canon ages of one to several centuries, shown as roughly 60 to 90. Gelt (centuries), Kemmler and Astragoth are shortened the same way. Undead, Elves and the Treeman (Vlad, Neferata, Settra, Khatep, Khalida, Kemmler, Orion, Durthu, Naestra, Arahan, every High Elf character (#10456), the Slann Mazdamundi, Xltloc, Huinitenuchli and Adohi-Tehga, and the vampire Harkon) are also set `set_character_immortal = yes`. **Decision for Chris:** whether Dwarfs should be immortal too, since age-based death would end their reigns far earlier than canon.
-- **Heirs.** Only Katarin Bokha is an heir; tabletop names no heir for any other ruler.
+- **Heirs.** Only Katarin Bokha and Prince Luitpold (`REI`, #12136) are heirs. Luitpold: the Total War tie-in *The Prince of Altdorf* (set 2502) gives Karl Franz a young son, WFRP4 a legitimised son of Maria-Luise von Walfen who is heir before 2505 (Wolfgang Holswig-Abenauer is Crown Prince only 2505-2512, so he is left out); his birth year 2492 is INVENTED. The crown itself passes by election (#12140), the heir inherits Reikland.
 - **Kislev court (#12084, Chris 2026-11-27).** KSV was retired (#12082): all seven Kislev characters sit under `KIS` (templates `KIS_*`, loc `WHCHAR_KIS_*`). Canon gives no birth year for any of them, so every birth year is INVENTED: Boris Bokha 2460 (57 in 2517, when canon has him die; the old template said 2455), Katarin Bokha 2493 (inferred from "four years old in 2497"; the old template said 2490), Ivan Petrovich Straghov 2450, Pitr Sergeyev 2475, Tordimir Lubovasyn 2465, Alexei Kovovich 2462, Bianca Ostovich 2470. Four of the seven are attested only later (Sergeyev 2515, Lubovasyn c.2522, Kovovich 2521, Ostovich c.2522) and appear as people who existed, never with their Storm of Chaos stories. Katarin's Ice Witch power is post-2517 canon and is not represented; #12089 owns any trait for it. Ulrika Magdova is left out (she may already be undead in 2502).
-- **Admirals.** None authored: no named canon admiral is attached to any existing tag.
+- **Admirals.** One: Adalmann von Hopfberg, Sea Lord of the First Fleet (`REI`, #12136; WFRP4 Core p.277: senile and committed to the Great Hospice of Frederheim about 2500, the fleet running itself, so the `senile` trait is the canon state; birth 2430 INVENTED). He is created by `mapgen/generate_military_history.py` inside `REI`'s formations block (`names.REI.commanders` in `mapgen/config/military_history/formations.json`) and moved into the fleet with `transfer_to_formation`, so he has no entry in characters history. No other tag has a named canon admiral.
 - **Canon skipped (no matching tag or not alive at 2502):** Luthor Huss, Valten, Josef Bugman, Gotrek, Arkhan the Black, Mannfred von Carstein (template held for #7820, his return arc; canon return 2505 IC), Drazhoath the Ashen (Black Fortress is not a tag), Crusher Zogoth (Broken Tooth; dead before 2502), Greasus Goldtooth (no `GGT` start tag), Mallobaude and Merovech of Mousillon (2502 holder unclear), Ariel and Alarielle (no matching tag), Morvai (End Times only), Caradryan (takes no worldly orders), ULT (formable only, no characters). Invented rulers (no canon name): Thalorien Stormwatch (CHR), Aelindra Goldenwing (ELL), Mirithel Seaguard (FDW).
-- **Conflict flagged:** Zhufbar's king is Barundin Stoneheart in the novel *Grudgebearer* and Morgrim Ironforge in WFRP 4th ed.; Barundin was used. Talabecland's Helmut Feuerbach is shown at game start though canon has him go missing late in 2512.
+- **Conflict flagged:** Zhufbar's king is Barundin Stoneheart in the novel *Grudgebearer* and Morgrim Ironforge in WFRP 4th ed.; Barundin was used. Talabecland's Helmut Feuerbach is shown at game start as the army-book Elector; the earlier note that Lexicanum has him go missing late in 2512 is not supported by the sources read (#12136): WFRP4 has him Elector only from 2512 (Empire in Flames Companion), WFRP2 *Terror in Talabheim* p.49 (written for about 2522) has coup rumours, and nothing read has him missing.
+
+## Seats another canon line fills differently (#12136)
+
+The mod keeps the army-book Electors and the court Chris kept (2026-11-28); each kept seat has a WFRP4 line that differs, recorded here so a later pass does not take it for a mistake.
+
+| Seat | Kept | Another canon line |
+|---|---|---|
+| Grand Theogonist, `REI` IG leader (devout) | Volkmar the Grim (army books, *The Prince of Altdorf* 2502) | WFRP4 *Empire in Ruins*: Yorri XV holds the seat until 2512 (left out) |
+| Supreme Patriarch, `REI` IG leader (intelligentsia) | Balthasar Gelt | WFRP4: Thyrus Gormann until about 2512 (left out) |
+| `MID` Ar-Ulric, IG leader (devout) | Emil Valgeir | WFRP4: Ar-Ulric is Jarrick until 2512 |
+| `NLD`, `HOC`, `OSM` Electors | Theoderic Gausser, Aldebrand Ludenhof, Wolfram Hertwig (army books, *The Prince of Altdorf*) | WFRP4: Nordland, Hochland and Ostermark have no vote until 2512; Ostermark is a league under Maximilian Dachs |
+| `OST` Elector | Valmir von Raukov | *The Prince of Altdorf*: a von Koenigswald impostor; *Drachenfels*: Maximilian to 2505 |
+| `TAL` Elector | Helmut Feuerbach | WFRP4: Elector only from 2512; before him Gustav von Krieglitz, about twelve years old |
+| `STI` Elector | Alberich Haupt-Anderssen | WFRP4: about five years old in 2502 |
+| `AVE` Elector | Marius Leitdorf | WFRP2 *Sigmar's Heirs*, WFRP4: Ludmilla von Alptraum until his coup |
+| `WIS` Elector | Emmanuelle von Liebwitz | *Forges of Nuln* p.9: her father Konstantin until 2503 |
+| `REI` council | the three WFRP4 council members added (Immanuel-Ferrand, Lotte, Agatha) beside the army-book Volkmar and Gelt | WFRP4 says the Council of State is "unchanged since 2502": the court is mixed, each person marked by source. Left out for want of a free engine role: Yorri XV, Thyrus Gormann, Ullana Velten, Talene Feuerbach |
+| `MAR` | the Staadtholder of 2512 | the office is chosen yearly from the Ten, so a 2502 tenure is an assumption |
+| `LAU` | Queen Marrisith (2512 frame) | no other ruler is named |
 
 ## Cross-cutting notes for Chris
 

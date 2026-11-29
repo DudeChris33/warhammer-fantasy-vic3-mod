@@ -62,8 +62,9 @@
     {"name": "wh_formation_rei_reiksguard", "state": "STATE_REIKLAND_PROPER", "group": "cavalry", "battalions": 1, "source": "canon: the Reiksguard, Grand Order at Altdorf, HQ Castle Reikguard (research C2; Warhammer Armies: The Empire 7th/8th ed.)", "why": "The Emperor's own order at Altdorf; Reikland Proper's one slot of room."},
     {"name": "wh_formation_rei_knights_griffon", "state": "STATE_REIKWALD_FOREST", "group": "cavalry", "battalions": 1, "source": "canon: Knights Griffon, founded by Magnus 2305, training school in Grünburg (research C2); seat state INVENTED: canon gives no seat, so the state holding the Grünburg hub", "why": "Magnus's order in Reikland."}
    ],
-   "source": "canon: state troops in provincial colours, Reikland white (research C1, Uniforms & Heraldry of the Empire p.40); the First Fleet, renamed by Magnus, at the Reiksport in Altdorf, river-bound by Marienburg's tolls (research C4; wiki 'Imperial Navy', WFRP2 Shades of Empire)",
-   "why": "The Emperor's state army, his two orders and the only Imperial fleet of 2502."
+   "commanders": {"wh_formation_rei_first_fleet": ["REI_adalmann_von_hopfberg_template"]},
+   "source": "canon: state troops in provincial colours, Reikland white (research C1, Uniforms & Heraldry of the Empire p.40); the First Fleet, renamed by Magnus, at the Reiksport in Altdorf, river-bound by Marienburg's tolls (research C4; wiki 'Imperial Navy', WFRP2 Shades of Empire); its admiral Adalmann von Hopfberg, Sea Lord in WFRP4 Core p.277 (via the wiki, written for 2512; senile, in the Great Hospice of Frederheim since about 2500, the fleet running itself)",
+   "why": "The Emperor's state army, his two orders and the only Imperial fleet of 2502, with its admiral (#12136; Chris, 2026-11-28: \"sure\"): created with the fleet because characters history cannot attach him to a formation."
   },
   "MID": {
    "armies": {"region_the_empire": ["wh_formation_mid_state_troops"], "region_kislev": ["wh_formation_mid_schadensumpf"]},
