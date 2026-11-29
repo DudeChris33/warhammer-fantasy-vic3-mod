@@ -371,6 +371,12 @@
    "cities": 1,
    "canon_cities": []
   },
+  "STATE_CHAQUA": {
+   "area_px": 24938,
+   "arable_milli": 4084241,
+   "cities": 0,
+   "canon_cities": []
+  },
   "STATE_CHATEAU_LOVARRE": {
    "area_px": 229,
    "arable_milli": 12224,
@@ -497,6 +503,12 @@
    "cities": 0,
    "canon_cities": []
   },
+  "STATE_DEVOURER_ISLANDS": {
+   "area_px": 874,
+   "arable_milli": 365924,
+   "cities": 0,
+   "canon_cities": []
+  },
   "STATE_DIRETOWN": {
    "area_px": 8383,
    "arable_milli": 1592148,
@@ -572,12 +584,6 @@
   "STATE_DREAD_ROCK": {
    "area_px": 3905,
    "arable_milli": 487259,
-   "cities": 1,
-   "canon_cities": []
-  },
-  "STATE_DUSHYKA": {
-   "area_px": 2970,
-   "arable_milli": 972864,
    "cities": 1,
    "canon_cities": []
   },
@@ -866,12 +872,6 @@
   "STATE_GOROMADNY_COAST": {
    "area_px": 4581,
    "arable_milli": 1807583,
-   "cities": 1,
-   "canon_cities": []
-  },
-  "STATE_GOROMADNY_HOLD": {
-   "area_px": 3766,
-   "arable_milli": 148916,
    "cities": 1,
    "canon_cities": []
   },
@@ -1227,30 +1227,6 @@
    "cities": 0,
    "canon_cities": []
   },
-  "STATE_LAND_078": {
-   "area_px": 2246,
-   "arable_milli": 1950762,
-   "cities": 1,
-   "canon_cities": []
-  },
-  "STATE_LAND_079": {
-   "area_px": 15614,
-   "arable_milli": 11064349,
-   "cities": 1,
-   "canon_cities": []
-  },
-  "STATE_LAND_126": {
-   "area_px": 1204,
-   "arable_milli": 59336,
-   "cities": 0,
-   "canon_cities": []
-  },
-  "STATE_LAND_162": {
-   "area_px": 874,
-   "arable_milli": 365924,
-   "cities": 0,
-   "canon_cities": []
-  },
   "STATE_LAND_166": {
    "area_px": 8634,
    "arable_milli": 1469067,
@@ -1302,12 +1278,6 @@
   "STATE_LAND_369": {
    "area_px": 5768,
    "arable_milli": 942445,
-   "cities": 0,
-   "canon_cities": []
-  },
-  "STATE_LAND_385": {
-   "area_px": 3287,
-   "arable_milli": 1550418,
    "cities": 0,
    "canon_cities": []
   },
@@ -1423,18 +1393,6 @@
    "area_px": 298603,
    "arable_milli": 51323040,
    "cities": 0,
-   "canon_cities": []
-  },
-  "STATE_LAND_735": {
-   "area_px": 1527,
-   "arable_milli": 717015,
-   "cities": 0,
-   "canon_cities": []
-  },
-  "STATE_LAND_736": {
-   "area_px": 9018,
-   "arable_milli": 4836401,
-   "cities": 1,
    "canon_cities": []
   },
   "STATE_LAND_737": {
@@ -1593,12 +1551,6 @@
    "cities": 0,
    "canon_cities": []
   },
-  "STATE_LAND_763": {
-   "area_px": 24938,
-   "arable_milli": 4084241,
-   "cities": 0,
-   "canon_cities": []
-  },
   "STATE_LAURELORN_FOREST": {
    "area_px": 1487,
    "arable_milli": 1272176,
@@ -1620,6 +1572,12 @@
   "STATE_LOTHERN_WEST": {
    "area_px": 2512,
    "arable_milli": 124242,
+   "cities": 0,
+   "canon_cities": []
+  },
+  "STATE_LUMBRIA": {
+   "area_px": 3287,
+   "arable_milli": 1550418,
    "cities": 0,
    "canon_cities": []
   },
@@ -1941,6 +1899,12 @@
    "cities": 0,
    "canon_cities": []
   },
+  "STATE_NORTH_LYNSK": {
+   "area_px": 5784,
+   "arable_milli": 1172203,
+   "cities": 1,
+   "canon_cities": []
+  },
   "STATE_NORTH_NORSE_COAST": {
    "area_px": 1972,
    "arable_milli": 344261,
@@ -1951,6 +1915,12 @@
    "area_px": 2636,
    "arable_milli": 1202305,
    "cities": 1,
+   "canon_cities": []
+  },
+  "STATE_NORTH_QUENELLES": {
+   "area_px": 1527,
+   "arable_milli": 717015,
+   "cities": 0,
    "canon_cities": []
   },
   "STATE_NORTH_SHIFTING_ISLES": {
@@ -2096,6 +2066,12 @@
   "STATE_PLAINS_OF_LUCCINI": {
    "area_px": 3234,
    "arable_milli": 1736357,
+   "cities": 1,
+   "canon_cities": []
+  },
+  "STATE_PLAIN_OF_BATTLES": {
+   "area_px": 9018,
+   "arable_milli": 4836401,
    "cities": 1,
    "canon_cities": []
   },
@@ -2265,6 +2241,12 @@
    "area_px": 4481,
    "arable_milli": 3684357,
    "cities": 1,
+   "canon_cities": []
+  },
+  "STATE_SORCERERS_ISLANDS": {
+   "area_px": 1204,
+   "arable_milli": 59336,
+   "cities": 0,
    "canon_cities": []
   },
   "STATE_SOUR_CRAGS": {
@@ -2526,8 +2508,20 @@
    "canon_cities": []
   },
   "STATE_THE_GOLINYI": {
-   "area_px": 5784,
-   "arable_milli": 1172203,
+   "area_px": 2970,
+   "arable_milli": 972864,
+   "cities": 1,
+   "canon_cities": []
+  },
+  "STATE_THE_GOROMADNY": {
+   "area_px": 3766,
+   "arable_milli": 148916,
+   "cities": 1,
+   "canon_cities": []
+  },
+  "STATE_THE_LOST_ROAD": {
+   "area_px": 2246,
+   "arable_milli": 1950762,
    "cities": 1,
    "canon_cities": []
   },
@@ -2876,6 +2870,12 @@
   "STATE_WEST_SYLVANIA": {
    "area_px": 2749,
    "arable_milli": 1106870,
+   "cities": 1,
+   "canon_cities": []
+  },
+  "STATE_WHALE_COAST": {
+   "area_px": 15614,
+   "arable_milli": 11064349,
    "cities": 1,
    "canon_cities": []
   },

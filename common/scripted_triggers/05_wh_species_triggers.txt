@@ -1,14 +1,18 @@
 ﻿# Lizardmen species triggers [#8465]. The four Lizardmen species (slann, skink, saurus, kroxigor) are separate
 # cultures that differ only by heritage, all in heritage_group_lizardmen (common/cultures/lizardmen.txt). Which work
 # a species does is pinned in common/pop_types/*.txt: the last branch of a pop type's qualifications multiplies by 0
-# (desc QUALIFICATIONS_WH_SPECIES) for a pop of a Lizardmen species not spawned for that work (#10188):
+# (desc QUALIFICATIONS_WH_SPECIES) for a pop of a Lizardmen species not spawned for that work (#10188), and only
+# while its owner keeps law_lizardmen_caste_enforced (law-gated: Chris, 2026-11-28; the wh_pop_caste_bar_* triggers):
 #   civilian professions (academics, aristocrats, bureaucrats, capitalists, clergymen, clerks, engineers, farmers,
 #     machinists, shopkeepers) - Skinks only (capitalists included: Chris, 2026-11-23);
 #   officers - Saurus only;
 #   peasants - no bar.
+# Under law_lizardmen_caste_relaxed, or under a foreign owner without the law, the species may take any work.
 # Soldiers, laborers and slaves have no qualifications block (can_always_hire), so the bars that would pin them
 # (the two *_or_kroxigor triggers and wh_pop_is_lizardmen) are a pending probe, not yet applied.
 # No Slann pops are placed at start: the Slann appear as characters only.
+# The caste system that sorts the species into strata: lizardmen_caste_system (common/social_hierarchies/,
+# common/social_classes/01_lizardmen_caste_system.txt) with lawgroup_lizardmen_caste (common/laws/00_lizardmen_caste.txt).
 # All triggers are pop scope except wh_state_is_lizardmen_homeland (state scope).
 
 # Pop is of any Lizardmen species.
@@ -35,6 +39,19 @@ wh_pop_lizardmen_not_saurus = {
 		has_discrimination_trait_group = heritage_group_lizardmen
 		NOT = { has_discrimination_trait = heritage_saurus }
 	}
+}
+
+# The law-gated bars the pop types use: the species test above, only while the owner enforces the caste law.
+# Civilian professions: a non-Skink Lizardmen pop under law_lizardmen_caste_enforced.
+wh_pop_caste_bar_civilian = {
+	wh_pop_lizardmen_not_skink = yes
+	owner ?= { has_law = law_type:law_lizardmen_caste_enforced }
+}
+
+# Officers: a non-Saurus Lizardmen pop under law_lizardmen_caste_enforced.
+wh_pop_caste_bar_officers = {
+	wh_pop_lizardmen_not_saurus = yes
+	owner ?= { has_law = law_type:law_lizardmen_caste_enforced }
 }
 
 # Lizardmen pop that is neither Saurus nor Kroxigor: would be barred from soldiers (probe).

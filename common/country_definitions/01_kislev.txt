@@ -20,25 +20,17 @@
 # Country display names/adjectives live in localization/english/countries_kislev_l_english.yml.
 # The KIS formation rule lives in common/country_formation/01_kislev_formables.txt.
 
-################ KIS — Kislev; the formable united Tzardom ################
-# Formable only: United Kislev carries BOTH founding peoples, gospodar and ungol.
+################ KIS — Kislev; the united Tzardom ################
+# Starts as one Tzardom owning 17 states (Chris, 2026-11-28, #12081), so its colour is the painted legend colour
+# (mapgen/config/state_ownership_legend.json). United Kislev carries BOTH founding peoples, gospodar and ungol.
+# ERE, PRA and UNG are kept for release (#12082); the six other Kislev tags are retired. The formation rule is kept for a broken-up Tzardom.
 
 KIS = {
 	color = { 96 128 168 }
 	country_type = recognized
 	tier = kingdom
 	cultures = { gospodar ungol }
-	capital = STATE_THE_DOBRYRION # Kislev city, held by KSV at start
-}
-
-################ KSV — Kislev; the capital oblast and the Tzar's seat ################
-
-KSV = {
-	color = { 133 143 182 }
-	country_type = recognized
-	tier = grand_principality
-	cultures = { gospodar }
-	capital = STATE_THE_DOBRYRION # Kislev
+	capital = STATE_THE_DOBRYRION # Kislev city, held by KIS at start
 }
 
 ################ ERE — Erengrad; the western port city, gospodar-founded amid Ungol lands ################
@@ -69,60 +61,4 @@ UNG = {
 	tier = principality
 	cultures = { ungol }
 	capital = STATE_UNGOL_STEPPES # non-canon (C2): largest owned state, 14 provinces
-}
-
-################ TRO — Troll Country; the far north-western frontier oblast ################
-
-TRO = {
-	color = { 132 148 156 }
-	country_type = unrecognized
-	tier = principality
-	cultures = { ungol }
-	# The eponymous state; its city hub (Todtheim) is a map-placed name, not an attested seat.
-	# LORE FLAG.
-	capital = STATE_TROLL_COUNTRY
-}
-
-################ BOL — Bolgasgrad; a northern oblast town ################
-
-BOL = {
-	color = { 126 139 162 }
-	country_type = recognized
-	tier = principality
-	cultures = { gospodar }
-	# Bolgasgrad is the port hub of STATE_EASTERN_OBLAST, which PRA holds; BOL itself holds
-	# STATE_DUSHYKA and STATE_NORTHERN_OBLAST. C1 keeps the canon seat. LORE FLAG.
-	capital = STATE_EASTERN_OBLAST # Bolgasgrad
-}
-
-################ VOL — Volksgrad; an oblast town ################
-
-VOL = {
-	color = { 138 160 190 }
-	country_type = recognized
-	tier = principality
-	cultures = { gospodar }
-	# Volksgrad is the farm hub of STATE_EASTERN_OBLAST, which PRA holds; VOL itself holds
-	# STATE_GOROMADNY_HOLD and STATE_SEPUKZY. C1 keeps the canon seat. LORE FLAG.
-	capital = STATE_EASTERN_OBLAST # Volksgrad
-}
-
-################ DOL — Dolgan; the old eastern horse-tribe ################
-
-DOL = {
-	color = { 176 161 126 }
-	country_type = unrecognized
-	tier = principality
-	cultures = { ungol }
-	capital = STATE_THE_GOLINYI # non-canon (C2): largest owned state, 22 provinces
-}
-
-################ ROP — Roppsmenn; the old northern tribe ################
-
-ROP = {
-	color = { 124 132 110 }
-	country_type = unrecognized
-	tier = principality
-	cultures = { ungol }
-	capital = STATE_KISLEV_FOOTHILLS # non-canon (C2): largest owned state, 14 provinces
 }

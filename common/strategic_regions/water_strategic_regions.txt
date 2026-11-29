@@ -678,8 +678,8 @@ region_shard_coast = {
 	states = { STATE_SHARD_COAST }
 }
 
-region_sorcerers_islands = {
-	states = { STATE_SORCERERS_ISLANDS }
+region_sorcerers_islands_waters = {
+	states = { STATE_SORCERERS_ISLANDS_WATERS }
 }
 
 region_sour_sea = {

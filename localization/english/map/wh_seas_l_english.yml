@@ -169,7 +169,7 @@
  STATE_SEA_OF_WRATH_06:0 "Sea of Wrath"
  STATE_SERPENT_COAST:0 "Serpent Coast"
  STATE_SHARD_COAST:0 "Shard Coast"
- STATE_SORCERERS_ISLANDS:0 "Sorcerers Islands"
+ STATE_SORCERERS_ISLANDS_WATERS:0 "Sorcerers Islands Waters"
  STATE_SOUR_SEA:0 "Sour Sea"
  STATE_SOUTHERN_BOILING_SEA:0 "Southern Boiling Sea"
  STATE_SOUTHERN_GREAT_OCEAN_02:0 "Southern Great Ocean"

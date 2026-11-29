@@ -19,7 +19,7 @@
     {
       "id": 1,
       "name": "temperate",
-      "land_cells": 109787
+      "land_cells": 105598
     },
     {
       "id": 2,
@@ -29,7 +29,7 @@
     {
       "id": 3,
       "name": "wasteland",
-      "land_cells": 42754
+      "land_cells": 42745
     },
     {
       "id": 4,
@@ -39,12 +39,12 @@
     {
       "id": 5,
       "name": "island",
-      "land_cells": 11021
+      "land_cells": 11364
     },
     {
       "id": 6,
       "name": "frozen",
-      "land_cells": 171493
+      "land_cells": 177606
     },
     {
       "id": 7,
@@ -54,17 +54,17 @@
     {
       "id": 8,
       "name": "jungle",
-      "land_cells": 117493
+      "land_cells": 132028
     },
     {
       "id": 9,
       "name": "savannah",
-      "land_cells": 41998
+      "land_cells": 29493
     },
     {
       "id": 10,
       "name": "desert",
-      "land_cells": 60623
+      "land_cells": 56335
     },
     {
       "id": 11,
@@ -82,12 +82,12 @@
     "provinces_index.json": "e624573e234f883ebd0afdb5030c8f3607e52574cde0459db1bd9132bac3de20",
     "land_regions_index.json": "5073af3d6367ba5b7147d9e8a5bff7c79dc7b072c179e300d434caf1272ebabb",
     "hub_worksheet.json": "d75494d6ddddbdfad0c5bbee0a135da75219d939306e1709856d0a25aadd5b7b",
-    "climate_overrides.json": "d606dc1c1df41d4c2a6355c11d25c08ba4556c91b36572a333e7cda2dfd2c1f2",
+    "climate_overrides.json": "2dd6c2e3119fafca22580b36194501e76efa4bc63e68abe82a22d9b00a2da294",
     "climate_oldworld_pairs.json": "0644eb6e887302c207b9cf75265520b217bc1af65e1b08b74a1998d05eb48399",
     "land_sea_mask.png": "9beec87ac3f5585aefcc39bcf74a879fb792c8bdc8277769154e768e81664b62",
     "lake_mask.png": "6ca50fc417fb052fa4361894a45fdf83a0d75efe998da7879229d1179e5813d1",
     "heightmap.png": "23aa7c9f09d6d17ab6a2bfe8f70dbad0ad50ea4c91967bcb7a6cd16100116852",
-    "climate_zones.png layer_sha256": "2eccdb0cb0a2e2f7080bdff4dcc3cc38b0bd37be30306eeb47fadd9c2f7643fc"
+    "climate_zones.png layer_sha256": "3151ac6f6c741ca4799f2044db8d98efe2bdb84172aa01355d1f236b90bb61f9"
   },
-  "grid_sha256": "b2f961cbd54b83b2821581bd9337352489a1f7865ade71247df95b80a6444aa8"
+  "grid_sha256": "a754e482502ceb776ee0f4d931af4ca8e3d06e8064b50bd5981bdc89a4ad2f08"
 }

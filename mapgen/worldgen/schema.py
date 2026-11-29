@@ -1189,102 +1189,257 @@ def load_arable_lore(path: Path, canvas: tuple[int, int] | None = None) -> list[
 
 
 # ---------------------------------------------------------------------------
-# Climate lore patches (board #8208)
+# Climate assignment table (board #11869)
 # ---------------------------------------------------------------------------
 #
-# Hand-authored places where the setting overrules the physical climate model
-# (``worldgen.climate``). A patch is a canvas polygon with a feathered edge that
-# adds ``temp_c`` to both seasons' temperature and multiplies both seasons' rain
-# by ``rain_factor``; the classifier then decides the zone. It never forces one.
-# ``target`` names the zones the patch is meant to produce and ``source`` cites the
-# canon; the index reports how often it hits (``target_share``).
+# The climate layer is assigned first and simulated only as a last resort (Chris,
+# 2026-11-22): every land cell takes, in order, the zone of a cited row of
+# ``mapgen/config/climate_assignment.json`` (canon over parallel), else the Total War
+# ground class through the file's class table, else the physical model of
+# ``worldgen.climate``. A row is a set of states (each resolved by the land region its
+# anchor lies in), a canvas polygon, or one of Ulthuan's three masks
+# (``worldgen.ulthuan_climate``); its rank is its best source tag (``canon:`` over
+# ``parallel:``) and inside a rank the later row in the file wins. Every source string
+# starts with its tag and ends, after the last ``" | "``, with where it was read: a
+# ``sources/wiki/`` page path or a URL. The rasterizing core is
+# ``worldgen.climate_assignment``; this loader only refuses malformed rows.
 
-_CLIMATE_LORE_KEYS = frozenset({"name", "polygon", "feather_px", "temp_c", "rain_factor",
-                                "target", "reason", "source", "_comment", "note"})
-CLIMATE_LORE_TEMP_BOUNDS = (-15.0, 15.0)
-CLIMATE_LORE_RAIN_BOUNDS = (0.2, 3.0)
+CLIMATE_ASSIGNMENT_TAGS = ("canon:", "parallel:")
+CLIMATE_ULTHUAN_SELECTORS = ("rule", "nagarythe", "mountains")
+_CLIMATE_ROW_KEYS = frozenset({"name", "zone", "sources", "states", "polygon", "ulthuan", "note"})
+_CLIMATE_SELECTORS = ("states", "polygon", "ulthuan")
+_CLIMATE_TOP_KEYS = frozenset({"_comment", "tww3", "rows", "soften"})
+_CLIMATE_SOFTEN_KEYS = frozenset({"amplitude_px", "sigma_px", "min_fragment_px", "close_gaps_px",
+                                  "majority_sigma_px", "min_component_px", "note"})
+_CLIMATE_TWW3_KEYS = frozenset({"source", "classes", "note"})
+_CITED_AT = re.compile(r"(sources/wiki/\S.*\.wiki|https?://\S+)$")
+
+
+def _climate_source(value, ctx: str, tags: tuple[str, ...]) -> str:
+    """One citation: a known tag first, then the claim, then ``" | "`` and where it was read."""
+    s = _as_str(value, ctx).strip()
+    tag = next((t for t in tags if s.startswith(t)), None)
+    if tag is None:
+        raise SchemaError(f"{ctx}: must start with one of {list(tags)}, got {s[:40]!r}")
+    if " | " not in s or not s[len(tag):].split(" | ")[0].strip():
+        raise SchemaError(f"{ctx}: expected '{tag} <claim> | <where it was read>', got {s[:60]!r}")
+    where = s.rsplit(" | ", 1)[1].strip()
+    if not _CITED_AT.fullmatch(where):
+        raise SchemaError(f"{ctx}: must end with a sources/wiki/ page path or a URL after ' | ', got {where!r}")
+    return s
 
 
 @dataclass(frozen=True)
-class ClimateLorePatch:
-    """One lore climate patch (see the section comment). Polygon vertices are canvas
-    px and must lie inside the canvas; the drawn line is the 50% line of the feather."""
+class ClimateStateRef:
+    """A state of a ``states`` row: its key (checked by ``generate_land_regions.py``) and an anchor."""
+
+    state: str
+    anchor: tuple[int, int]
+
+
+@dataclass(frozen=True)
+class ClimateRow:
+    """One row of the climate assignment table. Exactly one of ``states`` / ``polygon`` /
+    ``ulthuan`` is set; ``zone`` is ``None`` only for the ``ulthuan: "rule"`` row, which takes
+    the zone of ``ulthuan_climate.json`` so the value is stated once."""
 
     name: str
-    polygon: tuple[tuple[int, int], ...]
-    feather_px: float
-    temp_c: float
-    rain_factor: float
-    target: tuple[str, ...]
-    reason: str
-    source: str
+    zone: str | None
+    sources: tuple[str, ...]
+    states: tuple[ClimateStateRef, ...] = ()
+    polygon: tuple[tuple[int, int], ...] = ()
+    ulthuan: str = ""
+    note: str = ""
+
+    @property
+    def selector(self) -> str:
+        return "states" if self.states else "polygon" if self.polygon else "ulthuan"
+
+    @property
+    def tags(self) -> frozenset[str]:
+        """The source kinds this row cites (``canon`` / ``parallel``)."""
+        return frozenset(s.split(":", 1)[0] for s in self.sources)
+
+    @property
+    def rank(self) -> int:
+        """1 for a row citing canon, 0 for a parallel-only row: canon beats parallel on every cell."""
+        return 1 if "canon" in self.tags else 0
 
     @classmethod
     def from_dict(cls, d: dict, ctx: str, canvas: tuple[int, int] | None,
-                  codes: "list[str] | tuple[str, ...]") -> "ClimateLorePatch":
+                  codes: "list[str] | tuple[str, ...]") -> "ClimateRow":
         if not isinstance(d, dict):
             raise SchemaError(f"{ctx}: expected an object, got {type(d).__name__}")
-        name = _as_str(_require(d, "name", ctx), f"{ctx}.name")
+        name = _as_str(_require(d, "name", ctx), f"{ctx}.name").strip()
         if not name:
             raise SchemaError(f"{ctx}.name: must be a non-empty string")
         ctx = f"{ctx}({name})"
-        unknown = sorted(set(d) - _CLIMATE_LORE_KEYS)
+        unknown = sorted(set(d) - _CLIMATE_ROW_KEYS)
         if unknown:
             raise SchemaError(f"{ctx}: unknown keys {unknown} (a misspelt key would be silently ignored)")
-        polygon = _as_seed_list(_require(d, "polygon", ctx), f"{ctx}.polygon", canvas)
-        if len(polygon) < 3:
-            raise SchemaError(f"{ctx}.polygon: needs at least 3 vertices, got {len(polygon)}")
-        feather = _as_number(_require(d, "feather_px", ctx), f"{ctx}.feather_px")
-        if feather <= 0:
-            raise SchemaError(f"{ctx}.feather_px: must be > 0, got {feather}")
-        temp_c = _as_number(d.get("temp_c", 0.0), f"{ctx}.temp_c")
-        rain = _as_number(d.get("rain_factor", 1.0), f"{ctx}.rain_factor")
-        lo, hi = CLIMATE_LORE_TEMP_BOUNDS
-        if not lo <= temp_c <= hi:
-            raise SchemaError(f"{ctx}.temp_c: must be within [{lo}, {hi}], got {temp_c}")
-        lo, hi = CLIMATE_LORE_RAIN_BOUNDS
-        if not lo <= rain <= hi:
-            raise SchemaError(f"{ctx}.rain_factor: must be within [{lo}, {hi}], got {rain}")
-        if temp_c == 0.0 and rain == 1.0:
-            raise SchemaError(f"{ctx}: neutral patch (temp_c 0 and rain_factor 1) changes nothing")
-        target_raw = _require(d, "target", ctx)
-        if not isinstance(target_raw, list) or not target_raw:
-            raise SchemaError(f"{ctx}.target: expected a non-empty list of zone codes")
-        target = tuple(_as_str(t, f"{ctx}.target[{i}]") for i, t in enumerate(target_raw))
-        bad = [t for t in target if t not in codes]
-        if bad:
-            raise SchemaError(f"{ctx}.target: unknown zone codes {bad}; valid: {list(codes)}")
-        reason = _as_str(_require(d, "reason", ctx), f"{ctx}.reason")
-        if not reason:
-            raise SchemaError(f"{ctx}.reason: must be a non-empty string")
-        source = _as_str(_require(d, "source", ctx), f"{ctx}.source")
-        if not source.startswith("canon:") or not source[len("canon:"):].strip():
-            raise SchemaError(f"{ctx}.source: must start with 'canon:' and cite a source, got {source!r}")
-        return cls(name=name, polygon=polygon, feather_px=float(feather), temp_c=float(temp_c),
-                   rain_factor=float(rain), target=target, reason=reason, source=source)
+        chosen = [k for k in _CLIMATE_SELECTORS if k in d]
+        if len(chosen) != 1:
+            raise SchemaError(f"{ctx}: needs exactly one selector of {list(_CLIMATE_SELECTORS)}, got {chosen}")
+        raw_src = _require(d, "sources", ctx)
+        if not isinstance(raw_src, list) or not raw_src:
+            raise SchemaError(f"{ctx}.sources: expected a non-empty list (no row without a source)")
+        sources = tuple(_climate_source(s, f"{ctx}.sources[{i}]", CLIMATE_ASSIGNMENT_TAGS)
+                        for i, s in enumerate(raw_src))
+        states: tuple[ClimateStateRef, ...] = ()
+        polygon: tuple[tuple[int, int], ...] = ()
+        ulthuan = ""
+        if chosen[0] == "states":
+            raw = d["states"]
+            if not isinstance(raw, list) or not raw:
+                raise SchemaError(f"{ctx}.states: expected a non-empty list")
+            refs, seen = [], set()
+            for i, e in enumerate(raw):
+                ectx = f"{ctx}.states[{i}]"
+                if not isinstance(e, dict) or set(e) != {"state", "anchor"}:
+                    raise SchemaError(f"{ectx}: expected {{\"state\": \"STATE_X\", \"anchor\": [x, y]}}")
+                key = _as_str(e["state"], f"{ectx}.state")
+                if not key.startswith("STATE_") or key in seen:
+                    raise SchemaError(f"{ectx}: state {key!r} is not a STATE_ key or is repeated in the row")
+                seen.add(key)
+                (anchor,) = _as_seed_list([e["anchor"]], f"{ectx}.anchor", canvas)
+                refs.append(ClimateStateRef(key, anchor))
+            states = tuple(refs)
+        elif chosen[0] == "polygon":
+            polygon = _as_seed_list(d["polygon"], f"{ctx}.polygon", canvas)
+            if len(polygon) < 3:
+                raise SchemaError(f"{ctx}.polygon: needs at least 3 vertices, got {len(polygon)}")
+        else:
+            ulthuan = _as_str(d["ulthuan"], f"{ctx}.ulthuan")
+            if ulthuan not in CLIMATE_ULTHUAN_SELECTORS:
+                raise SchemaError(f"{ctx}.ulthuan: must be one of {list(CLIMATE_ULTHUAN_SELECTORS)}, got {ulthuan!r}")
+        if ulthuan == "rule":
+            if "zone" in d:
+                raise SchemaError(f"{ctx}: the ulthuan \"rule\" row takes its zone from ulthuan_climate.json; "
+                                  f"drop its 'zone'")
+            zone = None
+        else:
+            zone = _as_str(_require(d, "zone", ctx), f"{ctx}.zone")
+            if zone not in codes:
+                raise SchemaError(f"{ctx}.zone: unknown zone code {zone!r}; valid: {list(codes)}")
+        note = _as_str(d.get("note", ""), f"{ctx}.note")
+        return cls(name=name, zone=zone, sources=sources, states=states, polygon=polygon,
+                   ulthuan=ulthuan, note=note)
 
 
-def load_climate_lore(path: Path, canvas: tuple[int, int] | None,
-                      codes: "list[str] | tuple[str, ...]") -> list[ClimateLorePatch]:
-    """Load + validate the committed climate lore patches (authored order kept).
+@dataclass(frozen=True)
+class ClimateBand:
+    """One latitude band of a Total War class: ``zone`` where ``abs(lat) < max_abs_lat``
+    (``None`` = every latitude left)."""
 
-    Top-level ``{"patches": [...]}``. Unlike :func:`load_arable_lore` an empty list is
-    valid and means the physical model alone. A missing file is an error: it is
-    committed and always read, so a deletion cannot silently drop the lore.
-    """
+    max_abs_lat: float | None
+    zone: str
+
+
+@dataclass(frozen=True)
+class ClimateAssignment:
+    rows: tuple[ClimateRow, ...]
+    tww3_source: str
+    tww3_classes: dict  # class name -> tuple[ClimateBand, ...]
+    soften: dict | None = None  # {"amplitude_px", "sigma_px", "min_fragment_px", "note"}; None = hard polygon edges
+
+
+def load_climate_assignment(path: Path, canvas: tuple[int, int] | None,
+                            codes: "list[str] | tuple[str, ...]",
+                            class_names: "list[str] | tuple[str, ...]") -> ClimateAssignment:
+    """Load + validate the climate assignment table (authored order kept: it is the precedence
+    inside a rank). ``class_names`` are the Total War classes the ``tww3`` table must give every
+    one of (``generate_terrain_masks.BIOME_NAMES[1:]``); a missing or extra class is an error,
+    and so is a band list whose last band is bounded or whose bounds do not increase."""
     ctx = path.name
     data = _load_json(path)
-    raw = _require(data, "patches", ctx)
-    if not isinstance(raw, list):
-        raise SchemaError(f"{ctx}.patches: expected a list")
-    patches = [ClimateLorePatch.from_dict(p, f"{ctx}.patches[{i}]", canvas, codes)
-               for i, p in enumerate(raw)]
+    if not isinstance(data, dict):
+        raise SchemaError(f"{ctx}: expected an object")
+    unknown = sorted(set(data) - _CLIMATE_TOP_KEYS)
+    if unknown:
+        raise SchemaError(f"{ctx}: unknown keys {unknown}")
+    raw_rows = _require(data, "rows", ctx)
+    if not isinstance(raw_rows, list) or not raw_rows:
+        raise SchemaError(f"{ctx}.rows: expected a non-empty list")
+    rows = tuple(ClimateRow.from_dict(r, f"{ctx}.rows[{i}]", canvas, codes) for i, r in enumerate(raw_rows))
     seen: set[str] = set()
-    for p in patches:
-        if p.name in seen:
-            raise SchemaError(f"{ctx}: duplicate patch name '{p.name}'")
-        seen.add(p.name)
-    return patches
+    for r in rows:
+        if r.name in seen:
+            raise SchemaError(f"{ctx}: duplicate row name {r.name!r}")
+        seen.add(r.name)
+    for sel in CLIMATE_ULTHUAN_SELECTORS:
+        n = sum(1 for r in rows if r.ulthuan == sel)
+        if n > 1 or (sel == "rule" and n != 1):
+            raise SchemaError(f"{ctx}: needs {'exactly' if sel == 'rule' else 'at most'} one ulthuan "
+                              f"{sel!r} row, got {n}")
+    tw = _require(data, "tww3", ctx)
+    tctx = f"{ctx}.tww3"
+    if not isinstance(tw, dict):
+        raise SchemaError(f"{tctx}: expected an object")
+    unknown = sorted(set(tw) - _CLIMATE_TWW3_KEYS)
+    if unknown:
+        raise SchemaError(f"{tctx}: unknown keys {unknown}")
+    source = _as_str(_require(tw, "source", tctx), f"{tctx}.source").strip()
+    if not source.startswith("tww3:") or not source[len("tww3:"):].strip():
+        raise SchemaError(f"{tctx}.source: must start with 'tww3:' and cite the map, got {source[:40]!r}")
+    classes_raw = _require(tw, "classes", tctx)
+    if not isinstance(classes_raw, dict):
+        raise SchemaError(f"{tctx}.classes: expected an object of class name -> bands")
+    missing = [c for c in class_names if c not in classes_raw]
+    extra = sorted(set(classes_raw) - set(class_names))
+    if missing or extra:
+        raise SchemaError(f"{tctx}.classes: missing {missing}, unknown {extra} (every class needs a zone)")
+    classes: dict = {}
+    for cname in class_names:
+        bands_raw = classes_raw[cname]
+        bctx = f"{tctx}.classes.{cname}"
+        if not isinstance(bands_raw, list) or not bands_raw:
+            raise SchemaError(f"{bctx}: expected a non-empty list of bands")
+        bands, last = [], -1.0
+        for i, b in enumerate(bands_raw):
+            ictx = f"{bctx}[{i}]"
+            if not isinstance(b, dict) or not set(b) <= {"max_abs_lat", "zone"} or "zone" not in b:
+                raise SchemaError(f"{ictx}: expected {{\"max_abs_lat\": n, \"zone\": code}} or {{\"zone\": code}}")
+            zone = _as_str(b["zone"], f"{ictx}.zone")
+            if zone not in codes:
+                raise SchemaError(f"{ictx}.zone: unknown zone code {zone!r}")
+            final = i == len(bands_raw) - 1
+            if final != ("max_abs_lat" not in b):
+                raise SchemaError(f"{ictx}: only the last band, and always the last band, has no max_abs_lat")
+            mx = None if final else _as_number(b["max_abs_lat"], f"{ictx}.max_abs_lat")
+            if mx is not None:
+                if not (last < mx <= 90.0):
+                    raise SchemaError(f"{ictx}.max_abs_lat: bands must increase within (0, 90], got {mx}")
+                last = mx
+            bands.append(ClimateBand(mx, zone))
+        classes[cname] = tuple(bands)
+    soften = None
+    if "soften" in data:
+        sctx = f"{ctx}.soften"
+        sf = data["soften"]
+        if not isinstance(sf, dict):
+            raise SchemaError(f"{sctx}: expected an object")
+        unknown = sorted(set(sf) - _CLIMATE_SOFTEN_KEYS)
+        missing = sorted({"amplitude_px", "sigma_px", "min_fragment_px", "note"} - set(sf))
+        if unknown or missing:
+            raise SchemaError(f"{sctx}: unknown keys {unknown}, missing {missing}")
+        amp = _as_number(sf["amplitude_px"], f"{sctx}.amplitude_px")
+        sig = _as_number(sf["sigma_px"], f"{sctx}.sigma_px")
+        mfp = _as_int(sf["min_fragment_px"], f"{sctx}.min_fragment_px")
+        if amp < 0 or sig <= 0 or mfp < 0:
+            raise SchemaError(f"{sctx}: amplitude_px >= 0, sigma_px > 0 and min_fragment_px >= 0, got {amp}, {sig}, {mfp}")
+        note = _as_str(sf["note"], f"{sctx}.note").strip()
+        if not note:
+            raise SchemaError(f"{sctx}.note: state the rationale for the settings")
+        gaps = _as_number(sf.get("close_gaps_px", 0), f"{sctx}.close_gaps_px")
+        if gaps < 0:
+            raise SchemaError(f"{sctx}.close_gaps_px: must be >= 0, got {gaps}")
+        maj = _as_number(sf.get("majority_sigma_px", 0), f"{sctx}.majority_sigma_px")
+        mcp = _as_int(sf.get("min_component_px", 0), f"{sctx}.min_component_px")
+        if maj < 0 or mcp < 0:
+            raise SchemaError(f"{sctx}: majority_sigma_px and min_component_px must be >= 0, got {maj}, {mcp}")
+        soften = {"amplitude_px": amp, "sigma_px": sig, "min_fragment_px": mfp, "close_gaps_px": gaps,
+                  "majority_sigma_px": maj, "min_component_px": mcp, "note": note}
+    return ClimateAssignment(rows=rows, tww3_source=source, tww3_classes=classes, soften=soften)
 
 
 # ---------------------------------------------------------------------------

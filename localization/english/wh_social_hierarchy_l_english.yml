@@ -1,0 +1,41 @@
+﻿l_english:
+ # The Lizardmen caste system, its classes, law group and laws, and the class modifiers its law uses. Board item #8465.
+ # Script: common/social_hierarchies/00_social_hierarchies.txt, common/social_classes/01_lizardmen_caste_system.txt,
+ # common/law_groups/00_laws.txt, common/laws/00_lizardmen_caste.txt, common/modifier_type_definitions/09_social_class_modifier_types.txt.
+
+ #hierarchy: lizardmen_caste_system
+ lizardmen_caste_system:0 "Lizardmen Caste System"
+ lizardmen_caste_system_desc:0 "The order of the Old Ones, kept by the Slann: each species is spawned for its work and stays in it. The Slann rule, Skinks serve as priests, scribes, artisans and workers, Saurus fight and lead the hosts, and Kroxigor haul and fight."
+ lizardmen_caste_system_trigger_desc:0 "Belongs to a [concept_culture] that has the #b $heritage_group_lizardmen$#! [concept_heritage_trait]"
+
+ #classes: lizardmen_caste_system
+ lizardmen_slann:0 "Slann"
+ lizardmen_slann_desc:0 "The Mage-Priests of the Old Ones, who rule the temple-cities and interpret the Great Plan. They stand above every other species whatever work they take."
+ lizardmen_skink_upper:0 "Skink Priests and Nobles"
+ lizardmen_skink_upper_desc:0 "Skink priests who carry the Slann's will to the temple-cities, and the Skinks who hold land and wealth in their name."
+ lizardmen_skink_middle:0 "Skink Scribes and Artisans"
+ lizardmen_skink_middle_desc:0 "Skinks who keep the records, run the temple-cities and work the crafts and the farms."
+ lizardmen_skink_lower:0 "Skink Workers"
+ lizardmen_skink_lower_desc:0 "Skinks who labour, tend the fields and serve in the workshops of the temple-cities."
+ lizardmen_saurus_officers:0 "Saurus Oldbloods"
+ lizardmen_saurus_officers_desc:0 "Saurus spawned to lead the hosts: the war-leaders of the temple-cities."
+ lizardmen_saurus:0 "Saurus Warriors"
+ lizardmen_saurus_desc:0 "Saurus spawned to fight. Out of battle they guard and work the land of the temple-cities."
+ lizardmen_kroxigor:0 "Kroxigor"
+ lizardmen_kroxigor_desc:0 "The great Kroxigor, spawned to haul the stone of the temple-cities and to break the enemy's line."
+ lizardmen_casteless:0 "Casteless"
+ lizardmen_casteless_desc:0 "Lizardmen who work outside the task their species was spawned for. Under the enforced caste law they are drawn back to their caste."
+
+ #law group and laws
+ lawgroup_lizardmen_caste:0 "Lizardmen Caste"
+ lawgroup_lizardmen_caste_desc:0 "Whether each Lizardmen species is held to the work it was spawned for."
+ law_lizardmen_caste_enforced:0 "Caste Order Enforced"
+ law_lizardmen_caste_enforced_desc:0 "Each species does only the work it was spawned for: Skinks the civilian professions, Saurus the officers' posts. A Lizardmen pop working outside its caste is drawn back to it."
+ law_lizardmen_caste_relaxed:0 "Caste Order Relaxed"
+ law_lizardmen_caste_relaxed_desc:0 "The species may take any work: the caste order is no longer enforced."
+
+ #modifiers: lizardmen_casteless
+ country_lizardmen_casteless_qualification_growth_same_class_mult:0 "Qualification Growth within $lizardmen_casteless$ [concept_social_class]"
+ country_lizardmen_casteless_qualification_growth_same_class_mult_desc:0 "A percentage increase or decrease to Qualification Growth for the $lizardmen_casteless$ [concept_social_class] towards professions in the $lizardmen_casteless$ [concept_social_class]"
+ country_lizardmen_casteless_qualification_growth_other_class_mult:0 "Qualification Growth outside the $lizardmen_casteless$ [concept_social_class] for $lizardmen_casteless$"
+ country_lizardmen_casteless_qualification_growth_other_class_mult_desc:0 "A percentage increase or decrease to Qualification Growth for the $lizardmen_casteless$ towards professions in any other [concept_social_class]"

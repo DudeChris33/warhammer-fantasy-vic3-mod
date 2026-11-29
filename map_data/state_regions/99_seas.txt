@@ -540,7 +540,7 @@ STATE_STRAITS_OF_LOTHERN = {
 	provinces = { x8B95B2 }
 }
 
-STATE_SORCERERS_ISLANDS = {
+STATE_SORCERERS_ISLANDS_WATERS = {
 	id = 3109
 	provinces = { x29CD2B }
 }

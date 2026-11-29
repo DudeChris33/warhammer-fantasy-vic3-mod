@@ -116,7 +116,7 @@
 		# Nehekhara's cities against vampire Lahmia (WFB Tomb Kings lore)
 		set_relations = { country = c:LAH value = -50 }
 	}
-	c:KSV ?= {
+	c:KIS ?= {
 		# Kislev's northern frontier against the tribes of the Chaos Wastes (WFB Kislev lore)
 		set_relations = { country = c:HAS value = -50 }
 		# Kislev's northern frontier against the tribes of the Chaos Wastes (WFB Kislev lore)
@@ -132,15 +132,11 @@
 		# Norse sea-raiders against the Nordland coast (WFB Warriors of Chaos / Norsca)
 		set_relations = { country = c:SAR value = -40 }
 	}
-	c:PRA ?= {
-		# Praag, gateway city against the northern hordes (WFB Kislev lore)
-		set_relations = { country = c:HAS value = -50 }
-	}
 	c:REI ?= {
 		# Oath of Sigmar and Kurgan Ironbeard - Empire/Dwarf friendship (WFB Empire and Dwarf army books)
 		set_relations = { country = c:KAK value = 60 }
 		# Empire and Kislev, ancient allies (WFB Empire army book; Magnus the Pious at Praag)
-		set_relations = { country = c:KSV value = 50 }
+		set_relations = { country = c:KIS value = 50 }
 		# Brass Keep lost to Chaos 2302 IC and contained by the Picket (registry note; WFB Empire)
 		set_relations = { country = c:BRK value = -60 }
 	}

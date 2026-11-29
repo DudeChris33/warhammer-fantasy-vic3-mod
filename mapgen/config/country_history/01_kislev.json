@@ -44,80 +44,23 @@
     "why": "Kislev is a boyar-ruled steppe monarchy with a gunpowder-capable but agrarian, cult-heavy society: peasant levies, hereditary boyar administration, land tax, guilds in its cities"
   },
   "tags": {
-    "BOL": {
-      "confidence": "low",
-      "note": "Baseline unchanged: medium-confidence oblast town."
-    },
-    "DOL": {
-      "profile": "ungol_tribe",
-      "confidence": "medium"
-    },
-    "ERE": {
+    "KIS": {
       "confidence": "medium",
-      "ruling_igs": [
-        "ig_landowners",
-        "ig_petty_bourgeoisie"
-      ],
-      "justify": {
-        "ruling_igs": {
-          "source": "canon: WFB Kislev (Erengrad is the realm's trade port at the mouth of the Lynsk)",
-          "why": "Merchants share power with the boyars in the port city."
-        }
-      }
-    },
-    "KSV": {
-      "confidence": "high",
+      "note": "United Kislev (#12081): one Tzardom holding all the oblasts at the start date; the other nine Kislev tags own nothing (dormant/01_kislev.json). Everything not overridden is the region baseline.",
       "laws": {
         "lawgroup_distribution_of_power": "law_autocracy",
-        "lawgroup_army_model": "law_professional_army"
+        "lawgroup_land_reform": "law_free_stanitsas"
       },
-      "ruling_igs": [
-        "ig_landowners",
-        "ig_armed_forces"
-      ],
       "justify": {
         "laws.lawgroup_distribution_of_power": {
-          "source": "canon: WFB Kislev (ruled by the Tzar from Kislev city)",
-          "why": "The Tzar holds the Ice Court and the seat of the realm: autocracy for the capital oblast."
+          "source": "canon: WFB Kislev (the Tzar rules from Kislev city; the Ice Court and the boyars serve him)",
+          "why": "The Tzar is absolute in theory over the whole realm: autocracy, as the old capital-oblast entry had it."
         },
-        "laws.lawgroup_army_model": {
-          "source": "canon: WFB Kislev (Tzar's Guard, Winged Lancers, Streltsi handgunners are standing troops)",
-          "why": "The Tzar's own regiments are professional, unlike boyar levies elsewhere."
-        },
-        "ruling_igs": {
-          "source": "canon: WFB Kislev (Winged Lancers and Tzar's Guard beside the boyars)",
-          "why": "Court plus standing regiments rather than the cults."
+        "laws.lawgroup_land_reform": {
+          "source": "canon: WFB Kislev (stanitsas, armed self-governing villages under atamans, RotIQ pp.23, 30-33, 105, cited via the wiki, not read first-hand; see the comment on law_free_stanitsas in common/laws/01_land_reform.txt)",
+          "why": "Kislevite peasants are free armed villagers owing the Tzar riders, not serfs; the mod's own Kislev land-reform law carries it and lets the country found Stanitsas."
         }
       }
-    },
-    "PRA": {
-      "confidence": "medium",
-      "ruling_igs": [
-        "ig_armed_forces",
-        "ig_landowners"
-      ],
-      "justify": {
-        "ruling_igs": {
-          "source": "canon: WFB Kislev (Praag is the northern fortress-city facing Chaos)",
-          "why": "Garrison and boyars run a frontier city under permanent siege."
-        }
-      }
-    },
-    "ROP": {
-      "profile": "ungol_tribe",
-      "confidence": "medium"
-    },
-    "TRO": {
-      "profile": "ungol_tribe",
-      "confidence": "low"
-    },
-    "UNG": {
-      "profile": "ungol_tribe",
-      "confidence": "high"
-    },
-    "VOL": {
-      "confidence": "low",
-      "note": "Baseline unchanged: medium-confidence oblast town."
     }
   }
 }

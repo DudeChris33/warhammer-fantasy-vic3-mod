@@ -9,7 +9,8 @@
 # LZA-LZE are decentralized holdings (colonizable, no economy, law_chiefdom, no buildings).
 # SSD is TW-sourced (tier 3), kept at Chris's call 2026-11-06.
 # Cultures: the single `lizardmen` culture is split into four species by #8465 (#10188): every Lizardmen
-# tag lists slann skink saurus kroxigor, Slann first (the ruling species; all four share one tech preset).
+# tag lists slann skink saurus kroxigor, Slann first (the ruling species; all four share one tech preset), and takes
+# social_hierarchy = lizardmen_caste_system (the Lizardmen caste system; its law group is lawgroup_lizardmen_caste).
 # Names: localization/english/countries_19_lustria_l_english.yml (AMZ XHO KON in localization/replace/).
 
 ################ LUS - Lustria; the Old Ones' dominion united ################
@@ -18,6 +19,7 @@ LUS = {
 	color = { 0 134 139 }
 	country_type = recognized
 	tier = empire
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_XHOTL # Itza, ITZ's capital (Itza city hub; #11541)
 }
@@ -28,6 +30,7 @@ HEX = {
 	color = { 0 217 195 }
 	country_type = recognized
 	tier = kingdom
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_WELLSPRINGS_OF_ETERNITY # non-canon: largest owned state, also holds the Floating Pyramid hub; Hexoatl lies north of the drawn map (#10178)
 }
@@ -38,6 +41,7 @@ ITZ = {
 	color = { 0 192 199 }
 	country_type = unrecognized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_XHOTL # Itza (city hub; #11541)
 }
@@ -48,6 +52,7 @@ XLA = {
 	color = { 0 217 157 }
 	country_type = unrecognized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_ITZA # Xlanhuapec (city hub; #11541)
 }
@@ -58,6 +63,7 @@ TLX = {
 	color = { 15 162 134 }
 	country_type = unrecognized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_TLAXTLAN # Tlaxtlan
 }
@@ -68,6 +74,7 @@ PAH = {
 	color = { 0 217 118 }
 	country_type = unrecognized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_PAHUAX # Pahuax
 }
@@ -148,6 +155,7 @@ LZA = {
 	color = { 159 166 66 }
 	country_type = decentralized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_SCORPION_COAST # non-canon: largest owned state
 }
@@ -158,6 +166,7 @@ LZB = {
 	color = { 150 166 108 }
 	country_type = decentralized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_HUALOTAL # non-canon: largest owned state
 }
@@ -168,6 +177,7 @@ LZC = {
 	color = { 111 106 56 }
 	country_type = decentralized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_DUST_GATE # non-canon: largest owned state
 }
@@ -178,6 +188,7 @@ LZD = {
 	color = { 117 157 78 }
 	country_type = decentralized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_CULCHAN_PLAINS # non-canon: largest owned state
 }
@@ -188,6 +199,7 @@ LZE = {
 	color = { 166 157 66 }
 	country_type = decentralized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_ALTAR_OF_THE_HORNED_RAT # non-canon: largest owned state
 }
@@ -198,6 +210,7 @@ XAH = {
 	color = { 0 144 91 }
 	country_type = unrecognized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_QUITTAX # Xahutec (city hub; #11541)
 }
@@ -208,6 +221,7 @@ QTZ = {
 	color = { 0 107 59 }
 	country_type = unrecognized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_XHOTL # Quetza's mine hub lies in Itza's state (#10178, #11541)
 }
@@ -218,6 +232,7 @@ CHQ = {
 	color = { 0 181 217 }
 	country_type = unrecognized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_XHOTL # Chaqua's farm hub lies in Itza's state (#10178, #11541)
 }
@@ -228,6 +243,7 @@ HUA = {
 	color = { 29 107 82 }
 	country_type = unrecognized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_THE_BLOOD_SWAMPS # Huatl (city hub; #11541)
 }
@@ -238,6 +254,7 @@ OYX = {
 	color = { 98 217 173 }
 	country_type = unrecognized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_OYXL # Oyxl
 }
@@ -248,6 +265,7 @@ XHO = {
 	color = { 0 180 130 }
 	country_type = unrecognized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_SUBATUUN # Xhotl (city hub; #11541)
 }
@@ -258,6 +276,7 @@ AXL = {
 	color = { 89 199 183 }
 	country_type = unrecognized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_QUETZA # Axlotl (city hub; #11541)
 }
@@ -268,6 +287,7 @@ SPZ = {
 	color = { 0 89 88 }
 	country_type = unrecognized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_IZZATAL_PASS # Spektazuma (city hub; #11541)
 }
@@ -278,6 +298,7 @@ TLA = {
 	color = { 44 162 156 }
 	country_type = unrecognized
 	tier = principality
+	social_hierarchy = lizardmen_caste_system
 	cultures = { slann skink saurus kroxigor }
 	capital = STATE_XLANHUAPEC # Tlax (city hub; #11541)
 }

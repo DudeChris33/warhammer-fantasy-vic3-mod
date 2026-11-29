@@ -13,10 +13,12 @@ Inputs
     ``gfx/map/terrain/mask_<material>.png``   the 36 #6617 material masks (read by name; a missing
                                              one is a hard error naming ``generate_terrain_masks.py``)
     ``mapgen/derived/land_sea_mask.png``, ``lake_mask.png``   coast and lakes
-    ``map_data/provinces.png``, ``map_data/state_regions/NN_<realm>.txt``, ``mapgen/config/in_scope_additions.json``
-                                             the latitude-exempt ground (``LATITUDE_EXEMPT_REALMS``, Ulthuan): the realm's
-                                             states painted through the province bitmap inside its box. ``--check`` goes
-                                             stale when that state list or the province cut moves
+    ``mapgen/config/ulthuan_climate.json`` (+ ``in_scope_additions.json``, ``map_data/provinces.png``,
+    ``mapgen/derived/provinces_index.json``, ``land_regions_index.json``)
+                                             the latitude-exempt ground: the whole of Ulthuan as
+                                             ``worldgen.ulthuan_climate`` defines it (#11805), its mountains and
+                                             Nagarythe included. ``--check`` goes stale when that definition or the
+                                             province cut moves
     ``map_data/heightmap.png``                elevation, and slope from the elevation blurred by ``SLOPE_SMOOTH_PX``
                                              (``generate_terrain_masks.load_elevation``)
     ``mapgen/config/vegetation_objects.json`` the vanilla object schema (files, objects, meshes,
@@ -54,7 +56,7 @@ Rules
        field (``TAIGA_LAT_NOISE_DEG``, ``TAIGA_NOISE_SIGMA``) so neither draws a ruled parallel. Snow, bare rock, cliffs and the treeline still stop it.
        Ulthuan (Chris 2026-11-20, a temperate magical island) is exempt from the latitude rules:
        no Mediterranean split and no latitude term of the boreal weight (its elevation term stays),
-       in the rules and in the tint (``LATITUDE_EXEMPT_REALMS``).
+       in the rules and in the tint (``LATITUDE_EXEMPT_ULTHUAN``).
     2. A tree gain and a bush gain (``calibrate``, bisection) bring the expected counts to
        ``TARGET_TREES_PER_LAND_PX`` and ``TARGET_BUSHES_PER_LAND_PX`` of our land.
     3. Each schema file gets a Poisson count per cell from its layer's tier (``TIER``: the layers
@@ -112,9 +114,6 @@ DERIVED_DIR = TOOLS_DIR / "derived"
 LAND_PATH = DERIVED_DIR / "land_sea_mask.png"
 LAKE_PATH = DERIVED_DIR / "lake_mask.png"
 SCHEMA_PATH = TOOLS_DIR / "config" / "vegetation_objects.json"
-SCOPE_ADDITIONS_PATH = TOOLS_DIR / "config" / "in_scope_additions.json"
-STATE_REGIONS_DIR = REPO_DIR / "map_data" / "state_regions"
-PROVINCES_PATH = REPO_DIR / "map_data" / "provinces.png"
 DEFAULT_TERRAIN = REPO_DIR / "gfx" / "map" / "terrain"
 SCRATCH_DIR = REPO_DIR / "scratchpad"          # gitignored previews; never mapgen/derived
 GEN_REL = "gfx/map/map_object_data/generated"
@@ -155,16 +154,13 @@ ICE_LAT = (58.0, 68.0)             # |lat| band where icebergs start (off: (999,
 ICE_COAST_E = 50.0                 # iceberg e-fold distance from the coast, canvas px
 ICE_MIN_COAST_PX = 3.0             # no iceberg closer to land than this
 SCORE_FLOOR = 0.0                  # P = score / max(sum score, floor); 0 = plain share (the rule as specified)
-# latitude exemption (Chris 2026-11-20): Ulthuan is a magical island made by the gods to be temperate across its
-# whole extent, with no winter except in its mountains and the wasteland of Nagarythe, and it is excluded from
-# geography-based climate projections. Inside the exempt ground the latitude rules do not apply: no Mediterranean
+# latitude exemption (Chris 2026-11-20, #11805): the ruling and the definition of Ulthuan live in
+# ``config/ulthuan_climate.json`` and ``worldgen/ulthuan_climate.py``; the exempt ground is its ``land`` mask (the
+# whole island, mountains and Nagarythe included). Inside it the latitude rules do not apply: no Mediterranean
 # split (``m`` = 0) and no latitude term of the boreal weight (``b`` keeps only its elevation term, so high
 # ground may still carry pine); the tint takes BROADLEAF, not MED. What grows is whatever the ground masks say.
-# Each entry is a realm key of ``config/in_scope_additions.json``: the land is that realm's state-region file
-# (``NN_<file_stem>.txt``) restricted to the box of the addition of the same name, which is the ring island and
-# the isles round it (the Shifting Isles); the realm's far-flung western islets lie outside the box and stay
-# ordinary. The High Elf colonies belong to other realms and are not exempt. (off: ())
-LATITUDE_EXEMPT_REALMS = ("ulthuan",)
+# (off: False)
+LATITUDE_EXEMPT_ULTHUAN = True
 
 # taiga (Chris 2026-11-20): pine on the cold northern ground that is not snow or bare rock. The terrain
 # masks have no taiga class: their cold, non-ice ground is the permafrost pair (``TAIGA_MATERIALS``), painted
@@ -393,7 +389,7 @@ class Fields:
     Gr: np.ndarray                 # grass weight
     Sv: np.ndarray                 # savanna weight
     Tg: np.ndarray                 # taiga key weight (permafrost pair, ``TAIGA_MATERIALS``)
-    Ul: np.ndarray                 # latitude-exempt fraction per working cell (``LATITUDE_EXEMPT_REALMS``)
+    Ul: np.ndarray                 # latitude-exempt fraction per working cell (``LATITUDE_EXEMPT_ULTHUAN``)
     P: dict[str, np.ndarray]       # soft class probabilities
     lat: np.ndarray                # (h, 1) degrees at working row centres
     lat_rows: np.ndarray           # (canvas_h,) degrees at canvas row centres
@@ -489,40 +485,17 @@ def read_mask_channel(terrain_dir: Path, name: str, grid: int = G) -> np.ndarray
     return (block_mean(a.astype(np.float32), grid) / 255.0).astype(np.float32)
 
 
-def latitude_exempt_mask(realms: tuple[str, ...] | None = None) -> np.ndarray:
-    """Canvas bool mask of the latitude-exempt ground (``LATITUDE_EXEMPT_REALMS``), committed data only.
-
-    For each realm key: the provinces of the land states in its ``NN_<file_stem>.txt`` state-region file,
-    painted through ``map_data/provinces.png`` (alpha-aware reader), kept inside the box of the
-    ``in_scope_additions.json`` addition of the same name. A realm with no state file or no box row is an error.
-    """
-    from worldgen import scope_additions, state_ownership
-    realms = LATITUDE_EXEMPT_REALMS if realms is None else realms
-    mask = np.zeros((CANVAS_H, CANVAS_W), bool)
-    if not realms:
-        return mask
-    cfg = scope_additions.load(SCOPE_ADDITIONS_PATH, (CANVAS_W, CANVAS_H))
-    prov = None
-    for key in realms:
-        if key not in cfg.realms:
-            raise SystemExit(f"latitude-exempt realm {key!r} is not declared in {SCOPE_ADDITIONS_PATH.name}")
-        stem = cfg.realms[key].file_stem
-        files = sorted(STATE_REGIONS_DIR.glob(f"[0-9][0-9]_{stem}.txt"))
-        boxes = [a.box for a in cfg.additions if a.name == key and a.box is not None]
-        if len(files) != 1 or len(boxes) != 1:
-            raise SystemExit(f"latitude-exempt realm {key!r}: need exactly one state file *_{stem}.txt "
-                             f"({len(files)} found) and one box addition named {key!r} ({len(boxes)} found)")
-        tokens = sorted({int(t[1:], 16) for st in state_ownership.parse_state_text(files[0].read_text(encoding="utf-8-sig"))
-                         for t in st.provinces})
-        if prov is None:
-            prov = raster.read_rgb_png(PROVINCES_PATH)
-            if prov.shape[:2] != (CANVAS_H, CANVAS_W):
-                raise SystemExit(f"{PROVINCES_PATH.name}: expected {CANVAS_W}x{CANVAS_H}, got {prov.shape[1]}x{prov.shape[0]}")
-        x0, y0, x1, y1 = boxes[0]
-        blk = prov[y0:y1, x0:x1].astype(np.uint32)
-        packed = (blk[..., 0] << 16) | (blk[..., 1] << 8) | blk[..., 2]
-        mask[y0:y1, x0:x1] |= np.isin(packed, np.array(tokens, np.uint32))
-    return mask
+def latitude_exempt_mask() -> np.ndarray:
+    """Canvas bool mask of the latitude-exempt ground: Ulthuan's ``land`` mask from
+    ``worldgen.ulthuan_climate`` (#11805, committed data only), or nothing when ``LATITUDE_EXEMPT_ULTHUAN``
+    is off."""
+    if not LATITUDE_EXEMPT_ULTHUAN:
+        return np.zeros((CANVAS_H, CANVAS_W), bool)
+    from worldgen import ulthuan_climate
+    _definition, masks = ulthuan_climate.load_masks()
+    if masks.land.shape != (CANVAS_H, CANVAS_W):
+        raise SystemExit(f"Ulthuan mask is {masks.land.shape[1]}x{masks.land.shape[0]}, expected {CANVAS_W}x{CANVAS_H}")
+    return masks.land
 
 
 def load_fields(terrain_dir: Path = DEFAULT_TERRAIN) -> Fields:
@@ -543,7 +516,7 @@ def load_fields(terrain_dir: Path = DEFAULT_TERRAIN) -> Fields:
     lat_rows = reproject.canvas_lonlat(np.arange(CANVAS_H), CANVAS_W, CANVAS_H)[1][:, 0]
     exempt = latitude_exempt_mask() & land_raw & ~lake
     log(f"inputs read: land {100 * (land_raw & ~lake).mean():.2f}%; latitude-exempt land "
-        f"{int(exempt.sum()):,} px ({', '.join(LATITUDE_EXEMPT_REALMS) or 'none'})", t0)
+        f"{int(exempt.sum()):,} px ({'Ulthuan, #11805' if LATITUDE_EXEMPT_ULTHUAN else 'none'})", t0)
     return fields_from_arrays(land_raw, lake, elev, _Masks(lambda n: read_mask_channel(terrain_dir, n)),
                               lat_rows, exempt=exempt)
 
@@ -555,7 +528,7 @@ def load_fields(terrain_dir: Path = DEFAULT_TERRAIN) -> Fields:
 def climate_blend(f: Fields) -> tuple[np.ndarray, np.ndarray]:
     """``b``: boreal weight (latitude or elevation); ``m``: Mediterranean weight (southern Old World).
 
-    On latitude-exempt ground (``f.Ul`` = 1, ``LATITUDE_EXEMPT_REALMS``) the latitude term of ``b`` and ``m`` are 0.
+    On latitude-exempt ground (``f.Ul`` = 1, ``LATITUDE_EXEMPT_ULTHUAN``) the latitude term of ``b`` and ``m`` are 0.
     """
     alat = np.abs(f.lat)
     keep = np.float32(1.0) - f.Ul
@@ -1145,7 +1118,8 @@ def report_dict(res: Result) -> dict:
                                       "smooth_px": SLOPE_SMOOTH_PX},
         "land_cells_carrying_trees": round(float((sum(res.values.values())[landc] > 0.01).mean()), 4),
         "pine_by_rule": pine_rule_split(res),
-        "latitude_exempt": {"realms": list(LATITUDE_EXEMPT_REALMS), **exempt_family_counts(res)},
+        "latitude_exempt": {"ulthuan": LATITUDE_EXEMPT_ULTHUAN, "definition": "mapgen/config/ulthuan_climate.json",
+                            **exempt_family_counts(res)},
         "taiga": {"materials": list(TAIGA_MATERIALS), "lat": list(TAIGA_LAT), "min_lat": list(TAIGA_MIN_LAT),
                   "dense": TAIGA_DENSE, "sparse": TAIGA_SPARSE},
         "land_north_of_52N": {

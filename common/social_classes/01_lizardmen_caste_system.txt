@@ -1,0 +1,151 @@
+﻿# [#8465] Classes of the Lizardmen caste system (common/social_hierarchies/00_social_hierarchies.txt). Shape: vanilla
+# social_classes/01_edo_system.txt. Every pop the hierarchy covers (any Lizardmen species) must fall into exactly one
+# class (vanilla social_classes/readme.md): a species class takes only the professions its species was spawned for,
+# and lizardmen_casteless, the catch-all with every profession and no pop_criteria, comes LAST, so a pop working
+# outside its caste (possible once law_lizardmen_caste_relaxed lifts the species bars) still has a class.
+# The work a species may take is barred by the pop types' qualifications under law_lizardmen_caste_enforced
+# (common/scripted_triggers/05_wh_species_triggers.txt); these classes only sort the pops into strata.
+
+# The Slann rule: no Slann pops are placed at start (they appear as characters), but the class exists so that a Slann
+# pop, should one appear, is upper strata whatever its work.
+lizardmen_slann = {
+	social_hierarchy = lizardmen_caste_system
+	strata = upper
+
+	allowed_professions = {
+		academics
+		aristocrats
+		bureaucrats
+		capitalists
+		clergymen
+		clerks
+		engineers
+		farmers
+		laborers
+		machinists
+		officers
+		peasants
+		shopkeepers
+		slaves
+		soldiers
+	}
+
+	pop_criteria = {
+		culture = { has_discrimination_trait = heritage_slann }
+	}
+}
+
+# Skink priests, nobles and magnates: the upper stratum below the Slann (Skink clergy upper: board note 226075).
+lizardmen_skink_upper = {
+	social_hierarchy = lizardmen_caste_system
+	strata = upper
+
+	allowed_professions = {
+		aristocrats
+		capitalists
+		clergymen
+	}
+
+	pop_criteria = {
+		culture = { has_discrimination_trait = heritage_skink }
+	}
+}
+
+lizardmen_skink_middle = {
+	social_hierarchy = lizardmen_caste_system
+	strata = middle
+
+	allowed_professions = {
+		academics
+		bureaucrats
+		engineers
+		farmers
+		shopkeepers
+	}
+
+	pop_criteria = {
+		culture = { has_discrimination_trait = heritage_skink }
+	}
+}
+
+lizardmen_skink_lower = {
+	social_hierarchy = lizardmen_caste_system
+	strata = lower
+
+	allowed_professions = {
+		clerks
+		laborers
+		machinists
+		peasants
+	}
+
+	pop_criteria = {
+		culture = { has_discrimination_trait = heritage_skink }
+	}
+}
+
+lizardmen_saurus_officers = {
+	social_hierarchy = lizardmen_caste_system
+	strata = middle
+
+	allowed_professions = {
+		officers
+	}
+
+	pop_criteria = {
+		culture = { has_discrimination_trait = heritage_saurus }
+	}
+}
+
+lizardmen_saurus = {
+	social_hierarchy = lizardmen_caste_system
+	strata = lower
+
+	allowed_professions = {
+		soldiers
+		peasants
+	}
+
+	pop_criteria = {
+		culture = { has_discrimination_trait = heritage_saurus }
+	}
+}
+
+lizardmen_kroxigor = {
+	social_hierarchy = lizardmen_caste_system
+	strata = lower
+
+	allowed_professions = {
+		laborers
+		soldiers
+		peasants
+	}
+
+	pop_criteria = {
+		culture = { has_discrimination_trait = heritage_kroxigor }
+	}
+}
+
+# Catch-all, last: any Lizardmen pop in work outside its caste (and any Lizardmen slave).
+lizardmen_casteless = {
+	social_hierarchy = lizardmen_caste_system
+	strata = lower
+
+	allowed_professions = {
+		academics
+		aristocrats
+		bureaucrats
+		capitalists
+		clergymen
+		clerks
+		engineers
+		farmers
+		laborers
+		machinists
+		officers
+		peasants
+		shopkeepers
+		slaves
+		soldiers
+	}
+}

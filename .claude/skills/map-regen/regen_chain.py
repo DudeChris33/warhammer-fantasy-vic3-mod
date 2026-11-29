@@ -35,7 +35,7 @@ STEPS = [
     ("sea_zones", "generate_sea_zones.py"),
     ("provinces", "generate_provinces.py"),
     ("sea_regions", "generate_sea_regions.py"),
-    ("climate", "generate_climate_zones.py --render"),     # the wind layer on the current coast + heightmap; a changed picture goes to Chris (#3677)
+    ("climate", "generate_climate_zones.py --render"),     # the climate layer: assignment rows > TWW3 class table > the wind model (#11869); needs sources/; a changed picture goes to Chris (#3677)
     ("biome_grid", "generate_terrain_masks.py --biome-grid"),  # reads the province cut, hubs and the wind layer; farmland reads it (#3677)
     ("land_regions", "generate_land_regions.py"),          # farmland from the biome grid + wind layer + the economics worksheet
     ("ownership", "read_state_ownership.py"),
@@ -45,6 +45,7 @@ STEPS = [
     ("pop_history", "generate_pop_history.py"),
     ("building_history", "generate_building_history.py"),
     ("military_history", "generate_military_history.py"),  # reads ownership, pops, country history, strategic regions (#12074)
+    ("pop_barracks", "generate_pop_history.py"),           # second pop pass: the barracks_staff carve reads the military history (#8465)
     ("terrains", "generate_province_terrains.py"),
     ("adj_sync", "generate_adjacencies.py --sync"),
     ("adj_write", "generate_adjacencies.py --write"),
@@ -84,6 +85,7 @@ GATE = [
     "generate_vegetation.py --check",
     "generate_dynamic_masks.py --check",
     "generate_season_masks.py --check",
+    "validate_ulthuan_climate.py",            # Ulthuan's rule land stays temperate in every climate consumer (#11805)
     "generate_adjacencies.py --check",
 ]
 

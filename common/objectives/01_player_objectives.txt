@@ -3,7 +3,7 @@
 	icon = "gfx/interface/icons/objectives/economic_dominance.dds"
 	illustration = "gfx/interface/illustrations/journal/game_obj_illu_economic_dominance.dds"
 
-	recommended_tags = { ERE MAR BOR BVR }
+	recommended_tags = { MAR BOR BVR }
 
 	objective_subgoals = {
 		sg_expand_goods_production
@@ -88,7 +88,7 @@ objective_egalitarian_society = {
 	icon = "gfx/interface/icons/objectives/egalitarian_society.dds"
 	illustration = "gfx/interface/illustrations/journal/game_obj_illu_egalitarian_society.dds"
 
-	recommended_tags = { KSV COU }
+	recommended_tags = { KIS COU }
 
 	objective_subgoals = {
 		sg_encourage_liberal_ideas

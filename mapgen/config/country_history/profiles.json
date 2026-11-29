@@ -1,5 +1,5 @@
 {
-  "_comment": "Shared law packages, one per people, used by tags in any region (#9036). Each profile is a FULL package (all 24 law groups and every baseline field except the computed government type): a tag that names one skips its region baseline, so the same people resolve the same way everywhere. Tag-level overrides still need their own justify rows.",
+  "_comment": "Shared law packages, one per people, used by tags in any region (#9036). Each profile is a FULL package (all 24 unlinked law groups, a linked group such as lawgroup_lizardmen_caste where its people's hierarchy needs it (#8465), and every baseline field except the computed government type): a tag that names one skips its region baseline, so the same people resolve the same way everywhere. Tag-level overrides still need their own justify rows.",
   "profiles": {
     "asur_colony": {
       "laws": {
@@ -536,6 +536,7 @@
         "lawgroup_labor_rights": "law_no_workers_rights",
         "lawgroup_labour_associations": "law_combination_acts",
         "lawgroup_land_reform": "law_tenant_farmers",
+        "lawgroup_lizardmen_caste": "law_lizardmen_caste_enforced",
         "lawgroup_migration": "law_closed_borders",
         "lawgroup_navy_model": "law_merchant_navy",
         "lawgroup_policing": "law_no_police",
@@ -620,6 +621,7 @@
         "lawgroup_labor_rights": "law_no_workers_rights",
         "lawgroup_labour_associations": "law_combination_acts",
         "lawgroup_land_reform": "law_tenant_farmers",
+        "lawgroup_lizardmen_caste": "law_lizardmen_caste_enforced",
         "lawgroup_migration": "law_closed_borders",
         "lawgroup_navy_model": "law_merchant_navy",
         "lawgroup_policing": "law_no_police",

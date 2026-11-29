@@ -417,10 +417,6 @@
    "confidence": "inferred",
    "note": "wilderness; no roster tag"
   },
-  "STATE_DUSHYKA": {
-   "owner": "BOL",
-   "confidence": "inferred"
-  },
   "STATE_EAGLE_S_PEAK": {
    "owner": "KOR",
    "confidence": "directed",
@@ -549,7 +545,7 @@
    "note": "review: Sisters of Twilight"
   },
   "STATE_FORT_STRAGHOV": {
-   "owner": "DOL",
+   "owner": "KIS",
    "confidence": "directed",
    "note": "review"
   },
@@ -630,11 +626,6 @@
    "owner": "URS",
    "confidence": "directed",
    "note": "review: Goromadny tag (GMD, merged into URS Ursfjordings, #6373)"
-  },
-  "STATE_GOROMADNY_HOLD": {
-   "owner": "VOL",
-   "confidence": "directed",
-   "note": "review"
   },
   "STATE_GRAVE_OF_CUILEUX": {
    "owner": "QUE",
@@ -736,7 +727,7 @@
    "note": "Raachwald hub"
   },
   "STATE_IRINASGRAD": {
-   "owner": "KSV",
+   "owner": "KIS",
    "confidence": "inferred"
   },
   "STATE_IRONCRAFT_MOUNTAINS": {
@@ -788,7 +779,7 @@
    "note": "review round 3"
   },
   "STATE_KISLEV_FOOTHILLS": {
-   "owner": "ROP",
+   "owner": "KIS",
    "confidence": "inferred"
   },
   "STATE_KRAKA_DRAK": {
@@ -868,7 +859,7 @@
    "note": "state named for the holdout"
   },
   "STATE_MAZHOROD": {
-   "owner": "KSV",
+   "owner": "KIS",
    "confidence": "inferred"
   },
   "STATE_MERMEDUS_COAST": {
@@ -997,7 +988,7 @@
    "note": "capital collision: Dunkelmund farm hub is in VARENKA_HILLS (BVR)"
   },
   "STATE_NORTHERN_OBLAST": {
-   "owner": "BOL",
+   "owner": "KIS",
    "confidence": "inferred",
    "note": "capital collision: Bolgasgrad port hub is in EASTERN_OBLAST (PRA)"
   },
@@ -1034,6 +1025,11 @@
    "owner": "MZN",
    "confidence": "directed",
    "note": "review round 3"
+  },
+  "STATE_NORTH_LYNSK": {
+   "owner": "KIS",
+   "confidence": "inferred",
+   "note": "era: the Dolgan are a historical tribe"
   },
   "STATE_NORTH_NORSE_COAST": {
    "owner": "SOR",
@@ -1192,7 +1188,7 @@
    "note": "review round 4 (Chris 2026-10-03)"
   },
   "STATE_SEPUKZY": {
-   "owner": "VOL",
+   "owner": "KIS",
    "confidence": "inferred",
    "note": "capital collision: Volksgrad farm hub is in EASTERN_OBLAST (PRA)"
   },
@@ -1253,7 +1249,7 @@
    "confidence": "inferred"
   },
   "STATE_SOUTHERN_OBLAST": {
-   "owner": "KSV",
+   "owner": "KIS",
    "confidence": "inferred"
   },
   "STATE_SOUTHERN_SIREN_ISLES": {
@@ -1324,7 +1320,7 @@
    "note": "Strovengaard"
   },
   "STATE_STUREN_RIDGE": {
-   "owner": "TRO",
+   "owner": "unowned",
    "confidence": "inferred"
   },
   "STATE_SUNKEN_KHEMARCH": {
@@ -1380,17 +1376,21 @@
    "confidence": "inferred"
   },
   "STATE_THE_DOBRYRION": {
-   "owner": "KSV",
+   "owner": "KIS",
    "confidence": "canon",
    "note": "Kislev city hub"
   },
   "STATE_THE_GOLINYI": {
-   "owner": "DOL",
-   "confidence": "inferred",
-   "note": "era: the Dolgan are a historical tribe"
+   "owner": "KIS",
+   "confidence": "inferred"
+  },
+  "STATE_THE_GOROMADNY": {
+   "owner": "unowned",
+   "confidence": "directed",
+   "note": "review"
   },
   "STATE_THE_ROPSALS": {
-   "owner": "ROP",
+   "owner": "KIS",
    "confidence": "inferred",
    "note": "era: the Roppsmenn are a historical tribe"
   },
@@ -1448,7 +1448,7 @@
    "confidence": "inferred"
   },
   "STATE_TROLL_COUNTRY": {
-   "owner": "TRO",
+   "owner": "unowned",
    "confidence": "canon",
    "note": "Todtheim hub"
   },
@@ -1532,7 +1532,7 @@
    "confidence": "inferred"
   },
   "STATE_WESTERN_OBLAST": {
-   "owner": "KSV",
+   "owner": "KIS",
    "confidence": "inferred"
   },
   "STATE_WEST_AVERLAND": {

@@ -15,6 +15,8 @@ and their masks are not touched.
 Inputs (all committed or already-registered sources; nothing new is sourced):
 
 * ``map_data/heightmap.png`` -> elevation (m) and slope (cliffs, snow line).
+* ``mapgen/config/ulthuan_climate.json`` (+ ``map_data/provinces.png`` and the province and land-region
+  indices) -> Ulthuan's rule land, kept clear of the snow line (#11805).
 * ``mapgen/derived/land_sea_mask.png`` / ``lake_mask.png`` -> land, sea, lake.
 * ``mapgen/derived/arable_heatmap.png`` -> fertility (grass lushness, forest).
 * ``sources/originals/tww3_climate.jpg`` -> biome class (temperate, mountain,
@@ -55,7 +57,10 @@ Inputs (all committed or already-registered sources; nothing new is sourced):
   mountain and ordinary woods magic forest); ``states`` set a whole state by canon key
   plus an anchor that must lie in it (Albion, which no mod settlement covers; Mousillon;
   Kislev on the Lynsk; East Sylvania) and win over everything.
-* ``mapgen/derived/climate_zones.png`` + index (the wind model), for TWW3's gaps only.
+* ``mapgen/derived/climate_zones.png`` + index (the climate layer; since #11869 assigned from cited rows
+  first, the wind model only where nothing else covers the land), for TWW3's gaps only. The climate stage
+  itself calls :func:`load_inputs` with ``model=False`` and :func:`compose_biome` for its Total War tier,
+  and tests :func:`wandered_latitude`, so the two layers agree on the same land and the climate stage never reads its own output.
 * ``mapgen/registration/`` and the #9016 pairs (``config/ie_projection_pairs.csv``).
 
 Output is a pure function of those inputs plus ``map_config.SEED``.
@@ -65,7 +70,8 @@ fill, wind-model class in gaps, polar rules, TWW3 mountain demoted where our rel
 seeded displacement of class edges), a weight per material per cell from biome,
 fertility, elevation and seeded smooth noise (rock on high ground in every class),
 a Gaussian blend, the top three per cell; then at full
-resolution cliff (by slope) and snow (by a latitude-dependent snow line) are added
+resolution cliff (by slope) and snow (by a latitude-dependent snow line; none on Ulthuan's rule land,
+``worldgen.ulthuan_climate``, #11805: the island has no winter outside its mountains and Nagarythe) are added
 as two more candidates, merged into a slot of the same material when one exists,
 and the top three are quantised to weights summing to 255.
 
@@ -129,7 +135,7 @@ from scipy import ndimage
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import map_config  # noqa: E402
-from worldgen import raster, reproject, schema  # noqa: E402
+from worldgen import raster, reproject, schema, ulthuan_climate  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -319,6 +325,7 @@ class Inputs:
     placed: np.ndarray      # bool [H/Q, W/Q], sampled through a pair-based placement, not the frame warp
     biome_model: np.ndarray  # uint8 [H/Q, W/Q], wind-model class (UNKNOWN on its sea)
     biome_ow: np.ndarray     # uint8 [H/Q, W/Q], Old World mod settlement class (UNKNOWN where none)
+    no_winter: np.ndarray | None = None  # bool [H, W], Ulthuan's rule land (#11805): no latitude snow line; None = none
 
 
 def load_elevation() -> np.ndarray:
@@ -642,17 +649,8 @@ def ow_settlement_biomes() -> np.ndarray:
     for pth in (PROVINCES_INDEX, LAND_REGIONS_INDEX):
         if not pth.is_file():
             raise SystemExit(f"missing {pth.relative_to(REPO_ROOT)}: run generate_provinces.py first")
-    region_of_label = {int(p): int(cell["region"])
-                       for cell in json.loads(LAND_REGIONS_INDEX.read_text(encoding="utf-8"))["cells"]
-                       for p in cell["provinces"]}
-    colour_state = {}
-    for c in json.loads(PROVINCES_INDEX.read_text(encoding="utf-8"))["cells"]:
-        if c["kind"] != "land":
-            continue
-        if int(c["label"]) not in region_of_label:
-            raise SystemExit(f"{LAND_REGIONS_INDEX.name} does not cover land province label {c['label']}")
-        r, g, b = (int(v) for v in c["color"])
-        colour_state[(r << 16) | (g << 8) | b] = region_of_label[int(c["label"])]
+    colour_state = ulthuan_climate.colour_regions(json.loads(PROVINCES_INDEX.read_text(encoding="utf-8")),
+                                                  json.loads(LAND_REGIONS_INDEX.read_text(encoding="utf-8")))
     over = json.loads(CLIMATE_OVERRIDES.read_text(encoding="utf-8"))
 
     def class_of(row: dict) -> int:
@@ -667,9 +665,7 @@ def ow_settlement_biomes() -> np.ndarray:
         slug_class[row["slug"]] = class_of(row)
 
     def state_of(px: np.ndarray) -> np.ndarray:
-        uniq, inv = np.unique(px, return_inverse=True)
-        lut = np.array([colour_state.get(int(u), -1) for u in uniq], np.int32)
-        return lut[inv].reshape(px.shape)
+        return ulthuan_climate.regions_of(px, colour_state)
 
     state4 = state_of(packed[Q // 2::Q, Q // 2::Q])
     xy, cls = [], []
@@ -702,7 +698,10 @@ def ow_settlement_biomes() -> np.ndarray:
     return out
 
 
-def load_inputs() -> Inputs:
+def load_inputs(model: bool = True) -> Inputs:
+    """The committed inputs. ``model=False`` (the climate stage's Total War tier, #11869) leaves
+    ``biome_model`` all ``UNKNOWN`` and never reads ``climate_zones.png``, so that stage never reads
+    its own output; the land TWW3 does not reach is then marked by :func:`compose_biome`'s ``use_proxy``."""
     log("loading inputs")
     land = np.asarray(Image.open(DERIVED_DIR / "land_sea_mask.png"), dtype=bool)
     lake = np.asarray(Image.open(DERIVED_DIR / "lake_mask.png"), dtype=bool)
@@ -712,9 +711,11 @@ def load_inputs() -> Inputs:
     for name, a in (("land_sea_mask", land), ("lake_mask", lake), ("arable_heatmap", arable)):
         if a.shape != (H, W):
             raise SystemExit(f"{name}: expected {W}x{H}, got {a.shape[1]}x{a.shape[0]}")
+    _ul_def, ul = ulthuan_climate.load_masks()
+    biome_model = model_biomes() if model else np.full((H // Q, W // Q), UNKNOWN, np.uint8)
     return Inputs(land=land & ~lake, lake=lake, elev=elev, arable=arable,
-                  biome_tww3=biome, covered=covered, placed=placed, biome_model=model_biomes(),
-                  biome_ow=ow_settlement_biomes())
+                  biome_tww3=biome, covered=covered, placed=placed, biome_model=biome_model,
+                  biome_ow=ow_settlement_biomes(), no_winter=ul.rule)
 
 
 # --------------------------------------------------------------------------- rules
@@ -1016,6 +1017,8 @@ def build(inp: Inputs, seed: int, *, verbose: bool = True) -> tuple[np.ndarray, 
         el = elev_c[y0:y1]
         cliff = smoothstep(sl, *CLIFF_SLOPE) * landb
         snow = smoothstep(el, snowline[y0:y1, None] - SNOW_BAND_M, snowline[y0:y1, None] + SNOW_BAND_M) * landb
+        if inp.no_winter is not None:     # Ulthuan's rule land has no winter (Chris 2026-11-20, #11805)
+            snow = snow * ~inp.no_winter[y0:y1]
         snow *= 1.0 - 0.5 * cliff
         keep = np.clip(1.0 - cliff - snow, 0.0, 1.0)
         cand_w[:3] *= keep
@@ -1041,6 +1044,16 @@ def build(inp: Inputs, seed: int, *, verbose: bool = True) -> tuple[np.ndarray, 
     return idx, wts
 
 
+def wandered_latitude(h4: int, w4: int, seed: int) -> np.ndarray:
+    """Signed latitude (degrees) of every working cell, wandered by the seeded smooth field
+    (``[seed, 3]``, :data:`POLAR_NOISE_DEG` sd, :data:`POLAR_NOISE_SIGMA` cells) that
+    :func:`compose_biome`'s polar cut-offs test, so neither draws a ruled parallel. The climate
+    stage's class table tests the same field (#11869)."""
+    _lon, lat = reproject.canvas_lonlat(np.arange(h4), w4, h4)
+    lat4 = np.broadcast_to(lat, (h4, w4))
+    return lat4 + smooth_noise(np.random.default_rng([seed, 3]), POLAR_NOISE_SIGMA, (h4, w4)) * POLAR_NOISE_DEG
+
+
 def compose_biome(inp: Inputs, seed: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """The biome class per working cell: ``(biome, land4, demoted, use_proxy)``.
 
@@ -1053,8 +1066,6 @@ def compose_biome(inp: Inputs, seed: int) -> tuple[np.ndarray, np.ndarray, np.nd
     h4, w4 = h // Q, w // Q
     land4 = block_mean(inp.land.astype(np.float32)) > 0.5
     elev4 = block_mean(inp.elev)
-    _lon, lat = reproject.canvas_lonlat(np.arange(h4), w4, h4)
-    lat4 = np.broadcast_to(lat, (h4, w4))
     biome = fill_unknown(inp.biome_tww3, land4, inp.covered)
     # gaps (land the TWW3 map does not reach: its frame edges, Ind and Khuresh beyond its
     # east edge, specks it leaves unpainted) take the wind model's class; where the model has
@@ -1067,7 +1078,7 @@ def compose_biome(inp: Inputs, seed: int) -> tuple[np.ndarray, np.ndarray, np.nd
     # Wastes, and the polar land beyond its frame belongs to them (loremaster 2026-11-18)
     # both polar cut-offs test a latitude that wanders by a seeded smooth field: a hard
     # parallel drew a ruled line across north Cathay and Khuresh (cartographer 2026-11-19)
-    latn = lat4 + smooth_noise(np.random.default_rng([seed, 3]), POLAR_NOISE_SIGMA, (h4, w4)) * POLAR_NOISE_DEG
+    latn = wandered_latitude(h4, w4, seed)
     biome = np.where(use_proxy & (latn < -SOUTH_CHAOS_LAT), CHAOS, biome).astype(np.uint8)
     # the far north: nothing poleward of Norsca on the TWW3 map is anything but frozen, mountain
     # or chaotic waste, but our canvas has far more Arctic land, which only the coarse frame
