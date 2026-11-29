@@ -202,7 +202,7 @@ The mod's trait and ideology lists are vanilla's industrial-era set. Substitutio
 - Ruler-commander skills (`pillager`, `*_commander`, `traditionalist_commander`, `stalwart_defender`) need the general role, so those characters carry both `ruler = yes` and `role = general`.
 - No Chaos or undead ideology: Kemmler is `ideology_nihilist`; the vampires and Tomb Kings are `ideology_authoritarian` / `ideology_royalist`.
 - Dwarf grudge-lore, Elf and Tomb King kingship have no matching ideology; all use `ideology_traditionalist` or `ideology_royalist`.
-- No character overrides its culture's default religion. Hochlander and Talabeclander characters therefore follow `old_faith`, per the mod's culture files. Kemmler is `cult_of_nagash` through his stand-in culture.
+- No character overrides its culture's default religion. Hochlander and Talabeclander characters therefore follow `cult_of_taal_and_rhya`, per the mod's culture files. Kemmler is `cult_of_nagash` through his stand-in culture.
 - Culture stand-ins: Kemmler uses `sylvanian_vampire` (peoples.md disclosed stand-in); Durthu, a Treeman, uses `wood_elf`.
 
 ## Canon that cannot be represented

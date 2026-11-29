@@ -1389,7 +1389,7 @@
     }
    ],
    "culture": "gospodar",
-   "religion": "old_faith",
+   "religion": "cult_of_taal_and_rhya",
    "share": 4,
    "source": "canon: WFRP2 Realm of the Ice Queen pp. 35-41 (followers of Ulric and Taal are strongest in the south and west of Kislev; Kislev city holds a Temple of Ulric; via the wiki); share INVENTED",
    "why": "Taal's followers are a small minority beside Ulric's in the capital and the west."
@@ -1405,7 +1405,7 @@
     }
    ],
    "culture": "gospodar",
-   "religion": "old_faith",
+   "religion": "cult_of_taal_and_rhya",
    "share": 3,
    "source": "canon: WFRP2 Realm of the Ice Queen pp. 35-41 (followers of Ulric and Taal are strongest in the south and west of Kislev; Kislev city holds a Temple of Ulric; via the wiki); share INVENTED",
    "why": "Erengrad's Empire trade brings a few worshippers of Taal beside those of Ulric."
@@ -1428,7 +1428,7 @@
     }
    ],
    "culture": "gospodar",
-   "religion": "old_faith",
+   "religion": "cult_of_taal_and_rhya",
    "share": 8,
    "source": "canon: WFRP2 Realm of the Ice Queen pp. 35-41 (followers of Ulric and Taal are strongest in the south and west of Kislev; Kislev city holds a Temple of Ulric; via the wiki); share INVENTED",
    "why": "Irinasgrad on the Upper Talabec and the Southern Oblast both border Taalite Talabecland, so Taal outnumbers Ulric there."
@@ -1444,10 +1444,85 @@
     }
    ],
    "culture": "gospodar",
-   "religion": "old_faith",
+   "religion": "cult_of_taal_and_rhya",
    "share": 2,
    "source": "canon: WFRP2 Realm of the Ice Queen pp. 35-41 (followers of Ulric and Taal are strongest in the south and west of Kislev; Kislev city holds a Temple of Ulric; via the wiki); share INVENTED",
    "why": "Mazhorod is on the edge of the zone, so Taal's share is the smallest."
+  },
+  {
+   "states": [
+    {
+     "key": "STATE_NORTH_TALABECLAND",
+     "anchor": [
+      4247,
+      823
+     ]
+    }
+   ],
+   "culture": "talabeclander",
+   "religion": "cult_of_sigmar",
+   "share": 15,
+   "source": "canon: Sigmar's Arch-Lector of the East sits in Talabheim (Arch Lectors; Lex Elector -> SH p.24; via the wiki; dossier s.7, research B1/B4); share INVENTED",
+   "why": "Talabheim, Chris's south-bank dot in North Talabecland, seats the Arch-Lector of the East; a Sigmarite town minority under Taal's sanctioned cult. Kemperbad's 20% add row in South Talabecland stays."
+  },
+  {
+   "states": [
+    {
+     "key": "STATE_EAST_NORDLAND",
+     "anchor": [
+      4138,
+      677
+     ]
+    }
+   ],
+   "culture": "nordlander",
+   "religion": "cult_of_manann",
+   "share": 12,
+   "source": "canon: Manann prominent on the Nordland coast (Cult of Manann -> ToS; Nordland -> Salzenmund; via the wiki; research B3/B4); share INVENTED",
+   "why": "Salzenmund and the Sea of Claws coast; East Nordland is Nordland's only port state."
+  },
+  {
+   "states": [
+    {
+     "key": "STATE_WEST_NORDLAND",
+     "anchor": [
+      4058,
+      686
+     ]
+    },
+    {
+     "key": "STATE_EAST_NORDLAND",
+     "anchor": [
+      4138,
+      677
+     ]
+    }
+   ],
+   "culture": "nordlander",
+   "religion": "cult_of_taal_and_rhya",
+   "share": 5,
+   "source": "canon: one of the largest Rhya communities in the north, south of Hargendorf (Cult of Taal and Rhya -> ToS; Nordland page; via the wiki; research B3/B6); share INVENTED",
+   "why": "Hargendorf is not on the map, so both Nordland states take a small share beside Ulric."
+  },
+  {
+   "tags": [
+    "MAR"
+   ],
+   "culture": "marienburger",
+   "religion": "cult_of_sigmar",
+   "share": 10,
+   "source": "canon: Sigmar a strong minority throughout the Empire's lands (dossier s.7 table, research B6); Marienburg's Directorate holds no Sigmarite seat (MSDtR pp.26-29, WFRP1); share INVENTED",
+   "why": "Keeps a Sigmarite minority in the seceded province now that Manann is the Marienburger default."
+  },
+  {
+   "tags": [
+    "WIS"
+   ],
+   "culture": "sollander",
+   "religion": "cult_of_taal_and_rhya",
+   "share": 15,
+   "source": "canon: rural Rhya worship in Sudenland and old Solland (Solland page; Cult of Taal and Rhya -> ToS; via the wiki; research B4/B6); share INVENTED",
+   "why": "Sollanders are Sudenland's old rural people."
   }
  ]
 }

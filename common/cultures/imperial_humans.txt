@@ -179,7 +179,7 @@ nordlander = {
 
 hochlander = {
 	color= rgb{ 74 112 62 }
-	religion = old_faith
+	religion = cult_of_taal_and_rhya
 	heritage = heritage_imperial_human
 	language = sphere_reikspiel
 
@@ -327,7 +327,7 @@ ostermarker = {
 
 talabeclander = {
 	color= rgb{ 88 118 68 }
-	religion = old_faith
+	religion = cult_of_taal_and_rhya
 	heritage = heritage_imperial_human
 	language = sphere_reikspiel
 
@@ -623,12 +623,12 @@ sollander = {
 # Guilders, not a monarch — like the Moot, no regal name lists. Noble last names instead represent
 # the patrician Guilder houses (the mercantile aristocracy that actually rules the city), with a
 # distinct Dutch/Flemish-flavoured naming convention (van_ prefix) that marks Marienburg's cultural
-# drift from the Empire's von_ Electorates even though it shares their heritage, religion and
-# tongue. Board item #3415 (epic #3404).
+# drift from the Empire's von_ Electorates even though it shares their heritage and
+# tongue; its patron is Manann, not Sigmar (#12133). Board item #3415 (epic #3404).
 
 marienburger = {
 	color= rgb{ 46 130 122 }
-	religion = cult_of_sigmar
+	religion = cult_of_manann
 	heritage = heritage_imperial_human
 	language = sphere_reikspiel
 
@@ -672,7 +672,7 @@ marienburger = {
 
 halfling = {
 	color= rgb{ 150 172 92 }
-	religion = old_faith
+	religion = cult_of_esmeralda
 	heritage = heritage_halfling
 	language = sphere_reikspiel
 
