@@ -24,7 +24,7 @@ wh_is_bretonnian_duke = {
 # Country scope (the initiator) with scope:target_country set, as in a diplomatic play's possible. False when both
 # sides are dukes: no knight draws his sword on a fellow Bretonnian knight outside trial by combat or tourney (Rules of
 # Honour, AB5 p37, as the epic dossier cites it). Called by every hostile play in
-# common/diplomatic_plays/00_diplomatic_plays.txt (Chris's decision 2, on the scope's recommendation; to let dukes
+# common/diplomatic_plays/00_diplomatic_plays.txt (decision 2 of #12181, open with Chris, on the scope's recommendation; to let dukes
 # fight, delete those 20 lines tagged [#12181]). Feuds between dukes are events (#12198).
 wh_not_a_war_between_dukes = {
 	custom_tooltip = {

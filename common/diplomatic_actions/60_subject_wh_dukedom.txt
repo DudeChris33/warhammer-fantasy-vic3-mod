@@ -3,11 +3,11 @@
 # mapgen/validate_country_history.py maps that to subject_type_wh_dukedom.
 # Shape of vanilla 19_subject_protectorate.txt:1-47. Differences from the protectorate:
 #   - neither side can break the pact (actor_can_break and target_can_break always = no): canon has no lawful
-#     secession, and the King does not free a duke; a duke leaves only by the independence war (Chris's decision 3,
+#     secession, and the King does not free a duke; a duke leaves only by the independence war (decision 3 of #12181, open with Chris,
 #     on the scope's recommendation; to allow a walk-out, give target_can_break a liberty-desire test as the Elector's
 #     58_subject_wh_elector.txt does);
 #   - empty break effects (no 60-month truces), so a crown move (#12197) can remove and recreate pacts cleanly;
-#   - cost 10, as the protectorate (Chris's decision 4: liberty desire and influence as today's protectorates;
+#   - cost 10, as the protectorate (decision 4 of #12181, open with Chris: liberty desire and influence as today's protectorates;
 #     for free pacts set cost = 0).
 # No income transfer, as the protectorate.
 wh_dukedom = {

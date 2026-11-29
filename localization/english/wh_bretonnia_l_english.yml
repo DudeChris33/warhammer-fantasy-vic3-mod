@@ -2,7 +2,7 @@
  # Shared by every item of epic #12180 (Bretonnia): append only, one section per item, and never rename a key another item uses.
 
  # #12181 -------------------------------------------------------------------------------------------------------------
- # invented: canon calls a duchy a "great fief" held of the King; "Dukedom" is the tag registry's word (Chris's decision 5, on the scope's recommendation; to rename, change concept_wh_dukedom and the two action name keys below).
+ # invented: canon calls a duchy a "great fief" held of the King; "Dukedom" is the tag registry's word (decision 5 of #12181, open with Chris, on the scope's recommendation; to rename, change concept_wh_dukedom and the two action name keys below).
  # The icon is vanilla's protectorate icon, reused until the type has art of its own.
  subject_type_wh_dukedom:0 "@protectorate! $subject_type_wh_dukedom_no_icon$"
  subject_type_wh_dukedom_no_icon:0 "$concept_wh_dukedom$"

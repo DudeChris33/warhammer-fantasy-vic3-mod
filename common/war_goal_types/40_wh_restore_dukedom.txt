@@ -1,5 +1,5 @@
 ﻿# The crown's road back for a duke who broke faith. Board item #12181 (epic #12180).
-# Chris's decision 3, on the scope's recommendation: a duke leaves only by the independence war, is then a traitor, and
+# decision 3 of #12181, open with Chris, on the scope's recommendation: a duke leaves only by the independence war, is then a traitor, and
 # the crown takes him back with no infamy.
 # Shape of vanilla 16_make_protectorate.txt (kind = make_subject), checked line by line against it and against
 # vanilla war_goal_types.md, with:

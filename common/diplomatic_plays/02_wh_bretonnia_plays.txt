@@ -1,7 +1,7 @@
 ﻿# Bretonnia's own diplomatic plays. Board item #12181 (epic #12180). Keys per vanilla diplomatic_plays.md.
 
 # The crown holder takes back a duke who broke faith (war goal: common/war_goal_types/40_wh_restore_dukedom.txt).
-# Infamy-free (Chris's decision 3, on the scope's recommendation) and nothing else can be added to it: no other goal,
+# Infamy-free (decision 3 of #12181, open with Chris, on the scope's recommendation) and nothing else can be added to it: no other goal,
 # free or paid. Shape of the Empire's dp_wh_restore_elector (01_wh_empire_plays.txt:5-30), checked against
 # vanilla dp_make_protectorate and diplomatic_plays.md.
 dp_wh_restore_dukedom = {
