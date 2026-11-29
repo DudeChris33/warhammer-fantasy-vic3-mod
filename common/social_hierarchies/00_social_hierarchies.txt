@@ -1,3 +1,16 @@
 ﻿default_social_hierarchy = {
 	is_default = yes
 }
+
+# [#8465] The Lizardmen caste system: every pop of a Lizardmen species (heritage_group_lizardmen) living in a country
+# whose definition names it (common/country_definitions/19_lustria.txt). Any other pop there falls back to the default
+# hierarchy (vanilla social_hierarchies/readme.md). Classes: common/social_classes/01_lizardmen_caste_system.txt; law
+# group: lawgroup_lizardmen_caste. Shape: vanilla 00_social_hierarchies.txt (british_indian_caste_system).
+lizardmen_caste_system = {
+	pop_criteria = {
+		custom_tooltip = {
+			text = lizardmen_caste_system_trigger_desc
+			wh_pop_is_lizardmen = yes
+		}
+	}
+}

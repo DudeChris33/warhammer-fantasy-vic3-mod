@@ -114,7 +114,9 @@ def starting_conscription(resolved: dict[str, Resolved]) -> dict[str, int]:
 def starting_laws(resolved: dict[str, Resolved]) -> dict[str, list[str]]:
     """``{tag: [law id, ...]}``: every law of the tag's resolved package, sorted by law group (#6638 phase B), so the
     order does not depend on how the baseline, profile and tag merged. The generator activates them all in place of
-    ``effect_starting_politics_traditional``; the data covers all 24 groups (the validator's cardinality rule)."""
+    ``effect_starting_politics_traditional``; the data covers every unlinked group, plus a group linked to the
+    social hierarchy the tag's definition names (``lawgroup_lizardmen_caste``, #8465; the validator's cardinality
+    rule)."""
     return {tag: [law for _, law in sorted(resolved[tag].laws.items())] for tag in sorted(resolved)}
 
 

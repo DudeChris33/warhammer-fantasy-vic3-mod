@@ -52,7 +52,8 @@ Rules
   the conscription line, the tax lines, one ``activate_law = law_type:<id>`` per law group
   (``plan(laws=...)``, sorted by group by ``country_config.starting_laws``) and one
   ``set_institution_investment_level = { institution = <id> level = <n> }`` per institution above level 0
-  (sorted by id), and **no** politics effect: the data covers all 24 groups, the effect only 15. Blocks are one
+  (sorted by id), and **no** politics effect: the data covers all 24 unlinked groups (plus
+  ``lawgroup_lizardmen_caste`` on a tag under ``lizardmen_caste_system``, #8465), the effect only 15. Blocks are one
   line each, so the one-string-per-effect model, the parser and the byte compare need no nesting. Tariffs are
   not emitted (no tag sets one).
 * **Navy rule**: ``lawgroup_navy_model`` is enabled only for a country with a coastal state

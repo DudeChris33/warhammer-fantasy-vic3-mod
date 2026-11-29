@@ -14,7 +14,9 @@ Hard errors (exit 1):
 * an unknown law, law group, interest group, technology, good, institution, tax level or
   tariff level;
 * a law that does not belong to its group key, more than one law for a group, or a law
-  group with no law;
+  group with no law. A group with ``linked_social_hierarchy`` (``common/law_groups``) is required
+  exactly when the tag's country definition names that ``social_hierarchy``, and is an error on any
+  other tag; a baseline or profile may carry it or not (#8465: ``lawgroup_lizardmen_caste``);
 * a law whose unlock (``unlocking_technologies`` / ``unlocking_laws``) is not covered by the
   tag's starting technology (its culture preset, with the generator's ``TAG_TECH`` exceptions,
   plus its row in ``mapgen/config/starting_tech_extras.json``) or the chosen laws; an extra that
@@ -109,6 +111,10 @@ VOTING_LAWS = frozenset({"law_landed_voting", "law_wealth_voting", "law_census_v
 
 TOKEN = re.compile(r'"[^"]*"|[{}]|[<>]=?|[!?]?=|[^\s{}=<>"]+')
 
+# ``check_package``'s hierarchy for a package with no country definition (a baseline or a shared profile): a linked
+# law group is allowed there but required only once a tag's definition names its hierarchy.
+ANY_HIERARCHY = object()
+
 
 # ----------------------------------------------------------------------------------------
 # Clausewitz script reader (just enough structure for the databases this linter reads)
@@ -173,7 +179,12 @@ class GameData:
         self.game_root = game_root
         self.notes: list[str] = []
 
-        self.law_groups = {k for k, _ in _read_dir(game_root, "common/law_groups")}
+        groups = _read_dir(game_root, "common/law_groups")
+        self.law_groups = {k for k, _ in groups}
+        # a group with ``linked_social_hierarchy`` exists only for a country under that hierarchy (#8465)
+        self.linked_groups: dict[str, str] = {
+            k: h for k, body in groups if isinstance(body, list)
+            for h in _vals(body, "linked_social_hierarchy")[:1]}
 
         self.laws: dict[str, dict] = {}
         for key, body in _read_dir(game_root, "common/laws"):
@@ -221,6 +232,7 @@ class GameData:
                     "tier": next(iter(_vals(body, "tier")), None),
                     "country_type": next(iter(_vals(body, "country_type")), None),
                     "cultures": set(_bare(next(iter(_vals(body, "cultures")), []))),
+                    "social_hierarchy": next(iter(_vals(body, "social_hierarchy")), None),
                 }
 
         self.goods = self._id_set([vanilla_root, game_root], "common/goods", BUNDLED_GOODS, "goods")
@@ -235,6 +247,15 @@ class GameData:
                     return frozenset(found)
         self.notes.append(f"note: no {rel} on disk; using the bundled {what} list")
         return fallback
+
+    def required_groups(self, hierarchy) -> set[str]:
+        """The law groups a package must cover: every unlinked group, plus each linked group whose
+        ``linked_social_hierarchy`` is ``hierarchy`` (the tag definition's ``social_hierarchy``, ``None`` for
+        none). ``ANY_HIERARCHY`` (a baseline or profile, which has no definition) requires only the unlinked ones."""
+        unlinked = self.law_groups - set(self.linked_groups)
+        if hierarchy is ANY_HIERARCHY:
+            return unlinked
+        return unlinked | {g for g, h in self.linked_groups.items() if h == hierarchy}
 
     def coverage(self, tag: str, extras: list[str]):
         """``(covered techs | None, label, errors, warnings)`` for one tag: its preset plus its extras.
@@ -448,12 +469,15 @@ def compute_government(game: GameData, laws: set[str], defn: dict | None, igs: s
 def check_package(pkg: dict, game: GameData, where: str,
                   errors: list[str], warnings: list[str],
                   covered: set[str] | None = None, label: str = "",
-                  check_institutions: bool = False) -> None:
+                  check_institutions: bool = False, hierarchy=ANY_HIERARCHY) -> None:
     """Check one *effective* package (a baseline, a shared profile or a resolved tag).
 
     ``covered`` is the tag's starting technology (``None`` = not evaluable, so the unlock check is
     skipped, as for baselines and profiles). ``check_institutions`` makes a non-zero institution level
-    need an active law that names the institution (``institution =`` on the law)."""
+    need an active law that names the institution (``institution =`` on the law). ``hierarchy`` is a
+    resolved tag's ``social_hierarchy`` (``None`` for none): a linked law group is then required exactly
+    when it names that hierarchy, and an error otherwise; a baseline or profile (``ANY_HIERARCHY``) may
+    carry a linked group or leave it out (#8465)."""
     def err(msg):
         errors.append(f"{where}: {msg}")
 
@@ -477,8 +501,17 @@ def check_package(pkg: dict, game: GameData, where: str,
             err(f"law {law} belongs to {game.laws[law]['group']}, not {group}")
             continue
         chosen[group] = law
-    for group in sorted(game.law_groups - set(laws)):
-        err(f"missing law group {group}")
+    for group in sorted(game.required_groups(hierarchy) - set(laws)):
+        if group in game.linked_groups:
+            err(f"missing law group {group} (linked to {game.linked_groups[group]}, which the country "
+                f"definition names)")
+        else:
+            err(f"missing law group {group}")
+    if hierarchy is not ANY_HIERARCHY:
+        for group in sorted(set(chosen) & set(game.linked_groups)):
+            if game.linked_groups[group] != hierarchy:
+                err(f"law group {group} is linked to {game.linked_groups[group]}, but the country definition "
+                    f"names {hierarchy or 'no social_hierarchy'}; drop the law")
 
     active = set(chosen.values())
     for law in sorted(active):
@@ -672,7 +705,9 @@ def validate_region_file(path: Path, game: GameData, registry: dict, inp: Inputs
         covered, label, tech_errs, tech_warns = game.coverage(tag, inp.extras.get(tag, []))
         errors.extend(f"{where}: {e}" for e in tech_errs)
         warnings.extend(f"{where}: {w}" for w in tech_warns)
-        check_package(eff, game, where, errors, warnings, covered=covered, label=label, check_institutions=True)
+        hierarchy = (game.definitions.get(tag) or {}).get("social_hierarchy")
+        check_package(eff, game, where, errors, warnings, covered=covered, label=label, check_institutions=True,
+                      hierarchy=hierarchy)
         ctype = (game.definitions.get(tag) or {}).get("country_type")
         if "native_conscription" in eff and ctype is not None and ctype != ch.DECENTRALIZED:
             errors.append(f"{where}: native_conscription is set but the tag is {ctype}, not decentralized; "
@@ -681,7 +716,7 @@ def validate_region_file(path: Path, game: GameData, registry: dict, inp: Inputs
             errors.append(f"{where}: a decentralized owner needs native_conscription (its only military setup)")
 
         # the government type the engine would pick
-        if len(eff.get("laws", {})) == len(game.law_groups):
+        if set(eff.get("laws", {})) == game.required_groups(hierarchy):
             defn = game.definitions.get(tag)
             gov, undecided, unsupported = compute_government(
                 game, set(eff["laws"].values()), defn, set(eff.get("ruling_igs", [])),
