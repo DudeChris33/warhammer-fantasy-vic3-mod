@@ -8,6 +8,8 @@
   ],
   "realms": {
     "the_empire": "The Empire",
+    "western_empire": "The Western Empire",
+    "southern_empire": "The Southern Empire",
     "brettonia": "Bretonnia",
     "athel_loren": "Athel Loren",
     "southern_realms": "The Southern Realms",
