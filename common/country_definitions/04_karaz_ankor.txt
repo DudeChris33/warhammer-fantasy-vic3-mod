@@ -100,9 +100,10 @@ KEP = {
 	country_type = recognized
 	tier = grand_principality
 	cultures = { dawi_ancestral }
-	# Canon seat kept although CRM holds STATE_KARAK_EIGHT_PEAKS at start; KEP itself owns
-	# STATE_KARAGRIL and STATE_KARAG_NAR (Chris denied a nearest-owned-state capital). LORE FLAG.
-	capital = STATE_KARAK_EIGHT_PEAKS # Karak Eight Peaks, held by CRM at start
+	# Canon seat kept although CRM holds the Karak Eight Peaks city hub at start; KEP holds slices of
+	# STATE_KARAK_EIGHT_PEAKS and STATE_KARAG_ZIFLIN, CRM the rest (Chris denied a nearest-owned-state
+	# capital). LORE FLAG.
+	capital = STATE_KARAK_EIGHT_PEAKS # Karak Eight Peaks; its city hub province is CRM's at start
 }
 
 ################ KAG — Karak Angazbar; the Black Mountains "Irongate" ################

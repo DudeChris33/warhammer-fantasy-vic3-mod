@@ -5,7 +5,10 @@ wealth/literacy into ``common/history/population/NN_*.txt``.
 Reads the hand-authored ``mapgen/config/pop_history/*.json`` (see its README), the
 emitted ``common/history/states`` (which (state, owner) pairs the game creates),
 ``common/country_definitions``, ``common/cultures``, ``common/religions`` and
-``common/pop_types``; writes one file per land ``map_data/state_regions/NN_*.txt``
+``common/pop_types``, and for the ``barracks_staff`` carve (#8465) the emitted
+``common/history/military_formations``, ``common/combat_unit_types``, ``common/production_methods`` and
+NPops ``WORKING_ADULT_RATIO_BASE`` (the mod's defines, else the vanilla install's, read-only); so it runs
+again after ``generate_military_history.py``. Writes one file per land ``map_data/state_regions/NN_*.txt``
 in each of the two history folders. Rules (exact integer splits, skipped owners
 and cultures, dropped small pops, stable ordering) are in
 ``worldgen/pop_history.py``. Output is UTF-8 with a BOM and LF endings, like the
@@ -50,7 +53,22 @@ def load_world(root: Path) -> ph.World:
         slavery=ph.load_slavery(root / "mapgen" / "config" / "country_history"),
         homelands={k: v for p in sorted((root / "common" / "history" / "states").glob("*.txt"))
                    for k, v in sh.parse_homelands(p.read_text(encoding="utf-8-sig")).items()},
+        battalions=ph.load_battalions(root / "common" / "history" / "military_formations"),
+        manpower=ph.load_manpower(root / "common" / "combat_unit_types"),
+        pm_ratios=ph.load_profession_ratios(root / "common" / "production_methods"),
+        adult_ratio=_working_adult_ratio(root),
+        pop_type_adult_ratio=ph.load_pop_type_adult_ratios(root / "common" / "pop_types"),
     )
+
+
+def _working_adult_ratio(root: Path):
+    """NPops ``WORKING_ADULT_RATIO_BASE``: the mod's ``common/defines`` if it sets it, else vanilla's
+    ``00_defines.txt`` (read-only); ``None`` when neither is on disk (the barracks carve then refuses)."""
+    mod = ph.load_define(sorted((root / "common" / "defines").glob("*.txt")), "WORKING_ADULT_RATIO_BASE")
+    if mod is not None:
+        return mod
+    from measure_vanilla_frame import VANILLA_ROOT  # deferred: only for this one define
+    return ph.load_define([VANILLA_ROOT / "common" / "defines" / "00_defines.txt"], "WORKING_ADULT_RATIO_BASE")
 
 
 def build(root: Path, config_dir: Path) -> tuple[ph.Config, ph.World, ph.Plan, dict[str, str], dict[str, str]]:
@@ -138,6 +156,8 @@ def markdown_report(cfg: ph.Config, world: ph.World, p: ph.Plan) -> str:
     for (key, cu), rules in sorted(cfg.state_religion_splits.items()):
         for r in rules:
             L.append(f"| {key} | religion split | {cu} | {r['religion']} | | {r['share']} | {r['source']} |")
+    L += ["\n## Barracks carve (#8465)\n", "| State | Owner | Battalions | Officers | Soldiers |", "|---|---|---|---|---|"]
+    L += [f"| {k} | {t} | {b} | {o:,} | {s:,} |" for k, t, b, o, s in p.barracks] or ["| _none_ | | | | |"]
     L += ["\n## Wealth / literacy\n", "| Tag | Wealth | Literacy | Why |", "|---|---|---|---|"]
     for tag in sorted(set(tot) | ({sh.UNO_TAG} if uno else set())):
         e = cfg.population[tag]
@@ -385,6 +405,66 @@ def run_fixture_check(fixture: Path) -> None:
     refuses(edit("state_overrides.json", lambda d: d["religion_splits"].extend([state_row(), state_row()])), "twice")
     refuses(edit("state_overrides.json", lambda d: d["religion_splits"].extend(
         [state_row(), state_row(religion="cult_of_ulric", share=95)])), "over 100")
+    # barracks carve (#8465): REI's halflings in STATE_ALPHA typed peasants staff 2 battalions of a
+    # 1,000-manpower type under a 75/25 method at ratio 1/4: 2,000 officers and 6,000 soldiers out of the
+    # 22,201 peasants; no total and no culture share moves
+    staff_row = {"tags": ["REI"], "pm": "pm_test_training", "officers": "halfling", "soldiers": ["halfling"],
+                 "from": {"culture": "halfling", "pop_type": "peasants"}, "source": "fixture", "why": "barracks"}
+
+    def staffed(row=staff_row, battalions={("STATE_ALPHA", "REI"): {"combat_unit_type_test": 2}}, typed=True,
+                adult=Fraction(1, 4), pt_adult=None):
+        w = copy.deepcopy(world)
+        w.pop_types = w.pop_types | {"officers", "peasants"}
+        w.battalions, w.adult_ratio = battalions, adult
+        w.pop_type_adult_ratio = dict(pt_adult or {})
+        w.manpower = {"combat_unit_type_test": 1000}
+        w.pm_ratios = {"pm_test_training": {"soldiers": 75, "officers": 25}}
+        c = ph.load_config(fixture / "config")
+        if typed:
+            c.state_mixes = copy.deepcopy(c.state_mixes)
+            c.state_mixes[0]["mix"][1]["pop_type"] = "peasants"
+        c.barracks_staff = [row]
+        return c, ph.plan(c, w)
+
+    def shares(pl: ph.Plan) -> dict:
+        out: dict = {}
+        for u in pl.units:
+            for x in u.pops:
+                out[(u.key, u.tag, x.culture)] = out.get((u.key, u.tag, x.culture), 0) + x.size
+        return out
+
+    c0, before = staffed(battalions=None)
+    assert any("barracks carve skipped" in w for w in before.warnings) and not before.barracks
+    c1, after = staffed()
+    alpha = next(u for u in after.units if (u.key, u.tag) == ("STATE_ALPHA", "REI"))
+    assert pops_of(alpha) == [
+        ("reiklander", None, None, 16651), ("halfling", None, "peasants", 14201), ("halfling", None, "soldiers", 6000),
+        ("reiklander", "cult_of_ulric", None, 5550), ("halfling", None, "officers", 2000)], pops_of(alpha)
+    assert after.barracks == [("STATE_ALPHA", "REI", 2, 2000, 6000)], after.barracks
+    assert shares(before) == shares(after) and not ph.invariants(after, c1)
+    # a pop type's own working_adult_ratio overrides the define (officers at 1/2: half the people per post)
+    _, half = staffed(pt_adult={"officers": Fraction(1, 2)})
+    assert half.barracks == [("STATE_ALPHA", "REI", 2, 1000, 6000)], half.barracks
+
+    def staff_refuses(needle: str, **kw) -> None:
+        try:
+            staffed(**kw)
+        except ph.PopHistoryError as exc:
+            assert needle in str(exc), f"expected {needle!r} in {exc}"
+        else:
+            raise AssertionError(f"expected a PopHistoryError containing {needle!r}")
+
+    staff_refuses("holds 0", typed=False)                                  # no typed from row
+    staff_refuses("need 80,000", battalions={("STATE_ALPHA", "REI"): {"combat_unit_type_test": 20}})
+    staff_refuses("no max_manpower", battalions={("STATE_ALPHA", "REI"): {"combat_unit_type_nowhere": 1}})
+    staff_refuses("profession_ratio", row={**staff_row, "pm": "pm_nowhere"})
+    staff_refuses("WORKING_ADULT_RATIO_BASE", adult=None)
+    staff_refuses("country definition", row={**staff_row, "tags": ["ZZZ"]})
+    refuses(edit("state_overrides.json", lambda d: d.__setitem__("barracks_staff", [{**staff_row, "officers": "goblin"}])),
+            "from row's culture")
+    refuses(edit("state_overrides.json", lambda d: d.__setitem__("barracks_staff", [staff_row, staff_row])),
+            "two barracks_staff rows")
+
     # a stale emitted file is caught by check_texts
     bad = dict(pops)
     first = next(f for f, t in pops.items() if "POPS" in t)

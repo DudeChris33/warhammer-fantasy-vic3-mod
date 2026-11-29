@@ -245,7 +245,11 @@ the per-family engine authority above is the completeness gate; it must report *
 must be **unchanged** — nothing deleted) and a malformed-pattern / empty-block scan, then the
 mandatory in-game `error.log` gate ([core.md](core.md)). error.log alone under-counts (only
 the first parse/lookup failure per file surfaces, and `has_variable` never errors), so it is the
-no-regression authority, not the completeness authority.
+no-regression authority, not the completeness authority. For `common/` and `events/`, `mapgen/validate_references.py`
+(#12156, offline gate) is that classifier for the prefixed links (`c:`, `cu:`, `rel:`, `s:`, `sr:`, `je:`,
+`ideology:`, `law_type:`, `ig:`, `g:`, `bt:`, `institution:`, `principle_group:`, `pop_type:`,
+`amendment_type:`), `STATE_*` keys, provinces, character templates and event ids; it does not cover
+`has_variable` or `gfx/`.
 
 ## Forbidden
 

@@ -4,7 +4,8 @@
 # Source: Warhammer Fantasy Wiki "Boris Bokha" (Realm of the Ice Queen pp.18-21; Warhammer Armies: Kislev pp.4, 14), cited via the wiki, not read first-hand. Reign 2492-2517 IC; high priest of Ursun since 2497; rides the bear Urskin.
 # Confidence: high for ruler and reign; medium for the traits; the birth year is a guess.
 # INVENTED: birth_date (canon is silent; 2460 makes him 57 in 2517). Traits are Claude's reading of the wiki portrait (brave and charismatic from the bear-rider legend; plains_commander because he leads pulks in the field). The Landowners group of the old template is replaced: as high priest of Ursun he leads the devout group, and royalist is valid for ig_devout.
-# Note: ruler and general; leads the cults' interest group (set_as_interest_group_leader in on_created). Death in 2517 is #12089's, not scripted here.
+# Note: ruler and general; a member of the cults' interest group, not its leader: the engine refuses a ruler who leads his own
+# interest group under hereditary rule (error.log 2026-11-28, country.cpp:13244; no vanilla ruler template sets it). Death in 2517 is #12089's, not scripted here.
 KIS_boris_bokha_template = {
 	first_name = WHCHAR_KIS_boris_bokha_first
 	last_name = WHCHAR_KIS_boris_bokha_last
@@ -22,9 +23,6 @@ KIS_boris_bokha_template = {
 		charismatic
 		brave
 		plains_commander
-	}
-	on_created = {
-		set_as_interest_group_leader = yes
 	}
 }
 

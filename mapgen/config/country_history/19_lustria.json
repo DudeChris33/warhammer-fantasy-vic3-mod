@@ -25,7 +25,8 @@
       "lawgroup_welfare": "law_no_social_security",
       "lawgroup_migration": "law_closed_borders",
       "lawgroup_slavery": "law_slavery_banned",
-      "lawgroup_labour_associations": "law_combination_acts"
+      "lawgroup_labour_associations": "law_combination_acts",
+      "lawgroup_lizardmen_caste": "law_lizardmen_caste_enforced"
     },
     "ruling_igs": [
       "ig_devout",

@@ -57,7 +57,8 @@ Rules
   (sorted by id), then, last, per start company of the data (``plan(companies=...)``, #12148, data order)
   ``add_company = company_type:<id>`` and ``company:<id> = { set_company_establishment_date = <d>
   set_company_state_region = s:<STATE> }`` (vanilla ``pru - prussia.txt``; no date line when ``established`` is
-  null), and **no** politics effect: the data covers all 24 groups, the effect only 15. Blocks are one
+  null), and **no** politics effect: the data covers all 24 unlinked groups (plus
+  ``lawgroup_lizardmen_caste`` on a tag under ``lizardmen_caste_system``, #8465), the effect only 15. Blocks are one
   line each, so the one-string-per-effect model, the parser and the byte compare need no nesting. Tariffs are
   not emitted (no tag sets one).
 * **Navy rule**: ``lawgroup_navy_model`` is enabled only for a country with a coastal state

@@ -167,3 +167,12 @@ lawgroup_labour_associations = {
 	ideological_opinion_impact = 0.5
 	regime_change_min_progressiveness_difference = 75
 }
+
+# [#8465] The Lizardmen caste law, linked to the Lizardmen caste system: only a country with that hierarchy has the
+# group. Keys copied from vanilla 00_laws.txt:39-44 (lawgroup_caste_hegemony).
+lawgroup_lizardmen_caste = {
+	law_group_category = power_structure
+	ideological_opinion_impact = 0.5
+	regime_change_min_progressiveness_difference = 50
+	linked_social_hierarchy = lizardmen_caste_system
+}

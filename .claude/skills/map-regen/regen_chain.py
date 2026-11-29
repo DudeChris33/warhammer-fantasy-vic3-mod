@@ -45,6 +45,7 @@ STEPS = [
     ("pop_history", "generate_pop_history.py"),
     ("building_history", "generate_building_history.py"),
     ("military_history", "generate_military_history.py"),  # reads ownership, pops, country history, strategic regions (#12074)
+    ("pop_barracks", "generate_pop_history.py"),           # second pop pass: the barracks_staff carve reads the military history (#8465)
     ("terrains", "generate_province_terrains.py"),
     ("adj_sync", "generate_adjacencies.py --sync"),
     ("adj_write", "generate_adjacencies.py --write"),

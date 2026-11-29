@@ -124,7 +124,7 @@
 					root = scope:target_country
 					scope:source_country = {
 						any_scope_state = {
-							state_region = s:STATE_EASTERN_THRACE
+							always = no  # [#12156] was: state_region = s:STATE_EASTERN_THRACE
 						}
 					}
 				}

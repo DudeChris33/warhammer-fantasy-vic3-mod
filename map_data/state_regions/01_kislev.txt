@@ -395,7 +395,7 @@ STATE_UNGOL_STEPPES = {
         undiscovered_amount = 9
     }
 }
-STATE_THE_GOLINYI = {
+STATE_NORTH_LYNSK = {
     id = 338
     subsistence_building = "building_subsistence_pasture"
     provinces = { x07FB27 x214FA8 x2A0050 x3C2D90 x3E5539 x46A93D x6B36E2 x6C02D2 x74D3F7 x7A470A x86E0BA x890863 x915C67 x9A2D8C xA871C4 xB7331D xC57755 xCCFF69 xE4E0B6 xF3A20F }
@@ -579,7 +579,7 @@ STATE_SEPUKZY = {
         undiscovered_amount = 13
     }
 }
-STATE_GOROMADNY_HOLD = {
+STATE_THE_GOROMADNY = {
     id = 346
     subsistence_building = "building_subsistence_pasture"
     provinces = { x096E5B x4F7A62 x7DA51C xA2FEB1 xD1296B }
@@ -721,7 +721,7 @@ STATE_CASTLE_ALEXANDRONOV = {
     }
     naval_exit_id = 3016
 }
-STATE_DUSHYKA = {
+STATE_THE_GOLINYI = {
     id = 547
     subsistence_building = "building_subsistence_pasture"
     provinces = { x39AE16 x6E94F4 x761D08 x96038A xA8CE68 xAEDF19 xBB5D1F xC42E44 xD2727C xD6EB4D }

@@ -52,7 +52,6 @@ Talabec,STATE_EAST_TALABECLAND,326,B,name (Talabecland: named for the river); le
 Talabec,STATE_NORTH_TALABECLAND,325,B,name (Talabecland: named for the river); lex:Talabec (realm) [WFRP Companion p. 22; Death on the Reik Companion p. 23],
 Talabec,STATE_REIKLAND_PROPER,486,A,lex:Reik (zone via hub Altdorf) [WFRP 1e p. 283; WFRP Companion p. 20; Empire 8e pp. 24-26],the Talabec joins the Reik at Altdorf
 Talabec,STATE_SOUTH_TALABECLAND,321,B,name (Talabecland: named for the river); lex:Talabec (realm) [WFRP Companion p. 22; Death on the Reik Companion p. 23],
-Talabec,STATE_WEST_TALABECLAND,542,B,name (Talabecland: named for the river); lex:Talabec (realm) [WFRP Companion p. 22; Death on the Reik Companion p. 23],
 Tobol,STATE_ERENGRAD,330,C,[unverified] no extract places this river in this state,"the extract places the Tobol Delta in the Troll Country, not at Erengrad"
 Tobol,STATE_TROLL_COUNTRY,336,A,lex:Troll_Country#lead/Locations (zone) [Sea of Claws pp. 34-37; Realm of the Ice Queen p. 60],the Tobol Delta is a salt marsh of the Troll Country
 Upper Reik,STATE_WISSENLAND,580,A,lex:Wissenland#Overview (zone via hub Pfeildorf) [Sigmar's Heirs ch. VI pp. 94-95],the Sol joins the Upper Reik at Pfeildorf

@@ -417,10 +417,6 @@
    "confidence": "inferred",
    "note": "wilderness; no roster tag"
   },
-  "STATE_DUSHYKA": {
-   "owner": "KIS",
-   "confidence": "inferred"
-  },
   "STATE_EAGLE_S_PEAK": {
    "owner": "KOR",
    "confidence": "directed",
@@ -630,11 +626,6 @@
    "owner": "URS",
    "confidence": "directed",
    "note": "review: Goromadny tag (GMD, merged into URS Ursfjordings, #6373)"
-  },
-  "STATE_GOROMADNY_HOLD": {
-   "owner": "unowned",
-   "confidence": "directed",
-   "note": "review"
   },
   "STATE_GRAVE_OF_CUILEUX": {
    "owner": "QUE",
@@ -1035,6 +1026,11 @@
    "confidence": "directed",
    "note": "review round 3"
   },
+  "STATE_NORTH_LYNSK": {
+   "owner": "KIS",
+   "confidence": "inferred",
+   "note": "era: the Dolgan are a historical tribe"
+  },
   "STATE_NORTH_NORSE_COAST": {
    "owner": "SOR",
    "confidence": "directed",
@@ -1386,8 +1382,12 @@
   },
   "STATE_THE_GOLINYI": {
    "owner": "KIS",
-   "confidence": "inferred",
-   "note": "era: the Dolgan are a historical tribe"
+   "confidence": "inferred"
+  },
+  "STATE_THE_GOROMADNY": {
+   "owner": "unowned",
+   "confidence": "directed",
+   "note": "review"
   },
   "STATE_THE_ROPSALS": {
    "owner": "KIS",

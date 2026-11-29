@@ -1045,15 +1045,6 @@
    "owner": "unowned",
    "scope": "drawn"
   },
-  "STATE_DUSHYKA": {
-   "id": 547,
-   "naming_anchor": [
-    4416,
-    591
-   ],
-   "owner": "KIS",
-   "scope": "drawn"
-  },
   "STATE_DUSK_PEAKS": {
    "id": 713,
    "naming_anchor": [
@@ -1537,15 +1528,6 @@
     517
    ],
    "owner": "URS",
-   "scope": "drawn"
-  },
-  "STATE_GOROMADNY_HOLD": {
-   "id": 346,
-   "naming_anchor": [
-    4556,
-    526
-   ],
-   "owner": "unowned",
    "scope": "drawn"
   },
   "STATE_GRAVE_OF_CUILEUX": {
@@ -2997,6 +2979,15 @@
    "owner": "TEH",
    "scope": "drawn"
   },
+  "STATE_NORTH_LYNSK": {
+   "id": 338,
+   "naming_anchor": [
+    4458,
+    550
+   ],
+   "owner": "KIS",
+   "scope": "drawn"
+  },
   "STATE_NORTH_NORSE_COAST": {
    "id": 35,
    "naming_anchor": [
@@ -3924,12 +3915,21 @@
    "scope": "drawn"
   },
   "STATE_THE_GOLINYI": {
-   "id": 338,
+   "id": 547,
    "naming_anchor": [
-    4458,
-    550
+    4416,
+    591
    ],
    "owner": "KIS",
+   "scope": "drawn"
+  },
+  "STATE_THE_GOROMADNY": {
+   "id": 346,
+   "naming_anchor": [
+    4556,
+    526
+   ],
+   "owner": "unowned",
    "scope": "drawn"
   },
   "STATE_THE_LOST_ROAD": {

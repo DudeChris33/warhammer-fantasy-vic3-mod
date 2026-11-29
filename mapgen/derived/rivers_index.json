@@ -198,7 +198,7 @@
         "STATE_FORT_STRAGHOV",
         "STATE_HELL_PIT",
         "STATE_NORTHERN_OBLAST",
-        "STATE_THE_GOLINYI"
+        "STATE_NORTH_LYNSK"
       ]
     },
     {
@@ -211,7 +211,7 @@
         "STATE_BLACK_BLOOD_PASS",
         "STATE_FLESHWARREN",
         "STATE_HELL_PIT",
-        "STATE_THE_GOLINYI"
+        "STATE_NORTH_LYNSK"
       ]
     },
     {
@@ -233,7 +233,7 @@
       "name": "river_0020",
       "state_keys": [
         "STATE_FROZEN_COAST",
-        "STATE_GOROMADNY_HOLD"
+        "STATE_THE_GOROMADNY"
       ]
     },
     {
@@ -244,9 +244,9 @@
       "name": "river_0021",
       "state_keys": [
         "STATE_EASTERN_OBLAST",
-        "STATE_GOROMADNY_HOLD",
+        "STATE_NORTH_LYNSK",
         "STATE_SEPUKZY",
-        "STATE_THE_GOLINYI"
+        "STATE_THE_GOROMADNY"
       ]
     },
     {
@@ -271,7 +271,7 @@
       "name": "river_0023",
       "state_keys": [
         "STATE_HELL_PIT_DEPTHS",
-        "STATE_THE_GOLINYI"
+        "STATE_NORTH_LYNSK"
       ]
     },
     {
@@ -323,8 +323,8 @@
       "width": 4,
       "name": "river_0028",
       "state_keys": [
-        "STATE_DUSHYKA",
-        "STATE_NORTHERN_OBLAST"
+        "STATE_NORTHERN_OBLAST",
+        "STATE_THE_GOLINYI"
       ]
     },
     {
@@ -483,8 +483,8 @@
       "width": 3,
       "name": "river_0043",
       "state_keys": [
-        "STATE_LAND_078",
-        "STATE_LAND_079"
+        "STATE_THE_LOST_ROAD",
+        "STATE_WHALE_COAST"
       ]
     },
     {
@@ -559,7 +559,7 @@
       "width": 3,
       "name": "river_0049",
       "state_keys": [
-        "STATE_LAND_079"
+        "STATE_WHALE_COAST"
       ]
     },
     {
@@ -1589,7 +1589,8 @@
       "width": 3,
       "name": "river_0140",
       "state_keys": [
-        "STATE_LAND_689"
+        "STATE_LAND_689",
+        "STATE_LAND_752"
       ]
     },
     {
@@ -1701,8 +1702,8 @@
       "width": 4,
       "name": "river_0150",
       "state_keys": [
-        "STATE_LAND_687",
-        "STATE_SEA_OF_SQUALLS_01"
+        "STATE_LAND_761",
+        "STATE_LAND_762"
       ]
     },
     {
@@ -1876,8 +1877,7 @@
       "width": 4,
       "name": "river_0165",
       "state_keys": [
-        "STATE_LAND_687",
-        "STATE_SEA_OF_SQUALLS_01"
+        "STATE_LAND_761"
       ]
     },
     {
@@ -2017,7 +2017,7 @@
       "width": 3,
       "name": "river_0177",
       "state_keys": [
-        "STATE_LAND_687"
+        "STATE_LAND_754"
       ]
     },
     {
@@ -2183,7 +2183,7 @@
       "width": 4,
       "name": "river_0193",
       "state_keys": [
-        "STATE_LAND_687"
+        "STATE_LAND_761"
       ]
     },
     {
@@ -2575,8 +2575,8 @@
       "width": 3,
       "name": "river_0230",
       "state_keys": [
+        "STATE_CHAQUA",
         "STATE_ITZA",
-        "STATE_QUITTAX",
         "STATE_XAHUTEC",
         "STATE_XLANHUAPEC"
       ]
@@ -2588,6 +2588,7 @@
       "width": 4,
       "name": "river_0231",
       "state_keys": [
+        "STATE_CHAQUA",
         "STATE_HIGH_SENTINEL",
         "STATE_QUITTAX"
       ]
@@ -2665,6 +2666,7 @@
       "name": "river_0238",
       "state_keys": [
         "STATE_AMAZONIA",
+        "STATE_CHAQUA",
         "STATE_HIGH_SENTINEL",
         "STATE_ITZA",
         "STATE_OYXL",
