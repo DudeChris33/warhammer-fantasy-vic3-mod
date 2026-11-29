@@ -135,19 +135,23 @@ HGK = {
 ################################################################################
 
 # DLO — Dark Land Orcs. Disclosed invention, greenskin house style (.claude/rules/heraldry.md):
-# one oversized, skewed choppa — a crude curved blade — on a black/orc-green bend. Avoids every
-# reserved greenskin device (eye, crooked moon, fang-pair, beast-skull, toothed border).
-# ce_scimitar is used nowhere else in this mod; confirmed 2 colour slots (vanilla usage,
-# common/coat_of_arms/coat_of_arms/02_countries.txt:12787, KAL_theocracy).
+# one oversized, skewed charge — a pair of crude choppas back to back, in bone — on an
+# orc-green/black bend. Redrawn 2026-11-29 (#6373; Chris rejected the earlier single iron blade
+# and picked this from a candidate sheet). Avoids every reserved greenskin device (eye, crooked
+# moon, fang-pair, beast-skull, toothed border). ce_addorsed_scimitars is used nowhere else in this
+# mod. No vanilla block sets it; its only vanilla use is the random colored-emblem lists
+# (common/coat_of_arms/template_lists/colored_emblem_lists.txt:116, 171, 788), so the slot count is
+# unconfirmed and all three slots are set to slot 1's tone (heraldry.md, the AVE convention).
 DLO = {
 	pattern = "pattern_per_bend.dds"
-	color1 = "black"
-	color2 = "orc_green"
+	color1 = "orc_green"
+	color2 = "black"
 
 	colored_emblem = {
-		texture = "ce_scimitar.dds"
-		color1 = "dirty_iron"
-		color2 = "dirty_iron"
-		instance = { position = { 0.54 0.48 } scale = { 0.9 0.9 } rotation = 340 }
+		texture = "ce_addorsed_scimitars.dds"
+		color1 = "bone"
+		color2 = "bone"
+		color3 = "bone"
+		instance = { position = { 0.56 0.5 } scale = { 1 1 } rotation = 20 }
 	}
 }

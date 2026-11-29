@@ -461,21 +461,31 @@ KZF = {
 	}
 }
 
-# KOR — Kraka Ornsmotek. Name-derived, soft: "Orn" reads as Old Norse orn (eagle), so an eagle's
-# head — a head, not a full-beast eagle. ce_eagle_head is used nowhere else in this mod;
-# confirmed 3 colour slots (vanilla usage, common/coat_of_arms/coat_of_arms/02_countries_2.txt:230,
-# SCN_republic).
+# KOR — Kraka Ornsmotek, "Eagle's Peak Hold" in Khazalid (local wiki scrape, Kraka Ornsmotek).
+# Name-derived, soft: a gold eagle above a grey mountain hold, on black. Redrawn 2026-11-29 (#6373;
+# Chris rejected the earlier eagle's head on light blue and asked for the eagle atop the hold,
+# then picked this from a candidate sheet). Disclosed reuse: ce_roe_mountain is KIZ's hold (this
+# file; also VLG, DRZ, TRA), grey on black here; ce_eagle_legless is 17_ulthuan.txt's YVR (a white
+# hawk there), gold here. Slots: ce_roe_mountain 2 (KIZ's usage, this file); ce_eagle_legless 3
+# (vanilla common/coat_of_arms/coat_of_arms/02_countries_2.txt:166).
+# emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_roe_mountain.dds), reuse grant 2026-09-07
 KOR = {
 	pattern = "pattern_solid.tga"
-	color1 = "blue_light"
-	color2 = "blue_light"
+	color1 = "black"
+	color2 = "black"
 
 	colored_emblem = {
-		texture = "ce_eagle_head.dds"
-		color1 = "pearl"
-		color2 = "red_dark"
-		color3 = "golden"
-		instance = { position = { 0.5 0.5 } scale = { 0.72 0.72 } }
+		texture = "ce_roe_mountain.dds"
+		color1 = "grey"
+		color2 = "grey"
+		instance = { position = { 0.5 0.66 } scale = { 0.7 0.6 } }
+	}
+	colored_emblem = {
+		texture = "ce_eagle_legless.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "yellow"
+		instance = { position = { 0.5 0.3 } scale = { 0.45 0.45 } }
 	}
 }
 

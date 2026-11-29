@@ -143,10 +143,12 @@ Established by #6373 for the `wood_elf` and `ogre` tags; binding on later tags o
   hunt charge per realm: trees, leaves, forest beasts, the hunter's arrowhead or falcon. No crowns,
   crosses or fleurs: the Asrai realms are not feudal kingdoms. A charge with a non-wood-elf detail
   (the unicorn's collar and chain) sets that slot to the body's tone.
-- **Ogres.** Two tinctures per coat (one field colour, one charge colour) and a motif from the
-  tribes' own culture: the gut-plate (a plain disc), the Great Maw (a horns-up crescent), or a
-  blast for a gut-cannon tribe. Never an eye (RED's reserved device) and never a lightning bolt
-  (too close to the banned `ce_lightning_bolt_nacista`).
+- **Ogres.** Two tinctures per coat (one field colour, one charge colour), or three when the
+  charge sits on a gut-plate disc (`MAW`, `THG`; Chris's picks, 2026-11-29), and a motif from the
+  tribes' own culture: the gut-plate (a plain disc), the Great Maw (a toothed jaw, `ce_top_spikes`
+  twice, one flipped), or a gut-cannon. A tribe tied to a named landmark may bear that instead
+  (`EYB`: the Sentinels as two standing stones; Chris's pick, 2026-11-29). Never an eye (RED's
+  reserved device) and never a lightning bolt (too close to the banned `ce_lightning_bolt_nacista`).
 
 ## High Elf (Asur) house style
 

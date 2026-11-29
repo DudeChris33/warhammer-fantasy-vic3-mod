@@ -367,25 +367,26 @@ MAR = {
 # Matching flag_definitions blocks are in common/flag_definitions/02_empire.txt.
 ################################################################################
 
-# BRK — Brass Keep. Canon-firm for the holder, disclosed invention for the keep: no heraldry of
-# the keep itself is recorded, so it bears the mark of the god whose followers hold it — Nurgle's
-# three circles, built from three ce_circle instances in a triangle — in brass (yellow_dark, the
-# keep's own name) on a plague-green field. ce_circle is RED's charge in 06_badlands.txt (three
-# concentric rings there, an eye); here three separate small rings in a triad, a different shape.
-# Confirmed 2 colour slots (vanilla usage, common/coat_of_arms/coat_of_arms/02_countries.txt:298;
-# also RED).
+# BRK — Brass Keep. Disclosed invention: no heraldry of the keep is recorded. The keep is an
+# ancient, derelict fortress of unknown builders (local wiki scrape, Brass Keep), so it bears a
+# broken column, in brass (yellow_dark, the keep's own name) on near-black. Redrawn 2026-11-29
+# (#6373; Chris rejected the earlier Nurgle triad on green and picked this from a candidate
+# sheet). Disclosed reuse: ce_emblem_column_ancient_broken is 17_ulthuan.txt's TEL (pearl on
+# lapis_blue) and 06_badlands.txt's STR (bone, crowned, on black over dark red); BRK's is brass,
+# uncrowned, on a plain black_light field.
+# Slots: ce_emblem_column_ancient_broken 3 (RoE common/coat_of_arms/coat_of_arms/04_west_zalaron.txt:700).
+# emblem: Realms of Exether (gfx/coat_of_arms/colored_emblems/ce_emblem_column_ancient_broken.dds), reuse grant 2026-09-07
 BRK = {
 	pattern = "pattern_solid.tga"
-	color1 = "green_dark"
-	color2 = "green_dark"
+	color1 = "black_light"
+	color2 = "black_light"
 
 	colored_emblem = {
-		texture = "ce_circle.dds"
+		texture = "ce_emblem_column_ancient_broken.dds"
 		color1 = "yellow_dark"
 		color2 = "yellow_dark"
-		instance = { position = { 0.5 0.36 } scale = { 0.3 0.3 } }
-		instance = { position = { 0.37 0.6 } scale = { 0.3 0.3 } }
-		instance = { position = { 0.63 0.6 } scale = { 0.3 0.3 } }
+		color3 = "yellow_dark"
+		instance = { position = { 0.5 0.5 } scale = { 0.8 0.8 } }
 	}
 }
 
@@ -470,20 +471,21 @@ GRW = {
 	}
 }
 
-# LAU — Laurelorn. Soft: the unicorns of the elven forests, dark green on dark gold; the unicorn's
-# collar-and-chain detail (slot 2) is set to the body's tone so it reads as a free beast. Disclosed
-# reuse: ce_unicorn.dds is 03_brettonia.txt's QUE (white on green); LAU is a green_dark unicorn on
-# a yellow_dark field. Confirmed 3 colour slots (vanilla usage,
-# common/coat_of_arms/coat_of_arms/02_countries.txt:16514, NEW_coa; also QUE).
+# LAU — Laurelorn. Soft: the unicorns of the elven forests, a pearl unicorn on forest green; every
+# slot is pearl, so the collar-and-chain detail takes the body's tone and it reads as a free beast.
+# Redrawn 2026-11-29 (#6373; Chris rejected the earlier green unicorn on dark gold and picked this
+# from a candidate sheet). Disclosed reuse: ce_unicorn.dds is 03_brettonia.txt's QUE (white on
+# green), so LAU's arms sit close to QUE's; kept on Chris's pick. Confirmed 3 colour slots (vanilla
+# usage, common/coat_of_arms/coat_of_arms/02_countries.txt:16514, NEW_coa; also QUE).
 LAU = {
 	pattern = "pattern_solid.tga"
-	color1 = "yellow_dark"
-	color2 = "yellow_dark"
+	color1 = "green_dark"
+	color2 = "green_dark"
 
 	colored_emblem = {
 		texture = "ce_unicorn.dds"
-		color1 = "green_dark"
-		color2 = "green_dark"
+		color1 = "pearl"
+		color2 = "pearl"
 		color3 = "pearl"
 		instance = { position = { 0.5 0.5 } scale = { 0.75 0.75 } }
 	}
