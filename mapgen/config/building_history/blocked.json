@@ -50,17 +50,6 @@
     968
    ],
    "tag": "WIS",
-   "building": "building_arms_industry",
-   "source": "canon: Warhammer Armies: Empire (Nuln)",
-   "why": "Nuln's gun foundries: needs gunsmithing (WIS has tier-5 tech)."
-  },
-  {
-   "key": "STATE_WISSENLAND",
-   "anchor": [
-    4125,
-    968
-   ],
-   "tag": "WIS",
    "building": "building_steel_mill",
    "source": "canon: Warhammer Armies: Empire (Nuln)",
    "why": "Nuln's smelters: needs steelworking."
@@ -300,6 +289,10 @@
   {
    "concept": "Lizardmen spawning pools / Old Ones' geomantic web",
    "why": "The Slann's spawning pools and the Old Ones' geomantic web have no fitting building; none are placed."
+  },
+  {
+   "concept": "Masonry (Castle Parravon)",
+   "why": "Castle Parravon's one listed industry is masonry (sources/wiki/pages/Castle Parravon.wiki, Industry = Masonry) and the dukedom's one listed export is pegasi (Parravon.wiki); no building quarries or dresses stone, so Parravon gets no canon industry override (#11821)."
   }
  ]
 }
