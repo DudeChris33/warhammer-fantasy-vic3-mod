@@ -2017,7 +2017,7 @@
     205,
     92
    ],
-   "note": "defined in common/country_definitions/02_empire.txt (#6373). Wood-elf realm (wood_elf culture). Name provisional (Chris will revisit)."
+   "note": "defined in common/country_definitions/02_empire.txt (#6373). Wood-elf realm (wood_elf culture). Owns nothing at start since #12132 (Gryphon Wood is OSM's); #12097 removes the tag."
   },
   "LAU": {
    "name": "Laurelorn",
@@ -2125,7 +2125,7 @@
     122,
     154
    ],
-   "note": "defined in common/country_definitions/02_empire.txt (#6373)."
+   "note": "defined in common/country_definitions/02_empire.txt (#6373). Owns nothing at start since #12132 (Carroburg is MID's); releasable."
   },
   "ESH": {
    "name": "Clan Eshin",
@@ -2134,7 +2134,7 @@
     150,
     24
    ],
-   "note": "defined in common/country_definitions/02_empire.txt (#10199); Skaven clan; West Ostermark slice (Mordheim-adjacent, soft)"
+   "note": "defined in common/country_definitions/02_empire.txt (#10199); Skaven clan; owns nothing at start (no ESH-coloured pixel in the paint)"
   },
   "SCU": {
    "name": "Clan Scruten",

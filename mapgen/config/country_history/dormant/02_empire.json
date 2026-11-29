@@ -87,6 +87,25 @@
       "profile": "skaven_placeholder",
       "confidence": "low",
       "note": "Skaven clan: Clan Eshin (West Ostermark, near Mordheim); replaces the placeholder (#10199)."
+    },
+    "CRB": {
+      "confidence": "low",
+      "note": "Baseline unchanged: Middenland free city on the Reik.",
+      "justify": {
+        "suggested_ig_names": {
+          "source": "canon: WFB 8e Empire army book (Middenheim, city of Ulric; Middenland is Ulric's heartland)",
+          "why": "Ulric, not Sigmar, is the province's dominant cult."
+        }
+      },
+      "suggested_ig_names": {
+        "ig_landowners": "Elector Counts and Nobility",
+        "ig_devout": "Cult of Ulric"
+      }
+    },
+    "GRW": {
+      "profile": "wood_elf_realm",
+      "confidence": "low",
+      "note": "Wood-elf enclave."
     }
   }
 }

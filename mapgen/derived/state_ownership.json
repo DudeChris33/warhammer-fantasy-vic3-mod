@@ -1008,7 +1008,7 @@
    ],
    "owners": [
     {
-     "owner": "CRB",
+     "owner": "MID",
      "provinces": [
       "x035DAA",
       "x2100D9",
@@ -1608,7 +1608,7 @@
     4326,
     804
    ],
-   "owner": "GRW",
+   "owner": "OSM",
    "scope": "drawn"
   },
   "STATE_GWAKMOL_CRATER": {
@@ -4551,38 +4551,7 @@
     4334,
     866
    ],
-   "owners": [
-    {
-     "owner": "OSM",
-     "provinces": [
-      "x0291BA",
-      "x199D71",
-      "x19A717",
-      "x27EB4F",
-      "x2B1B0F",
-      "x37094C",
-      "x45E64F",
-      "x89B3D6",
-      "xA0C933",
-      "xB7D4EA",
-      "xC2B20E",
-      "xCE27FD",
-      "xD46700",
-      "xD5536D",
-      "xDD3825",
-      "xE64A44",
-      "xF38192"
-     ]
-    },
-    {
-     "owner": "VSY",
-     "provinces": [
-      "x5A4DE0",
-      "x6EB571",
-      "xFF74A2"
-     ]
-    }
-   ],
+   "owner": "OSM",
    "scope": "drawn"
   },
   "STATE_WEST_STIRLAND": {

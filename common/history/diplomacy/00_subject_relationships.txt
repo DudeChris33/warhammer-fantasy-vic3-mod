@@ -4,7 +4,7 @@
 	# [#12134] c:REI = the crown holder at the start; moving this with the crown is #12140's
 	c:REI ?= {
 		# Elector Counts under the Emperor (WFB Empire army book); Emperor = Elector of Reikland - contested.
-		# Protectorates, not vassals: the Electors rule their provinces in their own right. Carroburg is a free city, not an Elector, but sits under Imperial protection.
+		# Protectorates, not vassals: the Electors rule their provinces in their own right.
 		create_diplomatic_pact = {
 			country = c:MID
 			type = protectorate
@@ -39,10 +39,6 @@
 		}
 		create_diplomatic_pact = {
 			country = c:WIS
-			type = protectorate
-		}
-		create_diplomatic_pact = {
-			country = c:CRB
 			type = protectorate
 		}
 		# The Moot lives under the Emperor's protection (WFB Halfling lore) - contested
