@@ -52,6 +52,7 @@
   "VMP": {"faction": "vampire", "source": "wiki 'Heinrich Kemmler': raises whole graveyards of corpses as mindless undead; commanded the Barrow Legion", "why": "Kemmler's host takes Bretonnia's tech preset (#9035) but is an undead army, not a Bretonnian levy."},
   "LAH": {"faction": "vampire", "source": "army-book character, unverified (wiki 'Lahmian Sisterhood'; WFB Vampire Counts)", "why": "The lahmian_vampire culture takes the Tomb Kings' tech preset (#9035); the Sisterhood fields vampire-led undead and thralls, not Nehekharan legions."},
   "LHX": {"faction": "vampire", "source": "army-book character, unverified (wiki 'Lahmians'; WFB Vampire Counts)", "why": "As LAH: Lahmian exiles field vampire-led undead and thralls."},
+  "SYL": {"weight": 0.15, "source": "INVENTED: canon has Sylvania as a neglected county of Stirland run by impoverished minor nobles (dossier section 3d) and gives no troop numbers", "why": "Chris approved Sylvania's start from a comparison saying about 6 battalions at Stirland's rate: Stirland fields 11 from 4,750,000 people (2.32 per million), so SYL's 2,800,000 people come to 6.5, rounded to 6. At weight 1 SYL takes its full barracks capacity of 16 (the shares are not linear in weight once capacity binds); 0.15 is the simplest round weight that gives 6 (0.12 to 0.15 all do)."},
   "MOO": {"weight": 0.4, "source": "inferred: the Moot's halflings (WFB Empire: halfling militia, the Moot's hot-pot)", "why": "Halflings keep a small militia, not an Imperial state army."}
  },
  "names": {
