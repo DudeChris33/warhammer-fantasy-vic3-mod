@@ -9,6 +9,15 @@
             "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/require_horizon.py\""
           }
         ]
+      },
+      {
+        "matcher": "Bash|PowerShell|.*open_application",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/block_game_launch.py\""
+          }
+        ]
       }
     ]
   }
