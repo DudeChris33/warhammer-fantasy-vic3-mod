@@ -1,0 +1,15 @@
+﻿# Country creation -- releasable countries. Board item #12082.
+# common/country_creation is in replace_paths (.metadata/metadata.json), so vanilla's 00_releasable_countries.txt never loads;
+# this is the mod's first entry and a pilot (#12082): one tag, to see what the Release Subject tab does with it.
+# A defined tag with no entry here is not releasable: the Diplomacy panel's Release Subject tab showed "No Releasable
+# Countries" (in-game check 2026-11-29).
+# Model: vanilla's same-culture releases (BAV, BAD, SAX) name the released states in an explicit `states = { }` list and
+# set `ai_will_do = { always = no }`. The other Kislev tags (ERE, UNG) wait for this pilot's findings.
+
+# PRA -- Praag, the northern frontier city.
+PRA = {
+	# STATE_EASTERN_OBLAST is Praag's own state (PRA's capital); STATE_THE_TAIGA was held by PRA before the unification.
+	states = { STATE_EASTERN_OBLAST STATE_THE_TAIGA }
+	# As vanilla's same-culture releases: the AI never releases it. No scripted Praag secession exists yet.
+	ai_will_do = { always = no }
+}
