@@ -331,11 +331,11 @@
    "buildings": {
     "building_food_industry": 14,
     "building_textile_mill": 11,
-    "building_arms_industry": 11,
-    "building_artillery_foundry": 4
+    "building_arms_industry": 6,
+    "building_artillery_foundry": 2
    },
    "source": "canon: Altdorf \"inns, taverns, and breweries\"; Imperial Engineers School (Altdorf) \"blackpowder and firearms\", \"cannons and handguns\"; Reikland Major Exports \"Fine clothing\" | sources/wiki/pages/Altdorf.wiki, Imperial Engineers School.wiki, Reikland.wiki",
-   "why": "Altdorf's breweries (food industry), the Imperial Engineers' firearms and cannon (arms industry, artillery foundry) and Reikland's fine clothing (textile mill). Levels inferred (#11821): its idle estimate needs more jobs than any city should start with, so its industry is filled to 41 levels with the profile's own, the most any vanilla state starts with (STATE_HOME_COUNTIES, London, vanilla 1.15.2 common/history/buildings); the split between the types is a judgement."
+   "why": "Altdorf's breweries (food industry), the Imperial Engineers' firearms and cannon (arms industry, artillery foundry) and Reikland's fine clothing (textile mill). Levels inferred: each type at most vanilla's largest single holding of it (#12166: arms industry 6, artillery foundry 2, food industry 16, textile mill 22; mapgen/config/building_history/vanilla_buildings.json; Chris 2026-11-28: no holding-cap exceptions for these rows). #11821 had filled them to 41 levels of industry to close the city's idle estimate; what the caps leave idle is #12160's population density."
   },
   {
    "key": "STATE_WISSENLAND",
@@ -345,13 +345,13 @@
    ],
    "owner": "WIS",
    "buildings": {
-    "building_arms_industry": 18,
-    "building_artillery_foundry": 8,
+    "building_arms_industry": 6,
+    "building_artillery_foundry": 2,
     "building_textile_mill": 8,
     "building_food_industry": 6
    },
    "source": "canon: Nuln Industry \"Blackpowder\", \"Cannonry\", \"High-fashion clothing\", \"Distilled liquors\"; Imperial Gunnery School \"the biggest cannon foundry in the Empire\" | sources/wiki/pages/Nuln.wiki, Imperial Gunnery School.wiki; Warhammer Armies: Empire (Nuln), the blocked_by_tech row this replaces",
-   "why": "Nuln is the Empire's armoury: blackpowder weapons (arms industry), the Gunnery School's cannon (artillery foundry), its high-fashion clothing (textile mill) and liquors (food industry; its distillery method is tech-gated, the bakery runs). Levels inferred (#11821): its idle estimate needs more jobs than any city should start with, so its industry is filled to 41 levels with the profile's own, the most any vanilla state starts with (STATE_HOME_COUNTIES, London, vanilla 1.15.2 common/history/buildings); the split between the types is a judgement."
+   "why": "Nuln is the Empire's armoury: blackpowder weapons (arms industry), the Gunnery School's cannon (artillery foundry), its high-fashion clothing (textile mill) and liquors (food industry; its distillery method is tech-gated, the bakery runs). Levels inferred: each type at most vanilla's largest single holding of it (#12166: arms industry 6, artillery foundry 2, food industry 16, textile mill 22; mapgen/config/building_history/vanilla_buildings.json; Chris 2026-11-28: no holding-cap exceptions for these rows). #11821 had filled them to 41 levels of industry to close the city's idle estimate; what the caps leave idle is #12160's population density."
   },
   {
    "key": "STATE_AGRILDRIN",
@@ -361,11 +361,11 @@
    ],
    "owner": "KAK",
    "buildings": {
-    "building_arms_industry": 33,
-    "building_artillery_foundry": 6
+    "building_arms_industry": 6,
+    "building_artillery_foundry": 2
    },
    "source": "canon: Karaz-a-Karak Industry \"Arms and armour manufacture\"; Karak Kadrin \"cannons from the Karaz-a-Karak foundry\" | sources/wiki/pages/Karaz-a-Karak.wiki, Karak Kadrin.wiki",
-   "why": "The Everpeak's arms and armour (arms industry) and its cannon foundry (artillery foundry); its gemstone and gold mining and jewellery have no resource or building (blocked.json). Levels inferred (#11821): its idle estimate needs more jobs than any city should start with, so its industry is filled to 41 levels with the profile's own, the most any vanilla state starts with (STATE_HOME_COUNTIES, London, vanilla 1.15.2 common/history/buildings); the split between the types is a judgement."
+   "why": "The Everpeak's arms and armour (arms industry) and its cannon foundry (artillery foundry); its gemstone and gold mining and jewellery have no resource or building (blocked.json). Levels inferred: each type at most vanilla's largest single holding of it (#12166: arms industry 6, artillery foundry 2, food industry 16, textile mill 22; mapgen/config/building_history/vanilla_buildings.json; Chris 2026-11-28: no holding-cap exceptions for these rows). #11821 had filled them to 41 levels of industry to close the city's idle estimate; what the caps leave idle is #12160's population density."
   }
  ]
 }

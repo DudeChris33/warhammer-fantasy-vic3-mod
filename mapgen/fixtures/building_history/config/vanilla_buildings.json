@@ -1,0 +1,18 @@
+{
+ "_comment": "Fixture stand-in for the generated mapgen/config/building_history/vanilla_buildings.json (#12166): caps generous enough that the golden output never meets them; run_fixture_check tightens them in temporary copies (and drops a type to test that a type the table lacks is capped at 0).",
+ "game_version": "fixture",
+ "rule": "fixture",
+ "total_levels": 9000,
+ "types": {
+  "building_barrack": {"total": 1000, "largest": 100, "largest_at": "", "holdings": 1},
+  "building_coal_mine": {"total": 1000, "largest": 100, "largest_at": "", "holdings": 1},
+  "building_fix_mill": {"total": 1000, "largest": 100, "largest_at": "", "holdings": 1},
+  "building_government_administration": {"total": 1000, "largest": 100, "largest_at": "", "holdings": 1},
+  "building_iron_mine": {"total": 1000, "largest": 100, "largest_at": "", "holdings": 1},
+  "building_logging_camp": {"total": 1000, "largest": 100, "largest_at": "", "holdings": 1},
+  "building_port": {"total": 1000, "largest": 100, "largest_at": "", "holdings": 1},
+  "building_railway": {"total": 1000, "largest": 100, "largest_at": "", "holdings": 1},
+  "building_trade_center": {"total": 1000, "largest": 100, "largest_at": "", "holdings": 1},
+  "building_wheat_farm": {"total": 1000, "largest": 100, "largest_at": "", "holdings": 1}
+ }
+}

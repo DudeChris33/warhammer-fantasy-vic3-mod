@@ -61,10 +61,18 @@ buildings (else ``topup_default``: capped, non-arable resource buildings only) f
 the ordinary gate, until it reaches the target; an ``accepted_idle`` row skips it, and a unit left over is warned with
 the reason.
 
-With ``topup_mine_budget`` (a world cap on starting levels per mine type) the plan runs twice: the first pass tops up
-uncapped and measures each holding's need in mine levels; ``mine_quotas`` gives each type's room (its cap less the
-levels overrides and profiles place) first to the holdings that pass brings to the target, whole and fewest levels
-first, then shares the rest in proportion to need; the second pass tops up within those quotas.
+VANILLA PARITY (#12166)
+-----------------------
+Every type's starting levels stay at or under vanilla's world total of it, and no (state, owner) holding starts above
+vanilla's largest holding of it; both come from the generated ``vanilla_buildings.json`` (``measure_vanilla_buildings.py``;
+a type it lacks is capped at 0). Overrides are checked against both before planning (``_check_parity_overrides``: a row
+over the holding cap needs a ``cap_exceptions`` entry recording Chris's acceptance on a canon row; the world cap has no
+exception). Every other placement is clamped to the holding cap where it is made. The plan runs twice: the first pass
+measures each holding's demand per type and class (``fixed`` override, ``struct`` port coverage and small-state minimum,
+``auto`` profiles and top-up); ``parity_quotas`` shares each type's world total out over it (structural first; then a
+level per holding when the room covers one each; then the holdings the top-up closes, whole, fewest levels first; then
+the rest in proportion, ties by pops); the second pass places within the quotas. ``Unit.cap_cut`` and ``Plan.parity``
+carry the trim report.
 
 Pure and deterministic: no clock, no filesystem beyond the paths handed in.
 """
@@ -627,7 +635,13 @@ class Config:
     idle_target: float = 0.5                                    # idle top-up (#11821): target idle share of the workforce
     topup_default: list[str] = field(default_factory=list)      # top-up order of an archetype without its own ``topup``
     accepted_idle: list[dict] = field(default_factory=list)     # (state, tag) units Chris accepts over the target, by name
-    mine_budget: dict[str, int] = field(default_factory=dict)   # world cap on starting levels per mine type ({} = none)
+    # vanilla parity (#12166): {building: (world total, largest holding)} from vanilla_buildings.json; absent = (0, 0)
+    parity: dict[str, tuple[int, int]] = field(default_factory=dict)
+    parity_version: str = ""
+
+    def cap(self, bid: str) -> tuple[int, int]:
+        """(world cap, holding cap) of a building type; a type vanilla never starts with is capped at 0 (fail closed)."""
+        return self.parity.get(bid, (0, 0))
 
 
 def _need(d: dict, keys, where: str) -> None:
@@ -698,19 +712,61 @@ def load_config(d: Path) -> Config:
         if (o["key"], o["tag"]) in seen:
             raise BuildingHistoryError(f"state_overrides.json accepted_idle {n}: {o['key']} / {o['tag']} is listed twice")
         seen.add((o["key"], o["tag"]))
-    budget: dict[str, int] = {}
-    mb = prof.get("topup_mine_budget")
-    if mb is not None:
-        if not isinstance(mb, dict) or not isinstance(mb.get("levels"), dict) or not mb["levels"]:
-            raise BuildingHistoryError("profiles.json topup_mine_budget: needs a non-empty 'levels' object {mine id: levels}")
-        _need(mb, ("source", "why"), "profiles.json topup_mine_budget")
-        for b, n in mb["levels"].items():
-            if not isinstance(b, str) or isinstance(n, bool) or not isinstance(n, int) or n < 0:
-                raise BuildingHistoryError(f"profiles.json topup_mine_budget: {b!r} must map to levels >= 0 (got {n!r})")
-            budget[b] = n
+    if "topup_mine_budget" in prof:
+        raise BuildingHistoryError(f"profiles.json topup_mine_budget: retired by #12166 -- the world caps of every type, "
+                                   f"mines included, are {PARITY_FILE} (mapgen/measure_vanilla_buildings.py)")
+    for n, o in enumerate(ov["states"]):
+        _check_cap_exceptions(o, f"state_overrides.json state {n} ({o['key']})")
+    parity, version = load_parity(d / PARITY_FILE)
     return Config(cap, prof["archetypes"], prof["tags"], ov["states"], bl["blocked_by_resources"],
                   bl["blocked_by_tech"], bl.get("gaps", []), float(target), list(prof["topup_default"]), accepted,
-                  budget)
+                  parity, version)
+
+
+PARITY_FILE = "vanilla_buildings.json"
+_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def load_parity(path: Path) -> tuple[dict[str, tuple[int, int]], str]:
+    """``({building: (world total, largest holding)}, game version)`` from the generated ``vanilla_buildings.json``
+    (#12166; written by ``mapgen/measure_vanilla_buildings.py``, never by hand)."""
+    if not path.exists():
+        raise BuildingHistoryError(f"{path.name} is missing -- run mapgen/measure_vanilla_buildings.py (#12166)")
+    doc = json.loads(path.read_text(encoding="utf-8-sig"))
+    types = doc.get("types")
+    if not isinstance(types, dict) or not types:
+        raise BuildingHistoryError(f"{path.name}: needs a non-empty 'types' object")
+    out: dict[str, tuple[int, int]] = {}
+    for b, r in types.items():
+        vals = [r.get(f) if isinstance(r, dict) else None for f in ("total", "largest")]
+        if any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in vals) or vals[1] > vals[0]:
+            raise BuildingHistoryError(f"{path.name}: {b!r} needs integer total >= largest >= 0 (got {r!r})")
+        out[b] = (vals[0], vals[1])
+    return out, str(doc.get("game_version", ""))
+
+
+def _check_cap_exceptions(o: dict, where: str) -> None:
+    """Shape of an override row's ``cap_exceptions`` (#12166): ``{building: {levels, accepted, words}}``, each building
+    one of the row's, ``levels`` the row's own, ``accepted`` an ISO date and ``words`` Chris's acceptance, on a row whose
+    ``source`` cites canon. Whether the row needs one is checked against the caps in ``_check_parity_overrides``."""
+    ex = o.get("cap_exceptions")
+    if ex is None:
+        return
+    if not isinstance(ex, dict) or not ex:
+        raise BuildingHistoryError(f"{where}: cap_exceptions must be a non-empty object {{building: {{levels, accepted, words}}}}")
+    if not str(o.get("source", "")).startswith("canon:"):
+        raise BuildingHistoryError(f"{where}: cap_exceptions needs a row whose source cites canon ('canon: ...'); the "
+                                   f"holding cap has an exception only for cited canon (#12166)")
+    for b, e in ex.items():
+        if b not in o["buildings"]:
+            raise BuildingHistoryError(f"{where}: cap_exceptions names {b}, which the row does not place")
+        if not isinstance(e, dict) or e.get("levels") != o["buildings"][b]:
+            raise BuildingHistoryError(f"{where}: cap_exceptions {b} must record the row's levels "
+                                       f"({o['buildings'][b]}; got {e.get('levels') if isinstance(e, dict) else e!r})")
+        if not (isinstance(e.get("accepted"), str) and _DATE.fullmatch(e["accepted"])):
+            raise BuildingHistoryError(f"{where}: cap_exceptions {b} needs 'accepted' as the date of Chris's acceptance (YYYY-MM-DD)")
+        if not (isinstance(e.get("words"), str) and e["words"].strip()):
+            raise BuildingHistoryError(f"{where}: cap_exceptions {b} needs 'words': Chris's acceptance in his words")
 
 
 # ---------------------------------------------------------------------------
@@ -742,18 +798,26 @@ class Unit:
     accepted: bool = False                                          # an ``accepted_idle`` row names this unit
     topup: list[tuple[str, int]] = field(default_factory=list)      # (building, levels) the top-up added
     topup_short: str = ""                                           # why the unit stays over the target, "" otherwise
-    mine_cut: dict[str, int] = field(default_factory=dict)          # mine levels the world mine budget withheld
+    # vanilla parity (#12166): levels placed per (building, class) -- class "fixed" (override), "struct" (port
+    # coverage, small-state minimum) or "auto" (profiles and top-up) -- and levels the caps held back per
+    # (building, "world" | "holding")
+    by_class: dict[tuple[str, str], int] = field(default_factory=dict)
+    cap_cut: dict[tuple[str, str], int] = field(default_factory=dict)
 
 
 @dataclass
-class MineBudgetRow:
-    """One mine type under ``topup_mine_budget`` (#11821): the world cap, the levels overrides and profiles place
-    (``fixed``), what the top-up wanted with no cap (``demand``) and what it placed."""
+class ParityRow:
+    """One building type under the vanilla parity caps (#12166): vanilla's world total and largest holding, the levels
+    overrides place (``fixed``), the structural levels (port coverage, small-state minimum), the profile and top-up levels
+    the first pass asked for with no world cap (``wanted``), the levels placed in all, and the holdings a cap trimmed."""
     building: str
-    budget: int
+    total: int
+    largest: int
     fixed: int
-    demand: int
+    struct: int
+    wanted: int
     placed: int
+    holdings_cut: int
 
 
 @dataclass
@@ -763,7 +827,7 @@ class Plan:
     warnings: list[str]
     coverage: list["PortPiece"] = field(default_factory=list)
     idle_target: float = 0.5
-    mines: list[MineBudgetRow] = field(default_factory=list)
+    parity: list[ParityRow] = field(default_factory=list)
 
 
 def _ownership_mode(b: Building, laws: frozenset[str], resolved: bool) -> str | None:
@@ -824,12 +888,39 @@ def _check_topup_ids(cfg: Config, world: World) -> None:
                 raise BuildingHistoryError(f"{where}: topup names unknown building {bid!r}")
             if b.file not in RESOURCE_FILES or b.file in ARABLE_FILES:
                 raise BuildingHistoryError(f"{where}: topup building {bid!r} is not a capped (non-arable) resource building")
-            if cfg.mine_budget and b.file == MINE_FILE and bid not in cfg.mine_budget:
-                raise BuildingHistoryError(f"{where}: topup mine {bid!r} has no entry in profiles.json topup_mine_budget")
-    for bid in cfg.mine_budget:
-        b = world.buildings.get(bid)
-        if b is None or b.file != MINE_FILE:
-            raise BuildingHistoryError(f"profiles.json topup_mine_budget: {bid!r} is not a mine ({MINE_FILE}) building")
+
+
+def _override_owners(o: dict, world: World) -> list[str]:
+    return [o["owner"]] if o.get("owner") else list(world.owners.get(o["key"], []))
+
+
+def _check_parity_overrides(cfg: Config, world: World) -> list[str]:
+    """The parity caps on the canon overrides (#12166), before anything is placed. A row asking for more of a type than
+    vanilla's largest holding needs a ``cap_exceptions`` entry (shape checked by ``_check_cap_exceptions``); the
+    overrides of a type summed over the world (each owner of a state the row applies to) must fit vanilla's world total,
+    which has no exception. Returns the warnings (an exception the row no longer needs)."""
+    warnings: list[str] = []
+    fixed: dict[str, int] = {}
+    for n, o in enumerate(cfg.overrides):
+        ex = o.get("cap_exceptions") or {}
+        owners = _override_owners(o, world)
+        for bid, lv in o["buildings"].items():
+            largest = cfg.cap(bid)[1]
+            fixed[bid] = fixed.get(bid, 0) + int(lv) * len(owners)
+            if int(lv) > largest and bid not in ex:
+                raise BuildingHistoryError(
+                    f"state_overrides.json state {n} ({o['key']}): {bid} {lv} levels exceed vanilla's largest holding "
+                    f"of it, {largest} ({PARITY_FILE}); size the row within the cap, or record Chris's acceptance in "
+                    f"cap_exceptions (#12166)")
+            if bid in ex and int(lv) <= largest:
+                warnings.append(f"state_overrides.json {o['key']}: cap_exceptions {bid} is no longer needed ({lv} levels, "
+                                f"holding cap {largest}) -- drop it")
+    for bid, lv in sorted(fixed.items()):
+        if lv > cfg.cap(bid)[0]:
+            raise BuildingHistoryError(f"state_overrides.json: the overrides place {lv} levels of {bid}, over vanilla's "
+                                       f"world total of it, {cfg.cap(bid)[0]} ({PARITY_FILE}); the world cap has no "
+                                       f"exception (#12166)")
+    return warnings
 
 
 def subsistence_jobs_per_level(world: World, key: str, tag: str) -> int:
@@ -942,26 +1033,35 @@ def plan(cfg: Config, world: World) -> Plan:
             cov += _plan_tag(tag, units, ts, prof, cfg, world, quotas)
         return units_by_tag, cov
 
-    mines: list[MineBudgetRow] = []
-    if cfg.mine_budget:
-        # world mine budget (#11821): pass 1 runs the top-up uncapped to measure each holding's need in mine levels;
-        # mine_quotas shares the room each type has left under its budget out by that need; pass 2 runs capped
-        first, _ = run(None)
-        quotas, mines = mine_quotas(cfg, [u for us in first.values() for u in us])
-        by_tag, coverage = run(quotas)
-        wanted = {(u.key, u.tag): dict(u.topup) for us in first.values() for u in us}
-        for us in by_tag.values():
-            for u in us:
-                got = dict(u.topup)
-                u.mine_cut = {b: wanted[(u.key, u.tag)].get(b, 0) - got.get(b, 0) for b in sorted(cfg.mine_budget)
-                              if wanted[(u.key, u.tag)].get(b, 0) > got.get(b, 0)}
-        for row in mines:
-            row.placed = sum(n for us in by_tag.values() for u in us for b, n in u.topup if b == row.building)
-            if row.placed > max(row.budget - row.fixed, 0):
-                raise BuildingHistoryError(f"topup_mine_budget: {row.building} top-up placed {row.placed} levels, over the "
-                                           f"{max(row.budget - row.fixed, 0)} left under its budget")
-    else:
-        by_tag, coverage = run(None)
+    warnings += _check_parity_overrides(cfg, world)
+    # vanilla parity (#12166): pass 1 places with the holding cap only and measures each holding's demand per type and
+    # class; parity_quotas shares each type's world total out over that demand; pass 2 places within the quotas
+    first, _ = run(None)
+    quotas, rows = parity_quotas(cfg, [u for us in first.values() for u in us])
+    by_tag, coverage = run(quotas)
+    final = [u for us in by_tag.values() for u in us]
+    # the trim report: per holding and type, what the holding cap clamped in the first pass and what the world cap took
+    # between the passes (structural, profile and top-up levels; overrides are never cut)
+    asked = {(u.key, u.tag): u for us in first.values() for u in us}
+    for u in final:
+        a = asked[(u.key, u.tag)]
+        cut = {k: n for k, n in a.cap_cut.items() if n > 0}
+        for bid in sorted({b for b, c in list(a.by_class) + list(u.by_class) if c != "fixed"}):
+            n = sum(v for (b, c), v in a.by_class.items() if b == bid and c != "fixed") - \
+                sum(v for (b, c), v in u.by_class.items() if b == bid and c != "fixed")
+            if n > 0:
+                cut[(bid, "world")] = n
+        u.cap_cut = dict(sorted(cut.items()))
+    for row in rows:
+        row.placed = sum(x.levels for u in final for x in u.placed if x.building == row.building)
+        row.holdings_cut = sum(1 for u in final if any(b == row.building for b, _ in u.cap_cut))
+        if row.placed > row.total:
+            raise BuildingHistoryError(f"{row.building}: {row.placed} levels placed, over vanilla's world total {row.total}")
+    for u in final:
+        for x in u.placed:
+            if x.levels > cfg.cap(x.building)[1] and not _excepted(cfg, u, x.building, x.levels):
+                raise BuildingHistoryError(f"{u.key} / c:{u.tag}: {x.building} {x.levels} levels, over vanilla's largest "
+                                           f"holding {cfg.cap(x.building)[1]}")
     for u in sorted((u for us in by_tag.values() for u in us), key=lambda u: (u.key, u.tag)):
         over = u.idle_after > cfg.idle_target * u.workforce
         if u.accepted and not over:
@@ -975,58 +1075,147 @@ def plan(cfg: Config, world: World) -> Plan:
     allu = [u for us in by_tag.values() for u in us]
     for u in sorted(allu, key=lambda u: (u.key, u.tag)):
         files[file_of[u.key]].append(u)
-    return Plan(files, sorted(allu, key=lambda u: (u.key, u.tag)), warnings, coverage, cfg.idle_target, mines)
+    return Plan(files, sorted(allu, key=lambda u: (u.key, u.tag)), warnings, coverage, cfg.idle_target, rows)
 
 
-def share_budget(demand: dict[tuple[str, str], int], room: int) -> dict[tuple[str, str], int]:
-    """Share ``room`` levels out over the holdings in proportion to their ``demand`` (largest remainder; ties by
-    (state, tag)). Everyone gets their whole demand when it fits; nobody gets more than it."""
+def share_budget(demand: dict[tuple[str, str], int], room: int,
+                 pops: dict[tuple[str, str], int] | None = None) -> dict[tuple[str, str], int]:
+    """Share ``room`` levels out over the holdings in proportion to their ``demand`` (largest remainder; ties to the
+    holding with the most ``pops``, then by (state, tag)). Everyone gets their whole demand when it fits; nobody gets
+    more than it."""
     total = sum(demand.values())
     if total <= room:
         return dict(demand)
     room = max(room, 0)
+    pops = pops or {}
     out = {k: room * d // total for k, d in demand.items()}
     rest = room - sum(out.values())
-    for k in sorted(demand, key=lambda k: (-(room * demand[k] % total), k))[:rest]:
+    for k in sorted(demand, key=lambda k: (-(room * demand[k] % total), -pops.get(k, 0), k))[:rest]:
         out[k] += 1
     return out
 
 
-def mine_quotas(cfg: Config, units: list[Unit]) -> tuple[dict[tuple[str, str], dict[str, int]], list[MineBudgetRow]]:
-    """Per-holding top-up mine quotas under ``topup_mine_budget`` (#11821), from an uncapped pass's ``units``.
+#: placement classes of the parity quotas (#12166), from ``Placed.why``
+STRUCT_WHY = ("small-state minimum", "port coverage (#10453)")
 
-    A type's room is its budget less the levels overrides and profiles already place (never below 0); a holding's need
-    of a type is the levels the uncapped top-up placed. First, the holdings the uncapped pass brings to the idle target
-    are funded whole, fewest mine levels first (ties by state, tag), while every type they need still has the room:
-    a partial top-up that leaves a holding over the target closes nothing and still adds ore. Then each type's room
-    left is shared out in proportion to need over every holding not funded (``share_budget``)."""
-    need = {(u.key, u.tag): {b: n for b, n in u.topup if b in cfg.mine_budget and n > 0} for u in units}
-    rows: list[MineBudgetRow] = []
+
+def _class_of(why: str, override: bool) -> str:
+    return "fixed" if override else "struct" if why in STRUCT_WHY else "auto"
+
+
+def _excepted(cfg: Config, u: Unit, bid: str, levels: int) -> bool:
+    """An override row for this holding records Chris's acceptance of ``levels`` of ``bid`` over the holding cap."""
+    for o in cfg.overrides:
+        if o["key"] == u.key and (not o.get("owner") or o["owner"] == u.tag):
+            e = (o.get("cap_exceptions") or {}).get(bid)
+            if e and e["levels"] >= levels:
+                return True
+    return False
+
+
+@dataclass
+class Quotas:
+    """The second pass's world-cap limits (#12166): each holding's quota per (building, class), and per type the room
+    no quota took (``pool``), which any placement may draw on once its own quota is spent, first come in plan order, so a
+    holding whose need moved between the passes can still use a type the world is not short of."""
+    holding: dict[tuple[str, str], dict[tuple[str, str], int]]
+    pool: dict[str, int]
+
+    def own(self, u: "Unit", bid: str, cls: str) -> int:
+        return max(self.holding.get((u.key, u.tag), {}).get((bid, cls), 0) - u.by_class.get((bid, cls), 0), 0)
+
+    def left(self, u: "Unit", bid: str, cls: str) -> int:
+        return self.own(u, bid, cls) + max(self.pool.get(bid, 0), 0)
+
+    def take(self, u: "Unit", bid: str, cls: str, levels: int) -> None:
+        """Book ``levels`` placed (before ``u.by_class`` counts them): the holding's quota first, then the pool."""
+        extra = levels - self.own(u, bid, cls)
+        if extra > 0:
+            self.pool[bid] = self.pool.get(bid, 0) - extra
+
+
+def parity_quotas(cfg: Config, units: list[Unit]) -> tuple[Quotas, list[ParityRow]]:
+    """Per-holding quotas under the vanilla parity world caps (#12166), from the first pass's ``units`` (holding cap
+    applied, no world cap); ``Quotas.holding`` is ``{(state, tag): {(building, class): levels}}``.
+
+    Per type, the room is vanilla's world total less the override levels (never cut; ``_check_parity_overrides`` already
+    holds them under the total). Structural levels (port coverage, small-state minimum) are funded first, whole. Then
+    the profile and top-up levels, as one pool:
+
+    1. a type whose whole demand fits gets it; otherwise, when the room covers one level per holding with demand, every
+       such holding gets one (proportional rounding would zero the one-level demands);
+    2. the holdings over the idle target before the top-up that the first pass brings to the target (not
+       ``accepted_idle``) are funded whole, fewest levels first (ties by state, tag), while every type they still need
+       has the room -- a partial fill that leaves a holding over the target closes nothing (the world mine budget's
+       rule, #11821, across every type);
+    3. each type's room left is shared over the rest in proportion to demand (``share_budget``, ties by pops).
+
+    What no step gives out stays in ``Quotas.pool`` (only a type the world is not short of has any): a placement the
+    first pass did not make, or one past its quota, draws on it first come in plan order."""
+    pops = {(u.key, u.tag): u.pop for u in units}
+    fixed: dict[str, int] = {}
+    struct: dict[str, dict[tuple[str, str], int]] = {}
+    dem: dict[tuple[str, str], dict[str, int]] = {}
+    for u in sorted(units, key=lambda u: (u.key, u.tag)):
+        k = (u.key, u.tag)
+        for (bid, cls), n in sorted(u.by_class.items()):
+            if n <= 0:
+                continue
+            if cls == "fixed":
+                fixed[bid] = fixed.get(bid, 0) + n
+            elif cls == "struct":
+                struct.setdefault(bid, {})[k] = n
+            else:
+                dem.setdefault(k, {})[bid] = n
+    wanted = {b: sum(d.get(b, 0) for d in dem.values()) for b in {b for d in dem.values() for b in d}}
+    types = sorted(set(fixed) | set(struct) | set(wanted))
+    quotas: dict[tuple[str, str], dict[tuple[str, str], int]] = {k: {} for k in pops}
     room: dict[str, int] = {}
-    for bid in sorted(cfg.mine_budget):
-        demand = sum(n.get(bid, 0) for n in need.values())
-        fixed = sum(x.levels for u in units for x in u.placed if x.building == bid) - demand
-        room[bid] = max(cfg.mine_budget[bid] - fixed, 0)
-        rows.append(MineBudgetRow(bid, cfg.mine_budget[bid], fixed, demand, 0))
-    quotas: dict[tuple[str, str], dict[str, int]] = {k: {} for k in need}
-    reach = {(u.key, u.tag) for u in units if u.idle_after <= cfg.idle_target * u.workforce}
-    funded: set[tuple[str, str]] = set()
-    for k in sorted((k for k in need if need[k] and k in reach), key=lambda k: (sum(need[k].values()), k)):
-        if all(room[b] >= n for b, n in need[k].items()):
-            for b, n in need[k].items():
-                room[b] -= n
-                quotas[k][b] = n
-            funded.add(k)
-    for bid in sorted(cfg.mine_budget):
-        demand = {k: n[bid] for k, n in need.items() if k not in funded and n.get(bid)}
-        for k, q in share_budget(demand, room[bid]).items():
-            quotas[k][bid] = q
-    return quotas, rows
+    for b in types:
+        r = max(cfg.cap(b)[0] - fixed.get(b, 0), 0)
+        given = share_budget(struct.get(b, {}), r, pops)
+        for k, n in given.items():
+            quotas[k][(b, "struct")] = n
+        room[b] = r - sum(given.values())
+
+    def give(k, b, n):
+        if n > 0:
+            quotas[k][(b, "auto")] = quotas[k].get((b, "auto"), 0) + n
+            room[b] -= n
+            dem[k][b] -= n
+
+    for b in types:
+        ks = sorted(k for k in dem if dem[k].get(b, 0) > 0)
+        need = sum(dem[k][b] for k in ks)
+        if need <= room[b]:
+            for k in ks:
+                give(k, b, dem[k][b])
+        elif len(ks) <= room[b]:
+            for k in ks:
+                give(k, b, 1)
+    closes = {(u.key, u.tag) for u in units if not u.accepted and u.idle_before > cfg.idle_target * u.workforce
+              and u.idle_after <= cfg.idle_target * u.workforce}
+    for k in sorted((k for k in dem if k in closes and any(n > 0 for n in dem[k].values())),
+                    key=lambda k: (sum(n for n in dem[k].values() if n > 0), k)):
+        need = {b: n for b, n in sorted(dem[k].items()) if n > 0}
+        if all(room[b] >= n for b, n in need.items()):
+            for b, n in need.items():
+                give(k, b, n)
+    for b in types:
+        for k, n in share_budget({k: dem[k][b] for k in sorted(dem) if dem[k].get(b, 0) > 0}, room[b], pops).items():
+            give(k, b, n)
+    rows = [ParityRow(b, cfg.cap(b)[0], cfg.cap(b)[1], fixed.get(b, 0), sum(struct.get(b, {}).values()),
+                      wanted.get(b, 0), 0, 0) for b in types]
+    pool = {b: max(cfg.cap(b)[0] - fixed.get(b, 0), 0) for b in cfg.parity}
+    for qs in quotas.values():
+        for (b, _), n in qs.items():
+            pool[b] = pool.get(b, 0) - n
+    return Quotas(quotas, {b: n for b, n in sorted(pool.items()) if n > 0}), rows
 
 
 class _Ctx:
-    def __init__(self, tag, ts, world, cfg):
-        self.tag, self.ts, self.world, self.cfg = tag, ts, world, cfg
+    def __init__(self, tag, ts, world, cfg, quotas=None):
+        self.tag, self.ts, self.world, self.cfg, self.quotas = tag, ts, world, cfg, quotas
 
 
 def _try_place(u: Unit, bid: str, levels: int, ctx: _Ctx, remaining: list[int], arable_left: dict, capped_left: dict,
@@ -1072,6 +1261,24 @@ def _try_place(u: Unit, bid: str, levels: int, ctx: _Ctx, remaining: list[int], 
     pms, why_not = choose_pms(b, w.groups, w.pms, ts)
     if pms is None:
         return fail(f"tech gate: {why_not}" + (f" (tag {u.tag}; state {u.key})" if override else ""))
+    # vanilla parity (#12166): overrides were held to both caps up front (_check_parity_overrides); everything else is
+    # clamped to the holding cap (counting what the holding already has of the type, so a top-up merging into a profile
+    # entry stays under it) and, in the second pass, to the holding's world-cap quota for its class
+    cls = _class_of(why, override)
+    if not override:
+        cap = ctx.cfg.cap(bid)[1]
+        room = cap - sum(x.levels for x in u.placed if x.building == bid)
+        if levels > room:
+            u.cap_cut[(bid, "holding")] = u.cap_cut.get((bid, "holding"), 0) + levels - max(room, 0)
+            levels = max(room, 0)
+            if levels <= 0:
+                return fail(f"holding cap: vanilla's largest holding of it is {cap} ({PARITY_FILE})")
+        if ctx.quotas is not None:
+            q = ctx.quotas.left(u, bid, cls)
+            if levels > q:
+                levels = q
+                if levels <= 0:
+                    return fail(f"world cap: vanilla's world total of it is reached ({PARITY_FILE})")
     jpl = sum(w.pms[m].jobs for m in pms)
     if jpl > 0:
         fit = remaining[0] // jpl
@@ -1096,12 +1303,15 @@ def _try_place(u: Unit, bid: str, levels: int, ctx: _Ctx, remaining: list[int], 
     elif b.file in RESOURCE_FILES:
         capped_left[bid] = capped_left.get(bid, 0) + levels
     u.placed.append(Placed(bid, levels, pms, private, why))
+    if ctx.quotas is not None and not override:
+        ctx.quotas.take(u, bid, cls, levels)
+    u.by_class[(bid, cls)] = u.by_class.get((bid, cls), 0) + levels
     if private:
         u.owner_levels[private] = u.owner_levels.get(private, 0) + levels
 
 
 def _plan_tag(tag, units, ts, prof, cfg, world, quotas=None) -> list[PortPiece]:
-    ctx = _Ctx(tag, ts, world, cfg)
+    ctx = _Ctx(tag, ts, world, cfg, quotas)
     state: dict[str, dict] = {}
     for u in units:
         r = world.res_for(u.key, u.tag)
@@ -1235,9 +1445,9 @@ def _topup(units, ts, prof, cfg, world, ctx, state, quotas=None) -> None:
     of raising; the budget is what is left of the unit's ``workforce_share`` and of the 40 % hard cap, counting the
     owner-building jobs each level adds. Levels of a building the unit already has (profile or override) are added to
     that entry, so there is one ``create_building`` per building. A unit an ``accepted_idle`` row names is skipped. Why a
-    unit stays over the target is kept in ``Unit.topup_short``. With ``quotas`` (the world mine budget's second pass,
-    ``mine_quotas``) a budgeted mine type is also limited to the unit's quota of it; the levels withheld go to
-    ``Unit.mine_cut``."""
+    unit stays over the target is kept in ``Unit.topup_short``. A building is also limited by the vanilla parity caps
+    (#12166): what the holding cap leaves of the type in this holding and, in the second pass (``quotas``, from
+    ``parity_quotas``), the holding's world-cap quota of it."""
     tiers = _topup_tiers(prof.get("topup") or cfg.topup_default, world)
     order = [bid for t in tiers for bid in t]
     accepted = {(o["key"], o["tag"]) for o in cfg.accepted_idle}
@@ -1261,16 +1471,18 @@ def _topup(units, ts, prof, cfg, world, ctx, state, quotas=None) -> None:
         def excess() -> float:
             return idle_estimate(world, u, u.jobs + _owner_jobs(u, world, ts), sj) - goal
 
-        quota = quotas.get((u.key, u.tag), {}) if quotas is not None else None
 
         def resource_left(bid: str) -> int:
             return capped.get(bid, 0) - s["cap"].get(bid, 0)
 
+        def holding_left(bid: str) -> int:
+            return cfg.cap(bid)[1] - sum(x.levels for x in u.placed if x.building == bid)
+
+        def quota_left(bid: str) -> int:
+            return resource_left(bid) if quotas is None else quotas.left(u, bid, "auto")
+
         def left(bid: str) -> int:
-            n = resource_left(bid)
-            if quota is not None and bid in cfg.mine_budget:
-                n = min(n, quota.get(bid, 0) - dict(u.topup).get(bid, 0))
-            return n
+            return min(resource_left(bid), holding_left(bid), quota_left(bid))
 
         def hard() -> int:
             return int(JOB_SHARE_CAP * u.pop) - u.jobs - _owner_jobs(u, world, ts)
@@ -1339,13 +1551,13 @@ def _topup(units, ts, prof, cfg, world, ctx, state, quotas=None) -> None:
                     if not place(bid, step, jpl, ojpl) or left(bid) <= 0:
                         cands.remove(c)
         if excess() > 0:
-            if quota is not None and not budget_out:
-                # budgeted mines the unit could still place (resource left, gate open) but its quota withholds
-                held = [b_ for b_ in order if b_ in cfg.mine_budget and left(b_) <= 0 < resource_left(b_)
-                        and jobs_of(b_) is not None]
+            if not budget_out:
+                # buildings the unit could still place (resource left, gate open) but a parity cap withholds (#12166)
+                held = [b_ for b_ in order if left(b_) <= 0 < resource_left(b_) and jobs_of(b_) is not None]
             if held:
-                reasons.append("world mine budget (topup_mine_budget) holds back resource left: "
-                               + ", ".join(f"{b_} {resource_left(b_)}" for b_ in dict.fromkeys(held))
+                reasons.append("the vanilla parity caps (#12166) hold back resource left: "
+                               + ", ".join(f"{b_} {resource_left(b_)} ({'holding' if holding_left(b_) <= 0 else 'world'} cap)"
+                                           for b_ in dict.fromkeys(held))
                                + "; the rest of the top-up order is used up")
             elif not budget_out:
                 unused = {b_: left(b_) for b_ in order if left(b_) > 0}
@@ -1646,28 +1858,39 @@ def markdown_report(cfg: Config, world: World, p: Plan) -> str:
           f"unworked arable levels, 0); jobs include the owner buildings, the subsistence jobs come from the state's "
           f"subsistence building's methods, the arable land is the owner's share. Over {p.idle_target:.0%} of the workforce, a "
           f"holding gets the top-up (its archetype's `topup` order, else `topup_default`) from its own unused capped "
-          f"resources, unless `accepted_idle` names it. *Mines held back* are the levels the world mine budget "
-          f"(`topup_mine_budget`) withheld from what the uncapped top-up would place. Sorted by idle share before the "
-          f"top-up.\n",
-          "| State | Owner | Pops | Workforce | Idle before | Idle after | Top-up levels | Mines held back | Over target because |",
+          f"resources, unless `accepted_idle` names it. *Held back by the caps* are the levels the vanilla parity caps "
+          f"(#12166) took from the holding, per type (the trim table below). Sorted by idle share before the top-up.\n",
+          "| State | Owner | Pops | Workforce | Idle before | Idle after | Top-up levels | Held back by the caps | Over target because |",
           "|---|---|---|---|---|---|---|---|---|"]
     for u in sorted(p.units, key=lambda u: (-(u.idle_before / u.workforce if u.workforce else 0), u.key, u.tag)):
         if not u.workforce:
             continue
         add = ", ".join(f"{b.removeprefix('building_')} {n}" for b, n in u.topup) or "-"
-        cut = ", ".join(f"{b.removeprefix('building_')} {n}" for b, n in u.mine_cut.items()) or "-"
+        cut = ", ".join(f"{b.removeprefix('building_')} {n}" for b, n in _cut_by_type(u).items()) or "-"
         why = "accepted (`accepted_idle`)" if u.accepted else (u.topup_short or "-")
         L.append(f"| {u.key} | {u.tag} | {u.pop:,} | {u.workforce:,.0f} | {u.idle_before / u.workforce:.1%} | "
                  f"{u.idle_after / u.workforce:.1%} | {add} | {cut} | {why} |")
-    if p.mines:
-        L += ["", "### World mine budget (`topup_mine_budget`)\n",
-              "Per mine type: the world cap on starting levels, the levels overrides and profiles place (*fixed*), what the "
-              "top-up would place with no cap (*wanted*), and what it placed. The top-up's room is the cap less *fixed*; it "
-              "funds whole the holdings an uncapped top-up brings to the target, fewest mine levels first, then shares the "
-              "rest in proportion to need.\n",
-              "| Mine | Budget | Fixed | Top-up wanted | Top-up placed | Start total |", "|---|---|---|---|---|---|"]
-        for r in p.mines:
-            L.append(f"| {r.building} | {r.budget} | {r.fixed} | {r.demand} | {r.placed} | {r.fixed + r.placed} |")
+    L += ["", "## Vanilla parity per type (#12166)\n",
+          f"Each type's starting levels stay at or under vanilla's world total (*Vanilla total*), and no (state, owner) "
+          f"holding starts above vanilla's largest holding of it (*Largest*), both measured from the install into "
+          f"`{PARITY_FILE}` by `mapgen/measure_vanilla_buildings.py`. *Fixed*: the canon overrides (never cut). "
+          f"*Structural*: port coverage and the small-state minimum (funded first). *Wanted*: what the profiles and the "
+          f"top-up asked for under the holding cap alone. Rules in `mapgen/config/building_history/README.md`.\n",
+          "| Type | Vanilla total | Largest | Fixed | Structural | Wanted | Placed | Holdings trimmed |",
+          "|---|---|---|---|---|---|---|---|"]
+    for r in p.parity:
+        L.append(f"| {r.building} | {r.total:,} | {r.largest} | {r.fixed:,} | {r.struct:,} | {r.wanted:,} | {r.placed:,} | "
+                 f"{r.holdings_cut} |")
+    L += ["", "### Trimmed by the caps\n",
+          "Per holding and type: the levels the holding cap clamped in the first pass (*holding*) and the levels the "
+          "world cap took between the two passes (*world*).\n",
+          "| State | Owner | Building | Placed | Held back (holding cap) | Held back (world cap) |", "|---|---|---|---|---|---|"]
+    trims = [(u, b) for u in p.units for b in _cut_by_type(u)]
+    for u, b in sorted(trims, key=lambda t: (t[1], t[0].key, t[0].tag)):
+        placed = sum(x.levels for x in u.placed if x.building == b)
+        L.append(f"| {u.key} | {u.tag} | {b} | {placed} | {u.cap_cut.get((b, 'holding'), 0)} | {u.cap_cut.get((b, 'world'), 0)} |")
+    if not trims:
+        L.append("| - | - | none | - | - | - |")
     L += ["", idle_summary(p)]
     L += ["", "**Warnings:**", ""] + ([f"- {w}" for w in p.warnings] or ["- none"])
     return "\n".join(L) + "\n"
@@ -1694,8 +1917,23 @@ def idle_summary(p: Plan) -> str:
     s = (f"idle estimate (#11821): {after:,.0f} of {wf:,.0f} working adults idle ({after / wf:.1%}; {before / wf:.1%} "
          f"before the top-up); holdings over {p.idle_target:.0%}: {over_b} -> {len(over_a)} ({acc} accepted); "
          f"top-up {lv} levels in {sum(1 for u in p.units if u.topup)} holdings")
-    if p.mines:
-        s += ("; mines at start " + ", ".join(f"{r.building.removeprefix('building_')} {r.fixed + r.placed}/{r.budget}"
-                                              for r in p.mines)
-              + f" (top-up wanted {sum(r.demand for r in p.mines)}, placed {sum(r.placed for r in p.mines)})")
-    return s
+    return s + "\n" + parity_summary(p)
+
+
+def _cut_by_type(u: Unit) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for (b, _), n in sorted(u.cap_cut.items()):
+        out[b] = out.get(b, 0) + n
+    return out
+
+
+def parity_summary(p: Plan) -> str:
+    """The vanilla parity line (#12166): how many emitted types sit at their world total and what the caps held back."""
+    world = sum(n for u in p.units for (_, c), n in u.cap_cut.items() if c == "world")
+    hold = sum(n for u in p.units for (_, c), n in u.cap_cut.items() if c == "holding")
+    at = [r for r in p.parity if r.placed >= r.total]
+    trimmed = ", ".join(f"{r.building.removeprefix('building_')} {r.fixed + r.struct + r.wanted}->{r.placed}/{r.total}"
+                        for r in p.parity if r.fixed + r.struct + r.wanted > r.placed)
+    return (f"vanilla parity (#12166): {len(at)} of {len(p.parity)} emitted types at vanilla's world total; the caps held "
+            f"back {world + hold:,} levels (world cap {world:,}, holding cap {hold:,}) in "
+            f"{sum(1 for u in p.units if u.cap_cut)} holdings" + (f"; asked->placed/total: {trimmed}" if trimmed else ""))

@@ -9146,10 +9146,13 @@ def _selfcheck_pop_history() -> None:
 def _selfcheck_building_history() -> None:
     """Starting buildings: golden output, determinism, the tech gate (a railway for a tag without
     ``railways`` is a hard error, a tech-locked method is never chosen, an unresolvable tech set gets
-    tech-free buildings only), the other hard errors and the independent verifier catching hand-broken
-    output, on ``mapgen/fixtures/building_history/``."""
+    tech-free buildings only), the other hard errors, the vanilla parity caps (#12166) and the independent verifier
+    catching hand-broken output, on ``mapgen/fixtures/building_history/``; and the vanilla measurement's counting rule
+    on a synthetic text (``measure_vanilla_buildings.selftest``, no install needed)."""
     import generate_building_history
+    import measure_vanilla_buildings
 
+    measure_vanilla_buildings.selftest()
     generate_building_history.run_fixture_check(TOOLS_DIR / "fixtures" / "building_history")
 
 
@@ -9220,8 +9223,11 @@ def run_check() -> int:
     print("building_history: tech-gated building emission (railway without the tech refused, locked method "
           "never chosen, unresolved tech set -> tech-free only, resource/anchor/id/job-cap errors, "
           "independent verifier on hand-broken output and changed country history, port coverage of cut-off pieces, "
-          "idle top-up to target / accepted / short of resources and its config errors, world mine budget shared "
-          "whole-first then by need, and its config errors) self-check passed.")
+          "idle top-up to target / accepted / short of resources and its config errors, vanilla parity caps (#12166: "
+          "holding cap clamps incl. a top-up merge, world cap structural-first / floor / whole-first / proportional "
+          "with the leftover pool, a type missing from the table capped at 0, the canon exception path, overrides over "
+          "the world total refused, the verifier on over-cap and duplicate blocks; the measurement's counting rule)) "
+          "self-check passed.")
     _selfcheck_military_history()
     print("military_history: starting armies and fleets (exact world totals by pops x weight, tech-gated unit "
           "types, small regions merged into the main one, fleets only at an owned port hub, hard errors, text "

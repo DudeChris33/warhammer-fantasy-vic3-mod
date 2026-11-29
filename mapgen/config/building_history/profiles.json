@@ -1,5 +1,5 @@
 {
- "_comment": "Hand-authored per-tag development profile at 2502 IC. See README.md. Techs are never read from here: the tech gate uses only the files in common/history/countries/. idle_target / topup_default / an archetype's topup: the idle top-up (#11821, README.md): a holding whose estimated idle workers exceed idle_target of its workforce gets levels of its topup buildings, in order, from its own unused capped resources.",
+ "_comment": "Hand-authored per-tag development profile at 2502 IC. See README.md. Techs are never read from here: the tech gate uses only the files in common/history/countries/. idle_target / topup_default / an archetype's topup: the idle top-up (#11821, README.md): a holding whose estimated idle workers exceed idle_target of its workforce gets levels of its topup buildings, in order, from its own unused capped resources. Every level placed from here is held to the vanilla parity caps in vanilla_buildings.json (#12166, README.md).",
  "job_share_cap": 0.4,
  "idle_target": 0.5,
  "topup_default": [
@@ -11,17 +11,6 @@
   "building_sulfur_mine",
   "building_gold_mine"
  ],
- "topup_mine_budget": {
-  "levels": {
-   "building_coal_mine": 122,
-   "building_iron_mine": 133,
-   "building_lead_mine": 18,
-   "building_sulfur_mine": 39,
-   "building_gold_mine": 33
-  },
-  "source": "vanilla 1.15.2 common/history/buildings, measured 2026-11-28 (#11821): the starting levels of each mine type, create_building levels summed over every region_state (345 for these five; vanilla's 10 copper mine levels are left out, no top-up order lists copper)",
-  "why": "Chris 2026-11-28 (#11821 Q1): keep the top-up but trim the mines so the world's starting mine levels land near vanilla's. The cap is per type, not one total, so each ore's starting supply stays near vanilla's and no single ore floods its market (the uncapped rule gave lead 6.4x and coal 2.3x vanilla). Overrides and profiles keep their mines; the top-up gets the rest of each type's budget. It first funds whole the holdings an uncapped top-up would bring to the idle target, fewest mine levels first (a partial top-up that leaves a holding over the target closes nothing and still adds ore), then shares what is left in proportion to the levels each remaining holding would place uncapped."
- },
  "archetypes": {
   "imperial_rich": {
    "admin": 1,
