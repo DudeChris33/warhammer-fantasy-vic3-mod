@@ -82,7 +82,7 @@ such as `common/history/{states,pops,population,countries,buildings,military_for
 
 `common/scripted_effects` stays blanked (Chris, 2026-11-26): 37 of its 51 vanilla files dangle, and the law events need only three effects, restored into the mod's copies under vanilla's filenames.
 
-`common/ship_name_definitions` carries only the cleaned vanilla fallbacks (`99_ship_name_definitions_fallbacks.txt`, a partial port without the real-world prefix template, #12074): ships are named after the owner's states and hubs, then culture surnames. A national name list is new content in that folder.
+`common/ship_name_definitions` carries the cleaned vanilla fallbacks (`99_ship_name_definitions_fallbacks.txt`, a partial port without the real-world prefix template, #12074): ships are named after the owner's states and hubs, then culture surnames. National name lists are new content in that folder: `00_ship_name_definitions_empire.txt` (#12143) holds `REI` and `MAR`, in vanilla's shape (`country = <TAG>`, one `SHIP_NAMESAKE` name list, no `PREFIX`), keys `sn_wh_*` in `localization/english/ship_names_empire_l_english.yml` with a source or INVENTED comment each. Names go out in list order, so canon names lead.
 
 `common/history/global` holds only `00_wh_global.txt`, the start-of-game interest-group ideology setup (a partial port of vanilla `00_global.txt`, #12101; global history runs after all other history, so laws are already set). The IG `on_enable` blocks carry the same law-keyed swaps for countries released later; change both together.
 

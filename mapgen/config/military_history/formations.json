@@ -1,7 +1,8 @@
 {
  "_comment": [
   "Hand-authored input for mapgen/generate_military_history.py, which writes common/history/military_formations/NN_<stem>.txt (see README.md). Every row carries source and why.",
-  "Faction weights, unit mixes and the navy list are drafted lore calls (#12074); Chris reviews them as the report table (--report-md) and can change any of them here without touching code."
+  "Faction weights, unit mixes and the navy list are drafted lore calls (#12074); Chris reviews them as the report table (--report-md) and can change any of them here without touching code.",
+  "names (#12143): the Empire's formations by name. Display text and per-key citations are in localization/english/military_formations_empire_l_english.yml. Book citations are the Empire lore dossier's research files (C1 state troops, C2 knightly orders, C4 the navy), read through the local wiki scrape's footnotes, not first-hand. Knightly orders are one-battalion cavalry detachments carved out of the tag's own share at their seat; battalion size 1 is INVENTED (an order is hundreds of knights, and the seats hold 1 to 5 barracks levels under law_national_militia)."
  ],
  "totals": {
   "target_battalions": 3272,
@@ -53,6 +54,65 @@
   "LHX": {"faction": "vampire", "source": "army-book character, unverified (wiki 'Lahmians'; WFB Vampire Counts)", "why": "As LAH: Lahmian exiles field vampire-led undead and thralls."},
   "MOO": {"weight": 0.4, "source": "inferred: the Moot's halflings (WFB Empire: halfling militia, the Moot's hot-pot)", "why": "Halflings keep a small militia, not an Imperial state army."}
  },
+ "names": {
+  "REI": {
+   "armies": {"region_the_empire": ["wh_formation_rei_state_troops"]},
+   "fleets": ["wh_formation_rei_first_fleet"],
+   "detachments": [
+    {"name": "wh_formation_rei_reiksguard", "state": "STATE_REIKLAND_PROPER", "group": "cavalry", "battalions": 1, "source": "canon: the Reiksguard, Grand Order at Altdorf, HQ Castle Reikguard (research C2; Warhammer Armies: The Empire 7th/8th ed.)", "why": "The Emperor's own order at Altdorf; Reikland Proper's one slot of room."},
+    {"name": "wh_formation_rei_knights_griffon", "state": "STATE_REIKWALD_FOREST", "group": "cavalry", "battalions": 1, "source": "canon: Knights Griffon, founded by Magnus 2305, training school in Grünburg (research C2); seat state INVENTED: canon gives no seat, so the state holding the Grünburg hub", "why": "Magnus's order in Reikland."}
+   ],
+   "source": "canon: state troops in provincial colours, Reikland white (research C1, Uniforms & Heraldry of the Empire p.40); the First Fleet, renamed by Magnus, at the Reiksport in Altdorf, river-bound by Marienburg's tolls (research C4; wiki 'Imperial Navy', WFRP2 Shades of Empire)",
+   "why": "The Emperor's state army, his two orders and the only Imperial fleet of 2502."
+  },
+  "MID": {
+   "armies": {"region_the_empire": ["wh_formation_mid_state_troops"], "region_kislev": ["wh_formation_mid_schadensumpf"]},
+   "detachments": [
+    {"name": "wh_formation_mid_white_wolf", "state": "STATE_MIDDENHEIM", "group": "cavalry", "battalions": 1, "source": "canon: Knights of the White Wolf, High Temple of Ulric, Middenheim (research C2)", "why": "Ulric's templars at their temple."},
+    {"name": "wh_formation_mid_knights_panther", "state": "STATE_MIDDENHEIM", "group": "cavalry", "battalions": 1, "source": "canon: Knights Panther, Middenheim chapter, tied to House Todbringer (research C2; WFRP1 Middenheim: City of Chaos)", "why": "The Graf's order at Middenheim."}
+   ],
+   "source": "canon: Middenland state troops (research C1, Uniforms & Heraldry p.26); Schadensumpf Watch INVENTED: Middenland's Schadensumpf slice cannot fold into its main region (no room), so it is a second formation, and canon names no garrison there",
+   "why": "Middenland's state army, its northern watch and Middenheim's two orders."
+  },
+  "NLD": {"armies": {"region_kislev": ["wh_formation_nld_state_troops"]}, "source": "canon: Nordland state troops (research C1, Uniforms & Heraldry p.28)", "why": "Nordland's state army."},
+  "HOC": {"armies": {"region_the_empire": ["wh_formation_hoc_state_troops"]}, "source": "canon: Hochland state troops (research C1, Uniforms & Heraldry p.18)", "why": "Hochland's state army."},
+  "OST": {
+   "armies": {"region_the_empire": ["wh_formation_ost_state_troops"], "region_kislev": ["wh_formation_ost_border_watch"]},
+   "detachments": [
+    {"name": "wh_formation_ost_knights_bull", "state": "STATE_SOUTH_OSTLAND", "group": "cavalry", "battalions": 1, "source": "canon: Knights of the Bull, Ostland, Grandmaster Leopold von Raukov (research C2); seat state INVENTED within canon: canon says Ostland only, so the capital's state (Wolfenburg)", "why": "Ostland's order at the Elector's seat."}
+   ],
+   "source": "canon: Ostland state troops (research C1, Uniforms & Heraldry p.36); Ostland Border Watch INVENTED: Ostland's northern states (Bohsenfels, North Ostland) sit in region_kislev and form their own army, and canon names no such force",
+   "why": "Ostland's state army, its northern watch and the Knights of the Bull."
+  },
+  "OSM": {
+   "armies": {"region_kislev": ["wh_formation_osm_state_troops"]},
+   "detachments": [
+    {"name": "wh_formation_osm_everlasting_light", "state": "STATE_WEST_OSTERMARK", "group": "cavalry", "battalions": 1, "source": "canon: Knights of the Everlasting Light, Essen, Ostermark (research C2)", "why": "The order at Essen."}
+   ],
+   "source": "canon: Ostermark state troops (research C1, Uniforms & Heraldry p.34)",
+   "why": "Ostermark's state army and the Knights of the Everlasting Light."
+  },
+  "TAL": {
+   "armies": {"region_kislev": ["wh_formation_tal_state_troops"]},
+   "detachments": [
+    {"name": "wh_formation_tal_blazing_sun", "state": "STATE_NORTH_TALABECLAND", "group": "cavalry", "battalions": 1, "source": "canon: Knights of the Blazing Sun, shrine in Talabheim (research C2; WFRP2 Career Compendium pp.124-125)", "why": "Myrmidia's order at Talabheim's state."},
+    {"name": "wh_formation_tal_sigmars_blood", "state": "STATE_NORTH_TALABECLAND", "group": "cavalry", "battalions": 1, "source": "canon: Order of Sigmar's Blood, Heldenhame Keep, Talabecland (research C2); seat state INVENTED: Heldenhame is on no hub of our map, so the order sits in the Elector's capital state", "why": "The Sigmarite order of Talabecland."}
+   ],
+   "source": "canon: Talabecland state troops (research C1, Uniforms & Heraldry p.46)",
+   "why": "Talabecland's state army and its two orders."
+  },
+  "STI": {"armies": {"region_the_empire": ["wh_formation_sti_state_troops"]}, "source": "canon: Stirland state troops (research C1, Uniforms & Heraldry pp.42-43)", "why": "Stirland's state army."},
+  "AVE": {
+   "armies": {"region_the_empire": ["wh_formation_ave_state_troops"]},
+   "detachments": [
+    {"name": "wh_formation_ave_black_bear", "state": "STATE_AVERHEIM", "group": "cavalry", "battalions": 1, "source": "canon: Order of the Black Bear, chapter house Averheim; its fortress on Averland's border is unplaced (research C2)", "why": "Averland's order at its chapter house."}
+   ],
+   "source": "canon: Averland state troops (research C1, Uniforms & Heraldry pp.14-15)",
+   "why": "Averland's state army and the Order of the Black Bear."
+  },
+  "WIS": {"armies": {"region_the_empire": ["wh_formation_wis_state_troops"]}, "source": "canon: Wissenland state troops (research C1, Uniforms & Heraldry p.52)", "why": "Wissenland's state army."},
+  "MOO": {"armies": {"region_the_empire": ["wh_formation_moo_militia"]}, "source": "canon: 'Moot: militias' (research C1, Uniforms & Heraldry p.56)", "why": "The halflings' militia."}
+ },
  "navies": {
   "LOT": {"weight": 120, "source": "wiki 'Lothern': it is invariably the ships of Lothern that bear the armies of Ulthuan; its ships trade with every part of the globe", "why": "Eataine holds the Phoenix King's war fleet, the largest navy of the world."},
   "YVR": {"weight": 30, "source": "wiki 'Yvresse': it holds a sizable part of eastern Ulthuan's outer coast and the islands of the Eastern Ocean", "why": "The eastern sea gate of Ulthuan; the second Asur fleet."},
@@ -71,8 +131,7 @@
   "GCL": {"weight": 5, "source": "wiki 'Gates of Calith': its fleet sailed out from under the arched gates to meet a Skaven fleet", "why": "An Asur colony holds a guard squadron."},
   "CDU": {"weight": 5, "source": "wiki 'Citadel of Dusk' (36 naval mentions)", "why": "An Asur colony holds a guard squadron."},
   "MAR": {"weight": 80, "source": "wiki 'Marienburg' (99 naval mentions): the greatest port and merchant fleet of the Old World", "why": "The Old World's richest port, with the navy to guard it."},
-  "NLD": {"weight": 20, "source": "wiki 'Nordland': hosts the Second Fleet of the Imperial Navy, anchored at Dietershafen since Marienburg seceded", "why": "The Empire's own fleet sails from the Nordland coast."},
-  "OST": {"weight": 10, "source": "wiki 'Ostland': its sleepy ports at Salkalten miss most of the sea traffic", "why": "A small coastal squadron."},
+  "REI": {"weight": 30, "source": "canon: Magnus named the Reikland navy the First Fleet; in 2502 the only Imperial fleet, at the Reiksport in Altdorf, mostly wargalleys, penned in by Marienburg's tolls (research C4; wiki 'Imperial Navy', WFRP2 Shades of Empire)", "why": "#12143: the Emperor's First Fleet. Weight 30 is NLD's and OST's combined, so no other navy's quota moves. Nordland's Second Fleet at Dietershafen dates from 2512, and Ostland's 'sleepy ports' at Salkalten (wiki 'Ostland') are not a fleet, so both rows were dropped. Wargalleys have no ship type: ship_type_frigate, the tech-free screen, stands in."},
   "BOR": {"weight": 40, "source": "wiki 'Bordeleaux': its port and over a dozen natural harbours; wiki 'Bretonnian Navy'", "why": "Bretonnia's main war fleet."},
   "BRI": {"weight": 25, "source": "wiki 'Bretonnian Navy'; wiki 'Brionne' (Bay of Brionne)", "why": "A southern Bretonnian sea dukedom."},
   "LAN": {"weight": 25, "source": "wiki 'L'Anguille': its merchants' Brethren of the Lighthouse rule the port; wiki 'Bretonnian Navy'", "why": "Bretonnia's northern port."},
