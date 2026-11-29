@@ -452,14 +452,13 @@
    "buildings": {
     "building_arms_industry": 6,
     "building_artillery_foundry": 2,
-    "building_furniture_manufactory": 2,
-    "building_glassworks": 3,
-    "building_paper_mill": 2,
-    "building_textile_mill": 2,
-    "building_tooling_workshop": 15
+    "building_coal_mine": 5,
+    "building_iron_mine": 5,
+    "building_sulfur_mine": 2,
+    "building_tooling_workshop": 12
    },
-   "source": "canon: Lexicanum *Zharr-Naggrund* (WD Presents: Chaos Dwarfs p. 5) and Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48), for the tooling workshops, arms industry and artillery foundry; the furniture manufactory, glassworks, paper mill and textile mill inferred",
-   "why": "The forge-hammer workshops and the Hellforges' weapons and war machines; replaces the arms blocker. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\")."
+   "source": "canon: Lexicanum *Zharr-Naggrund* (WD Presents: Chaos Dwarfs p. 5) and Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\"); sulphur for the fire-works (Warhammer Armies: Dwarfs, Chaos Dwarfs)",
+   "why": "The city's mines, forge-hammer workshops and the Hellforges' weapons and war machines; replaces the iron, sulfur and arms blockers. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29)."
   },
   {
    "key": "STATE_PITS_DISTRICT",
@@ -469,15 +468,13 @@
    ],
    "owner": "MZN",
    "buildings": {
-    "building_furniture_manufactory": 1,
-    "building_glassworks": 1,
+    "building_coal_mine": 5,
+    "building_iron_mine": 5,
     "building_livestock_ranch": 1,
-    "building_paper_mill": 1,
-    "building_textile_mill": 1,
-    "building_tooling_workshop": 15
+    "building_tooling_workshop": 9
    },
-   "source": "canon: Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48): the Plain is studded with workshops, for the tooling workshops; the furniture manufactory, glassworks, paper mill and textile mill inferred",
-   "why": "Slave-worked workshops. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\"). The ranch is the small-state minimum the new jobs would otherwise remove."
+   "source": "canon: Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\"), for the mines and tooling workshops; wiki *Plain of Zharrduk* (Warhammer Armies: Chaos Dwarfs 4th ed.)",
+   "why": "Slave-worked mines and workshops. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29). The ranch is the small-state minimum the new jobs would otherwise remove."
   },
   {
    "key": "STATE_FOUNDRY_DISTRICT",
@@ -489,11 +486,12 @@
    "buildings": {
     "building_arms_industry": 6,
     "building_artillery_foundry": 2,
-    "building_livestock_ranch": 1,
-    "building_tooling_workshop": 7
+    "building_coal_mine": 4,
+    "building_iron_mine": 3,
+    "building_livestock_ranch": 1
    },
-   "source": "canon: Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48); wiki *Plain of Zharrduk* (Warhammer Armies: Chaos Dwarfs 4th ed.); the foundries' placement inferred from the name",
-   "why": "The Plain's foundries and workshops. The ranch is the small-state minimum the new jobs would otherwise remove."
+   "source": "canon: Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\"), for the mines; wiki *Plain of Zharrduk* (Warhammer Armies: Chaos Dwarfs 4th ed.); the foundries' placement inferred from the name",
+   "why": "The Plain's foundries, workshops and mines. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29). The ranch is the small-state minimum the new jobs would otherwise remove."
   },
   {
    "key": "STATE_BLASTED_DISTRICT",
@@ -503,15 +501,13 @@
    ],
    "owner": "MZN",
    "buildings": {
-    "building_furniture_manufactory": 3,
-    "building_glassworks": 4,
+    "building_coal_mine": 5,
+    "building_iron_mine": 1,
     "building_livestock_ranch": 1,
-    "building_paper_mill": 3,
-    "building_textile_mill": 3,
-    "building_tooling_workshop": 2
+    "building_tooling_workshop": 9
    },
-   "source": "canon: Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48): the Plain is studded with workshops, for the tooling workshops; the furniture manufactory, glassworks, paper mill and textile mill inferred",
-   "why": "Slave-worked workshops. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\"). The ranch is the small-state minimum the new jobs would otherwise remove."
+   "source": "canon: Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\"), for the mines and tooling workshops; wiki *Plain of Zharrduk* (Warhammer Armies: Chaos Dwarfs 4th ed.)",
+   "why": "Slave-worked mines and workshops. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29). The ranch is the small-state minimum the new jobs would otherwise remove."
   },
   {
    "key": "STATE_HOWLING_DISTRICT",
@@ -521,14 +517,13 @@
    ],
    "owner": "MZN",
    "buildings": {
-    "building_furniture_manufactory": 3,
-    "building_glassworks": 3,
+    "building_coal_mine": 1,
+    "building_iron_mine": 1,
     "building_livestock_ranch": 1,
-    "building_paper_mill": 3,
-    "building_textile_mill": 3
+    "building_tooling_workshop": 10
    },
-   "source": "inferred: the furniture manufactory, glassworks, paper mill and textile mill (the world's 92 tooling workshops are spent in the larger Chaos Dwarf holdings)",
-   "why": "Slave-worked light industry. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\"). The ranch is the small-state minimum the new jobs would otherwise remove."
+   "source": "canon: Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\"), for the mines and tooling workshops; wiki *Plain of Zharrduk* (Warhammer Armies: Chaos Dwarfs 4th ed.)",
+   "why": "Slave-worked mines and workshops. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29). The ranch is the small-state minimum the new jobs would otherwise remove."
   },
   {
    "key": "STATE_MANUFACTORY_DISTRICT",
@@ -538,14 +533,13 @@
    ],
    "owner": "MZN",
    "buildings": {
-    "building_furniture_manufactory": 2,
-    "building_glassworks": 3,
+    "building_coal_mine": 1,
+    "building_iron_mine": 1,
     "building_livestock_ranch": 1,
-    "building_paper_mill": 3,
-    "building_textile_mill": 3
+    "building_tooling_workshop": 9
    },
-   "source": "inferred: the furniture manufactory, glassworks, paper mill and textile mill (the world's 92 tooling workshops are spent in the larger Chaos Dwarf holdings)",
-   "why": "Slave-worked light industry. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\"). The ranch is the small-state minimum the new jobs would otherwise remove."
+   "source": "canon: Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\"), for the mines and tooling workshops; wiki *Plain of Zharrduk* (Warhammer Armies: Chaos Dwarfs 4th ed.)",
+   "why": "Slave-worked mines and workshops. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29). The ranch is the small-state minimum the new jobs would otherwise remove."
   },
   {
    "key": "STATE_GATE_DISTRICT",
@@ -555,14 +549,13 @@
    ],
    "owner": "MZN",
    "buildings": {
-    "building_furniture_manufactory": 2,
-    "building_glassworks": 3,
+    "building_coal_mine": 1,
+    "building_iron_mine": 1,
     "building_livestock_ranch": 1,
-    "building_paper_mill": 3,
-    "building_textile_mill": 3
+    "building_tooling_workshop": 9
    },
-   "source": "inferred: the furniture manufactory, glassworks, paper mill and textile mill (the world's 92 tooling workshops are spent in the larger Chaos Dwarf holdings)",
-   "why": "Slave-worked light industry. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\"). The ranch is the small-state minimum the new jobs would otherwise remove."
+   "source": "canon: Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\"), for the mines and tooling workshops; wiki *Plain of Zharrduk* (Warhammer Armies: Chaos Dwarfs 4th ed.)",
+   "why": "Slave-worked mines and workshops. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29). The ranch is the small-state minimum the new jobs would otherwise remove."
   },
   {
    "key": "STATE_NAGGRUNDRINAZ",
@@ -572,13 +565,12 @@
    ],
    "owner": "MZN",
    "buildings": {
-    "building_furniture_manufactory": 1,
-    "building_glassworks": 2,
-    "building_paper_mill": 2,
-    "building_textile_mill": 1
+    "building_coal_mine": 1,
+    "building_iron_mine": 1,
+    "building_tooling_workshop": 4
    },
-   "source": "inferred: the furniture manufactory, glassworks, paper mill and textile mill (the world's 92 tooling workshops are spent in the larger Chaos Dwarf holdings)",
-   "why": "Slave-worked light industry. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\")."
+   "source": "canon: Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\"), for the mines and tooling workshops; wiki *Plain of Zharrduk* (Warhammer Armies: Chaos Dwarfs 4th ed.)",
+   "why": "Slave-worked mines and workshops. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29)."
   },
   {
    "key": "STATE_FALLS_DISTRICT",
@@ -588,14 +580,16 @@
    ],
    "owner": "MZN",
    "buildings": {
+    "building_coal_mine": 1,
     "building_furniture_manufactory": 1,
-    "building_glassworks": 2,
+    "building_glassworks": 1,
+    "building_iron_mine": 1,
     "building_livestock_ranch": 1,
-    "building_paper_mill": 2,
+    "building_paper_mill": 1,
     "building_textile_mill": 1
    },
-   "source": "inferred: the furniture manufactory, glassworks, paper mill and textile mill (the world's 92 tooling workshops are spent in the larger Chaos Dwarf holdings)",
-   "why": "Slave-worked light industry. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\"). The ranch is the small-state minimum the new jobs would otherwise remove."
+   "source": "canon: Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\"), for the mines; wiki *Plain of Zharrduk* (Warhammer Armies: Chaos Dwarfs 4th ed.); the furniture manufactory, glassworks, paper mill and textile mill inferred",
+   "why": "Slave-worked mines. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29). The ranch is the small-state minimum the new jobs would otherwise remove."
   },
   {
    "key": "STATE_MARKET_DISTRICT",
@@ -605,14 +599,14 @@
    ],
    "owner": "MZN",
    "buildings": {
-    "building_furniture_manufactory": 1,
+    "building_coal_mine": 1,
     "building_glassworks": 1,
+    "building_iron_mine": 1,
     "building_livestock_ranch": 1,
-    "building_paper_mill": 1,
-    "building_textile_mill": 1
+    "building_paper_mill": 1
    },
-   "source": "inferred: the furniture manufactory, glassworks, paper mill and textile mill (the world's 92 tooling workshops are spent in the larger Chaos Dwarf holdings)",
-   "why": "Slave-worked light industry. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\"). The ranch is the small-state minimum the new jobs would otherwise remove."
+   "source": "canon: Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\"), for the mines; wiki *Plain of Zharrduk* (Warhammer Armies: Chaos Dwarfs 4th ed.); the glassworks and paper mill inferred",
+   "why": "Slave-worked mines. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29). The ranch is the small-state minimum the new jobs would otherwise remove."
   },
   {
    "key": "STATE_RIVER_DISTRICT",
@@ -622,14 +616,14 @@
    ],
    "owner": "MZN",
    "buildings": {
-    "building_furniture_manufactory": 1,
+    "building_coal_mine": 1,
     "building_glassworks": 1,
+    "building_iron_mine": 1,
     "building_livestock_ranch": 1,
-    "building_paper_mill": 1,
-    "building_textile_mill": 1
+    "building_paper_mill": 1
    },
-   "source": "inferred: the furniture manufactory, glassworks, paper mill and textile mill (the world's 92 tooling workshops are spent in the larger Chaos Dwarf holdings)",
-   "why": "Slave-worked light industry. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\"). The ranch is the small-state minimum the new jobs would otherwise remove."
+   "source": "canon: Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\"), for the mines; wiki *Plain of Zharrduk* (Warhammer Armies: Chaos Dwarfs 4th ed.); the glassworks and paper mill inferred",
+   "why": "Slave-worked mines. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29). The ranch is the small-state minimum the new jobs would otherwise remove."
   },
   {
    "key": "STATE_MOUNT_AZGORH",
@@ -641,14 +635,15 @@
    "buildings": {
     "building_arms_industry": 6,
     "building_artillery_foundry": 2,
-    "building_furniture_manufactory": 4,
-    "building_glassworks": 5,
-    "building_paper_mill": 4,
-    "building_textile_mill": 4,
+    "building_coal_mine": 7,
+    "building_glassworks": 1,
+    "building_iron_mine": 7,
+    "building_paper_mill": 1,
+    "building_textile_mill": 1,
     "building_tooling_workshop": 15
    },
-   "source": "wiki: *Tower of Gorgoth* (Battle Book 5th ed., Tamurkhan, WFRP2 Companion p. 7), for the tooling workshops, arms industry and artillery foundry; the furniture manufactory, glassworks, paper mill and textile mill inferred",
-   "why": "The furnaces that make Daemon Engines and war materiel. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\")."
+   "source": "wiki: *Tower of Gorgoth* (Battle Book 5th ed., Tamurkhan, WFRP2 Companion p. 7), for the mines, tooling workshops, arms industry and artillery foundry; the glassworks, paper mill and textile mill inferred",
+   "why": "A mining colony whose furnaces make Daemon Engines and war materiel. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29)."
   },
   {
    "key": "STATE_GREY_HAG_MOUNTAIN",
@@ -658,13 +653,16 @@
    ],
    "owner": "GOR",
    "buildings": {
-    "building_glassworks": 1,
+    "building_coal_mine": 1,
+    "building_furniture_manufactory": 3,
+    "building_glassworks": 4,
+    "building_iron_mine": 1,
     "building_livestock_ranch": 1,
-    "building_paper_mill": 1,
-    "building_tooling_workshop": 15
+    "building_paper_mill": 4,
+    "building_textile_mill": 4
    },
-   "source": "inferred: the tooling workshops, glassworks and paper mill (Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48) names the workshops of the Plain of Zharr, not this state's)",
-   "why": "Slave-worked workshops. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\"). The ranch is the small-state minimum the new jobs would otherwise remove."
+   "source": "inferred: the mines, furniture manufactory, glassworks, paper mill and textile mill (Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\") describes the Plain of Zharr, not this state)",
+   "why": "Slave-worked mines. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29). The ranch is the small-state minimum the new jobs would otherwise remove."
   },
   {
    "key": "STATE_ZORN_UZKUL",
@@ -675,14 +673,12 @@
    "owner": "UZK",
    "buildings": {
     "building_arms_industry": 6,
-    "building_furniture_manufactory": 2,
-    "building_glassworks": 3,
-    "building_paper_mill": 2,
-    "building_textile_mill": 2,
-    "building_tooling_workshop": 15
+    "building_coal_mine": 5,
+    "building_iron_mine": 5,
+    "building_tooling_workshop": 14
    },
-   "source": "inferred (wiki *Uzkulak*: a slave port; Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48)), the tooling workshops and arms industry; the furniture manufactory, glassworks, paper mill and textile mill inferred",
-   "why": "Workshops, and weapons for the slave port. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\")."
+   "source": "wiki: *Zorn Uzkul* (Tamurkhan pp. 164-165), for the mines; the tooling workshops and arms industry inferred (wiki *Uzkulak*: a slave port; Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\"))",
+   "why": "Mineral wealth, workshops, and weapons for the slave port. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29)."
   },
   {
    "key": "STATE_ZORN_DUM",
@@ -692,10 +688,15 @@
    ],
    "owner": "UZK",
    "buildings": {
-    "building_tooling_workshop": 7
+    "building_coal_mine": 1,
+    "building_furniture_manufactory": 1,
+    "building_glassworks": 2,
+    "building_iron_mine": 1,
+    "building_paper_mill": 1,
+    "building_textile_mill": 1
    },
-   "source": "inferred: the tooling workshops (Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48) names the workshops of the Plain of Zharr, not this state's)",
-   "why": "Slave-worked workshops."
+   "source": "inferred: the mines, furniture manufactory, glassworks, paper mill and textile mill (Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\") describes the Plain of Zharr, not this state)",
+   "why": "Slave-worked mines. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29)."
   },
   {
    "key": "STATE_SKULL_ROAD",
@@ -705,12 +706,12 @@
    ],
    "owner": "UZK",
    "buildings": {
+    "building_coal_mine": 1,
     "building_glassworks": 1,
-    "building_paper_mill": 1,
-    "building_textile_mill": 1
+    "building_iron_mine": 1
    },
-   "source": "inferred: the glassworks, paper mill and textile mill (the world's 92 tooling workshops are spent in the larger Chaos Dwarf holdings)",
-   "why": "Slave-worked light industry. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\")."
+   "source": "wiki: *Zorn Uzkul* (Tamurkhan pp. 164-165); the glassworks inferred",
+   "why": "Mines along the Road of Skulls. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29)."
   },
   {
    "key": "STATE_DEATH_S_SIDE",
@@ -720,11 +721,11 @@
    ],
    "owner": "UZK",
    "buildings": {
-    "building_glassworks": 1,
-    "building_paper_mill": 1
+    "building_coal_mine": 1,
+    "building_iron_mine": 1
    },
-   "source": "inferred: the glassworks and paper mill (the world's 92 tooling workshops are spent in the larger Chaos Dwarf holdings)",
-   "why": "Slave-worked light industry. The inferred light industry brings the holding to half idle without new mines, which would take the top-up's mines from holdings elsewhere (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\")."
+   "source": "inferred: the mines (Lexicanum *Chaos Dwarfs* (Tamurkhan pp. 38-48: the Plain is \"pitted with mines and studded with numerous workshops, foundries\") describes the Plain of Zharr, not this state)",
+   "why": "Slave-worked mines. The mines are the most iron and coal the world totals (#12166) leave without pushing a holding elsewhere over half idle (Kislev's Eastern Oblast flips next); the rest brings the holding to half idle (vanilla parity: Chris 2026-11-29)."
   },
   {
    "key": "STATE_HELL_PIT_DEPTHS",
