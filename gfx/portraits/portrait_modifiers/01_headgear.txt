@@ -1773,7 +1773,7 @@
                 mode = add
                 gene = headgear
                 template = russian_military_headgear
-                range = { 0 0.5 } # Excludes male_headgear_european_military_03_late_russian
+                range = { 0 0.4 } # [#12083] was: range = { 0 0.5 } -- 0.5 let male_headgear_russian_military_01 through one pick in five: its plate is a crowned double-headed eagle and its cockade a tricolour. Now empty or male_headgear_european_military_03_russian. Still excludes male_headgear_european_military_03_late_russian
             }
         }
         weight = {
@@ -1804,7 +1804,7 @@
                 mode = add
                 gene = headgear
                 template = russian_military_headgear
-                accessory = male_headgear_russian_military_01
+                accessory = male_headgear_european_military_03_russian # [#12083] was: accessory = male_headgear_russian_military_01 -- crowned double-headed eagle plate and a tricolour cockade
             }
         }
         weight = {
