@@ -2055,8 +2055,16 @@ on_state_incorporation = {
 
 	}
 }
-on_state_owner_change = {}
-on_state_created = {}
+on_state_owner_change = {
+	effect = {
+		wh_assign_empire_state_names = yes # [#12149] Westerland
+	}
+}
+on_state_created = {
+	effect = {
+		wh_assign_empire_state_names = yes # [#12149] Westerland
+	}
+}
 
 # Root = political movement
 on_political_movement_formed = {
@@ -2374,10 +2382,22 @@ on_character_recruitment = {
 }
 
 # Root = country
-on_become_subject = {}
+on_become_subject = {
+	effect = {
+		every_scope_state = {
+			wh_assign_empire_state_names = yes # [#12149] Westerland
+		}
+	}
+}
 
 # Root = country
-on_become_independent = {}
+on_become_independent = {
+	effect = {
+		every_scope_state = {
+			wh_assign_empire_state_names = yes # [#12149] Westerland
+		}
+	}
+}
 
 # This on-action is triggered in cases where there is no overriding on_impose effect on a law type. In case an on_impose effect exists on the law type, this will NOT be executed.
 # Root = country being imposed upon

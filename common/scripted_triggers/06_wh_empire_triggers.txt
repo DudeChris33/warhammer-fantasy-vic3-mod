@@ -32,3 +32,16 @@ wh_is_imperial_feud_play = {
 	NOT = { any_scope_initiator_ally = { wh_holds_imperial_crown = yes } }
 	NOT = { any_scope_target_ally = { wh_holds_imperial_crown = yes } }
 }
+
+# [#12149] Country scope: the country stands inside the Empire: it holds the crown, is an Elector, or sits under the crown
+# holder (a subject of the Emperor, or of an Elector that the Emperor holds). The epic's one "inside the Empire" test:
+# the Westerland names read it (common/dynamic_country_names/02_empire.txt, wh_assign_empire_state_names) and #12145 reuses it.
+# Triggers confirmed in docs/triggers.log: has_variable (via wh_is_imperial_elector); top_overlord is an event target
+# (docs/event_targets.log:1547). ?= fails closed when the link does not resolve.
+wh_is_imperial_country = {
+	OR = {
+		wh_holds_imperial_crown = yes
+		wh_is_imperial_elector = yes
+		top_overlord ?= { wh_holds_imperial_crown = yes }
+	}
+}
