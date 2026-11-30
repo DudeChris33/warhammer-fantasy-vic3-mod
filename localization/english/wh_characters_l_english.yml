@@ -47,6 +47,7 @@
 	WHCHAR_FDW_mirithel_seaguard_last:0 "Seaguard"
 	WHCHAR_GCL_torinubar_first:0 "Torinubar"
 	WHCHAR_HEX_mazdamundi_first:0 "Mazdamundi"
+	WHCHAR_HEX_mazdamundi_last:0 "" # canon has no surname; empty so the engine draws none (2026-11-29)
 	WHCHAR_HOC_aldebrand_ludenhof_first:0 "Aldebrand"
 	WHCHAR_HOC_aldebrand_ludenhof_last:0 "Ludenhof"
 	WHCHAR_ICL_gorbad_ironclaw_first:0 "Gorbad"
