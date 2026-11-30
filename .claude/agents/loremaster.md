@@ -1,6 +1,6 @@
 ---
 name: loremaster
-description: Review panel — Warhammer Fantasy canon fidelity: names, places, factions, era and tone
+description: "Review panel — Warhammer Fantasy canon fidelity: names, places, factions, era and tone"
 tools: Bash, Read, Grep, Glob, WebSearch, WebFetch, mcp__Claude_Browser__navigate, mcp__Claude_Browser__javascript_tool, mcp__Claude_Browser__get_page_text
 model: opus
 ---
