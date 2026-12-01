@@ -123,6 +123,24 @@
 		set_relations = { country = c:KVE value = -50 }
 		# Kislev's northern frontier against the tribes of the Chaos Wastes (WFB Kislev lore)
 		set_relations = { country = c:VAR value = -50 }
+		# Marienburg's House van de Kuypers holds the crown's notes; Boris nearly emptied the treasuries (kislev-lore-dossier s5-s6; WFRP2 Realm of the Ice Queen)
+		set_relations = { country = c:MAR value = 20 }
+		# Dwarfs and Kislevites guard the High Pass together (kislev-lore-dossier s6; WFRP2 Realm of the Ice Queen p.11); Karak Kadrin is the nearest living hold (Chris, #12092)
+		set_relations = { country = c:KAD value = 30 }
+		# High Elf merchant houses trade at Erengrad (kislev-lore-dossier s6)
+		set_relations = { country = c:LOT value = 20 }
+		# Talabecland's old claims and southern resentment of Empire guest troops (kislev-lore-dossier s6)
+		set_relations = { country = c:TAL value = -10 }
+		# Clan Moulder of the Hell Pit (kislev-lore-dossier s6)
+		set_relations = { country = c:MDR value = -50 }
+		# Norse raiders on Kislev's coasts and northern march (kislev-lore-dossier s6-s7)
+		set_relations = { country = c:SAR value = -30 }
+		# Norse raiders on Kislev's coasts and northern march (kislev-lore-dossier s6-s7)
+		set_relations = { country = c:SKA value = -30 }
+		# Norse raiders on Kislev's coasts and northern march (kislev-lore-dossier s6-s7)
+		set_relations = { country = c:GRA value = -30 }
+		# Norse raiders on Kislev's coasts and northern march (kislev-lore-dossier s6-s7)
+		set_relations = { country = c:AES value = -30 }
 	}
 	c:MID ?= {
 		# Middenheim vs Talabheim, Ulric vs Taal: the Empire's oldest provincial feud (WFB Empire army book)
