@@ -1,0 +1,318 @@
+﻿namespace = wh_kislev_north
+
+# Kislev's "Reclaim the North" (#12089): common/journal_entries/wh_kislev_north.txt. Root is c:KIS throughout.
+# Canon: the Tzars' "systematic purges throughout Troll Country, the Northern Oblast and the eastern woodlands", 2491-2517
+# (RotIQ pp.16-21); Leblya is the pulk's muster and fall-back point (RotIQ p.60); Kislevites and Dwarfs fight to keep the
+# High Pass free (RotIQ p.11). No Storm of Chaos material (Chris, 2026-10-12).
+
+# The campaign opens. Grants the colonization tech here rather than at the start, so 2502 stays as history has it; with
+# it Kislev may enact law_colonial_resettlement, and the game's own colonization takes the land (Chris, 2026-12-01).
+wh_kislev_north.1 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_north.1.t
+	desc = wh_kislev_north.1.d
+	flavor = wh_kislev_north.1.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = c:KIS
+		this = c:KIS
+		exists = ruler
+	}
+
+	immediate = {
+		ruler = { save_scope_as = wh_kis_tzar }
+	}
+
+	option = {
+		name = wh_kislev_north.1.a
+		default_option = yes
+		if = {
+			limit = {
+				NOT = { has_technology_researched = colonization }
+			}
+			add_technology_researched = colonization
+		}
+		custom_tooltip = wh_kislev_north.1.a.tt
+	}
+}
+
+# Who leads the summer campaign. INVENTED: canon has Boris lead the pulks north and die there, not this choice.
+# The death chance is seeded (random_list), so it is the same on every client.
+wh_kislev_north.2 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_north.2.t
+	desc = wh_kislev_north.2.d
+	flavor = wh_kislev_north.2.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = c:KIS
+		this = c:KIS
+		exists = ruler
+	}
+
+	immediate = {
+		ruler = { save_scope_as = wh_kis_tzar }
+	}
+
+	# The Tzar leads: faster, with a 15% chance he does not come home.
+	option = {
+		name = wh_kislev_north.2.a
+		wh_kis_apply_north_campaign = { MODIFIER = wh_kis_tzar_leads_campaign }
+		random_list = {
+			85 = {
+				custom_tooltip = wh_kislev_north.2.a.safe_tt
+			}
+			15 = {
+				custom_tooltip = wh_kislev_north.2.a.death_tt
+				trigger_event = { id = wh_kislev_north.3 days = 90 }
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	# A voivode leads: slower, no risk to the throne.
+	option = {
+		name = wh_kislev_north.2.b
+		default_option = yes
+		wh_kis_apply_north_campaign = { MODIFIER = wh_kis_voivode_leads_campaign }
+		ai_chance = {
+			base = 90
+		}
+	}
+}
+
+# The Tzar falls in the north. Canon: Boris is killed in 2517 north of the Lynsk, in Troll Country, by Hetzar Feydaj's
+# Kurgan (RotIQ pp.18-21). Katarin succeeds by the normal rules; her accession is wh_kislev_north.4.
+wh_kislev_north.3 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_north.3.t
+	desc = wh_kislev_north.3.d
+	flavor = wh_kislev_north.3.f
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = c:KIS
+		this = c:KIS
+		exists = ruler
+	}
+
+	immediate = {
+		ruler = { save_scope_as = wh_kis_tzar }
+	}
+
+	option = {
+		name = wh_kislev_north.3.a
+		default_option = yes
+		ruler = {
+			kill_character = { hidden = yes }
+		}
+	}
+}
+
+# Katarin is crowned: the Ice Queen, an Ice Witch on the throne (Chris, 2026-12-01). Fired from wh_kislev_on_new_ruler.
+# No trait: the mod has no Ice Witch trait yet, so her magic is told here and paid as legitimacy.
+wh_kislev_north.4 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_north.4.t
+	desc = wh_kislev_north.4.d
+	flavor = wh_kislev_north.4.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = c:KIS
+		this = c:KIS
+		NOT = { has_variable = wh_kis_ice_queen_crowned }
+	}
+
+	immediate = {
+		set_variable = wh_kis_ice_queen_crowned
+		ruler = { save_scope_as = wh_kis_tzarina }
+	}
+
+	option = {
+		name = wh_kislev_north.4.a
+		default_option = yes
+		add_modifier = {
+			name = wh_kis_ice_queen_crowned
+			years = 10
+		}
+	}
+}
+
+# "Reclaim the North" completes.
+wh_kislev_north.5 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_north.5.t
+	desc = wh_kislev_north.5.d
+	flavor = wh_kislev_north.5.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_kislev_north.5.a
+		default_option = yes
+		# Lifts the gate on je_wh_kislev_chamon_dharek.
+		set_variable = wh_kis_north_reclaimed
+		add_modifier = {
+			name = wh_kis_north_reclaimed
+			years = 25
+		}
+		custom_tooltip = wh_kislev_north.5.a.tt
+	}
+}
+
+# The Ungols will not go. While Kislev colonizes the mound, its Ungol people grow restless.
+# INVENTED: canon gives the Ungol taboo on the mound (RotIQ p.60), not this unrest.
+wh_kislev_north.6 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_north.6.t
+	desc = wh_kislev_north.6.d
+	flavor = wh_kislev_north.6.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_kislev_north.6.a
+		default_option = yes
+		every_scope_state = {
+			limit = {
+				culture_percent_state = {
+					target = cu:ungol
+					value >= 0.5
+				}
+			}
+			add_radicals_in_state = {
+				value = 0.1
+				culture = cu:ungol
+			}
+		}
+	}
+}
+
+# "Reclaim the North" fails. No penalty beyond the entry ending (Chris, 2026-12-01).
+wh_kislev_north.7 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_north.7.t
+	desc = wh_kislev_north.7.d
+	flavor = wh_kislev_north.7.f
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_kislev_north.7.a
+		default_option = yes
+	}
+}
+
+# The mound is taken.
+wh_kislev_north.8 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_north.8.t
+	desc = wh_kislev_north.8.d
+	flavor = wh_kislev_north.8.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_kislev_north.8.a
+		default_option = yes
+		add_modifier = { name = wh_kis_mound_broken }
+		s:STATE_CHAMON_DHAREK = {
+			every_scope_state = {
+				limit = {
+					owner = root
+					has_modifier = wh_kurgan_sacred_ground
+				}
+				remove_modifier = wh_kurgan_sacred_ground
+			}
+		}
+	}
+}
