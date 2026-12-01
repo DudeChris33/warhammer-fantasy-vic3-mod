@@ -7,6 +7,7 @@
   "plain": {"weight": 1, "mix": {"infantry": 50, "cavalry": 30, "artillery": 20}, "source": "fixture", "why": "BBB's and CCC's preset"}
  },
  "tags": {
+  "AAA": {"army_names": {"STATE_DELTA": "wh_army_aaa_delta"}, "source": "fixture", "why": "names the army whose home state is DELTA; the BETA army stays unnamed (#12092)"},
   "ZZZ": {"weight": 1, "source": "fixture", "why": "not a defined country: warns, never an error"}
  },
  "navies": {

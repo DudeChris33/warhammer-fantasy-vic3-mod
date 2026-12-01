@@ -145,6 +145,10 @@ def run_fixture_check(fixture: Path) -> None:
     assert {a.region for a in t["AAA"].armies} == {"region_west"} and t["AAA"].merged == ["region_east"]
     # chunking: AAA's 13 battalions exceed max_formation_battalions 8 -> two near-equal armies
     assert [sum(k for _, _, k in a.units) for a in t["AAA"].armies] == [7, 6]
+    # army names (#12092): AAA's first army is mostly DELTA, its second mostly BETA; only DELTA is named, so the
+    # second stays unnamed and the engine names it
+    assert [(a.home(), a.name) for a in t["AAA"].armies] == [("STATE_DELTA", "wh_army_aaa_delta"), ("STATE_BETA", None)]
+    assert texts["01_west.txt"].count("name = wh_army_aaa_delta") == 1 and texts["01_west.txt"].count("\t\t\tname = ") == 1
     # split state GAMMA: units only for the owner that holds the slice, and pops keyed by (state, tag)
     for tp in t.values():
         for a in tp.armies:
@@ -191,6 +195,10 @@ def run_fixture_check(fixture: Path) -> None:
     refuses(edit(lambda d: d["factions"]["plain"]["mix"].__setitem__("cavalry", 50)), "mix must sum to 100")
     refuses(edit(lambda d: d["factions"]["plain"].pop("source")), "missing 'source'")
     refuses(edit(lambda d: d["navies"].__setitem__("DDX", {"weight": 1})), "missing 'source'")
+    # army names: a key that is no army's home (the layout moved), and a malformed loc key
+    refuses(edit(lambda d: d["tags"]["AAA"]["army_names"].__setitem__("STATE_GAMMA", "wh_army_aaa_gamma")),
+            "name no army's home state")
+    refuses(edit(lambda d: d["tags"]["AAA"]["army_names"].__setitem__("STATE_DELTA", "Bad Key")), "army_names must map")
     # a listed navy whose owner holds no port hub province (GAMMA's hub moves to BBB's slice: CCC is left portless)
     refuses(None, "owns no port hub province",
             game_mutate=lambda g: _replace(g / "map_data" / "state_regions" / "02_east.txt", "port = x000004", "port = x000005"))
