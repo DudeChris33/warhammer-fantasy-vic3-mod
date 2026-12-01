@@ -72,6 +72,7 @@ wh_kislev_north.2 = {
 		exists = c:KIS
 		this = c:KIS
 		exists = ruler
+		wh_kis_colonizing_north_core = yes
 	}
 
 	immediate = {
@@ -88,6 +89,8 @@ wh_kislev_north.2 = {
 			}
 			15 = {
 				custom_tooltip = wh_kislev_north.2.a.death_tt
+				# Remembers who rode north, so .3 never kills a ruler who succeeded him meanwhile.
+				set_variable = { name = wh_kis_campaign_tzar value = scope:wh_kis_tzar }
 				trigger_event = { id = wh_kislev_north.3 days = 90 }
 			}
 		}
@@ -127,26 +130,32 @@ wh_kislev_north.3 = {
 
 	duration = 3
 
+	# Only while the Tzar who rode north (wh_kislev_north.2) still reigns.
 	trigger = {
 		exists = c:KIS
 		this = c:KIS
+		has_variable = wh_kis_campaign_tzar
 		exists = ruler
+		ruler = {
+			this = root.var:wh_kis_campaign_tzar
+		}
 	}
 
 	immediate = {
 		ruler = { save_scope_as = wh_kis_tzar }
+		remove_variable = wh_kis_campaign_tzar
 	}
 
 	option = {
 		name = wh_kislev_north.3.a
 		default_option = yes
-		ruler = {
+		scope:wh_kis_tzar = {
 			kill_character = { hidden = yes }
 		}
 	}
 }
 
-# Katarin is crowned: the Ice Queen, an Ice Witch on the throne (Chris, 2026-12-01). Fired from wh_kislev_on_new_ruler.
+# Katarin is crowned: the Ice Queen, an Ice Witch on the throne (Chris, 2026-12-01). Fired from wh_kislev_north_on_new_ruler.
 # No trait: the mod has no Ice Witch trait yet, so her magic is told here and paid as legitimacy.
 wh_kislev_north.4 = {
 	type = country_event

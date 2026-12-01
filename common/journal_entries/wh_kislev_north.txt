@@ -73,9 +73,11 @@ je_wh_kislev_reclaim_north = {
 	on_yearly_pulse = {
 		effect = {
 			wh_kis_apply_kurgan_sacred_ground = yes
+			# Only while there is a colony to campaign for: leading in person must buy something.
 			if = {
 				limit = {
 					wh_kis_owns_north_core = no
+					wh_kis_colonizing_north_core = yes
 				}
 				trigger_event = { id = wh_kislev_north.2 }
 			}
@@ -89,7 +91,7 @@ je_wh_kislev_reclaim_north = {
 }
 
 # Opens when "Reclaim the North" completes. No fail: the mound is optional, and losing it later only removes its
-# reward (wh_kislev_north_yearly, common/on_actions/wh_kislev_north_on_actions.txt).
+# reward (wh_kislev_north_on_yearly_pulse_country, common/on_actions/wh_kislev_north_on_actions.txt).
 je_wh_kislev_chamon_dharek = {
 	icon = "gfx/interface/icons/event_icons/event_skull.dds"
 

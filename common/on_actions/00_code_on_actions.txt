@@ -89,7 +89,7 @@ on_yearly_pulse_country = {
 	on_actions = {
 		law_yearly_events
 		slavery_abolition_yearly_events
-		wh_kislev_north_yearly # [#12089] common/on_actions/wh_kislev_north_on_actions.txt
+		wh_kislev_north_on_yearly_pulse_country # [#12089] common/on_actions/wh_kislev_north_on_actions.txt
 	}
 }
 
@@ -555,7 +555,7 @@ on_new_ruler = {
 	}
 	# [#12089] common/on_actions/wh_kislev_north_on_actions.txt
 	on_actions = {
-		wh_kislev_on_new_ruler
+		wh_kislev_north_on_new_ruler
 	}
 }
 

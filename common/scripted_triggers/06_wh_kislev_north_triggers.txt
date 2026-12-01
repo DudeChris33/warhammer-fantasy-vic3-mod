@@ -9,6 +9,19 @@ wh_kis_owns_north_core = {
 	owns_entire_state_region = STATE_THE_GOROMADNY
 }
 
+# Kislev is colonizing at least one of the four core regions.
+wh_kis_colonizing_north_core = {
+	any_scope_state = {
+		is_under_colonization = yes
+		OR = {
+			state_region = s:STATE_TROLL_COUNTRY
+			state_region = s:STATE_STUREN_RIDGE
+			state_region = s:STATE_HIGH_PASS
+			state_region = s:STATE_THE_GOROMADNY
+		}
+	}
+}
+
 # Kislev once held a core region whole (wh_kis_record_taken_north_regions) and no longer does.
 wh_kis_lost_taken_north_region = {
 	OR = {
