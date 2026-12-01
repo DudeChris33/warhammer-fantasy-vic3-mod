@@ -8568,7 +8568,7 @@
    "province_hex": "xEA334C"
   },
   {
-   "state": "Land 346 (near Goromadny Hold)",
+   "state": "The Goromadny",
    "hub": "city",
    "name": "Goromadny Hold",
    "source": "canon: cr_oldworld_campaign/goromadny_hold (TWW3 Old World mod region table)",
@@ -8590,7 +8590,7 @@
    "province_hex": "x096E5B"
   },
   {
-   "state": "Land 346 (near Goromadny Hold)",
+   "state": "The Goromadny",
    "hub": "mine",
    "name": "Dyrberg",
    "source": "invented",
@@ -8612,7 +8612,7 @@
    "province_hex": "xD1296B"
   },
   {
-   "state": "Land 346 (near Goromadny Hold)",
+   "state": "The Goromadny",
    "hub": "farm",
    "name": "Beorgstad",
    "source": "invented",
@@ -8634,7 +8634,7 @@
    "province_hex": "x7DA51C"
   },
   {
-   "state": "Land 346 (near Goromadny Hold)",
+   "state": "The Goromadny",
    "hub": "wood",
    "name": "Holdskog",
    "source": "invented",
@@ -11633,8 +11633,8 @@
   {
    "state": "Southern Oblast",
    "hub": "farm",
-   "name": "Vitevo",
-   "source": "canon: cr_oldworld_campaign/vitevo (TWW3 Old World mod region table)",
+   "name": "Resov",
+   "source": "canon: Resov, Southern Oblast (WFRP2 Realm of the Ice Queen p.55; wiki footnote)",
    "anchor": [
     4446,
     789
@@ -11655,8 +11655,8 @@
   {
    "state": "Southern Oblast",
    "hub": "mine",
-   "name": "Gorelovo",
-   "source": "invented",
+   "name": "Vitevo",
+   "source": "canon: cr_oldworld_campaign/vitevo (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.55, the crown salt mines and penal colony (wiki footnote)",
    "anchor": [
     4431,
     800
@@ -11700,7 +11700,7 @@
    "state": "Western Oblast",
    "hub": "city",
    "name": "Milkavala",
-   "source": "canon: cr_oldworld_campaign/milkavala (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/milkavala (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen pp.57-58 (wiki footnote)",
    "anchor": [
     4300,
     687
@@ -11721,7 +11721,7 @@
   {
    "state": "Western Oblast",
    "hub": "port",
-   "name": "Zapadny Pristan",
+   "name": "Blight Landing",
    "source": "invented",
    "anchor": [
     4338,
@@ -11810,7 +11810,7 @@
    "state": "Erengrad",
    "hub": "city",
    "name": "Erengrad",
-   "source": "canon: cr_oldworld_campaign/erengrad (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/erengrad (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.61 (wiki footnote)",
    "anchor": [
     4298,
     666
@@ -11831,7 +11831,7 @@
   {
    "state": "Erengrad",
    "hub": "port",
-   "name": "Lynskaya Pristan",
+   "name": "Lynsk Landing",
    "source": "invented",
    "anchor": [
     4403,
@@ -11876,7 +11876,7 @@
    "state": "Erengrad",
    "hub": "mine",
    "name": "Zhedevka",
-   "source": "canon: cr_oldworld_campaign/zhedevka (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/zhedevka (TWW3 Old World mod region table); book: Warhammer Armies: Kislev (6th ed.) p.13 (wiki footnote)",
    "anchor": [
     4369,
     650
@@ -11898,7 +11898,7 @@
    "state": "Erengrad",
    "hub": "wood",
    "name": "Zhirovsk",
-   "source": "canon: cr_oldworld_campaign/zhidovsk (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/zhidovsk (TWW3 Old World mod region table); the name respells canon Zhidovsk (WFRP2 The Thousand Thrones p.199), a hamlet in the Crags of Shargun, to drop a root that is a slur in Russian (#12087)",
    "anchor": [
     4307,
     623
@@ -11920,7 +11920,7 @@
    "state": "Troll Country",
    "hub": "city",
    "name": "Todtheim",
-   "source": "canon: cr_oldworld_campaign/todtheim (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/todtheim (TWW3 Old World mod region table); book: Warhammer Armies: Orcs & Goblins (8th ed.) p.24 (wiki footnote)",
    "anchor": [
     4260,
     507
@@ -11941,8 +11941,8 @@
   {
    "state": "Troll Country",
    "hub": "port",
-   "name": "Fort Uilegzny",
-   "source": "canon: cr_oldworld_campaign/fort_uilegzny (TWW3 Old World mod region table)",
+   "name": "Fort Ulfegzny",
+   "source": "canon: cr_oldworld_campaign/fort_uilegzny (TWW3 Old World mod region table); the table's key misreads \"Fort Ulfegzny\" on the official The Old World map, whose spelling the name follows (#12087)",
    "anchor": [
     4270,
     474
@@ -11964,7 +11964,7 @@
    "state": "Troll Country",
    "hub": "farm",
    "name": "Leblya",
-   "source": "canon: cr_oldworld_campaign/leblya (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/leblya (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.60 (wiki footnote)",
    "anchor": [
     4290,
     527
@@ -12030,7 +12030,7 @@
    "state": "Ungol Steppes",
    "hub": "city",
    "name": "Zamak Spayenya",
-   "source": "canon: cr_oldworld_campaign/zamak_spayenya (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/zamak_spayenya (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.60 (wiki footnote)",
    "anchor": [
     4318,
     548
@@ -12074,7 +12074,7 @@
    "state": "Ungol Steppes",
    "hub": "mine",
    "name": "Ungalya",
-   "source": "canon: cr_oldworld_campaign/ungalya (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/ungalya (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.45 map (wiki footnote)",
    "anchor": [
     4294,
     556
@@ -12095,7 +12095,7 @@
   {
    "state": "Ungol Steppes",
    "hub": "wood",
-   "name": "Kovylnoye",
+   "name": "Ungalya Forest",
    "source": "invented",
    "anchor": [
     4324,
@@ -12115,7 +12115,7 @@
    "province_hex": "x92A578"
   },
   {
-   "state": "The Golinyi",
+   "state": "North Lynsk",
    "hub": "city",
    "name": "Kzarla",
    "source": "canon: cr_oldworld_campaign/kzarla (TWW3 Old World mod region table)",
@@ -12137,7 +12137,7 @@
    "province_hex": "x915C67"
   },
   {
-   "state": "The Golinyi",
+   "state": "North Lynsk",
    "hub": "port",
    "name": "Golinsk",
    "source": "invented",
@@ -12159,7 +12159,7 @@
    "province_hex": "x2A0050"
   },
   {
-   "state": "The Golinyi",
+   "state": "North Lynsk",
    "hub": "farm",
    "name": "Kacirk",
    "source": "canon: cr_oldworld_campaign/kacirk (TWW3 Old World mod region table)",
@@ -12181,7 +12181,7 @@
    "province_hex": "x74D3F7"
   },
   {
-   "state": "The Golinyi",
+   "state": "North Lynsk",
    "hub": "mine",
    "name": "Svedora",
    "source": "canon: cr_oldworld_campaign/svedora (TWW3 Old World mod region table)",
@@ -12203,7 +12203,7 @@
    "province_hex": "x46A93D"
   },
   {
-   "state": "The Golinyi",
+   "state": "North Lynsk",
    "hub": "wood",
    "name": "Yetchitch",
    "source": "canon: cr_oldworld_campaign/yetchitch (TWW3 Old World mod region table)",
@@ -12228,7 +12228,7 @@
    "state": "Northern Oblast",
    "hub": "city",
    "name": "Zoishenk",
-   "source": "canon: cr_oldworld_campaign/zoishenk (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/zoishenk (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.59 (wiki footnote)",
    "anchor": [
     4333,
     564
@@ -12337,8 +12337,8 @@
   {
    "state": "Mazhorod",
    "hub": "port",
-   "name": "Mazhorodsk",
-   "source": "invented",
+   "name": "Krakjunov",
+   "source": "canon: Krakjunov, east of Erengrad (Storm of Chaos (6th ed.) p.11 map, location only; wiki footnote)",
    "anchor": [
     4353,
     684
@@ -12360,7 +12360,7 @@
    "state": "Mazhorod",
    "hub": "farm",
    "name": "Choika",
-   "source": "canon: cr_oldworld_campaign/choika (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/choika (TWW3 Old World mod region table); book: Warhammer Armies: Kislev (6th ed.) p.13 (wiki footnote)",
    "anchor": [
     4376,
     693
@@ -12381,7 +12381,7 @@
   {
    "state": "Mazhorod",
    "hub": "mine",
-   "name": "Kamenets",
+   "name": "Zhanyka Pit",
    "source": "invented",
    "anchor": [
     4428,
@@ -12403,7 +12403,7 @@
   {
    "state": "Mazhorod",
    "hub": "wood",
-   "name": "Berezovka",
+   "name": "Lynsk Forest",
    "source": "invented",
    "anchor": [
     4397,
@@ -12426,7 +12426,7 @@
    "state": "The Dobryrion",
    "hub": "city",
    "name": "Kislev",
-   "source": "canon: cr_oldworld_campaign/kislev (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/kislev (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.78 (wiki footnote)",
    "anchor": [
     4423,
     747
@@ -12448,7 +12448,7 @@
    "state": "The Dobryrion",
    "hub": "port",
    "name": "Voltsara",
-   "source": "canon: cr_oldworld_campaign/voltsara (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/voltsara (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen pp.54-55, Southern Oblast settlement list (wiki footnote)",
    "anchor": [
     4480,
     765
@@ -12470,7 +12470,7 @@
    "state": "The Dobryrion",
    "hub": "farm",
    "name": "Gerslev",
-   "source": "canon: cr_oldworld_campaign/gerslev (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/gerslev (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.55 (wiki footnote)",
    "anchor": [
     4456,
     739
@@ -12579,8 +12579,8 @@
   {
    "state": "The Taiga",
    "hub": "mine",
-   "name": "Gornovka",
-   "source": "invented",
+   "name": "Urszebya",
+   "source": "canon: Urszebya, \"Ursun's Teeth\", the valley of standing stones of the Eastern Oblast (WFRP2 Realm of the Ice Queen p.57; wiki footnote)",
    "anchor": [
     4460,
     699
@@ -12601,7 +12601,7 @@
   {
    "state": "The Taiga",
    "hub": "wood",
-   "name": "Sosnovka",
+   "name": "Bolgas Forest",
    "source": "invented",
    "anchor": [
     4520,
@@ -12667,8 +12667,8 @@
   {
    "state": "Kislev Foothills",
    "hub": "farm",
-   "name": "Polyanka",
-   "source": "invented",
+   "name": "Enisov",
+   "source": "canon: Enisov, a valley village under its boyar's fortress (WFRP2 Realm of the Ice Queen p.53; wiki footnote)",
    "anchor": [
     4504,
     755
@@ -12689,7 +12689,7 @@
   {
    "state": "Kislev Foothills",
    "hub": "wood",
-   "name": "Yelovka",
+   "name": "Deghov Forest",
    "source": "invented",
    "anchor": [
     4569,
@@ -12777,8 +12777,8 @@
   {
    "state": "The Ropsals",
    "hub": "wood",
-   "name": "Ropsalsky Bor",
-   "source": "invented",
+   "name": "Strusiv",
+   "source": "canon: Strusiv, a stanitsa in the wooded Ropsals (Things in the Wood pp.5, 11)",
    "anchor": [
     4533,
     669
@@ -12800,7 +12800,7 @@
    "state": "Land 345 (near Sepukzy)",
    "hub": "city",
    "name": "Sepukzy",
-   "source": "canon: cr_oldworld_campaign/sepukzy (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/sepukzy (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.56 (wiki footnote)",
    "anchor": [
     4536,
     562
@@ -12822,7 +12822,7 @@
    "state": "Land 345 (near Sepukzy)",
    "hub": "farm",
    "name": "Sanyza",
-   "source": "canon: cr_oldworld_campaign/sanyza (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/sanyza (TWW3 Old World mod region table); book: Ursun's Teeth (WFRP adventure), a boyar's seat, location unstated (wiki footnote)",
    "anchor": [
     4516,
     632
@@ -12865,8 +12865,8 @@
   {
    "state": "Land 345 (near Sepukzy)",
    "hub": "wood",
-   "name": "Dubrovka",
-   "source": "invented",
+   "name": "Dukhly's Forest",
+   "source": "canon: Dukhly's Forest (official The Old World map)",
    "anchor": [
     4574,
     564
@@ -12932,7 +12932,7 @@
    "state": "Sturen Ridge",
    "hub": "farm",
    "name": "Dhazhyn",
-   "source": "canon: cr_oldworld_campaign/dhazhyn (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/dhazhyn (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.45 map (wiki footnote)",
    "anchor": [
     4341,
     520
@@ -13064,7 +13064,7 @@
    "state": "Land 380 (near Fort Straghov)",
    "hub": "mine",
    "name": "Zvenilev",
-   "source": "canon: cr_oldworld_campaign/zvenilev (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/zvenilev (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.59 (wiki footnote)",
    "anchor": [
     4405,
     523
@@ -13085,8 +13085,8 @@
   {
    "state": "Land 380 (near Fort Straghov)",
    "hub": "wood",
-   "name": "Lesnoy Ostrog",
-   "source": "invented",
+   "name": "Fort Kaminski",
+   "source": "canon: Fort Kaminski (official The Old World map)",
    "anchor": [
     4366,
     519
@@ -13108,7 +13108,7 @@
    "state": "Land 536 (near Irinasgrad)",
    "hub": "city",
    "name": "Zavastra",
-   "source": "canon: cr_oldworld_campaign/zavastra (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/zavastra (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.58, spelt Zavstra (wiki footnote)",
    "anchor": [
     4346,
     780
@@ -13151,8 +13151,8 @@
   {
    "state": "Land 536 (near Irinasgrad)",
    "hub": "farm",
-   "name": "Pshenichnoye",
-   "source": "invented",
+   "name": "Slavyanaska",
+   "source": "canon: Slavyanaska, at the Urskoy-Talabec confluence (official The Old World map)",
    "anchor": [
     4358,
     764
@@ -13173,8 +13173,8 @@
   {
    "state": "Land 536 (near Irinasgrad)",
    "hub": "mine",
-   "name": "Rudnya",
-   "source": "invented",
+   "name": "Igerov",
+   "source": "canon: Igerov, Southern Oblast (WFRP2 Realm of the Ice Queen pp.54-55 settlement list, no text; wiki footnote); also a Total War: Warhammer III name",
    "anchor": [
     4374,
     786
@@ -13218,7 +13218,7 @@
    "state": "Land 545 (near Chamon Dharek)",
    "hub": "city",
    "name": "Chamon Dharek",
-   "source": "canon: cr_oldworld_campaign/chamon_dharek (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/chamon_dharek (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.60; WFRP4 Sea of Claws p.36 (wiki footnote)",
    "anchor": [
     4260,
     536
@@ -13261,7 +13261,7 @@
   {
    "state": "Land 545 (near Chamon Dharek)",
    "hub": "farm",
-   "name": "Poludnitsa",
+   "name": "Dharek Winter Camp",
    "source": "invented",
    "anchor": [
     4233,
@@ -13328,7 +13328,7 @@
    "state": "Land 546 (near Castle Alexandronov)",
    "hub": "city",
    "name": "Castle Alexandronov",
-   "source": "canon: cr_oldworld_campaign/castle_alexandronov (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/castle_alexandronov (TWW3 Old World mod region table); book: Citadel Journal 14 p.10 (wiki footnote)",
    "anchor": [
     4253,
     573
@@ -13371,7 +13371,7 @@
   {
    "state": "Land 546 (near Castle Alexandronov)",
    "hub": "farm",
-   "name": "Aleksandrovka",
+   "name": "Alexandronov Stanitsa",
    "source": "invented",
    "anchor": [
     4264,
@@ -13415,8 +13415,8 @@
   {
    "state": "Land 546 (near Castle Alexandronov)",
    "hub": "wood",
-   "name": "Chernolesye",
-   "source": "invented",
+   "name": "Grovod Wood",
+   "source": "canon: Grovod Wood, the coast north of Erengrad, final battle of the Great War (official The Old World map; Citadel Journal 14 pp.8-9)",
    "anchor": [
     4278,
     578
@@ -13435,7 +13435,7 @@
    "province_hex": "x563686"
   },
   {
-   "state": "Land 547 (near Dushyka)",
+   "state": "The Golinyi",
    "hub": "city",
    "name": "Dushyka",
    "source": "canon: cr_oldworld_campaign/dushyka (TWW3 Old World mod region table)",
@@ -13457,10 +13457,10 @@
    "province_hex": "xA8CE68"
   },
   {
-   "state": "Land 547 (near Dushyka)",
+   "state": "The Golinyi",
    "hub": "port",
    "name": "Krasicyno",
-   "source": "canon: cr_oldworld_campaign/krasicyno (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/krasicyno (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.59 (wiki footnote)",
    "anchor": [
     4412,
     628
@@ -13479,9 +13479,9 @@
    "province_hex": "xD2727C"
   },
   {
-   "state": "Land 547 (near Dushyka)",
+   "state": "The Golinyi",
    "hub": "farm",
-   "name": "Zhitnitsa",
+   "name": "Golinyi Fields",
    "source": "invented",
    "anchor": [
     4429,
@@ -13501,10 +13501,10 @@
    "province_hex": "x96038A"
   },
   {
-   "state": "Land 547 (near Dushyka)",
+   "state": "The Golinyi",
    "hub": "mine",
-   "name": "Solovets",
-   "source": "invented",
+   "name": "Murmagrad",
+   "source": "canon: Murmagrad, a town north of Praag, battlefield of 2301 (WFRP2 Realm of the Ice Queen pp.16-21; wiki footnote)",
    "anchor": [
     4399,
     559
@@ -13523,10 +13523,10 @@
    "province_hex": "x39AE16"
   },
   {
-   "state": "Land 547 (near Dushyka)",
+   "state": "The Golinyi",
    "hub": "wood",
-   "name": "Osinovka",
-   "source": "invented",
+   "name": "Chazask",
+   "source": "canon: Chazask, a town north of Praag, battlefield of 2301 (WFRP2 Realm of the Ice Queen pp.16-21; wiki footnote)",
    "anchor": [
     4428,
     557
@@ -13548,7 +13548,7 @@
    "state": "Eastern Oblast",
    "hub": "city",
    "name": "Praag",
-   "source": "canon: cr_oldworld_campaign/praag (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/praag (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.69 (wiki footnote)",
    "anchor": [
     4459,
     603
@@ -13570,7 +13570,7 @@
    "state": "Eastern Oblast",
    "hub": "port",
    "name": "Bolgasgrad",
-   "source": "canon: cr_oldworld_campaign/bolgasgrad (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/bolgasgrad (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.56 (wiki footnote)",
    "anchor": [
     4417,
     653
@@ -13592,7 +13592,7 @@
    "state": "Eastern Oblast",
    "hub": "farm",
    "name": "Volksgrad",
-   "source": "canon: cr_oldworld_campaign/volksgrad (TWW3 Old World mod region table)",
+   "source": "canon: cr_oldworld_campaign/volksgrad (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen pp.56-57 (wiki footnote)",
    "anchor": [
     4493,
     599
@@ -13635,7 +13635,7 @@
   {
    "state": "Eastern Oblast",
    "hub": "wood",
-   "name": "Vostochny Bor",
+   "name": "Volksgrad Forest",
    "source": "invented",
    "anchor": [
     4445,
@@ -37342,7 +37342,7 @@
    "held_by": {
     "state": "The Taiga",
     "hub": "mine",
-    "name": "Gornovka",
+    "name": "Urszebya",
     "anchor": [
      4460,
      699
@@ -37365,7 +37365,7 @@
    "held_by": {
     "state": "The Taiga",
     "hub": "wood",
-    "name": "Sosnovka",
+    "name": "Bolgas Forest",
     "anchor": [
      4520,
      666
