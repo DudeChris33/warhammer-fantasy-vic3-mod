@@ -638,14 +638,21 @@ def _plan_fleets(tag: str, n: int, cfg: Config, world: World) -> list[Fleet]:
 
 def _name_armies(tp: TagPlan, names: dict[str, str]) -> None:
     """Name each army whose home state (``Army.home``) is a key of the tag's ``army_names`` (#12092). A key that is
-    no army's home is a hard error: the layout moved under the names, and the names must be re-keyed by hand."""
-    homes = {a.home(): a for a in tp.armies}
+    no army's home, or the home of more than one, is a hard error: the layout moved under the names, and the names must
+    be re-keyed by hand."""
+    homes: dict[str, list[Army]] = {}
+    for a in tp.armies:
+        homes.setdefault(a.home(), []).append(a)
     stale = sorted(s for s in names if s not in homes)
     if stale:
         raise MilitaryHistoryError(f"c:{tp.tag}: army_names {stale} name no army's home state; its armies' home states "
                                    f"are now {sorted(homes)} -- re-key formations.json")
+    shared = sorted(s for s in names if len(homes[s]) > 1)
+    if shared:
+        raise MilitaryHistoryError(f"c:{tp.tag}: army_names {shared} each name the home state of more than one army; "
+                                   f"a key names one army -- re-key formations.json")
     for s, key in names.items():
-        homes[s].name = key
+        homes[s][0].name = key
 
 
 def plan(cfg: Config, world: World) -> Plan:
@@ -944,7 +951,10 @@ def markdown_report(cfg: Config, world: World, p: Plan) -> str:
     for t, row in sorted(cfg.tags.items()):
         ov = ", ".join(f"{k} {row[k]}" for k in ("faction", "weight", "mix", "none") if k in row)
         L.append(f"| {t} | {ov} | {row['source']} | {row['why']} |")
-    L += ["", "## Navies\n", "| Tag | Name | Weight | Ships | Fleets | HQ | Source | Why |", "|---|---|---|---|---|---|---|---|"]
+    L += ["", "## Army names (#12092)\n", "| Tag | Home state | Region | Battalions | Loc key |", "|---|---|---|---|---|"]
+    L += [f"| {tp.tag} | {a.home()} | {a.region.removeprefix('region_')} | {sum(k for _, _, k in a.units)} | {a.name} |"
+          for tp in sorted(p.tags.values(), key=lambda tp: tp.tag) for a in tp.armies if a.name] or ["| - | none | - | - | - |"]
+    L += ["", "## Navies\n","| Tag | Name | Weight | Ships | Fleets | HQ | Source | Why |", "|---|---|---|---|---|---|---|---|"]
     for t, row in sorted(cfg.navies.items(), key=lambda kv: (-(p.tags[kv[0]].ships if kv[0] in p.tags else 0), kv[0])):
         tp = p.tags.get(t)
         L.append(f"| {t} | {world.names.get(t, '')} | {row['weight']} | {tp.ships if tp else 0} | {len(tp.fleets) if tp else 0} | "

@@ -22,6 +22,7 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import shutil
 import sys
@@ -149,6 +150,7 @@ def run_fixture_check(fixture: Path) -> None:
     # second stays unnamed and the engine names it
     assert [(a.home(), a.name) for a in t["AAA"].armies] == [("STATE_DELTA", "wh_army_aaa_delta"), ("STATE_BETA", None)]
     assert texts["01_west.txt"].count("name = wh_army_aaa_delta") == 1 and texts["01_west.txt"].count("\t\t\tname = ") == 1
+    assert "| AAA | STATE_DELTA | west | 7 | wh_army_aaa_delta |" in mh.markdown_report(cfg, world, p)
     # split state GAMMA: units only for the owner that holds the slice, and pops keyed by (state, tag)
     for tp in t.values():
         for a in tp.armies:
@@ -199,6 +201,14 @@ def run_fixture_check(fixture: Path) -> None:
     refuses(edit(lambda d: d["tags"]["AAA"]["army_names"].__setitem__("STATE_GAMMA", "wh_army_aaa_gamma")),
             "name no army's home state")
     refuses(edit(lambda d: d["tags"]["AAA"]["army_names"].__setitem__("STATE_DELTA", "Bad Key")), "army_names must map")
+    # a key whose state is the home of two armies names neither silently: it stops the run
+    twin = [mh.Army("region_west", [("STATE_DELTA", "x", 4)]), mh.Army("region_west", [("STATE_DELTA", "x", 3)])]
+    try:
+        mh._name_armies(dataclasses.replace(t["AAA"], armies=twin), {"STATE_DELTA": "wh_army_aaa_delta"})
+    except mh.MilitaryHistoryError as exc:
+        assert "home state of more than one army" in str(exc), exc
+    else:
+        raise AssertionError("expected a MilitaryHistoryError for a shared home state")
     # a listed navy whose owner holds no port hub province (GAMMA's hub moves to BBB's slice: CCC is left portless)
     refuses(None, "owns no port hub province",
             game_mutate=lambda g: _replace(g / "map_data" / "state_regions" / "02_east.txt", "port = x000004", "port = x000005"))
