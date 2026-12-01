@@ -10686,9 +10686,9 @@
   },
   {
    "state": "High Pass",
-   "hub": "city",
-   "name": "Karak Vlag",
-   "source": "canon: cr_oldworld_campaign/karak_vlag (TWW3 Old World mod region table)",
+   "hub": "mine",
+   "name": "Vlag Pit",
+   "source": "invented",
    "anchor": [
     4654,
     589
@@ -10708,7 +10708,7 @@
   },
   {
    "state": "High Pass",
-   "hub": "mine",
+   "hub": "city",
    "name": "Kraz Und",
    "source": "canon: cr_oldworld_campaign/kraz_und (TWW3 Old World mod region table)",
    "anchor": [
@@ -11918,7 +11918,7 @@
   },
   {
    "state": "Troll Country",
-   "hub": "city",
+   "hub": "mine",
    "name": "Todtheim",
    "source": "canon: cr_oldworld_campaign/todtheim (TWW3 Old World mod region table); book: Warhammer Armies: Orcs & Goblins (8th ed.) p.24 (wiki footnote)",
    "anchor": [
@@ -11962,7 +11962,7 @@
   },
   {
    "state": "Troll Country",
-   "hub": "farm",
+   "hub": "city",
    "name": "Leblya",
    "source": "canon: cr_oldworld_campaign/leblya (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.60 (wiki footnote)",
    "anchor": [
@@ -11984,7 +11984,7 @@
   },
   {
    "state": "Troll Country",
-   "hub": "mine",
+   "hub": "farm",
    "name": "Trollgorsk",
    "source": "invented",
    "anchor": [
@@ -12028,7 +12028,7 @@
   },
   {
    "state": "Ungol Steppes",
-   "hub": "city",
+   "hub": "mine",
    "name": "Zamak Spayenya",
    "source": "canon: cr_oldworld_campaign/zamak_spayenya (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.60 (wiki footnote)",
    "anchor": [
@@ -12072,7 +12072,7 @@
   },
   {
    "state": "Ungol Steppes",
-   "hub": "mine",
+   "hub": "city",
    "name": "Ungalya",
    "source": "canon: cr_oldworld_campaign/ungalya (TWW3 Old World mod region table); book: WFRP2 Realm of the Ice Queen p.45 map (wiki footnote)",
    "anchor": [
