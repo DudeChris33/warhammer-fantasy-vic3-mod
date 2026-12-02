@@ -6,9 +6,8 @@
 
  # Source: RotIQ pp.20, 22-24 (the Tzar "supreme lawmaker, commander-in-chief" in theory; boyars who "see little need for a central government")
  je_wh_kislev_autocracy:0 "The Tzar and the Boyars"
- je_wh_kislev_autocracy_reason:0 "In law the Tzar is supreme lawmaker and commander-in-chief, and every boyar holds his land by the Tzar's word. In truth the boyars rule their own oblasts, see little need for a central government, and leave the atamans alone so long as the taxes come in. If the throne is to be more than a title, the Tzar must make his rule absolute and keep it so."
+ je_wh_kislev_autocracy_reason:0 "In law the Tzar is supreme lawmaker and commander-in-chief, and every boyar holds his land by the Tzar's word. In truth the boyars rule their own oblasts, see little need for a central government, and leave the atamans alone so long as the taxes come in. The law already makes the Tzar absolute. If the throne is to be more than a title, he must rule without the boyars, keep them out of his council and his law above theirs, and hold it so for a generation."
  je_wh_kislev_autocracy_goal:0 "The following must be true for 30 total years:"
- wh_kis_autocracy_lost_tt:0 "Kislev has lost absolute rule after once enacting it"
 
  # Source: RotIQ pp.20, 22-24; invented wording
  wh_kislev_autocracy.1.t:0 "The Tzar's Word Is Law"

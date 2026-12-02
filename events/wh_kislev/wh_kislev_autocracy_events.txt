@@ -111,7 +111,6 @@ wh_kislev_autocracy.1 = {
 	after = {
 		revoke_temporary_event_immortality = { CHARACTER = scope:monarch_scope }
 		je_autocracy_cleanup = yes
-		remove_variable = wh_kis_autocracy_enacted
 	}
 }
 

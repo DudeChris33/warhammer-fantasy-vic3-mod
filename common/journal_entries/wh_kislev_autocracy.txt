@@ -1,7 +1,8 @@
 ﻿# Kislev: "The Tzar and the Boyars" (#12090). Partial port of vanilla 1.15 common/journal_entries/00_autocracy.txt:1-135
 # (je_autocracy), retold for Kislev; Kislev only (Chris, 2026-12-01: "Approve all six", question 1728). No DLC gate in vanilla.
 # Canon frame: the Tzar is "supreme lawmaker, commander-in-chief" in theory, but the boyars "see little need for a central
-# government" (RotIQ pp.20, 22-24). Kislev starts under law_oligarchy, so the story opens with the Tzar against his own Boyars.
+# government" (RotIQ pp.20, 22-24). Kislev starts under law_autocracy (mapgen/config/country_history/01_kislev.json), so
+# the entry is vanilla's hold journal: the Tzar must keep absolute rule, and keep it without his own Boyars (#12456).
 # Dropped from vanilla, and what it prunes:
 # - possible: has_technology_researched = nationalism. No country starts with it; kept, the entry could not open before era 2.
 # - group je_group_internal_affairs: the mod's common/journal_entry_groups/00_journal_entries.txt shadows vanilla's groups,
@@ -9,7 +10,9 @@
 # - is_shown_when_inactive: the law conditions. The entry shows to Kislev from 2502; progress still counts only under
 #   autocracy, the monarchy and the state religion (on_monthly_pulse, as vanilla).
 # - The outcome text event_effects_autocracy.1_tt is vanilla's own loc and is reused as is.
-# Re-keyed: the failure (below). je_king_in_parliament (00_autocracy.txt:137-246) is not ported (Q5).
+# Added (#12456, INVENTED, Kislev only): progress and completion also need the Boyars out of government. All three laws
+# hold at start and the Boyars rule beside the cults, so the bar stays at 0 until the Tzar dismisses them.
+# je_king_in_parliament (00_autocracy.txt:137-246) is not ported (Q5).
 
 je_wh_kislev_autocracy = {
 	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
@@ -51,14 +54,6 @@ je_wh_kislev_autocracy = {
 
 	on_monthly_pulse = {
 		effect = {
-			# Remembers that the Tzar once won absolute rule, so losing it later fails the entry.
-			if = {
-				limit = {
-					has_law_or_variant = law_type:law_autocracy
-					NOT = { has_variable = wh_kis_autocracy_enacted }
-				}
-				set_variable = wh_kis_autocracy_enacted
-			}
 			if = {
 				limit = {
 					OR = {
@@ -67,6 +62,10 @@ je_wh_kislev_autocracy = {
 					}
 					has_law_or_variant = law_type:law_state_religion
 					has_law_or_variant = law_type:law_autocracy
+					# [#12456] INVENTED: the Tzar rules without the Boyars.
+					ig:ig_landowners ?= {
+						is_in_government = no
+					}
 					NOT = {
 						any_civil_war = {
 							civil_war_progress >= 0.75
@@ -107,6 +106,10 @@ je_wh_kislev_autocracy = {
 			}
 			has_law_or_variant = law_type:law_state_religion
 			has_law_or_variant = law_type:law_autocracy
+			# [#12456] INVENTED: as in the pulse; here so the goal list shows it.
+			ig:ig_landowners ?= {
+				is_in_government = no
+			}
 			NOT = {
 				any_civil_war = {
 					civil_war_progress >= 0.75
@@ -127,8 +130,8 @@ je_wh_kislev_autocracy = {
 		}
 	}
 
-	# Re-keyed (Q2): vanilla fails on losing the state religion or autocracy. Kislev starts without autocracy, so it fails
-	# on leaving the monarchy or the state religion, or on losing autocracy once enacted.
+	# As vanilla: fails on losing the state religion or autocracy. Replaces #12090's Q2 re-key, which assumed Kislev
+	# starts under oligarchy (#12456).
 	outcome = {
 		header = je_standard_failure_header
 		effect_header = je_standard_on_failure_header
@@ -136,23 +139,12 @@ je_wh_kislev_autocracy = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		trigger = {
 			OR = {
-				NOR = {
-					country_has_monarchy_law = yes
-					has_law_or_variant = law_type:law_theocracy
-				}
 				NOT = { has_law_or_variant = law_type:law_state_religion }
-				custom_tooltip = {
-					text = wh_kis_autocracy_lost_tt
-					AND = {
-						has_variable = wh_kis_autocracy_enacted
-						NOT = { has_law_or_variant = law_type:law_autocracy }
-					}
-				}
+				NOT = { has_law_or_variant = law_type:law_autocracy }
 			}
 		}
 		effect = {
 			je_autocracy_cleanup = yes
-			remove_variable = wh_kis_autocracy_enacted
 		}
 	}
 
