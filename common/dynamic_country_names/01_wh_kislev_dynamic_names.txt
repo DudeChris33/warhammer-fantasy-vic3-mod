@@ -1,0 +1,21 @@
+﻿# Kislev's dynamic country names (#12091), the mod's first file here. common/dynamic_country_names is in replace_paths
+# (.metadata/metadata.json), so vanilla's 00_dynamic_country_names.txt never loads. Format: vanilla's dynamic_country_names.md.
+
+ERE = { # Erengrad
+	# Source: RotIQ p.61 (Erengrad was Norvard until 1527). An Ungol-ruled Erengrad takes the old name back
+	# (Chris, 2026-12-01: "Approve all seven", question 1729).
+	dynamic_country_name = {
+		name = dyn_c_norvard
+		adjective = dyn_c_norvard_adj
+
+		is_main_tag_only = yes
+		priority = 0
+
+		trigger = {
+			exists = ruler
+			ruler = {
+				has_culture = cu:ungol
+			}
+		}
+	}
+}
