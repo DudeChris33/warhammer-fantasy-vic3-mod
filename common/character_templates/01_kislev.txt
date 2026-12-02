@@ -74,7 +74,7 @@ KIS_ivan_straghov_template = {
 # Source: Warhammer Fantasy Wiki "Ulrika Magdova Straghov", "Gotrek and Felix", "Vampire Timeline", "Adolphus Krieger" (Daemonslayer ch.9-10: daughter of a march boyar, in her twentieth year when she meets Felix, a horsewoman who shoots from the saddle and beat her father's guards at sabre; Dragonslayer ch.1-2; Vampireslayer ch.3, 7: taken and turned by Adolphus Krieger; Warhammer Armies: Vampire Counts 8th ed. p.23: the Vampireslayer ending dated 2505 IC), cited via the wiki, not read first-hand.
 # Confidence: medium that she is mortal and alive in 2502 (turned c.2505, inferred from the Vampire Counts timeline); low for the birth year.
 # INVENTED: birth_date (2484, so she is 18 and has an adult portrait at the start date; canon gives only "her twentieth year" c.2504), home_region (her father's Fort Straghov, itself invented), culture (inferred gospodar), interest group, ideology and the trait picks (brave from Dragonslayer, plains_commander from the horsewoman of Daemonslayer).
-# Note: general, not agitator: she has no political cause for a law movement to carry (#12455). Her vampire life is out of scope and never scripted.
+# Note: general, not agitator: she has no political cause for a law movement to carry (#12455). Her abduction by Adolphus Krieger (about 2505, inferred) is events/wh_kislev/wh_kislev_straghov_events.txt (#12521): she is lost to Kislev unless the player pays to bring her home; her vampire life is never scripted.
 KIS_ulrika_straghov_template = {
 	first_name = WHCHAR_KIS_ulrika_straghov_first
 	last_name = WHCHAR_KIS_ulrika_straghov_last

@@ -90,6 +90,7 @@ on_yearly_pulse_country = {
 		law_yearly_events
 		slavery_abolition_yearly_events
 		wh_kislev_north_on_yearly_pulse_country # [#12089] common/on_actions/wh_kislev_north_on_actions.txt
+		wh_kislev_straghov_on_yearly_pulse_country # [#12521] common/on_actions/wh_kislev_straghov_on_actions.txt
 	}
 }
 

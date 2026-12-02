@@ -1,0 +1,37 @@
+﻿l_english:
+ # Ulrika Magdova Straghov (#12521): events/wh_kislev/wh_kislev_straghov_events.txt, common/static_modifiers/wh_kislev_straghov_modifiers.txt.
+ # Citations are wiki footnotes from the local scrape ("Ulrika Magdova Straghov", "Adolphus Krieger"), not first-hand reads of the novels.
+ # Characters are named through scopes. No "Ice Queen", "Tzarina" or Duke of Praag: the novels' court clashes with Tzar Boris's reign (#12521).
+
+ # Source: Dragonslayer prologue to ch.3 (Grey Seer Thanquol's raid on the Straghov mansion), about 2503 (inferred); invented wording
+ wh_kislev_straghov.1.t:0 "Ratmen at the Straghov Mansion"
+ wh_kislev_straghov.1.d:0 "Word comes from the northern march. Ratmen boiled up out of the earth beneath the house of [SCOPE.sCharacter('wh_kis_ivan').GetFullName] by night, led by a horned grey sorcerer, and carried off the household in chains. His daughter [SCOPE.sCharacter('wh_kis_ulrika').GetFullName] killed half a dozen of them before they clubbed her down. When the Dwarf airship came back from the north with a Slayer named Gotrek and a poet named Felix aboard, she broke free, kicked the sorcerer where it hurt him most, and freed her father and the prisoners from the cellar in time to fight beside them."
+ wh_kislev_straghov.1.d_no_ivan:0 "Word comes from the northern march. Ratmen boiled up out of the earth beneath the old Straghov house by night, led by a horned grey sorcerer, and carried off the household in chains. [SCOPE.sCharacter('wh_kis_ulrika').GetFullName] killed half a dozen of them before they clubbed her down. When the Dwarf airship came back from the north with a Slayer named Gotrek and a poet named Felix aboard, she broke free, kicked the sorcerer where it hurt him most, and freed the prisoners from the cellar in time to fight beside them."
+ # invented
+ wh_kislev_straghov.1.f:0 "\"No man has bested me with a sabre since I was fifteen. No rat will.\""
+ wh_kislev_straghov.1.a:0 "Honour her before the court."
+ wh_kislev_straghov.1.b:0 "Ratmen are a peasant's tale. Keep the boyar's shame quiet."
+
+ # Source: Vampireslayer ch.2-11 (Count Andriev's vault, Adolphus Krieger, the Eye of Khemri, the road to Sylvania; her father killed there), about 2505 (inferred from Vampire Counts 8th ed. p.23); invented wording
+ wh_kislev_straghov.2.t:0 "The Count's Guest"
+ wh_kislev_straghov.2.d:0 "After the horde was broken at Praag, Count Andriev hired [SCOPE.sCharacter('wh_kis_ulrika').GetFullName], the Slayers and their friends to guard an old jewel in his vault. A pale nobleman of the Empire who called himself Adolphus Krieger came for it by night. He tore out the Count's throat, took the jewel, and rode south with the girl across his saddle as a shield. [SCOPE.sCharacter('wh_kis_ivan').GetFullName] is calling up his riders to go after his daughter, into Sylvania if he must."
+ wh_kislev_straghov.2.d_no_ivan:0 "After the horde was broken at Praag, Count Andriev hired [SCOPE.sCharacter('wh_kis_ulrika').GetFullName], the Slayers and their friends to guard an old jewel in his vault. A pale nobleman of the Empire who called himself Adolphus Krieger came for it by night. He tore out the Count's throat, took the jewel, and rode south with the girl across his saddle as a shield. Her kin are calling up riders to go after her, into Sylvania if they must."
+ # invented
+ wh_kislev_straghov.2.f:0 "\"Some things that ride out of Sylvania do not come home as they went.\""
+ wh_kislev_straghov.2.a:0 "Let her kin ride after her. Pray they find her living."
+ wh_kislev_straghov.2.a.tt:0 "[SCOPE.sCharacter('wh_kis_ulrika').GetFullName] is carried off into Sylvania and is lost to Kislev. Her father, if he lives, dies there hunting her captor."
+ # INVENTED branch: canon has no rescue; she is turned
+ wh_kislev_straghov.2.b:0 "Send the crown's druzhina. Bring her home before the dark kiss takes her."
+ wh_kislev_straghov.2.b.tt:0 "[SCOPE.sCharacter('wh_kis_ulrika').GetFullName] is brought home, still mortal, and stays in Kislev's service. Her father, if he lives, dies on the road south."
+
+ # invented
+ wh_kis_straghov_raid_honoured:0 "The Straghov Heroine"
+ wh_kis_straghov_raid_honoured_desc:0 "The court sings of the boyar's daughter who fought her way out of the ratmen's chains."
+ wh_kis_straghov_march_uneasy:0 "Ratmen Under the Fields"
+ wh_kis_straghov_march_uneasy_desc:0 "The crown says the raid on the Straghov mansion never happened. The peasants of the march know better, and sleep badly."
+ wh_kis_straghov_boyars_keep_face:0 "A Boyar's Honour Kept"
+ wh_kis_straghov_boyars_keep_face_desc:0 "No march boyar was ever chained in his own cellar by vermin. The boyars are grateful for the silence."
+ wh_kis_straghov_vengeance:0 "Vengeance for the Straghovs"
+ wh_kis_straghov_vengeance_desc:0 "The march boyars have sworn on their sabres to repay what was done to one of their own."
+ wh_kis_straghov_pursuit:0 "The Crown's Riders in Sylvania"
+ wh_kis_straghov_pursuit_desc:0 "The crown sent its own druzhina into a foreign land after one boyar's daughter. The court thinks the price too high."
