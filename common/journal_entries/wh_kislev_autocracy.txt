@@ -8,7 +8,6 @@
 #   so the region-story group je_group_wh_regions is used.
 # - is_shown_when_inactive: the law conditions. The entry shows to Kislev from 2502; progress still counts only under
 #   autocracy, the monarchy and the state religion (on_monthly_pulse, as vanilla).
-# - immediate: random_primary_culture save. Vanilla's entry never reads it; autocracy.1 saves its own.
 # - The outcome text event_effects_autocracy.1_tt is vanilla's own loc and is reused as is.
 # Re-keyed: the failure (below). je_king_in_parliament (00_autocracy.txt:137-246) is not ported (Q5).
 
@@ -43,6 +42,10 @@ je_wh_kislev_autocracy = {
 		set_variable = {
 			name = autocracy_var
 			value = 1
+		}
+		# Read by vanilla's outcome text event_effects_autocracy.1_tt.
+		random_primary_culture = {
+			save_scope_as = primary_culture_scope
 		}
 	}
 

@@ -380,6 +380,8 @@ wh_kislev_autocracy.4 = {
 		exists = c:KIS
 		this = c:KIS
 		exists = ruler
+		# Only under absolute rule, so letting the taxes lie always costs progress.
+		has_law_or_variant = law_type:law_autocracy
 		ig:ig_landowners ?= {
 			is_powerful = yes
 		}
