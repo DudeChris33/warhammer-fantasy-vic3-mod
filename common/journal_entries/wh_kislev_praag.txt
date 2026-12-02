@@ -88,9 +88,12 @@ je_wh_kislev_praag = {
 				limit = { government_legitimacy < 50 }
 				change_variable = { name = wh_kis_praag_defiance add = 3 }
 			}
-			# The Tzar rides north at risk of his life (wh_kislev_north.2, #12089); read only.
+			# The Tzar is away leading the summer campaign in the north (wh_kislev_north.2, #12089): his one-year state
+			# modifier on a northern colony; read only.
 			if = {
-				limit = { has_variable = wh_kis_campaign_tzar }
+				limit = {
+					any_scope_state = { has_modifier = wh_kis_tzar_leads_campaign }
+				}
 				change_variable = { name = wh_kis_praag_defiance add = 3 }
 			}
 			if = {

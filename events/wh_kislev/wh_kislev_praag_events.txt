@@ -200,10 +200,13 @@ wh_kislev_praag.3 = {
 		name = wh_kislev_praag.3.b
 		if = {
 			limit = { exists = scope:praag_scope }
+			# The return_state war goal is valid only on a state Kislev claims (common/war_goal_types/21_return_state.txt).
+			s:STATE_EASTERN_OBLAST = { add_claim = root }
 			create_diplomatic_play = {
 				name = wh_kislev_praag_war
 				target_country = scope:praag_scope
 				type = dp_return_state
+				target_state = s:STATE_EASTERN_OBLAST.region_state:PRA
 				add_war_goal = {
 					holder = root
 					type = return_state
