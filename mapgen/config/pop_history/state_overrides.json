@@ -1569,6 +1569,22 @@
      "why": "Estalian settlers on the Asur side of the island chain."
     }
    ]
+  },
+  {
+   "key": "STATE_LOST_KHYPNIA",
+   "anchor": [
+    4231,
+    1136
+   ],
+   "mode": "add",
+   "mix": [
+    {
+     "culture": "gospodar",
+     "share": 5,
+     "source": "INVENTED: canon names Uvetovsk only as a person, Boyar Valdos Uvetovsk, an exile ruling in the Border Princes c. 2276; it gives no population for his realm (Chris approved, #12093, 2026-12-01)",
+     "why": "The exiled boyar's retinue and their descendants: UVE's ruling people, a small Gospodar minority among the Border Princers."
+    }
+   ]
   }
  ],
  "religion_splits": [

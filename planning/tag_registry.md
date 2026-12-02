@@ -741,7 +741,7 @@ convention.
 | DUN | `05_southern_realms` | Dunkelmund | start | `border_princer` | Dunkelmund (Varenka Hills, BVR-held) | double-eagle realm near High Spear |
 | ESS | `05_southern_realms` | Esselhafen | start | `border_princer` | Esselhafen | chevron-banner realm on the River Stecnek |
 | RAA | `05_southern_realms` | Raachwald | start | `border_princer` | Raachwald | serpent-and-diamond realm by Reavers Keep |
-| UVE | `05_southern_realms` | Uvetovsk | start | `gospodar`, `ungol` | Uvetovsk | Kislevite-founded bear realm, Old Silk Road; cross-file culture ref |
+| UVE | `05_southern_realms` | Uvetovsk | start | `gospodar` | Uvetovsk | Kislevite-founded bear realm, Old Silk Road; cross-file culture ref; `ungol` dropped and a 5% Gospodar minority added (#12093, Chris 2026-12-01) |
 | HKN | `05_southern_realms` | Harkon | start | `sylvanian_vampire` | — (Harkon has no hub; owns nothing) | `unrecognized`; undead chalice realm, Forest of Gloom; cross-file culture ref |
 | PON | `05_southern_realms` | Pontenne | start | `sylvanian_vampire` | — (Pontenne has no hub; owns nothing) | `unrecognized`; undead chalice realm by the Chateau de Morsuil; cross-file culture ref |
 | SRY | `05_southern_realms` | Clan Skryre | start | `skaven` | Blighted Marshes | Skaven clan; Skryre holds Skavenblight in the model (canon-firm presence; sole ownership is the adaptation); C1 capital; `principality`/`unrecognized` (#10199) |
