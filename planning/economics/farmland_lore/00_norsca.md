@@ -4,6 +4,11 @@ Epic #3675, child #3681 (Norsca half). Research run 2026-11-19 / 2026-11-20. Sta
 45 rows; rows machine-checked for 8 fields, key order and coverage against the state file). **45 state keys** in the file (a `grep -c "^STATE_"` says 44 because the
 first key sits behind the file's byte-order mark); every one gets an entry and a row.
 
+**Owners superseded 2026-12-02 (#12093).** Kislev starts as the one Tzardom `KIS` (#12081), and #12082 retired
+`TRO` and `DOL`; `UNG` is kept as a releasable tag that owns nothing. Of the four far-north Kislev states in this file,
+Fort Straghov is now owned by `KIS`, and Troll Country, Sturen Ridge and Chamon Dharek are unowned. The owners in the
+headings and body below are the 2026-11-19/20 record and are left as written.
+
 What the file actually holds (counted, not assumed): 30 Norscan-tribe states, 4 Norse Dwarf states (KRD, KRV, KOR),
 3 Clan Moulder states (Hell Pit), 4 Troll Country / far-north Kislev states (TRO, UNG, DOL), 4 Zorn Uzkul / High
 Pass states (UZK and one unowned). **No Albion state is in this file** (Albion sits under the `03_brettonia` stub

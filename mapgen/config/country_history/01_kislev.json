@@ -46,7 +46,7 @@
   "tags": {
     "KIS": {
       "confidence": "medium",
-      "note": "United Kislev (#12081): one Tzardom holding all the oblasts at the start date; the other nine Kislev tags own nothing (dormant/01_kislev.json). Everything not overridden is the region baseline.",
+      "note": "United Kislev (#12081): one Tzardom holding all the oblasts at the start date; PRA, UNG and ERE own nothing and are releasable (#12082); the other six Kislev tags are retired. Everything not overridden is the region baseline.",
       "laws": {
         "lawgroup_distribution_of_power": "law_autocracy",
         "lawgroup_land_reform": "law_free_stanitsas"

@@ -1,3 +1,8 @@
+**Superseded 2026-12-02 (#12093).** This is the epic's original prompt (2026-11-25), kept as a record. Its tag
+list (`KSV` and nine start tags) and the faith id `cult_of_ursun` predate the rulings: Kislev starts as the one
+Tzardom `KIS` (#12081), `PRA`, `UNG` and `ERE` are releasable, the other six tags are retired (#12082). The rulings
+are in the workspace knowledge entry `kislev-lore-dossier`.
+
 Research Kislev's Warhammer Fantasy lore in depth, then turn it into maestro board items (via `/maestro-task`) that take Kislev from its current state to fully playable for the 2502–2602 IC game.
 
 ## Slots
