@@ -85,6 +85,10 @@ such as `common/history/{states,pops,population,countries,buildings,military_for
 
 `common/ship_name_definitions` carries only the cleaned vanilla fallbacks (`99_ship_name_definitions_fallbacks.txt`, a partial port without the real-world prefix template, #12074): ships are named after the owner's states and hubs, then culture surnames. A national name list is new content in that folder.
 
+`common/company_types` holds the 26 generic `99_basic_companies.txt` companies and, from #12091, flavoured ones in `NN_wh_<realm>_companies.txt` (the first: `01_wh_kislev_companies.txt`). A flavoured company follows vanilla's `company_vodka_monopoly` shape (`flavored_company = yes`, `preferred_headquarters`, `potential` on the realm's tags holding the home state, `possible` on a building level there), with the mod's generic icons and `prestige_good_generic_*`; its name key is the company id, in `localization/english/wh_<realm>_companies_l_english.yml`. A company whose building or good the mod lacks is listed as blocked in the file header, not forced.
+
+`common/dynamic_country_names` holds one file per realm, `NN_wh_<realm>_dynamic_names.txt` (the first: `01_wh_kislev_dynamic_names.txt`, #12091: ERE is "Norvard" under an Ungol ruler), in vanilla's `dynamic_country_names.md` format; keys `dyn_c_<name>` and `dyn_c_<name>_adj` live in the story's loc file.
+
 `common/history/global` holds only `00_wh_global.txt`, the start-of-game interest-group ideology setup (a partial port of vanilla `00_global.txt`, #12101; global history runs after all other history, so laws are already set). The IG `on_enable` blocks carry the same law-keyed swaps for countries released later; change both together. Heritage landowner ideologies (#12103) give way to republican_paternalistic in their own block, right after the landowner republic block; a new one joins that block's list.
 
 ## Patterns

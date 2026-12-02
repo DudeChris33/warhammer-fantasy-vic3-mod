@@ -1,0 +1,12 @@
+﻿l_english:
+ # Kislev's flavoured companies (#12091): common/company_types/01_wh_kislev_companies.txt.
+ # Citations are wiki footnotes from the local scrape, not first-hand reads of the books (RotIQ = WFRP2 Realm of the Ice Queen).
+
+ # Source: RotIQ p.61
+ company_wh_erengrad_shipwrights:0 "Erengrad Shipwrights' Guild"
+ # Source: RotIQ p.61
+ company_wh_erengrad_cannoneers:0 "Erengrad Cannoneers' Guild"
+ # Source: RotIQ p.61
+ company_wh_erengrad_carriers:0 "Erengrad Carriers"
+ # invented name; Source for kvas and vodka of Kislev city: lore dossier
+ company_wh_kislev_kvas_house:0 "Kislev Kvas and Spirits House"
