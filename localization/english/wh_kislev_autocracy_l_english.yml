@@ -1,0 +1,49 @@
+﻿l_english:
+ # Kislev's "The Tzar and the Boyars" (#12090): common/journal_entries/wh_kislev_autocracy.txt, events/wh_kislev/wh_kislev_autocracy_events.txt.
+ # Retold from vanilla autocracy (content_1_l_english.yml:1523-1541); no real-world quote is kept.
+ # Citations are wiki footnotes from the local scrape, not first-hand reads of the books (RotIQ = WFRP2 Realm of the Ice Queen).
+ # The Boyars and the cults are named through the interest-group loc (ig_kislev_boyars, ig_kislev_cults), never hard-coded.
+
+ # Source: RotIQ pp.20, 22-24 (the Tzar "supreme lawmaker, commander-in-chief" in theory; boyars who "see little need for a central government")
+ je_wh_kislev_autocracy:0 "The Tzar and the Boyars"
+ je_wh_kislev_autocracy_reason:0 "In law the Tzar is supreme lawmaker and commander-in-chief, and every boyar holds his land by the Tzar's word. In truth the boyars rule their own oblasts, see little need for a central government, and leave the atamans alone so long as the taxes come in. If the throne is to be more than a title, the Tzar must make his rule absolute and keep it so."
+ je_wh_kislev_autocracy_goal:0 "The following must be true for 30 total years:"
+ wh_kis_autocracy_lost_tt:0 "Kislev has lost absolute rule after once enacting it"
+
+ # Source: RotIQ pp.20, 22-24; invented wording
+ wh_kislev_autocracy.1.t:0 "The Tzar's Word Is Law"
+ wh_kislev_autocracy.1.d:0 "For a generation the boyars have answered to the throne in deed as well as in name. No oblast keeps its own law against the Tzar's, and the [SCOPE.sCharacter('monarch_scope').GetPrimaryRoleTitle] rules Kislev as the old law always said, and as few before ever did."
+ # invented
+ wh_kislev_autocracy.1.f:0 "\"There is one bear on the steppe.\""
+ wh_kislev_autocracy.1.a:0 "All hail the [SCOPE.sCharacter('monarch_scope').GetPrimaryRoleTitle]!"
+ # Source: RotIQ pp.20-21 (Katarin's appointed atamans and guildmasters, after 2517); no Chekist or Akshina named (Chris, 2026-12-01, Q6)
+ wh_kislev_autocracy.1.b:0 "Appoint the atamans: the stanitsas answer to the crown."
+ wh_kislev_autocracy.1.c:0 "The [SCOPE.gsInterestGroup('church_scope').GetName] show us the way."
+
+ # invented
+ wh_kislev_autocracy.2.t:0 "Secret Societies"
+ wh_kislev_autocracy.2.d:0 "Scholars in [SCOPE.sState('secret_societies_state').GetName] meet behind shuttered windows, passing pamphlets that question the Tzar's right to rule alone and plotting to advance the cause of the [SCOPE.gsInterestGroup('secret_society_ig').GetName]."
+ wh_kislev_autocracy.2.f:0 "\"Ink is cheaper than powder, and it travels further.\""
+ wh_kislev_autocracy.2.a:0 "Leave them be, they pose no threat."
+ wh_kislev_autocracy.2.b:0 "Dissent must be punished."
+
+ # Source: RotIQ pp.27-28 (the cults kept weak by the throne); no serfdom in canon (RotIQ pp.23, 30-33); invented wording
+ wh_kislev_autocracy.3.t:0 "Obedience Is Holy"
+ wh_kislev_autocracy.3.d:0 "Priests of the [SCOPE.gsInterestGroup('church_scope').GetName] in [SCOPE.sState('religious_serfs_state').GetName] are telling [SCOPE.sPop('religious_serf_pop').GetName] that the gods set the boyar over the field and the Tzar over the boyar, and that a peasant who bears his lot is remembered by Ursun when the winter comes."
+ wh_kislev_autocracy.3.f:0 "\"Plough, pray and be patient. The bear sees all.\""
+ wh_kislev_autocracy.3.a:0 "Teach them loyalty to the throne."
+ wh_kislev_autocracy.3.b:0 "Let the priests quiet their anger."
+
+ # Source: RotIQ pp.20, 22-24 (boyars leave the atamans alone if the taxes arrive; Boris nearly bankrupted the crown); the event is invented
+ wh_kislev_autocracy.4.t:0 "The Boyars' Taxes"
+ wh_kislev_autocracy.4.d:0 "The treasury's clerks report that the [SCOPE.gsInterestGroup('boyars_scope').GetName] of several oblasts have sent less than their due again this year, pleading raids, bad harvests and the cost of their druzhina. The crown is short of silver, and the [SCOPE.sCharacter('monarch_scope').GetPrimaryRoleTitle] must decide whether to send men to collect it."
+ wh_kislev_autocracy.4.f:0 "\"The boyar's purse is deep, but his arm is long.\""
+ wh_kislev_autocracy.4.a:0 "Send the Tzar's men to collect."
+ wh_kislev_autocracy.4.b:0 "Let it lie this year."
+ wh_kislev_autocracy.4.b.tt:0 "The journal entry loses a year of progress."
+
+ # Modifiers (common/static_modifiers/wh_kislev_autocracy_modifiers.txt); invented
+ wh_kis_boyars_pressed:0 "Taxes Collected by Force"
+ wh_kis_boyars_pressed_desc:0 "The Tzar's men have collected the taxes the boyars held back."
+ wh_kis_boyars_indulged:0 "Taxes Left to Lie"
+ wh_kis_boyars_indulged_desc:0 "The crown has let the boyars keep the taxes they held back."

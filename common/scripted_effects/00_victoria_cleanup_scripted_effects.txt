@@ -1,7 +1,14 @@
 ﻿# Ported from vanilla 1.15 common/scripted_effects/00_victoria_cleanup_scripted_effects.txt (356 effects there).
 # Only the journal-entry cleanup effects the Hegemon / Economic Dominance / Egalitarian Society objectives and the tutorial call are carried
-# (#10330); the rest belong to real-world journal entries. 1.15 JE outcomes call <je>_cleanup = yes.
+# (#10330), plus je_autocracy_cleanup for Kislev's je_wh_kislev_autocracy (#12090); the rest belong to real-world journal entries. 1.15 JE outcomes call <je>_cleanup = yes.
 # je_new_world_colonies_cleanup is this mod's rename of vanilla je_african_colonies_cleanup.
+
+# [#12090] Clean port of vanilla 00_victoria_cleanup_scripted_effects.txt:116-120, for je_wh_kislev_autocracy.
+je_autocracy_cleanup = {
+	hidden_effect = {
+		remove_variable = autocracy_var
+	}
+}
 
 je_colonization_laws_cleanup = {
 	hidden_effect = {

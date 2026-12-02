@@ -1,0 +1,14 @@
+﻿# Kislev's "The Tzar and the Boyars" journal entry (#12090). Every value is INVENTED: canon gives the quarrel, not its numbers.
+# The entry's other modifiers are vanilla's, in common/static_modifiers/content_1_modifiers.txt.
+
+# Interest group, five years: the Tzar's men collect the Boyars' withheld taxes (wh_kislev_autocracy.4).
+wh_kis_boyars_pressed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -2
+}
+
+# Interest group, five years: the crown lets the Boyars' taxes lie (wh_kislev_autocracy.4).
+wh_kis_boyars_indulged = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 2
+}
