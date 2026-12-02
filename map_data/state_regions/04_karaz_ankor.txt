@@ -515,7 +515,7 @@ STATE_BROKEN_TEETH = {
     }
     naval_exit_id = 3105
 }
-STATE_BELYEROVOTA = {
+STATE_BELYEVOROTA = {
     id = 286
     subsistence_building = "building_subsistence_pasture"
     provinces = { x03A7A6 x102A7F x401698 x616B7B x9B27CE xAE61F8 xEAD0EA }

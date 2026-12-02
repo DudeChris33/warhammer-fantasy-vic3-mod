@@ -8,6 +8,7 @@ first key sits behind the file's byte-order mark); every one gets an entry and a
 `TRO` and `DOL`; `UNG` is kept as a releasable tag that owns nothing. Of the four far-north Kislev states in this file,
 Fort Straghov is now owned by `KIS`, and Troll Country, Sturen Ridge and Chamon Dharek are unowned. The owners in the
 headings and body below are the 2026-11-19/20 record and are left as written.
+Belyerovota was respelt Belyevorota, key included (`STATE_BELYEVOROTA`, #12093, as the source spells it); its heading carries the new key, its rows the old one.
 
 What the file actually holds (counted, not assumed): 30 Norscan-tribe states, 4 Norse Dwarf states (KRD, KRV, KOR),
 3 Clan Moulder states (Hell Pit), 4 Troll Country / far-north Kislev states (TRO, UNG, DOL), 4 Zorn Uzkul / High
@@ -334,7 +335,7 @@ Shared shorthand used below:
 - **Layer.** ET 42 %, Dc 37 %, BSk 19 %; below 60 N the ET share maps to highland_alpine.
 - **Proposal.** `open_desert`, step 0, pasture, livestock only, for the same reason as Zorn Uzkul. **Tier B.**
 
-### STATE_BELYEROVOTA — Belyerovota (unowned; 1,490 px; 59.7 N; inland; 3 of 9 provinces impassable)
+### STATE_BELYEVOROTA — Belyevorota, formerly Belyerovota (unowned; 1,490 px; 59.7 N; inland; 3 of 9 provinces impassable)
 - **Identity.** The High Pass, "Belyevorota" in Kislevarin (Lexicanum spells it Belyevobota from the Old World
   map): the northernmost pass over the Worlds Edge Mountains, on the Road of Skulls (`lex:High_Pass [Realm of the
   Ice Queen p. 7]`). Hubs are TWW. Confidence: high.

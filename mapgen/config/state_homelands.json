@@ -32,7 +32,7 @@
     "STATE_BASTONNE": {"anchor": [3874, 898], "cultures": ["bretonnian"]},
     "STATE_BAY_OF_BLADES": {"anchor": [4151, 432], "cultures": ["norscan"]},
     "STATE_BECHAFEN": {"anchor": [4374, 837], "cultures": ["ostermarker"]},
-    "STATE_BELYEROVOTA": {"anchor": [4703, 594], "cultures": ["dawi", "mountain_orc", "ungol"]},
+    "STATE_BELYEVOROTA": {"anchor": [4703, 594], "cultures": ["dawi", "mountain_orc", "ungol"]},
     "STATE_BJORNLING_S_GATHERING": {"anchor": [3873, 416], "cultures": ["norscan"]},
     "STATE_BLACK_BLOOD_PASS": {"anchor": [4415, 458], "cultures": ["dawi_norse", "norscan"]},
     "STATE_BLACK_FIRE_PASS": {"anchor": [4302, 1043], "cultures": ["averlander"]},
