@@ -10,11 +10,18 @@
 # be shown while greyed out. Chris: "the 'release from empire' action should be visible regardless of liberty desire. move
 # the liberty desire requirement to be if its clickable, not visible." An action has potential (shown) and possible
 # (clickable), and its effect runs in scopes vanilla documents (diplomatic_action.md: root = initiator).
+# Icons (#12134 stopgap until custom art): the engine builds an action's default icon from its key
+# (gfx/interface/icons/lens_toolbar_icons/<key>.dds; every vanilla pact action without a texture has its file there), and there
+# is no wh_elector.dds or wh_leave_the_empire.dds, hence the pink squares. The pact points at vanilla's protectorate icon, the
+# walk-out at its break icon. Inferred, not documented: that the subject type's icon (SubjectType.GetTexture) and the
+# diplomatic-status entry (DiplomaticPact.GetDiplomaticActionType.GetTexture, vanilla gui/country_panel.gui:1681) read the pact's.
 wh_elector = {
 	groups = {
 		general
 	}
 	show_in_lens = no
+
+	texture = "gfx/interface/icons/lens_toolbar_icons/protectorate.dds"	# stopgap: vanilla's protectorate icon
 
 	potential = {	# only history and the war goal wh_restore_elector create it
 		always = no
@@ -76,6 +83,8 @@ wh_leave_the_empire = {
 	is_hostile = yes
 	should_notify_third_parties = yes
 	show_effect_in_tooltip = yes
+
+	texture = "gfx/interface/icons/lens_toolbar_icons/protectorate_break.dds"	# stopgap: vanilla's protectorate break icon
 
 	selectable = {
 		is_subject_type = subject_type_wh_elector

@@ -4,7 +4,7 @@
  wh_emp_needs_imperial_crown_tt:0 "Holds the Imperial crown"
 
  # invented: canon names no subject type for the Electors; "Imperial Elector" is the office (Chris left the display name to the default, 2026-11-28).
- # The icon is vanilla's protectorate icon, reused until the type has art of its own (#12134 step 11, waits on an in-game look).
+ # The text icon is vanilla's protectorate icon, reused until the type has art of its own; the panel icons come from the pact's texture (common/diplomatic_actions/58_subject_wh_elector.txt).
  subject_type_wh_elector:0 "@protectorate! $subject_type_wh_elector_no_icon$"
  subject_type_wh_elector_no_icon:0 "$concept_wh_elector$"
  concept_wh_elector:0 "Imperial Elector"
