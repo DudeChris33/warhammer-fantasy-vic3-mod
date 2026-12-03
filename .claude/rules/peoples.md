@@ -195,7 +195,9 @@ TAG = {
   Per-file status (a file still marked pending keeps its `# capital: <Name> — TODO` comments and
   is not yet out of compliance):
   - `02_empire.txt` — done (#3658).
-  - `00_norsca.txt`, `01_kislev.txt`, `03_brettonia.txt` — done (#3659).
+  - `00_norsca.txt`, `01_kislev.txt`, `03_brettonia.txt` — done (#3659). `01_kislev.txt` re-checked
+    2026-12-03 after #12081/#12082/#12209: `KIS` capital The Dobryrion, `TRC` Troll Country; the releasables
+    `ERE` and `PRA` take C1 seats, and `UNG` keeps a capital as the releasable exception to C3.
   - `04_karaz_ankor.txt`, `10_dark_lands.txt` — done (#3660).
   - `05_southern_realms.txt`, `06_badlands.txt`, `07_nehekhara.txt` — done (#3661).
   - `17_ulthuan.txt` — done (#8444).

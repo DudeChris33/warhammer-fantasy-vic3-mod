@@ -6,7 +6,8 @@ first key sits behind the file's byte-order mark); every one gets an entry and a
 
 **Owners superseded 2026-12-02 (#12093).** Kislev starts as the one Tzardom `KIS` (#12081), and #12082 retired
 `TRO` and `DOL`; `UNG` is kept as a releasable tag that owns nothing. Of the four far-north Kislev states in this file,
-Fort Straghov is now owned by `KIS`, and Troll Country, Sturen Ridge and Chamon Dharek are unowned. The owners in the
+Fort Straghov is now owned by `KIS`, and Troll Country, Sturen Ridge and Chamon Dharek were left unowned; since
+2026-12-03 those three belong to `TRC`, the decentralized Ungols of the Troll Country (#12209). The owners in the
 headings and body below are the 2026-11-19/20 record and are left as written.
 Belyerovota was respelt Belyevorota, key included (`STATE_BELYEVOROTA`, #12093, as the source spells it); its heading carries the new key, its rows the old one.
 

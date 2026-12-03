@@ -25,7 +25,7 @@ ERE = {
 # UNG -- the Ungol Horse-Tribes, the nomad north.
 UNG = {
 	# The three northernmost KIS states whose only homeland is ungol (mapgen/config/state_homelands.json).
-	# Never Chamon Dharek (a Kurgan sacred mound, unowned) nor Castle Alexandronov (a crown fortress holding one bank of
+	# Never Chamon Dharek (a Kurgan sacred mound, TRC's since #12209) nor Castle Alexandronov (a crown fortress holding one bank of
 	# the Erengrad strait). Northern Oblast, Sepukzy and state 547 are also ungol-only but stay with the crown.
 	# Open: Fort Straghov's name comes from the TW:WH3 mod table, so whether it is a crown fortress like Castle
 	# Alexandronov is not established (#12082).

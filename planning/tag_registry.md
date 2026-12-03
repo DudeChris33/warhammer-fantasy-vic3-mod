@@ -456,18 +456,21 @@ state (the Forest of Sighs, in Norsca's state file); see the wood-elves conventi
 
 ### 01 KISLEV (gospodar, ungol) — 11 tags; KIS starts as the one Tzardom
 
-3 cities + Ungol/Gospodar peoples are solid; Troll Country, Dolgan, Roppsmenn, Bolgasgrad, Volksgrad
-are medium-confidence (wiki-aggregated). Density lever: many more RPG-sourcebook villages exist if
-oblast depth is wanted. United Kislev (KIS) carries both founding cultures. (Approved 2026-08-30.)
+Ruling of 2026-11-25 (Chris, Kislev epic #12073): Kislev starts as one Tzardom, `KIS`, carrying both
+founding cultures and owning 17 states (#12081). `ERE`, `PRA` and `UNG` own nothing at start and are kept
+as releasable tags (#12082, in-game checked 2026-12-03); `KSV`, `TRO`, `BOL`, `VOL`, `DOL` and `ROP` are
+retired. `TRC`, a decentralized Ungol holding, owns the three north-western marches (#12209). Tiers below
+are those in `common/country_definitions/01_kislev.txt`. History: the nine-start-tag split, approved
+2026-08-30, is superseded.
 
 | TAG | Region file | Polity | Kind | Primary culture | Placeholder capital | Notes |
 |-----|-------------|--------|------|-----------------|---------------------|-------|
-| KIS | `01_kislev` | Kislev (Tzardom) | start | `gospodar`, `ungol` | Kislev (The Dobryrion) | United Kislev — both founding peoples; owns 17 states at start (Chris, 2026-11-28, #12081), `ERE`, `PRA` and `UNG` own nothing and are kept for release (kind `releasable`); the six other tags are retired (#12082) |
+| KIS | `01_kislev` | Kislev (Tzardom) | start | `gospodar`, `ungol` | Kislev (The Dobryrion) | `kingdom`, recognized. United Kislev — both founding peoples; owns 17 states at start (Chris, 2026-11-28, #12081), `ERE`, `PRA` and `UNG` own nothing and are kept for release (kind `releasable`); the six other tags are retired (#12082) |
 | KSV | `01_kislev` | Kislev | reserved | `gospodar` | — | retired (#12082), never reuse |
-| ERE | `01_kislev` | Erengrad | releasable | `gospodar`, `ungol` | Erengrad | western port city, gospodar-founded amid Ungol lands; release list `STATE_ERENGRAD` |
-| PRA | `01_kislev` | Praag | releasable | `gospodar` | Praag | northern frontier city; release list `STATE_EASTERN_OBLAST`, `STATE_THE_TAIGA` |
-| UNG | `01_kislev` | Ungol Horse-Tribes | releasable | `ungol` | Ungol Steppes (non-canon) | nomadic steppe Ungols; release list `STATE_UNGOL_STEPPES`, `STATE_FORT_STRAGHOV`, `STATE_NORTH_LYNSK` |
-| TRC | `01_kislev` | Ungols of the Troll Country | start | `ungol` | Troll Country (non-canon) | decentralized Ungol holding of the three north-western marches (Troll Country, Sturen Ridge, Chamon Dharek); Kislev claims all three (#12209). |
+| ERE | `01_kislev` | Erengrad | releasable | `gospodar`, `ungol` | Erengrad | `principality`, recognized. Western port city, gospodar-founded amid Ungol lands; release list `STATE_ERENGRAD` |
+| PRA | `01_kislev` | Praag | releasable | `ungol`, `gospodar` | Praag | `grand_principality`, recognized. Northern frontier city, Ungol-led once seceded (#12082); release list `STATE_EASTERN_OBLAST`, `STATE_THE_TAIGA` |
+| UNG | `01_kislev` | Ungol Horse-Tribes | releasable | `ungol` | Ungol Steppes (non-canon) | `principality`, unrecognized. Nomadic steppe Ungols; release list `STATE_UNGOL_STEPPES`, `STATE_FORT_STRAGHOV`, `STATE_NORTH_LYNSK` |
+| TRC | `01_kislev` | Ungols of the Troll Country | start | `ungol` | Troll Country (non-canon) | `principality`, decentralized. Ungol holding of the three north-western marches (Troll Country, Sturen Ridge, Chamon Dharek); Kislev claims all three (#12209). |
 | TRO | `01_kislev` | Troll Country | reserved | `ungol` | — | retired (#12082), never reuse |
 | BOL | `01_kislev` | Bolgasgrad | reserved | `gospodar` | — | retired (#12082), never reuse |
 | VOL | `01_kislev` | Volksgrad | reserved | `gospodar` | — | retired (#12082), never reuse |
