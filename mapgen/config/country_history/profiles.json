@@ -18,7 +18,7 @@
         "lawgroup_internal_security": "law_no_home_affairs",
         "lawgroup_labor_rights": "law_no_workers_rights",
         "lawgroup_labour_associations": "law_guild_system",
-        "lawgroup_land_reform": "law_peasant_proprietorship",
+        "lawgroup_land_reform": "law_homesteading",
         "lawgroup_migration": "law_closed_borders",
         "lawgroup_navy_model": "law_professional_navy",
         "lawgroup_policing": "law_no_police",
