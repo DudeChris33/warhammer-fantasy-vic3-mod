@@ -45,7 +45,7 @@ gov_wh_imperial_crown = {
 		}
 		NOT = { is_subject_type = subject_type_crown_land }
 		has_gov_regency = no
-		wh_holds_imperial_crown = yes
+		wh_country_wears_imperial_crown = yes	# [#12135] the crown holder, or REI before the crown is seated
 	}
 
 	on_government_type_change = {
