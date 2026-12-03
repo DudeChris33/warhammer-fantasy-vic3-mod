@@ -6,6 +6,7 @@
 #   modifier_chi_deporting_missionaries
 #   sweden_law_birth
 #   sweden_law_birth_two
+# [1.15.3 port] re-merged with vanilla 1.15.3: adds argentinian_frontier_modifier (its modifier type is defined).
 
 modifier_risorgimento_supporters = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
@@ -734,3 +735,7 @@ sweden_migration = {
 }
 
 
+argentinian_frontier_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 2
+}

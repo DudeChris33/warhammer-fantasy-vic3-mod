@@ -9,6 +9,9 @@
 		create_character = { # Ivan Petrovich Straghov
 			template = KIS_ivan_straghov_template
 		}
+		create_character = { # Ulrika Magdova Straghov
+			template = KIS_ulrika_straghov_template
+		}
 		create_character = { # Pitr Sergeyev
 			template = KIS_pitr_sergeyev_template
 		}

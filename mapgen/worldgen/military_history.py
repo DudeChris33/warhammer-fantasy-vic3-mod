@@ -53,6 +53,16 @@ own names, a template id used twice or malformed, a template not under ``common/
 (an army: ``general``), a named formation the plan does not emit. ``check_texts`` re-reads the emitted blocks and fails
 on a ``save_scope_as`` or a character that is not the config's.
 
+ARMY NAMES (#12092)
+-------------------
+A ``tags`` row may carry ``army_names``: ``{"STATE_<NAME>": <loc key>}``, naming the army whose home state that is
+(``Army.home``: the state holding most of its battalions, a tie to the state emitted first). It is applied after the
+plan, to region armies only: a ``names`` detachment is never a home. Hard errors: a key that is no army's home (the
+layout moved under the names), a key that is the home of more than one army, a key on an army the ``names`` block
+already names (one army, two names), a malformed or repeated loc key, a loc key with no entry in
+``localization/{english,replace/english}`` (``Config.name_keys`` lists it beside the ``names`` keys). An army with no
+key stays unnamed and the engine names it; the "unnamed formation of a named tag" warning is given after both passes.
+
 WHO IS ARMED
 ------------
 Every tag that ``common/history/states`` creates a state for, except ``c:UNO`` and ``decentralized`` tags (no
@@ -399,6 +409,8 @@ class Config:
             out += [(t, k) for ks in row.get("armies", {}).values() for k in ks]
             out += [(t, k) for k in row.get("fleets", [])]
             out += [(t, d["name"]) for d in row.get("detachments", [])]
+        for t, row in self.tags.items():
+            out += [(t, k) for k in row.get("army_names", {}).values()]
         return out
 
 
@@ -441,7 +453,7 @@ def load_config(d: Path) -> Config:
         _check_mix(f["mix"], f"factions {n}")
     for t, e in doc.get("tags", {}).items():
         _need(e, ("source", "why"), f"tags {t}")
-        known = {"faction", "weight", "mix", "none", "source", "why"}
+        known = {"faction", "weight", "mix", "none", "army_names", "source", "why"}
         if set(e) - known:
             raise MilitaryHistoryError(f"tags {t}: unknown field(s) {sorted(set(e) - known)}")
         if "faction" in e and e["faction"] not in doc["factions"]:
@@ -450,6 +462,13 @@ def load_config(d: Path) -> Config:
             _weight(e["weight"], f"tags {t}")
         if "mix" in e:
             _check_mix(e["mix"], f"tags {t}")
+        if "army_names" in e:
+            an = e["army_names"]
+            if not (isinstance(an, dict) and an and all(isinstance(k, str) and k.startswith("STATE_") and isinstance(v, str)
+                                                         and NAME_KEY.fullmatch(v) for k, v in an.items())):
+                raise MilitaryHistoryError(f"tags {t}: army_names must map STATE_* keys to loc keys ([a-z0-9_]+)")
+            if len(set(an.values())) != len(an):
+                raise MilitaryHistoryError(f"tags {t}: army_names repeats a name")
         if "none" in e and not (isinstance(e["none"], str) and e["none"]):
             raise MilitaryHistoryError(f"tags {t}: 'none' must be the reason the tag fields no army")
     for t, e in doc["navies"].items():
@@ -603,9 +622,16 @@ def spread(counts: list[tuple[str, int]], n: int) -> list[str]:
 class Army:
     region: str
     units: list[tuple[str, str, int]]      # (state, unit type id, count) in emit order
-    name: str | None = None                # loc key (#12143)
+    name: str | None = None                # loc key: the ``names`` block (#12143) or the tag's army_names (#12092)
     detachment: bool = False               # a named seat detachment, not a region army
     commanders: list = field(default_factory=list)   # character template ids created into this formation (#12136)
+
+    def home(self) -> str:
+        """The state holding most of this army's battalions; a tie goes to the state emitted first."""
+        totals: dict[str, int] = {}
+        for s, _, k in self.units:
+            totals[s] = totals.get(s, 0) + k
+        return max(totals, key=lambda s: totals[s])
 
 
 @dataclass
@@ -756,8 +782,6 @@ def _plan_army(tag: str, n: int, mix: dict[str, int], cfg: Config, world: World,
                             f"unused: {', '.join(keys[len(chunks):])}")
         for ci, size in enumerate(chunks):
             name = keys[ci] if ci < len(keys) else None
-            if row is not None and name is None:
-                warnings.append(f"names {tag}: army {ci + 1} of {len(chunks)} in {region} has no name")
             part = flat[i:i + size]
             i += size
             g = apportion(size, [(gr, Fraction(mix[gr])) for gr in GROUPS])
@@ -855,6 +879,43 @@ def _attach_commanders(tag: str, tp: TagPlan, cmds: dict[str, list[str]], world:
         f.commanders = list(tids)
 
 
+def _name_armies(tp: TagPlan, names: dict[str, str]) -> None:
+    """Name each army whose home state (``Army.home``) is a key of the tag's ``army_names`` (#12092). A key that is
+    no army's home, or the home of more than one, is a hard error: the layout moved under the names, and the names must
+    be re-keyed by hand. Detachments (#12143) are not region armies and are never homes; a key on an army the ``names``
+    block already named is a hard error too (one army, two names)."""
+    homes: dict[str, list[Army]] = {}
+    for a in tp.armies:
+        if not a.detachment:
+            homes.setdefault(a.home(), []).append(a)
+    stale = sorted(s for s in names if s not in homes)
+    if stale:
+        raise MilitaryHistoryError(f"c:{tp.tag}: army_names {stale} name no army's home state; its armies' home states "
+                                   f"are now {sorted(homes)} -- re-key formations.json")
+    shared = sorted(s for s in names if len(homes[s]) > 1)
+    if shared:
+        raise MilitaryHistoryError(f"c:{tp.tag}: army_names {shared} each name the home state of more than one army; "
+                                   f"a key names one army -- re-key formations.json")
+    twice = sorted(f"{s} ({homes[s][0].name})" for s in names if homes[s][0].name)
+    if twice:
+        raise MilitaryHistoryError(f"c:{tp.tag}: army_names {twice} name an army the names block already names; "
+                                   f"one army takes one name -- drop one of the two")
+    for s, key in names.items():
+        homes[s][0].name = key
+
+
+def _warn_unnamed_armies(tp: TagPlan, warnings: list[str]) -> None:
+    """A tag with a ``names`` row warns for each region army still unnamed after both naming passes (#12143)."""
+    by_region: dict[str, list[Army]] = {}
+    for a in tp.armies:
+        if not a.detachment:
+            by_region.setdefault(a.region, []).append(a)
+    for region, armies in by_region.items():
+        for ci, a in enumerate(armies):
+            if a.name is None:
+                warnings.append(f"names {tp.tag}: army {ci + 1} of {len(armies)} in {region} has no name")
+
+
 def plan(cfg: Config, world: World) -> Plan:
     warnings: list[str] = []
     excluded = dict(world.excluded)
@@ -913,6 +974,9 @@ def plan(cfg: Config, world: World) -> Plan:
         f, w, mix, _ = info[t]
         tp = _plan_army(t, cfg.min_battalions + share[t], mix, cfg, world, warnings)
         tp.faction, tp.weight = f, w
+        _name_armies(tp, cfg.tags.get(t, {}).get("army_names", {}))
+        if t in cfg.names:
+            _warn_unnamed_armies(tp, warnings)
         tags[t] = tp
     navy = []
     for t in sorted(cfg.navies):
@@ -1283,9 +1347,10 @@ def markdown_report(cfg: Config, world: World, p: Plan) -> str:
           "seat. Names show as the loc text.\n",
           "| Tag | Kind | Key | Name | HQ region | Contents |", "|---|---|---|---|---|---|"]
     named = 0
+    by_home = {(t, k) for t, row in cfg.tags.items() for k in row.get("army_names", {}).values()}
     for tp in sorted(p.tags.values(), key=lambda tp: tp.tag):
         for a in tp.armies:
-            if a.name:
+            if a.name and (tp.tag, a.name) not in by_home:
                 named += 1
                 what = "; ".join(f"{k} {_short(u)} at {s}" for s, u, k in a.units) if a.detachment else \
                     f"{sum(k for _, _, k in a.units)} battalions in {len({s for s, _, _ in a.units})} states"
@@ -1318,7 +1383,11 @@ def markdown_report(cfg: Config, world: World, p: Plan) -> str:
     for t, row in sorted(cfg.tags.items()):
         ov = ", ".join(f"{k} {row[k]}" for k in ("faction", "weight", "mix", "none") if k in row)
         L.append(f"| {t} | {ov} | {row['source']} | {row['why']} |")
-    L += ["", "## Navies\n", "| Tag | Name | Weight | Ships | Fleets | HQ | Source | Why |", "|---|---|---|---|---|---|---|---|"]
+    L += ["", "## Army names (#12092)\n", "| Tag | Home state | Region | Battalions | Loc key |", "|---|---|---|---|---|"]
+    L += [f"| {tp.tag} | {a.home()} | {a.region.removeprefix('region_')} | {sum(k for _, _, k in a.units)} | {a.name} |"
+          for tp in sorted(p.tags.values(), key=lambda tp: tp.tag) for a in tp.armies
+          if (tp.tag, a.name) in by_home] or ["| - | none | - | - | - |"]
+    L += ["", "## Navies\n","| Tag | Name | Weight | Ships | Fleets | HQ | Source | Why |", "|---|---|---|---|---|---|---|---|"]
     for t, row in sorted(cfg.navies.items(), key=lambda kv: (-(p.tags[kv[0]].ships if kv[0] in p.tags else 0), kv[0])):
         tp = p.tags.get(t)
         L.append(f"| {t} | {world.names.get(t, '')} | {row['weight']} | {tp.ships if tp else 0} | {len(tp.fleets) if tp else 0} | "

@@ -1,0 +1,71 @@
+﻿# Kislev's "Reclaim the North" journal entry (#12089): common/journal_entries/wh_kislev_north.txt.
+# Country scope (c:KIS).
+
+# Marks each core region the first time Kislev holds it whole, so wh_kis_lost_taken_north_region can tell a loss from a
+# region not yet taken.
+wh_kis_record_taken_north_regions = {
+	if = {
+		limit = {
+			NOT = { has_variable = wh_kis_took_troll_country }
+			owns_entire_state_region = STATE_TROLL_COUNTRY
+		}
+		set_variable = wh_kis_took_troll_country
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = wh_kis_took_sturen_ridge }
+			owns_entire_state_region = STATE_STUREN_RIDGE
+		}
+		set_variable = wh_kis_took_sturen_ridge
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = wh_kis_took_high_pass }
+			owns_entire_state_region = STATE_HIGH_PASS
+		}
+		set_variable = wh_kis_took_high_pass
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = wh_kis_took_the_goromadny }
+			owns_entire_state_region = STATE_THE_GOROMADNY
+		}
+		set_variable = wh_kis_took_the_goromadny
+	}
+}
+
+# Slows Kislev's settlers on the Kurgan sacred mound. The colony is Kislev's own split state in the region, under
+# colonization, and that state is where state_colony_growth_speed_mult applies.
+# INVENTED: canon names the mound and the Ungol taboo (RotIQ p.60), not a game effect.
+wh_kis_apply_kurgan_sacred_ground = {
+	s:STATE_CHAMON_DHAREK = {
+		every_scope_state = {
+			limit = {
+				owner = c:KIS
+				is_under_colonization = yes
+				NOT = { has_modifier = wh_kurgan_sacred_ground }
+			}
+			add_modifier = { name = wh_kurgan_sacred_ground }
+		}
+	}
+}
+
+# The year's campaign speeds or slows Kislev's settlers in the four core regions. $MODIFIER$ is a campaign modifier of
+# common/static_modifiers/wh_kislev_north_modifiers.txt.
+wh_kis_apply_north_campaign = {
+	every_scope_state = {
+		limit = {
+			is_under_colonization = yes
+			OR = {
+				state_region = s:STATE_TROLL_COUNTRY
+				state_region = s:STATE_STUREN_RIDGE
+				state_region = s:STATE_HIGH_PASS
+				state_region = s:STATE_THE_GOROMADNY
+			}
+		}
+		add_modifier = {
+			name = $MODIFIER$
+			years = 1
+		}
+	}
+}

@@ -1,6 +1,6 @@
 ---
 name: game-designer
-description: Review panel — veteran game designer: does this make a good Victoria 3 game, and is the scope survivable
+description: "Review panel — veteran game designer: does this make a good Victoria 3 game, and is the scope survivable"
 tools: Bash, Read, Grep, Glob
 model: opus
 ---

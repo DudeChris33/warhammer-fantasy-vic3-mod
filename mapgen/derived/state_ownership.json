@@ -260,7 +260,7 @@
    "owner": "OSM",
    "scope": "drawn"
   },
-  "STATE_BELYEROVOTA": {
+  "STATE_BELYEVOROTA": {
    "id": 286,
    "naming_anchor": [
     4703,
@@ -590,7 +590,7 @@
     4233,
     522
    ],
-   "owner": "unowned",
+   "owner": "TRC",
    "scope": "drawn"
   },
   "STATE_CHAQUA": {
@@ -4150,7 +4150,7 @@
     4332,
     496
    ],
-   "owner": "unowned",
+   "owner": "TRC",
    "scope": "drawn"
   },
   "STATE_SUBATUUN": {
@@ -4567,7 +4567,7 @@
     4281,
     504
    ],
-   "owner": "unowned",
+   "owner": "TRC",
    "scope": "drawn"
   },
   "STATE_TURTLE_ISLES": {

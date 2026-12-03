@@ -1,0 +1,151 @@
+﻿# Kislev: "Reclaim the North" and its optional sequel, "The Mound of Chamon Dharek" (#12089).
+# The mod's first region journal entries; convention in .claude/rules/scripting.md.
+# Canon frame: the Tzars' "systematic purges throughout Troll Country, the Northern Oblast and the eastern
+# woodlands", 2491-2517 (RotIQ pp.16-21). The mechanic is INVENTED: canon gives the campaign, not its rules.
+# The land is taken by the game's own colonization (Chris, 2026-12-01); these entries tell the story and keep score.
+# Goal states are the four the design names; Chamon Dharek, the Kurgan sacred mound Ungols avoid (RotIQ p.60), is
+# the optional fifth (Chris, 2026-12-01: "Approve, but make Chamon Dharek an optional fifth goal").
+
+je_wh_kislev_reclaim_north = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		exists = c:KIS
+		this = c:KIS
+	}
+
+	possible = {
+		exists = c:KIS
+		this = c:KIS
+	}
+
+	immediate = {
+		trigger_event = { id = wh_kislev_north.1 }
+	}
+
+	# Complete: the four core regions are Kislev's.
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			wh_kis_owns_north_core = yes
+		}
+		effect = {
+			trigger_event = { id = wh_kislev_north.5 }
+		}
+	}
+
+	# Fail: a core region Kislev had taken is lost, or the deadline passes.
+	# The 2540 deadline is INVENTED: canon is silent after 2517.
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			OR = {
+				custom_tooltip = {
+					text = wh_kis_north_lost_region_tt
+					wh_kis_lost_taken_north_region = yes
+				}
+				game_date >= 2540.1.1
+			}
+		}
+		effect = {
+			trigger_event = { id = wh_kislev_north.7 }
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			wh_kis_record_taken_north_regions = yes
+		}
+	}
+
+	on_yearly_pulse = {
+		effect = {
+			wh_kis_apply_kurgan_sacred_ground = yes
+			# Only while there is a colony to campaign for: leading in person must buy something.
+			if = {
+				limit = {
+					wh_kis_owns_north_core = no
+					wh_kis_colonizing_north_core = yes
+				}
+				trigger_event = { id = wh_kislev_north.2 }
+			}
+		}
+	}
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# Opens when "Reclaim the North" completes. No fail: the mound is optional, and losing it later only removes its
+# reward (wh_kislev_north_on_yearly_pulse_country, common/on_actions/wh_kislev_north_on_actions.txt).
+je_wh_kislev_chamon_dharek = {
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		exists = c:KIS
+		this = c:KIS
+	}
+
+	# Set by wh_kislev_north.5 when "Reclaim the North" completes: the mound is the final step only.
+	possible = {
+		exists = c:KIS
+		this = c:KIS
+		custom_tooltip = {
+			text = wh_kis_north_reclaimed_tt
+			has_variable = wh_kis_north_reclaimed
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			owns_entire_state_region = STATE_CHAMON_DHAREK
+		}
+		effect = {
+			trigger_event = { id = wh_kislev_north.8 }
+		}
+	}
+
+	on_yearly_pulse = {
+		effect = {
+			wh_kis_apply_kurgan_sacred_ground = yes
+			if = {
+				limit = {
+					any_scope_state = {
+						is_under_colonization = yes
+						state_region = s:STATE_CHAMON_DHAREK
+					}
+				}
+				trigger_event = { id = wh_kislev_north.6 }
+			}
+		}
+	}
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

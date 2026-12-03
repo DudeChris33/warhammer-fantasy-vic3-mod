@@ -1,0 +1,11 @@
+﻿DIPLOMACY = {
+	# Starting favours (obligations): one country owes another a favour. Vanilla shape: game/common/history/diplomacy/00_favors.txt.
+	# Kislev owes Marienburg: the game has no loans between countries, so the crown's debt to House van de Kuypers
+	# (Boris "nearly emptied the treasuries") is one owed favour plus warm relations in 00_relations.txt (kislev-lore-dossier s5; #12092).
+	c:KIS ?= {
+		set_owes_obligation_to = {
+			country = c:MAR
+			setting = yes
+		}
+	}
+}

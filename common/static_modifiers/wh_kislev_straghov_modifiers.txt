@@ -1,0 +1,32 @@
+﻿# Ulrika Magdova Straghov's story (#12521): events/wh_kislev/wh_kislev_straghov_events.txt. Every value is INVENTED.
+
+# Country: the court honours the boyar's daughter who drove off the ratmen (wh_kislev_straghov.1, option a).
+wh_kis_straghov_raid_honoured = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 10
+}
+
+# State: the peasants of the march whisper of ratmen under the fields (wh_kislev_straghov.1, option b).
+wh_kis_straghov_march_uneasy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_lower_strata_standard_of_living_add = -1
+}
+
+# Country: the raid is hushed up and the boyars keep face (wh_kislev_straghov.1, option b).
+wh_kis_straghov_boyars_keep_face = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_legitimacy_base_add = 3
+}
+
+# Country: the march boyars swear vengeance for the Straghovs (wh_kislev_straghov.2, option a).
+wh_kis_straghov_vengeance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_offense_mult = 0.05
+}
+
+# Country: the crown spends its men and its word to bring her home (wh_kislev_straghov.2, option b).
+wh_kis_straghov_pursuit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_add = -50
+	country_legitimacy_base_add = -5
+}
