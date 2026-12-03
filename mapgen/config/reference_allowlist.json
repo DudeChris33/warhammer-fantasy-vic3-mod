@@ -291,6 +291,48 @@
       "class": "unused",
       "reason": "engine-derived key of the diplomatic action wh_imperial_peace (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
       "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_leave_the_empire_action_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_leave_the_empire (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_leave_the_empire_action_propose_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_leave_the_empire (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_leave_the_empire_action_notification_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_leave_the_empire (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_leave_the_empire_action_notification_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_leave_the_empire (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_leave_the_empire_action_notification_third_party_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_leave_the_empire (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_leave_the_empire_action_notification_third_party_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_leave_the_empire (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
     }
   ],
   "files": [
