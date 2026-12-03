@@ -17,8 +17,8 @@ wh_set_imperial_crown_holder = {
 	add_modifier = { name = wh_imperial_muster }
 }
 
-# [#12134] Country scope: an Elector leaving the Empire (his pact broken, common/diplomatic_actions/58_subject_wh_elector.txt,
-# or independence won, common/war_goal_types/10_independence.txt on_enforced). He loses the vote (#12140 reads
+# [#12134] Country scope: an Elector leaving the Empire (the walk-out, wh_elector_walk_out below, or independence won,
+# common/war_goal_types/10_independence.txt on_enforced). He loses the vote (#12140 reads
 # wh_imperial_elector), leaves the bloc and carries the marker wh_imperial_seceded, which has no expiry: the crown's claim is
 # never dropped (Marienburg, 2429), and it is what the war goal wh_restore_elector reads. Chris, 2026-11-28: breaking gives the
 # Empire an infamy-free war goal to take the Elector back.
@@ -34,6 +34,19 @@ wh_mark_imperial_secession = {
 	}
 	global_var:wh_imperial_crown_holder ?= {
 		change_relations = { country = scope:wh_seceder value = -30 }
+	}
+}
+
+# [#12134] Country scope: the Elector that takes the action wh_leave_the_empire (common/diplomatic_actions/58_subject_wh_elector.txt)
+# leaves the Empire. Freed first, then marked, so leave_power_bloc runs on an independent country (the 2026-12-03 pilot saw a
+# freed Elector leave the bloc). A crown holder is never marked (the restore war goal would then aim at the crown).
+# make_independent is in docs/effects.log (country scope); vanilla frees direct subjects with it
+# (00_balkan_wars_scripted_effects.txt:376). Unverified until a load: that it removes a pact of a mod subject type the same way.
+wh_elector_walk_out = {
+	make_independent = yes
+	if = {
+		limit = { wh_holds_imperial_crown = no }
+		wh_mark_imperial_secession = yes
 	}
 }
 

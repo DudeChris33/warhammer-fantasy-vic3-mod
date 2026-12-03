@@ -26,6 +26,16 @@
  wh_elector_trigger_desc_global:0 "Is an [concept_wh_elector]"
  wh_elector_trigger_false_desc_global:0 "Is #b not#! an [concept_wh_elector]"
 
+ # invented: the Elector's walk-out (common/diplomatic_actions/58_subject_wh_elector.txt wh_leave_the_empire); the name is Chris's (2026-12-03), the other keys follow vanilla's expel_diplomats set (diplomacy_l_english.yml:647-652). The threshold in the description is the INVENTED one in the script
+ wh_leave_the_empire:0 "Release from the Empire"
+ wh_leave_the_empire_action_name:0 "Release from the Empire"
+ wh_leave_the_empire_action_propose_name:0 "Release from the Empire"
+ wh_leave_the_empire_desc:0 "Ends our [concept_wh_elector] status: we leave the Empire and become independent at once. Possible only while our [concept_liberty_desire] is #v 80#! or more and we are not committed to a [concept_diplomatic_play]. We lose our vote for the Emperor, leave the [concept_power_bloc], and [concept_relations] with the crown holder suffer. There is no [concept_truce]: the Emperor may at once start a [concept_diplomatic_play] to restore us as an Elector, at no [concept_infamy]."
+ wh_leave_the_empire_action_notification_name:0 "An Elector leaves the Empire"
+ wh_leave_the_empire_action_notification_desc:0 "[INITIATOR_COUNTRY.GetName] has renounced its [concept_wh_elector] status and left the Empire."
+ wh_leave_the_empire_action_notification_third_party_name:0 "[INITIATOR_COUNTRY.GetName] leaves the Empire"
+ wh_leave_the_empire_action_notification_third_party_desc:0 "[INITIATOR_COUNTRY.GetName] has renounced its [concept_wh_elector] status and left the Empire."
+
  # invented: the crown holder's muster (the static modifier wh_imperial_muster). Canon: Electors owe troops for the Emperor's wars and may ignore other demands (ACotE pp26, 115, as the epic dossier cites them: wiki footnotes, not first-hand reads)
  wh_imperial_muster:0 "The Emperor's Muster"
  wh_imperial_muster_desc:0 "The Imperial crown can call the Electors to arms when the Empire is attacked."

@@ -1,14 +1,15 @@
-﻿# The Imperial Elector pact. Board item #12134 (epic #12130). Type: common/subject_types/01_wh_subject_types.txt.
-# Shape of 19_subject_protectorate.txt (the history rows read `type = wh_elector`; mapgen/validate_country_history.py maps that
-# to subject_type_wh_elector). Differences from the protectorate:
+﻿# The Imperial Elector pact and the Elector's walk-out. Board item #12134 (epic #12130). Type: common/subject_types/01_wh_subject_types.txt.
+# The pact (wh_elector) is shaped after 19_subject_protectorate.txt (the history rows read `type = wh_elector`;
+# mapgen/validate_country_history.py maps that to subject_type_wh_elector). Differences from the protectorate:
 #   - no income transfer (canon: the Emperor lives on his own province, not on the Electors' taxes);
-#   - the Elector may break the pact himself at liberty desire 80 or more and not committed to a play
-#     (Chris, 2026-11-28: "elector pacts should be breakable, like how marienburg did"); hostile, and no truce, so the
-#     crown may answer at once with the war goal wh_restore_elector;
-#   - the Emperor cannot free an Elector (actor_can_break = no);
-#   - no truce on a break (no 60-month truces). The break is NOT empty: manual_break_effect marks an Elector who walks out
-#     as a seceder (wh_mark_imperial_secession). Whether an effect-driven removal of the pact (a crown move, #12140) runs
-#     that effect is unproven: the #12140 pilot checks it (row P8b).
+#   - neither side can break the pact by hand: the Emperor cannot free an Elector, and an Elector leaves through the
+#     action wh_leave_the_empire below (Chris, 2026-11-28: "elector pacts should be breakable, like how marienburg did");
+#   - no truce when the pact ends (no 60-month truces), so the crown may answer at once with the war goal wh_restore_elector.
+# Why an action and not target_can_break (Chris, 2026-12-03 pilot): the pact break freed Middenland but did not mark it
+# (wh_imperial_elector stayed, no wh_imperial_seceded, no -30 relations, no Restore Elector play), and a break button cannot
+# be shown while greyed out. Chris: "the 'release from empire' action should be visible regardless of liberty desire. move
+# the liberty desire requirement to be if its clickable, not visible." An action has potential (shown) and possible
+# (clickable), and its effect runs in scopes vanilla documents (diplomatic_action.md: root = initiator).
 wh_elector = {
 	groups = {
 		general
@@ -34,39 +35,93 @@ wh_elector = {
 
 		second_modifier = {}
 
-		is_target_breaking_hostile = yes
-
 		actor_can_break = {	# the Emperor cannot free an Elector
 			always = no
 		}
 
-		# INVENTED threshold: 80 is below the war route's 90 (vanilla WAR_GOAL_INDEPENDENCE_MIN_LIBERTY_DESIRE), so a province
-		# leaves before it must fight to leave, as Westerland did in 2429. Unverified: that a subject sees a break button on
-		# its own overlord pact (no vanilla subject pact opens target_can_break) and which scope root is here; the check
-		# reads scope:target_country, which fails closed.
-		target_can_break = {
-			scope:target_country ?= {
-				liberty_desire >= 80
-				is_diplomatic_play_committed_participant = no
-			}
+		target_can_break = {	# the Elector leaves by wh_leave_the_empire, not by breaking the pact
+			always = no
 		}
 
-		manual_break_effect = {	# no truce: the crown may answer at once
-			if = {
-				limit = {
-					scope:target_country ?= { wh_holds_imperial_crown = no }	# #12140 seats the crown before it removes the winner's pact
-				}
-				scope:target_country = { wh_mark_imperial_secession = yes }
-			}
-		}
+		# Empty: no one can break the pact by hand, so this runs, if ever, only on an effect-driven removal (a crown move,
+		# #12140), which must mark nobody. The walk-out marks the Elector in its own effect.
+		manual_break_effect = {}	# no truce
 
 		auto_break_effect = {}	# no truce
 	}
 
 	ai = {
-		will_break = {	# root = the AI deciding; only the Elector can break
-			wh_holds_imperial_crown = no
+		will_break = {	# the AI walks out through wh_leave_the_empire
+			always = no
+		}
+	}
+}
+
+# [#12134] The Elector walks out of the Empire: shown to an Elector on its overlord whenever it holds the pact, clickable at
+# liberty desire 80 or more and not committed to a play. Imposed, like vanilla's da_increase_autonomy_of_subject
+# (38_subjects_increase_autonomy.txt): requires_approval = no, the effect in accept_effect. Hostile, as the old pact break was.
+# INVENTED threshold: 80 is below the war route's 90 (vanilla WAR_GOAL_INDEPENDENCE_MIN_LIBERTY_DESIRE), so a province leaves
+# before it must fight to leave, as Westerland did in 2429.
+# The effect does not rely on which of root / scope:target_country is the Elector: it saves as wh_walkout_elector whichever
+# side is a direct wh_elector subject of the other, then runs wh_elector_walk_out there (marks it, then frees it).
+# Triggers confirmed in docs/triggers.log: is_subject_type, is_direct_subject_of, liberty_desire,
+# is_diplomatic_play_committed_participant. Effects: save_scope_as, make_independent (country scope; vanilla frees direct
+# subjects with it, 00_balkan_wars_scripted_effects.txt:376).
+wh_leave_the_empire = {
+	groups = {
+		subject
+	}
+
+	requires_approval = no
+	is_hostile = yes
+	should_notify_third_parties = yes
+	show_effect_in_tooltip = yes
+
+	selectable = {
+		is_subject_type = subject_type_wh_elector
+	}
+
+	potential = {
+		is_subject_type = subject_type_wh_elector
+		is_direct_subject_of = scope:target_country
+	}
+
+	possible = {
+		liberty_desire >= 80
+		is_diplomatic_play_committed_participant = no
+	}
+
+	accept_effect = {	# no truce: the crown may answer at once with wh_restore_elector
+		if = {
+			limit = {
+				is_subject_type = subject_type_wh_elector
+				is_direct_subject_of = scope:target_country
+			}
+			save_scope_as = wh_walkout_elector
+		}
+		else_if = {
+			limit = {
+				scope:target_country = {
+					is_subject_type = subject_type_wh_elector
+					is_direct_subject_of = root
+				}
+			}
+			scope:target_country = { save_scope_as = wh_walkout_elector }
+		}
+		scope:wh_walkout_elector ?= { wh_elector_walk_out = yes }
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.25	# as vanilla's da_increase_autonomy_of_self
+		}
+
+		will_propose = {	# root = the AI Elector
 			liberty_desire >= 85	# INVENTED: an AI Elector walks out five points above the line a player may
+		}
+
+		propose_score = {
+			value = 50
 		}
 	}
 }

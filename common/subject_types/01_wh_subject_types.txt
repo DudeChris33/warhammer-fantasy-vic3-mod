@@ -9,9 +9,10 @@
 # overlord_must_be_higher_rank = no (as subject_type_personal_union, vanilla :374).
 # Canon behind the flags: Electors keep their own armies, taxes, courts and coin and fight each other (Averland against the
 # Moot 2502, Stirland against Talabecland, the wars of 2512); an Emperor holds only what the Electors concede.
-# Pact: common/diplomatic_actions/58_subject_wh_elector.txt. Breakable by the Elector at liberty desire 80 or more (Chris,
-# 2026-11-28: "elector pacts should be breakable, like how marienburg did"); the crown's road back is the war goal
-# wh_restore_elector (re_establish_war_goal below).
+# Pact: common/diplomatic_actions/58_subject_wh_elector.txt. The Elector may walk out at liberty desire 80 or more through the
+# action wh_leave_the_empire in the same file (Chris, 2026-11-28: "elector pacts should be breakable, like how marienburg
+# did"; 2026-12-03: shown always, clickable at the threshold); the crown's road back is the war goal wh_restore_elector
+# (re_establish_war_goal below).
 subject_type_wh_elector = {
 	allow_change_country_flag = no	# Electors keep their own arms
 	use_overlord_map_color = no	# each Elector keeps its colour; the bloc map mode shows the Empire
@@ -36,7 +37,7 @@ subject_type_wh_elector = {
 
 	# Empty lists: no vanilla type writes an empty alternatives list (vanilla omits one list per type, never all three).
 	# Unverified that the parser accepts them; if error.log objects, omit the keys. The Emperor cannot reduce an Elector
-	# (canon: no Elector acknowledges it) and an Elector leaves by the pact break or the independence play.
+	# (canon: no Elector acknowledges it) and an Elector leaves by wh_leave_the_empire or the independence play.
 	lower_autonomy_subject_type_alternatives = { }
 	higher_autonomy_subject_type_alternatives = { }
 	same_autonomy_subject_type_alternatives = { }
