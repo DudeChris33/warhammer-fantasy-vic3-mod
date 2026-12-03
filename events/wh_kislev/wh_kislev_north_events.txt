@@ -5,8 +5,8 @@
 # (RotIQ pp.16-21); Leblya is the pulk's muster and fall-back point (RotIQ p.60); Kislevites and Dwarfs fight to keep the
 # High Pass free (RotIQ p.11). No Storm of Chaos material (Chris, 2026-10-12).
 
-# The campaign opens. Grants the colonization tech here rather than at the start, so 2502 stays as history has it; with
-# it Kislev may enact law_colonial_resettlement, and the game's own colonization takes the land (Chris, 2026-12-01).
+# The campaign opens and the Tzar enacts law_frontier_colonization; KIS has the colonization tech from the start
+# (Chris, 2026-12-03, #12561). The law is legal for Kislev: its Ungol homeland states border decentralized TRC.
 wh_kislev_north.1 = {
 	type = country_event
 	placement = root
@@ -38,11 +38,10 @@ wh_kislev_north.1 = {
 	option = {
 		name = wh_kislev_north.1.a
 		default_option = yes
+		# Only from no colonial law, so a colonial law the player already picked stays.
 		if = {
-			limit = {
-				NOT = { has_technology_researched = colonization }
-			}
-			add_technology_researched = colonization
+			limit = { has_law = law_type:law_no_colonial_affairs }
+			activate_law = law_type:law_frontier_colonization
 		}
 		custom_tooltip = wh_kislev_north.1.a.tt
 	}

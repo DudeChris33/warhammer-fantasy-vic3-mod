@@ -23,7 +23,7 @@
  wh_kislev_north.1.d:0 "The boyars of the northern oblasts have come to the Bokha Palace with the same complaint as their fathers: the land past the Lynsk is lost to trolls, beastmen and Kurgan raiders. [SCOPE.sCharacter('wh_kis_tzar').GetFullName] has heard them. The pulks will muster at Leblya each spring and ride north, and behind them will go settlers, stanitsas and the Tzar's law."
  wh_kislev_north.1.f:0 "\"What the steppe takes, the Tzar takes back.\""
  wh_kislev_north.1.a:0 "To the north!"
- wh_kislev_north.1.a.tt:0 "Kislev may now settle the unclaimed north with the colonial affairs laws."
+ wh_kislev_north.1.a.tt:0 "The Tzar decrees Frontier Colonization: Kislev may settle the lands of the northern tribes."
 
  # invented
  wh_kislev_north.2.t:0 "The Summer Campaign"
