@@ -14,8 +14,10 @@ MAR = {
 		is_main_tag_only = yes
 		priority = 0
 
-		trigger = {
-			wh_is_imperial_country = yes
+		trigger = {	# [#12149] the trigger runs in country_definition scope; the country is scope:actor (vanilla's idiom,
+			# 00_dynamic_country_names.txt and 00_coa_triggers.txt coa_def_*_flag_trigger)
+			exists = scope:actor
+			scope:actor ?= { wh_is_imperial_country = yes }
 		}
 	}
 }
