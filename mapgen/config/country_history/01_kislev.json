@@ -61,6 +61,18 @@
           "why": "Kislevite peasants are free armed villagers owing the Tzar riders, not serfs; the mod's own Kislev land-reform law carries it and lets the country found Stanitsas."
         }
       }
+    },
+    "TRC": {
+      "profile": "ungol_tribe",
+      "confidence": "low",
+      "note": "Ungols of the Troll Country (#12209): the decentralized Ungol clans of Troll Country, Sturen Ridge and Chamon Dharek, which Kislev claims. The shared Ungol tribal package; as a decentralized tag it gets no tax lines, no buildings and no army.",
+      "native_conscription": 10,
+      "justify": {
+        "native_conscription": {
+          "source": "engine: vanilla common/history/countries/pat - patagonia.txt (a decentralized start country takes effect_native_conscription_10), as the LZA-LZE holdings (19_lustria.json)",
+          "why": "The required levy level of a decentralized owner, at the vanilla and Lizardmen-holding value: the clans muster riders, no standing host."
+        }
+      }
     }
   }
 }

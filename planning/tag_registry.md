@@ -467,7 +467,7 @@ oblast depth is wanted. United Kislev (KIS) carries both founding cultures. (App
 | ERE | `01_kislev` | Erengrad | releasable | `gospodar`, `ungol` | Erengrad | western port city, gospodar-founded amid Ungol lands; release list `STATE_ERENGRAD` |
 | PRA | `01_kislev` | Praag | releasable | `gospodar` | Praag | northern frontier city; release list `STATE_EASTERN_OBLAST`, `STATE_THE_TAIGA` |
 | UNG | `01_kislev` | Ungol Horse-Tribes | releasable | `ungol` | Ungol Steppes (non-canon) | nomadic steppe Ungols; release list `STATE_UNGOL_STEPPES`, `STATE_FORT_STRAGHOV`, `STATE_NORTH_LYNSK` |
-| TRC | `01_kislev` | Ungols of the Troll Country | start | `ungol` | Troll Country (non-canon) | decentralized Ungol holding of the three north-western marches (Troll Country, Sturen Ridge, Chamon Dharek); Kislev claims all three (#12209). Owns nothing until the repaint Chris accepts lands. |
+| TRC | `01_kislev` | Ungols of the Troll Country | start | `ungol` | Troll Country (non-canon) | decentralized Ungol holding of the three north-western marches (Troll Country, Sturen Ridge, Chamon Dharek); Kislev claims all three (#12209). |
 | TRO | `01_kislev` | Troll Country | reserved | `ungol` | — | retired (#12082), never reuse |
 | BOL | `01_kislev` | Bolgasgrad | reserved | `gospodar` | — | retired (#12082), never reuse |
 | VOL | `01_kislev` | Volksgrad | reserved | `gospodar` | — | retired (#12082), never reuse |

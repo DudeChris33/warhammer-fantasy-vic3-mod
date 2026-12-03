@@ -66,7 +66,7 @@ UNG = {
 }
 
 ################ TRC — Ungols of the Troll Country; decentralized Ungol holding of the north-western marches ################
-# Owns Troll Country, Sturen Ridge and Chamon Dharek once #12209's repaint lands; Kislev claims all three.
+# Owns Troll Country, Sturen Ridge and Chamon Dharek (#12209); Kislev claims all three.
 # Decentralized like LZA-LZE (19_lustria.txt): no economy, law_chiefdom, no buildings, no army. Its colour copies
 # mapgen/config/state_ownership_legend.json (the retired TRO's colour; TRO itself is never reused).
 
@@ -75,5 +75,5 @@ TRC = {
 	country_type = decentralized
 	tier = principality
 	cultures = { ungol }
-	# capital: none - owns nothing until #12209's repaint (rule C3)
+	capital = STATE_TROLL_COUNTRY # non-canon: largest owned state (ties Sturen Ridge on provinces and arable; the eponymous state)
 }
