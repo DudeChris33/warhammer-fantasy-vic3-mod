@@ -155,6 +155,15 @@
     106
    ]
   },
+  "TRC": {
+   "name": "Ungols of the Troll Country",
+   "color": [
+    132,
+    148,
+    156
+   ],
+   "note": "defined in 01_kislev.txt (#12209). Decentralized Ungol holding. The retired TRO's colour; CIELAB dE76 9.8 to the nearest legend entry (KNO), 12.0 to the nearest neighbouring owner (VAR), 20.5 to KIS."
+  },
   "REI": {
    "name": "Reikland",
    "color": [

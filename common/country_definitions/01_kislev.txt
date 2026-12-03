@@ -64,3 +64,16 @@ UNG = {
 	# list (common/country_creation/01_kislev_releasables.txt) gives it land by rule, and Ungol Steppes is in that list.
 	capital = STATE_UNGOL_STEPPES
 }
+
+################ TRC — Ungols of the Troll Country; decentralized Ungol holding of the north-western marches ################
+# Owns Troll Country, Sturen Ridge and Chamon Dharek once #12209's repaint lands; Kislev claims all three.
+# Decentralized like LZA-LZE (19_lustria.txt): no economy, law_chiefdom, no buildings, no army. Its colour copies
+# mapgen/config/state_ownership_legend.json (the retired TRO's colour; TRO itself is never reused).
+
+TRC = {
+	color = { 132 148 156 }
+	country_type = decentralized
+	tier = principality
+	cultures = { ungol }
+	# capital: none - owns nothing until #12209's repaint (rule C3)
+}

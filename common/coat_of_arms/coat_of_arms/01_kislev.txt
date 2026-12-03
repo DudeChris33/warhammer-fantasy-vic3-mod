@@ -114,3 +114,23 @@ UNG = {
 		instance = { position = { 0.5 0.5 } scale = { 0.62 0.62 } }
 	}
 }
+
+# TRC — Ungols of the Troll Country (#12209), the reindeer-herding clans of the north-western
+# marches (land_economics_worksheet.csv STATE_TROLL_COUNTRY, citing Realm of the Ice Queen pp.59-60).
+# A white reindeer on cold grey: disclosed invention. Not the retired TRO's eight-pointed star, which
+# GRA (00_norsca.txt, Tzeentch) and KEP (04_karaz_ankor.txt) already bear.
+# Disclosed reuse: ce_deer_supporter is also TLS's golden stag (03_brettonia.txt); white on grey here.
+# Slots: ce_deer_supporter 3 (vanilla common/coat_of_arms/coat_of_arms/01_subs.txt:1134).
+TRC = {
+	pattern = "pattern_solid.tga"
+	color1 = "grey"
+	color2 = "grey"
+
+	colored_emblem = {
+		texture = "ce_deer_supporter.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 0.8 0.8 } }
+	}
+}

@@ -398,7 +398,7 @@ ARG = {
 
 # TLS — Talsyn. Soft: the realm of Orion, the antlered King in the Woods and avatar of Kurnous the
 # hunter god, so a golden stag rampant over a forest floor (dark green over brown).
-# ce_deer_supporter is used nowhere else in this mod; confirmed 3 colour slots (vanilla usage,
+# ce_deer_supporter is also TRC's white reindeer (01_kislev.txt, #12209); confirmed 3 colour slots (vanilla usage,
 # common/coat_of_arms/coat_of_arms/01_subs.txt:1028, sub_WUR_coa).
 TLS = {
 	pattern = "pattern_horizontal_split_01.tga"

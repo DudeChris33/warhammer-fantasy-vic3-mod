@@ -353,6 +353,7 @@ TON
 TOS
 TPK
 TRA
+TRC
 TRG
 TRO
 ULT
@@ -453,7 +454,7 @@ state (the Forest of Sighs, in Norsca's state file); see the wood-elves conventi
 | XSD | `00_norsca` | Skaven Clan D (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by MDR (#10199); never reuse |
 | SOT | `00_norsca` | Sisters of Twilight | start | `wood_elf` | Forest of Sighs (West Helspire Mountains, SOT slice) | `principality`/`unrecognized`; Naestra and Arahan's wood-elf realm; filed by state geography (#6373) |
 
-### 01 KISLEV (gospodar, ungol) — 10 tags; KIS starts as the one Tzardom
+### 01 KISLEV (gospodar, ungol) — 11 tags; KIS starts as the one Tzardom
 
 3 cities + Ungol/Gospodar peoples are solid; Troll Country, Dolgan, Roppsmenn, Bolgasgrad, Volksgrad
 are medium-confidence (wiki-aggregated). Density lever: many more RPG-sourcebook villages exist if
@@ -466,6 +467,7 @@ oblast depth is wanted. United Kislev (KIS) carries both founding cultures. (App
 | ERE | `01_kislev` | Erengrad | releasable | `gospodar`, `ungol` | Erengrad | western port city, gospodar-founded amid Ungol lands; release list `STATE_ERENGRAD` |
 | PRA | `01_kislev` | Praag | releasable | `gospodar` | Praag | northern frontier city; release list `STATE_EASTERN_OBLAST`, `STATE_THE_TAIGA` |
 | UNG | `01_kislev` | Ungol Horse-Tribes | releasable | `ungol` | Ungol Steppes (non-canon) | nomadic steppe Ungols; release list `STATE_UNGOL_STEPPES`, `STATE_FORT_STRAGHOV`, `STATE_NORTH_LYNSK` |
+| TRC | `01_kislev` | Ungols of the Troll Country | start | `ungol` | Troll Country (non-canon) | decentralized Ungol holding of the three north-western marches (Troll Country, Sturen Ridge, Chamon Dharek); Kislev claims all three (#12209). Owns nothing until the repaint Chris accepts lands. |
 | TRO | `01_kislev` | Troll Country | reserved | `ungol` | — | retired (#12082), never reuse |
 | BOL | `01_kislev` | Bolgasgrad | reserved | `gospodar` | — | retired (#12082), never reuse |
 | VOL | `01_kislev` | Volksgrad | reserved | `gospodar` | — | retired (#12082), never reuse |
