@@ -4,7 +4,7 @@
 	"version": "0.6",
 	"game_id": "victoria3",
 	"picture": "thumbnail.png",
-	"supported_game_version": "1.15.2",
+	"supported_game_version": "1.15.3",
 	"short_description": "",
 	"tags": [],
 	"relationships": [],
