@@ -245,11 +245,6 @@
       "confidence": "high",
       "note": "Home of Altdorf, the Imperial capital; the Emperor is its Elector Count."
     },
-    "SCU": {
-      "profile": "skaven_placeholder",
-      "confidence": "low",
-      "note": "Skaven clan: Clan Scruten (Drakwald, near Middenheim); replaces the placeholder (#10199)."
-    },
     "STI": {
       "confidence": "medium"
     },

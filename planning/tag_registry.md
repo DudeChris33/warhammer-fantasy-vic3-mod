@@ -531,7 +531,7 @@ Phase B added two wood-elf realms filed here by the geography of their states: `
 | CRB | `02_empire` | Carroburg | releasable | `middenlander` | Carroburg | `recognized`/`principality`: the Duchy of Carroburg, von Bildhofens (WFRP4), no longer a free city (#12149; first a Middenland free city, #6373); release list `STATE_DRAKWALD_FOREST`, from Middenland |
 | ESH | `02_empire` | Clan Eshin | start | `skaven` | — (owns nothing at start; Mordheim slice returned to OSM, 2026-11-09) | Skaven clan; assassins near Mordheim (soft); `principality`/`unrecognized` (#10199). Owns no land so no HQ port-travel error; entry in `dormant/` |
 | XSA | `02_empire` | Skaven Clan A (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by ESH (#10199); never reuse |
-| SCU | `02_empire` | Clan Scruten | start | `skaven` | Drakwald Forest (non-canon) | Skaven clan; Under-Middenheim enclave (canon-firm), Drakwald placement inferred; `principality`/`unrecognized` (#10199) |
+| SCU | `02_empire` | Clan Scruten | start | `skaven` | — (owns nothing at start; Drakwald slice returned to MID, #12132) | Skaven clan; Under-Middenheim enclave (canon-firm), Drakwald placement inferred; `principality`/`unrecognized` (#10199). Owns nothing at start; dormant (Chris, 2026-12-03: until under-cities and warbands can be represented), entry in `dormant/` |
 | XSB | `02_empire` | Skaven Clan B (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by SCU (#10199); never reuse |
 | XSC | `02_empire` | Skaven Clan C (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by nothing: land to TAL (Volgen) (#10199); never reuse |
 | GRW | `02_empire` | Gryphon Wood | start | `wood_elf` | Gryphon Wood | `principality`/`unrecognized`; wood-elf enclave; name provisional, Chris to redo (#6373) |
@@ -787,7 +787,7 @@ instead).
 | BNR | `06_badlands` | Bonerattlaz | start | `mountain_orc` | Northern World's Edge (non-canon) | Azhag the Slaughterer; N. World's Edge |
 | BTO | `06_badlands` | Broken Tooth | start | `mountain_orc` | The Cauldron (non-canon) | absorbed by Gorbad's Ironclaws before 1707 IC, and Gorbad built the Iron Rock (Wikipedia summary of the O&G army books); no source places the tribe in 2502; disclosed revival, owner under review in #9038; ruler "Crusher Zogoth" unsourced |
 | BRN | `06_badlands` | Broken Nose | start | `goblin` | Novalone Pass (non-canon) | Goblin tribe of the Vaults |
-| BLV | `06_badlands` | Black Venom | start | `goblin` | West Middenland (non-canon, BLV slice) | Forest Goblin tribe, S. of Black Fire Pass |
+| BLV | `06_badlands` | Black Venom | start | `goblin` | — (owns nothing at start; West Middenland slice returned to MID, #12132) | Forest Goblin tribe, S. of Black Fire Pass. Owns nothing at start; dormant (Chris, 2026-12-03: until under-cities and warbands can be represented), entry in `dormant/` |
 | RDV | `06_badlands` | Redvenom | start | `goblin` | Marshes of Madness (non-canon) | Snagla Grobspit's Forest Goblins |
 | STR | `06_badlands` | Strigoi Remnants | start | `sylvanian_vampire` | Old Strygos | Strigoi remnant in STATE_OLD_STRYGOS; `unrecognized`; culture is a disclosed stand-in, no Strigoi culture authored (Chris, 2026-10-03) |
 

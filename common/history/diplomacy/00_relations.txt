@@ -66,8 +66,6 @@
 		# Dwarf-greenskin war, the oldest feud in the Old World (WFB Dwarf and Orc & Goblin army books)
 		set_relations = { country = c:BKA value = -50 }
 		# Dwarf-greenskin war, the oldest feud in the Old World (WFB Dwarf and Orc & Goblin army books)
-		set_relations = { country = c:BLV value = -50 }
-		# Dwarf-greenskin war, the oldest feud in the Old World (WFB Dwarf and Orc & Goblin army books)
 		set_relations = { country = c:BNR value = -50 }
 		# Dwarf-greenskin war, the oldest feud in the Old World (WFB Dwarf and Orc & Goblin army books)
 		set_relations = { country = c:BRN value = -50 }

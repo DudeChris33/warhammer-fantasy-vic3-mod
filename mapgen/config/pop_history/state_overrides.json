@@ -1490,29 +1490,6 @@
    ]
   },
   {
-   "key": "STATE_DRAKWALD_FOREST",
-   "tag": "SCU",
-   "anchor": [
-    4037,
-    810
-   ],
-   "mode": "replace",
-   "mix": [
-    {
-     "culture": "middenlander",
-     "share": 50,
-     "source": "carried from the homeland base; #12075 split-state rule",
-     "why": "carried from the homeland base; #12075 split-state rule"
-    },
-    {
-     "culture": "skaven",
-     "share": 50,
-     "source": "invented, not canon: Clan Scruten has no canon warren size; 50% is the recommended default, pending Chris's confirmation (#9026, #10199)",
-     "why": "The ruling clan's own warren beneath the state."
-    }
-   ]
-  },
-  {
    "key": "STATE_KREUTZHOFEN",
    "tag": "SKB",
    "anchor": [

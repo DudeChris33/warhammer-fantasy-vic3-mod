@@ -255,7 +255,7 @@ SCU = {
 	country_type = unrecognized
 	tier = principality
 	cultures = { skaven }
-	capital = STATE_DRAKWALD_FOREST # C2: its only holding, a slice of the state; the rest is MID's (#12132 paint); canon seat under Middenheim (held by another tag)
+	capital = STATE_DRAKWALD_FOREST # was C2 (its Drakwald slice); since #12132 (Chris, 2026-12-03) the slice is MID's and SCU owns nothing (dormant); canon seat under Middenheim (held by another tag)
 }
 
 ################################################################################
