@@ -1,4 +1,4 @@
-﻿﻿establish_protectorate = {
+﻿establish_protectorate = {
 	kind = directed
 	cost = 0
 

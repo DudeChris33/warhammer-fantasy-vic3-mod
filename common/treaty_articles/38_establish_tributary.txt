@@ -1,4 +1,4 @@
-﻿﻿establish_tributary = {
+﻿establish_tributary = {
 	kind = directed
 	cost = 0
 
