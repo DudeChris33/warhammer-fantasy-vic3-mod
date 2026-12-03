@@ -50,15 +50,31 @@
  war_goal_wh_restore_elector_desc:0 "[WAR_GOAL_DRAFT.GetHolder.GetName] forces [WAR_GOAL_DRAFT.GetTarget.GetName] back into the Empire as an [concept_wh_elector]."
  war_goal_wh_restore_elector_sway_desc:0 "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join your side by forcing [WAR_GOAL_DRAFT.GetTarget.GetName] back into the Empire as an [concept_wh_elector]."
 
- # invented: the Emperor's Peace (common/diplomatic_actions/59_wh_imperial_peace.txt), imposed with no refusal (Chris, 2026-11-28: "enforce peace between two electors at the cost of liberty desire"); modelled on vanilla's da_increase_autonomy_of_subject keys (diplomacy_l_english.yml:2026-2032) and expel_diplomats. The numbers in the description are the INVENTED ones in the script
+ # invented: the Emperor's Peace (common/diplomatic_actions/59_wh_imperial_peace.txt), an ultimatum the aggressor Elector may refuse (Chris, 2026-11-28: "enforce peace between two electors at the cost of liberty desire"; 2026-12-03: the Peace costs the Emperor authority, and an Elector may refuse it, which gives the crown an infamy-free war goal). Key set of vanilla's ultimatum violate_sovereignty (diplomacy_l_english.yml:1900-1916, with its _proposal_notification_effects_desc). The numbers are the INVENTED ones in the script
  wh_imperial_peace:0 "Impose the Emperor's Peace"
  wh_imperial_peace_action_name:0 "Impose the Emperor's Peace"
  wh_imperial_peace_action_propose_name:0 "Impose the Emperor's Peace"
- wh_imperial_peace_desc:0 "Commands an [concept_wh_elector] who has opened a [concept_diplomatic_play] against a fellow Elector to stand down. The play, or the war it became, ends, and a 3-year [concept_truce] follows. The aggressor's [concept_liberty_desire] rises sharply (more once war has begun), the defender's a little. The Emperor can command the peace once a year."
- wh_imperial_peace_action_notification_name:0 "The Emperor's Peace"
- wh_imperial_peace_action_notification_desc:0 "[INITIATOR_COUNTRY.GetName] has commanded us to end our feud."
- wh_imperial_peace_action_notification_third_party_name:0 "The Emperor's Peace"
- wh_imperial_peace_action_notification_third_party_desc:0 "[INITIATOR_COUNTRY.GetName] has commanded [TARGET_COUNTRY.GetName] to end a feud with a fellow Elector."
+ wh_imperial_peace_desc:0 "Commands an [concept_wh_elector] who has opened a [concept_diplomatic_play] against a fellow Elector to stand down. If he obeys, the play, or the war it became, ends, and a 3-year [concept_truce] follows; the aggressor's [concept_liberty_desire] rises sharply (more once war has begun), the defender's a little, and the Emperor's [concept_authority] falls by 10% for 2 years. If he refuses, he leaves the Empire, and the Emperor may march on him to restore him as an Elector, at no [concept_infamy]. The Emperor can command the peace once a year, obeyed or not."
+ wh_imperial_peace_proposal_notification_name:0 "The Emperor's Peace"
+ wh_imperial_peace_proposal_notification_desc:0 "[INITIATOR_COUNTRY.GetName] commands us to end our feud with a fellow Elector."
+ wh_imperial_peace_proposal_notification_effects_desc:0 "If we obey, the feud ends and our [concept_liberty_desire] rises. #b If we refuse, we leave the Empire#!, and [INITIATOR_COUNTRY.GetName] may march on us to force us back as an Elector, at no [concept_infamy]."
+ wh_imperial_peace_proposal_accepted_name:0 "The Elector obeys"
+ wh_imperial_peace_proposal_accepted_desc:0 "[TARGET_COUNTRY.GetName] has obeyed the Emperor's Peace and ended its feud."
+ wh_imperial_peace_proposal_declined_name:0 "The Emperor's Peace refused"
+ wh_imperial_peace_proposal_declined_desc:0 "[TARGET_COUNTRY.GetName] has refused the Emperor's Peace and left the Empire. We may force it back as an Elector, at no [concept_infamy]."
+ wh_imperial_peace_proposal_third_party_accepted_name:0 "[TARGET_COUNTRY.GetName] obeys the Emperor"
+ wh_imperial_peace_proposal_third_party_accepted_desc:0 "[TARGET_COUNTRY.GetName] has obeyed the command of [INITIATOR_COUNTRY.GetName] to end its feud with a fellow Elector."
+ wh_imperial_peace_proposal_third_party_declined_name:0 "[TARGET_COUNTRY.GetName] defies the Emperor"
+ wh_imperial_peace_proposal_third_party_declined_desc:0 "[TARGET_COUNTRY.GetName] has refused the command of [INITIATOR_COUNTRY.GetName] to end its feud, and has left the Empire."
+ # invented: the refusal line of the decline effect (shown under "If rejected" in the diplomatic-demand popup)
+ wh_imperial_peace_refusal_tt:0 "#b Refusing means leaving the Empire.#! The Elector becomes independent, loses its vote and leaves the [concept_power_bloc]. The Emperor may then march on it: he gains a [concept_war_goal] to restore it as an Elector, at no [concept_infamy]. Its feud goes on."
+ # invented: the AI Elector's reasons in the acceptance breakdown (vanilla's DIPLOMATIC_ACCEPTANCE_* lines read "from ...")
+ wh_imperial_peace_accept_duty:0 "from an Elector's duty to the Emperor"
+ wh_imperial_peace_accept_liberty_desire:0 "from [concept_liberty_desire] of #v 60#! or more"
+ wh_imperial_peace_accept_winning_feud:0 "from a feud war it is winning"
+ # invented: the Emperor's price for the Peace (common/static_modifiers/wh_empire_modifiers.txt wh_imperial_peace_cost)
+ wh_imperial_peace_cost:0 "Emperor's Peace Imposed"
+ wh_imperial_peace_cost_desc:0 "The Emperor spent his [concept_authority] commanding an Elector to end a feud."
  # invented: the reasons the action is unavailable
  wh_imperial_peace_needs_feud_tt:0 "Has opened a [concept_diplomatic_play] against a fellow Elector that the Emperor takes no part in"
  wh_imperial_peace_on_cooldown_tt:0 "The Emperor has not commanded a peace in the last year"
