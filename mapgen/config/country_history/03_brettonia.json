@@ -154,11 +154,6 @@
         }
       }
     },
-    "OKP": {
-      "profile": "wood_elf_realm",
-      "confidence": "low",
-      "note": "Wood-elf realm of Athel Loren."
-    },
     "PAR": {
       "confidence": "low",
       "note": "Baseline unchanged: ducal realm with no distinct canon institutions."

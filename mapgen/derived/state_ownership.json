@@ -137,28 +137,7 @@
     3807,
     806
    ],
-   "owners": [
-    {
-     "owner": "ART",
-     "provinces": [
-      "x5383E7",
-      "x6F4067",
-      "x78DD7C",
-      "x7BB098",
-      "x8EF897",
-      "xB54C6E",
-      "xCC61CB",
-      "xDAA603"
-     ]
-    },
-    {
-     "owner": "OKP",
-     "provinces": [
-      "x6A9944",
-      "xA70836"
-     ]
-    }
-   ],
+   "owner": "ART",
    "scope": "drawn"
   },
   "STATE_ASHEN_PLAINS": {
