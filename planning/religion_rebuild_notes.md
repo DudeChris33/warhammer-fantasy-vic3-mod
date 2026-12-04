@@ -54,4 +54,4 @@ Source keys and tags follow the Bretonnia lore dossier (workspace doc `bretonnia
 
 ### Ruling 23 (the stopgap)
 
-Pending Chris's ruling. This section is updated when he rules.
+Chris, 2026-12-04: "Nothing until the rebuild". No stopgap faith: every Bretonnian stays on `the_lady` until the rebuild, and the Manann sub-option for L'Anguille and Bordeleaux falls with it. The stopgap that was costed and declined, for the rebuild to weigh: a `cult_of_shallya` on `heritage_old_world_pantheon`, given by tag-keyed `religion_splits` on culture `bretonnian` (COU 60%, QUE 40%, BOR and LAN 35%, the other dukedoms 50%, MOU none; all INVENTED), about 22.1M of 47.3M Bretonnians.
