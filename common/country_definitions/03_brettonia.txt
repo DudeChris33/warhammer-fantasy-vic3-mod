@@ -191,10 +191,15 @@ PAR = {
 	capital = STATE_PARRAVON
 }
 
-################ MOU — Mousillon; the cursed dukedom ################
+################ MOU — Mousillon; the cursed dukedom under the Red Duke ################
+# Ruler: the Red Duke (TW: Total War: Warhammer III's start position gives the Mousillon region to
+# the faction wh_main_vmp_mousillon, whose permitted general is wh_dlc05_vmp_red_duke; Chris,
+# 2026-11-29, "give to red duke"; #12182). Canon has the dukedom vacant since 2300 and the Red Duke
+# at large in the Forest of Chalons; the mod follows Total War. His character is #12188's.
 # Deliberately off-palette: the sickly green-black of the mousillon culture, reading as apart
 # from the heraldic blue-and-gold of the other thirteen. Recognized on paper — the duchy
-# still exists in law — but excluded from BRE's formation.
+# still exists in law, so its ruler keeps the Duke title — but excluded from BRE's formation.
+# Culture mousillon only and country type recognized: #12182 decisions 1 and 2, first options.
 
 MOU = {
 	color = { 46 58 46 }
@@ -211,11 +216,12 @@ MOU = {
 # Not a dukedom — a remnant Orc & Goblin holdout inside Bretonnian territory, never fully cleared
 # when the kingdom was founded. cultures reference orc/goblin from common/cultures/greenskin.txt
 # (cross-file reference; those are the mod's only Greenskin cultures, and this holding is
-# geographically Bretonnian rather than Badlands, per Chris). No named warlord or tribe attested —
-# checked against tabletop, Old World Lexicanum, and Total War; a fan-site "Evil Sunz Tribe" claim
-# was rejected as unreliable (not in any GW/wiki source, and suspiciously duplicates a 40K Ork klan
-# name) — see planning/tag_registry.md. Named by location rather than tribe as a flagged exception
-# to this mod's tribal-society naming convention; revisit if a real name ever surfaces.
+# geographically Bretonnian rather than Badlands, per Chris). Canon names no tribe or warlord here.
+# Total War gives the massif_orcal region to Grom the Paunch's Broken Axe (TW:
+# wh2_dlc15_grn_broken_axe), but this mod already ships that tribe as BKA (06_badlands.txt), so
+# the name is not free. A fan-site "Evil Sunz Tribe" claim was rejected as unreliable (no GW or
+# wiki source; it duplicates a 40K Ork klan name). Named by location as a flagged exception to the
+# tribal-society naming convention (#12182 decision 3 / ruling 19, first option: keep the name).
 
 MOR = {
 	color = { 92 118 56 }
@@ -225,18 +231,23 @@ MOR = {
 	capital = STATE_MASSIF_ORCAL
 }
 
-################ SKZ — Skullsmasherz; the Grey Mountains warband on Bretonnia's southern flank ################
-# Not a dukedom — Ugrok Craktoof's orc tribe, holding the Grey Mountains against Bretonnia's
-# southern march (on the map: STATE_PALE_SISTERS, its only state). Moved here from 06_badlands.txt (manual audit, 2026-09-03): geographically this
-# is Bretonnia's border range, not Badlands territory. cultures reference orc from
-# common/cultures/greenskin.txt (cross-file reference, as with MOR above).
+################ SKZ — Skullsmasherz; the orc tribe of the Pale Sisters ################
+# Not a dukedom — an orc tribe holding STATE_PALE_SISTERS, its only state, in Bretonnia's
+# north-east. The tribe is Total War's (TW: wh_main_grn_skullsmasherz owns the grung_zint region);
+# no book names it or a warlord for it, so it has no authored ruler (#12182 decision 4 / ruling 20,
+# first option: the invented "Ugrok Craktoof" was dropped). Moved here from 06_badlands.txt
+# (manual audit, 2026-09-03): geographically this is Bretonnia's border range, not Badlands
+# territory. cultures reference orc from common/cultures/greenskin.txt (cross-file reference, as
+# with MOR above).
 
 SKZ = {
 	color = { 61 106 42 }
 	country_type = unrecognized
 	tier = principality
 	cultures = { mountain_orc }
-	capital = STATE_PALE_SISTERS # non-canon (C2): its only holding, in the Grey Mountains
+	# C1: the state holds the city hub Garban Hold, the canon orc warren (WFRP2 Knights of the
+	# Grail p79, via the wiki), placed here by the Old World mod's region table.
+	capital = STATE_PALE_SISTERS # Garban Hold
 }
 
 ################################################################################

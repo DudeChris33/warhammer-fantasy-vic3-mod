@@ -538,7 +538,8 @@ Phase B added two wood-elf realms filed here by the geography of their states: `
 ### 03 BRETTONIA (bretonnian, mousillon, wood_elf) — 23 tags; BRE formable
 
 The 14 dukedoms are confirmed complete canon — no 15th, and Mousillon is one of the 14 (the cursed
-dukedom, no ruling Duke). At honest ceiling (no density lever). BRE formable is `bretonnian` only —
+dukedom; canon leaves it without a duke since 2300, and the mod gives it to the Red Duke as Total War does,
+TW, Chris 2026-11-29, #12182). At honest ceiling (no density lever). BRE formable is `bretonnian` only —
 Mousillon's cursed culture is excluded, parallel to EMP excluding the vampire culture. (Approved
 2026-08-30.)
 
@@ -548,13 +549,15 @@ kingdom was founded. Lives here rather than in `06_badlands` because `common/cou
 files are organized by geography, not culture (see that region's entry); its `mountain_orc`/`goblin`
 culture ids are a cross-file reference to `common/cultures/greenskin.txt`, the mod's only
 Greenskin cultures. Named by location rather than tribe — a flagged exception to this mod's
-tribal-society naming convention — because no well-attested tribe/warlord name exists for it;
-checked tabletop, *Warhammer: The Old World* Lexicanum, and Total War, and rejected a fan site's
-"Evil Sunz Tribe" claim as unreliable (not in any GW/wiki source, and suspiciously duplicates a
-40K Ork klan name). Revisit if a real name ever surfaces.
+tribal-society naming convention — because canon names no tribe or warlord for it. Total War gives
+the Massif to Grom the Paunch's Broken Axe (TW), which this mod already ships as `BKA`, so that name
+is not free; a fan site's "Evil Sunz Tribe" claim was rejected as unreliable (no GW or wiki source;
+it duplicates a 40K Ork klan name). The name stays (ruling 19, #12182).
 
-**`SKZ` Skullsmasherz** moved here from `06_badlands` on manual audit (2026-09-03) — Ugrok
-Craktoof's orc tribe, holding the Grey Mountains on Bretonnia's southern flank. Reclassified as
+**`SKZ` Skullsmasherz** moved here from `06_badlands` on manual audit (2026-09-03) — Total War's
+orc tribe (TW: `wh_main_grn_skullsmasherz`), holding the Pale Sisters in Bretonnia's north-east from
+Garban Hold, the canon orc warren (WFRP2 *Knights of the Grail* p79). No source names a warlord for
+it; the invented "Ugrok Craktoof" was dropped (ruling 20, #12182). Reclassified as
 Bretonnian geography (the border range itself, not Badlands territory beyond it), same
 geography-not-culture filing principle as `MOR` above; `mountain_orc` culture id is a cross-file reference
 to `common/cultures/greenskin.txt`.
@@ -581,9 +584,9 @@ no region file of their own (see *Conventions*). All carry `wood_elf` and are
 | BOR | `03_brettonia` | Bordeleaux | start | `bretonnian` | Bordeleaux |  |
 | LAN | `03_brettonia` | L'Anguille | start | `bretonnian` | L'Anguille |  |
 | PAR | `03_brettonia` | Parravon | start | `bretonnian` | Parravon |  |
-| MOU | `03_brettonia` | Mousillon | start | `mousillon` | Mousillon | the cursed city / undead |
-| MOR | `03_brettonia` | Massif Orcal | start | `mountain_orc`, `goblin` | Massif Orcal | remnant Greenskin holdout, Bretonnian heartland; named by location, no tribe attested — TODO revisit |
-| SKZ | `03_brettonia` | Skullsmasherz | start | `mountain_orc` | Pale Sisters (non-canon) | Ugrok Craktoof; Grey Mtns, Bretonnia's southern flank |
+| MOU | `03_brettonia` | Mousillon | start | `mousillon` | Mousillon | the cursed dukedom under the Red Duke (TW, #12182); holds Castle Mousillon |
+| MOR | `03_brettonia` | Massif Orcal | start | `mountain_orc`, `goblin` | Massif Orcal | remnant Greenskin holdout, Bretonnian heartland; named by location, no tribe in canon (TW's Broken Axe is `BKA`; ruling 19, #12182) |
+| SKZ | `03_brettonia` | Skullsmasherz | start | `mountain_orc` | Pale Sisters (Garban Hold) | TW tribe in the Pale Sisters; no warlord (ruling 20, #12182) |
 | ANM | `03_brettonia` | Anmyr | start | `wood_elf` | Anmyr | `principality`/`unrecognized`; realm of Athel Loren (#6373) |
 | ARG | `03_brettonia` | Argwylon | start | `wood_elf` | Argwylon | `principality`/`unrecognized`; realm of Athel Loren (Durthu's, TW:W) (#6373) |
 | TLS | `03_brettonia` | Talsyn | start | `wood_elf` | Talsyn | `principality`/`unrecognized`; realm of Athel Loren (Orion's, TW:W) (#6373) |
@@ -760,8 +763,8 @@ that region. (Approved 2026-08-30.)
 2026-09-03):** a tag's script entry lives in the file for the region it's physically located in,
 even if its culture is defined elsewhere. Two Greenskin tags physically on/inside Bretonnia are
 defined in `03_brettonia.txt` instead of here — Massif Orcal (`MOR`, the Bretonnian *heartland*
-above the Forest of Chalons) from the start, and Skullsmasherz (`SKZ`, the Grey Mountains on
-Bretonnia's southern flank) moved there on a later manual audit the same day, once Chris confirmed
+above the Forest of Chalons) from the start, and Skullsmasherz (`SKZ`, the Pale Sisters in
+Bretonnia's north-east) moved there on a later manual audit the same day, once Chris confirmed
 the border range itself reads as Bretonnian rather than Badlands geography — see that region's
 entry for both tags' full writeup. Both still use `mountain_orc`/`goblin` culture ids from
 `common/cultures/greenskin.txt` (a cross-file culture reference; those are the mod's only

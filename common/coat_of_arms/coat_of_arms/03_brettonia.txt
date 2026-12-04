@@ -290,7 +290,8 @@ PAR = {
 	}
 }
 
-# MOU — Mousillon, the cursed dukedom. Corruption carried by tincture alone, not by
+# MOU — Mousillon, the cursed dukedom under the Red Duke (TW; #12182). INVENTED arms.
+# Corruption carried by tincture alone, not by
 # a new charge: BRE's own royal fleur-de-lis, unchanged in shape, recoloured
 # sickly Morrslieb-green on black — the kingdom's own arms blighted. A skull was
 # considered and deliberately NOT substituted in, to keep the "same arms, gone
@@ -329,8 +330,8 @@ MOR = {
 	}
 }
 
-# SKZ — Skullsmasherz, Ugrok Craktoof's warband holding the Grey Mountains on
-# Bretonnia's southern flank. Invented tribal device: crossed choppas (crossed
+# SKZ — Skullsmasherz, Total War's orc tribe (TW) holding the Pale Sisters from
+# Garban Hold (#12182). INVENTED tribal device: crossed choppas (crossed
 # scimitars) on a hide-brown field. te_buffalo_painted_skull.dds was considered and
 # rejected — it is a textured emblem with no colour slots at all, and its imagery
 # is a real-world Plains-Indian motif, not a generic tribal one. Style should

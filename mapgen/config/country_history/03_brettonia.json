@@ -130,6 +130,7 @@
     },
     "MOU": {
       "confidence": "medium",
+      "note": "The Red Duke's cursed dukedom (TW: wh_main_vmp_mousillon with the general wh_dlc05_vmp_red_duke; Chris 2026-11-29, #12182). Canon leaves it vacant since 2300.",
       "laws": {
         "lawgroup_trade_policy": "law_isolationism",
         "lawgroup_migration": "law_closed_borders"
@@ -169,7 +170,7 @@
     "SKZ": {
       "profile": "greenskin_holdout",
       "confidence": "medium",
-      "note": "Orc tribe on the Grey Mountains flank of Bretonnia."
+      "note": "Total War orc tribe (TW: wh_main_grn_skullsmasherz) in the Pale Sisters, seated at Garban Hold; no warlord (#12182)."
     },
     "TLS": {
       "profile": "wood_elf_realm",
