@@ -557,7 +557,7 @@ it duplicates a 40K Ork klan name). The name stays (ruling 19, #12182).
 **`SKZ` Skullsmasherz** moved here from `06_badlands` on manual audit (2026-09-03) — Total War's
 orc tribe (TW: `wh_main_grn_skullsmasherz`), holding the Pale Sisters in Bretonnia's north-east from
 Garban Hold, the canon orc warren (WFRP2 *Knights of the Grail* p79). No source names a warlord for
-it; the invented "Ugrok Craktoof" was dropped (ruling 20, #12182). Reclassified as
+it; its ruler Ugrok Craktoof is INVENTED and kept by Chris (ruling 20, #12182). Reclassified as
 Bretonnian geography (the border range itself, not Badlands territory beyond it), same
 geography-not-culture filing principle as `MOR` above; `mountain_orc` culture id is a cross-file reference
 to `common/cultures/greenskin.txt`.
@@ -586,7 +586,7 @@ no region file of their own (see *Conventions*). All carry `wood_elf` and are
 | PAR | `03_brettonia` | Parravon | start | `bretonnian` | Parravon |  |
 | MOU | `03_brettonia` | Mousillon | start | `mousillon` | Mousillon | the cursed dukedom under the Red Duke (TW, #12182); holds Castle Mousillon |
 | MOR | `03_brettonia` | Massif Orcal | start | `mountain_orc`, `goblin` | Massif Orcal | remnant Greenskin holdout, Bretonnian heartland; named by location, no tribe in canon (TW's Broken Axe is `BKA`; ruling 19, #12182) |
-| SKZ | `03_brettonia` | Skullsmasherz | start | `mountain_orc` | Pale Sisters (Garban Hold) | TW tribe in the Pale Sisters; no warlord (ruling 20, #12182) |
+| SKZ | `03_brettonia` | Skullsmasherz | start | `mountain_orc` | Pale Sisters (Garban Hold) | TW tribe in the Pale Sisters; ruler Ugrok Craktoof INVENTED, kept (ruling 20, #12182) |
 | ANM | `03_brettonia` | Anmyr | start | `wood_elf` | Anmyr | `principality`/`unrecognized`; realm of Athel Loren (#6373) |
 | ARG | `03_brettonia` | Argwylon | start | `wood_elf` | Argwylon | `principality`/`unrecognized`; realm of Athel Loren (Durthu's, TW:W) (#6373) |
 | TLS | `03_brettonia` | Talsyn | start | `wood_elf` | Talsyn | `principality`/`unrecognized`; realm of Athel Loren (Orion's, TW:W) (#6373) |

@@ -142,6 +142,7 @@ Hand-authored starting characters, one template per character in `common/charact
 | SAR | no canon ruler found | — | — | — | — |
 | SKA | Wulfrik the Wanderer | — | — | Warhammer Armies: Warriors of Chaos (8th ed.), "Wulfrik the Wanderer" | low |
 | SKG | Adella of the Thousand Mouths | — | — | WFRP Lustria (Adella of the Thousand Mouths, ruler of Skeggi; from the #10182 scoping pass) | medium |
+| SKZ | Ugrok Craktoof | — | — | INVENTED; kept by Chris (#12182 ruling 20) | low |
 | SLV | no canon ruler found | — | — | — | — |
 | SNA | no canon ruler found | — | — | — | — |
 | SOR | no canon ruler found | — | — | — | — |

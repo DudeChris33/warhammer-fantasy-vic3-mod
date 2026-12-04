@@ -187,6 +187,25 @@ AQU_armand_d_aquitaine_template = {
 	}
 }
 
+# Source: INVENTED. No book or Total War names a warlord for the Skullsmasherz (TW tribe); kept by Chris (#12182 ruling 20)
+# Confidence: low
+SKZ_ugrok_craktoof_template = {
+	first_name = WHCHAR_SKZ_ugrok_craktoof_first
+	last_name = WHCHAR_SKZ_ugrok_craktoof_last
+	historical = yes
+	culture = cu:mountain_orc
+	religion = rel:gork_and_mork
+	ruler = yes
+	birth_date = 2475.1.1
+	interest_group = ig_armed_forces
+	ideology = ideology_jingoist_leader
+	home_region = STATE_PALE_SISTERS
+	traits = {
+		brave
+		wrathful
+	}
+}
+
 # Source: Warhammer Armies: Wood Elves (Orion, King in the Woods); Total War: Warhammer realm assignment per tag_registry.md TLS row
 # Confidence: high
 # Note: Canon age in the centuries; immortal with a prime-of-life birth_date.

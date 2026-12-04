@@ -234,8 +234,8 @@ MOR = {
 ################ SKZ — Skullsmasherz; the orc tribe of the Pale Sisters ################
 # Not a dukedom — an orc tribe holding STATE_PALE_SISTERS, its only state, in Bretonnia's
 # north-east. The tribe is Total War's (TW: wh_main_grn_skullsmasherz owns the grung_zint region);
-# no book names it or a warlord for it, so it has no authored ruler (#12182 decision 4 / ruling 20,
-# first option: the invented "Ugrok Craktoof" was dropped). Moved here from 06_badlands.txt
+# no book names it or a warlord for it. Its ruler, Ugrok Craktoof, is INVENTED and kept by Chris
+# (#12182 decision 4 / ruling 20, 2026-12-04). Moved here from 06_badlands.txt
 # (manual audit, 2026-09-03): geographically this is Bretonnia's border range, not Badlands
 # territory. cultures reference orc from common/cultures/greenskin.txt (cross-file reference, as
 # with MOR above).
