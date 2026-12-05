@@ -1,0 +1,39 @@
+﻿# Kislev's "Reclaim the North" (#12089). Each is called from its engine hook's on_actions list in 00_code_on_actions.txt.
+
+# Root = Character. From on_new_ruler: Katarin's accession (wh_kislev_north.4).
+wh_kislev_north_on_new_ruler = {
+	trigger = {
+		has_template = KIS_katarin_bokha_template
+		exists = c:KIS
+		owner = c:KIS
+	}
+	effect = {
+		owner = {
+			trigger_event = { id = wh_kislev_north.4 popup = yes }
+		}
+	}
+}
+
+# Root = Country. From on_yearly_pulse_country: losing the north again only ends its rewards (Chris, 2026-12-01).
+wh_kislev_north_on_yearly_pulse_country = {
+	trigger = {
+		exists = c:KIS
+		this = c:KIS
+	}
+	effect = {
+		if = {
+			limit = {
+				has_modifier = wh_kis_north_reclaimed
+				wh_kis_owns_north_core = no
+			}
+			remove_modifier = wh_kis_north_reclaimed
+		}
+		if = {
+			limit = {
+				has_modifier = wh_kis_mound_broken
+				NOT = { owns_entire_state_region = STATE_CHAMON_DHAREK }
+			}
+			remove_modifier = wh_kis_mound_broken
+		}
+	}
+}

@@ -388,7 +388,13 @@
   "KIS": {
    "canon": 650000,
    "source": "inferred: United Kislev (#12081, kept by #12086): the nine former Kislev tags' totals less the four oblasts that start unowned; canon gives no realm population (WFRP Realm of the Ice Queen says only that Kislev is a thinly settled frontier realm)",
-   "why": "Kislev starts as one Tzardom holding 17 states. The nine old Kislev tags held 17,625,000 people at game scale; the Troll Country, Sturen Ridge, Chamon Dharek and Goromadny Hold, which now start unowned, held 1,421,313; the rest, 16,203,687 at x25, is 648,147 canon, rounded to the nearest 5,000. #12086 kept the total (16.25M at x25) and moved only who lives where: the distribution multipliers now weight Kislev city, Praag and Erengrad up and the thin northern states down, and the Gospodar/Ungol split is set per state in pop_history/state_overrides.json.",
+   "why": "Kislev starts as one Tzardom holding 17 states. The nine old Kislev tags held 17,625,000 people at game scale; the Troll Country, Sturen Ridge, Chamon Dharek and Goromadny Hold held 1,421,313 (the first three now belong to TRC, #12209, and The Goromadny stays unowned); the rest, 16,203,687 at x25, is 648,147 canon, rounded to the nearest 5,000. #12086 kept the total (16.25M at x25) and moved only who lives where: the distribution multipliers now weight Kislev city, Praag and Erengrad up and the thin northern states down, and the Gospodar/Ungol split is set per state in pop_history/state_overrides.json.",
+   "confidence": "low"
+  },
+  "TRC": {
+   "canon": 4600,
+   "source": "inferred: subsistence carrying capacity, 6 arable levels at about 19,000 people each (#12208); canon gives no figures",
+   "why": "Reindeer-herding Ungol clans on pasture, not farmland (land_economics_worksheet.csv, STATE_TROLL_COUNTRY): about what their 6 arable levels carry on subsistence, the owned-land density target, and near vanilla's decentralized Patagonia (17,000-39,000 people a state). Not the 1.42M these states held before unification (#12209).",
    "confidence": "low"
   },
   "KVE": {

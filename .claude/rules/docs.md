@@ -29,4 +29,5 @@ paths:
 
 - Read existing rule files before editing them — match their existing structure and tone.
 - Only update what the change actually requires — no speculative additions.
+- Agent and skill frontmatter must parse as YAML: quote a `description` that contains `: `. Until #12259 the five review-panel agents failed to parse that way, and they were exactly the five the Agent tool did not offer.
 - If a rule file states "none exists yet" and this change establishes the first instance of that convention, update the rule file to record it instead of leaving it stale.

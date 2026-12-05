@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "board": 8202,
-  "layer_sha256": "3151ac6f6c741ca4799f2044db8d98efe2bdb84172aa01355d1f236b90bb61f9",
+  "layer_sha256": "678a2638c9d0184f991133b43a5c5d46605d87eb41dc0cdd6e7285aad991a6cd",
   "states": [
     {
       "state_key": "STATE_AGRILDRIN",
@@ -246,9 +246,9 @@
       }
     },
     {
-      "state_key": "STATE_BELYEROVOTA",
-      "worksheet_name": "Belyerovota",
-      "name": "Belyerovota",
+      "state_key": "STATE_BELYEVOROTA",
+      "worksheet_name": "Belyevorota",
+      "name": "Belyevorota",
       "land_px": 1490,
       "dominant": "ET",
       "shares": {
@@ -269,7 +269,7 @@
       "state_key": "STATE_BLACK_BLOOD_PASS",
       "worksheet_name": "Black Blood Pass",
       "name": "Black Blood Pass",
-      "land_px": 1707,
+      "land_px": 1677,
       "dominant": "ET",
       "shares": {
         "ET": 1.0
@@ -940,7 +940,7 @@
       "state_key": "STATE_DRAKEN_RIDGE",
       "worksheet_name": "Draken Ridge",
       "name": "Draken Ridge",
-      "land_px": 1839,
+      "land_px": 1843,
       "dominant": "ET",
       "shares": {
         "ET": 1.0
@@ -1905,7 +1905,7 @@
       "state_key": "STATE_KREUTZHOFEN",
       "worksheet_name": "Kreutzhofen",
       "name": "Kreutzhofen",
-      "land_px": 2439,
+      "land_px": 2428,
       "dominant": "Df",
       "shares": {
         "Df": 1.0
@@ -2095,7 +2095,7 @@
       "state_key": "STATE_MIDDENHEIM",
       "worksheet_name": "Middenheim",
       "name": "Middenheim",
-      "land_px": 4073,
+      "land_px": 4293,
       "dominant": "Df",
       "shares": {
         "Df": 1.0
@@ -2125,7 +2125,7 @@
       "state_key": "STATE_MIDDLE_MOUNTAINS",
       "worksheet_name": "Middle Mountains",
       "name": "Middle Mountains",
-      "land_px": 648,
+      "land_px": 661,
       "dominant": "Df",
       "shares": {
         "Df": 1.0
@@ -2466,7 +2466,7 @@
       "state_key": "STATE_NORTH_GREY_MOUNTAINS",
       "worksheet_name": "North Grey Mountains",
       "name": "North Grey Mountains",
-      "land_px": 486,
+      "land_px": 510,
       "dominant": "Df",
       "shares": {
         "Df": 1.0
@@ -2586,7 +2586,7 @@
       "state_key": "STATE_OBSIDIAN_FACE",
       "worksheet_name": "Obsidian Face",
       "name": "Obsidian Face",
-      "land_px": 15230,
+      "land_px": 15229,
       "dominant": "Aw",
       "shares": {
         "Aw": 1.0
@@ -2656,7 +2656,7 @@
       "state_key": "STATE_PAHUAX",
       "worksheet_name": "Pahuax",
       "name": "Pahuax",
-      "land_px": 2109,
+      "land_px": 2111,
       "dominant": "Aw",
       "shares": {
         "Aw": 1.0
@@ -2979,7 +2979,7 @@
       "state_key": "STATE_SHATTERED_TEETH",
       "worksheet_name": "Shattered Teeth",
       "name": "Shattered Teeth",
-      "land_px": 1487,
+      "land_px": 1697,
       "dominant": "Dc",
       "shares": {
         "Dc": 1.0
@@ -3169,7 +3169,7 @@
       "state_key": "STATE_SOUTH_GREY_MOUNTAINS",
       "worksheet_name": "South Grey Mountains",
       "name": "South Grey Mountains",
-      "land_px": 486,
+      "land_px": 380,
       "dominant": "Df",
       "shares": {
         "Df": 1.0

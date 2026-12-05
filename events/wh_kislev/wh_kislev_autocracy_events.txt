@@ -1,0 +1,434 @@
+﻿namespace = wh_kislev_autocracy
+
+# Kislev's "The Tzar and the Boyars" (#12090): common/journal_entries/wh_kislev_autocracy.txt. Root is c:KIS.
+# .1-.3 are ported from vanilla 1.15 events/autocracy_events.txt (no DLC gate there); .4 is new. Text is retold for Kislev in
+# localization/english/wh_kislev_autocracy_l_english.yml. autocracy.4 (the constitutional-monarchy sequel) is not ported (Q5).
+# No Storm of Chaos material (Chris, 2026-10-12).
+
+# Completion. Partial port of autocracy.1 (events/autocracy_events.txt:3-102). Kept: options a and c as vanilla.
+# Re-keyed: option b, vanilla's assimilation option, becomes "Appoint the atamans", open only to a ruler who is not Boris:
+# Katarin's appointed atamans and guildmasters come after 2517 (RotIQ pp.20-21), so Boris completes with a or c only (Q6).
+wh_kislev_autocracy.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = wh_kislev_autocracy.1.t
+	desc = wh_kislev_autocracy.1.d
+	flavor = wh_kislev_autocracy.1.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		# triggered by je_wh_kislev_autocracy completion
+	}
+
+	immediate = {
+		ruler = {
+			save_scope_as = monarch_scope
+			set_temporary_event_immortality = { DURATION = 3 }
+		}
+		random_primary_culture = {
+			save_scope_as = primary_culture_scope
+		}
+		ig:ig_devout ?= {
+			save_scope_as = church_scope
+		}
+	}
+
+	option = { # increase ruler popularity and IG attraction
+		name = wh_kislev_autocracy.1.a
+		default_option = yes
+		ruler = {
+			add_modifier = {
+				name = popular_autocrat
+				days = very_long_modifier_time
+			}
+			interest_group ?= {
+				add_modifier = {
+					name = popular_autocrat_ig
+					days = very_long_modifier_time
+				}
+			}
+		}
+	}
+
+	option = { # increase assimilation and gain same culture loyalists
+		name = wh_kislev_autocracy.1.b
+		trigger = {
+			scope:monarch_scope = {
+				NOT = { has_template = KIS_boris_bokha_template }
+			}
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = {
+					ai_avoids_radicals = yes
+				}
+				add = 10
+			}
+		}
+		add_loyalists = {
+			culture = scope:primary_culture_scope
+			value = 0.05
+		}
+		add_modifier = {
+			name = russification_modifier
+			days = very_long_modifier_time
+		}
+	}
+
+	option = { # increase conversion
+		name = wh_kislev_autocracy.1.c
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = {
+					ai_avoids_radicals = yes
+				}
+				add = 10
+			}
+		}
+		add_loyalists = {
+			pop_type = clergymen
+			religion = root.religion
+			value = 0.6
+		}
+		add_modifier = {
+			name = religious_orthodocy_enforced_mod
+			days = very_long_modifier_time
+		}
+	}
+
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:monarch_scope }
+		je_autocracy_cleanup = yes
+	}
+}
+
+# Secret societies. Partial port of autocracy.2 (events/autocracy_events.txt:104-239). Dropped: option a's ai_chance
+# modifier on has_journal_entry = je_tp_tsar_crown_of_perfection, a journal entry the mod does not ship (a hard load
+# error); it only raised the AI's wish to tolerate, so the AI weighs option a without it.
+wh_kislev_autocracy.2 = {
+	type = country_event
+	placement = scope:secret_societies_state
+
+	title = wh_kislev_autocracy.2.t
+	desc = wh_kislev_autocracy.2.d
+	flavor = wh_kislev_autocracy.2.f
+
+	event_image = {
+		video = "votp_conspiring"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	cooldown = { days = very_long_modifier_time }
+
+	trigger = {
+		# triggered by journal entry - je_wh_kislev_autocracy [on_yearly_pulse]
+		NOT = {
+			has_variable = secret_societies_timer
+		}
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law_or_variant = law_type:law_theocracy
+		}
+		has_law_or_variant = law_type:law_state_religion
+		has_law_or_variant = law_type:law_autocracy
+		ig:ig_intelligentsia ?= {
+			ig_counts_as_marginal = no
+			is_in_government = no
+		}
+		OR = {
+			has_law_or_variant = law_type:law_censorship
+			has_law_or_variant = law_type:law_outlawed_dissent
+		}
+		any_scope_state = {
+			is_incorporated = yes
+			any_scope_pop = {
+				is_pop_type = academics
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = secret_societies_timer
+			days = normal_modifier_time
+		}
+		ig:ig_intelligentsia ?= {
+			save_scope_as = secret_society_ig
+		}
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+				any_scope_pop = {
+					is_pop_type = academics
+				}
+			}
+			save_scope_as = secret_societies_state
+			random_scope_pop = {
+				limit = {
+					is_pop_type = academics
+				}
+				save_scope_as = secret_society_pop
+			}
+		}
+	}
+
+	cancellation_trigger = {
+		scope:secret_societies_state = {
+			is_incorporated = yes
+			NOT = {
+				any_scope_pop = {
+					is_pop_type = academics
+				}
+			}
+		}
+	}
+
+	option = { # tolerate them
+		name = wh_kislev_autocracy.2.a
+		default_option = yes
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = {
+					ai_avoids_radicals = yes
+				}
+				add = 10
+			}
+		}
+		scope:secret_society_ig = {
+			add_modifier = {
+				name = tolerated_secret_societies
+				days = normal_modifier_time
+			}
+		}
+	}
+
+	option = { # crack down on secret societies
+		name = wh_kislev_autocracy.2.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = {
+					ai_wants_radicals = yes
+				}
+				add = 10
+			}
+		}
+		scope:secret_society_ig = {
+			add_modifier = {
+				name = suppressed_secret_societies
+				days = normal_modifier_time
+			}
+		}
+		scope:secret_societies_state = {
+			add_radicals_in_state = {
+				pop_type = academics
+				value = very_large_radicals
+			}
+		}
+	}
+}
+
+# The cults and the peasants. Partial port of autocracy.3 (events/autocracy_events.txt:241-343). Dropped: the trigger's
+# has_law_or_variant = law_type:law_serfdom. Kislev has no serfdom in canon (RotIQ pp.23, 30-33) and starts under
+# law_tenant_farmers, so the event now runs under any land-reform law (Q3): the cults preach obedience to peasants.
+# The scope and modifier names keep vanilla's "serfs"; their display text is vanilla's generic loc.
+wh_kislev_autocracy.3 = {
+	type = country_event
+	placement = scope:religious_serfs_state
+
+	title = wh_kislev_autocracy.3.t
+	desc = wh_kislev_autocracy.3.d
+	flavor = wh_kislev_autocracy.3.f
+
+	event_image = {
+		video = "europenorthamerica_russian_serfs"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	cooldown = { days = very_long_modifier_time }
+
+	trigger = {
+		# triggered by journal entry - je_wh_kislev_autocracy [on_yearly_pulse]
+		NOT = { has_variable = religious_serfs_timer }
+		ig:ig_devout ?= {
+			is_powerful = yes
+			is_in_government = yes
+		}
+		has_law_or_variant = law_type:law_state_religion
+		any_scope_state = {
+			is_incorporated = yes
+			any_scope_pop = {
+				pop_acceptance >= acceptance_status_4
+				is_pop_type = peasants
+				religion = root.religion
+			}
+			any_scope_pop = {
+				is_pop_type = clergymen
+				religion = root.religion
+			}
+			NOR = {
+				has_modifier = loyal_religious_serfs
+				has_modifier = less_radical_religious_serfs
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = religious_serfs_timer
+			days = normal_modifier_time
+		}
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+				any_scope_pop = {
+					is_pop_type = peasants
+					religion = root.religion
+					pop_acceptance >= acceptance_status_4
+				}
+				any_scope_pop = {
+					is_pop_type = clergymen
+					religion = root.religion
+				}
+			}
+			save_scope_as = religious_serfs_state
+			random_scope_pop = {
+				limit = {
+					is_pop_type = peasants
+					pop_acceptance >= acceptance_status_4
+					religion = root.religion
+				}
+				save_scope_as = religious_serf_pop
+			}
+		}
+		ig:ig_devout ?= {
+			save_scope_as = church_scope
+		}
+	}
+
+	option = { # increase loyalty
+		name = wh_kislev_autocracy.3.a
+		default_option = yes
+		scope:religious_serfs_state = {
+			add_modifier = {
+				name = loyal_religious_serfs
+				days = long_modifier_time
+			}
+		}
+	}
+
+	option = { # reduce radicals
+		name = wh_kislev_autocracy.3.b
+		scope:religious_serfs_state = {
+			add_modifier = {
+				name = less_radical_religious_serfs
+				days = long_modifier_time
+			}
+		}
+	}
+}
+
+# The Boyars' taxes. New (Q4); the mechanic is INVENTED. Canon: the boyars leave the atamans alone so long as the taxes
+# arrive, and Boris nearly bankrupted the crown (RotIQ pp.20, 22-24). Pressing the Boyars fills the treasury and costs
+# their approval; letting it lie buys their approval with a year of the entry's progress.
+wh_kislev_autocracy.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = wh_kislev_autocracy.4.t
+	desc = wh_kislev_autocracy.4.d
+	flavor = wh_kislev_autocracy.4.f
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	cooldown = { days = normal_modifier_time }
+
+	trigger = {
+		# triggered by journal entry - je_wh_kislev_autocracy [on_yearly_pulse]
+		exists = c:KIS
+		this = c:KIS
+		exists = ruler
+		# Only under absolute rule, so letting the taxes lie always costs progress.
+		has_law_or_variant = law_type:law_autocracy
+		ig:ig_landowners ?= {
+			is_powerful = yes
+		}
+	}
+
+	immediate = {
+		ruler = { save_scope_as = monarch_scope }
+		ig:ig_landowners ?= { save_scope_as = boyars_scope }
+	}
+
+	option = { # press the Boyars: treasury up, their approval down
+		name = wh_kislev_autocracy.4.a
+		add_treasury = money_amount_multiplier_medium
+		scope:boyars_scope = {
+			add_modifier = {
+				name = wh_kis_boyars_pressed
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	option = { # let it lie: their approval up, a year of progress lost
+		name = wh_kislev_autocracy.4.b
+		default_option = yes
+		scope:boyars_scope = {
+			add_modifier = {
+				name = wh_kis_boyars_indulged
+				days = normal_modifier_time
+			}
+		}
+		if = {
+			limit = { has_variable = autocracy_var }
+			custom_tooltip = wh_kislev_autocracy.4.b.tt
+			change_variable = {
+				name = autocracy_var
+				subtract = 12
+			}
+			clamp_variable = {
+				name = autocracy_var
+				min = 1
+				max = 360
+			}
+		}
+		ai_chance = {
+			base = 2
+		}
+	}
+}

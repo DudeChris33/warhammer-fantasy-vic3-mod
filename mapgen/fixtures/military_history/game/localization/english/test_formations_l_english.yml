@@ -6,3 +6,5 @@
  fx_formation_ccc_fleet:0 "The Fleet"
  fx_formation_zzy:0 "Nobody's Army"
  fx_formation_spare:0 "Spare Name"
+ # and for BBB's army_names row (#12092)
+ wh_army_bbb_gamma:0 "Gamma Army"

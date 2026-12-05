@@ -1,0 +1,88 @@
+﻿# Kislev: "The Erengrad Guilds" (#12091). A region story under the convention in .claude/rules/scripting.md.
+# Canon: Erengrad's guilds grew rich "over the last century"; Boris "never did" recognise them, "as he had little time for
+# merchants"; Katarin chartered them after 2517 (RotIQ pp.28, 61, 67). The guilds petition the Tzar (wh_kislev_erengrad.1);
+# a grant completes the entry, and three refusals while the Carriers Guild (ig_petty_bourgeoisie, #12085) is unhappy end in
+# Erengrad breaking away (Chris, 2026-12-01: "Approve all seven", question 1729). The mechanic and numbers are INVENTED.
+# Variables: wh_kis_erengrad_refusals (count), wh_kis_erengrad_chartered (set by the grant).
+
+je_wh_kislev_erengrad = {
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		exists = c:KIS
+		this = c:KIS
+	}
+
+	# The guilds petition once Erengrad is a working port with a trade centre.
+	possible = {
+		exists = c:KIS
+		this = c:KIS
+		any_scope_state = {
+			state_region = s:STATE_ERENGRAD
+			has_building = building_port
+			has_building = building_trade_center
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = wh_kis_erengrad_refusals
+			value = 0
+		}
+	}
+
+	# The Tzar grants the charter (wh_kislev_erengrad.1).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_kis_erengrad_chartered_tt
+				has_variable = wh_kis_erengrad_chartered
+			}
+		}
+		effect = {
+			trigger_event = { id = wh_kislev_erengrad.3 }
+		}
+	}
+
+	# Three refusals while the merchants are unhappy: Erengrad breaks away.
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_kis_erengrad_refused_tt
+				var:wh_kis_erengrad_refusals >= 3
+			}
+			ig:ig_petty_bourgeoisie ?= {
+				ig_approval <= unhappy
+			}
+		}
+		effect = {
+			trigger_event = { id = wh_kislev_erengrad.2 }
+		}
+	}
+
+	on_yearly_pulse = {
+		random_events = {
+			2 = 0
+			1 = wh_kislev_erengrad.1
+		}
+	}
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

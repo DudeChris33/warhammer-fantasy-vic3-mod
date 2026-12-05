@@ -26,6 +26,7 @@ ESC_blas_elcano_template = {
 # Note: Canon age in the thousands of years; immortal with a prime-of-life birth_date. Hexoatl lies north of the drawn map, so the home_region is the tag's capital state (non-canon).
 HEX_mazdamundi_template = {
 	first_name = WHCHAR_HEX_mazdamundi_first
+	last_name = WHCHAR_HEX_mazdamundi_last # canon has no surname; without a last_name the engine drew one from the slann list ("Mazdamundi Serpentmark", 2026-11-29)
 	historical = yes
 	culture = cu:slann
 	religion = rel:the_old_ones

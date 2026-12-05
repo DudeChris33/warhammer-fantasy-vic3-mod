@@ -1,6 +1,6 @@
 ---
 name: cartographer
-description: Review panel — map craft: does the rendered map read as a map, and do the borders, shapes and projection hold up
+description: "Review panel — map craft: does the rendered map read as a map, and do the borders, shapes and projection hold up"
 tools: Bash, Read, Grep, Glob
 model: opus
 ---

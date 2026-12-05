@@ -1,0 +1,27 @@
+﻿# Kislev's "The Erengrad Guilds" journal entry (#12091). Every value is INVENTED: canon gives the charter, not its numbers.
+
+# State, permanent: Erengrad's guilds hold the Tzar's charter (wh_kislev_erengrad.3).
+wh_kis_erengrad_charter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.1
+	building_trade_center_throughput_add = 0.1
+	state_trade_capacity_mult = 0.1
+}
+
+# Interest group, twenty years: the guilds are chartered (wh_kislev_erengrad.3).
+wh_kis_erengrad_guilds_chartered = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 2
+}
+
+# Interest group, twenty years: the Boyars resent merchants raised by charter (wh_kislev_erengrad.3).
+wh_kis_erengrad_boyars_affronted = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -2
+}
+
+# Interest group, five years: the Tzar refused the guilds' petition (wh_kislev_erengrad.1).
+wh_kis_erengrad_guilds_refused = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -3
+}

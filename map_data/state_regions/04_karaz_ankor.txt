@@ -515,7 +515,7 @@ STATE_BROKEN_TEETH = {
     }
     naval_exit_id = 3105
 }
-STATE_BELYEROVOTA = {
+STATE_BELYEVOROTA = {
     id = 286
     subsistence_building = "building_subsistence_pasture"
     provinces = { x03A7A6 x102A7F x401698 x616B7B x9B27CE xAE61F8 xEAD0EA }
@@ -868,9 +868,9 @@ STATE_HIGH_PASS = {
     subsistence_building = "building_subsistence_pasture"
     provinces = { x358414 x3C11E6 x51DE32 x69CD54 x7880D8 xA37BD2 xB02357 xB4A0FB xD9FA90 }
     impassable = { x358414 x69CD54 xB02357 xB4A0FB xD9FA90 }
-    city = x3C11E6
+    city = x51DE32
     farm = x7880D8
-    mine = x51DE32
+    mine = x3C11E6
     wood = xA37BD2
     arable_land = 13
     arable_resources = { "building_livestock_ranch" }

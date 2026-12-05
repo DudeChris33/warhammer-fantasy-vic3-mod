@@ -1,0 +1,52 @@
+﻿l_english:
+ # Kislev's "The Erengrad Guilds" (#12091): common/journal_entries/wh_kislev_erengrad.txt, events/wh_kislev/wh_kislev_erengrad_events.txt,
+ # and the Norvard name in common/dynamic_country_names/01_wh_kislev_dynamic_names.txt.
+ # Citations are wiki footnotes from the local scrape, not first-hand reads of the books (RotIQ = WFRP2 Realm of the Ice Queen).
+ # The guilds are named through the interest-group loc (ig_kislev_carriers_guild and the rest, #12085) where a scope allows.
+
+ # Source: RotIQ pp.28, 61, 67 (guilds rich "over the last century"; Boris "never did" recognise them, having "little time for merchants")
+ je_wh_kislev_erengrad:0 "The Erengrad Guilds"
+ je_wh_kislev_erengrad_reason:0 "Erengrad's guilds have grown rich over the last century: the Carriers, the Goldsmiths, the Shipwrights and the Cannoneers. They cast the Tzardom's cannon, build its ships and keep its mint, and they want the crown to recognise them in law. The boyars would rather they did not."
+ je_wh_kislev_erengrad_goal:0 "Answer the guilds' petition."
+ wh_kis_erengrad_chartered_tt:0 "The Tzar has chartered the Erengrad guilds"
+ wh_kis_erengrad_refused_tt:0 "The Tzar has refused the guilds three times"
+ wh_kislev_erengrad_war:0 "The Return of Erengrad"
+
+ # invented; Source for Boris's stance: RotIQ pp.28, 67
+ wh_kislev_erengrad.1.t:0 "The Guilds' Petition"
+ wh_kislev_erengrad.1.d:0 "A delegation of Erengrad's guildmasters has come to the Bokha Palace with a charter already written, asking only for the Tzar's seal. It would recognise the guilds in law, let them keep their own courts and set their own dues. The boyars at court make no secret of what they think of merchants who want to sit at the Tzar's table."
+ # Source: RotIQ p.28 (Katarin chartered the guilds after 2517); invented wording
+ wh_kislev_erengrad.1.d_katarin:0 "A delegation of Erengrad's guildmasters has come to the Bokha Palace with a charter already written. Her father never would hear them. The Tzarina has let them in, and the boyars at court watch to see what the Ice Queen makes of merchants."
+ wh_kislev_erengrad.1.f:0 "\"A boyar counts his land. A guildsman counts everything.\""
+ wh_kislev_erengrad.1.a:0 "Seal the charter."
+ wh_kislev_erengrad.1.a.tt:0 "The Erengrad guilds are recognised in law."
+ wh_kislev_erengrad.1.b:0 "The Tzar has little time for merchants."
+ wh_kislev_erengrad.1.b.tt:0 "The guilds' grievance grows. Three refusals while the [SCOPE.gsInterestGroup('guilds_scope').GetName] are unhappy will see Erengrad break away."
+
+ # invented
+ wh_kislev_erengrad.2.t:0 "Erengrad Breaks Away"
+ wh_kislev_erengrad.2.d:0 "The guilds of Erengrad have stopped asking. The city council has declared Erengrad free, its harbour closed to the Tzar's customs men, and its cannon foundries working for the city alone. In the Bokha Palace the boyars who laughed at the merchants are quieter now."
+ wh_kislev_erengrad.2.f:0 "\"A port remembers who paid for its walls.\""
+ wh_kislev_erengrad.2.a:0 "Let Erengrad go. For now."
+ wh_kislev_erengrad.2.a.tt:0 "Erengrad stands apart from the Tzardom."
+ wh_kislev_erengrad.2.b:0 "The pulks ride west."
+
+ # invented
+ wh_kislev_erengrad.3.t:0 "The Erengrad Charter"
+ wh_kislev_erengrad.3.d:0 "The Tzar's seal is on the charter, and the guildhalls of Erengrad have hung out their banners. The Carriers, Goldsmiths, Shipwrights and Cannoneers now stand in law beside the boyars, who have not forgotten it."
+ wh_kislev_erengrad.3.f:0 "\"Ships, cannon and coin, by the Tzar's leave.\""
+ wh_kislev_erengrad.3.a:0 "Let Erengrad prosper."
+
+ # Source: RotIQ p.61 (Erengrad was Norvard until 1527)
+ dyn_c_norvard:0 "Norvard"
+ dyn_c_norvard_adj:0 "Norvardan"
+
+ # Modifiers (common/static_modifiers/wh_kislev_erengrad_modifiers.txt); invented
+ wh_kis_erengrad_charter:0 "The Erengrad Charter"
+ wh_kis_erengrad_charter_desc:0 "Erengrad's guilds hold the Tzar's charter."
+ wh_kis_erengrad_guilds_chartered:0 "Guilds Chartered"
+ wh_kis_erengrad_guilds_chartered_desc:0 "The Tzar has recognised the Erengrad guilds in law."
+ wh_kis_erengrad_boyars_affronted:0 "Merchants at Court"
+ wh_kis_erengrad_boyars_affronted_desc:0 "The boyars resent the guilds raised by the Tzar's charter."
+ wh_kis_erengrad_guilds_refused:0 "Petition Refused"
+ wh_kis_erengrad_guilds_refused_desc:0 "The Tzar has refused the Erengrad guilds' petition."

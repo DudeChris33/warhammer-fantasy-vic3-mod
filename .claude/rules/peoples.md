@@ -61,6 +61,8 @@ The Lizardmen are four cultures, `slann`, `skink`, `saurus`, `kroxigor` (`common
 - **Day-1 jobs are typed pop rows**, since a `create_pop` with no `pop_type` spawns a laborer (vanilla `DEFAULT_POP_TYPE`): in `mapgen/config/pop_history/state_overrides.json` the temple-cities' Kroxigor start as laborers, and Saurus, LZA-LZE's Kroxigor and Skinks are untyped (so they start as laborers and drift to subsistence work). Never type a `peasants` row: `peasants` cannot be unemployed (`unemployment = no`), and typed Saurus peasants with no subsistence job tripped an engine assertion on the 2026-11-28 load. The temple-cities' day-1 barracks are staffed by Saurus only through the `barracks_staff` carve (`worldgen/pop_history.py`, [testing.md](testing.md)), which needs the pop pass to run again after `generate_military_history.py`.
 - No Slann pops are placed at start (`mapgen/config/pop_history/state_overrides.json` mixes skink/saurus/kroxigor only); Slann appear as characters, though `lizardmen_slann` exists so a Slann pop would have a class.
 
+**Culture-tied laws in a vanilla law group.** The second instance after the caste law: `law_free_stanitsas` (`common/laws/01_land_reform.txt`, #12081), Kislev's land-reform law. It sits in vanilla's `lawgroup_land_reform` as a `parent = law_tenant_farmers` variant, so it inherits that law's ideological stances; `is_visible` limits it to countries with a primary culture of `heritage_kislevite_human`; and its `country_can_found_cossack_host_bool` modifier is what lets a country found Stanitsas (`building_cossack_host`, #12088). `KIS` starts with it (`mapgen/config/country_history/01_kislev.json`). Copy this shape (vanilla group, `parent`, heritage-gated `is_visible`) for the next people-specific law rather than adding a law group.
+
 ### Profession-keyed estates: Bretonnia (#12183)
 
 A Bretonnian noble and peasant share one culture, so the estates key on **profession**, not species (shape: vanilla `social_classes/01_edo_system.txt`). A class is `allowed_professions` plus `pop_criteria` and is not stored: a pop's class follows its current work. Decisions 1 to 7 of #12183 are open with Chris; each comment names the line that reverses it.
@@ -166,7 +168,7 @@ TAG = {
   `principality`, `goblin` as a disclosed stand-in culture, no capital, no homelands in its
   states, no legend entry. Never paint it and never rename it into a real polity.
 - **Other decentralized start tags** exist besides `UNO`: `LZA`-`LZE` (Lustria's wild Lizardmen holdings,
-  #10181). They are painted and have legend entries, take `law_chiefdom` (from their `country_history`
+  #10181) and `TRC` (the Ungols of the Troll Country, #12209). They are painted and have legend entries, take `law_chiefdom` (from their `country_history`
   data, emitted with the rest of the package since #6638 phase B) and a native-conscription level (`native_conscription` in their `country_history` data, emitted as
   `effect_native_conscription_<N>`; a decentralized tag gets no tax lines, #10182), and get **no buildings**: `building_history.py` leaves decentralized owners out (vanilla
   `has_economy = no`), so they need no `profiles.json` row.

@@ -2,7 +2,7 @@
 # law_chiefdom and law_elder_council are visible/enactable to these as well as to decentralized countries.
 # Kurgan realms join once their culture is defined (#8468): add its id to the OR below.
 # unrecognized AND a tribal culture, so the Skaven, Tomb Kings, Lizardmen and Strigoi do not qualify,
-# nor the recognized Kislev realms with an Ungol culture (KIS, ERE, UVE).
+# nor the recognized Kislev realms with an Ungol culture (KIS, ERE, PRA).
 wh_country_is_tribal_realm = {
 	is_country_type = unrecognized
 	OR = {
