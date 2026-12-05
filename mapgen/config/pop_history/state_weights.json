@@ -306,8 +306,8 @@
    "canon_cities": []
   },
   "STATE_CARCASSONNE": {
-   "area_px": 2547,
-   "arable_milli": 703284,
+   "area_px": 2568,
+   "arable_milli": 812966,
    "cities": 1,
    "canon_cities": []
   },
@@ -848,6 +848,12 @@
   "STATE_GLADE_OF_ETERNAL_MOONLIGHT": {
    "area_px": 868,
    "arable_milli": 453818,
+   "cities": 1,
+   "canon_cities": []
+  },
+  "STATE_GLANBORIELLE": {
+   "area_px": 2547,
+   "arable_milli": 703284,
    "cities": 1,
    "canon_cities": []
   },
@@ -2346,7 +2352,7 @@
   "STATE_NORTH_QUENELLES": {
    "area_px": 1527,
    "arable_milli": 716941,
-   "cities": 0,
+   "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTH_SHIFTING_ISLES": {
@@ -3230,12 +3236,6 @@
   "STATE_WEST_AVERLAND": {
    "area_px": 2562,
    "arable_milli": 2195022,
-   "cities": 1,
-   "canon_cities": []
-  },
-  "STATE_WEST_CARCASSONNE": {
-   "area_px": 2568,
-   "arable_milli": 812966,
    "cities": 1,
    "canon_cities": []
   },

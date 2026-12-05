@@ -1419,8 +1419,8 @@
       "width": 4,
       "name": "river_0124",
       "state_keys": [
-        "STATE_CARCASSONNE",
-        "STATE_EASTERN_IRRANAS"
+        "STATE_EASTERN_IRRANAS",
+        "STATE_GLANBORIELLE"
       ]
     },
     {
@@ -1443,8 +1443,8 @@
       "name": "river_0126",
       "state_keys": [
         "STATE_BREGANALLE",
-        "STATE_EASTERN_IRRANAS",
-        "STATE_WEST_CARCASSONNE"
+        "STATE_CARCASSONNE",
+        "STATE_EASTERN_IRRANAS"
       ]
     },
     {
@@ -1454,7 +1454,7 @@
       "width": 4,
       "name": "river_0127",
       "state_keys": [
-        "STATE_CARCASSONNE",
+        "STATE_GLANBORIELLE",
         "STATE_NOVALONE_PASS"
       ]
     },
@@ -1487,7 +1487,7 @@
       "width": 4,
       "name": "river_0130",
       "state_keys": [
-        "STATE_CARCASSONNE",
+        "STATE_GLANBORIELLE",
         "STATE_NOVALONE_PASS"
       ]
     },
@@ -1500,7 +1500,7 @@
       "state_keys": [
         "STATE_CARCASSONNE",
         "STATE_EASTERN_IRRANAS",
-        "STATE_WEST_CARCASSONNE"
+        "STATE_GLANBORIELLE"
       ]
     },
     {

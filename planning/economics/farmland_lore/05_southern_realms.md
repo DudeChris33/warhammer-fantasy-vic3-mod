@@ -180,6 +180,12 @@ at or below typical.
 
 ## 2. Per-state entries
 
+**Renamed 2026-12-04 (#12185).** Two Carcassonne states were renamed, keys included (Chris's ruling 25); ids,
+provinces and anchors are unchanged. West Carcassonne (`STATE_WEST_CARCASSONNE`, anchor 3904,1052), which holds
+Castle Carcassonne, is now Carcassonne (`STATE_CARCASSONNE`); the former Carcassonne (anchor 3974,1064) is now
+Glanborielle (`STATE_GLANBORIELLE`). The headings below carry the new keys; the body text and the row block are the
+2026-11-19/20 record and keep the old names.
+
 Entries are in file order.
 
 ### 2.0 Notes that apply to several entries
@@ -497,7 +503,7 @@ Entries are in file order.
   north-east hold the step at 0. Mediterranean +1 would give nearly the same size (107 against 115). Raw
   arable 115, one Lombardy. **Tier A.** Open question 4.
 
-### STATE_WEST_CARCASSONNE — West Carcassonne
+### STATE_CARCASSONNE — Carcassonne, formerly West Carcassonne
 
 - **Identity.** The ducal heart of Carcassonne: Castle Carcassonne, on an island in the River Songez, the
   westernmost Brienne tributary wholly inside the dukedom (fandom:Castle Carcassonne), with Embrun (Total War
@@ -766,7 +772,7 @@ Entries are in file order.
 - **Climate layer.** BSk 100 %: steppe.
 - **Proposal.** highland_alpine, step 0, pasture; livestock. Raw arable 1 (floor applies). **Tier B.**
 
-### STATE_CARCASSONNE — Carcassonne
+### STATE_GLANBORIELLE — Glanborielle, formerly Carcassonne
 
 - **Identity.** Eastern Carcassonne, toward Athel Loren and the Vaults: Salignac-la-Rouge and Turin (Total
   War names) and Summersfall Fort, a hill fort "in the east of Carcassonne" (fandom:Summersfall Fort [Knights
