@@ -1,0 +1,31 @@
+﻿l_english:
+ # Bretonnia's government types and ruler titles (#12189, epic #12180). Gated in common/scripted_triggers/07_wh_bretonnia_triggers.txt.
+ # The crown type reuses vanilla's RULER_TITLE_KING, _QUEEN, _PRINCE and _PRINCESS. Citations are the Warhammer Fantasy wiki's
+ # footnotes and the epic's lore dossier, not first-hand reads of the books. Vic3 has no consort title, so none is defined.
+
+ # invented: canon names no government form for the crown; the form follows the Empire's "Imperial Crown"
+ gov_wh_bretonnian_crown:0 "Crown of Bretonnia"
+ gov_wh_bretonnian_crown_desc:0 "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_KING|q$')] or [Concept('concept_ruler','$RULER_TITLE_QUEEN|q$')].
+
+$TRANSFER_OF_POWER_NAME_DESC$"
+
+ # wiki prose, "the cursed dukedom" (Mousillon page; its footnote not traced)
+ gov_wh_red_duke:0 "Cursed Dukedom"
+ gov_wh_red_duke_desc:0 "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_RED_DUKE|q$')] or [Concept('concept_ruler','$RULER_TITLE_RED_DUCHESS|q$')].
+
+$TRANSFER_OF_POWER_NAME_DESC$"
+
+ # invented: the realm of a Margrave (line 17 of the #12189 title table)
+ gov_wh_margraviate:0 "Margraviate"
+ gov_wh_margraviate_desc:0 "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_MARGRAVE|q$')] or [Concept('concept_ruler','$RULER_TITLE_MARGRAVINE|q$')].
+
+$TRANSFER_OF_POWER_NAME_DESC$"
+
+ # canon: "the title of the Red Duke belongs to multiple Vampires" (Werner, The Red Duke, prologue, as the wiki cites it); TW names the lord The Red Duke
+ RULER_TITLE_RED_DUKE:0 "Red Duke"
+ # invented: the female form
+ RULER_TITLE_RED_DUCHESS:0 "Red Duchess"
+ # TW: Cassyon "is also known as the Margrave of Parravon, a title often used in formal letters" (the wiki cites Total War: Warhammer)
+ RULER_TITLE_MARGRAVE:0 "Margrave"
+ # invented: the female form
+ RULER_TITLE_MARGRAVINE:0 "Margravine"
