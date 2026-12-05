@@ -514,7 +514,7 @@
       "state_key": "STATE_CARCASSONNE",
       "worksheet_name": "Carcassonne",
       "name": "Carcassonne",
-      "land_px": 2547,
+      "land_px": 2568,
       "dominant": "Cfa",
       "shares": {
         "Cfa": 1.0
@@ -1417,6 +1417,16 @@
       "dominant": "Cfb",
       "shares": {
         "Cfb": 1.0
+      }
+    },
+    {
+      "state_key": "STATE_GLANBORIELLE",
+      "worksheet_name": "Glanborielle",
+      "name": "Glanborielle",
+      "land_px": 2547,
+      "dominant": "Cfa",
+      "shares": {
+        "Cfa": 1.0
       }
     },
     {
@@ -3978,16 +3988,6 @@
       "dominant": "Df",
       "shares": {
         "Df": 1.0
-      }
-    },
-    {
-      "state_key": "STATE_WEST_CARCASSONNE",
-      "worksheet_name": "West Carcassonne",
-      "name": "West Carcassonne",
-      "land_px": 2568,
-      "dominant": "Cfa",
-      "shares": {
-        "Cfa": 1.0
       }
     },
     {
