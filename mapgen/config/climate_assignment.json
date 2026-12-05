@@ -2546,14 +2546,14 @@
    ],
    "states": [
     {
-     "state": "STATE_CARCASSONNE",
+     "state": "STATE_GLANBORIELLE",
      "anchor": [
       3974,
       1064
      ]
     },
     {
-     "state": "STATE_WEST_CARCASSONNE",
+     "state": "STATE_CARCASSONNE",
      "anchor": [
       3904,
       1052

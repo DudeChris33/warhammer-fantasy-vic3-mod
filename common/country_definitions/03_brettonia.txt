@@ -144,7 +144,7 @@ CAR = {
 	tier = principality
 	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
-	capital = STATE_WEST_CARCASSONNE # Carcassonne
+	capital = STATE_CARCASSONNE # Carcassonne
 }
 
 ################ BRI — Brionne; the river dukedom of hard men ################
