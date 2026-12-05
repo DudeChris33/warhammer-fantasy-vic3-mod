@@ -496,6 +496,8 @@ dynamite = {
 		country_resource_discovery_chance_mult = 0.25
 	}
 
+	# [1.15.3 port] vanilla's on_researched = { custom_tooltip = dynamite_mountain_construction_tt } left out: the mod has no mountain state traits to carry the bonus
+
 	unlocking_technologies = {
 		nitroglycerin
 	}

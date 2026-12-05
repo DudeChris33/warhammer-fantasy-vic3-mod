@@ -46,7 +46,7 @@
   "tags": {
     "KIS": {
       "confidence": "medium",
-      "note": "United Kislev (#12081): one Tzardom holding all the oblasts at the start date; the other nine Kislev tags own nothing (dormant/01_kislev.json). Everything not overridden is the region baseline.",
+      "note": "United Kislev (#12081): one Tzardom holding all the oblasts at the start date; PRA, UNG and ERE own nothing and are releasable (#12082); the other six Kislev tags are retired. Everything not overridden is the region baseline.",
       "laws": {
         "lawgroup_distribution_of_power": "law_autocracy",
         "lawgroup_land_reform": "law_free_stanitsas"
@@ -59,6 +59,18 @@
         "laws.lawgroup_land_reform": {
           "source": "canon: WFB Kislev (stanitsas, armed self-governing villages under atamans, RotIQ pp.23, 30-33, 105, cited via the wiki, not read first-hand; see the comment on law_free_stanitsas in common/laws/01_land_reform.txt)",
           "why": "Kislevite peasants are free armed villagers owing the Tzar riders, not serfs; the mod's own Kislev land-reform law carries it and lets the country found Stanitsas."
+        }
+      }
+    },
+    "TRC": {
+      "profile": "ungol_tribe",
+      "confidence": "low",
+      "note": "Ungols of the Troll Country (#12209): the decentralized Ungol clans of Troll Country, Sturen Ridge and Chamon Dharek, which Kislev claims. The shared Ungol tribal package; as a decentralized tag it gets no tax lines, no buildings and no army.",
+      "native_conscription": 10,
+      "justify": {
+        "native_conscription": {
+          "source": "engine: vanilla common/history/countries/pat - patagonia.txt (a decentralized start country takes effect_native_conscription_10), as the LZA-LZE holdings (19_lustria.json)",
+          "why": "The required levy level of a decentralized owner, at the vanilla and Lizardmen-holding value: the clans muster riders, no standing host."
         }
       }
     }

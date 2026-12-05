@@ -31,6 +31,7 @@ AVL_alarielle_template = {
 # Note: Home region is the tag's non-canon capital state (Tor Caled is not placeable).
 CAL_imrik_template = {
 	first_name = WHCHAR_CAL_imrik_first
+	last_name = of_Caledor # Imrik has no surname; without one the engine drew a random high_elf noble "of <kingdom>" and gave Caledor's king "of Tiranoc" (2026-11-29). Key from common/cultures/high_elf.txt.
 	historical = yes
 	culture = cu:high_elf
 	religion = rel:cult_of_asuryan

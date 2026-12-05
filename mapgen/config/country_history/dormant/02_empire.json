@@ -169,6 +169,11 @@
           "why": "No public schools or health."
         }
       }
+    },
+    "SCU": {
+      "profile": "skaven_placeholder",
+      "confidence": "low",
+      "note": "Skaven clan: Clan Scruten (Drakwald, near Middenheim); replaces the placeholder (#10199). Owns nothing at start; dormant (Chris, 2026-12-03, #12132: until under-cities and warbands can be represented); its Drakwald province went to MID."
     }
   }
 }

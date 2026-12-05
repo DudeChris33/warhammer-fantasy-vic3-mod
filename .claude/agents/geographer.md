@@ -1,6 +1,6 @@
 ---
 name: geographer
-description: Review panel — physical plausibility: terrain, elevation, climate, coastlines, rivers and watersheds
+description: "Review panel — physical plausibility: terrain, elevation, climate, coastlines, rivers and watersheds"
 tools: Bash, Read, Grep, Glob
 model: opus
 ---

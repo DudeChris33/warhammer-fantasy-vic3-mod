@@ -1,0 +1,19 @@
+﻿l_english:
+ # Army (military formation) names, the `name` of create_military_formation in the generated
+ # common/history/military_formations; keyed per tag in mapgen/config/military_history/formations.json `army_names` (#12092).
+ # invented; element: the pulk, the rotas of the stanitsas pooled under a boyar (kislev-lore-dossier s5)
+ wh_army_kis_tzars_pulk:0 "The Tzar's Pulk"
+ # Source: the Southern Oblast, a canon region (WFRP2 Realm of the Ice Queen pp.54-55)
+ wh_army_kis_southern_oblast_pulk:0 "Southern Oblast Pulk"
+ # Source: Irinasgrad, on the Urskoy (official The Old World map); not Bolgasgrad, which lies in the Eastern Oblast (RotIQ p.56; loremaster review, #12092)
+ wh_army_kis_irinasgrad_pulk:0 "Irinasgrad Pulk"
+ # Source: the march boyar Ivan Straghov, c. 2500 (Daemonslayer)
+ wh_army_kis_straghov_march:0 "Straghov March"
+ # Source: Praag, whose citadel barracks the pulks (wiki "Citadel of Praag"; WFRP2 Realm of the Ice Queen pp.69-76)
+ wh_army_kis_praag_pulk:0 "Praag Pulk"
+ # Source: Erengrad (WFRP2 Realm of the Ice Queen p.61)
+ wh_army_kis_erengrad_pulk:0 "Erengrad Pulk"
+ # Source: Zoishenk, the pulk muster point of the Northern Oblast (WFRP2 Realm of the Ice Queen pp.58-59)
+ wh_army_kis_zoishenk_pulk:0 "Zoishenk Pulk"
+ # invented; element: each Ungol krug owes a horse-archer rota every spring (WFRP2 Realm of the Ice Queen p.105)
+ wh_army_kis_ungol_rotas:0 "The Ungol Rotas"

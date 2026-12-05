@@ -23,6 +23,7 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import shutil
 import sys
@@ -155,7 +156,12 @@ def run_fixture_check(fixture: Path) -> None:
     assert t["AAA"].armies[2].units == [("STATE_BETA", "combat_unit_type_cuirassiers", 1)]
     assert [f.name for f in t["CCC"].fleets] == ["fx_formation_ccc_fleet"] and [f.name for f in t["AAA"].fleets] == [None]
     assert "\t\t\thq_region = sr:region_west\n\t\t\tname = fx_formation_aaa_first\n" in texts["01_west.txt"]
-    assert not any(a.name for a in t["BBB"].armies), "an unnamed tag emits no name"
+    # army names (#12092): BBB has no names row; its one army, home GAMMA, takes its army_names key, and the report
+    # lists it under "Army names" only (the names-block table keeps AAA's and CCC's)
+    assert [(a.home(), a.name) for a in t["BBB"].armies] == [("STATE_GAMMA", "wh_army_bbb_gamma")]
+    assert texts["01_west.txt"].count("name = wh_army_bbb_gamma") == 1
+    report = mh.markdown_report(cfg, world, p)
+    assert "| BBB | STATE_GAMMA | east | 2 | wh_army_bbb_gamma |" in report and "`wh_army_bbb_gamma`" not in report
     # commanders (#12136): a general in AAA's first army and an admiral in CCC's fleet, each created after the
     # formation block and moved into it; the formation saves its own name key as its scope
     assert (t["AAA"].armies[0].name, t["AAA"].armies[0].commanders) == ("fx_formation_aaa_first", ["fx_general_template"])
@@ -221,6 +227,36 @@ def run_fixture_check(fixture: Path) -> None:
     refuses(edit(lambda d: d["factions"]["plain"]["mix"].__setitem__("cavalry", 50)), "mix must sum to 100")
     refuses(edit(lambda d: d["factions"]["plain"].pop("source")), "missing 'source'")
     refuses(edit(lambda d: d["navies"].__setitem__("DDX", {"weight": 1})), "missing 'source'")
+    # army names: a key that is no army's home (the layout moved), a malformed loc key, a key with no loc entry, a key
+    # the names block also uses
+    refuses(edit(lambda d: d["tags"]["BBB"]["army_names"].__setitem__("STATE_ALPHA", "fx_formation_spare")),
+            "name no army's home state")
+    refuses(edit(lambda d: d["tags"]["BBB"]["army_names"].__setitem__("STATE_GAMMA", "Bad Key")), "army_names must map")
+    refuses(edit(lambda d: d["tags"]["BBB"]["army_names"].__setitem__("STATE_GAMMA", "wh_army_missing")),
+            "no localization entry for wh_army_missing")
+    # one army, two names: a key on an army the names block already names; a detachment is never a home; an army
+    # with no key stays unnamed
+    for armies, needle in (([mh.Army("region_west", [("STATE_DELTA", "x", 4)], "fx_formation_aaa_first")], "already names"),
+                           ([mh.Army("region_west", [("STATE_DELTA", "x", 1)], "fx_formation_aaa_guard", True)],
+                            "name no army's home state")):
+        try:
+            mh._name_armies(dataclasses.replace(t["AAA"], armies=armies), {"STATE_DELTA": "fx_formation_spare"})
+        except mh.MilitaryHistoryError as exc:
+            assert needle in str(exc), exc
+        else:
+            raise AssertionError(f"expected a MilitaryHistoryError containing {needle!r}")
+    pair = [mh.Army("region_west", [("STATE_DELTA", "x", 4), ("STATE_BETA", "x", 1)]),
+            mh.Army("region_west", [("STATE_DELTA", "x", 1), ("STATE_BETA", "x", 3)])]
+    mh._name_armies(dataclasses.replace(t["AAA"], armies=pair), {"STATE_DELTA": "fx_formation_spare"})
+    assert [a.name for a in pair] == ["fx_formation_spare", None], [a.name for a in pair]
+    # a key whose state is the home of two armies names neither silently: it stops the run
+    twin = [mh.Army("region_west", [("STATE_DELTA", "x", 4)]), mh.Army("region_west", [("STATE_DELTA", "x", 3)])]
+    try:
+        mh._name_armies(dataclasses.replace(t["AAA"], armies=twin), {"STATE_DELTA": "fx_formation_spare"})
+    except mh.MilitaryHistoryError as exc:
+        assert "home state of more than one army" in str(exc), exc
+    else:
+        raise AssertionError("expected a MilitaryHistoryError for a shared home state")
     # a listed navy whose owner holds no port hub province (GAMMA's hub moves to BBB's slice: CCC is left portless)
     refuses(None, "owns no port hub province",
             game_mutate=lambda g: _replace(g / "map_data" / "state_regions" / "02_east.txt", "port = x000004", "port = x000005"))

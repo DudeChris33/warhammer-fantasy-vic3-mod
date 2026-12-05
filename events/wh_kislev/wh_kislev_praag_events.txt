@@ -1,0 +1,286 @@
+﻿namespace = wh_kislev_praag
+
+# Kislev's "The Praag Question" (#12091): common/journal_entries/wh_kislev_praag.txt. Root is c:KIS throughout.
+# Canon: Ungol z'ras, three secessions, then a Gospodar Duke answerable to the throne (RotIQ pp.69-76); Bolgasgrad's
+# "strong-minded" boyars and crown appointees who go native (RotIQ p.56). The mechanic and its numbers are INVENTED.
+# No Storm of Chaos material (Chris, 2026-10-12).
+
+# The Z'ra's demands. Confirm his rights (defiance down, crown authority down) or press him (the reverse). Once Praag is
+# quiet and the crown strong, the Tzar may instead set a Duke over the city, which completes the entry.
+wh_kislev_praag.1 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_praag.1.t
+	desc = wh_kislev_praag.1.d
+	flavor = wh_kislev_praag.1.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	cooldown = { days = normal_modifier_time }
+
+	trigger = {
+		# triggered by journal entry - je_wh_kislev_praag [on_yearly_pulse]
+		exists = c:KIS
+		this = c:KIS
+		has_variable = wh_kis_praag_defiance
+	}
+
+	option = { # confirm the Z'ra's rights
+		name = wh_kislev_praag.1.a
+		default_option = yes
+		change_variable = { name = wh_kis_praag_defiance subtract = 15 }
+		clamp_variable = { name = wh_kis_praag_defiance min = 0 max = 100 }
+		custom_tooltip = wh_kislev_praag.1.a.tt
+		add_modifier = {
+			name = wh_kis_praag_rights_confirmed
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 3
+		}
+	}
+
+	option = { # press the Z'ra
+		name = wh_kislev_praag.1.b
+		change_variable = { name = wh_kis_praag_defiance add = 10 }
+		clamp_variable = { name = wh_kis_praag_defiance min = 0 max = 100 }
+		custom_tooltip = wh_kislev_praag.1.b.tt
+		add_modifier = {
+			name = wh_kis_praag_zra_pressed
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	option = { # appoint a Duke of Praag; INVENTED thresholds
+		name = wh_kislev_praag.1.c
+		trigger = {
+			var:wh_kis_praag_defiance <= 20
+			authority >= 50
+		}
+		set_variable = wh_kis_praag_duke
+		custom_tooltip = wh_kislev_praag.1.c.tt
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+# Bolgasgrad. The crown's appointee in this hub of the Eastern Oblast has gone native among its boyars (RotIQ p.56).
+wh_kislev_praag.2 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_praag.2.t
+	desc = wh_kislev_praag.2.d
+	flavor = wh_kislev_praag.2.f
+
+	event_image = {
+		video = "europenorthamerica_rich_and_poor"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	cooldown = { days = very_long_modifier_time }
+
+	trigger = {
+		# triggered by journal entry - je_wh_kislev_praag [on_yearly_pulse]
+		exists = c:KIS
+		this = c:KIS
+		has_variable = wh_kis_praag_defiance
+		owns_entire_state_region = STATE_EASTERN_OBLAST
+	}
+
+	immediate = {
+		ig:ig_landowners ?= { save_scope_as = boyars_scope }
+	}
+
+	option = { # recall him
+		name = wh_kislev_praag.2.a
+		default_option = yes
+		add_modifier = {
+			name = wh_kis_bolgasgrad_recalled
+			days = normal_modifier_time
+		}
+		scope:boyars_scope ?= {
+			add_modifier = {
+				name = wh_kis_bolgasgrad_boyars_slighted
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	option = { # leave him
+		name = wh_kislev_praag.2.b
+		change_variable = { name = wh_kis_praag_defiance add = 5 }
+		clamp_variable = { name = wh_kis_praag_defiance min = 0 max = 100 }
+		custom_tooltip = wh_kislev_praag.2.b.tt
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# Praag secedes under its Z'ra (fired by the entry's failure). PRA takes the states of its release list that Kislev still
+# holds (common/country_creation/01_kislev_releasables.txt). Kislev lets it go or fights to take Praag back.
+wh_kislev_praag.3 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_praag.3.t
+	desc = wh_kislev_praag.3.d
+	flavor = wh_kislev_praag.3.f
+
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = c:KIS
+		this = c:KIS
+		NOT = { exists = c:PRA }
+		owns_entire_state_region = STATE_EASTERN_OBLAST
+	}
+
+	immediate = {
+		if = {
+			limit = { owns_entire_state_region = STATE_THE_TAIGA }
+			create_country = {
+				tag = PRA
+				origin = root
+				state = s:STATE_EASTERN_OBLAST.region_state:KIS
+				state = s:STATE_THE_TAIGA.region_state:KIS
+			}
+		}
+		else = {
+			create_country = {
+				tag = PRA
+				origin = root
+				state = s:STATE_EASTERN_OBLAST.region_state:KIS
+			}
+		}
+		c:PRA ?= { save_scope_as = praag_scope }
+		remove_variable = wh_kis_praag_defiance
+	}
+
+	option = { # let Praag go
+		name = wh_kislev_praag.3.a
+		default_option = yes
+		custom_tooltip = wh_kislev_praag.3.a.tt
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	option = { # fight to take it back
+		name = wh_kislev_praag.3.b
+		if = {
+			limit = { exists = scope:praag_scope }
+			# The return_state war goal is valid only on a state Kislev claims (common/war_goal_types/21_return_state.txt).
+			s:STATE_EASTERN_OBLAST = { add_claim = root }
+			create_diplomatic_play = {
+				name = wh_kislev_praag_war
+				target_country = scope:praag_scope
+				type = dp_return_state
+				target_state = s:STATE_EASTERN_OBLAST.region_state:PRA
+				add_war_goal = {
+					holder = root
+					type = return_state
+					target_state = s:STATE_EASTERN_OBLAST.region_state:PRA
+				}
+			}
+		}
+		ai_chance = {
+			base = 3
+		}
+	}
+}
+
+# A Duke for Praag: the z'ras end (fired by the entry's completion). Canon: after the third secession, "a representative of
+# the tzar", a Gospodar Duke, rules Praag (RotIQ pp.69, 72, 75).
+wh_kislev_praag.4 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_praag.4.t
+	desc = wh_kislev_praag.4.d
+	flavor = wh_kislev_praag.4.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = c:KIS
+		this = c:KIS
+	}
+
+	option = {
+		name = wh_kislev_praag.4.a
+		default_option = yes
+		add_modifier = { name = wh_kis_duke_of_praag }
+		remove_variable = wh_kis_praag_duke
+		remove_variable = wh_kis_praag_defiance
+	}
+}
+
+# Praag stays in the Tzardom without a reckoning (fired by the entry's dated completion).
+wh_kislev_praag.5 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_praag.5.t
+	desc = wh_kislev_praag.5.d
+	flavor = wh_kislev_praag.5.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = c:KIS
+		this = c:KIS
+	}
+
+	option = {
+		name = wh_kislev_praag.5.a
+		default_option = yes
+		remove_variable = wh_kis_praag_defiance
+	}
+}

@@ -376,6 +376,12 @@
    "source": "inferred: tech tier 5 (mapgen/config/country_history); canon: Kislev is a poor frontier realm of peasants, boyar estates and a few great towns (WFRP Realm of the Ice Queen, via the kislev-lore-dossier wiki footnotes, not first-hand reads)",
    "why": "Tier 5: agrarian realm; most pops are poor and unlettered. Kept low/low for the one 17-state Tzardom (#12086): only Kislev city, Praag and Erengrad are real centres, so no wealth or literacy lift for the realm as a whole."
   },
+  "TRC": {
+   "wealth": "low",
+   "literacy": "very_low",
+   "source": "inferred: as the decentralized Lizardmen holdings (LZA-LZE); canon gives no figures",
+   "why": "A decentralized herding people with no economy and no schools: the holdings' low wealth and very low literacy."
+  },
   "KVE": {
    "wealth": "low",
    "literacy": "very_low",

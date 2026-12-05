@@ -18,7 +18,7 @@ bird_flock_east_atlantic = {
 	breeding_latitude = { 2600 3400 }
 	wintering_latitude = { 900 2044 }
 	
-	breeding_regions = { region_norsca region_brettonia region_the_empire } # [#10327] was: region_northern_europe region_western_europe region_russia
+	breeding_regions = { region_norsca region_brettonia region_western_empire region_southern_empire } # [#10327] was: region_northern_europe region_western_europe region_russia; [#12167] region_the_empire split into the western and southern Empire regions
 	wintering_regions = { region_southern_realms region_southlands } # [#10327] was: region_west_africa region_north_africa
 	
 	depart_in = { spring }
@@ -48,7 +48,7 @@ bird_flock_black_sea_mediterranean = {
 	breeding_latitude = { 2600 3400 }
 	wintering_latitude = { 900 2044 }
 	
-	breeding_regions = { region_the_empire region_kislev region_northern_badlands } # [#10327] was: region_central_europe region_eastern_europe region_russia
+	breeding_regions = { region_western_empire region_southern_empire region_northern_kislev region_southern_kislev region_northern_badlands } # [#10327] was: region_central_europe region_eastern_europe region_russia; [#12167] region_the_empire and region_kislev split in two each
 	wintering_regions = { region_land_of_the_dead region_southlands } # [#10327] was: region_nile_basin region_east_africa
 	
 	depart_in = { spring }
@@ -78,7 +78,7 @@ bird_flock_west_asian_east_african = {
 	breeding_latitude = { 2600 3400 }
 	wintering_latitude = { 900 2044 }
 	
-	breeding_regions = { region_kislev region_northern_worlds_edge_mountains } # [#10327] was: region_russia region_central_asia
+	breeding_regions = { region_northern_kislev region_southern_kislev region_northern_worlds_edge_mountains } # [#10327] was: region_russia region_central_asia; [#12167] region_kislev split into northern and southern Kislev
 	wintering_regions = { region_southern_badlands region_land_of_the_dead } # [#10327] was: region_arabia region_east_africa
 	
 	depart_in = { spring }
