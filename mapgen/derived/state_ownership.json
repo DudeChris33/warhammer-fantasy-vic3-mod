@@ -495,10 +495,10 @@
    "scope": "drawn"
   },
   "STATE_CARCASSONNE": {
-   "id": 501,
+   "id": 93,
    "naming_anchor": [
-    3974,
-    1064
+    3904,
+    1052
    ],
    "owner": "CAR",
    "scope": "drawn"
@@ -1435,6 +1435,15 @@
     963
    ],
    "owner": "ANM",
+   "scope": "drawn"
+  },
+  "STATE_GLANBORIELLE": {
+   "id": 501,
+   "naming_anchor": [
+    3974,
+    1064
+   ],
+   "owner": "CAR",
    "scope": "drawn"
   },
   "STATE_GLOOMWRACK_COAST": {
@@ -4784,15 +4793,6 @@
     992
    ],
    "owner": "AVE",
-   "scope": "drawn"
-  },
-  "STATE_WEST_CARCASSONNE": {
-   "id": 93,
-   "naming_anchor": [
-    3904,
-    1052
-   ],
-   "owner": "CAR",
    "scope": "drawn"
   },
   "STATE_WEST_DARK_LANDS": {

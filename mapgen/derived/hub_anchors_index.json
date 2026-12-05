@@ -4212,8 +4212,8 @@
   {
    "state": "L'Anguille",
    "hub": "port",
-   "name": "Havre-Anguillon",
-   "source": "invented",
+   "name": "Erguy",
+   "source": "TW: Erguy, port near the Dragon's Maw (Man O' War: Corsair campaign map)",
    "anchor": [
     3768,
     714
@@ -4498,8 +4498,8 @@
   {
    "state": "Gisoreux",
    "hub": "mine",
-   "name": "Oisillon",
-   "source": "canon: cr_oldworld_campaign/oisillon (TWW3 Old World mod region table)",
+   "name": "Harran",
+   "source": "canon: Harran, fief of the Earls of Harran in North Gisoreux (Knights of the Grail p. 71); replaces Oisillon (WFRP1, retconned); #12185",
    "anchor": [
     3844,
     779
@@ -4808,8 +4808,8 @@
   {
    "state": "Parravon",
    "hub": "farm",
-   "name": "Champs-P\u00e9gase",
-   "source": "invented",
+   "name": "Parravon Vale",
+   "source": "canon: Parravon Vale, fertile valley with an arable centre running down to the Grismerie, where most of the dukedom lives (Knights of the Grail p. 86)",
    "anchor": [
     3981,
     912
@@ -5005,8 +5005,8 @@
    "province_hex": "xF3FEB3"
   },
   {
-   "state": "Quenelles",
-   "hub": "wood",
+   "state": "North Quenelles",
+   "hub": "city",
    "name": "Viefin",
    "source": "canon: cr_oldworld_campaign/viefin (TWW3 Old World mod region table)",
    "anchor": [
@@ -5337,8 +5337,8 @@
   {
    "state": "Aquitaine",
    "hub": "mine",
-   "name": "Carri\u00e8re-Blanche",
-   "source": "invented",
+   "name": "Desroches",
+   "source": "canon: Desroches, earldom in western Aquitaine (Knights of the Grail pp. 47-50)",
    "anchor": [
     3825,
     977
@@ -5645,8 +5645,8 @@
   {
    "state": "Mousillon",
    "hub": "mine",
-   "name": "Charnier",
-   "source": "invented",
+   "name": "Donjon of Dol",
+   "source": "canon: Donjon of Dol, black granite sea tower on the NW coast of Mousillon (Barony of the Damned)",
    "anchor": [
     3748,
     827
@@ -5885,7 +5885,7 @@
    "province_hex": "x78CAD4"
   },
   {
-   "state": "Land 093 (near Carcassonne)",
+   "state": "Carcassonne",
    "hub": "city",
    "name": "Carcassonne",
    "source": "canon: Carcassonne, Dukedom of Carcassonne (Warhammer Fantasy lore)",
@@ -5907,7 +5907,7 @@
    "province_hex": "x998219"
   },
   {
-   "state": "Land 093 (near Carcassonne)",
+   "state": "Carcassonne",
    "hub": "farm",
    "name": "Embrun",
    "source": "canon: cr_oldworld_campaign/embrun (TWW3 Old World mod region table)",
@@ -5929,7 +5929,7 @@
    "province_hex": "xBD3126"
   },
   {
-   "state": "Land 093 (near Carcassonne)",
+   "state": "Carcassonne",
    "hub": "wood",
    "name": "Dragon Falls",
    "source": "canon: cr_oldworld_campaign/dragon_falls (TWW3 Old World mod region table)",
@@ -5951,7 +5951,7 @@
    "province_hex": "x10B575"
   },
   {
-   "state": "Land 093 (near Carcassonne)",
+   "state": "Carcassonne",
    "hub": "port",
    "name": "Port-Carcassonne",
    "source": "invented",
@@ -5973,7 +5973,7 @@
    "province_hex": "x5B689F"
   },
   {
-   "state": "Land 093 (near Carcassonne)",
+   "state": "Carcassonne",
    "hub": "mine",
    "name": "Mont-Irrana",
    "source": "invented",
@@ -6908,10 +6908,10 @@
    "province_hex": "x4473BF"
   },
   {
-   "state": "Land 492 (near Mousillon)",
+   "state": "Castle Mousillon",
    "hub": "port",
-   "name": "Havre-Noir",
-   "source": "invented",
+   "name": "Grenouille Gate",
+   "source": "canon: Grenouille Gate, fortified wooden customs town on the Grismerie, run by a council of merchant clubs (Barony of the Damned p. 20)",
    "anchor": [
     3792,
     881
@@ -6952,7 +6952,7 @@
    "province_hex": "xA513B2"
   },
   {
-   "state": "Carcassonne",
+   "state": "Glanborielle",
    "hub": "city",
    "name": "Salignac-la-Rouge",
    "source": "canon: cr_oldworld_campaign/salignac_la_rouge (TWW3 Old World mod region table)",
@@ -6974,7 +6974,7 @@
    "province_hex": "x09F951"
   },
   {
-   "state": "Carcassonne",
+   "state": "Glanborielle",
    "hub": "farm",
    "name": "Summersfall Fort",
    "source": "canon: cr_oldworld_campaign/summersfall_fort (TWW3 Old World mod region table)",
@@ -6996,7 +6996,7 @@
    "province_hex": "x899359"
   },
   {
-   "state": "Carcassonne",
+   "state": "Glanborielle",
    "hub": "mine",
    "name": "Turin",
    "source": "canon: cr_oldworld_campaign/turin (TWW3 Old World mod region table)",
@@ -7018,7 +7018,7 @@
    "province_hex": "xCDF4D8"
   },
   {
-   "state": "Carcassonne",
+   "state": "Glanborielle",
    "hub": "port",
    "name": "Port-Salignac",
    "source": "invented",
@@ -7040,7 +7040,7 @@
    "province_hex": "x498A2E"
   },
   {
-   "state": "Carcassonne",
+   "state": "Glanborielle",
    "hub": "wood",
    "name": "Bois-Rouge",
    "source": "invented",
