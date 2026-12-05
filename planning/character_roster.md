@@ -26,9 +26,9 @@ Hand-authored starting characters, one template per character in `common/charact
 | AES | no canon ruler found | — | — | — | — |
 | ANM | no canon ruler found | — | — | — | — |
 | AQL | no canon ruler found | — | — | — | — |
-| AQU | Armand d'Aquitaine | — | — | https://whfb.lexicanum.com/wiki/Aquitaine (Armand d'Aquitaine, Standard Bearer of Bretonnia) | medium |
+| AQU | random duke "d'Aquitaine" (#12188; Armand's unnamed elder brother, KotG p.49) | Armand d'Aquitaine (born 2482, was ruler born 2450) | — | INVENTED duke (ruling 21; Total War names no Aquitaine lord); Armand: https://whfb.lexicanum.com/wiki/Aquitaine, WFRP2 Knights of the Grail p.49 | medium |
 | ARG | Durthu | — | — | Warhammer Armies: Wood Elves (Durthu, Eldest of the Treemen) | medium |
-| ART | no canon ruler found | — | — | — | — |
+| ART | Chilfroy d'Artois | — | — | WFRP2 Knights of the Grail p.52; named for c.2522, reign in 2502 dated by ruling 21 (#12188) | medium |
 | AVE | Marius Leitdorf | — | — | Warhammer Armies: Empire (Elector Count Marius Leitdorf) | high |
 | AVL | Alarielle the Radiant | — | — | Lexicanum "Alarielle"; Warhammer Armies: High Elves 8e pp.58-59 | high |
 | AZL | Kazador Thunderhorn | — | — | https://whfb.lexicanum.com/wiki/Karak_Azul (King Kazador Thunderhorn, Donarkhun clan) | low |
@@ -42,19 +42,19 @@ Hand-authored starting characters, one template per character in `common/charact
 | BNR | Azhag the Slaughterer | — | — | Warhammer Armies: Orcs & Goblins (Azhag the Slaughterer) | high |
 | BOR | Alberic de Bordeleaux | — | — | Warhammer Armies: Bretonnia | high |
 | BPR | no canon ruler found | — | — | — | — |
-| BRI | Theoderic de Brionne | — | — | https://whfb.lexicanum.com/wiki/Brionne (Duke Theodoric of Brionne) | medium |
+| BRI | Theodoric de Brionne | — | — | https://whfb.lexicanum.com/wiki/Brionne (Duke Theodoric of Brionne); WFRP2 Knights of the Grail p.62; named for c.2522, reign in 2502 dated by ruling 21. Spelled Theodoric per ruling 18 (#12188) | medium |
 | BRK | no canon ruler found: left random (Chris, 2026-11-28; an INVENTED Nurglite chieftain was the alternative) | — | — | — | — |
 | BRN | no canon ruler found | — | — | — | — |
 | BSB | Grumlok | — | Gazbag (general) | planning/tag_registry.md BSB row (Bloody Sunz, Grumlok & Gazbag) | low |
 | BTO | no canon ruler found | — | — | — | — |
 | BVR | Byrrnoth Grundadrakk | — | — | Warhammer Armies: Dwarfs (King Byrrnoth Grundadrakk of Barak Varr) | medium |
 | CAL | Imrik | — | — | Lexicanum "Imrik", "Caledor"; Warhammer Armies: High Elves 6e pp.64-65 | high |
-| CAR | Huebald de Carcassonne | — | — | https://whfb.lexicanum.com/wiki/Carcassone (Duke Huebald) | medium |
+| CAR | Huebald de Carcassonne | — | — | https://whfb.lexicanum.com/wiki/Carcassone (Duke Huebald); WFRP2 Knights of the Grail; named for c.2522, reign in 2502 dated by ruling 21 (#12188) | medium |
 | CDU | Jahuthryn Seagleam | — | — | Lexicanum "Citadel of Dusk"; WFRP 4e High Elf Players Guide (gender unverified) | medium |
 | CHR | Thalorien Stormwatch (INVENTED) | — | — | invented; canon names no ruler of Chrace | — |
 | CNT | no canon ruler found | — | — | — | — |
 | COT | Dalloran | — | Tyrion (general) | Lexicanum "Dalloran"; WFRP 4e Sea Wardens of Cothique pp.23-26; Lexicanum "Tyrion" (placement under Cothique is ours) | medium |
-| COU | Louen Leoncoeur | — | Morgiana le Fay (IG leader) | Warhammer Armies: Bretonnia (Fay Enchantress Morgiana le Fay); Warhammer Armies: Bretonnia (King Louen Leoncoeur) | medium |
+| COU | Louen Leoncoeur (born 2465, a disclosed liberty: canon c.2410) | Isabeau (Louen's daughter; age INVENTED) | Morgiana le Fay (IG leader, immortal), Amalric of Gaudaron (IG leader, armed forces), Earl Adalbert of the March (IG leader, landowners) | Warhammer Armies: Bretonnia (Fay Enchantress Morgiana le Fay); Warhammer Armies: Bretonnia (King Louen Leoncoeur); #12188: Isabeau: Lexicanum "Louen Leoncoeur" (B5 p.67; The Court Beneath); Amalric: Warhammer Armies: Bretonnia 6th ed., White Dwarf 310; Adalbert: WFRP2 Knights of the Grail pp.67-70 (all via the wiki, not read first-hand) | medium |
 | CRB | no canon ruler found | — | — | — | — |
 | CRM | Skarsnik | — | — | Warhammer Armies: Orcs & Goblins (Skarsnik, Warlord of the Eight Peaks) | high |
 | DLO | no canon ruler found | — | — | — | — |
@@ -71,7 +71,7 @@ Hand-authored starting characters, one template per character in `common/charact
 | GAS | no canon ruler found | — | — | — | — |
 | GCL | Torinubar | — | — | Lexicanum "Gates of Calith"; Warhammer Armies: Skaven 7e pp.29,31 | medium |
 | GDO | no canon ruler found | — | — | — | — |
-| GIS | no canon ruler found | — | — | — | — |
+| GIS | Hagen de Gisoreux | — | — | WFRP2 Knights of the Grail; Storm of Magic; named for c.2522, reign in 2502 dated by ruling 21 (#12188) | medium |
 | GOR | no canon ruler found | — | — | — | — |
 | GRA | no canon ruler found | — | — | — | — |
 | GRW | no canon ruler found | — | — | — | — |
@@ -99,12 +99,12 @@ Hand-authored starting characters, one template per character in `common/charact
 | KVN | no canon ruler found | — | — | — | — |
 | KZF | no canon ruler found | — | — | — | — |
 | LAH | Neferata | — | — | Warhammer Armies: Vampire Counts (Neferata, Queen of Mysteries) | high |
-| LAN | no canon ruler found | — | — | — | — |
+| LAN | Taubert de L'Anguille | — | — | WFRP2 Knights of the Grail p.45; named for c.2522, reign in 2502 dated by ruling 21 (#12188) | medium |
 | LAU | Queen Marrisith | — | — | Warhammer Fantasy Wiki "Marrisith" (WFRP4 Archives of the Empire I pp.77, 80, 81, written for 2512); Lexicanum "Laurelorn Forest": "the current Queen, Marrisith", citing Archives of the Empire Vol I, "Laurelorn Forest", pp.72-86 (checked 2026-11-28, #12136) | medium |
 | LOT | Finubar the Seafarer | — | Korhil Lionmane (general), Aislinn (admiral) | Lexicanum "Finubar", "Korhil", "Aislinn"; Warhammer Armies: High Elves 4e p.27, 7e pp.50,70, 8e pp.28-31 | high |
 | LUC | no canon ruler found | — | — | — | — |
 | LYB | Khalida Neferher | — | — | Warhammer Armies: Tomb Kings (Queen Khalida of Lybaras) | medium |
-| LYO | Adalhard de Lyonesse | — | — | https://warhammerfantasy.fandom.com/wiki/Lyonesse (Duke Adalhard) | medium |
+| LYO | Adalhard de Lyonesse | — | — | https://warhammerfantasy.fandom.com/wiki/Lyonesse (Duke Adalhard); WFRP2 Knights of the Grail; named for c.2522, reign in 2502 dated by ruling 21 (#12188) | medium |
 | MAG | no canon ruler found | — | — | — | — |
 | MAH | no canon ruler found | — | — | — | — |
 | MAR | Luitpold van Raemerswijk (Staadtholder) | — | Jaan van de Kuypers (IG leader, industrialists: the Merchant Houses) | Warhammer Fantasy Wiki "Luitpold van Rasmerswijk" and "House van Raemerswijk", "Jaan van de Kuypers" (WFRP1 Marienburg: Sold Down the River pp.26, 30-32, 68, all written for 2512; the Staadtholder is chosen yearly from the Ten, MSDtR pp.26-29, so a 2502 tenure is an assumption) | medium |
@@ -112,11 +112,11 @@ Hand-authored starting characters, one template per character in `common/charact
 | MGL | no canon ruler found | — | — | — | — |
 | MID | Boris Todbringer | — | Emil Valgeir (IG leader) | Warhammer Armies: Empire / Storm of Chaos (Ar-Ulric of Middenheim); https://whfb.lexicanum.com/wiki/Elector_Count_of_Middenland | low |
 | MIR | no canon ruler found | — | — | — | — |
-| MNF | no canon ruler found | — | — | — | — |
+| MNF | Folcard de Montfort | — | — | WFRP2 Knights of the Grail p.79; named for c.2522, reign in 2502 dated by ruling 21 (#12188) | medium |
 | MON | no canon ruler found | — | — | — | — |
 | MOO | Hisme Stoutheart (Elder of the Moot) | — | — | Warhammer Fantasy Wiki "Hisme Stoutheart" (Warhammer Armies: The Empire 6th ed. pp.4, 56; 7th ed. p.22, the Halfling Rebellion of 2502; 8th ed. p.13; WFRP2 Sigmar's Heirs pp.24, 59-61; The Prince of Altdorf) | medium |
 | MOR | no canon ruler found | — | — | — | — |
-| MOU | no canon ruler found | — | — | — | — |
+| MOU | the Red Duke, "El Syf" (immortal; general) | — | — | C.L. Werner, The Red Duke; Circle of Blood; Vampire Counts 7th ed.; placement TW (wh_dlc05_vmp_red_duke), a disclosed liberty: canon has him at large in the Forest of Chalons (#12188) | medium |
 | MZN | Astragoth Ironhand | — | Zhatan the Black (general) | Chaos Dwarfs lore (Astragoth Ironhand, High Priest of Hashut); Chaos Dwarfs lore (Zhatan the Black, commander of the Tower of Zharr) | low |
 | NGY | Alith Anar | — | — | Lexicanum "Alith Anar"; Warhammer Armies: High Elves 5e pp.81-82 | medium |
 | NGZ | no ruler character: Nagash is out of scope (#10215) | — | — | — | — |
@@ -126,7 +126,7 @@ Hand-authored starting characters, one template per character in `common/charact
 | ORT | no canon ruler found | — | — | — | — |
 | OSM | Wolfram Hertwig | — | — | Warhammer Fantasy Roleplay 4th ed., Enemy in Shadows Companion (Elector Count of Ostermark, 2512) | low |
 | OST | Valmir von Raukov | — | — | https://whfb.lexicanum.com/wiki/Elector_Count_of_Ostland (ruler from 2502 IC) | high |
-| PAR | no canon ruler found | — | — | — | — |
+| PAR | random duke "d'Parravon" (#12188; Cassyon's unnamed father, KotG p.86) | Cassyon d'Parravon (born 2500) | — | INVENTED duke (ruling 21; Total War names no Parravon lord); Cassyon: WFRP2 Knights of the Grail p.86 | medium |
 | PAV | no canon ruler found | — | — | — | — |
 | PRA | no canon ruler found | — | — | — | — |
 | QUA | no canon ruler found | — | — | — | — |
@@ -178,11 +178,11 @@ Hand-authored starting characters, one template per character in `common/charact
 | ZHU | Barundin Stoneheart | — | Burlok Damminson (IG leader) | Warhammer Armies: Dwarfs (Burlok Damminson, Engineers Guild); Warhammer Chronicles / novel Grudgebearer (King Barundin Stoneheart of Zhufbar) | low |
 | ZND | no canon ruler found | — | — | — | — |
 
-## No canon ruler found (85 tags)
+## No canon ruler found (79 tags)
 
 Left to the `default` template and procedural generation. No placeholder was authored.
 
-- **other** (64): AES AQL ART BAE BHA BIL BJO BLV BPR BRK BRN BTO CNT CRB DLO DON DUN ERE ESS GAS GDO GIS GOR GRA HAS HKN KAS KOR KRD KRV KVE LAN LUC MAG MAH MAR MIR MNF MON MOO MOR MOU NUM ORT PAR PAV PRA QUA RAA RAS REM SAR SNA SOR SRT THG TOB TRA UNG UVE UZK VAR VER ZND
+- **other** (58): AES AQL BAE BHA BIL BJO BLV BPR BRK BRN BTO CNT CRB DLO DON DUN ERE ESS GAS GDO GOR GRA HAS HKN KAS KOR KRD KRV KVE LUC MAG MAH MAR MIR MON MOO MOR NUM ORT PAV PRA QUA RAA RAS REM SAR SNA SOR SRT THG TOB TRA UNG UVE UZK VAR VER ZND
 - **Wood Elf realm** (7): ANM GRW LAU MGL OKP TRG WYD
 - **ruined/abandoned Dwarf hold** (7): DRZ EKR GUN KVN KZF SLV VLG
 - **Skaven clan** (6): ESH MDR SAA SKB SCU SRY
@@ -208,8 +208,9 @@ The mod's trait and ideology lists are vanilla's industrial-era set. Substitutio
 
 ## Canon that cannot be represented
 
-- **Lifespans.** Age handling is not tuned for long-lived races, so birth dates were shortened to a prime-of-life age: Dwarfs (Thorgrim, Ungrim, Belegar, Barundin, Byrrnoth, Alrik, Brokk, Kazador, Kazran, Burlok) have canon ages of one to several centuries, shown as roughly 60 to 90. Gelt (centuries), Kemmler and Astragoth are shortened the same way. Undead, Elves and the Treeman (Vlad, Neferata, Settra, Khatep, Khalida, Kemmler, Orion, Durthu, Naestra, Arahan, every High Elf character (#10456), the Slann Mazdamundi, Xltloc, Huinitenuchli and Adohi-Tehga, and the vampire Harkon) are also set `set_character_immortal = yes`. **Decision for Chris:** whether Dwarfs should be immortal too, since age-based death would end their reigns far earlier than canon.
-- **Heirs.** Only Katarin Bokha and Prince Luitpold (`REI`, #12136) are heirs. Luitpold: the Total War tie-in *The Prince of Altdorf* (set 2502) gives Karl Franz a young son, WFRP4 a legitimised son of Maria-Luise von Walfen who is heir before 2505 (Wolfgang Holswig-Abenauer is Crown Prince only 2505-2512, so he is left out); his birth year 2492 is INVENTED. The crown itself passes by election (#12140), the heir inherits Reikland.
+- **Lifespans.** Age handling is not tuned for long-lived races, so birth dates were shortened to a prime-of-life age: Dwarfs (Thorgrim, Ungrim, Belegar, Barundin, Byrrnoth, Alrik, Brokk, Kazador, Kazran, Burlok) have canon ages of one to several centuries, shown as roughly 60 to 90. Gelt (centuries), Kemmler and Astragoth are shortened the same way. Undead, Elves and the Treeman (Vlad, Neferata, Settra, Khatep, Khalida, Kemmler, Orion, Durthu, Naestra, Arahan, every High Elf character (#10456), the Slann Mazdamundi, Xltloc, Huinitenuchli and Adohi-Tehga, the vampire Harkon, and from #12188 Morgiana le Fay and the Red Duke) are also set `set_character_immortal = yes`. **Decision for Chris:** whether Dwarfs should be immortal too, since age-based death would end their reigns far earlier than canon.
+- **Heirs.** Katarin Bokha, Prince Luitpold (`REI`, #12136) and, from #12188, Isabeau (`COU`), Armand (`AQU`) and Cassyon (`PAR`) are heirs. Luitpold: the Total War tie-in *The Prince of Altdorf* (set 2502) gives Karl Franz a young son, WFRP4 a legitimised son of Maria-Luise von Walfen who is heir before 2505 (Wolfgang Holswig-Abenauer is Crown Prince only 2505-2512, so he is left out); his birth year 2492 is INVENTED. The crown itself passes by election (#12140), the heir inherits Reikland.
+- **Bretonnia court (#12188).** Louen's birth 2465 is a disclosed liberty (ruling 27; canon c.2410, or c.2430 by "over seventy" in 2500). Seven dukes (Theodoric, Huebald, Adalhard, Chilfroy, Hagen, Folcard, Taubert) are named only by WFRP2 Knights of the Grail, written for c.2522, so their reigns in 2502 are dated by ruling 21, not by canon. Aquitaine and Parravon have random dukes of the house (no `historical`, traits or ideology; first name from the culture), with Armand and the infant Cassyon as heirs. The Red Duke rules Mousillon as Total War places him (canon has him at large); canon gives him no personal name, so he shows the crusade name "El Syf", is immortal and has an empty last name, so the engine draws no random one (the Mazdamundi fix). Morgiana is immortal (B6 p.77). No consort: the game has no slot. No Bretonnian general beyond Louen and the Red Duke, and no admiral (#12195).
 - **Kislev court (#12084, Chris 2026-11-27).** KSV was retired (#12082): all seven Kislev characters sit under `KIS` (templates `KIS_*`, loc `WHCHAR_KIS_*`). Canon gives no birth year for any of them, so every birth year is INVENTED: Boris Bokha 2460 (57 in 2517, when canon has him die; the old template said 2455), Katarin Bokha 2493 (inferred from "four years old in 2497"; the old template said 2490), Ivan Petrovich Straghov 2450, Pitr Sergeyev 2475, Tordimir Lubovasyn 2465, Alexei Kovovich 2462, Bianca Ostovich 2470. Four of the seven are attested only later (Sergeyev 2515, Lubovasyn c.2522, Kovovich 2521, Ostovich c.2522) and appear as people who existed, never with their Storm of Chaos stories. Katarin's Ice Witch power is post-2517 canon and is not represented; #12089 owns any trait for it. Ulrika Magdova Straghov was left out here as possibly undead in 2502; #12455 (2026-12-02) adds her as a general from the start: canon has her mortal until Adolphus Krieger turns her c.2505 (inferred from Vampire Counts 8th ed. p.23), born 2484 (INVENTED, 18 at start), and her vampire life is never scripted.
 - **Admirals.** One: Adalmann von Hopfberg, Sea Lord of the First Fleet (`REI`, #12136; WFRP4 Core p.277: senile and committed to the Great Hospice of Frederheim about 2500, the fleet running itself, so the `senile` trait is the canon state; birth 2430 INVENTED). He is created by `mapgen/generate_military_history.py` inside `REI`'s formations block (`names.REI.commanders` in `mapgen/config/military_history/formations.json`) and moved into the fleet with `transfer_to_formation`, so he has no entry in characters history. No other tag has a named canon admiral.
 - **Canon skipped (no matching tag or not alive at 2502):** Luthor Huss, Valten, Josef Bugman, Gotrek, Arkhan the Black, Mannfred von Carstein (template held for #7820, his return arc; canon return 2505 IC), Drazhoath the Ashen (Black Fortress is not a tag), Crusher Zogoth (Broken Tooth; dead before 2502), Greasus Goldtooth (no `GGT` start tag), Mallobaude and Merovech of Mousillon (2502 holder unclear), Ariel and Alarielle (no matching tag), Morvai (End Times only), Caradryan (takes no worldly orders), ULT (formable only, no characters). Invented rulers (no canon name): Thalorien Stormwatch (CHR), Aelindra Goldenwing (ELL), Mirithel Seaguard (FDW).

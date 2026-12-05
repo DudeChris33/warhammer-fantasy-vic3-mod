@@ -3,6 +3,7 @@
 
 # Source: Warhammer Armies: Bretonnia (King Louen Leoncoeur); https://warhammerfantasy.fandom.com/wiki/Louen_Leoncoeur
 # Confidence: high
+# Note: birth 2465 is a disclosed liberty (#12180 ruling 27). Canon has him born c.2410 (Lexicanum, B6 p.12), or c.2430 by the wiki's "over seventy" at his crowning in 2500.
 COU_louen_leoncoeur_template = {
 	first_name = WHCHAR_COU_louen_leoncoeur_first
 	last_name = WHCHAR_COU_louen_leoncoeur_last
@@ -44,6 +45,68 @@ COU_morgiana_le_fay_template = {
 	}
 	on_created = {
 		set_as_interest_group_leader = yes
+		set_character_immortal = yes	# B6 p.77: reborn the moment her body fails (#12188)
+	}
+}
+
+# Source: Lexicanum "Louen Leoncoeur" (B5 p.67; The Court Beneath), Louen's daughter; age INVENTED. Traits random (canon silent).
+# Confidence: low
+COU_isabeau_template = {
+	first_name = WHCHAR_COU_isabeau_first
+	last_name = WHCHAR_COU_louen_leoncoeur_last
+	historical = yes
+	culture = cu:bretonnian
+	religion = rel:the_lady
+	heir = yes
+	noble = yes
+	female = yes
+	birth_date = 2484.1.1
+	interest_group = ig_landowners
+	ideology = ideology_royalist
+	home_region = STATE_COURONNE
+}
+
+# Source: Warhammer Armies: Bretonnia 6th ed. (joins Louen's court after the 2500 coronation); White Dwarf 310 pp.104-107. Birth INVENTED; his interest group is Claude's reading.
+# Confidence: medium
+COU_amalric_template = {
+	first_name = WHCHAR_COU_amalric_first
+	last_name = WHCHAR_COU_amalric_last
+	historical = yes
+	culture = cu:bretonnian
+	religion = rel:the_lady
+	noble = yes
+	birth_date = 2468.1.1
+	interest_group = ig_armed_forces
+	ideology = ideology_traditionalist
+	home_region = STATE_COURONNE
+	traits = {
+		pious
+		brave
+	}
+	on_created = {
+		set_as_interest_group_leader = yes
+	}
+}
+
+# Source: WFRP2 Knights of the Grail pp.67-70 (Earl Adalbert, lord of the March of Couronne, c.2522 frame). Surname INVENTED from his title; birth INVENTED.
+# Confidence: medium
+COU_adalbert_template = {
+	first_name = WHCHAR_COU_adalbert_first
+	last_name = WHCHAR_COU_adalbert_last
+	historical = yes
+	culture = cu:bretonnian
+	religion = rel:the_lady
+	noble = yes
+	birth_date = 2462.1.1
+	interest_group = ig_landowners
+	ideology = ideology_traditionalist
+	home_region = STATE_COURONNE
+	traits = {
+		ambitious
+		basic_political_operator
+	}
+	on_created = {
+		set_as_interest_group_leader = yes
 	}
 }
 
@@ -60,7 +123,7 @@ QUE_tancred_ii_template = {
 	birth_date = 2455.1.1
 	interest_group = ig_landowners
 	ideology = ideology_traditionalist
-	home_region = STATE_GRAVE_OF_CUILEUX
+	home_region = STATE_QUENELLES
 	traits = {
 		brave
 		honorable
@@ -89,9 +152,11 @@ BOR_alberic_template = {
 
 # Source: https://whfb.lexicanum.com/wiki/Brionne (Duke Theodoric of Brionne)
 # Confidence: medium
-BRI_theoderic_template = {
-	first_name = WHCHAR_BRI_theoderic_first
-	last_name = WHCHAR_BRI_theoderic_last
+# Note: named for c.2522 by WFRP2 Knights of the Grail; accession canon silent, so his reign in 2502 is dated by #12180 ruling 21.
+# Note: "Theodoric" per ruling 18 (was Theoderic); traits per KotG p.62, an axe-swinging berserker (was honorable, cautious).
+BRI_theodoric_template = {
+	first_name = WHCHAR_BRI_theodoric_first
+	last_name = WHCHAR_BRI_theodoric_last
 	historical = yes
 	culture = cu:bretonnian
 	religion = rel:the_lady
@@ -100,15 +165,16 @@ BRI_theoderic_template = {
 	birth_date = 2455.1.1
 	interest_group = ig_landowners
 	ideology = ideology_traditionalist
-	home_region = STATE_BREGANALLE
+	home_region = STATE_BRIONNE
 	traits = {
-		honorable
-		cautious
+		brave
+		romantic
 	}
 }
 
 # Source: https://whfb.lexicanum.com/wiki/Carcassone (Duke Huebald)
 # Confidence: medium
+# Note: named for c.2522 by WFRP2 Knights of the Grail; accession canon silent, so his reign in 2502 is dated by #12180 ruling 21.
 CAR_huebald_template = {
 	first_name = WHCHAR_CAR_huebald_first
 	last_name = WHCHAR_CAR_huebald_last
@@ -129,6 +195,7 @@ CAR_huebald_template = {
 
 # Source: https://warhammerfantasy.fandom.com/wiki/Lyonesse (Duke Adalhard)
 # Confidence: medium
+# Note: named for c.2522 by WFRP2 Knights of the Grail; accession canon silent, so his reign in 2502 is dated by #12180 ruling 21.
 LYO_adalhard_template = {
 	first_name = WHCHAR_LYO_adalhard_first
 	last_name = WHCHAR_LYO_adalhard_last
@@ -167,23 +234,183 @@ BAS_bohemond_template = {
 	}
 }
 
-# Source: https://whfb.lexicanum.com/wiki/Aquitaine (Armand d'Aquitaine, Standard Bearer of Bretonnia)
+# Source: INVENTED. Aquitaine's duke in 2502 is unnamed: KotG p.49 has Armand's elder brother hold the seat until he dies in 2519; Total War gives the faction only generic lords (#12180 ruling 21).
+# Note: random first name, traits and ideology from the default template (pattern: vanilla JAP_backup_shogun_template); birth INVENTED, older than his heir.
+AQU_random_duke_template = {
+	first_name = culture
+	last_name = WHCHAR_AQU_armand_d_aquitaine_last
+	culture = cu:bretonnian
+	religion = rel:the_lady
+	ruler = yes
+	noble = yes
+	birth_date = 2472.1.1
+	interest_group = ig_landowners
+	home_region = STATE_AQUITAINE
+}
+
+# Source: https://whfb.lexicanum.com/wiki/Aquitaine (Armand d'Aquitaine, Standard Bearer of Bretonnia); WFRP2 Knights of the Grail p.49 (a reckless, lucky Knight Errant who joins Louen's household after 2500; duke only from 2519)
 # Confidence: medium
+# Note: heir, not ruler (#12180 ruling 21); birth 2482 INVENTED from KotG p.49 (was 2450); traits per KotG p.49 (was honorable, brave).
 AQU_armand_d_aquitaine_template = {
 	first_name = WHCHAR_AQU_armand_d_aquitaine_first
 	last_name = WHCHAR_AQU_armand_d_aquitaine_last
 	historical = yes
 	culture = cu:bretonnian
 	religion = rel:the_lady
-	ruler = yes
+	heir = yes
 	noble = yes
-	birth_date = 2450.1.1
+	birth_date = 2482.1.1
 	interest_group = ig_landowners
 	ideology = ideology_traditionalist
 	home_region = STATE_AQUITAINE
 	traits = {
-		honorable
+		reckless
 		brave
+	}
+}
+
+# Source: WFRP2 Knights of the Grail p.52 (Duke Chilfroy: huge, grim, a brutal law court)
+# Confidence: medium
+# Note: named for c.2522 by WFRP2 Knights of the Grail; accession canon silent, so his reign in 2502 is dated by #12180 ruling 21. Surname by the mod's "de <dukedom>" pattern; birth INVENTED.
+ART_chilfroy_template = {
+	first_name = WHCHAR_ART_chilfroy_first
+	last_name = WHCHAR_ART_chilfroy_last
+	historical = yes
+	culture = cu:bretonnian
+	religion = rel:the_lady
+	ruler = yes
+	noble = yes
+	birth_date = 2462.1.1
+	interest_group = ig_landowners
+	ideology = ideology_traditionalist
+	home_region = STATE_ARTOIS
+	traits = {
+		imposing
+		cruel
+	}
+}
+
+# Source: WFRP2 Knights of the Grail (Duke Hagen, Grail Knight and Louen's close companion); Storm of Magic "Horrors of Arden Forest"
+# Confidence: medium
+# Note: named for c.2522 by WFRP2 Knights of the Grail; accession canon silent, so his reign in 2502 is dated by #12180 ruling 21. Surname by the mod's "de <dukedom>" pattern; birth INVENTED.
+GIS_hagen_template = {
+	first_name = WHCHAR_GIS_hagen_first
+	last_name = WHCHAR_GIS_hagen_last
+	historical = yes
+	culture = cu:bretonnian
+	religion = rel:the_lady
+	ruler = yes
+	noble = yes
+	birth_date = 2466.1.1
+	interest_group = ig_landowners
+	ideology = ideology_traditionalist
+	home_region = STATE_GISOREUX
+	traits = {
+		honorable
+		pious
+	}
+}
+
+# Source: WFRP2 Knights of the Grail p.79 (Duke Folcard: loved by his peasants, holds court on the spot); Warhammer Armies: Bretonnia 6th ed.
+# Confidence: medium
+# Note: named for c.2522 by WFRP2 Knights of the Grail; accession canon silent, so his reign in 2502 is dated by #12180 ruling 21. Surname by the mod's "de <dukedom>" pattern; birth INVENTED.
+MNF_folcard_template = {
+	first_name = WHCHAR_MNF_folcard_first
+	last_name = WHCHAR_MNF_folcard_last
+	historical = yes
+	culture = cu:bretonnian
+	religion = rel:the_lady
+	ruler = yes
+	noble = yes
+	birth_date = 2470.1.1
+	interest_group = ig_landowners
+	ideology = ideology_traditionalist
+	home_region = STATE_MONTFORT
+	traits = {
+		charismatic
+		tolerant
+	}
+}
+
+# Source: WFRP2 Knights of the Grail p.45 (Duke Taubert: a sailor in his youth, ashore 15 years or more by c.2522, hunts Beastmen from Grasgar Castle)
+# Confidence: medium
+# Note: named for c.2522 by WFRP2 Knights of the Grail; accession canon silent, so his reign in 2502 is dated by #12180 ruling 21. Surname is the wiki's; birth INVENTED.
+LAN_taubert_template = {
+	first_name = WHCHAR_LAN_taubert_first
+	last_name = WHCHAR_LAN_taubert_last
+	historical = yes
+	culture = cu:bretonnian
+	religion = rel:the_lady
+	ruler = yes
+	noble = yes
+	birth_date = 2468.1.1
+	interest_group = ig_landowners
+	ideology = ideology_traditionalist
+	home_region = STATE_L_ANGUILLE
+	traits = {
+		reserved
+		brave
+	}
+}
+
+# Source: INVENTED. Parravon's duke in 2502 is unnamed: KotG p.86 has Cassyon's father die while Cassyon quests; Total War gives the faction only generic lords (#12180 ruling 21).
+# Note: random first name, traits and ideology from the default template (pattern: vanilla JAP_backup_shogun_template); birth INVENTED, older than his heir.
+PAR_random_duke_template = {
+	first_name = culture
+	last_name = WHCHAR_PAR_cassyon_last
+	culture = cu:bretonnian
+	religion = rel:the_lady
+	ruler = yes
+	noble = yes
+	birth_date = 2465.1.1
+	interest_group = ig_landowners
+	home_region = STATE_PARRAVON
+}
+
+# Source: WFRP2 Knights of the Grail p.86 (Duke Cassyon, in his early twenties c.2522)
+# Confidence: medium
+# Note: heir (#12180 ruling 21); birth 2500 inferred from KotG p.86.
+PAR_cassyon_template = {
+	first_name = WHCHAR_PAR_cassyon_first
+	last_name = WHCHAR_PAR_cassyon_last
+	historical = yes
+	culture = cu:bretonnian
+	religion = rel:the_lady
+	heir = yes
+	noble = yes
+	birth_date = 2500.1.1
+	interest_group = ig_landowners
+	ideology = ideology_traditionalist
+	home_region = STATE_PARRAVON
+	traits = {
+		trait_child
+	}
+}
+
+# Source: C.L. Werner, The Red Duke (crusade name "El Syf", tyranny, madness after his tomb; sired by Abhorash, ch.19); Circle of Blood pp.6-8; Warhammer Armies: Vampire Counts 7th ed. pp.26-27. Placement TW: wh_dlc05_vmp_red_duke is the legendary lord of wh_main_vmp_mousillon (#12180 ruling 12).
+# Confidence: medium
+# Note: disclosed liberty, like VSY_vlad_template: canon has him at large in the Forest of Chalons (KotG p.20), not ruling Mousillon. Canon gives no personal name; "El Syf" is the name his Arabyan foes gave him. Culture blood_dragon, his canon bloodline. Immortal; birth INVENTED. Empty last_name, as HEX_mazdamundi_template: without one the engine draws a random surname.
+MOU_red_duke_template = {
+	first_name = WHCHAR_MOU_red_duke_first
+	last_name = WHCHAR_MOU_red_duke_last # canon gives none; without a last_name the engine draws one from the blood_dragon list
+	historical = yes
+	culture = cu:blood_dragon
+	religion = rel:cult_of_nagash
+	ruler = yes
+	role = general
+	noble = yes
+	birth_date = 2462.1.1
+	interest_group = ig_landowners
+	ideology = ideology_authoritarian
+	home_region = STATE_CASTLE_MOUSILLON
+	traits = {
+		wrathful
+		cruel
+		experienced_cavalry_commander
+		psychological_affliction
+	}
+	on_created = {
+		set_character_immortal = yes
 	}
 }
 
