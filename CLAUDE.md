@@ -84,7 +84,7 @@ Bug or feature idea
 The generation/iteration loop is where to run long and unattended; sourcing and the visual verdict are where to stop and hand back. The failures on this project have come from stopping too early inside the loop (at an offline-green checkpoint) and from trying to own the two ends that are the user's.
 
 - **Run autonomously** inside the tooling loop: edit a generator, LUT or hand-authored input, re-derive, run the offline gate, **render the map and send the PNG**, read it, diagnose, go again. Iterate to convergence; chain several regen→render passes in one turn. The concrete commands are in [testing.md](.claude/rules/testing.md).
-- **Always stop and hand back** for: sourcing (choosing, adding, swapping or marking up imagery in `sources/` is Chris's — better source beats more tuning; if a result is capped by the source, say so and ask); the visual verdict (render, send, say what you see and what you'd change, then wait for accept/reject); and irreversible or scope-widening steps (`git commit` of map bitmaps only after the user accepted the visual; `git push`; new top-level folders).
+- **Always stop and hand back** for: sourcing (choosing, adding, swapping or marking up imagery in `sources/` is Chris's — better source beats more tuning; if a result is capped by the source, say so and ask); the visual verdict (render, send, say what you see and what you'd change, then wait for accept/reject); and irreversible or scope-widening steps (`git commit` of map bitmaps only after the user accepted the visual; `git push` of `main`; new top-level folders).
 - A loop-shaped request ("get the coastline right") means: iterate to convergence, render, return the PNG plus a recommendation — not a single edit-then-ask cycle.
 
 ## Memory layers

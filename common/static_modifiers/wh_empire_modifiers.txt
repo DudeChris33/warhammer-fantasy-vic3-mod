@@ -9,3 +9,16 @@ wh_imperial_muster = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_join_power_bloc_member_in_defensive_plays_bool = yes
 }
+
+# The price of the Emperor's Peace (common/diplomatic_actions/59_wh_imperial_peace.txt): a timed modifier on the crown holder,
+# added for 24 months when an Elector accepts the Peace (Chris, 2026-12-03: "the Peace costs the Emperor authority for a
+# while; the size is invented and tunable"). INVENTED size: -10 % authority, vanilla's standard price for a political shock
+# (00_code_static_modifiers.txt moved_capital_recently, 00_ip2_02_modifiers.txt sepoy_mutiny_loss_of_authority).
+# A share, not a flat sum, so the price follows the crown if it passes to a smaller Elector. 24 months: shorter than vanilla's
+# shortest event modifier (short_modifier_time, 2.5 years), as the Peace is a routine act of the office, and twice the action's
+# 365-day cooldown, so an Emperor who commands a peace every year never sheds it. A repeat refreshes it (one copy, the timer back
+# to 24 months) and does not stack: the action's accept_effect removes the old copy before adding the new one.
+wh_imperial_peace_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_mult = -0.1
+}

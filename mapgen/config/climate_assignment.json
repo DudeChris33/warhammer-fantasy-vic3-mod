@@ -1515,14 +1515,14 @@
    ],
    "states": [
     {
-     "state": "STATE_BELYEROVOTA",
+     "state": "STATE_BELYEVOROTA",
      "anchor": [
       4703,
       594
      ]
     }
    ],
-   "note": "Belyerovota is the High Pass: glaciers, snow rarely melts even in summer. ET; EF arguable."
+   "note": "Belyevorota is the High Pass: glaciers, snow rarely melts even in summer. ET; EF arguable."
   },
   {
    "name": "g1_kislev_south_df",

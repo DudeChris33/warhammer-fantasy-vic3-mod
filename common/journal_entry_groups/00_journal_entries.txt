@@ -10,6 +10,12 @@ je_group_objectives = {
 	illustration = "gfx/interface/illustrations/journal/je_group_illu_objectives.dds"
 }
 
+# [#12089] One group for every region's own story; the first is Kislev's "Reclaim the North".
+je_group_wh_regions = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_objectives.dds"
+}
+
 je_group_tutorial = {
 	context = country
 	illustration = "gfx/interface/illustrations/journal/je_group_illu_tutorial.dds"

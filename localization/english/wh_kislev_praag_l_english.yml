@@ -1,0 +1,63 @@
+﻿l_english:
+ # Kislev's "The Praag Question" (#12091): common/journal_entries/wh_kislev_praag.txt, events/wh_kislev/wh_kislev_praag_events.txt.
+ # Citations are wiki footnotes from the local scrape, not first-hand reads of the books (RotIQ = WFRP2 Realm of the Ice Queen).
+
+ # Source: RotIQ pp.69-76 (Ungol z'ras; three secessions, the first under Z'ra Karl XII; "in many ways a separate power to itself"); the Great War of 2302 left Praag scarred
+ je_wh_kislev_praag:0 "The Praag Question"
+ je_wh_kislev_praag_reason:0 "Praag was raised by Ungol z'ras, and three times it has tried to stand apart from the Tzardom, the first under Z'ra Karl XII. The city still bears the scars of the Great War, and it is in many ways a separate power to itself. Its Z'ra bows to the Tzar, but every year he asks a little more."
+ je_wh_kislev_praag_goal:0 "Keep Praag's defiance from reaching its limit, until a Duke can be set over the city."
+ wh_kis_praag_duke_tt:0 "The Tzar has appointed a Duke of Praag"
+ wh_kis_praag_secedes_tt:0 "Praag's defiance has reached its limit"
+ wh_kislev_praag_war:0 "The Return of Praag"
+
+ # invented
+ wh_kislev_praag.1.t:0 "The Z'ra of Praag"
+ wh_kislev_praag.1.d:0 "An embassy has come from Praag. The Z'ra sends his loyal greetings, and a list: the old rights of the city confirmed, the crown's tax-farmers kept outside its walls, and his own riders, not the Tzar's, to hold the bridges over the Lynsk. His envoys are polite. They are also armed."
+ wh_kislev_praag.1.f:0 "\"Praag remembers its z'ras longer than its tzars.\""
+ wh_kislev_praag.1.a:0 "Confirm the city's rights."
+ wh_kislev_praag.1.a.tt:0 "Praag's defiance falls."
+ wh_kislev_praag.1.b:0 "The Z'ra serves the Tzar. Remind him."
+ wh_kislev_praag.1.b.tt:0 "Praag's defiance rises."
+ # Source: RotIQ pp.69, 72, 75 (a Gospodar Duke, "a representative of the tzar", replaces the z'ras); invented wording
+ wh_kislev_praag.1.c:0 "Praag needs a Duke, answerable to the throne."
+ wh_kislev_praag.1.c.tt:0 "The z'ras of Praag come to an end."
+
+ # Source: RotIQ p.56 (Bolgasgrad's "strong-minded" boyars; crown appointees who go native); invented wording
+ wh_kislev_praag.2.t:0 "Gone Native in Bolgasgrad"
+ wh_kislev_praag.2.d:0 "The crown's man in Bolgasgrad was sent to bring its strong-minded boyars to heel. Two winters later he dresses like them, drinks with them, and signs their petitions to the throne. The Z'ra of Praag has noticed, and so has everyone else in the Eastern Oblast."
+ wh_kislev_praag.2.f:0 "\"Send a man east, and the east keeps him.\""
+ wh_kislev_praag.2.a:0 "Recall him and send another."
+ wh_kislev_praag.2.b:0 "Leave him be. At least he is liked."
+ wh_kislev_praag.2.b.tt:0 "Praag's defiance rises."
+
+ # Source: RotIQ pp.69-76 (Praag's secessions under its z'ras); invented wording
+ wh_kislev_praag.3.t:0 "Praag Secedes"
+ wh_kislev_praag.3.d:0 "For the fourth time in its history, Praag has closed its gates to the Tzar. The Z'ra has proclaimed the city free under the old Ungol law, and the riders of the Eastern Oblast have gone over to him. In the Bokha Palace the boyars wait to hear whether the pulks ride east."
+ wh_kislev_praag.3.f:0 "\"Praag was Ungol before it was Kislev's.\""
+ wh_kislev_praag.3.a:0 "Let Praag go. For now."
+ wh_kislev_praag.3.a.tt:0 "Praag stands apart from the Tzardom."
+ wh_kislev_praag.3.b:0 "The pulks ride east."
+
+ # Source: RotIQ pp.69, 72, 75; invented wording
+ wh_kislev_praag.4.t:0 "A Duke for Praag"
+ wh_kislev_praag.4.d:0 "The last Z'ra of Praag has handed his seal to a Gospodar Duke, appointed by the throne and answerable to it alone. The city keeps its walls and its pride, but its riders now answer to the Tzar's man."
+ wh_kislev_praag.4.f:0 "\"Praag has a Duke, and the Duke has a master.\""
+ wh_kislev_praag.4.a:0 "Praag is the Tzar's."
+
+ # invented
+ wh_kislev_praag.5.t:0 "The Praag Question Rests"
+ wh_kislev_praag.5.d:0 "Half a century has passed with Praag sullen but loyal. Its Z'ra still sends his list of demands each year, but no one in the Bokha Palace expects the gates to close again."
+ wh_kislev_praag.5.f:0 "\"An old quarrel is half a friendship.\""
+ wh_kislev_praag.5.a:0 "Let it rest."
+
+ # Modifiers (common/static_modifiers/wh_kislev_praag_modifiers.txt); invented
+ wh_kis_praag_rights_confirmed:0 "Praag's Rights Confirmed"
+ wh_kis_praag_rights_confirmed_desc:0 "The Tzar has confirmed the old rights of Praag, at some cost to the crown's authority."
+ wh_kis_praag_zra_pressed:0 "The Z'ra Pressed"
+ wh_kis_praag_zra_pressed_desc:0 "The Tzar has reminded the Z'ra of Praag whom he serves."
+ wh_kis_bolgasgrad_recalled:0 "Bolgasgrad Appointee Recalled"
+ wh_kis_bolgasgrad_recalled_desc:0 "The crown has replaced its appointee in Bolgasgrad with a firmer man."
+ wh_kis_bolgasgrad_boyars_slighted:0 "Bolgasgrad Boyars Slighted"
+ wh_kis_bolgasgrad_boyars_slighted_desc:0 "The boyars resent the recall of the crown's man in Bolgasgrad, who had become one of them."
+ wh_kis_duke_of_praag:0 "Duke of Praag"
+ wh_kis_duke_of_praag_desc:0 "A Gospodar Duke, answerable to the throne, rules Praag in place of its z'ras."

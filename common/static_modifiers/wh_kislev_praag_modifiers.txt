@@ -1,0 +1,32 @@
+﻿# Kislev's "The Praag Question" journal entry (#12091). Every value is INVENTED: canon gives the quarrel, not its numbers.
+
+# Country, five years: the Tzar confirms the Z'ra's rights (wh_kislev_praag.1). Also slows Praag's defiance each year.
+wh_kis_praag_rights_confirmed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_mult = -0.05
+}
+
+# Country, five years: the Tzar presses the Z'ra (wh_kislev_praag.1).
+wh_kis_praag_zra_pressed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_mult = 0.05
+}
+
+# Country, five years: the Bolgasgrad appointee is recalled (wh_kislev_praag.2).
+wh_kis_bolgasgrad_recalled = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_mult = 0.03
+}
+
+# Interest group, five years: the Boyars resent the recall (wh_kislev_praag.2).
+wh_kis_bolgasgrad_boyars_slighted = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -2
+}
+
+# Country, permanent: a Duke answerable to the throne rules Praag (wh_kislev_praag.4).
+wh_kis_duke_of_praag = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_authority_mult = 0.1
+	country_legitimacy_base_add = 5
+}

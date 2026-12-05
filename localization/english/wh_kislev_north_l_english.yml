@@ -1,0 +1,86 @@
+﻿l_english:
+ # Kislev's "Reclaim the North" (#12089): common/journal_entries/wh_kislev_north.txt, events/wh_kislev/wh_kislev_north_events.txt.
+ # Citations are wiki footnotes from the local scrape, not first-hand reads of the books (RotIQ = WFRP2 Realm of the Ice Queen).
+
+ je_group_wh_regions:0 "Regions"
+
+ # Source: wiki "Boris Bokha" (RotIQ pp.16-21: purges in Troll Country, the Northern Oblast and the eastern woodlands, 2491-2517)
+ je_wh_kislev_reclaim_north:0 "Reclaim the North"
+ je_wh_kislev_reclaim_north_reason:0 "Beyond the Lynsk the Tzardom's writ runs thin. Trolls haunt the hills, Kurgan war-bands ride down from the Northern Wastes, and the passes to the Worlds Edge Mountains belong to whoever holds them this season. The Tzars have sworn to purge the wild north, oblast by oblast, and make it Kislev's again."
+ je_wh_kislev_reclaim_north_goal:0 "Hold Troll Country, Sturen Ridge, the High Pass and the Goromadny in full."
+ # invented
+ je_wh_kislev_chamon_dharek:0 "The Mound of Chamon Dharek"
+ # Source: wiki "Chamon Dharek" (RotIQ p.60: a Kurgan sacred mound the Ungols avoid); invented wording
+ je_wh_kislev_chamon_dharek_reason:0 "The north is ours again, all but one hill. Chamon Dharek is a Kurgan holy place, a barrow raised to their gods, and the Ungols will not go near it. To plant settlers on the mound is to tell the tribes, and our own people, that no ground is sacred to the Dark Gods within the Tzardom."
+ je_wh_kislev_chamon_dharek_goal:0 "Hold Chamon Dharek in full."
+
+ wh_kis_north_lost_region_tt:0 "Kislev has lost a northern region it had reclaimed"
+ wh_kis_north_reclaimed_tt:0 "Kislev has reclaimed the north"
+
+ # invented
+ wh_kislev_north.1.t:0 "The Tzar Looks North"
+ # Source: RotIQ p.60 (Leblya, the pulk's muster and fall-back point); invented wording
+ wh_kislev_north.1.d:0 "The boyars of the northern oblasts have come to the Bokha Palace with the same complaint as their fathers: the land past the Lynsk is lost to trolls, beastmen and Kurgan raiders. [SCOPE.sCharacter('wh_kis_tzar').GetFullName] has heard them. The pulks will muster at Leblya each spring and ride north, and behind them will go settlers, stanitsas and the Tzar's law."
+ wh_kislev_north.1.f:0 "\"What the steppe takes, the Tzar takes back.\""
+ wh_kislev_north.1.a:0 "To the north!"
+ wh_kislev_north.1.a.tt:0 "The Tzar decrees Frontier Colonization: Kislev may settle the lands of the northern tribes."
+
+ # invented
+ wh_kislev_north.2.t:0 "The Summer Campaign"
+ wh_kislev_north.2.d:0 "The snows have gone from the Troll Country passes and the pulks are gathering at Leblya. The boyars ask who will lead them this year. [SCOPE.sCharacter('wh_kis_tzar').GetFullName] could ride at their head, and the horse archers fight twice as hard with the Tzar in sight. But the north has swallowed Tzars before."
+ wh_kislev_north.2.f:0 "\"The bear does not send its cubs to fight.\""
+ wh_kislev_north.2.a:0 "The Tzar rides at the head of the pulk."
+ wh_kislev_north.2.a.safe_tt:0 "The Tzar comes home from the north."
+ wh_kislev_north.2.a.death_tt:0 "The Tzar may fall in the north."
+ wh_kislev_north.2.b:0 "Send a trusted voivode."
+
+ # Source: wiki "Boris Bokha" (RotIQ pp.18-21: killed north of the Lynsk in Troll Country by Hetzar Feydaj's Kurgan, 2517)
+ wh_kislev_north.3.t:0 "The Tzar Has Fallen"
+ wh_kislev_north.3.d:0 "Riders have come south from Troll Country on spent horses. North of the Lynsk the pulk was caught by a Kurgan host, and [SCOPE.sCharacter('wh_kis_tzar').GetFullName] fell at its head, fighting to the last. The boyars bring his body home to be laid beside his fathers, and the Tzardom looks to the heir."
+ wh_kislev_north.3.f:0 "\"Ursun take him, and the bear remember him.\""
+ wh_kislev_north.3.a:0 "Kislev mourns."
+
+ # Source: wiki "Katarin Bokha" (crowned 2517; the Ice Queen, an Ice Witch); no Storm of Chaos material
+ wh_kislev_north.4.t:0 "The Ice Queen"
+ wh_kislev_north.4.d:0 "[SCOPE.sCharacter('wh_kis_tzarina').GetFullName] has been crowned in the Bokha Palace. She is an Ice Witch, the frost answers her call, and the boyars who came to judge a young woman left the coronation in silence. The people already have a name for her: the Ice Queen."
+ wh_kislev_north.4.f:0 "\"The winter has a crown.\""
+ wh_kislev_north.4.a:0 "Long live the Tzarina!"
+
+ # invented; Source for the forts: RotIQ p.11 (the march boyars' forts at the southern ends of the High Pass and Black Blood Pass)
+ wh_kislev_north.5.t:0 "The North Reclaimed"
+ wh_kislev_north.5.d:0 "From Troll Country to the Goromadny the land answers to Kislev once more. The march boyars hold their forts at the mouths of the High Pass and the Black Blood Pass, and stanitsas stand where war-bands camped a generation ago."
+ wh_kislev_north.5.f:0 "\"The steppe remembers who it belongs to.\""
+ wh_kislev_north.5.a:0 "It is Kislev's."
+ wh_kislev_north.5.a.tt:0 "The mound of Chamon Dharek may now be taken."
+
+ # invented; Source for the taboo: RotIQ p.60
+ wh_kislev_north.6.t:0 "The Ungols Will Not Go"
+ wh_kislev_north.6.d:0 "Ungol elders have come to the governors to protest the settlement of Chamon Dharek. The mound belongs to the Kurgan gods, they say, and to dig there is to invite them in. Some Ungol riders have refused to escort the settlers, and the stanitsas hear muttering in the yurts."
+ wh_kislev_north.6.f:0 "\"Some hills are better left asleep.\""
+ wh_kislev_north.6.a:0 "The work goes on."
+
+ # invented
+ wh_kislev_north.7.t:0 "The North Is Lost"
+ wh_kislev_north.7.d:0 "The great campaign to reclaim the north has failed. The pulks have fallen back to Leblya, and the land past the Lynsk is left to the trolls and the Kurgan for another generation."
+ wh_kislev_north.7.f:0 "\"The north is patient. So must we be.\""
+ wh_kislev_north.7.a:0 "Another time."
+
+ # invented
+ wh_kislev_north.8.t:0 "The Mound Broken"
+ wh_kislev_north.8.d:0 "Settlers have raised a stanitsa on Chamon Dharek, and a shrine to Ursun stands on the Kurgan barrow. The tribes beyond the border will hear of it."
+ wh_kislev_north.8.f:0 "\"No hill in the Tzardom belongs to the Dark Gods.\""
+ wh_kislev_north.8.a:0 "Let them hear."
+
+ # Modifiers (common/static_modifiers/wh_kislev_north_modifiers.txt); invented
+ wh_kurgan_sacred_ground:0 "Kurgan Sacred Ground"
+ wh_kurgan_sacred_ground_desc:0 "Settlers will not easily stay on a mound raised to the Dark Gods."
+ wh_kis_tzar_leads_campaign:0 "The Tzar Leads the Pulk"
+ wh_kis_tzar_leads_campaign_desc:0 "The Tzar rides north at the head of the summer campaign."
+ wh_kis_voivode_leads_campaign:0 "A Voivode Leads the Pulk"
+ wh_kis_voivode_leads_campaign_desc:0 "A trusted voivode leads the summer campaign north."
+ wh_kis_north_reclaimed:0 "The North Reclaimed"
+ wh_kis_north_reclaimed_desc:0 "Troll Country, Sturen Ridge, the High Pass and the Goromadny are Kislev's again, and the march boyars hold the passes."
+ wh_kis_mound_broken:0 "The Mound Broken"
+ wh_kis_mound_broken_desc:0 "Kislev has settled the Kurgan sacred mound of Chamon Dharek."
+ wh_kis_ice_queen_crowned:0 "The Ice Queen Crowned"
+ wh_kis_ice_queen_crowned_desc:0 "An Ice Witch sits on the throne of Kislev."

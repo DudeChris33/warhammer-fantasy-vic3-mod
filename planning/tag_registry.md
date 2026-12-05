@@ -354,6 +354,7 @@ TON
 TOS
 TPK
 TRA
+TRC
 TRG
 TRO
 ULT
@@ -454,7 +455,7 @@ state (the Forest of Sighs, in Norsca's state file); see the wood-elves conventi
 | XSD | `00_norsca` | Skaven Clan D (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by MDR (#10199); never reuse |
 | SOT | `00_norsca` | Sisters of Twilight | start | `wood_elf` | Forest of Sighs (West Helspire Mountains, SOT slice) | `principality`/`unrecognized`; Naestra and Arahan's wood-elf realm; filed by state geography (#6373) |
 
-### 01 KISLEV (gospodar, ungol) — 10 tags; KIS starts as the one Tzardom
+### 01 KISLEV (gospodar, ungol) — 11 tags; KIS starts as the one Tzardom
 
 3 cities + Ungol/Gospodar peoples are solid; Troll Country, Dolgan, Roppsmenn, Bolgasgrad, Volksgrad
 are medium-confidence (wiki-aggregated). Density lever: many more RPG-sourcebook villages exist if
@@ -467,6 +468,7 @@ oblast depth is wanted. United Kislev (KIS) carries both founding cultures. (App
 | ERE | `01_kislev` | Erengrad | releasable | `gospodar`, `ungol` | Erengrad | western port city, gospodar-founded amid Ungol lands; release list `STATE_ERENGRAD` |
 | PRA | `01_kislev` | Praag | releasable | `gospodar` | Praag | northern frontier city; release list `STATE_EASTERN_OBLAST`, `STATE_THE_TAIGA` |
 | UNG | `01_kislev` | Ungol Horse-Tribes | releasable | `ungol` | Ungol Steppes (non-canon) | nomadic steppe Ungols; release list `STATE_UNGOL_STEPPES`, `STATE_FORT_STRAGHOV`, `STATE_NORTH_LYNSK` |
+| TRC | `01_kislev` | Ungols of the Troll Country | start | `ungol` | Troll Country (non-canon) | decentralized Ungol holding of the three north-western marches (Troll Country, Sturen Ridge, Chamon Dharek); Kislev claims all three (#12209). |
 | TRO | `01_kislev` | Troll Country | reserved | `ungol` | — | retired (#12082), never reuse |
 | BOL | `01_kislev` | Bolgasgrad | reserved | `gospodar` | — | retired (#12082), never reuse |
 | VOL | `01_kislev` | Volksgrad | reserved | `gospodar` | — | retired (#12082), never reuse |
@@ -529,7 +531,7 @@ Phase B added two wood-elf realms filed here by the geography of their states: `
 | CRB | `02_empire` | Carroburg | releasable | `middenlander` | Carroburg | `recognized`/`principality`: the Duchy of Carroburg, von Bildhofens (WFRP4), no longer a free city (#12149; first a Middenland free city, #6373); release list `STATE_DRAKWALD_FOREST`, from Middenland |
 | ESH | `02_empire` | Clan Eshin | start | `skaven` | — (owns nothing at start; Mordheim slice returned to OSM, 2026-11-09) | Skaven clan; assassins near Mordheim (soft); `principality`/`unrecognized` (#10199). Owns no land so no HQ port-travel error; entry in `dormant/` |
 | XSA | `02_empire` | Skaven Clan A (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by ESH (#10199); never reuse |
-| SCU | `02_empire` | Clan Scruten | start | `skaven` | Drakwald Forest (non-canon) | Skaven clan; Under-Middenheim enclave (canon-firm), Drakwald placement inferred; `principality`/`unrecognized` (#10199) |
+| SCU | `02_empire` | Clan Scruten | start | `skaven` | — (owns nothing at start; Drakwald slice returned to MID, #12132) | Skaven clan; Under-Middenheim enclave (canon-firm), Drakwald placement inferred; `principality`/`unrecognized` (#10199). Owns nothing at start; dormant (Chris, 2026-12-03: until under-cities and warbands can be represented), entry in `dormant/` |
 | XSB | `02_empire` | Skaven Clan B (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by SCU (#10199); never reuse |
 | XSC | `02_empire` | Skaven Clan C (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by nothing: land to TAL (Volgen) (#10199); never reuse |
 | GRW | `02_empire` | Gryphon Wood | start | `wood_elf` | Gryphon Wood | `principality`/`unrecognized`; wood-elf enclave; name provisional, Chris to redo (#6373) |
@@ -740,7 +742,7 @@ convention.
 | DUN | `05_southern_realms` | Dunkelmund | start | `border_princer` | Dunkelmund (Varenka Hills, BVR-held) | double-eagle realm near High Spear |
 | ESS | `05_southern_realms` | Esselhafen | start | `border_princer` | Esselhafen | chevron-banner realm on the River Stecnek |
 | RAA | `05_southern_realms` | Raachwald | start | `border_princer` | Raachwald | serpent-and-diamond realm by Reavers Keep |
-| UVE | `05_southern_realms` | Uvetovsk | start | `gospodar`, `ungol` | Uvetovsk | Kislevite-founded bear realm, Old Silk Road; cross-file culture ref |
+| UVE | `05_southern_realms` | Uvetovsk | start | `gospodar` | Uvetovsk | Kislevite-founded bear realm, Old Silk Road; cross-file culture ref; `ungol` dropped and a 5% Gospodar minority added (#12093, Chris 2026-12-01) |
 | HKN | `05_southern_realms` | Harkon | start | `sylvanian_vampire` | — (Harkon has no hub; owns nothing) | `unrecognized`; undead chalice realm, Forest of Gloom; cross-file culture ref |
 | PON | `05_southern_realms` | Pontenne | start | `sylvanian_vampire` | — (Pontenne has no hub; owns nothing) | `unrecognized`; undead chalice realm by the Chateau de Morsuil; cross-file culture ref |
 | SRY | `05_southern_realms` | Clan Skryre | start | `skaven` | Blighted Marshes | Skaven clan; Skryre holds Skavenblight in the model (canon-firm presence; sole ownership is the adaptation); C1 capital; `principality`/`unrecognized` (#10199) |
@@ -785,7 +787,7 @@ instead).
 | BNR | `06_badlands` | Bonerattlaz | start | `mountain_orc` | Northern World's Edge (non-canon) | Azhag the Slaughterer; N. World's Edge |
 | BTO | `06_badlands` | Broken Tooth | start | `mountain_orc` | The Cauldron (non-canon) | absorbed by Gorbad's Ironclaws before 1707 IC, and Gorbad built the Iron Rock (Wikipedia summary of the O&G army books); no source places the tribe in 2502; disclosed revival, owner under review in #9038; ruler "Crusher Zogoth" unsourced |
 | BRN | `06_badlands` | Broken Nose | start | `goblin` | Novalone Pass (non-canon) | Goblin tribe of the Vaults |
-| BLV | `06_badlands` | Black Venom | start | `goblin` | West Middenland (non-canon, BLV slice) | Forest Goblin tribe, S. of Black Fire Pass |
+| BLV | `06_badlands` | Black Venom | start | `goblin` | — (owns nothing at start; West Middenland slice returned to MID, #12132) | Forest Goblin tribe, S. of Black Fire Pass. Owns nothing at start; dormant (Chris, 2026-12-03: until under-cities and warbands can be represented), entry in `dormant/` |
 | RDV | `06_badlands` | Redvenom | start | `goblin` | Marshes of Madness (non-canon) | Snagla Grobspit's Forest Goblins |
 | STR | `06_badlands` | Strigoi Remnants | start | `sylvanian_vampire` | Old Strygos | Strigoi remnant in STATE_OLD_STRYGOS; `unrecognized`; culture is a disclosed stand-in, no Strigoi culture authored (Chris, 2026-10-03) |
 

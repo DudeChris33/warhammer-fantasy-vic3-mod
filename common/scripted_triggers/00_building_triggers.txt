@@ -5,3 +5,15 @@
 		NOT = { scope:investor_country = { has_law = law_type:law_isolationism } }
 	}
 }
+
+trade_center_downsizing_allowed = {
+	trigger_if = {
+		limit = {
+			owner = { always = no } # [1.15.3 port] was: has_law = law_type:law_canton_system (law removed, see #10327)
+		}
+		custom_tooltip = {
+			text = canton_system_trade_center_trigger_downsize_tt
+			always = yes # [1.15.3 port] was: NOT = { state_region = s:STATE_GUANGDONG } (no such state on this map)
+		}
+	}
+}

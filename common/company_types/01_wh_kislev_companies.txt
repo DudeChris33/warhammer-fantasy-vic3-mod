@@ -1,0 +1,218 @@
+﻿# Kislev's flavoured companies (#12091), the mod's first. Accepted by Chris, 2026-12-01 ("Approve all seven", question 1729).
+# Shape: vanilla company_vodka_monopoly (common/company_types/00_companies_russia.txt:2-70; no DLC gate in that file),
+# without its cu:russian potential, real-world icon or prestige_good_smirnoff_vodka. Icons and prestige goods are the
+# mod's generic ones (99_basic_companies.txt). A company is open to whichever of Kislev and its breakaways (KIS, ERE, PRA)
+# holds its home state. Prosperity values are INVENTED.
+# Blocked, not built: the Vitevo crown salt works (RotIQ pp.54-55; STATE_SOUTHERN_OBLAST). The mod has no salt building or
+# good; it waits on resources (#3690).
+
+# Source: RotIQ p.61 (the Shipwrights' guild; Erengrad builds ships)
+company_wh_erengrad_shipwrights = {
+	icon = "gfx/interface/icons/company_icons/basic_shipyards.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_harbor_shipbuilding.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_ERENGRAD }
+
+	building_types = {
+		building_shipyard
+	}
+
+	extension_building_types = {
+		building_logging_camp
+	}
+
+	potential = {
+		OR = {
+			c:KIS ?= this
+			c:ERE ?= this
+			c:PRA ?= this
+		}
+		any_scope_state = {
+			state_region = s:STATE_ERENGRAD
+		}
+	}
+
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_ERENGRAD
+			any_scope_building = {
+				is_building_type = building_shipyard
+				level >= 5
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_shipyard_throughput_add = 0.1
+	}
+
+	ai_will_do = {
+		always = yes
+	}
+
+	ai_weight = {
+		value = 3 # Higher base value for flavored companies, as vanilla
+	}
+}
+
+# Source: RotIQ p.61 (the Cannoneers' guild; Erengrad casts its own cannon)
+company_wh_erengrad_cannoneers = {
+	icon = "gfx/interface/icons/company_icons/basic_weapons.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_ERENGRAD }
+
+	building_types = {
+		building_artillery_foundry
+	}
+
+	extension_building_types = {
+		building_iron_mine
+	}
+
+	potential = {
+		OR = {
+			c:KIS ?= this
+			c:ERE ?= this
+			c:PRA ?= this
+		}
+		any_scope_state = {
+			state_region = s:STATE_ERENGRAD
+		}
+	}
+
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_ERENGRAD
+			any_scope_building = {
+				is_building_type = building_artillery_foundry
+				level >= 5
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_artillery_foundry_throughput_add = 0.1
+	}
+
+	ai_will_do = {
+		always = yes
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+# Source: RotIQ p.61 (the Carriers' guild; Erengrad re-exports Norse whale oil, timber and tar). Port and trade centre
+# as company buildings follow vanilla (00_companies_africa.txt:152-153 lists both).
+company_wh_erengrad_carriers = {
+	icon = "gfx/interface/icons/company_icons/basic_shipyards.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_harbor_shipbuilding.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_ERENGRAD }
+
+	building_types = {
+		building_port
+		building_trade_center
+	}
+
+	extension_building_types = {
+		building_whaling_station
+	}
+
+	potential = {
+		OR = {
+			c:KIS ?= this
+			c:ERE ?= this
+			c:PRA ?= this
+		}
+		any_scope_state = {
+			state_region = s:STATE_ERENGRAD
+		}
+	}
+
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_ERENGRAD
+			any_scope_building = {
+				is_building_type = building_trade_center
+				level >= 5
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_trade_center_throughput_add = 0.1
+	}
+
+	ai_will_do = {
+		always = yes
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+# Source: the kvas and vodka of Kislev city (lore dossier). Unnamed and open from 2502: the "Jewel of Kislev" distillery
+# (c. 2516) names nothing here (Chris, 2026-12-01, Q7).
+company_wh_kislev_kvas_house = {
+	icon = "gfx/interface/icons/company_icons/basic_food.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_farm_wheat.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_THE_DOBRYRION }
+
+	building_types = {
+		building_food_industry
+	}
+
+	extension_building_types = {
+		building_rye_farm
+	}
+
+	possible_prestige_goods = {
+		prestige_good_generic_groceries
+	}
+
+	potential = {
+		OR = {
+			c:KIS ?= this
+			c:ERE ?= this
+			c:PRA ?= this
+		}
+		any_scope_state = {
+			state_region = s:STATE_THE_DOBRYRION
+		}
+	}
+
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_THE_DOBRYRION
+			any_scope_building = {
+				is_building_type = building_food_industry
+				level >= 5
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		state_radicals_from_political_movements_mult = -0.1
+	}
+
+	ai_will_do = {
+		always = yes
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}

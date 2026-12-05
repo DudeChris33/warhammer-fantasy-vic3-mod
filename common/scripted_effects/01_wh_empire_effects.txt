@@ -17,8 +17,8 @@ wh_set_imperial_crown_holder = {
 	add_modifier = { name = wh_imperial_muster }
 }
 
-# [#12134] Country scope: an Elector leaving the Empire (his pact broken, common/diplomatic_actions/58_subject_wh_elector.txt,
-# or independence won, common/war_goal_types/10_independence.txt on_enforced). He loses the vote (#12140 reads
+# [#12134] Country scope: an Elector leaving the Empire (the walk-out, wh_elector_walk_out below, or independence won,
+# common/war_goal_types/10_independence.txt on_enforced). He loses the vote (#12140 reads
 # wh_imperial_elector), leaves the bloc and carries the marker wh_imperial_seceded, which has no expiry: the crown's claim is
 # never dropped (Marienburg, 2429), and it is what the war goal wh_restore_elector reads. Chris, 2026-11-28: breaking gives the
 # Empire an infamy-free war goal to take the Elector back.
@@ -37,9 +37,26 @@ wh_mark_imperial_secession = {
 	}
 }
 
+# [#12134] Country scope: an Elector leaves the Empire. Called by the action wh_leave_the_empire
+# (common/diplomatic_actions/58_subject_wh_elector.txt) and by the decline_effect of the Emperor's Peace
+# (common/diplomatic_actions/59_wh_imperial_peace.txt: an Elector who refuses the Peace is treated as having walked out,
+# Chris, 2026-12-03). Unverified until a load: make_independent on an Elector committed to a play or at war (only the
+# refusal reaches that case; the walk-out action excludes it). Freed first, then marked, so leave_power_bloc runs on an independent country (the 2026-12-03 pilot saw a
+# freed Elector leave the bloc). A crown holder is never marked (the restore war goal would then aim at the crown).
+# make_independent is in docs/effects.log (country scope); vanilla frees direct subjects with it
+# (00_balkan_wars_scripted_effects.txt:376). Unverified until a load: that it removes a pact of a mod subject type the same way.
+wh_elector_walk_out = {
+	make_independent = yes
+	if = {
+		limit = { wh_holds_imperial_crown = no }
+		wh_mark_imperial_secession = yes
+	}
+}
+
 # [#12134] Country scope: the aggressor of one or more Elector feuds. Ends every feud he started against a fellow Elector
 # (wh_is_imperial_feud_play), priced in liberty desire, with a truce between the two so the fight cannot resume at once.
-# Called by the Emperor's Peace (common/diplomatic_actions/59_wh_imperial_peace.txt). Every number is INVENTED (canon gives
+# Called by the Emperor's Peace when the Elector accepts it (common/diplomatic_actions/59_wh_imperial_peace.txt accept_effect;
+# the Emperor's authority price is added there, not here). Every number is INVENTED (canon gives
 # none): aggressor +10 before war, +15 at war; defender +5 at war only; truce 36 months (shorter than vanilla's 60: an imposed
 # peace settles nothing, and #12147's feuds may return in the same reign).
 # Effects confirmed in docs/effects.log: every_diplomatic_play, end_play, add_liberty_desire, create_bidirectional_truce

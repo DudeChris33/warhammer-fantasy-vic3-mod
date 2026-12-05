@@ -1,0 +1,45 @@
+﻿# Kislev's "Reclaim the North" journal entry (#12089): common/journal_entries/wh_kislev_north.txt.
+# Country scope (c:KIS). The four core regions are Chris's ruling of 2026-12-01; Chamon Dharek is the optional fifth.
+
+# Kislev owns all four core regions of the north.
+wh_kis_owns_north_core = {
+	owns_entire_state_region = STATE_TROLL_COUNTRY
+	owns_entire_state_region = STATE_STUREN_RIDGE
+	owns_entire_state_region = STATE_HIGH_PASS
+	owns_entire_state_region = STATE_THE_GOROMADNY
+}
+
+# Kislev is colonizing at least one of the four core regions.
+wh_kis_colonizing_north_core = {
+	any_scope_state = {
+		is_under_colonization = yes
+		OR = {
+			state_region = s:STATE_TROLL_COUNTRY
+			state_region = s:STATE_STUREN_RIDGE
+			state_region = s:STATE_HIGH_PASS
+			state_region = s:STATE_THE_GOROMADNY
+		}
+	}
+}
+
+# Kislev once held a core region whole (wh_kis_record_taken_north_regions) and no longer does.
+wh_kis_lost_taken_north_region = {
+	OR = {
+		AND = {
+			has_variable = wh_kis_took_troll_country
+			NOT = { owns_entire_state_region = STATE_TROLL_COUNTRY }
+		}
+		AND = {
+			has_variable = wh_kis_took_sturen_ridge
+			NOT = { owns_entire_state_region = STATE_STUREN_RIDGE }
+		}
+		AND = {
+			has_variable = wh_kis_took_high_pass
+			NOT = { owns_entire_state_region = STATE_HIGH_PASS }
+		}
+		AND = {
+			has_variable = wh_kis_took_the_goromadny
+			NOT = { owns_entire_state_region = STATE_THE_GOROMADNY }
+		}
+	}
+}

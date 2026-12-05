@@ -1,0 +1,77 @@
+﻿# Ulrika Magdova Straghov's story (#12521). Called from on_yearly_pulse_country's on_actions list in 00_code_on_actions.txt.
+# Every window and chance is INVENTED; the canon dates they bracket are inferred (events/wh_kislev/wh_kislev_straghov_events.txt).
+# Randomness only through random_list (seeded), so every client rolls the same.
+
+# Root = Country. The Skaven raid (wh_kislev_straghov.1) once in 2502.7-2504.1, then Krieger (wh_kislev_straghov.2) by chance
+# in 2504.7-2510.1, never in a war and at least a year after the raid. The chain closes (wh_kis_straghov_done) once Ulrika
+# is no longer Kislev's or the last window ends; she then stays a mortal general.
+wh_kislev_straghov_on_yearly_pulse_country = {
+	trigger = {
+		exists = c:KIS
+		this = c:KIS
+		NOT = { has_global_variable = wh_kis_straghov_done }
+	}
+	effect = {
+		if = {
+			limit = {
+				NOT = {
+					any_scope_character = {
+						has_template = KIS_ulrika_straghov_template
+					}
+				}
+			}
+			set_global_variable = wh_kis_straghov_done
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = wh_kis_straghov_raid_done }
+			}
+			if = {
+				limit = {
+					game_date >= 2504.1.1
+					NOT = { owns_entire_state_region = STATE_FORT_STRAGHOV }
+				}
+				# The fort was lost before the raid could come: skip it.
+				set_global_variable = wh_kis_straghov_raid_done
+			}
+			else_if = {
+				limit = {
+					game_date >= 2504.1.1
+				}
+				# The window's last pulse: the raid always comes once.
+				trigger_event = { id = wh_kislev_straghov.1 popup = yes }
+			}
+			else_if = {
+				limit = {
+					game_date >= 2502.7.1
+					owns_entire_state_region = STATE_FORT_STRAGHOV
+				}
+				random_list = {
+					40 = {
+						trigger_event = { id = wh_kislev_straghov.1 popup = yes }
+					}
+					60 = { }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				game_date >= 2510.1.1
+			}
+			set_global_variable = wh_kis_straghov_done
+		}
+		else_if = {
+			limit = {
+				game_date >= 2504.7.1
+				is_at_war = no
+				NOT = { has_global_variable = wh_kis_straghov_recent }
+			}
+			random_list = {
+				35 = {
+					trigger_event = { id = wh_kislev_straghov.2 popup = yes }
+				}
+				65 = { }
+			}
+		}
+	}
+}

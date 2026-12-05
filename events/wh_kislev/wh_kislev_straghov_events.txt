@@ -1,0 +1,210 @@
+﻿namespace = wh_kislev_straghov
+
+# Ulrika Magdova Straghov (#12521), a Kislev general from 2502 (#12455). Fired from wh_kislev_straghov_on_yearly_pulse_country
+# (common/on_actions/wh_kislev_straghov_on_actions.txt). Root is c:KIS throughout.
+# Canon: William King's Gotrek and Felix novels, cited via the Warhammer Fantasy Wiki ("Ulrika Magdova Straghov",
+# "Adolphus Krieger", "Vampire Timeline"), not read first-hand. Dates are inferred: Dragonslayer about 2503 (it follows
+# Daemonslayer directly); Vampireslayer about 2505 (Warhammer Armies: Vampire Counts 8th ed. p.23 gives 2505 for Felix
+# meeting "Mannfred" in Drakenhof, which the novel tells with Krieger). Mannfred's own return is held for #7820; these
+# events name neither Mannfred nor Drakenhof Castle and touch no Sylvanian country.
+# INVENTED: every option, modifier and chance; the mortal branch of .2 (option b).
+
+# Ratmen at the Straghov mansion. Canon: Dragonslayer prologue to ch.3 (Grey Seer Thanquol's raid; Ulrika kills Skaven,
+# kicks Thanquol and frees her father and the prisoners; Gotrek and Felix return on the Spirit of Grungni).
+wh_kislev_straghov.1 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_straghov.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_kislev_straghov.1.d
+				trigger = {
+					exists = scope:wh_kis_ivan
+				}
+			}
+			triggered_desc = {
+				desc = wh_kislev_straghov.1.d_no_ivan
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+	flavor = wh_kislev_straghov.1.f
+
+	event_image = {
+		video = "unspecific_fire"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = c:KIS
+		this = c:KIS
+		NOT = { has_global_variable = wh_kis_straghov_raid_done }
+		any_scope_character = {
+			has_template = KIS_ulrika_straghov_template
+		}
+	}
+
+	immediate = {
+		random_scope_character = {
+			limit = {
+				has_template = KIS_ulrika_straghov_template
+			}
+			save_scope_as = wh_kis_ulrika
+		}
+		random_scope_character = {
+			limit = {
+				has_template = KIS_ivan_straghov_template
+			}
+			save_scope_as = wh_kis_ivan
+		}
+		set_global_variable = wh_kis_straghov_raid_done
+		# Keeps Krieger (.2) at least a year away from the raid.
+		set_global_variable = {
+			name = wh_kis_straghov_recent
+			value = yes
+			days = 365
+		}
+	}
+
+	# Honour her before the court.
+	option = {
+		name = wh_kislev_straghov.1.a
+		default_option = yes
+		scope:wh_kis_ulrika ?= {
+			add_trait = basic_cavalry_commander
+		}
+		add_modifier = {
+			name = wh_kis_straghov_raid_honoured
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 3
+		}
+	}
+
+	# Keep the boyar's shame quiet.
+	option = {
+		name = wh_kislev_straghov.1.b
+		s:STATE_FORT_STRAGHOV.region_state:KIS ?= {
+			add_modifier = {
+				name = wh_kis_straghov_march_uneasy
+				days = normal_modifier_time
+			}
+		}
+		add_modifier = {
+			name = wh_kis_straghov_boyars_keep_face
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# The Count's guest. Canon: Vampireslayer ch.2-11 (Count Andriev, her mother's cousin, hires Gotrek, Felix and their friends to
+# guard the Eye of Khemri; Adolphus Krieger kills him, takes the Eye and Ulrika, and turns her on the road to Sylvania; her
+# father rides after them and is killed there). She then joins Countess Gabriella's Lahmian household, not von Carstein
+# Sylvania, so she is removed rather than moved to VSY (#12521 Q2).
+wh_kislev_straghov.2 = {
+	type = country_event
+	placement = root
+
+	title = wh_kislev_straghov.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_kislev_straghov.2.d
+				trigger = {
+					exists = scope:wh_kis_ivan
+				}
+			}
+			triggered_desc = {
+				desc = wh_kislev_straghov.2.d_no_ivan
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+	flavor = wh_kislev_straghov.2.f
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = c:KIS
+		this = c:KIS
+		NOT = { has_global_variable = wh_kis_straghov_done }
+		any_scope_character = {
+			has_template = KIS_ulrika_straghov_template
+		}
+	}
+
+	immediate = {
+		random_scope_character = {
+			limit = {
+				has_template = KIS_ulrika_straghov_template
+			}
+			save_scope_as = wh_kis_ulrika
+		}
+		random_scope_character = {
+			limit = {
+				has_template = KIS_ivan_straghov_template
+			}
+			save_scope_as = wh_kis_ivan
+		}
+		set_global_variable = wh_kis_straghov_done
+	}
+
+	# Canon: her father rides after her; she is lost to Kislev.
+	option = {
+		name = wh_kislev_straghov.2.a
+		default_option = yes
+		custom_tooltip = wh_kislev_straghov.2.a.tt
+		scope:wh_kis_ulrika ?= {
+			kill_character = { hidden = yes }
+		}
+		scope:wh_kis_ivan ?= {
+			kill_character = yes
+		}
+		add_modifier = {
+			name = wh_kis_straghov_vengeance
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 2
+		}
+	}
+
+	# INVENTED: the druzhina bring her home, still mortal; her father still dies on the road.
+	option = {
+		name = wh_kislev_straghov.2.b
+		custom_tooltip = wh_kislev_straghov.2.b.tt
+		scope:wh_kis_ivan ?= {
+			kill_character = yes
+		}
+		add_modifier = {
+			name = wh_kis_straghov_pursuit
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}

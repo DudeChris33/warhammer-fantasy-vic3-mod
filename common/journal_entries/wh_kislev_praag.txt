@@ -1,0 +1,138 @@
+﻿# Kislev: "The Praag Question" (#12091). A region story under the convention in .claude/rules/scripting.md.
+# Canon: Praag was built and ruled by Ungol z'ras and tried to secede three times, the first under Z'ra Karl XII; after the
+# third the crown set a Gospodar Duke over it, and it stays "in many ways a separate power to itself" (RotIQ pp.69-76).
+# RotIQ p.69 dates the Duke to Katarin, so a Z'ra rules under the Tzar in 2502 and the Duke is the crown's win
+# (Chris, 2026-12-01: "Approve all seven", question 1729). The defiance mechanic and every number are INVENTED.
+# Variables: wh_kis_praag_defiance (0-100, Praag's defiance), wh_kis_praag_duke (set by wh_kislev_praag.1's Duke option).
+
+je_wh_kislev_praag = {
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		exists = c:KIS
+		this = c:KIS
+	}
+
+	possible = {
+		exists = c:KIS
+		this = c:KIS
+		owns_entire_state_region = STATE_EASTERN_OBLAST
+	}
+
+	immediate = {
+		set_variable = {
+			name = wh_kis_praag_defiance
+			value = 30
+		}
+	}
+
+	# The crown appoints a Duke of Praag (wh_kislev_praag.1).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_kis_praag_duke_tt
+				has_variable = wh_kis_praag_duke
+			}
+		}
+		effect = {
+			trigger_event = { id = wh_kislev_praag.4 }
+		}
+	}
+
+	# Praag stays in the Tzardom without a reckoning. The 2560 date is INVENTED.
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			game_date >= 2560.1.1
+		}
+		effect = {
+			trigger_event = { id = wh_kislev_praag.5 }
+		}
+	}
+
+	# Praag's defiance runs over: it secedes under its Z'ra.
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_kis_praag_secedes_tt
+				var:wh_kis_praag_defiance >= 100
+			}
+		}
+		effect = {
+			trigger_event = { id = wh_kislev_praag.3 }
+		}
+	}
+
+	on_yearly_pulse = {
+		effect = {
+			# Praag's defiance drifts up each year; INVENTED amounts.
+			change_variable = { name = wh_kis_praag_defiance add = 2 }
+			if = {
+				limit = { government_legitimacy < 50 }
+				change_variable = { name = wh_kis_praag_defiance add = 3 }
+			}
+			# The Tzar is away leading the summer campaign in the north (wh_kislev_north.2, #12089): his one-year state
+			# modifier on a northern colony; read only.
+			if = {
+				limit = {
+					any_scope_state = { has_modifier = wh_kis_tzar_leads_campaign }
+				}
+				change_variable = { name = wh_kis_praag_defiance add = 3 }
+			}
+			if = {
+				limit = {
+					any_scope_state = {
+						state_region = s:STATE_EASTERN_OBLAST
+						radical_fraction = {
+							value >= 0.1
+							culture = cu:ungol
+						}
+					}
+				}
+				change_variable = { name = wh_kis_praag_defiance add = 4 }
+			}
+			if = {
+				limit = { has_modifier = wh_kis_praag_rights_confirmed }
+				change_variable = { name = wh_kis_praag_defiance subtract = 3 }
+			}
+			clamp_variable = { name = wh_kis_praag_defiance min = 0 max = 100 }
+		}
+		random_events = {
+			3 = 0
+			2 = wh_kislev_praag.1
+			1 = wh_kislev_praag.2
+		}
+	}
+
+	current_value = {
+		value = root.var:wh_kis_praag_defiance
+	}
+
+	goal_add_value = {
+		add = 100
+	}
+
+	progressbar = yes
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

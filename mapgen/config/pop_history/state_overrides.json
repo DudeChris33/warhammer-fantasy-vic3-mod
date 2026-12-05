@@ -1490,29 +1490,6 @@
    ]
   },
   {
-   "key": "STATE_DRAKWALD_FOREST",
-   "tag": "SCU",
-   "anchor": [
-    4037,
-    810
-   ],
-   "mode": "replace",
-   "mix": [
-    {
-     "culture": "middenlander",
-     "share": 50,
-     "source": "carried from the homeland base; #12075 split-state rule",
-     "why": "carried from the homeland base; #12075 split-state rule"
-    },
-    {
-     "culture": "skaven",
-     "share": 50,
-     "source": "invented, not canon: Clan Scruten has no canon warren size; 50% is the recommended default, pending Chris's confirmation (#9026, #10199)",
-     "why": "The ruling clan's own warren beneath the state."
-    }
-   ]
-  },
-  {
    "key": "STATE_KREUTZHOFEN",
    "tag": "SKB",
    "anchor": [
@@ -1589,6 +1566,22 @@
      "share": 33,
      "source": "inferred: keeps the third the default mix gave (homelands estalian + elf, owner culture counting double); the elf two thirds split 80/20 as the colonies (#11938)",
      "why": "Estalian settlers on the Asur side of the island chain."
+    }
+   ]
+  },
+  {
+   "key": "STATE_LOST_KHYPNIA",
+   "anchor": [
+    4231,
+    1136
+   ],
+   "mode": "add",
+   "mix": [
+    {
+     "culture": "gospodar",
+     "share": 5,
+     "source": "INVENTED: canon names Uvetovsk only as a person, Boyar Valdos Uvetovsk, an exile ruling in the Border Princes c. 2276; it gives no population for his realm (Chris approved, #12093, 2026-12-01)",
+     "why": "The exiled boyar's retinue and their descendants: UVE's ruling people, a small Gospodar minority among the Border Princers."
     }
    ]
   }

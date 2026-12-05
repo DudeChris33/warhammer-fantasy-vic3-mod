@@ -1,0 +1,41 @@
+﻿# Kislev's "Reclaim the North" journal entry (#12089). Every value is INVENTED: canon gives the campaign, not its numbers.
+
+# State: Kislev's colony on the Kurgan sacred mound, Chamon Dharek, which Ungols avoid (RotIQ p.60).
+wh_kurgan_sacred_ground = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_colony_growth_speed_mult = -0.5
+}
+
+# State, one year: the Tzar leads the summer campaign in person (wh_kislev_north.2).
+wh_kis_tzar_leads_campaign = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_colony_growth_speed_mult = 0.5
+}
+
+# State, one year: a voivode leads the summer campaign (wh_kislev_north.2).
+wh_kis_voivode_leads_campaign = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_colony_growth_speed_mult = 0.2
+}
+
+# Country: the four core regions are reclaimed (wh_kislev_north.5). The defence bonus stands for the march boyars' forts at
+# the southern ends of the High Pass and the Black Blood Pass (RotIQ p.11).
+wh_kis_north_reclaimed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 25
+	country_legitimacy_base_add = 5
+	unit_defense_mult = 0.05
+}
+
+# Country: the mound is broken (wh_kislev_north.8). Larger than wh_kis_north_reclaimed and stacks on it.
+wh_kis_mound_broken = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 40
+	country_legitimacy_base_add = 8
+}
+
+# Country, ten years: the Ice Queen is crowned (wh_kislev_north.4).
+wh_kis_ice_queen_crowned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+}

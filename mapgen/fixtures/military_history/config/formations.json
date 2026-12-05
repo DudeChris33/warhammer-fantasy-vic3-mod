@@ -7,6 +7,7 @@
   "plain": {"weight": 1, "mix": {"infantry": 50, "cavalry": 30, "artillery": 20}, "source": "fixture", "why": "BBB's and CCC's preset"}
  },
  "tags": {
+  "BBB": {"army_names": {"STATE_GAMMA": "wh_army_bbb_gamma"}, "source": "fixture", "why": "names the army whose home state is GAMMA (#12092); on BBB, because AAA's armies are named by its names row (#12143)"},
   "ZZZ": {"weight": 1, "source": "fixture", "why": "not a defined country: warns, never an error"}
  },
  "names": {

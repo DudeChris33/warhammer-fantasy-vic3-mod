@@ -41,3 +41,11 @@ UNG = {
 		trigger = { always = yes }
 	}
 }
+
+TRC = {
+	flag_definition = {
+		coa = TRC
+		priority = 100
+		trigger = { always = yes }
+	}
+}

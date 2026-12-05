@@ -260,7 +260,7 @@
    "owner": "OSM",
    "scope": "drawn"
   },
-  "STATE_BELYEROVOTA": {
+  "STATE_BELYEVOROTA": {
    "id": 286,
    "naming_anchor": [
     4703,
@@ -590,7 +590,7 @@
     4233,
     522
    ],
-   "owner": "unowned",
+   "owner": "TRC",
    "scope": "drawn"
   },
   "STATE_CHAQUA": {
@@ -980,32 +980,7 @@
     4037,
     810
    ],
-   "owners": [
-    {
-     "owner": "MID",
-     "provinces": [
-      "x035DAA",
-      "x2100D9",
-      "x233184",
-      "x3175BC",
-      "x4E10D4",
-      "x652631",
-      "x666F42",
-      "xA19523",
-      "xA2DE34",
-      "xB81F8A",
-      "xD87E5A",
-      "xDE0415",
-      "xEC484D"
-     ]
-    },
-    {
-     "owner": "SCU",
-     "provinces": [
-      "x11A1E2"
-     ]
-    }
-   ],
+   "owner": "MID",
    "scope": "drawn"
   },
   "STATE_DREAD_ROCK": {
@@ -4150,7 +4125,7 @@
     4332,
     496
    ],
-   "owner": "unowned",
+   "owner": "TRC",
    "scope": "drawn"
   },
   "STATE_SUBATUUN": {
@@ -4567,7 +4542,7 @@
     4281,
     504
    ],
-   "owner": "unowned",
+   "owner": "TRC",
    "scope": "drawn"
   },
   "STATE_TURTLE_ISLES": {
@@ -4892,27 +4867,7 @@
     4070,
     759
    ],
-   "owners": [
-    {
-     "owner": "BLV",
-     "provinces": [
-      "x063E9B",
-      "x08BE15"
-     ]
-    },
-    {
-     "owner": "MID",
-     "provinces": [
-      "x2B9830",
-      "x651389",
-      "x680722",
-      "xA6D9E4",
-      "xC9CFA9",
-      "xD4A7FA",
-      "xEF293E"
-     ]
-    }
-   ],
+   "owner": "MID",
    "scope": "drawn"
   },
   "STATE_WEST_NORDLAND": {

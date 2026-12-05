@@ -11,7 +11,7 @@
 PRA = {
 	# STATE_EASTERN_OBLAST is Praag's own state (PRA's capital); STATE_THE_TAIGA was held by PRA before the unification.
 	states = { STATE_EASTERN_OBLAST STATE_THE_TAIGA }
-	# As vanilla's same-culture releases: the AI never releases it. No scripted Praag secession exists yet.
+	# As vanilla's same-culture releases: the AI never releases it. Praag secedes by script instead: wh_kislev_praag.3 (#12091).
 	ai_will_do = { always = no }
 }
 
@@ -35,7 +35,7 @@ UNG = {
 
 # KIS -- Kislev, so a conquered Tzardom can return (vanilla RUS has both a formation and a release entry).
 KIS = {
-	# Culture states, as vanilla's RUS: also offers the unowned north and the other Kislevite homelands (Belyerovota,
+	# Culture states, as vanilla's RUS: also offers the unowned north and the other Kislevite homelands (Belyevorota,
 	# The Veldt), not only the 17 states KIS holds at start.
 	use_culture_states = yes
 	required_num_states = 5

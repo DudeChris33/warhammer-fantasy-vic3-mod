@@ -1,6 +1,6 @@
 ---
 name: vic3-modding-expert
-description: Review panel — Victoria 3 engine correctness: Clausewitz script, map_data formats, localization, load order, determinism
+description: "Review panel — Victoria 3 engine correctness: Clausewitz script, map_data formats, localization, load order, determinism"
 tools: Bash, Read, Grep, Glob
 model: opus
 ---
