@@ -128,7 +128,7 @@ TAG = {
 }
 ```
 
-- A start-owner's starting technology comes from its first listed `cultures` entry, not its `tier`: `generate_country_history.py` maps each culture to a culture-group preset (`effect_starting_technology_<group>_tech` in `common/scripted_effects/00_starting_inventions.txt`) through `CULTURE_TECH` in `mapgen/worldgen/country_history.py`, with `TAG_TECH` for exceptions (`UNO`). A new culture, or a tag with no `cultures`, needs a row there or the generator errors ([testing.md](testing.md)).
+- A start-owner's starting technology comes from its first listed `cultures` entry, not its `tier`: `generate_country_history.py` maps each culture to a culture-group preset (`effect_starting_technology_<group>_tech` in `common/scripted_effects/00_starting_inventions.txt`) through `CULTURE_TECH` in `mapgen/worldgen/country_history.py`, with `TAG_TECH` for exceptions (`UNO`). A new culture, or a tag with no `cultures`, needs a row there or the generator errors ([testing.md](testing.md)). Each preset sits on one vanilla tier (3-7 of vanilla's `00_starting_inventions.txt`), named in its header comment with any lore removals; tiers 3-4 grant `international_relations` unless a lore removal is written there (Chris, 2026-12-04, #12642). A new preset states its tier the same way.
 - `color` uses the **brace** form `{ R G B }` (0-255 integers), not `common/cultures/`' `rgb{ }`.
   Convention: reuse the polity's already-shipped culture color so tag and culture read as one thing;
   a formable that has no culture of its own takes a distinct shade of its heartland's color.
