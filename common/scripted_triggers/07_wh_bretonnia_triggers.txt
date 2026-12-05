@@ -94,7 +94,8 @@ wh_pop_estates_bar_officers = {
 # (common/history/global/01_wh_bretonnia_global.txt). The government pick runs during country history, before that, so
 # without the fallback COU would start as a Duke. Same shape as the Empire's wh_country_wears_imperial_crown
 # (04_wh_government_triggers.txt, #12135). Once the crown is set, only the holder passes, so a crown move (#12197)
-# carries the title.
+# carries the title. Never remove wh_bretonnian_crown_holder: once it is gone, COU passes again as if the crown were
+# unset (the Empire keeps a separate never-removed flag, wh_imperial_crown_seated, for the same reason).
 wh_country_wears_bretonnian_crown = {
 	OR = {
 		wh_holds_bretonnian_crown = yes

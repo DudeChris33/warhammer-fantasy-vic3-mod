@@ -5,21 +5,15 @@
 
  # invented: canon names no government form for the crown; the form follows the Empire's "Imperial Crown"
  gov_wh_bretonnian_crown:0 "Crown of Bretonnia"
- gov_wh_bretonnian_crown_desc:0 "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_KING|q$')] or [Concept('concept_ruler','$RULER_TITLE_QUEEN|q$')].
-
-$TRANSFER_OF_POWER_NAME_DESC$"
+ gov_wh_bretonnian_crown_desc:0 "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_KING|q$')] or [Concept('concept_ruler','$RULER_TITLE_QUEEN|q$')].\n\n$TRANSFER_OF_POWER_NAME_DESC$"
 
  # wiki prose, "the cursed dukedom" (Mousillon page; its footnote not traced)
  gov_wh_red_duke:0 "Cursed Dukedom"
- gov_wh_red_duke_desc:0 "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_RED_DUKE|q$')] or [Concept('concept_ruler','$RULER_TITLE_RED_DUCHESS|q$')].
-
-$TRANSFER_OF_POWER_NAME_DESC$"
+ gov_wh_red_duke_desc:0 "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_RED_DUKE|q$')] or [Concept('concept_ruler','$RULER_TITLE_RED_DUCHESS|q$')].\n\n$TRANSFER_OF_POWER_NAME_DESC$"
 
  # invented: the realm of a Margrave (line 17 of the #12189 title table)
  gov_wh_margraviate:0 "Margraviate"
- gov_wh_margraviate_desc:0 "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_MARGRAVE|q$')] or [Concept('concept_ruler','$RULER_TITLE_MARGRAVINE|q$')].
-
-$TRANSFER_OF_POWER_NAME_DESC$"
+ gov_wh_margraviate_desc:0 "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_MARGRAVE|q$')] or [Concept('concept_ruler','$RULER_TITLE_MARGRAVINE|q$')].\n\n$TRANSFER_OF_POWER_NAME_DESC$"
 
  # canon: "the title of the Red Duke belongs to multiple Vampires" (Werner, The Red Duke, prologue, as the wiki cites it); TW names the lord The Red Duke
  RULER_TITLE_RED_DUKE:0 "Red Duke"
