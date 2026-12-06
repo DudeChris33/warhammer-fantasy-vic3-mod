@@ -1,0 +1,181 @@
+namespace = wh_bretonnia_succession
+
+# Bretonnia: the crown and the Grail (#12197). Root is the crown holder in .1-.3 and the chosen duke's country in .4.
+# Fired by wh_crown_on_new_ruler (common/scripted_effects/02_wh_bretonnia_effects.txt) and, for .3, by the Grail
+# Quest's success (wh_bretonnia_grail_quest.10). Canon: every King of Bretonnia must be a Grail Knight; the Fay
+# Enchantress crowns him and may choose among the peers when there is no worthy heir; Louen was raised by a vote of his
+# peers with her consent (the epic dossier, wiki footnotes). The procedure and every number are INVENTED on that rule
+# (Chris, 2026-12-04: "B, table as written"; 2026-12-05: the duke's own duchy is a vanilla personal union while he
+# reigns, and a player whose duke is crowned may follow him). The Fay's choice is the engine's seeded weighted draw
+# (random_subject_or_below), weighted by the duke's relations with the crown: the peers' vote, folded in (table line 3).
+# Effects confirmed in docs/effects.log: random_subject_or_below, save_scope_as, play_as. Triggers (docs/triggers.log):
+# any_subject_or_below, has_modifier, is_player, is_ai. Event targets (docs/event_targets.log): ruler, overlord,
+# relations.
+
+# The Fay Enchantress Chooses (table line 3): the new King has not drunk from the Grail, and a Grail Knight duke is
+# crowned in his place. The player King is told; the choice is the Fay's (table line 6).
+wh_bretonnia_succession.1 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_succession.1.t
+	desc = wh_bretonnia_succession.1.d
+	flavor = wh_bretonnia_succession.1.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		any_subject_or_below = { wh_may_be_crowned_duke = yes }
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = wh_passed_over }
+		random_subject_or_below = {
+			limit = { wh_may_be_crowned_duke = yes }
+			weight = {
+				base = 10
+				modifier = {
+					relations:root >= relations_threshold:cordial
+					add = 10
+				}
+				modifier = {
+					relations:root >= relations_threshold:amicable
+					add = 10
+				}
+				modifier = {
+					relations:root >= relations_threshold:friendly
+					add = 10
+				}
+				modifier = {
+					relations:root <= relations_threshold:poor
+					add = -5
+				}
+			}
+			save_scope_as = wh_fay_duchy
+			ruler = { save_scope_as = wh_fay_chosen }
+		}
+	}
+
+	option = {
+		name = wh_bretonnia_succession.1.a
+		default_option = yes
+		wh_fay_crowns_duke = yes
+	}
+}
+
+# The Uncrowned King (table line 4): no Grail Knight anywhere. The King reigns uncrowned until he wins the Grail; he may
+# take the Questing Vow (wh_can_ride_grail_quest).
+wh_bretonnia_succession.2 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_succession.2.t
+	desc = wh_bretonnia_succession.2.d
+	flavor = wh_bretonnia_succession.2.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	immediate = {
+		ruler ?= { save_scope_as = wh_uncrowned }
+	}
+
+	option = {
+		name = wh_bretonnia_succession.2.a
+		default_option = yes
+		wh_uncrowned_king_begin = yes
+	}
+}
+
+# Crowned at the Chapel (table line 4): the Uncrowned King has come home from the Grail Quest a Grail Knight.
+wh_bretonnia_succession.3 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_succession.3.t
+	desc = wh_bretonnia_succession.3.d
+	flavor = wh_bretonnia_succession.3.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		has_modifier = wh_uncrowned_king
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = wh_new_king }
+	}
+
+	option = {
+		name = wh_bretonnia_succession.3.a
+		default_option = yes
+		wh_uncrowned_king_end = yes
+	}
+}
+
+# Our Duke Is Crowned (table line 3; Chris, 2026-12-05): the duchy whose ruler the Fay chose is now held in personal
+# union by the crown for his reign. A player here may follow him to the crown country; offered only while that country
+# is not a player's, so a multiplayer seat is never taken over.
+wh_bretonnia_succession.4 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_succession.4.t
+	desc = wh_bretonnia_succession.4.d
+	flavor = wh_bretonnia_succession.4.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	immediate = {
+		overlord ?= {
+			save_scope_as = wh_crown_country
+			ruler ?= { save_scope_as = wh_new_king }
+		}
+	}
+
+	option = {
+		name = wh_bretonnia_succession.4.a
+		default_option = yes
+	}
+
+	option = {
+		name = wh_bretonnia_succession.4.b
+		trigger = {
+			is_player = yes
+			scope:wh_crown_country ?= { is_ai = yes }
+		}
+		play_as = scope:wh_crown_country
+		ai_chance = { base = 0 }
+	}
+}

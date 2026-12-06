@@ -118,13 +118,6 @@
       "item": "#10331"
     },
     {
-      "kind": "scripted_trigger",
-      "id": "wh_is_grail_knight",
-      "class": "unused",
-      "reason": "seam for the succession item: a King must be a Grail Knight (07_wh_bretonnia_triggers.txt # #12194); no caller until #12197 is built",
-      "item": "#12197"
-    },
-    {
       "kind": "event",
       "id": "generic_laws.2",
       "class": "unused",

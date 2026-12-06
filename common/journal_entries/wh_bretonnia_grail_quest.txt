@@ -75,7 +75,8 @@ je_wh_bretonnia_grail_quest = {
 	}
 
 	# Called home: the heir on the road has become ruler (#12197's seam: the quest ends unchanged), or he is no longer
-	# this realm's (wh_bretonnia_grail_quest.12).
+	# this realm's (wh_bretonnia_grail_quest.12). [#12197] An Uncrowned King who took the vow as King
+	# (wh_rides_as_king) is not called home for being the ruler.
 	outcome = {
 		header = je_standard_failure_header
 		effect_header = je_standard_on_failure_header
@@ -87,7 +88,10 @@ je_wh_bretonnia_grail_quest = {
 				var:wh_grail_quester ?= {
 					is_character_alive = yes
 					OR = {
-						is_ruler_of_own_country = yes
+						AND = {  # [#12197] was: is_ruler_of_own_country = yes
+							is_ruler_of_own_country = yes
+							NOT = { has_variable = wh_rides_as_king }
+						}
 						NOT = { owner ?= root }
 					}
 				}

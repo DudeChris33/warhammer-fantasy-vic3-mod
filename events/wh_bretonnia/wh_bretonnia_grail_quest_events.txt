@@ -35,6 +35,13 @@ wh_bretonnia_grail_quest.1 = {
 				save_scope_as = wh_grail_candidate_heir
 			}
 		}
+		# [#12197] An Uncrowned King rides first, in the heir's place: the Grail is his crown.
+		ruler ?= {
+			if = {
+				limit = { wh_can_ride_grail_quest = yes }
+				save_scope_as = wh_grail_candidate_heir
+			}
+		}
 		ordered_scope_character = {
 			limit = {
 				wh_can_ride_grail_quest = yes
@@ -315,6 +322,7 @@ wh_bretonnia_grail_quest.10 = {
 		wh_grail_quest_end = yes
 		remove_variable = wh_grail_quest_result
 		scope:wh_grail_knight ?= { add_trait = wh_grail_knight }
+		wh_crown_grail_won = yes  # [#12197] an Uncrowned King is crowned (wh_bretonnia_succession.3)
 	}
 
 	option = {

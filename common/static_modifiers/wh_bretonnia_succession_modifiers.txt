@@ -1,0 +1,10 @@
+﻿# Bretonnia: the crown and the Grail (#12197), events/wh_bretonnia/wh_bretonnia_succession_events.txt. Canon: every King
+# of Bretonnia must be a Grail Knight, crowned by the Fay Enchantress (the epic dossier's section on the crown, wiki
+# footnotes). The value is INVENTED (design table line 4; Chris, 2026-12-04: "B, table as written"). Modifier type
+# confirmed in docs/modifiers.log.
+
+# Country, until the King wins the Grail or a new King accedes: a King who has not drunk from the Grail rules uncrowned.
+wh_uncrowned_king = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -15
+}
