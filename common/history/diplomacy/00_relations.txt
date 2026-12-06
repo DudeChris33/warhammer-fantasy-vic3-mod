@@ -21,20 +21,26 @@
 		set_relations = { country = c:WYD value = 50 }
 	}
 	c:COU ?= {
-		# The Crown against accursed Mousillon (WFB Bretonnia army book)
+		# The Crown against accursed Mousillon (Warhammer Armies: Bretonnia 6th ed. p39, BotD pp10, 19-20)
 		set_relations = { country = c:MOU value = -50 }
-		# Bretonnia against the Massif Orcal greenskins (WFB Bretonnia army book)
+		# Bretonnia against the Massif Orcal greenskins (Warhammer Armies: Bretonnia 5th and 6th ed., Orcs & Goblins 8th p15, KotG p16)
 		set_relations = { country = c:MOR value = -50 }
-		# Bretonnian knights and Athel Loren: mutual distrust at the forest eaves (WFB Wood Elf/Bretonnia lore; mild - contested)
-		set_relations = { country = c:ANM value = -20 }
-		# Bretonnian knights and Athel Loren: mutual distrust at the forest eaves (WFB Wood Elf/Bretonnia lore; mild - contested)
-		set_relations = { country = c:ARG value = -20 }
-		# Bretonnian knights and Athel Loren: mutual distrust at the forest eaves (WFB Wood Elf/Bretonnia lore; mild - contested)
-		set_relations = { country = c:TLS value = -20 }
-		# Bretonnian knights and Athel Loren: mutual distrust at the forest eaves (WFB Wood Elf/Bretonnia lore; mild - contested)
-		set_relations = { country = c:TRG value = -20 }
-		# Bretonnian knights and Athel Loren: mutual distrust at the forest eaves (WFB Wood Elf/Bretonnia lore; mild - contested)
-		set_relations = { country = c:WYD value = -20 }
+		# [#12190] Athel Loren: wary friendship, "neither friendship nor enmity"; Talsyn holds the King's Glade, the realm's face (WE8 p15, p28); value INVENTED
+		set_relations = { country = c:TLS value = 10 }
+		# [#12190] Louen meets Karl Franz at Axe Bite Pass in 2502; mutual condescension (E8 p17, KotG p29; TW row 44 neutral); shared with #12142 B3; value INVENTED
+		set_relations = { country = c:REI value = 10 }
+		# [#12190] The Earl of the March wants Marienburg; Louen wants the Wasteland "without offending the Empire" (KotG p29, pp67-70); shared with #12142 B4; value INVENTED
+		set_relations = { country = c:MAR value = -25 }
+		# [#12190] The Dwarfs of the Grey Mountains: good but not close since 1452 (B6 pp34-39, KotG); value INVENTED
+		set_relations = { country = c:KNO value = 15 }
+		# [#12190] Karak Ziflin sits "more on the Bretonnian side" of Axe Bite Pass (Dwarfs of the Grey Mountains research); value INVENTED
+		set_relations = { country = c:KZF value = 20 }
+		# [#12190] Bilbali's nobles are recognised as peers; traffic almost as much as with the Empire (KotG p29); value INVENTED
+		set_relations = { country = c:BIL value = 20 }
+		# [#12190] Magritta is despised, "all peasants" (KotG p29); value INVENTED
+		set_relations = { country = c:MAG value = -20 }
+		# [#12190] The Pale Sisters' Waaagh! of 2276 broke into the Marches of Couronne (AJ pp14-20; TW row 103 war); value INVENTED
+		set_relations = { country = c:SKZ value = -50 }
 	}
 	c:DRZ ?= {
 		# Red Fangs hold the Black Crag, ex-Karak Drazh (registry note)
@@ -286,5 +292,82 @@
 		set_relations = { country = c:TLC value = -40 }
 		# Amazons against the Old World colonists who push into their jungle (Lexicanum: Amazons)
 		set_relations = { country = c:ESC value = -40 }
+	}
+	# [#12190] Bretonnia's starting diplomacy beyond the crown (Chris, 2026-12-05: the 47-line table as recommended).
+	# Canon gives a direction and a reason, never a number: every value below is INVENTED. Source keys as in the
+	# bretonnia-lore-dossier: B6 = Warhammer Armies: Bretonnia 6th ed., KotG = WFRP2 Knights of the Grail, BotD = WFRP2
+	# Barony of the Damned, WE8 = Wood Elves 8th, WFRP4C = WFRP4 core, MSDtR = WFRP1 Marienburg: Sold Down the River,
+	# SoC4 = WFRP4 Sea of Claws, O&G8 = Orcs & Goblins 8th; TW = Total War: Warhammer III start_pos_diplomacy row.
+	# Six pairs are shared with the Empire's #12142 (marked); whichever item lands second edits the row, never adds one.
+	# Ducal quarrels are relations, not rivalries: two dukes are subjects of the crown, and a rivalry between them is unproven.
+	c:PAR ?= {
+		# Five Parravon Wars (III 2308-10, IV 2402-05, V c.2474) over the Grey Lady Pass (WFRP4C pp274-275); shared with #12142 B1
+		set_relations = { country = c:REI value = -30 }
+		# TW opens Orion's Wood Elves at war with Parravon (TW row 59); canon mixed, so mild
+		set_relations = { country = c:TLS value = -15 }
+	}
+	c:MNF ?= {
+		# Axe Bite Pass tolls on both sides (KotG pp78-79); thin; shared with #12142 B2
+		set_relations = { country = c:REI value = -10 }
+		# Folcard of Montfort "looks north" to Marienburg too (KotG p29); shared with #12142 B5
+		set_relations = { country = c:MAR value = -25 }
+		# Ziflin merchants get a cooler welcome at Chateau Montfort than at Helmgart; toll friction at Axe Bite (Grey Mountains research)
+		set_relations = { country = c:KZF value = 5 }
+		# Montfort's foothill lords push into Bastonne (WFRP2 2522 hook, standing feud; KotG)
+		set_relations = { country = c:BAS value = -25 }
+		# Montfort's foothill lords push into Quenelles (WFRP2 2522 hook, standing feud; KotG)
+		set_relations = { country = c:QUE value = -25 }
+	}
+	c:GIS ?= {
+		# Hagen looks north; Fort Bergbres held jointly with Marienburg, toll war 2136-41 (KotG p29; MSDtR pp6-10); shared with #12142 B6
+		set_relations = { country = c:MAR value = -10 }
+		# Neighbours of Mousillon want it cleansed (KotG pp70-73)
+		set_relations = { country = c:MOU value = -40 }
+		# The Pale Sisters around the Gisoreux Gap, watched by Gisoreux's mountaineers (KotG p71)
+		set_relations = { country = c:SKZ value = -50 }
+		# Gisoreux and Bastonne quarrel over the river (WFRP2 2522 hook, standing feud; KotG)
+		set_relations = { country = c:BAS value = -35 }
+	}
+	c:LAN ?= {
+		# Marienburg is Bretonnia's first trade partner; L'Anguille held it 1597-1602 (MSDtR p21; SoC4 p9); trade wins, low confidence
+		set_relations = { country = c:MAR value = 10 }
+	}
+	c:KNO ?= {
+		# Karak Norn marches on Athel Loren again in 2385 (WE8 p31); TW opens them at war (TW row 232)
+		set_relations = { country = c:ARG value = -30 }
+	}
+	c:BRI ?= {
+		# Brionne, the gulf port, trades with Bilbali (KotG p29; duchy INVENTED)
+		set_relations = { country = c:BIL value = 30 }
+		# Magritta's blockade and Estalian taxes on the Brionne coast (The Voyage South, a novel)
+		set_relations = { country = c:MAG value = -25 }
+		# The Cordon is aimed at the Lyonesse and Brionne crossings (BotD pp19-20)
+		set_relations = { country = c:MOU value = -30 }
+	}
+	c:CAR ?= {
+		# The only Bretonnian land on Bilbali's border: "generally good, periodic border skirmishes" (KotG p29)
+		set_relations = { country = c:BIL value = 15 }
+	}
+	c:LYO ?= {
+		# Lyonesse annexed Mousillon's north in 1814 and supplies the Cordon (B6 pp38-39; BotD p10, p20; TW row 58 war)
+		set_relations = { country = c:MOU value = -60 }
+	}
+	c:BOR ?= {
+		# Bordeleaux borders Mousillon along the Grismerie; Louen helps it patrol (KotG p58; BotD p10, p20)
+		set_relations = { country = c:MOU value = -40 }
+		# Bordeleaux and L'Anguille are rivals for the sea trade (KotG p58; WFRP2 2522 hook, standing feud)
+		set_relations = { country = c:LAN value = -35 }
+	}
+	c:QUE ?= {
+		# The Wild Hunt smashes Quenelles; its peasants burn emissaries; it deals most directly with the Fay (WE8 p11)
+		set_relations = { country = c:TLS value = -15 }
+	}
+	c:MOR ?= {
+		# Quenelles' hatred of greenskins: a goblin burned each festival (KotG pp89-91)
+		set_relations = { country = c:QUE value = -60 }
+		# The Black Chasm in Bastonne blocks the Massif's raids (KotG pp54-56)
+		set_relations = { country = c:BAS value = -50 }
+		# TW opens the Massif's holder at war with Aquitaine (TW row 66)
+		set_relations = { country = c:AQU value = -50 }
 	}
 }

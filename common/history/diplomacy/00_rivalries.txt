@@ -13,6 +13,8 @@
 	# dropped: KAK-RED - recognized vs unrecognized, cannot be valid rivals; enmity carried by set_relations in 00_relations.txt (-60)
 	# dropped: KEP-CRM - recognized vs unrecognized, cannot be valid rivals; enmity carried by set_relations in 00_relations.txt (-60)
 	# dropped: KHM-LAH - cause unverified: both unrecognized, likely no overlapping interests or rank-band mismatch; enmity carried by set_relations in 00_relations.txt (-50)
+	# not written: COU, LYO, GIS, BOR - MOU [#12190] - MOU is recognized today, but a rivalry is unproven and canon has a cordon, not open enmity; carried by set_relations (-50, -60, -40, -40). If MOU becomes unrecognized, this reads "dropped: recognized vs unrecognized"
+	# not written: BOR-LAN, GIS-BAS, MNF-BAS, MNF-QUE [#12190] - both sides are Dukedoms of the crown; whether two sibling subjects can hold a rivalry is unproven (a day-1 break floods error.log), so the quarrels are set_relations (-35, -35, -25, -25) until an in-game probe
 
 	# Dwarfs against the Chaos Dwarfs of Zharr-Naggrund (WFB Chaos Dwarf)
 	c:KAK ?= {

@@ -61,7 +61,7 @@
 		}
 	}
 	c:COU ?= {
-		# [#12181] The twelve dukes hold their great fiefs of the King of Bretonnia (WFB Bretonnia army book) as Dukedoms
+		# [#12181] The twelve dukes hold their great fiefs of the King of Bretonnia (Warhammer Armies: Bretonnia 6th ed. Feudalism, KotG) as Dukedoms
 		# (subject_type_wh_dukedom, common/subject_types/02_wh_bretonnia_subject_types.txt; action common/diplomatic_actions/
 		# 60_subject_wh_dukedom.txt), not protectorates: no rank rule (a duke may outrank the King), every duke answers the King's
 		# summons to war, keeps his own plays and may hold vassals. Neither side can break the pact; a duke leaves only by the
