@@ -808,6 +808,56 @@
    ]
   },
   {
+   "key": "STATE_GISOREUX",
+   "anchor": [
+    3869,
+    823
+   ],
+   "mode": "add",
+   "mix": [
+    {
+     "culture": "dawi_grey",
+     "share": 1.2,
+     "source": "canon-derived: Gisoreux city 18,000, Dwarfs 5-10 % (WFRP1 pp276, 286-288, via the wiki); 7.5 % x 18,000 x 25 (the mod's scale) / the state's 2.91 M; the midpoint and the scale are INVENTED (#12191)",
+     "why": "The Dwarf quarter of Gisoreux, on the Grey Mountains road."
+    },
+    {
+     "culture": "halfling",
+     "share": 0.8,
+     "source": "canon-derived: Halflings 5 % of Gisoreux city (WFRP1 pp276, 286-288, via the wiki); 5 % x 18,000 x 25 / 2.91 M; the scale is INVENTED (#12191)",
+     "why": "Gisoreux's Halflings."
+    },
+    {
+     "culture": "high_elf",
+     "share": 0.15,
+     "source": "canon-derived: Sea Elves 1 % of Gisoreux city (WFRP1 pp276, 286-288, via the wiki); 1 % x 18,000 x 25 / 2.91 M; the scale is INVENTED (#12191)",
+     "why": "Sea Elf traders in Gisoreux."
+    },
+    {
+     "culture": "reiklander",
+     "share": 0.3,
+     "source": "canon: Gisoreux holds \"the most Imperial merchants in Bretonnia\" (KotG p73); share INVENTED (#12191)",
+     "why": "Imperial merchants on the road from the Gisoreux Gap."
+    }
+   ]
+  },
+  {
+   "key": "STATE_MOUSILLON",
+   "anchor": [
+    3773,
+    846
+   ],
+   "mode": "add",
+   "mix": [
+    {
+     "culture": "reiklander",
+     "share": 0.4,
+     "source": "canon: Sigmarsheim, an Imperial village in the Arden, about 50 years old, Reikspiel-speaking, with a temple of Sigmar (KotG pp76-77); size INVENTED (#12191)",
+     "why": "The village of Sigmarsheim in Lyonesse's south."
+    }
+   ]
+  },
+  {
    "key": "STATE_MOOTLAND",
    "anchor": [
     4292,

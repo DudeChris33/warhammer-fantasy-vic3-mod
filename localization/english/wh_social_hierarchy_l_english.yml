@@ -49,7 +49,7 @@
  #hierarchy: bretonnian_estates
  bretonnian_estates:0 "Estates of Bretonnia"
  bretonnian_estates_desc:0 "The order the Lady blessed: the knightly nobility rules and fights, a thin class of freemen trades and keeps the towns and ports, the yeomen hold their own fields, and the peasantry works the land of its lords. A man is born into his estate, and a peasant may rise no higher than a yeoman."
- bretonnian_estates_trigger_desc:0 "Belongs to a [concept_culture] that has the #b $heritage_bretonnian_human$#! [concept_heritage_trait]"
+ bretonnian_estates_trigger_desc:0 "Belongs to a [concept_culture] that has the #b $heritage_bretonnian_human$#! or #b $heritage_mousillon$#! [concept_heritage_trait]"
 
  #classes: bretonnian_estates
  bretonnian_nobility:0 "Nobility"

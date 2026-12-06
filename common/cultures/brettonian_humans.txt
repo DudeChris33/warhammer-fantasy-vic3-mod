@@ -6,7 +6,7 @@
 #   language   — a language discrimination-trait id from common/discrimination_traits/01_languages.txt.
 #                heritage and language are SEPARATE top-level culture fields, each taking a single id.
 #   traditions — required field; an empty block is valid and is what this mod uses for now.
-#   obsessions — goods ids; empty until this mod authors common/goods/.
+#   obsessions — goods ids (vanilla's goods load: common/goods is not in replace_paths).
 #   noble_last_names / male_regal_first_names / female_regal_first_names are OPTIONAL (confirmed
 #                against vanilla, where many cultures omit them) and are used here only for the
 #                cultures that have a real aristocracy in Warhammer lore.
@@ -27,7 +27,7 @@ bretonnian = {
 	heritage = heritage_bretonnian_human
 	language = sphere_bretonnian
 
-	obsessions = { }
+	obsessions = { wine }	# [#12191] Bordeleaux, the largest wine exporter (KotG pp58-59)
 
 	traditions = { }
 
@@ -47,6 +47,7 @@ bretonnian = {
 		de_Lyonesse de_Bastonne de_Bordeleaux de_Couronne de_Gisoreux de_Montfort de_Carcassonne
 		de_Quenelles de_Parravon d_Artois d_Aquitaine de_Brionne de_Languille de_Beaulieu
 		de_Montauban de_Sangreal
+		de_Garamont de_Sangasse de_Beau_Geste de_Desfleuve de_Galliard de_la_Tour	# [#12191] canon houses (KotG, via the wiki)
 	}
 
 	common_last_names = {
@@ -69,4 +70,44 @@ bretonnian = {
 	}
 }
 
-# Mousillon (the Red Duke's damned duchy) is not human and lives in common/cultures/vampire.txt.
+################ Mousillon — Bretonnia's rotten limb: the same tongue, archaic and grim ################
+# [#12191] Back from vampire.txt (Chris, 2026-12-05, ruling 24 B2): Mousillon's commoners are human,
+# "inbred and horribly mutated" (KotG pp81-83), "generally Human" (BotD pp6-9). Its own heritage,
+# heritage_mousillon, now in heritage_group_old_world_human; the faith stays cult_of_nagash until the
+# religion rebuild (#12184). The estates take the heritage too (common/social_hierarchies).
+# Deliberately NOT a foreign people: the register is French like bretonnian, skewed older and
+# funerary. A damned duchy under the Red Duke's shadow, so no regal or noble name lists.
+
+mousillon = {
+	color= rgb{ 46 58 46 }
+	religion = cult_of_nagash
+	heritage = heritage_mousillon
+	language = sphere_bretonnian
+
+	obsessions = { }
+
+	traditions = { }
+
+	male_common_first_names = {
+		Merovech Landuin Maldred Balduin Corbin Drogo Fulk Gerbold Hardouin Ithier
+		Jocelin Lothair Mauger Osmond Payen Raimbaut Sagremor Thibaut Vulmar Waleran
+		Gondemar Aymeric
+	}
+
+	female_common_first_names = {
+		Alix Berthe Clotilde Doucette Emmeline Fauvette Gisele Havoise Ismene Jourdaine
+		Liesse Mahaut Nicolette Orable Peronelle Richilde Sanchie Tiphaine Ursine Ysabeau
+		Melusine Aude
+	}
+
+	common_last_names = {
+		Corbeau Malfleur Sanglier Noirval Charnier Cendrier Tombelaine Rouille
+		Blanchemort Grisaille Lamproie Vaseux Sombreval Ossuaire Fangeux Linceul
+	}
+
+	graphics = european
+	ethnicities = {
+		2 = caucasian_northern_dark_hair
+		1 = caucasian_blond
+	}
+}
