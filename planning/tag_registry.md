@@ -577,7 +577,7 @@ no region file of their own (see *Conventions*). All carry `wood_elf` and are
 | COU | `03_brettonia` | Couronne | start | `bretonnian` | Couronne |  |
 | LYO | `03_brettonia` | Lyonesse | start | `bretonnian` | Lyonesse |  |
 | ART | `03_brettonia` | Artois | start | `bretonnian` | Artois |  |
-| GIS | `03_brettonia` | Gisoreaux | start | `bretonnian` | Gisoreaux | spelling corrected from seed |
+| GIS | `03_brettonia` | Gisoreux | start | `bretonnian` | Gisoreux | spelling corrected from seed |
 | MNF | `03_brettonia` | Montfort | start | `bretonnian` | Montfort |  |
 | BAS | `03_brettonia` | Bastonne | start | `bretonnian` | Bastonne | birthplace of Gilles le Breton |
 | AQU | `03_brettonia` | Aquitaine | start | `bretonnian` | Aquitaine |  |
