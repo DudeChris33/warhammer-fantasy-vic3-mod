@@ -270,6 +270,10 @@ on_battle_ended = {}
 # scope:defender = defending commander
 # scope:state = location state
 on_battle_won = {
+	# [#12196] common/on_actions/wh_bretonnia_errantry_war_on_actions.txt
+	on_actions = {
+		wh_bretonnia_errantry_war_on_battle_won
+	}
 }
 
 # Same as above, but for battles that end with no units for one of the sides

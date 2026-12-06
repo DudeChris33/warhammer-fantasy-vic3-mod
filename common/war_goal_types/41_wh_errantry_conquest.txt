@@ -5,10 +5,12 @@
 # A copy of vanilla 03_conquer_state.txt (1.15), checked line by line against it, with:
 #   - settings without can_add_for_other_country (only the crown holds it) and without requires_interest (the Errantry
 #     War play gives the interest, #12196);
-#   - possible: only the crown holder, or the centralised kingdom BRE (#12196 adds the play clause);
+#   - possible: only the crown holder, or the centralised kingdom BRE, and only in the Errantry War play
+#     dp_wh_errantry_war (#12196; the clause passes while no play exists yet, as when the play itself is drafted);
 #   - infamy = 0;
 #   - on_enforced marks the state as the war's spoils (state variable wh_errantry_spoils, 3650 days as hygiene in case the
 #     event never fires). The code effect annexes the state to the holder as vanilla; the marker survives the owner change.
+#     It also marks the holder wh_errantry_war_won, which the Errantry War journal reads as victory (#12196).
 # Canon: "a grand campaign in which every knight can win higher status and keep what he conquers" (#12196). INVENTED:
 # every rule above.
 wh_errantry_conquest = {
@@ -34,10 +36,14 @@ wh_errantry_conquest = {
 
 	target_type = state
 
-	possible = {	# only the King (or the centralised kingdom) holds it
+	possible = {	# only the King (or the centralised kingdom) holds it, and only in the Errantry War play
 		OR = {
 			wh_holds_bretonnian_crown = yes
 			c:BRE ?= this
+		}
+		OR = {	# [#12196]
+			NOT = { exists = scope:diplomatic_play }
+			scope:diplomatic_play ?= { is_diplomatic_play_type = dp_wh_errantry_war }
 		}
 	}
 
@@ -75,6 +81,7 @@ wh_errantry_conquest = {
 		scope:target_state = {
 			set_variable = { name = wh_errantry_spoils days = 3650 }
 		}
+		set_variable = wh_errantry_war_won	# [#12196] the war is won (root = holder, war_goal_types.md)
 	}
 
 	mirrored_wargoal = {
