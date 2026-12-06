@@ -1,7 +1,7 @@
 ﻿##### Warhammer power bloc names (#10451). Replaces vanilla's stock list (the folder is in replace_paths).
 # Entry key = loc key (localization/english/wh_power_blocs_l_english.yml). Triggers run in the leader country scope with scope:selected_identity.
 # Heritage gates come from common/scripted_triggers/03_wh_power_bloc_name_triggers.txt; every family keeps >= 2 names with no identity gate.
-# The four start-date blocs (common/history/power_blocs/00_power_blocs.txt) use their own WH_BLOC_* keys and do not draw from this list.
+# Of the five start-date blocs (common/history/power_blocs/00_power_blocs.txt), Bretonnia's reuses wh_bloc_name_companions_of_the_grail from this list (#12790); the others use their own WH_BLOC_* keys.
 
 ### imperial ###
 wh_bloc_name_imperial_council = {

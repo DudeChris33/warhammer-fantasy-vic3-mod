@@ -27,8 +27,7 @@
 #     (common/diplomatic_actions/60_subject_wh_dukedom.txt).
 subject_type_wh_dukedom = {
 	allow_change_country_flag = no	# the great fiefs keep their own arms (vanilla protectorate)
-	# Chris's call, pending (#12181): yes shows one Bretonnia on the political map; flip to no for thirteen colours
-	use_overlord_map_color = yes
+	use_overlord_map_color = no	# each duke shows his own colour; the bloc map mode shows Bretonnia (Chris, 2026-12-05, #12790)
 	use_overlord_ruler = no	# each duke is his own lord
 	annex_on_country_formation = no	# forming BRE swallows no duke; #12201 decides by script
 	can_start_own_diplomatic_plays = yes	# dukes keep their own diplomacy (vanilla dominion :249)
@@ -163,7 +162,7 @@ subject_type_wh_errantry_fief = {
 #   - no treaty trades it away (common/treaty_articles/30_transfer_subject.txt) and no war takes it.
 subject_type_wh_royal_duchy = {
 	allow_change_country_flag = no	# the duchy keeps its own arms
-	use_overlord_map_color = yes	# as the Dukedom
+	use_overlord_map_color = yes	# the King rules it in person and it shows as his land (vanilla personal union :367)
 	use_overlord_ruler = yes	# the King rules it in person (vanilla personal union :368)
 	annex_on_country_formation = yes	# forming BRE swallows it (vanilla personal union :369)
 	can_start_own_diplomatic_plays = no	# the King's diplomacy is its diplomacy (vanilla personal union :370)
