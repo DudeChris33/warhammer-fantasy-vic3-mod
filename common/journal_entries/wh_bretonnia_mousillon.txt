@@ -1,0 +1,102 @@
+﻿# Bretonnia: the Redemption of Mousillon (#12199). The crown holder keeps the Cordon Sanitaire about Mousillon; behind it
+# the Red Duke stirs (the bar, wh_red_duke_stirring_progress_bar). It ends in a stalemate behind the cordon (timeout,
+# about fifty years) or the Red Duke's breakout for Aquitaine (the bar full). Mousillon redeemed by Errantry and a new
+# duke installed (phases 3 and 4a) wait on the Errantry War journal (#12196) and come in a later commit of this item.
+# Canon frame: the Cordon (BotD pp.19-22); "a wasteland, to be redeemed by Errantry" (2300); the Red Duke at large
+# (NDM p.33), once Duke of Aquitaine. Mousillon is an opponent only, with no journal of its own. Every rule and number is
+# INVENTED (Chris, 2026-12-05: "Build as recommended"). Effects and triggers: the # #12199 sections of
+# common/scripted_effects/02_wh_bretonnia_effects.txt and common/scripted_triggers/07_wh_bretonnia_triggers.txt.
+# Gated on the crown, not a tag (wh_mousillon_cordon_stands): it follows the crown if the crown moves (#12197).
+
+je_wh_bretonnia_mousillon = {
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		wh_mousillon_cordon_stands = yes
+	}
+
+	possible = {
+		wh_mousillon_cordon_stands = yes
+	}
+
+	immediate = {
+		wh_cordon_apply = yes
+		wh_red_duke_sync_bar = yes
+	}
+
+	scripted_progress_bar = wh_red_duke_stirring_progress_bar
+
+	# Each year the Red Duke stirs (at a rate set by last year's choice), then the King chooses again
+	# (wh_bretonnia_mousillon.1, which renews the cordon).
+	on_yearly_pulse = {
+		effect = {
+			wh_red_duke_stir = yes
+			trigger_event = { id = wh_bretonnia_mousillon.1 }
+		}
+	}
+
+	# 4c: the stirring is full and no war holds him: the Red Duke rides for Aquitaine (wh_bretonnia_mousillon.7).
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_red_duke_stirring_full_tt
+				has_global_variable = wh_red_duke_stirring
+				global_var:wh_red_duke_stirring >= 100
+			}
+			custom_tooltip = {
+				text = wh_red_duke_not_at_war_tt
+				c:MOU ?= { is_at_war = no }
+			}
+		}
+		effect = {
+			wh_red_duke_breakout = yes
+			trigger_event = { id = wh_bretonnia_mousillon.7 popup = yes }
+			c:AQU ?= {
+				trigger_event = { id = wh_bretonnia_mousillon.7 popup = yes }
+			}
+		}
+	}
+
+	# 4b: fifty years and neither redemption nor breakout: the cordon stands (wh_bretonnia_mousillon.8).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		flags = { timeout }
+		effect = {
+			set_global_variable = wh_mousillon_cordon_ended
+			trigger_event = { id = wh_bretonnia_mousillon.8 popup = yes }
+		}
+	}
+
+	# The crown has passed to another, or Mousillon is gone or bound to the crown: the journal closes silently and the
+	# cordon comes off here; a new crown holder's journal puts it back.
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			wh_mousillon_cordon_stands = no
+		}
+		effect = {
+			wh_cordon_lift = yes
+		}
+	}
+
+	timeout = 18250
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
