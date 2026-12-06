@@ -2,8 +2,9 @@
 # common/subject_types/02_wh_bretonnia_subject_types.txt. Shape of the Dukedom's 60_subject_wh_dukedom.txt: no one
 # proposes it (only wh_fay_crowns_duke makes it, by change_subject_type) and neither side can break it by choice. As
 # vanilla's personal union (22_subject_personal_union.txt) it ends when either side leaves monarchy (Chris, 2026-12-05:
-# "becoming not a monarchy should break it"); the freed duchy is no longer a duke of the crown (wh_bretonnian_duke is
-# removed, not swapped for wh_ducal_traitor: it broke no faith) and the two sides take vanilla's 60-month truce.
+# "becoming not a monarchy should break it"). Whoever left monarchy is branded a traitor (Chris, 2026-12-05: "whoever
+# stopped being a monarchy should be branded a traitor"; wh_royal_duchy_break), and the two sides take vanilla's
+# 60-month truce.
 wh_royal_duchy = {
 	groups = {
 		general
@@ -54,9 +55,7 @@ wh_royal_duchy = {
 		manual_break_effect = {}
 
 		auto_break_effect = {	# root = the crown country, scope:target_country = the duchy (vanilla personal union)
-			scope:target_country = {
-				remove_variable = wh_bretonnian_duke
-			}
+			wh_royal_duchy_break = yes
 			create_bidirectional_truce = { country = scope:target_country months = 60 }
 		}
 	}
