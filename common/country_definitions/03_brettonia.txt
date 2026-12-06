@@ -15,8 +15,9 @@
 #      mapgen/derived/state_ownership.json), commented "non-canon";
 #   C3 a tag that owns nothing at start and has no canon seat omits capital, with
 #      "# capital: none - <reason>".
-# Never use a STATE_LAND_<n> key. No offline gate checks these keys: after any state rename or
-# regeneration, grep "capital =" in common/country_definitions/ against map_data/state_regions/.
+# Never use a STATE_LAND_<n> key. mapgen/validate_map.py (_check_capitals, #11541) and
+# mapgen/validate_references.py fail a capital that names no land state. Neither checks it is the
+# right land: after a state rename or regeneration, remap capitals by seat hub (peoples.md).
 # Country display names/adjectives live in localization/english/countries_brettonia_l_english.yml.
 # The BRE formation rule lives in common/country_formation/03_brettonia_formables.txt.
 
@@ -66,9 +67,8 @@ ART = {
 	capital = STATE_ARTOIS
 }
 
-################ GIS — Gisoreaux; the northern march ################
-# Canon spelling is Gisoreux, as the map uses (STATE_GISOREUX and its city hub). The banner above
-# and the country loc (GIS/GIS_ADJ) still read "Gisoreaux"; deliberately not renamed here.
+################ GIS — Gisoreux; the northern march ################
+# Canon spelling is Gisoreux, as the map uses (STATE_GISOREUX and its city hub).
 
 GIS = {
 	color = { 122 92 150 }
@@ -152,7 +152,7 @@ BOR = {
 ################ LAN — L'Anguille; the northern sea-gate ################
 
 LAN = {
-	color = { 60 148 164 }
+	color = { 59 148 164 }
 	country_type = recognized
 	tier = principality
 	cultures = { bretonnian }

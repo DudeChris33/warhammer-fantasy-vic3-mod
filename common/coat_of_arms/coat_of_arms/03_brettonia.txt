@@ -1,6 +1,6 @@
 ﻿# common/coat_of_arms/coat_of_arms is a replace_paths folder, so vanilla's copy of
-# this file does NOT load. Bespoke content per epic #3621 child #3623 — the 17
-# Bretonnia country tags (common/country_definitions/03_brettonia.txt, same order).
+# this file does NOT load. Bespoke content per epic #3621 child #3623 — one block per
+# Bretonnia country tag in common/country_definitions/03_brettonia.txt, same order.
 # Composed mostly from vanilla gfx/coat_of_arms/ art (patterns + colored_emblems,
 # neither blanked by replace_paths) and this mod's named_colors palette
 # (common/named_colors/00_coa_colors.txt + 01_wh_coa_colors.txt), plus one vendored
@@ -106,7 +106,7 @@ ART = {
 	}
 }
 
-# GIS — Gisoreaux, the northern march. Unverified/disclosed invention: a golden
+# GIS — Gisoreux, the northern march. Unverified/disclosed invention: a golden
 # cross fleury on purple for a pious northern march duchy — the fleur terminals
 # keep it read as Bretonnian rather than Sigmarite/Imperial. ce_cross_fleury has no
 # vanilla usage with explicit colours (only appears inside a random weighted
