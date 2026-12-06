@@ -191,6 +191,39 @@ PAR = {
 	capital = STATE_PARRAVON
 }
 
+# #12202: two realms a player can release (common/country_creation/03_bretonnia_releasables.txt). Each owns nothing at
+# the start and keeps its capital because its release list gives it land (peoples.md, capital exception to C3). A
+# release by the King or a duke lands as a Dukedom (wh_bretonnia_releasables_on_actions.txt). Colours are new, not a
+# culture colour: CIELAB dE76 at least 10 from every neighbouring owner and 6 from every other tag.
+
+################ MCO — the Marches of Couronne; the Earl's march toward the Wasteland ################
+# Canon name and fief: an earl's march inside Couronne, "not a dukedom, may eventually become one", whose Earl
+# Adalbert would hold it directly from the King (Knights of the Grail pp29, 70). The releasable realm is INVENTED.
+# Colour: a lighter Couronne blue, dE 10.7 from COU.
+
+MCO = {
+	color = { 70 120 200 }
+	country_type = recognized
+	tier = principality
+	social_hierarchy = bretonnian_estates
+	cultures = { bretonnian }
+	capital = STATE_MARCHES_OF_COURONNE # inside its release list (capital exception to C3)
+}
+
+################ CUI — Cuileux; the dukedom lost to the Orcs in 930 ################
+# Canon name: one of the two dukedoms lost before 979, overrun by Gragabad's Orcs in 930; its land is Quenelles's in
+# 2502, and canon gives only a peasant "heir of Cuileux" (Knights of the Grail pp14-16, 89-90). The restored realm is
+# INVENTED (Chris, 2026-12-04, question 1895 row 3). Colour: a pale forest green, dE 13.2 from QUE.
+
+CUI = {
+	color = { 100 160 130 }
+	country_type = recognized
+	tier = principality
+	social_hierarchy = bretonnian_estates
+	cultures = { bretonnian }
+	capital = STATE_GRAVE_OF_CUILEUX # inside its release list (capital exception to C3)
+}
+
 ################ MOU — Mousillon; the cursed dukedom under the Red Duke ################
 # Ruler: the Red Duke (TW: Total War: Warhammer III's start position gives the Mousillon region to
 # the faction wh_main_vmp_mousillon, whose permitted general is wh_dlc05_vmp_red_duke; Chris,

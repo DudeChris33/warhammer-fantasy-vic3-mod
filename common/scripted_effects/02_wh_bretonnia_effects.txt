@@ -912,3 +912,93 @@ wh_one_kingdom_founded = {
 		trigger_event = { id = wh_bretonnia_one_kingdom.6 popup = yes }
 	}
 }
+
+# #12202 -------------------------------------------------------------------------------------------------------------
+# Realms that can break away or return. The releases are common/country_creation/03_bretonnia_releasables.txt; the
+# hook is common/on_actions/wh_bretonnia_releasables_on_actions.txt.
+# Effects confirmed in docs/effects.log: change_subject_type (716), set_variable (4933), set_state_name (4876),
+# reset_state_name (4411), add_claim (78). Triggers in docs/triggers.log: is_subject (4927), country_has_primary_culture
+# (1525), has_game_rule (as wh_assign_empire_state_names).
+
+# Country scope (the released country). A Marches of Couronne or a Cuileux released by the King or one of his dukes
+# holds its land as a Dukedom of its new overlord, not the engine's own bond (vanilla's AUS crown-land hook,
+# 00_code_on_actions.txt:2121, is the shape). Held of the crown, it is one of the King's dukes (wh_bretonnian_duke);
+# held of a duke, it is that duke's vassal and carries no marker. Released by anyone else, it keeps the engine's bond.
+# Unverified until a release in game: which bond the engine gives first, and that change_subject_type takes a pact the
+# engine made in the same tick.
+wh_bretonnia_release_as_dukedom = {
+	if = {
+		limit = {
+			OR = {
+				c:MCO ?= this
+				c:CUI ?= this
+			}
+			is_subject = yes
+			overlord = {
+				OR = {
+					wh_holds_bretonnian_crown = yes
+					wh_is_bretonnian_duke = yes
+				}
+			}
+		}
+		change_subject_type = subject_type_wh_dukedom
+		if = {
+			limit = {
+				overlord = { wh_holds_bretonnian_crown = yes }
+			}
+			set_variable = wh_bretonnian_duke
+		}
+	}
+}
+
+# [#12202] State scope. Names that follow the owner (the Empire's Westerland pattern, wh_assign_empire_state_names):
+#   N1 a Scorpion Coast state reads "Bregonne" while its owner's primary culture is Bretonnian (the
+#      colony of Baron Marcel of Parravon, founded 2510: White Dwarf 204 p37; WFRP4 Lustria p47);
+#   N2 the Grave of Cuileux reads "Cuileux" while Cuileux (CUI) owns it.
+# Each is a per-state name, so in a split state only the Bretonnian-held part reads Bregonne. Called from the four
+# hooks beside wh_assign_empire_state_names (00_code_on_actions.txt) and, for Bregonne at the start, from global
+# history (01_wh_bretonnia_global.txt, # #12202). The keys have no STATE_ prefix
+# (localization/english/wh_dynamic_names_bretonnia_l_english.yml).
+wh_assign_bretonnia_state_names = {
+	if = {
+		limit = {
+			state_region = s:STATE_SCORPION_COAST
+		}
+		if = {
+			limit = {
+				NOT = { has_game_rule = no_dynamic_naming }
+				owner ?= { country_has_primary_culture = cu:bretonnian }
+			}
+			set_state_name = wh_state_name_bregonne
+		}
+		else = {
+			reset_state_name = yes
+		}
+	}
+	else_if = {
+		limit = {
+			state_region = s:STATE_GRAVE_OF_CUILEUX
+		}
+		if = {
+			limit = {
+				NOT = { has_game_rule = no_dynamic_naming }
+				owner ?= c:CUI
+			}
+			set_state_name = wh_state_name_cuileux
+		}
+		else = {
+			reset_state_name = yes
+		}
+	}
+}
+
+# [#12202] Country scope (MOU, restored). Row 6, the loremaster's verdict (2026-12-04, medium confidence): Lyonesse keeps
+# old Mousillon (annexed after 1814: Barons of the Dead p10; Lyonen-ruled in 2502: Knights of the Grail pp74-76), and a
+# restored Mousillon gains only a claim on it, INVENTED. Called by #12199's ending 4a (the restoration), which that
+# item's build adds; nothing here calls it.
+wh_mousillon_restoration_claim = {
+	save_scope_as = wh_restored_mousillon
+	s:STATE_MOUSILLON = {
+		add_claim = scope:wh_restored_mousillon
+	}
+}

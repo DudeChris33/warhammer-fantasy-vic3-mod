@@ -1,0 +1,10 @@
+﻿l_english:
+ # Dynamic state names of Bretonnia. Board item #12202 (epic #12180). Set by wh_assign_bretonnia_state_names
+ # (common/scripted_effects/02_wh_bretonnia_effects.txt). The keys have no STATE_ prefix so validate_references.py does
+ # not read them as states.
+ # Canon: the colony of Bregonne on the Scorpion Coast, founded by Baron Marcel of Parravon in 2510 (White Dwarf 204
+ # p37; WFRP4 Lustria p47). Shown for a Scorpion Coast state while its owner is Bretonnian.
+ wh_state_name_bregonne:0 "Bregonne"
+ # Canon: the dukedom of Cuileux, lost to the Orcs in 930 (Knights of the Grail pp14-16). Shown while Cuileux (CUI) owns
+ # the Grave of Cuileux.
+ wh_state_name_cuileux:0 "Cuileux"

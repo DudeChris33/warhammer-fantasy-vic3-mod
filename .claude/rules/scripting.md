@@ -236,7 +236,7 @@ land: the land needs `set_state_name` (`reset_state_name` to undo), done in a sc
 (`wh_assign_empire_state_names`, `01_wh_empire_effects.txt`) that `common/on_actions/00_code_on_actions.txt` calls from
 `on_state_owner_change`, `on_state_created`, `on_become_subject` and `on_become_independent`, the four hooks vanilla uses
 for its own state names (the last two through `every_scope_state`). The loc key of a state name must not start with
-`STATE_`, or `validate_references.py` reads it as a state. The game rule `no_dynamic_naming` resets names.
+`STATE_`, or `validate_references.py` reads it as a state. The game rule `no_dynamic_naming` resets names. Bretonnia's names (#12202: the Scorpion Coast reads "Bregonne" under a Bretonnian owner, the Grave of Cuileux "Cuileux" under `CUI`) are `wh_assign_bretonnia_state_names` (`02_wh_bretonnia_effects.txt`), called beside the Empire's at the same four hooks.
 
 ### Neutralize, don't delete
 

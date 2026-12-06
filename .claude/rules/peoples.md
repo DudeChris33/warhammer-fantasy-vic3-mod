@@ -276,6 +276,11 @@ TAG = {
   `principality`) and `SYL` (its four states, a dead entry until Stirland loses them, as `KIS`). `SOL`'s entry waits on
   Chris (name and states). `VSY` has none on purpose: it appears only through the Sylvania story. A released country
   gets no `wh_imperial_elector`, so no vote. Talabheim and Nuln as city-states were considered and left out.
+- **Bretonnia's entries** (#12202, `03_bretonnia_releasables.txt`): `MCO` (`STATE_MARCHES_OF_COURONNE`) and `CUI`
+  (`STATE_GRAVE_OF_CUILEUX`), both `principality` with `social_hierarchy = bretonnian_estates`. A release by the King or a
+  duke is turned into a Dukedom by script (`wh_bretonnia_release_as_dukedom`, from `on_country_released_as_own_subject` and
+  `_overlord_subject`; vanilla's AUS crown-land hook is the shape), with `wh_bretonnian_duke` when held of the crown.
+  Unverified until a release in game. Glanborielle waits on Chris.
 - **Open, pilot owed** (not observed; do not state as fact): what an actual release gives the new country (laws,
   government type, ruler, technology, money, interest-group names); the subject pact and which units move; the
   war-goal path; which `on_country_released_*` hook fires; what overlapping lists do. `ai_will_do = { always = no }`

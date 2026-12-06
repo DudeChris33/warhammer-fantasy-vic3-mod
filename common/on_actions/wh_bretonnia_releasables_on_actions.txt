@@ -1,0 +1,24 @@
+﻿# Bretonnia: realms that can break away or return (#12202). Called from the on_actions lists of
+# on_country_released_as_own_subject and on_country_released_as_overlord_subject in 00_code_on_actions.txt, tagged
+# [#12202]. docs/on_actions.log gives both hooks "Expected Scope: none"; the scopes are vanilla's own comments on them
+# (Root = Releasing Country, scope:target = Released Country). The effect is in
+# common/scripted_effects/02_wh_bretonnia_effects.txt (# #12202).
+
+# Root = the releasing country; scope:target = the released country (released as the releaser's own subject).
+wh_bretonnia_releasables_on_released_as_own_subject = {
+	effect = {
+		scope:target ?= {
+			wh_bretonnia_release_as_dukedom = yes
+		}
+	}
+}
+
+# Root = the releasing country (itself a subject); scope:target = the released country, made a subject of the
+# releaser's overlord.
+wh_bretonnia_releasables_on_released_as_overlord_subject = {
+	effect = {
+		scope:target ?= {
+			wh_bretonnia_release_as_dukedom = yes
+		}
+	}
+}
