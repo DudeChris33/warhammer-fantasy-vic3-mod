@@ -1,0 +1,201 @@
+﻿# Bretonnia's flavoured companies (#12200). Accepted by Chris, 2026-12-04 ("Yes to both, reconcile after 12148",
+# question 1880): Kislev's pattern (01_wh_kislev_companies.txt) now, reconciled with the Empire's (#12148) once it lands.
+# Shape: vanilla company_vodka_monopoly (common/company_types/00_companies_russia.txt:2-70), as Kislev's. Icons are the
+# mod's generic ones (99_basic_companies.txt); no vanilla French icon. A company is open to any country of Bretonnian
+# primary culture that holds its home state. Prosperity values are INVENTED.
+# No prestige good on House Agnew: the mod has no generic wine prestige good (common/prestige_goods/00_prestige_goods.txt),
+# and a vineyard makes no groceries, so the Approach's "one generic good" is not forced.
+# Not built, by Chris's table: the King's Shipyard (home port canon silent), a separate vintners' company (folded into
+# House Agnew), the Rooster and Kettle and the Inequitable Life (one line each in canon).
+
+# Source: KotG pp.44-45 (the merchant cabal of L'Anguille; Godemar Fitzgodric, "the wealthiest merchant in Bretonnia");
+# BotD pp.6-9. Port and trade centre as company buildings follow vanilla (00_companies_africa.txt:152-153).
+company_wh_brethren_of_the_lighthouse = {
+	icon = "gfx/interface/icons/company_icons/basic_shipyards.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_harbor_shipbuilding.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_L_ANGUILLE }
+
+	building_types = {
+		building_trade_center
+	}
+
+	extension_building_types = {
+		building_port
+	}
+
+	potential = {
+		country_has_primary_culture = cu:bretonnian
+		any_scope_state = {
+			state_region = s:STATE_L_ANGUILLE
+		}
+	}
+
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_L_ANGUILLE
+			any_scope_building = {
+				is_building_type = building_trade_center
+				level >= 5
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_trade_center_throughput_add = 0.1
+	}
+
+	ai_will_do = {
+		always = yes
+	}
+
+	ai_weight = {
+		value = 3 # Higher base value for flavored companies, as vanilla
+	}
+}
+
+# Source: OWA p.11 (a noble wine-exporting house of the Morceaux valley); WFRP1 p.274, Taverns of the Empire p.16 (the
+# wine). It absorbs "the vintners of the Morceaux" (Chris's table, row 6).
+company_wh_house_agnew = {
+	icon = "gfx/interface/icons/company_icons/basic_wine_and_fruit.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_plantation.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_BORDELEAUX }
+
+	building_types = {
+		building_vineyard
+	}
+
+	extension_building_types = {
+		building_port
+	}
+
+	potential = {
+		country_has_primary_culture = cu:bretonnian
+		any_scope_state = {
+			state_region = s:STATE_BORDELEAUX
+		}
+	}
+
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_BORDELEAUX
+			any_scope_building = {
+				is_building_type = building_vineyard
+				level >= 5
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_vineyard_throughput_add = 0.1
+	}
+
+	ai_will_do = {
+		always = yes
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+# Source: KotG pp.78-81 (Montfort's iron veins, its steel arms and armour). The name is INVENTED.
+company_wh_montfort_armourers = {
+	icon = "gfx/interface/icons/company_icons/basic_weapons.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_MONTFORT }
+
+	building_types = {
+		building_arms_industry
+	}
+
+	extension_building_types = {
+		building_iron_mine
+	}
+
+	potential = {
+		country_has_primary_culture = cu:bretonnian
+		any_scope_state = {
+			state_region = s:STATE_MONTFORT
+		}
+	}
+
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_MONTFORT
+			any_scope_building = {
+				is_building_type = building_arms_industry
+				level >= 5
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_arms_industry_throughput_add = 0.1
+	}
+
+	ai_will_do = {
+		always = yes
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}
+
+# Source: WA5 p.45 (the Bretonnian warhorse, bred from Elven steeds; its export is banned by royal decree), OWA p.13.
+# The name is INVENTED. The export ban is not modelled.
+company_wh_royal_studs = {
+	icon = "gfx/interface/icons/company_icons/company_basic_agriculture_1.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_farm_wheat.dds"
+
+	flavored_company = yes
+
+	preferred_headquarters = { STATE_COURONNE STATE_MARCHES_OF_COURONNE }
+
+	building_types = {
+		building_livestock_ranch
+	}
+
+	# INVENTED: fodder for the studs; every vanilla company has an extension list, and Couronne grows wheat
+	extension_building_types = {
+		building_wheat_farm
+	}
+
+	potential = {
+		country_has_primary_culture = cu:bretonnian
+		any_scope_state = {
+			state_region = s:STATE_COURONNE
+		}
+	}
+
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_COURONNE
+			any_scope_building = {
+				is_building_type = building_livestock_ranch
+				level >= 5
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_livestock_ranch_throughput_add = 0.1
+	}
+
+	ai_will_do = {
+		always = yes
+	}
+
+	ai_weight = {
+		value = 3
+	}
+}

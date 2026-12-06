@@ -1,0 +1,12 @@
+﻿l_english:
+ # Bretonnia's flavoured companies (#12200): common/company_types/03_wh_bretonnia_companies.txt.
+ # Citations are wiki footnotes from the lore dossier, not first-hand reads (KotG = WFRP2 Knights of the Grail).
+
+ # Source: KotG pp.44-45; BotD pp.6-9
+ company_wh_brethren_of_the_lighthouse:0 "Brethren of the Lighthouse"
+ # Source: OWA p.11
+ company_wh_house_agnew:0 "House Agnew"
+ # invented name; Source for Montfort's arms and armour: KotG pp.78-81
+ company_wh_montfort_armourers:0 "Armourers of Montfort"
+ # invented name; Source for the royal warhorse: WA5 p.45, OWA p.13
+ company_wh_royal_studs:0 "Royal Studs of Couronne"
