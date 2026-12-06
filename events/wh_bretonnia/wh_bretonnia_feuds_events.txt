@@ -418,6 +418,10 @@ wh_bretonnia_feuds.20 = {
 				trigger = { has_variable = wh_feud_lost_ruling }
 			}
 			triggered_desc = {
+				desc = wh_bretonnia_feuds.20.d_fester
+				trigger = { has_variable = wh_feud_left_to_fester }
+			}
+			triggered_desc = {
 				desc = wh_bretonnia_feuds.20.d
 			}
 		}
@@ -446,6 +450,7 @@ wh_bretonnia_feuds.20 = {
 		name = wh_bretonnia_feuds.20.a
 		default_option = yes
 		remove_variable = wh_feud_lost_ruling
+		remove_variable = wh_feud_left_to_fester
 		ai_chance = { base = 80 }
 	}
 
@@ -458,6 +463,7 @@ wh_bretonnia_feuds.20 = {
 		add_liberty_desire = 5
 		change_relations = { country = scope:wh_feud_crown value = -10 }
 		remove_variable = wh_feud_lost_ruling
+		remove_variable = wh_feud_left_to_fester
 		ai_chance = { base = 20 }
 	}
 }

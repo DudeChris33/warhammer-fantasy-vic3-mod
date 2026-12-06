@@ -165,6 +165,7 @@ wh_feud_trial_outcome = {
 
 # Country scope (the crown holder). The King lets the feud fester: both dukes carry wh_feud_festering for five years,
 # each remembering the other (variable wh_feud_festering_with) so a tournament can end the pair's feud together.
+# wh_feud_left_to_fester (60 days) gives the dukes' event .20 its fester text.
 wh_feud_fester = {
 	scope:wh_feud_a = {
 		remove_modifier = wh_feud_festering
@@ -176,6 +177,8 @@ wh_feud_fester = {
 		add_modifier = { name = wh_feud_festering days = normal_modifier_time }
 		set_variable = { name = wh_feud_festering_with value = scope:wh_feud_a days = 1825 }
 	}
+	scope:wh_feud_a = { set_variable = { name = wh_feud_left_to_fester days = 60 } }
+	scope:wh_feud_b = { set_variable = { name = wh_feud_left_to_fester days = 60 } }
 	wh_feud_notify_dukes = yes
 }
 

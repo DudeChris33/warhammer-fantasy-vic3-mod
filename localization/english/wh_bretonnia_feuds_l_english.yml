@@ -65,6 +65,7 @@
  # invented
  wh_bretonnia_feuds.20.t:0 "The King's Ruling"
  wh_bretonnia_feuds.20.d:0 "The King has given his word in our quarrel, and the matter is closed. Our knights grumble, as knights do, but there is nothing in his ruling we cannot live with."
+ wh_bretonnia_feuds.20.d_fester:0 "The King has refused to rule in our quarrel and lets it run on. Our barons will keep their swords sharp and their grudges warm, and the matter is anything but closed."
  wh_bretonnia_feuds.20.d_lost:0 "The King has ruled against us. Our knights are furious, and the barons say that a duke who swallows such a judgment will not be a duke for long. We may accept it with what grace we can, or appeal it, and let the King know we have not forgotten."
  wh_bretonnia_feuds.20.f:0 "\"The King is the first among knights. First, not only.\""
  wh_bretonnia_feuds.20.a:0 "Accept the King's word"
