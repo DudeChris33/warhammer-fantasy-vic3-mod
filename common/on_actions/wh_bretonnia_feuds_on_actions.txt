@@ -1,0 +1,182 @@
+﻿# Bretonnia: feuds and incidents (#12198). Called from on_yearly_pulse_country's on_actions list in
+# 00_code_on_actions.txt, tagged [#12198]. Runs only on the crown holder (docs/on_actions.log gives the hook "Expected
+# Scope: none"; vanilla's comment and the Kislev story files make root the country). Every window, chance and cooldown
+# is INVENTED; the canon dates they bracket are Swamphold 2508, Baugard's raid on Helmgart 2512 and Clairvaux taking
+# Helmgart 2515 (as the epic dossier cites them). Randomness only through random_list and random_country (seeded), so
+# every client rolls the same. Triggers are in common/scripted_triggers/07_wh_bretonnia_triggers.txt (# #12198).
+
+# Root = Country (the crown holder). Each year:
+# - the King's tournament (wh_bretonnia_feuds.10), every year;
+# - the Earl of the March (wh_bretonnia_feuds.6), once, by chance, 2502-2522, while Earl Adalbert serves the crown;
+# - the Orcs come down (wh_bretonnia_border.10): once in 2507-2509 (always by the window's last pulse), then by chance
+#   with a ten-year cooldown while the Massif Orcal stands;
+# - Baugard's raid on Helmgart (wh_bretonnia_border.2), once in 2511-2513, and Clairvaux takes Helmgart
+#   (wh_bretonnia_border.3), once in 2514-2516 after a duke backed the raid;
+# - at most one feud or border incident from a weighted list (F1-F5, B1), each with its own cooldown.
+wh_bretonnia_feuds_on_yearly_pulse_country = {
+	trigger = {
+		wh_holds_bretonnian_crown = yes
+	}
+	effect = {
+		# T1: the King's tournament.
+		if = {
+			limit = {
+				any_country = { wh_is_bretonnian_duke = yes }
+			}
+			trigger_event = { id = wh_bretonnia_feuds.10 popup = yes }
+		}
+
+		# F6: the Earl of the March asks to hold directly from the King.
+		if = {
+			limit = {
+				NOT = { has_global_variable = wh_march_tenure_asked }
+				game_date < 2523.1.1
+				any_scope_character = { has_template = COU_adalbert_template }
+			}
+			random_list = {
+				15 = {
+					set_global_variable = wh_march_tenure_asked
+					trigger_event = { id = wh_bretonnia_feuds.6 popup = yes }
+				}
+				85 = { }
+			}
+		}
+
+		# O1: the Orcs come down from the Massif Orcal.
+		if = {
+			limit = {
+				game_date >= 2507.1.1
+				NOT = { has_global_variable = wh_orcs_cooldown }
+				any_country = { wh_borders_massif_orcal = yes }
+			}
+			if = {
+				limit = {
+					NOT = { has_global_variable = wh_orcs_first_done }
+					game_date < 2510.1.1
+				}
+				if = {
+					limit = { game_date >= 2509.1.1 }
+					wh_feud_pulse_orcs_come_down = yes
+				}
+				else = {
+					random_list = {
+						40 = { wh_feud_pulse_orcs_come_down = yes }
+						60 = { }
+					}
+				}
+			}
+			else_if = {
+				limit = { game_date >= 2510.1.1 }
+				random_list = {
+					10 = { wh_feud_pulse_orcs_come_down = yes }
+					90 = { }
+				}
+			}
+		}
+
+		# B2: Baugard's raid on Helmgart.
+		if = {
+			limit = {
+				NOT = { has_global_variable = wh_baugard_raid_done }
+				game_date >= 2511.1.1
+				game_date < 2514.1.1
+				any_country = { wh_borders_foreign_helmgart = yes }
+			}
+			random_list = {
+				50 = {
+					set_global_variable = wh_baugard_raid_done
+					random_country = {
+						limit = { wh_borders_foreign_helmgart = yes }
+						weight = {
+							base = 1
+							modifier = {
+								add = 10
+								this = c:MNF
+							}
+						}
+						trigger_event = { id = wh_bretonnia_border.2 popup = yes }
+					}
+				}
+				50 = { }
+			}
+		}
+
+		# B3: Clairvaux takes Helmgart, only after a duke backed the raid and while he still borders it.
+		if = {
+			limit = {
+				NOT = { has_global_variable = wh_helmgart_seizure_done }
+				game_date >= 2514.1.1
+				game_date < 2517.1.1
+				global_var:wh_baugard_raid_backer ?= { wh_borders_foreign_helmgart = yes }
+			}
+			random_list = {
+				50 = {
+					set_global_variable = wh_helmgart_seizure_done
+					global_var:wh_baugard_raid_backer = {
+						trigger_event = { id = wh_bretonnia_border.3 popup = yes }
+					}
+				}
+				50 = { }
+			}
+		}
+
+		# F1-F5 and B1: at most one a year.
+		random_list = {
+			10 = {
+				trigger = {
+					NOT = { has_global_variable = wh_feud_f1_cooldown }
+					wh_feud_pair_valid = { A = BOR B = LAN }
+				}
+				wh_feud_pulse_start = { FEUD = f1 EVENT = wh_bretonnia_feuds.1 }
+			}
+			10 = {
+				trigger = {
+					NOT = { has_global_variable = wh_feud_f2_cooldown }
+					wh_feud_pair_valid = { A = GIS B = BAS }
+				}
+				wh_feud_pulse_start = { FEUD = f2 EVENT = wh_bretonnia_feuds.2 }
+			}
+			10 = {
+				trigger = {
+					NOT = { has_global_variable = wh_feud_f3_cooldown }
+					wh_feud_foothills_valid = yes
+				}
+				wh_feud_pulse_start = { FEUD = f3 EVENT = wh_bretonnia_feuds.3 }
+			}
+			10 = {
+				trigger = {
+					NOT = { has_global_variable = wh_feud_f4_cooldown }
+					wh_feud_parravon_valid = yes
+				}
+				wh_feud_pulse_start = { FEUD = f4 EVENT = wh_bretonnia_feuds.4 }
+			}
+			5 = {
+				trigger = {
+					NOT = { has_global_variable = wh_feud_f5_cooldown }
+					wh_feud_lyonesse_valid = yes
+				}
+				set_global_variable = { name = wh_feud_f5_cooldown value = yes days = 3650 }
+				c:LYO = {
+					trigger_event = { id = wh_bretonnia_feuds.5 popup = yes }
+				}
+			}
+			10 = {
+				trigger = {
+					any_country = {
+						wh_borders_imperial_country = yes
+						NOT = { has_variable = wh_border_incident_cooldown }
+					}
+				}
+				random_country = {
+					limit = {
+						wh_borders_imperial_country = yes
+						NOT = { has_variable = wh_border_incident_cooldown }
+					}
+					set_variable = { name = wh_border_incident_cooldown value = yes days = 1825 }
+					trigger_event = { id = wh_bretonnia_border.1 popup = yes }
+				}
+			}
+			60 = { }
+		}
+	}
+}

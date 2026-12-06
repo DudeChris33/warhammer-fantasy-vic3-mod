@@ -1,0 +1,62 @@
+﻿# Bretonnia: feuds and incidents (#12198), events/wh_bretonnia/wh_bretonnia_feuds_events.txt and
+# wh_bretonnia_border_events.txt. Every value is INVENTED (Chris, 2026-12-05: "Accept as written"). Modifier types
+# confirmed in docs/modifiers.log. country_liberty_desire_add is a weekly rate (docs/modifiers.log:811), so the
+# Approach's "+2 liberty desire" for a festering feud is 0.05 a week, about +2.6 a year, the size vanilla uses
+# (-0.05 to 0.10).
+
+# Country, five years (wh_feud_fester): the King let the feud fester. Taxes go uncollected while the lords quarrel.
+wh_feud_festering = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_tax_capacity_add = -2
+	country_liberty_desire_add = 0.05
+}
+
+# Country, five years (wh_feud_trial_outcome): the house's champion won the trial by combat.
+wh_trial_victor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 10
+}
+
+# Country, five years (wh_bretonnia_border.1, .2): the duke disowned his knights' raid over the border.
+wh_raid_disowned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_add = -5
+}
+
+# Country, five years (wh_bretonnia_border.3): Helmgart handed back to its lord.
+wh_helmgart_returned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_add = -10
+}
+
+# Country, two years (wh_bretonnia_border.10, .11): knights ride out against the Orcs of the Massif Orcal.
+wh_riding_against_the_orcs = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_offense_mult = 0.1
+	country_military_goods_cost_mult = 0.1
+}
+
+# State, five years (wh_bretonnia_border.10, .11): the walls held, but the Orcs burned what lay outside them.
+wh_orcs_held_the_walls = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_construction_mult = -0.2
+	state_standard_of_living_add = -1
+}
+
+# Country, ten years (wh_bretonnia_feuds.6): the Earl of the March holds of the King directly.
+wh_march_direct_tenure = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_add = -25
+}
+
+# Country, five years (wh_bretonnia_feuds.6): the Earl of the March was refused, and the barons take his part.
+wh_march_tenure_refused = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_ig_landowners_approval_add = -3
+}
+
+# Country, five years (wh_bretonnia_feuds.5): Lyonesse favoured its Old Mousillese south over the north.
+wh_lyonesse_favours_the_south = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
