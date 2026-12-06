@@ -501,6 +501,146 @@
       "class": "unused",
       "reason": "engine-derived key of the war goal wh_restore_dukedom (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
       "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_propose_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_ask_to_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_pact_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_notification_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_notification_break_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_notification_third_party_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_notification_third_party_break_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_effect_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_trigger_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_trigger_false_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_errantry_conquest_type_name",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_errantry_conquest_type_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_errantry_conquest",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_errantry_conquest_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_errantry_conquest_sway_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_errantry_conquest_partial",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_errantry_conquest_desc_partial",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
+      "item": "#12696"
+    },
+    {
+      "kind": "scripted_effect",
+      "id": "wh_errantry_war_spoils",
+      "class": "unused",
+      "reason": "the Errantry War play calls it from on_war_end and on_demand_accepted; that play is #12196, built next on this branch (#12696's Build order). Delete this row when #12196 lands",
+      "item": "#12196"
     }
   ],
   "files": [

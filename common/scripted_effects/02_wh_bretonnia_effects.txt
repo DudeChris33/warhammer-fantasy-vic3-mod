@@ -9,9 +9,14 @@
 # (common/scripted_triggers/07_wh_bretonnia_triggers.txt).
 # Keep the body to the one set_global_variable: mapgen/validate_country_history.py reads the start crown only from a
 # setter of that shape (beside, at most, add_modifier/remove_modifier and global_var: blocks).
+# The global_var: block (#12696) moves the old King's errantry realms to the new holder before the marker moves; at
+# game start the global is unset, so it does nothing.
 # Effects confirmed in docs/effects.log: set_global_variable. Shape after vanilla 00_victoria_ip5_scripted_effects.txt
 # (set_global_variable with value = this), as the Empire's wh_set_imperial_crown_holder.
 wh_set_bretonnian_crown_holder = {
+	global_var:wh_bretonnian_crown_holder ?= {	# [#12696] the old King's errantry realms follow the crown
+		wh_errantry_follow_crown = yes
+	}
 	set_global_variable = { name = wh_bretonnian_crown_holder value = this }
 }
 
@@ -113,4 +118,160 @@ wh_grail_quest_end = {
 	}
 	remove_variable = wh_grail_quester
 	set_variable = { name = wh_grail_quest_cooldown value = yes days = 1825 }
+}
+
+# #12696 -------------------------------------------------------------------------------------------------------------
+# The Errantry War's spoils: when the play ends, the King decides in one event (wh_errantry_war.20) what becomes of all
+# the land it won. Chris, 2026-12-05 17:52 ("Accept A, B and C as recommended"): keep it, found one errantry realm from
+# it, or grant it to the petitioning or the neighbouring duke. Every rule is INVENTED. Triggers: the # #12696 section of
+# 07_wh_bretonnia_triggers.txt. Effects confirmed in docs/effects.log: trigger_event, every_state, every_scope_state,
+# remove_variable, set_variable, save_scope_as, ordered_scope_character, create_dynamic_country, create_diplomatic_pact,
+# transfer_character, set_character_as_ruler, copy_laws, set_state_owner, every_direct_subject, transfer_subject.
+# Event target: command_limit_num_units (docs/event_targets.log).
+
+# Country scope (the King). Called by the Errantry War play (#12196) from on_war_end (through initiator) and
+# on_demand_accepted. The event comes a day later, because nothing says whether on_war_end runs before the peace enforces
+# the goals; its own trigger (wh_has_errantry_spoils) hides it when the war took nothing (vanilla's colonial
+# administration also waits a day, 00_colonial_administration_buttons.txt:124).
+wh_errantry_war_spoils = {
+	trigger_event = { id = wh_errantry_war.20 days = 1 popup = yes }
+}
+
+# Country scope (the King). The spoils are settled: every marker in the world comes off, not only the King's, so a state
+# ceded, granted or lost never carries one into a later war; and the petition (#12697) is spent.
+wh_errantry_spoils_clear = {
+	every_state = {
+		limit = { has_variable = wh_errantry_spoils }
+		remove_variable = wh_errantry_spoils
+	}
+	if = {
+		limit = { has_variable = wh_errantry_war_petitioner }
+		remove_variable = wh_errantry_war_petitioner
+	}
+}
+
+# Country scope (the King). His most decorated knight: the most Errantry War victories (var:wh_errantry_victories, counted
+# by #12196), then the largest command. Saved as scope:wh_errantry_knight; none if no general is a knight (row 4).
+wh_errantry_pick_knight = {
+	ordered_scope_character = {
+		limit = { wh_may_be_errantry_knight = yes }
+		order_by = {
+			value = 0
+			if = {
+				limit = { has_variable = wh_errantry_victories }
+				add = var:wh_errantry_victories
+				multiply = 1000
+			}
+			add = command_limit_num_units
+		}
+		position = 0
+		check_range_bounds = no
+		save_scope_as = wh_errantry_knight
+	}
+}
+
+# The new realm's scope (create_dynamic_country's on_created). It is an errantry realm, remembers its founder and takes
+# the King's laws (row 5).
+wh_errantry_realm_found = {
+	set_variable = wh_errantry_realm
+	if = {
+		limit = { exists = scope:wh_errantry_knight }
+		set_variable = { name = wh_errantry_founder value = scope:wh_errantry_knight }
+	}
+	copy_laws = scope:wh_errantry_holder
+}
+
+# Country scope (the King); needs scope:wh_errantry_capital, the most populous spoils state he holds (wh_errantry_war.20
+# immediate). Option (b): all the war's spoils become one realm, held of the crown as an Errantry Fief and ruled by his
+# most decorated knight. Founded as vanilla founds its colonial administrations (00_colonial_administration_buttons.txt:80-
+# 122): create_dynamic_country from states the King owns, then the pact. No color, so the realm inherits the King's
+# (no random colour in multiplayer). If no dynamic slot is free, nothing is founded and the land stays crown land.
+# The knight moves and is crowned in one block, as vanilla's rcw_install_leader (05_russian_civil_war_scripted_effects.txt:
+# 3338, 3380).
+wh_errantry_found_realm = {
+	save_scope_as = wh_errantry_holder
+	every_state = {	# only states the King still holds are ceded
+		limit = {
+			has_variable = wh_errantry_spoils
+			NOT = { owner = scope:wh_errantry_holder }
+		}
+		remove_variable = wh_errantry_spoils
+	}
+	if = {
+		limit = { exists = scope:wh_errantry_capital }
+		wh_errantry_pick_knight = yes
+		create_dynamic_country = {
+			origin = root
+			country_type = recognized
+			tier = principality
+			culture = cu:bretonnian
+			religion = rel:the_lady
+			capital = scope:wh_errantry_capital
+			social_hierarchy = bretonnian_estates
+			cede_state_trigger = {
+				has_variable = wh_errantry_spoils
+			}
+			on_created = {
+				wh_errantry_realm_found = yes
+			}
+		}
+		if = {
+			limit = {
+				scope:wh_errantry_capital.owner = { wh_is_errantry_realm = yes }
+			}
+			scope:wh_errantry_capital.owner = { save_scope_as = wh_errantry_new_realm }
+			create_diplomatic_pact = {
+				country = scope:wh_errantry_new_realm
+				type = wh_errantry_fief
+			}
+			if = {
+				limit = { exists = scope:wh_errantry_knight }
+				scope:wh_errantry_knight = {
+					transfer_character = scope:wh_errantry_new_realm
+					set_character_as_ruler = yes
+				}
+			}
+			else = {	# no knight: the engine's ruler is the founder
+				scope:wh_errantry_new_realm = {
+					ruler ?= { save_scope_as = wh_errantry_engine_ruler }
+					if = {
+						limit = { exists = scope:wh_errantry_engine_ruler }
+						set_variable = { name = wh_errantry_founder value = scope:wh_errantry_engine_ruler }
+					}
+				}
+			}
+		}
+	}
+	wh_errantry_spoils_clear = yes
+}
+
+# Country scope (the King); needs scope:wh_errantry_grantee. Options (c) and (d): every spoils state he holds goes to the
+# duke, who is told (wh_errantry_war.21, row C).
+wh_errantry_grant_spoils = {
+	every_scope_state = {
+		limit = { has_variable = wh_errantry_spoils }
+		set_state_owner = scope:wh_errantry_grantee
+	}
+	scope:wh_errantry_grantee = {
+		trigger_event = { id = wh_errantry_war.21 popup = yes }
+	}
+	wh_errantry_spoils_clear = yes
+}
+
+# The old crown holder's scope, called from wh_set_bretonnian_crown_holder inside its global_var: block, so prev is the
+# new holder. Every errantry realm held of the old King passes to the new one (row 10: a King's realm follows the crown).
+wh_errantry_follow_crown = {
+	prev = { save_scope_as = wh_errantry_new_crown }
+	if = {
+		limit = {
+			NOT = { this = scope:wh_errantry_new_crown }
+		}
+		every_direct_subject = {
+			limit = { wh_is_errantry_realm = yes }
+			save_scope_as = wh_errantry_fief_moved
+			scope:wh_errantry_new_crown = {
+				transfer_subject = scope:wh_errantry_fief_moved
+			}
+		}
+	}
 }

@@ -202,3 +202,27 @@ wh_can_start_grail_quest = {
 		}
 	}
 }
+
+# #12696 -------------------------------------------------------------------------------------------------------------
+# The Errantry War's spoils and the realms founded from them. The goal is common/war_goal_types/41_wh_errantry_conquest.txt;
+# the King's event is wh_errantry_war.20 (events/wh_bretonnia/wh_bretonnia_errantry_war_events.txt). Triggers confirmed
+# in docs/triggers.log: has_variable, any_scope_state, has_role_of_type, is_ruler_of_own_country, is_heir_of_own_country.
+
+# Country scope. A realm founded from an Errantry War's spoils (row 2: never a duke).
+wh_is_errantry_realm = {
+	has_variable = wh_errantry_realm
+}
+
+# Country scope (the King). He holds land an Errantry War won (the goal's on_enforced marks it).
+wh_has_errantry_spoils = {
+	any_scope_state = { has_variable = wh_errantry_spoils }
+}
+
+# Character scope. Who may rule a new errantry realm: a general who is a Bretonnian knight (#12194's knightly stage),
+# never the ruler or the heir (row 4).
+wh_may_be_errantry_knight = {
+	has_role_of_type = general
+	wh_is_bretonnian_knight = yes
+	is_ruler_of_own_country = no
+	is_heir_of_own_country = no
+}

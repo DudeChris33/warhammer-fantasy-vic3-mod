@@ -1,0 +1,135 @@
+﻿namespace = wh_errantry_war
+
+# Bretonnia: the Errantry War. This file is shared by its items: #12696 (the spoils, .20-.21), #12196 (the journal,
+# .1-.4) and #12697 (a duke's petition, .10-.13). Chris, 2026-12-05 17:52 ("Accept A, B and C as recommended"): when the
+# war ends with land taken, the King decides in one event what becomes of all of it. Every rule and number is INVENTED;
+# canon: "a grand campaign in which every knight can win higher status and keep what he conquers" (#12196).
+# Effects and triggers: the # #12696 sections of common/scripted_effects/02_wh_bretonnia_effects.txt and
+# common/scripted_triggers/07_wh_bretonnia_triggers.txt. Effects confirmed in docs/effects.log: ordered_scope_state,
+# ordered_direct_subject, save_scope_as. Triggers (docs/triggers.log): has_variable, exists, is_subject_of,
+# is_adjacent_to_state. The AI's weights are row B; ai_chance is the engine's seeded draw.
+
+# The Spoils of Errantry (row A). Root: the King who led the war, a day after the play ended (wh_errantry_war_spoils).
+wh_errantry_war.20 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.20.t
+	desc = wh_errantry_war.20.d
+	flavor = wh_errantry_war.20.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_has_errantry_spoils = yes
+	}
+
+	immediate = {
+		ordered_scope_state = {	# the realm's capital, if one is founded: the most populous spoils state
+			limit = { has_variable = wh_errantry_spoils }
+			order_by = state_population
+			position = 0
+			check_range_bounds = no
+			save_scope_as = wh_errantry_capital
+		}
+		if = {	# the duke who petitioned for the war (#12697), while he is still a duke of this King
+			limit = { has_variable = wh_errantry_war_petitioner }
+			var:wh_errantry_war_petitioner ?= {
+				if = {
+					limit = {
+						wh_is_bretonnian_duke = yes
+						is_subject_of = root
+					}
+					save_scope_as = wh_errantry_petitioner
+				}
+			}
+		}
+		if = {	# the richest duke whose land borders the capital, if he is not the petitioner (row A, option d)
+			limit = { exists = scope:wh_errantry_capital }
+			ordered_direct_subject = {
+				limit = {
+					wh_is_bretonnian_duke = yes
+					is_adjacent_to_state = scope:wh_errantry_capital
+					NOT = { scope:wh_errantry_petitioner ?= this }
+				}
+				order_by = gdp
+				position = 0
+				check_range_bounds = no
+				save_scope_as = wh_errantry_neighbour
+			}
+		}
+	}
+
+	option = {	# (a) keep it as crown land
+		name = wh_errantry_war.20.a
+		default_option = yes
+		custom_tooltip = wh_errantry_war.20.a.tt
+		wh_errantry_spoils_clear = yes
+		ai_chance = { base = 30 }
+	}
+
+	option = {	# (b) found one errantry realm from all of it
+		name = wh_errantry_war.20.b
+		trigger = {
+			exists = scope:wh_errantry_capital
+		}
+		custom_tooltip = wh_errantry_war.20.b.tt
+		wh_errantry_found_realm = yes
+		ai_chance = { base = 40 }
+	}
+
+	option = {	# (c) grant it to the duke who petitioned for the war
+		name = wh_errantry_war.20.c
+		trigger = {
+			exists = scope:wh_errantry_petitioner
+		}
+		scope:wh_errantry_petitioner = { save_scope_as = wh_errantry_grantee }
+		custom_tooltip = wh_errantry_war.20.c.tt
+		wh_errantry_grant_spoils = yes
+		ai_chance = { base = 50 }
+	}
+
+	option = {	# (d) grant it to the duke whose land borders it
+		name = wh_errantry_war.20.d_option
+		trigger = {
+			exists = scope:wh_errantry_neighbour
+		}
+		scope:wh_errantry_neighbour = { save_scope_as = wh_errantry_grantee }
+		custom_tooltip = wh_errantry_war.20.d.tt
+		wh_errantry_grant_spoils = yes
+		ai_chance = { base = 20 }
+	}
+}
+
+# The King's Gift (row C). Root: the duke who was granted the spoils.
+wh_errantry_war.21 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.21.t
+	desc = wh_errantry_war.21.d
+	flavor = wh_errantry_war.21.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_errantry_war.21.a
+		default_option = yes
+	}
+}

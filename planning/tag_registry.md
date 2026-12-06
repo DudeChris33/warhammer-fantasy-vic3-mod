@@ -570,6 +570,11 @@ here by the geography of their states (Athel Loren sits in Bretonnia's state fil
 no region file of their own (see *Conventions*). All carry `wood_elf` and are
 `unrecognized`/`principality`. Names approved by Chris (2026-10-01).
 
+**Errantry realms (#12696).** A realm the King founds from an Errantry War's spoils is a dynamic country
+(`create_dynamic_country`, the engine's `D00`-`D99` slots, shared with revolutions and releases), not a tag of
+this registry. It carries `wh_errantry_realm`, is named "Errantry Domain" with its overlord's name in front
+(`common/dynamic_country_names/03_wh_bretonnia_dynamic_names.txt`) and is held as an Errantry Fief.
+
 | TAG | Region file | Polity | Kind | Primary culture | Placeholder capital | Notes |
 |-----|-------------|--------|------|-----------------|---------------------|-------|
 | BRE | `03_brettonia` | Bretonnia | formable | `bretonnian` | Couronne | the King unites the dukedoms (excl. Mousillon) |

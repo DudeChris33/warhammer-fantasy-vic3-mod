@@ -487,3 +487,25 @@ ALN = {
 		instance = { position = { 0.5 0.5 } scale = { 0.85 0.85 } }
 	}
 }
+
+# wh_errantry_realm (#12696) — the arms of every errantry realm, a dynamic country founded from an Errantry War's
+# spoils (common/flag_definitions/00_flag_definitions.txt DEFAULT, with the overlord's canton). INVENTED: a knight's
+# crested helm for the knight who rules it, under the kingdom's fleur-de-lis, gold on dark red. Vanilla emblems.
+wh_errantry_realm = {
+	pattern = "pattern_solid.tga"
+	color1 = "red_dark"
+	color2 = "red_dark"
+
+	colored_emblem = {
+		texture = "ce_crest_helmet.dds"
+		color1 = "golden"
+		color2 = "golden"
+		instance = { position = { 0.5 0.58 } scale = { 0.6 0.6 } }
+	}
+	colored_emblem = {
+		texture = "ce_fleur_de_lis.dds"
+		color1 = "golden"
+		color2 = "golden"
+		instance = { position = { 0.5 0.2 } scale = { 0.25 0.25 } }
+	}
+}

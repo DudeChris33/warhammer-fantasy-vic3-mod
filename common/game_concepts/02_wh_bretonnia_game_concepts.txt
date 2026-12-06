@@ -2,3 +2,6 @@
 
 # [#12181] the Dukedom, the display name of subject_type_wh_dukedom; as vanilla's concept_protectorate = {}
 concept_wh_dukedom = {}
+
+# [#12696] the Errantry Fief, the display name of subject_type_wh_errantry_fief; as vanilla's concept_protectorate = {}
+concept_wh_errantry_fief = {}
