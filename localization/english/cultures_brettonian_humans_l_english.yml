@@ -4,3 +4,5 @@
  # cultures_names_l_english.yml). Board item #3407 (epic #3404).
  bretonnian:0 "Bretonnian"
  mousillon:0 "Mousillon"
+ # [#12202] the colony-born of Bregonne (INVENTED name, from the canon colony; Chris, 2026-12-04, question 1897)
+ bregonnais:0 "Bregonnais"

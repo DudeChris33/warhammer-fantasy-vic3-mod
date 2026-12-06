@@ -674,3 +674,15 @@ colonial_high_elf_cultural_acceptance_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	country_colonial_high_elf_cultural_acceptance_add = 1
 }
+
+# ---- Board item #12202, bregonnais ----
+
+bregonnais_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_bregonnais_cultural_acceptance_add = 1
+}
+
+bregonnais_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_bregonnais_cultural_acceptance_add = 1
+}

@@ -290,6 +290,47 @@ PAR = {
 	}
 }
 
+# MCO — the Marches of Couronne (#12202, releasable). Disclosed invention: Couronne's tinctures (medium_blue and
+# golden, as COU) with a horse for the march's mounted borderers toward the Wasteland, under one fleur-de-lis for the
+# crown the Earl would hold from. Disclosed reuse: ce_horse.dds is also TRG above (pearl on russet), ce_fleur_de_lis
+# BRE's and COU's. Slots: ce_horse 3 (vanilla 01_subs.txt:579), ce_fleur_de_lis 2 (BRE above).
+MCO = {
+	pattern = "pattern_solid.tga"
+	color1 = "medium_blue"
+	color2 = "medium_blue"
+
+	colored_emblem = {
+		texture = "ce_horse.dds"
+		color1 = "golden"
+		color2 = "golden"
+		color3 = "golden"
+		instance = { position = { 0.5 0.58 } scale = { 0.6 0.6 } }
+	}
+	colored_emblem = {
+		texture = "ce_fleur_de_lis.dds"
+		color1 = "golden"
+		color2 = "golden"
+		instance = { position = { 0.5 0.18 } scale = { 0.24 0.24 } }
+	}
+}
+
+# CUI — Cuileux, the dukedom lost to the Orcs in 930 (#12202, releasable). Disclosed invention: canon gives Cuileux no
+# arms. Quenelles's green (the land is Quenelles's in 2502) over black for the lost duchy, with the kingdom's
+# fleur-de-lis in white. Disclosed reuse: ce_fleur_de_lis.dds is BRE's (golden on azure) and MOU's (green on black),
+# here white on a green-over-black split. Slots: ce_fleur_de_lis 2 (BRE above).
+CUI = {
+	pattern = "pattern_horizontal_split_01.tga"
+	color1 = "green"
+	color2 = "black"
+
+	colored_emblem = {
+		texture = "ce_fleur_de_lis.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.6 0.6 } }
+	}
+}
+
 # MOU — Mousillon, the cursed dukedom under the Red Duke (TW; #12182). INVENTED arms.
 # Corruption carried by tincture alone, not by
 # a new charge: BRE's own royal fleur-de-lis, unchanged in shape, recoloured

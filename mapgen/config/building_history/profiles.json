@@ -794,6 +794,9 @@
   "ESC": {
    "archetype": "lustrian_colony"
   },
+  "BRG": {
+   "archetype": "lustrian_colony"
+  },
   "ESH": {
    "archetype": "skaven_clan"
   },

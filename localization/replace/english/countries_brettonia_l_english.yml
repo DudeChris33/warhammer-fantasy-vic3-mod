@@ -15,6 +15,10 @@
  LAN_ADJ:0 "Anguillian"
  PAR:0 "Parravon"
  PAR_ADJ:0 "Parravonian"
+ # #12202: releasable. MCO and MCO_ADJ collide with vanilla (Michoacán). The name is canon (Knights of the Grail p29);
+ # the adjective "Marcher" is INVENTED.
+ MCO:0 "Marches of Couronne"
+ MCO_ADJ:0 "Marcher"
  MOR:0 "Massif Orcal"
  MOR_ADJ:0 "Massif Orcal"
 

@@ -173,6 +173,14 @@ ESC = {
 	}
 }
 
+BRG = {
+	flag_definition = {
+		coa = BRG
+		priority = 100
+		trigger = { always = yes }
+	}
+}
+
 SSD = {
 	flag_definition = {
 		coa = SSD

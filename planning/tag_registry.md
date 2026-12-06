@@ -17,7 +17,7 @@ Filed by epic #3414 (child #3415).
 - [x] 00 Norsca (14)
 - [x] 01 Kislev (10)
 - [x] 02 Empire (24)
-- [x] 03 Bretonnia (23)
+- [x] 03 Bretonnia (25)
 - [x] 04 Karaz Ankor (29)
 - [x] 05 Southern Realms (29)
 - [x] 06 Badlands (11)
@@ -88,7 +88,7 @@ Warhammer: The Old World (2023+) and confirmed by Chris.
 - **`releasable`** (#12082) is a kind for a tag that is defined, owns nothing at the start and has an entry in
   `common/country_creation/`, so a player can release it from the country holding its land (convention in
   `.claude/rules/peoples.md`). Like a formable it needs no `country_history` entry: `validate_country_history.py`
-  errors on one (`dormant/` included is not read). Today `PRA`, `UNG`, `ERE` and `CRB` (#12149); `KIS` and `SYL` stay `start` (they own land and
+  errors on one (`dormant/` included is not read). Today `PRA`, `UNG`, `ERE`, `CRB` (#12149), `MCO` and `CUI` (#12202); `KIS` and `SYL` stay `start` (they own land and
   also have a release entry). `SOL`'s entry waits on Chris. `VSY` has none on purpose (it appears through the Sylvania
   story). Talabheim and Nuln as city-states were considered and left out (#12149).
 - **Six Kislev tags retired** (#12082, 2026-11-28). When #12081 unified Kislev as `KIS`, the six tags
@@ -162,6 +162,7 @@ BOR
 BPR
 BRC
 BRE
+BRG
 BRI
 BRK
 BRN
@@ -182,6 +183,7 @@ COU
 CRB
 CRM
 CTH
+CUI
 CXC
 DGF
 DLO
@@ -271,6 +273,7 @@ MAG
 MAH
 MAR
 MAW
+MCO
 MDR
 MGL
 MID
@@ -537,7 +540,7 @@ Phase B added two wood-elf realms filed here by the geography of their states: `
 | GRW | `02_empire` | Gryphon Wood | start | `wood_elf` | Gryphon Wood | `principality`/`unrecognized`; wood-elf enclave; name provisional, Chris to redo (#6373) |
 | LAU | `02_empire` | Laurelorn | start | `wood_elf` | Laurelorn | `principality`/`unrecognized`; elven enclave of the Laurelorn Forest (#6373) |
 
-### 03 BRETTONIA (bretonnian, mousillon, wood_elf) — 23 tags; BRE formable
+### 03 BRETTONIA (bretonnian, mousillon, wood_elf) — 25 tags; BRE formable
 
 The 14 dukedoms are confirmed complete canon — no 15th, and Mousillon is one of the 14 (the cursed
 dukedom; canon leaves it without a duke since 2300, and the mod gives it to the Red Duke as Total War does,
@@ -570,6 +573,14 @@ here by the geography of their states (Athel Loren sits in Bretonnia's state fil
 no region file of their own (see *Conventions*). All carry `wood_elf` and are
 `unrecognized`/`principality`. Names approved by Chris (2026-10-01).
 
+**Releasable realms (#12202).** Two realms a player can release, each `releasable` with a canon name and INVENTED arms and
+adjective (Chris, 2026-12-04, question 1895 rows 1 and 3; `common/country_creation/03_bretonnia_releasables.txt`): `MCO` the
+Marches of Couronne (Earl Adalbert's march, "not a dukedom, may eventually become one", *Knights of the Grail* pp29, 70)
+and `CUI` Cuileux (the dukedom lost to the Orcs in 930, *Knights of the Grail* pp14-16). Released by the King or a duke,
+either lands as a Dukedom. Glanborielle (`GLB`, code free, not taken) waits on Chris now that #12185 named its state.
+Names that follow the owner: the Grave of Cuileux reads "Cuileux" under `CUI`, and a Scorpion Coast state "Bregonne"
+under a Bretonnian owner (`wh_assign_bretonnia_state_names`).
+
 **Errantry realms (#12696).** A realm the King founds from an Errantry War's spoils is a dynamic country
 (`create_dynamic_country`, the engine's `D00`-`D99` slots, shared with revolutions and releases), not a tag of
 this registry. It carries `wh_errantry_realm`, is named "Errantry Domain" with its overlord's name in front
@@ -591,6 +602,8 @@ this registry. It carries `wh_errantry_realm`, is named "Errantry Domain" with i
 | BOR | `03_brettonia` | Bordeleaux | start | `bretonnian` | Bordeleaux |  |
 | LAN | `03_brettonia` | L'Anguille | start | `bretonnian` | L'Anguille |  |
 | PAR | `03_brettonia` | Parravon | start | `bretonnian` | Parravon |  |
+| MCO | `03_brettonia` | Marches of Couronne | releasable | `bretonnian` | Marches of Couronne | `recognized`/`principality`; canon name, INVENTED realm, arms and adjective (#12202); release list `STATE_MARCHES_OF_COURONNE`, from Couronne; lands as a Dukedom |
+| CUI | `03_brettonia` | Cuileux | releasable | `bretonnian` | Grave of Cuileux | `recognized`/`principality`; the dukedom lost in 930, canon name, INVENTED realm, arms and adjective (#12202); release list `STATE_GRAVE_OF_CUILEUX`, from Quenelles; lands as a Dukedom |
 | MOU | `03_brettonia` | Mousillon | start | `mousillon` | Mousillon | the cursed dukedom under the Red Duke (TW, #12182); holds Castle Mousillon |
 | MOR | `03_brettonia` | Massif Orcal | start | `mountain_orc`, `goblin` | Massif Orcal | remnant Greenskin holdout, Bretonnian heartland; named by location, no tribe in canon (TW's Broken Axe is `BKA`; ruling 19, #12182) |
 | SKZ | `03_brettonia` | Skullsmasherz | start | `mountain_orc` | Pale Sisters (Garban Hold) | TW tribe in the Pale Sisters; ruler Ugrok Craktoof INVENTED, kept (ruling 20, #12182) |
@@ -1018,7 +1031,7 @@ Tor Anrok and Monte Castello stay untagged. (Approved 2026-08-30.)
 | KKR | `18_naggaroth` | Karond Kar | start | `PLACEHOLDER` | Karond Kar | Slaver's Gate / Tower of Despair |
 | HGF | `18_naggaroth` | Hag Graef | start | `PLACEHOLDER` | Hag Graef | the Dark Crag (second city) |
 
-### 19 LUSTRIA (Lizardmen, PLACEHOLDER + norscan, dawi_sotek) — 31 tags; LUS formable
+### 19 LUSTRIA (Lizardmen, PLACEHOLDER + norscan, dawi_sotek, bregonnais) — 32 tags; LUS formable
 
 The temple-cities of the Lizardmen, at max density (Chris approved TW:W as a name source, as with the
 greenskins/Cathay). LUS is the Slann reuniting the Old Ones' dominion. All Lizardmen rows are
@@ -1088,6 +1101,7 @@ of Xlanhuapec and Tlaxtlan, and the Bretonnian colony.
 | TLC | `19_lustria` | Nuevo Luccini | start | `tilean` | Cactus Coast | about 1 state; Nuevo Luccini, a Tilean pirate port on the Cactus Coast (Town Cryer 15, *Lustria: Cities of Gold* p. 17, via Lexicanum 2026-11-05), a named settlement so not `invented`; `principality`/`unrecognized` Painted (#10181): Cactus Coast. |
 | ESC | `19_lustria` | Santa Magritta | start | `estalian` | Volcanic Islands | about 1 state; Santa Magritta, an Estalian settlement on Columbo's Island with a large harbour (Town Cryer 15, p. 17, via Lexicanum 2026-11-05); `principality`/`unrecognized` Painted (#10181): the unowned slice of the Volcanic Islands (LOT keeps 7 provinces); Columbo's Island not placed by #10178. |
 | BRC | `19_lustria` | Bretonnian Colony | start | `bretonnian` | Forgotten Isles | about 1 state; Bretonnian New World outpost, `invented` tier: Lexicanum names no Bretonnian settlement, only Prince Rodrik's 1847 IC raid (Chris, #10177); `principality`/`unrecognized` Painted (#10181): Forgotten Isles. |
+| BRG | `19_lustria` | Bregonne | start | `bregonnais` | Scorpion Coast | `principality`/`colonial`, a colony of `COU` (#12202); the canon Bretonnian colony of Baron Marcel of Parravon, founded 2510 (White Dwarf 204 p37; WFRP4 *Lustria* p47), at the start by Chris's call (2026-12-04, question 1897: "only a few provinces along the scorpion coast, similar to vanilla's sierra lione"); its culture `bregonnais` is new and INVENTED. Painted (#12202): the six northern-cape provinces of the Scorpion Coast, port included; `LZA` keeps the rest. Not `BRC` (retired 2026-11-19, an invented colony on the Forgotten Isles) |
 | SSD | `19_lustria` | Spine of Sotek Dwarfs | start | `dawi_sotek` | Mine of the Bearded Skulls | Total War minor faction (Hugrim Redaxe; TW wiki: a Creative Assembly creation), tier 3. Tabletop has only the Mine of the Bearded Skulls (WFRP4e *Lustria* p. 33, a possible lost Dwarf mine) and an unlaunched Barak Varr expedition. Kept at Chris's call (2026-11-06) as an exception to the 13-holds rule; `principality`/`unrecognized`; Painted (#10181): Mine of the Bearded Skulls |
 | LZA | `19_lustria` | Skinks of the Northern Coasts | start | `slann skink saurus kroxigor` | Scorpion Coast | decentralized Lizardmen holdings, about 5 states of the empty jungle; `decentralized`/`principality`; regional split and names set by #10178/#10181; never renamed into a polity (#10177, Chris: jungle goes to decentralized Lizardmen) `decentralized`; 7 states (north coasts and north-east). |
 | LZB | `19_lustria` | Skinks of the Malliente Swamps | start | `slann skink saurus kroxigor` | Hualotal | as `LZA` `decentralized`; 6 states (west and the western islands). |

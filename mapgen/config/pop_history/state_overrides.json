@@ -589,6 +589,22 @@
     }
    ]
   },
+  "BRG": {
+   "mix": [
+    {
+     "culture": "bregonnais",
+     "share": 80,
+     "source": "inferred (#12202; Chris, 2026-12-04, question 1897: a new colonial culture)",
+     "why": "The colony-born, as the High Elf colonies' 80/20 colonial/homeland split (#11938)."
+    },
+    {
+     "culture": "bretonnian",
+     "share": 20,
+     "source": "inferred (#12202)",
+     "why": "Newcomers from the homeland, as the High Elf colonies' 80/20 split (#11938)."
+    }
+   ]
+  },
   "TLC": {
    "mix": [
     {
