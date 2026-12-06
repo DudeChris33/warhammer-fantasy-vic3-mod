@@ -254,6 +254,112 @@ gov_wh_county = {
 	}
 }
 
+# [#12189] Bretonnia's types (epic #12180), right after the Empire's block and before every vanilla-shaped type
+# (#6642: the first type whose possible passes wins, in file order). Gated by the crown marker and by tag
+# (common/scripted_triggers/07_wh_bretonnia_triggers.txt); COU only until the crown is set, so a crown move (#12197) carries the title.
+
+# The King of Bretonnia (canon, every army book): whichever country holds the crown of Bretonnia, whatever its tier, shows
+# King or Queen, with a Prince or Princess as heir (canon: Louen "took the Questing Vow as a young prince", The Court
+# Beneath, as Lexicanum cites it; Queen regnant is canon silent, vanilla's key). A holder that loses the crown falls back
+# to its own style. A regency shows Regent; a republic or theocracy holder keeps its own title. Copied from
+# gov_wh_imperial_crown (#12135). Listed after it: a country holding both crowns shows Emperor.
+gov_wh_bretonnian_crown = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+
+	possible = {
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+		NOT = {
+			has_law_or_variant = law_type:law_technocracy
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		wh_country_wears_bretonnian_crown = yes	# [#12189] the crown holder, or COU before the crown is set
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# The Red Duke's Mousillon (TW: wh_main_vmp_mousillon led by wh_dlc05_vmp_red_duke; Chris 2026-11-29 "give to red duke").
+# Not a loyal dukedom: the Red Duke holds no fief of the crown. "Red Duke" is a title, not a name (canon: "the title of the
+# Red Duke belongs to multiple Vampires", Werner, The Red Duke, prologue, as the wiki cites it). Heir empty: an immortal.
+# Gated by tag and by the absence of the duke flag, so a Mousillon restored to the crown (#12199 sets wh_bretonnian_duke)
+# reads Duke again through gov_duchy. Copied from gov_wh_county (#12135).
+gov_wh_red_duke = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_RED_DUKE"
+	female_ruler = "RULER_TITLE_RED_DUCHESS"
+
+	male_heir = "" # Empty on purpose
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+		NOT = {
+			has_law_or_variant = law_type:law_technocracy
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		wh_country_has_red_duke_style = yes
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# The Margrave of Parravon (TW: Cassyon "is also known as the Margrave of Parravon, a title often used in formal letters";
+# the wiki cites Total War: Warhammer, not Knights of the Grail). Gated by tag. Copied from gov_wh_county (#12135).
+gov_wh_margraviate = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_MARGRAVE"
+	female_ruler = "RULER_TITLE_MARGRAVINE"
+
+	male_heir = "" # Empty on purpose
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+		NOT = {
+			has_law_or_variant = law_type:law_technocracy
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		wh_country_has_margrave_style = yes
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
 gov_enlightened_despotate = {
 	transfer_of_power = hereditary
 

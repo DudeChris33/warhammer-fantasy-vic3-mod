@@ -84,3 +84,36 @@ wh_pop_estates_bar_officers = {
 	wh_pop_estates_bar_aristocrats = yes
 	owner ?= { NOT = { has_law = law_type:law_warrior_caste } }
 }
+
+# #12189 -------------------------------------------------------------------------------------------------------------
+# Ruler styles for the government types in common/government_types/01_monarchies.txt (tagged [#12189]). Triggers
+# confirmed in docs/triggers.log: has_global_variable; the tag test follows wh_country_has_count_style
+# (04_wh_government_triggers.txt).
+
+# Country scope. The crown type's gate: the crown holder, or COU before global history sets the crown
+# (common/history/global/01_wh_bretonnia_global.txt). The government pick runs during country history, before that, so
+# without the fallback COU would start as a Duke. Same shape as the Empire's wh_country_wears_imperial_crown
+# (04_wh_government_triggers.txt, #12135). Once the crown is set, only the holder passes, so a crown move (#12197)
+# carries the title. Never remove wh_bretonnian_crown_holder: once it is gone, COU passes again as if the crown were
+# unset (the Empire keeps a separate never-removed flag, wh_imperial_crown_seated, for the same reason).
+wh_country_wears_bretonnian_crown = {
+	OR = {
+		wh_holds_bretonnian_crown = yes
+		AND = {
+			NOT = { has_global_variable = wh_bretonnian_crown_holder }
+			c:COU ?= this
+		}
+	}
+}
+
+# Country scope. The Red Duke's Mousillon (TW; Chris 2026-11-29 "give to red duke"): MOU while it is not a duke of the
+# crown. A Mousillon restored to the crown (#12199 sets wh_bretonnian_duke) reads Duke again through gov_duchy.
+wh_country_has_red_duke_style = {
+	c:MOU ?= this
+	wh_is_bretonnian_duke = no
+}
+
+# Country scope. The Margrave of Parravon (TW: "a title often used in formal letters"; not Knights of the Grail).
+wh_country_has_margrave_style = {
+	c:PAR ?= this
+}
