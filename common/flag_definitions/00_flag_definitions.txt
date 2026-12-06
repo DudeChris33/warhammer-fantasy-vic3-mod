@@ -28,12 +28,26 @@
 # placeholder default_flag COA (common/coat_of_arms/coat_of_arms/00_default_flag.txt),
 # so DEFAULT is complete and every country resolves to a valid flag. `always = yes`
 # is a confirmed trigger (docs/triggers.log). Bespoke per-tag flags are epic #3621.
+# #12696 adds a second, conditional block: the arms of an errantry realm (a dynamic country, so no tag list).
 DEFAULT = {
 	flag_definition = {
 		coa = default_flag
 		priority = 0
 		trigger = {
 			always = yes
+		}
+	}
+	# [#12696] an errantry realm: its own arms, with its overlord's canton (vanilla's colonial administrations,
+	# 00_flag_definitions.txt:218-250, without the canton scale variables this file does not define)
+	flag_definition = {
+		coa = wh_errantry_realm
+		allow_overlord_canton = yes
+		priority = 100
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				has_variable = wh_errantry_realm
+			}
 		}
 	}
 }

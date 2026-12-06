@@ -82,3 +82,67 @@ subject_type_wh_dukedom = {
 		value = 1	# as protectorate
 	}
 }
+
+# #12696 -------------------------------------------------------------------------------------------------------------
+# The Errantry Fief: a realm the King founds from an Errantry War's spoils (wh_errantry_war.20 option b, the effect
+# wh_errantry_found_realm in common/scripted_effects/02_wh_bretonnia_effects.txt), ruled by his most decorated knight.
+# Chris, 2026-12-04 row 1: a dynamic country under a subject type of its own, protectorate-like, "more autonomy, no
+# summons". Vanilla protectorate's keys (00_subject_types.txt:1-63) with these changes, INVENTED:
+#   - no vassals of its own (can_have_subjects = no), no rank rule (as the Dukedom), the King's colour on the map;
+#   - outsiders cannot buy it or take it by war (the two sway-offer keys and can_target_with_transfer_wargoal = no);
+#   - no alternatives lists, so its status cannot be raised, lowered or swapped;
+#   - the Dukedom's rank lists and a recognized overlord.
+# It is not a Dukedom: the realm carries wh_errantry_realm, never wh_bretonnian_duke (row 2). It follows the crown
+# (row 10, wh_errantry_follow_crown).
+subject_type_wh_errantry_fief = {
+	allow_change_country_flag = no	# vanilla protectorate
+	use_overlord_map_color = yes	# shown as the King's land
+	use_overlord_ruler = no	# the knight rules it
+	annex_on_country_formation = no	# vanilla protectorate
+	can_start_own_diplomatic_plays = yes	# vanilla protectorate: its own diplomacy
+	join_overlord_wars = no	# vanilla protectorate: no summons
+	can_have_subjects = no	# no vassals of its own
+	overlord_must_be_higher_rank = no	# no rank rule (as the Dukedom)
+	overlord_must_be_same_country_type = no	# as every vanilla type
+	use_for_release_country = no	# vanilla protectorate
+	gives_prestige_to_overlord = yes	# vanilla protectorate
+	can_offer_to_become_in_sway_offers = no	# outsiders cannot buy it
+	can_be_used_in_sway_offers = no	# as vanilla personal union :379
+	can_target_with_transfer_wargoal = no	# nor take it by war (as vanilla personal union :378)
+
+	diplomatic_action = wh_errantry_fief
+	re_establish_war_goal = make_protectorate	# vanilla protectorate's
+
+	autonomy_level = 2	# vanilla protectorate
+	category = same_as_puppet	# vanilla protectorate
+
+	valid_overlord_country_types = {
+		recognized	# the crown is a recognized realm
+	}
+
+	valid_subject_country_types = {
+		recognized
+		unrecognized
+	}
+
+	valid_overlord_ranks = {	# as the Dukedom
+		great_power
+		major_power
+		minor_power
+		insignificant_power
+	}
+
+	valid_subject_ranks = {	# as the Dukedom
+		great_power
+		major_power
+		minor_power
+		insignificant_power
+		unrecognized_major_power
+		unrecognized_regional_power
+		unrecognized_power
+	}
+
+	ai_value = {
+		value = 1	# vanilla protectorate
+	}
+}
