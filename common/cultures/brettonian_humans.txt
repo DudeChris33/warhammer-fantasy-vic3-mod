@@ -75,7 +75,9 @@ bretonnian = {
 # (Baron Marcel of Parravon, 2510: White Dwarf 204 p37; WFRP4 Lustria p47); the culture and its name are INVENTED.
 # heritage_bretonnian_human and sphere_bretonnian are reused from bretonnian on purpose (peoples.md: a colony-born
 # offshoot reuses its parent's heritage and language, as colonial_high_elf, #11938), so the estates (bretonnian_estates,
-# keyed on the heritage) and the ducal titles take it with no change. Same faith. No obsession: the wine is Bordeleaux's.
+# keyed on the heritage) take it with no change. The ducal titles do not: wh_country_has_ducal_titles
+# (common/scripted_triggers/04_wh_government_triggers.txt) lists culture names, and a colony is no dukedom. Same faith.
+# No obsession: the wine is Bordeleaux's.
 # color is BRG's entry in mapgen/config/state_ownership_legend.json. Name lists, graphics and ethnicities are
 # bretonnian's, copied.
 
