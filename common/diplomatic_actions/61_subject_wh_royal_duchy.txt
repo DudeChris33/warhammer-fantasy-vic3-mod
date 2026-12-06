@@ -56,7 +56,15 @@ wh_royal_duchy = {
 
 		auto_break_effect = {	# root = the crown country, scope:target_country = the duchy (vanilla personal union)
 			wh_royal_duchy_break = yes
-			create_bidirectional_truce = { country = scope:target_country months = 60 }
+			if = {	# the truce only for a monarchy break, in case the engine also runs this on other ends of the pact
+				limit = {
+					OR = {
+						country_has_monarchy_law = no
+						scope:target_country = { country_has_monarchy_law = no }
+					}
+				}
+				create_bidirectional_truce = { country = scope:target_country months = 60 }
+			}
 		}
 	}
 
