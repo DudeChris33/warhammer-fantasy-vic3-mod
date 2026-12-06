@@ -1,0 +1,463 @@
+﻿namespace = wh_bretonnia_feuds
+
+# Bretonnia: feuds and incidents (#12198): the feuds between the dukes, the Earl of the March, the King's tournament
+# and the duke's side of a ruling. The border incidents and the Orcs are in wh_bretonnia_border_events.txt. Fired by
+# common/on_actions/wh_bretonnia_feuds_on_actions.txt. Canon hooks (as the epic dossier cites them, wiki footnotes):
+# the WFRP2 2522 standing feuds (KotG), Earl Adalbert of the March (KotG pp.67-70), trial by combat as the one lawful
+# sword between knights, Louen's four tournaments a year. Every rule and number is INVENTED (Chris, 2026-12-05: "Accept
+# as written"). The settlements are scripted effects in common/scripted_effects/02_wh_bretonnia_effects.txt (# #12198).
+# Effects confirmed in docs/effects.log: save_scope_as, random_list, random_country, random_scope_state, add_treasury,
+# change_relations, add_modifier, set_global_variable, add_liberty_desire, every_country, add_radicals_in_state,
+# add_loyalists_in_state, remove_variable.
+
+# F1-F4: a feud reaches the King. Root is the crown holder; scope:wh_feud_a and scope:wh_feud_b are the two dukes.
+# He rules for one side, sends the matter to trial by combat, or lets it fester. Both dukes hear the outcome (.20).
+
+# F1: Bordeleaux and L'Anguille over the sea trade (WFRP2 2522 hook, KotG p58).
+wh_bretonnia_feuds.1 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_feuds.1.t
+	desc = wh_bretonnia_feuds.1.d
+	flavor = wh_bretonnia_feuds.1.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_holds_bretonnian_crown = yes
+		wh_feud_pair_valid = { A = BOR B = LAN }
+	}
+
+	immediate = {
+		c:BOR = { save_scope_as = wh_feud_a }
+		c:LAN = { save_scope_as = wh_feud_b }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.1.a
+		wh_feud_judgment = { WINNER = scope:wh_feud_a LOSER = scope:wh_feud_b }
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.1.b
+		wh_feud_judgment = { WINNER = scope:wh_feud_b LOSER = scope:wh_feud_a }
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.1.c
+		wh_feud_trial_by_combat = yes
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.1.d
+		default_option = yes
+		wh_feud_fester = yes
+		ai_chance = { base = 20 }
+	}
+}
+
+# F2: Gisoreux and Bastonne over the river (WFRP2 2522 hook, KotG). Canon does not name the river, so neither does the
+# event.
+wh_bretonnia_feuds.2 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_feuds.2.t
+	desc = wh_bretonnia_feuds.2.d
+	flavor = wh_bretonnia_feuds.2.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_holds_bretonnian_crown = yes
+		wh_feud_pair_valid = { A = GIS B = BAS }
+	}
+
+	immediate = {
+		c:GIS = { save_scope_as = wh_feud_a }
+		c:BAS = { save_scope_as = wh_feud_b }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.2.a
+		wh_feud_judgment = { WINNER = scope:wh_feud_a LOSER = scope:wh_feud_b }
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.2.b
+		wh_feud_judgment = { WINNER = scope:wh_feud_b LOSER = scope:wh_feud_a }
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.2.c
+		wh_feud_trial_by_combat = yes
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.2.d
+		default_option = yes
+		wh_feud_fester = yes
+		ai_chance = { base = 20 }
+	}
+}
+
+# F3: Montfort's foothill lords push into Bastonne or Quenelles (WFRP2 2522 hook, KotG). The other duke is a seeded pick
+# among the valid pairs.
+wh_bretonnia_feuds.3 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_feuds.3.t
+	desc = wh_bretonnia_feuds.3.d
+	flavor = wh_bretonnia_feuds.3.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_holds_bretonnian_crown = yes
+		wh_feud_foothills_valid = yes
+	}
+
+	immediate = {
+		c:MNF = { save_scope_as = wh_feud_a }
+		random_list = {
+			1 = {
+				trigger = { wh_feud_pair_valid = { A = MNF B = BAS } }
+				c:BAS = { save_scope_as = wh_feud_b }
+			}
+			1 = {
+				trigger = { wh_feud_pair_valid = { A = MNF B = QUE } }
+				c:QUE = { save_scope_as = wh_feud_b }
+			}
+		}
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.3.a
+		wh_feud_judgment = { WINNER = scope:wh_feud_a LOSER = scope:wh_feud_b }
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.3.b
+		wh_feud_judgment = { WINNER = scope:wh_feud_b LOSER = scope:wh_feud_a }
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.3.c
+		wh_feud_trial_by_combat = yes
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.3.d
+		default_option = yes
+		wh_feud_fester = yes
+		ai_chance = { base = 20 }
+	}
+}
+
+# F4: Parravon's tolls (WFRP2 2522 hook, KotG). The other duke is a seeded pick among Parravon's neighbours. Beside the
+# three settlements, the King may order the toll lifted: Parravon pays, and the two dukes are reconciled.
+wh_bretonnia_feuds.4 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_feuds.4.t
+	desc = wh_bretonnia_feuds.4.d
+	flavor = wh_bretonnia_feuds.4.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_holds_bretonnian_crown = yes
+		wh_feud_parravon_valid = yes
+	}
+
+	immediate = {
+		c:PAR = { save_scope_as = wh_feud_a }
+		random_country = {
+			limit = { wh_is_parravon_toll_neighbour = yes }
+			save_scope_as = wh_feud_b
+		}
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.4.a
+		wh_feud_judgment = { WINNER = scope:wh_feud_a LOSER = scope:wh_feud_b }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.4.b
+		wh_feud_judgment = { WINNER = scope:wh_feud_b LOSER = scope:wh_feud_a }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.4.c
+		wh_feud_trial_by_combat = yes
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.4.d
+		default_option = yes
+		wh_feud_fester = yes
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.4.e
+		scope:wh_feud_a = {
+			add_treasury = {
+				value = money_amount_multiplier_very_small
+				multiply = -1
+			}
+			change_relations = { country = scope:wh_feud_b value = 10 }
+		}
+		wh_feud_notify_dukes = yes
+		ai_chance = { base = 20 }
+	}
+}
+
+# F5: Lyonesse's north against its Old Mousillese south (WFRP2 2522 hook, KotG; Lyonesse annexed Mousillon's north in
+# 1814, B6 pp.38-39). Root is Lyonesse: an internal quarrel, so the King is not asked.
+wh_bretonnia_feuds.5 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_feuds.5.t
+	desc = wh_bretonnia_feuds.5.d
+	flavor = wh_bretonnia_feuds.5.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		this = c:LYO
+		wh_feud_lyonesse_valid = yes
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = { state_region = s:STATE_MOUSILLON }
+			save_scope_as = wh_lyonesse_south
+		}
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.5.a
+		scope:wh_lyonesse_south = {
+			add_radicals_in_state = { value = medium_radicals }
+		}
+		ai_chance = { base = 40 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.5.b
+		scope:wh_lyonesse_south = {
+			add_loyalists_in_state = { value = 0.05 }
+		}
+		add_modifier = { name = wh_lyonesse_favours_the_south days = normal_modifier_time }
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.5.c
+		default_option = yes
+		ai_chance = { base = 30 }
+	}
+}
+
+# F6: Earl Adalbert of the March asks to hold his lands directly of the King (KotG pp.67-70). Root is the crown holder.
+# Granting sets the global variable wh_march_holds_of_the_king, which the March's break-away (#12202) reads. The March
+# has no tag of its own, so a refusal costs the barons' approval instead of relations.
+wh_bretonnia_feuds.6 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_feuds.6.t
+	desc = wh_bretonnia_feuds.6.d
+	flavor = wh_bretonnia_feuds.6.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_holds_bretonnian_crown = yes
+		any_scope_character = { has_template = COU_adalbert_template }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.6.a
+		set_global_variable = wh_march_holds_of_the_king
+		add_modifier = { name = wh_march_direct_tenure days = 3650 }
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.6.b
+		default_option = yes
+		add_modifier = { name = wh_march_tenure_refused days = normal_modifier_time }
+		ai_chance = { base = 70 }
+	}
+}
+
+# T1: the King's tournament, each year. Root is the crown holder. Holding it costs the treasury, calms every duke
+# (liberty desire -3) and ends one festering feud (wh_feud_tournament_clear).
+wh_bretonnia_feuds.10 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_feuds.10.t
+	desc = wh_bretonnia_feuds.10.d
+	flavor = wh_bretonnia_feuds.10.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_holds_bretonnian_crown = yes
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.10.a
+		add_treasury = {
+			value = money_amount_multiplier_small
+			multiply = -1
+		}
+		every_country = {
+			limit = { wh_is_bretonnian_duke = yes }
+			add_liberty_desire = -3
+		}
+		wh_feud_tournament_clear = yes
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.10.b
+		default_option = yes
+		ai_chance = { base = 40 }
+	}
+}
+
+# The duke's side of a ruling (F1-F4). Root is one of the two dukes. The loser of a judgment or a trial (variable
+# wh_feud_lost_ruling, set for 60 days by the settlement) may appeal: liberty desire +5 and relations with the King -10.
+# Everyone else accepts.
+wh_bretonnia_feuds.20 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_feuds.20.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_bretonnia_feuds.20.d_lost
+				trigger = { has_variable = wh_feud_lost_ruling }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_feuds.20.d
+			}
+		}
+	}
+	flavor = wh_bretonnia_feuds.20.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_is_bretonnian_duke = yes
+	}
+
+	immediate = {
+		global_var:wh_bretonnian_crown_holder ?= { save_scope_as = wh_feud_crown }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.20.a
+		default_option = yes
+		remove_variable = wh_feud_lost_ruling
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = wh_bretonnia_feuds.20.b
+		trigger = {
+			has_variable = wh_feud_lost_ruling
+			exists = scope:wh_feud_crown
+		}
+		add_liberty_desire = 5
+		change_relations = { country = scope:wh_feud_crown value = -10 }
+		remove_variable = wh_feud_lost_ruling
+		ai_chance = { base = 20 }
+	}
+}

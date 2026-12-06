@@ -1,0 +1,293 @@
+﻿namespace = wh_bretonnia_border
+
+# Bretonnia: feuds and incidents (#12198): the border incidents with the Empire and the Orcs out of the Massif Orcal.
+# Fired by common/on_actions/wh_bretonnia_feuds_on_actions.txt. Canon hooks (as the epic dossier cites them, wiki
+# footnotes): Baugard's raid on Helmgart 2512, Clairvaux seizes Helmgart 2515, the Battle of Swamphold 2508. Every rule
+# and number is INVENTED (Chris, 2026-12-05: "Accept as written"). Effects confirmed in docs/effects.log:
+# random_neighbouring_state, save_scope_as, add_modifier, change_relations, add_treasury, set_global_variable,
+# remove_global_variable, create_diplomatic_play, add_war_goal, add_liberty_desire, trigger_event. Event target: owner.
+
+# B1: knights over the passes, a repeatable kind modelled on Baugard's raid. Root is a duke who borders an Imperial
+# country; scope:wh_raid_target is that country. He disowns his knights, backs them, or pays compensation.
+wh_bretonnia_border.1 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_border.1.t
+	desc = wh_bretonnia_border.1.d
+	flavor = wh_bretonnia_border.1.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_borders_imperial_country = yes
+	}
+
+	immediate = {
+		random_neighbouring_state = {
+			limit = {
+				owner ?= { wh_is_imperial_country = yes }
+			}
+			owner = { save_scope_as = wh_raid_target }
+		}
+	}
+
+	option = {
+		name = wh_bretonnia_border.1.a
+		add_modifier = { name = wh_raid_disowned days = normal_modifier_time }
+		ai_chance = { base = 40 }
+	}
+
+	option = {
+		name = wh_bretonnia_border.1.b
+		change_relations = { country = scope:wh_raid_target value = -30 }
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = wh_bretonnia_border.1.c
+		default_option = yes
+		add_treasury = {
+			value = money_amount_multiplier_small
+			multiply = -1
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# B2: Baugard's raid on Helmgart (2512, by name). Root is a duke who borders Helmgart held outside the bond of the dukes
+# (Montfort weighted first). Backing the raid names him the backer (global variable wh_baugard_raid_backer), which B3
+# reads.
+wh_bretonnia_border.2 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_border.2.t
+	desc = wh_bretonnia_border.2.d
+	flavor = wh_bretonnia_border.2.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_borders_foreign_helmgart = yes
+	}
+
+	immediate = {
+		random_neighbouring_state = {
+			limit = {
+				state_region = s:STATE_HELMGART
+				owner ?= {
+					wh_is_bretonnian_duke = no
+					wh_holds_bretonnian_crown = no
+				}
+			}
+			owner = { save_scope_as = wh_raid_target }
+		}
+	}
+
+	option = {
+		name = wh_bretonnia_border.2.a
+		add_modifier = { name = wh_raid_disowned days = normal_modifier_time }
+		ai_chance = { base = 40 }
+	}
+
+	option = {
+		name = wh_bretonnia_border.2.b
+		change_relations = { country = scope:wh_raid_target value = -30 }
+		set_global_variable = { name = wh_baugard_raid_backer value = root }
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = wh_bretonnia_border.2.c
+		default_option = yes
+		add_treasury = {
+			value = money_amount_multiplier_small
+			multiply = -1
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# B3: Clairvaux takes Helmgart (2515, by name), only for the duke who backed B2. Root is that duke. He holds it (a play
+# to conquer Helmgart from its lord, in the shape of wh_red_duke_breakout) or gives it back.
+wh_bretonnia_border.3 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_border.3.t
+	desc = wh_bretonnia_border.3.d
+	flavor = wh_bretonnia_border.3.f
+
+	event_image = {
+		video = "unspecific_fire"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		global_var:wh_baugard_raid_backer ?= this
+		wh_borders_foreign_helmgart = yes
+	}
+
+	immediate = {
+		random_neighbouring_state = {
+			limit = {
+				state_region = s:STATE_HELMGART
+				owner ?= {
+					wh_is_bretonnian_duke = no
+					wh_holds_bretonnian_crown = no
+				}
+			}
+			save_scope_as = wh_helmgart_state
+			owner = { save_scope_as = wh_raid_target }
+		}
+	}
+
+	option = {
+		name = wh_bretonnia_border.3.a
+		if = {
+			limit = {
+				NOT = { has_war_with = scope:wh_raid_target }
+			}
+			create_diplomatic_play = {
+				name = wh_bretonnia_helmgart_seized
+				target_country = scope:wh_raid_target
+				type = dp_conquer_state
+				target_state = scope:wh_helmgart_state
+				add_war_goal = {
+					holder = root
+					type = conquer_state
+					target_state = scope:wh_helmgart_state
+				}
+			}
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = wh_bretonnia_border.3.b
+		default_option = yes
+		change_relations = { country = scope:wh_raid_target value = 30 }
+		add_modifier = { name = wh_helmgart_returned days = normal_modifier_time }
+		ai_chance = { base = 80 }
+	}
+}
+
+# O1: the Orcs come down from the Massif Orcal (after Swamphold, 2508). Root is a duke who borders the Massif. He rides
+# out, holds the walls, or calls on the King (.11).
+wh_bretonnia_border.10 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_border.10.t
+	desc = wh_bretonnia_border.10.d
+	flavor = wh_bretonnia_border.10.f
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_borders_massif_orcal = yes
+	}
+
+	option = {
+		name = wh_bretonnia_border.10.a
+		add_modifier = { name = wh_riding_against_the_orcs days = 730 }
+		ai_chance = { base = 40 }
+	}
+
+	option = {
+		name = wh_bretonnia_border.10.b
+		default_option = yes
+		wh_orcs_hold_the_walls = yes
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = wh_bretonnia_border.10.c
+		trigger = {
+			exists = global_var:wh_bretonnian_crown_holder
+		}
+		set_global_variable = { name = wh_orcs_caller value = root days = 60 }
+		global_var:wh_bretonnian_crown_holder = {
+			trigger_event = { id = wh_bretonnia_border.11 popup = yes }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# O1, the King's answer. Root is the crown holder; scope:wh_orcs_caller is the duke who called (global variable
+# wh_orcs_caller). He rides out with his knights, or refuses: the duke holds the walls alone and resents it (liberty
+# desire +10).
+wh_bretonnia_border.11 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_border.11.t
+	desc = wh_bretonnia_border.11.d
+	flavor = wh_bretonnia_border.11.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_holds_bretonnian_crown = yes
+		exists = global_var:wh_orcs_caller
+	}
+
+	immediate = {
+		global_var:wh_orcs_caller = { save_scope_as = wh_orcs_caller }
+		remove_global_variable = wh_orcs_caller
+	}
+
+	option = {
+		name = wh_bretonnia_border.11.a
+		add_modifier = { name = wh_riding_against_the_orcs days = 730 }
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = wh_bretonnia_border.11.b
+		default_option = yes
+		scope:wh_orcs_caller = {
+			add_liberty_desire = 10
+			wh_orcs_hold_the_walls = yes
+		}
+		ai_chance = { base = 30 }
+	}
+}

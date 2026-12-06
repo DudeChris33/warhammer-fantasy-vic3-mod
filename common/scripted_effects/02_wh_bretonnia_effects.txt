@@ -115,6 +115,129 @@ wh_grail_quest_end = {
 	set_variable = { name = wh_grail_quest_cooldown value = yes days = 1825 }
 }
 
+# #12198 -------------------------------------------------------------------------------------------------------------
+# Feuds and incidents: how the King settles a feud between two dukes (wh_bretonnia_feuds.1-.4) and the yearly
+# tournament (wh_bretonnia_feuds.10). Triggers are in 07_wh_bretonnia_triggers.txt (# #12198); modifiers in
+# common/static_modifiers/wh_bretonnia_feuds_modifiers.txt. Canon: trial by combat is the one lawful sword between
+# knights; Louen holds four tournaments a year (as the epic dossier cites them). Every number is INVENTED (Chris,
+# 2026-12-05: "Accept as written"). The feud events save the two dukes as scope:wh_feud_a and scope:wh_feud_b in their
+# immediate, and these effects read those scopes. Section placed before #12199's to keep the item order.
+# Effects confirmed in docs/effects.log: add_liberty_desire (does nothing unless the scope is a subject), change_relations,
+# set_variable, remove_variable, add_modifier, remove_modifier, random_list, random_country, trigger_event,
+# set_global_variable.
+
+# Country scope (the crown holder); WINNER and LOSER are scope:wh_feud_a and scope:wh_feud_b, in either order. The
+# King's judgment: the loser resents it (liberty desire +5) and the two dukes think worse of each other (-10).
+wh_feud_judgment = {
+	$LOSER$ = {
+		add_liberty_desire = 5
+		set_variable = { name = wh_feud_lost_ruling days = 60 }
+		change_relations = { country = $WINNER$ value = -10 }
+	}
+	wh_feud_notify_dukes = yes
+}
+
+# Country scope (the crown holder). Trial by combat, a seeded 50/50: the victor's house wins renown for five years, the
+# vanquished resents the outcome (liberty desire +5). Honour is satisfied, so relations do not change.
+wh_feud_trial_by_combat = {
+	random_list = {
+		50 = {
+			wh_feud_trial_outcome = { VICTOR = scope:wh_feud_a VANQUISHED = scope:wh_feud_b }
+		}
+		50 = {
+			wh_feud_trial_outcome = { VICTOR = scope:wh_feud_b VANQUISHED = scope:wh_feud_a }
+		}
+	}
+	wh_feud_notify_dukes = yes
+}
+
+# Any scope; VICTOR and VANQUISHED are the two dukes. Called only by wh_feud_trial_by_combat.
+wh_feud_trial_outcome = {
+	$VICTOR$ = {
+		remove_modifier = wh_trial_victor
+		add_modifier = { name = wh_trial_victor days = normal_modifier_time }
+	}
+	$VANQUISHED$ = {
+		add_liberty_desire = 5
+		set_variable = { name = wh_feud_lost_ruling days = 60 }
+	}
+}
+
+# Country scope (the crown holder). The King lets the feud fester: both dukes carry wh_feud_festering for five years,
+# each remembering the other (variable wh_feud_festering_with) so a tournament can end the pair's feud together.
+wh_feud_fester = {
+	scope:wh_feud_a = {
+		remove_modifier = wh_feud_festering
+		add_modifier = { name = wh_feud_festering days = normal_modifier_time }
+		set_variable = { name = wh_feud_festering_with value = scope:wh_feud_b days = 1825 }
+	}
+	scope:wh_feud_b = {
+		remove_modifier = wh_feud_festering
+		add_modifier = { name = wh_feud_festering days = normal_modifier_time }
+		set_variable = { name = wh_feud_festering_with value = scope:wh_feud_a days = 1825 }
+	}
+	wh_feud_notify_dukes = yes
+}
+
+# Country scope (the crown holder). Each duke of the feud hears the King's ruling (wh_bretonnia_feuds.20): the loser of
+# a judgment or a trial may appeal it.
+wh_feud_notify_dukes = {
+	scope:wh_feud_a = {
+		trigger_event = { id = wh_bretonnia_feuds.20 popup = yes }
+	}
+	scope:wh_feud_b = {
+		trigger_event = { id = wh_bretonnia_feuds.20 popup = yes }
+	}
+}
+
+# Country scope (the crown holder). A tournament ends one festering feud: a festering duke (seeded pick) and the duke he
+# feuds with both lose wh_feud_festering. A duke who festers with two others keeps the third duke's half.
+wh_feud_tournament_clear = {
+	random_country = {
+		limit = {
+			wh_is_bretonnian_duke = yes
+			has_modifier = wh_feud_festering
+		}
+		var:wh_feud_festering_with ?= {
+			remove_modifier = wh_feud_festering
+			remove_variable = wh_feud_festering_with
+		}
+		remove_modifier = wh_feud_festering
+		remove_variable = wh_feud_festering_with
+	}
+}
+
+# Country scope (the crown holder), from the yearly pulse; FEUD is the feud's short id (f1-f4), EVENT its crown event.
+# The feud rests ten years after it is raised, whatever the King decides.
+wh_feud_pulse_start = {
+	set_global_variable = { name = wh_feud_$FEUD$_cooldown value = yes days = 3650 }
+	trigger_event = { id = $EVENT$ popup = yes }
+}
+
+# Country scope (the crown holder), from the yearly pulse. The Orcs come down on one duke who borders the Massif Orcal
+# (seeded pick); the next host comes no sooner than ten years later.
+wh_feud_pulse_orcs_come_down = {
+	set_global_variable = wh_orcs_first_done
+	set_global_variable = { name = wh_orcs_cooldown value = yes days = 3650 }
+	random_country = {
+		limit = { wh_borders_massif_orcal = yes }
+		trigger_event = { id = wh_bretonnia_border.10 popup = yes }
+	}
+}
+
+# Country scope (a duke who borders the Massif Orcal). He holds the walls: each of his states that borders the Massif
+# carries wh_orcs_held_the_walls for five years (wh_bretonnia_border.10, and .11 when the King refuses his call).
+# every_scope_state is docs/effects.log; any_neighbouring_state docs/triggers.log.
+wh_orcs_hold_the_walls = {
+	every_scope_state = {
+		limit = {
+			any_neighbouring_state = { owner ?= c:MOR }
+		}
+		remove_modifier = wh_orcs_held_the_walls
+		add_modifier = { name = wh_orcs_held_the_walls days = normal_modifier_time }
+	}
+}
+
 # #12199 -------------------------------------------------------------------------------------------------------------
 # The Redemption of Mousillon: the King's cordon and the Red Duke's stirring (common/journal_entries/wh_bretonnia_mousillon.txt,
 # events/wh_bretonnia/wh_bretonnia_mousillon_events.txt, modifiers in

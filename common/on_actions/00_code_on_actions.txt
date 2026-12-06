@@ -91,6 +91,7 @@ on_yearly_pulse_country = {
 		slavery_abolition_yearly_events
 		wh_kislev_north_on_yearly_pulse_country # [#12089] common/on_actions/wh_kislev_north_on_actions.txt
 		wh_kislev_straghov_on_yearly_pulse_country # [#12521] common/on_actions/wh_kislev_straghov_on_actions.txt
+		wh_bretonnia_feuds_on_yearly_pulse_country # [#12198] common/on_actions/wh_bretonnia_feuds_on_actions.txt
 	}
 }
 

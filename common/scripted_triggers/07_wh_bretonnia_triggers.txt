@@ -203,6 +203,84 @@ wh_can_start_grail_quest = {
 	}
 }
 
+# #12198 -------------------------------------------------------------------------------------------------------------
+# Feuds and incidents: the dukes' quarrels, knights over the Imperial border, Orcs out of the Massif Orcal
+# (events/wh_bretonnia/wh_bretonnia_feuds_events.txt, wh_bretonnia_border_events.txt; the pulse is
+# common/on_actions/wh_bretonnia_feuds_on_actions.txt). Canon hooks: the WFRP2 2522 standing feuds (KotG), as the epic
+# dossier cites them. Every rule is INVENTED (Chris, 2026-12-05: "Accept as written"). Section placed before #12199's
+# to keep the item order. Triggers confirmed in docs/triggers.log: exists, has_war_with, is_adjacent_to_country,
+# any_neighbouring_state, any_scope_state, any_country. Event targets (docs/event_targets.log): owner, state_region.
+
+# Any scope; parameters A and B are two tags. True while both are dukes of the crown and not at war with each other:
+# a feud the King can judge. A pair with the crown in it is never a feud: the King does not judge his own quarrel.
+wh_feud_pair_valid = {
+	c:$A$ ?= { wh_is_bretonnian_duke = yes }
+	c:$B$ ?= {
+		wh_is_bretonnian_duke = yes
+		NOT = { has_war_with = c:$A$ }
+	}
+}
+
+# Any scope. Montfort's foothill lords (F3): Montfort against Bastonne or Quenelles.
+wh_feud_foothills_valid = {
+	OR = {
+		wh_feud_pair_valid = { A = MNF B = BAS }
+		wh_feud_pair_valid = { A = MNF B = QUE }
+	}
+}
+
+# Any scope. Parravon's tolls (F4): Parravon is a duke, and another duke borders it.
+wh_feud_parravon_valid = {
+	c:PAR ?= { wh_is_bretonnian_duke = yes }
+	any_country = { wh_is_parravon_toll_neighbour = yes }
+}
+
+# Country scope. A duke who borders Parravon and is not at war with it: the other side of the toll feud.
+wh_is_parravon_toll_neighbour = {
+	wh_is_bretonnian_duke = yes
+	exists = c:PAR
+	NOT = { this = c:PAR }
+	is_adjacent_to_country = c:PAR
+	NOT = { has_war_with = c:PAR }
+}
+
+# Any scope. Lyonesse's north and its Old Mousillese south (F5): Lyonesse is a duke and holds land in Mousillon.
+wh_feud_lyonesse_valid = {
+	c:LYO ?= {
+		wh_is_bretonnian_duke = yes
+		any_scope_state = { state_region = s:STATE_MOUSILLON }
+	}
+}
+
+# Country scope. A duke whose land borders an Imperial country (the Emperor, an Elector or their subject,
+# wh_is_imperial_country from the Empire's #12149): his knights may ride over the passes (B1).
+wh_borders_imperial_country = {
+	wh_is_bretonnian_duke = yes
+	any_neighbouring_state = {
+		owner ?= { wh_is_imperial_country = yes }
+	}
+}
+
+# Country scope. A duke whose land borders Helmgart held by someone outside the bond of the dukes: Baugard's raid (B2,
+# canon 2512).
+wh_borders_foreign_helmgart = {
+	wh_is_bretonnian_duke = yes
+	any_neighbouring_state = {
+		state_region = s:STATE_HELMGART
+		owner ?= {
+			wh_is_bretonnian_duke = no
+			wh_holds_bretonnian_crown = no
+		}
+	}
+}
+
+# Country scope. A duke whose land borders the Massif Orcal: the Orcs come down on him (O1, after Swamphold, 2508).
+wh_borders_massif_orcal = {
+	wh_is_bretonnian_duke = yes
+	exists = c:MOR
+	is_adjacent_to_country = c:MOR
+}
+
 # #12199 -------------------------------------------------------------------------------------------------------------
 # The Redemption of Mousillon: the King's cordon and the Red Duke's stirring. The journal is
 # common/journal_entries/wh_bretonnia_mousillon.txt. Triggers confirmed in docs/triggers.log: exists,
