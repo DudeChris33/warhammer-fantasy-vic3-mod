@@ -1,0 +1,204 @@
+﻿namespace = wh_bretonnia_one_kingdom
+
+# Bretonnia: One Kingdom (#12201). Root is the crown holder in .1-.5 and each Bretonnian country in .6. Fired by the
+# decisions in common/decisions/wh_bretonnia_one_kingdom_decisions.txt (.1-.3), by wh_absorb_duke (.4, .5) and by
+# wh_one_kingdom_founded (.6), in common/scripted_effects/02_wh_bretonnia_effects.txt. Canon never centralises
+# Bretonnia; the Fay Enchantress speaks for the Lady and may depose a King (the loremaster's note on the panel). The road
+# and every number are INVENTED (Chris, 2026-12-04: "approved", the review panel's mix).
+# Effects confirmed in docs/effects.log: set_global_variable, custom_tooltip. Triggers (docs/triggers.log): exists.
+
+# The road proclaimed (rows A3, B2): the King declares that Bretonnia shall be one kingdom.
+wh_bretonnia_one_kingdom.1 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_one_kingdom.1.t
+	desc = wh_bretonnia_one_kingdom.1.d
+	flavor = wh_bretonnia_one_kingdom.1.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_one_kingdom.1.a
+		default_option = yes
+	}
+}
+
+# A duke won (row A4): a loyal duke is ready to give up his great fief to the crown (scope:wh_won_duke).
+wh_bretonnia_one_kingdom.2 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_one_kingdom.2.t
+	desc = wh_bretonnia_one_kingdom.2.d
+	flavor = wh_bretonnia_one_kingdom.2.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = scope:wh_won_duke
+	}
+
+	option = {
+		name = wh_bretonnia_one_kingdom.2.a
+		default_option = yes
+		wh_absorb_duke = yes
+	}
+
+	option = {
+		name = wh_bretonnia_one_kingdom.2.b
+		ai_chance = { base = 0 }
+	}
+}
+
+# A duke broken (row A4): a traitor retaken by the war goal wh_restore_dukedom is the crown's to absorb (scope:wh_won_duke).
+wh_bretonnia_one_kingdom.3 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_one_kingdom.3.t
+	desc = wh_bretonnia_one_kingdom.3.d
+	flavor = wh_bretonnia_one_kingdom.3.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = scope:wh_won_duke
+	}
+
+	option = {
+		name = wh_bretonnia_one_kingdom.3.a
+		default_option = yes
+		wh_absorb_duke = yes
+	}
+
+	option = {
+		name = wh_bretonnia_one_kingdom.3.b
+		ai_chance = { base = 0 }
+	}
+}
+
+# The Fay's counsel, at four dukes absorbed (row A5): heed her (ten years' pause) or press on (wh_one_kingdom_press_on).
+wh_bretonnia_one_kingdom.4 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_one_kingdom.4.t
+	desc = wh_bretonnia_one_kingdom.4.d
+	flavor = wh_bretonnia_one_kingdom.4.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_wh_bretonnia_one_kingdom
+	}
+
+	option = {
+		name = wh_bretonnia_one_kingdom.4.a
+		ai_chance = { base = 60 }
+		custom_tooltip = wh_one_kingdom_paused_tt
+		set_global_variable = { name = wh_one_kingdom_paused value = yes days = 3650 }
+	}
+
+	option = {
+		name = wh_bretonnia_one_kingdom.4.b
+		default_option = yes
+		ai_chance = { base = 40 }
+		wh_one_kingdom_press_on = yes
+	}
+}
+
+# The Fay's warning, at eight absorbed (row A5): the same choice; pressing on a second time risks deposition.
+wh_bretonnia_one_kingdom.5 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_one_kingdom.5.t
+	desc = wh_bretonnia_one_kingdom.5.d
+	flavor = wh_bretonnia_one_kingdom.5.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_wh_bretonnia_one_kingdom
+	}
+
+	option = {
+		name = wh_bretonnia_one_kingdom.5.a
+		ai_chance = { base = 60 }
+		custom_tooltip = wh_one_kingdom_paused_tt
+		set_global_variable = { name = wh_one_kingdom_paused value = yes days = 3650 }
+	}
+
+	option = {
+		name = wh_bretonnia_one_kingdom.5.b
+		default_option = yes
+		ai_chance = { base = 40 }
+		wh_one_kingdom_press_on = yes
+	}
+}
+
+# One Kingdom (rows A7, B10): BRE is formed, and every Bretonnian country hears of it.
+wh_bretonnia_one_kingdom.6 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_one_kingdom.6.t
+	desc = wh_bretonnia_one_kingdom.6.d
+	flavor = wh_bretonnia_one_kingdom.6.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_one_kingdom.6.a
+		default_option = yes
+	}
+}

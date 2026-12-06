@@ -475,3 +475,50 @@ wh_is_errantry_war_enemy = {
 		is_diplomatic_play_ally_of = global_var:wh_errantry_war_target
 	}
 }
+
+# #12201 -------------------------------------------------------------------------------------------------------------
+# One Kingdom: the road from a crowned duke to a centralised Bretonnia (common/journal_entries/
+# wh_bretonnia_one_kingdom.txt). The design is the review panel's mix (Chris, 2026-12-04: "approved"): Plan A's
+# crown-led road, gated on Bretonnian fervor. Every number is INVENTED.
+# Triggers confirmed in docs/triggers.log: government_legitimacy, culture_current_fervor, has_journal_entry,
+# has_variable, has_global_variable, is_subject_type, liberty_desire, game_date, is_ai. Event targets
+# (docs/event_targets.log): ruler, relations.
+
+# Country scope. The crown holder may proclaim the road (design rows A3 and B2): a Grail Knight King, legitimacy 60 and
+# Bretonnian fervor 40, with no road under way. The AI waits until 2550 (row A10: canon never centralises, so the AI
+# road is rare; a date, not a dice roll, keeps it deterministic).
+wh_may_proclaim_one_kingdom = {
+	wh_holds_bretonnian_crown = yes
+	NOT = { has_journal_entry = je_wh_bretonnia_one_kingdom }
+	NOT = { has_variable = wh_one_kingdom_ready }
+	ruler ?= { wh_is_grail_knight = yes }
+	government_legitimacy >= 60
+	cu:bretonnian = { culture_current_fervor >= 40 }
+	trigger_if = {
+		limit = { is_ai = yes }
+		game_date >= 2550.1.1
+	}
+}
+
+# Country scope (a subject), evaluated with root = the crown holder. A duke the crown may absorb (row A4). Won: a Dukedom
+# whose liberty desire is 25 or less and whose relations with the crown are amicable (50). Broken: a duke retaken by
+# the war goal wh_restore_dukedom while the road was under way (wh_one_kingdom_retaken), whatever his mood.
+wh_duke_can_be_won = {
+	wh_is_bretonnian_duke = yes
+	is_subject_type = subject_type_wh_dukedom
+	OR = {
+		has_variable = wh_one_kingdom_retaken
+		AND = {
+			liberty_desire <= 25
+			relations:root >= relations_threshold:amicable
+		}
+	}
+}
+
+# Country scope (the crown holder). The road is walked: nine dukes absorbed (row A4, out of the twelve beside the crown,
+# which leaves room for holdouts). The count is the global variable wh_one_kingdom_absorbed, so it survives a change of
+# crown (Challenge 4).
+wh_one_kingdom_progress_met = {
+	has_global_variable = wh_one_kingdom_absorbed
+	global_var:wh_one_kingdom_absorbed >= 9
+}

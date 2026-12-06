@@ -577,7 +577,7 @@ this registry. It carries `wh_errantry_realm`, is named "Errantry Domain" with i
 
 | TAG | Region file | Polity | Kind | Primary culture | Placeholder capital | Notes |
 |-----|-------------|--------|------|-----------------|---------------------|-------|
-| BRE | `03_brettonia` | Bretonnia | formable | `bretonnian` | Couronne | the King unites the dukedoms (excl. Mousillon) |
+| BRE | `03_brettonia` | Bretonnia | formable | `bretonnian` | Couronne | the King unites the dukedoms (excl. Mousillon); crown holder only, after the One Kingdom journal (#12201) |
 | COU | `03_brettonia` | Couronne | start | `bretonnian` | Couronne |  |
 | LYO | `03_brettonia` | Lyonesse | start | `bretonnian` | Lyonesse |  |
 | ART | `03_brettonia` | Artois | start | `bretonnian` | Artois |  |

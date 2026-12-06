@@ -816,3 +816,99 @@ wh_errantry_war_defeat = {
 	remove_modifier = wh_errantry_war_host_lost
 	add_modifier = { name = wh_errantry_war_host_lost days = 3650 }
 }
+
+# #12201 -------------------------------------------------------------------------------------------------------------
+# One Kingdom (common/journal_entries/wh_bretonnia_one_kingdom.txt). Triggers in 07_wh_bretonnia_triggers.txt
+# (# #12201). Every number is INVENTED (Chris, 2026-12-04: "approved", the review panel's mix).
+# Effects confirmed in docs/effects.log: annex_with_incorporation, set_global_variable, change_global_variable,
+# set_bar_progress, add_modifier, remove_modifier, add_liberty_desire, every_subject_or_below, trigger_event,
+# set_variable, remove_variable, remove_global_variable, every_country, exile_character, random_list.
+
+# Country scope (the crown holder). The bar shows the global count, so it carries over a change of crown.
+wh_one_kingdom_sync_bar = {
+	je:je_wh_bretonnia_one_kingdom ?= {
+		set_bar_progress = {
+			name = wh_one_kingdom_progress_bar
+			value = global_var:wh_one_kingdom_absorbed
+		}
+	}
+}
+
+# Country scope (the crown holder), with scope:wh_won_duke. The crown absorbs a duke (row A4) and pays for it (row A5):
+# the knights resent it for five years (the landowners; the knights' own group once #12193 is merged into it), and every
+# duke still out grows warier (+5 liberty desire). At 4 and 8 absorbed the Fay Enchantress speaks (.4, .5).
+wh_absorb_duke = {
+	annex_with_incorporation = scope:wh_won_duke
+	if = {
+		limit = { NOT = { has_global_variable = wh_one_kingdom_absorbed } }
+		set_global_variable = { name = wh_one_kingdom_absorbed value = 0 }
+	}
+	change_global_variable = { name = wh_one_kingdom_absorbed add = 1 }
+	ig:ig_landowners ?= {
+		remove_modifier = wh_one_kingdom_knights_grievance
+		add_modifier = { name = wh_one_kingdom_knights_grievance days = 1825 }
+	}
+	every_subject_or_below = {
+		limit = { wh_is_bretonnian_duke = yes }
+		add_liberty_desire = 5
+	}
+	wh_one_kingdom_sync_bar = yes
+	if = {
+		limit = {
+			global_var:wh_one_kingdom_absorbed >= 8
+			NOT = { has_global_variable = wh_one_kingdom_fay_spoke_8 }
+		}
+		set_global_variable = wh_one_kingdom_fay_spoke_8
+		trigger_event = { id = wh_bretonnia_one_kingdom.5 popup = yes }
+	}
+	else_if = {
+		limit = {
+			global_var:wh_one_kingdom_absorbed >= 4
+			NOT = { has_global_variable = wh_one_kingdom_fay_spoke_4 }
+		}
+		set_global_variable = wh_one_kingdom_fay_spoke_4
+		trigger_event = { id = wh_bretonnia_one_kingdom.4 popup = yes }
+	}
+}
+
+# Country scope (the crown holder). The King presses on against the Fay's counsel (row A5): the devout resent it for
+# five years and legitimacy falls by 10 for ten years. The second time, one chance in four that the Fay deposes him
+# (the loremaster's note: in canon she can depose a King). He is sent into exile, and the crown's own succession
+# (#12197, wh_crown_on_new_ruler) finds the next King. random_list is the engine's seeded draw.
+wh_one_kingdom_press_on = {
+	ig:ig_devout ?= {
+		remove_modifier = wh_one_kingdom_fay_defied
+		add_modifier = { name = wh_one_kingdom_fay_defied days = 1825 }
+	}
+	remove_modifier = wh_one_kingdom_lady_displeased
+	add_modifier = { name = wh_one_kingdom_lady_displeased days = 3650 }
+	if = {
+		limit = { has_global_variable = wh_one_kingdom_pressed_on }
+		random_list = {
+			3 = {}
+			1 = {
+				ruler ?= { exile_character = yes }
+			}
+		}
+	}
+	set_global_variable = wh_one_kingdom_pressed_on
+}
+
+# Country scope (the formed BRE), from wh_bretonnia_one_kingdom_on_country_formed (row A7 and B10). BRE takes the crown
+# and twenty years of founding vigour, every Bretonnian country hears of it (.6), and the road's markers are cleared.
+# The dukes still out stay its Dukedoms (subject_type_wh_dukedom has annex_on_country_formation = no); a Royal Dukedom
+# is swallowed by the engine (#12197).
+wh_one_kingdom_founded = {
+	wh_set_bretonnian_crown_holder = yes
+	remove_modifier = wh_one_kingdom_founded
+	add_modifier = { name = wh_one_kingdom_founded days = 7300 }
+	remove_variable = wh_one_kingdom_ready
+	remove_global_variable = wh_one_kingdom_absorbed
+	remove_global_variable = wh_one_kingdom_fay_spoke_4
+	remove_global_variable = wh_one_kingdom_fay_spoke_8
+	remove_global_variable = wh_one_kingdom_pressed_on
+	every_country = {
+		limit = { country_has_primary_culture = cu:bretonnian }
+		trigger_event = { id = wh_bretonnia_one_kingdom.6 popup = yes }
+	}
+}

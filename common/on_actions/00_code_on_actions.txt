@@ -1019,6 +1019,10 @@ on_country_released_as_overlord_subject = {
 on_country_formed = {
 	effect = {
 	}
+	# [#12201] common/on_actions/wh_bretonnia_one_kingdom_on_actions.txt
+	on_actions = {
+		wh_bretonnia_one_kingdom_on_country_formed
+	}
 }
 
 # Root = State

@@ -60,6 +60,10 @@ wh_restore_dukedom = {
 		scope:target_country = {
 			remove_variable = wh_ducal_traitor
 			set_variable = wh_bretonnian_duke
+			if = {	# [#12201] retaken while the One Kingdom road is under way: the crown may absorb him (row A4, broken)
+				limit = { global_var:wh_bretonnian_crown_holder ?= { has_journal_entry = je_wh_bretonnia_one_kingdom } }
+				set_variable = wh_one_kingdom_retaken
+			}
 		}
 	}
 
