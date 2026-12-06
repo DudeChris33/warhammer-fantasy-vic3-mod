@@ -15,17 +15,19 @@ wh_holds_bretonnian_crown = {
 }
 
 # Country scope. True for the twelve dukes who hold a great fief of the crown. The country variable wh_bretonnian_duke
-# is set in common/history/global/01_wh_bretonnia_global.txt, removed by wh_mark_ducal_treason and set again by the war
-# goal wh_restore_dukedom.
+# is set in common/history/global/01_wh_bretonnia_global.txt, removed by wh_mark_ducal_treason or wh_mark_duke_freed
+# (#12810) and set again by the war goal wh_restore_dukedom.
 wh_is_bretonnian_duke = {
 	has_variable = wh_bretonnian_duke
 }
 
 # Country scope (the initiator) with scope:target_country set, as in a diplomatic play's possible. False when both
 # sides are dukes: no knight draws his sword on a fellow Bretonnian knight outside trial by combat or tourney (Rules of
-# Honour, AB5 p37, as the epic dossier cites it). Called by every hostile play in
-# common/diplomatic_plays/00_diplomatic_plays.txt (decision 2 of #12181, open with Chris, on the scope's recommendation; to let dukes
-# fight, delete those 20 lines tagged [#12181]). Feuds between dukes are events (#12198).
+# Honour, AB5 p37, as the epic dossier cites it). Called by every hostile and make-subject play in
+# common/diplomatic_plays/00_diplomatic_plays.txt, and by the three make-subject war goals (15_make_dominion.txt,
+# 16_make_protectorate.txt, 17_make_tributary.txt), since a goal can also be added in another war (decision 2 of #12181,
+# open with Chris, on the scope's recommendation; to let dukes fight, delete those 26 lines tagged [#12181] or [#12810]).
+# Feuds between dukes are events (#12198).
 wh_not_a_war_between_dukes = {
 	custom_tooltip = {
 		text = wh_no_war_between_dukes_tt

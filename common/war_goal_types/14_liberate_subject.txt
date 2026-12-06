@@ -68,6 +68,10 @@
 
 	on_enforced = {
 		# script effect on top of the predefined code effect
+		# [#12810] root = the holder (the liberator), scope:target_country = the freed subject. A duke freed by an outside
+		# power is no longer a duke, and the crown may take him back by wh_restore_dukedom, with no traitor's brand.
+		# Unverified: every vanilla on_enforced is empty, so content here has not been seen to run.
+		scope:target_country = { if = { limit = { wh_is_bretonnian_duke = yes } wh_mark_duke_freed = yes } }
 	}
 
 	mirrored_wargoal = {

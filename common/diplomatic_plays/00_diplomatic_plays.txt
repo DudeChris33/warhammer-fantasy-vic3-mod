@@ -376,6 +376,7 @@ dp_make_tributary = {
 
 	possible = {
 		aggressive_diplomatic_plays_permitted = yes
+		wh_not_a_war_between_dukes = yes  # [#12810]
 	}
 
 	ai_acceptance_max = 90
@@ -394,6 +395,7 @@ dp_make_dominion = {
 
 	possible = {
 		aggressive_diplomatic_plays_permitted = yes
+		wh_not_a_war_between_dukes = yes  # [#12810]
 	}
 
 	ai_acceptance_max = 90
@@ -412,6 +414,7 @@ dp_make_protectorate = {
 
 	possible = {
 		aggressive_diplomatic_plays_permitted = yes
+		wh_not_a_war_between_dukes = yes  # [#12810]
 	}
 
 	ai_acceptance_max = 90
