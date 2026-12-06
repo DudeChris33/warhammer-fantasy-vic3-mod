@@ -1,0 +1,50 @@
+﻿# Bretonnia: the Redemption of Mousillon (#12199), common/journal_entries/wh_bretonnia_mousillon.txt. Canon frame: the
+# Cordon Sanitaire's two dozen towers under castellans, supplied by the neighbouring dukedoms and strengthened by Louen
+# in 2500 (BotD pp.19-20); the smuggling port and the undead in the hills (BotD pp.6-9, 21-22); knights pressing Louen
+# to act (2500-02). Every value is INVENTED (Chris, 2026-12-05: "Build as recommended"). Modifier types confirmed in
+# docs/modifiers.log.
+
+# Country, a year at a time (wh_cordon_apply): a duke whose land borders Mousillon keeps the towers and their garrisons.
+wh_cordon_upkeep = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 300
+	country_military_goods_cost_mult = 0.05
+}
+
+# Country, a year at a time: the same, while the crown has strengthened the towers this year (wh_bretonnia_mousillon.1).
+wh_cordon_upkeep_eased = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 100
+}
+
+# Country, a year at a time: the crown holder keeps the cordon by royal order.
+wh_cordon_kept = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_add = 25
+}
+
+# Country, one year: the crown pays to strengthen the towers itself (wh_bretonnia_mousillon.1).
+wh_cordon_strengthened = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 400
+}
+
+# State, five years: smugglers cross the swamp and the hills past the towers (wh_bretonnia_mousillon.2).
+wh_mousillon_smugglers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_trade_capacity_mult = -0.2
+}
+
+# State, five years: the dead walk in the hills beyond the cordon (wh_bretonnia_mousillon.3).
+wh_mousillon_dread = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_mortality_mult = 0.1
+	state_migration_pull_mult = -0.25
+}
+
+# Country, ten years: the knights demand that the King redeem Mousillon by Errantry (wh_bretonnia_mousillon.4). Phase 3
+# of this journal (with #12196's Errantry War) will lift it when the war is proclaimed.
+wh_knights_demand_redemption = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_ig_landowners_approval_add = -3
+}

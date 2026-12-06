@@ -33,4 +33,9 @@ GLOBAL = {
 		every_scope_character = { wh_assign_knightly_stage = yes }
 		heir ?= { wh_assign_knightly_stage = yes }
 	}
+
+	# #12199 ---------------------------------------------------------------------------------------------------------
+	# The Red Duke's stirring starts at 0 (INVENTED). The cordon journal (common/journal_entries/wh_bretonnia_mousillon.txt)
+	# opens on the crown holder by its own possible and reads this global variable.
+	set_global_variable = { name = wh_red_duke_stirring value = 0 }
 }

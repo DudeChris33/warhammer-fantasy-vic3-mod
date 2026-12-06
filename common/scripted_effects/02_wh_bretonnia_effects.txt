@@ -114,3 +114,143 @@ wh_grail_quest_end = {
 	remove_variable = wh_grail_quester
 	set_variable = { name = wh_grail_quest_cooldown value = yes days = 1825 }
 }
+
+# #12199 -------------------------------------------------------------------------------------------------------------
+# The Redemption of Mousillon: the King's cordon and the Red Duke's stirring (common/journal_entries/wh_bretonnia_mousillon.txt,
+# events/wh_bretonnia/wh_bretonnia_mousillon_events.txt, modifiers in
+# common/static_modifiers/wh_bretonnia_mousillon_modifiers.txt). Canon frame: the Cordon Sanitaire's two dozen towers,
+# supplied by the neighbouring dukedoms and strengthened by Louen in 2500 (BotD pp.19-20); the Red Duke at large
+# (NDM p.33); his old seat as Duke of Aquitaine (Ceren Field, 1454 and 1932). Every rule and number is INVENTED (Chris,
+# 2026-12-05: "Build as recommended"). The stirring is the global variable wh_red_duke_stirring (0-100, seeded in
+# common/history/global/01_wh_bretonnia_global.txt), so it survives a change of crown; the journal's bar mirrors it.
+# Effects confirmed in docs/effects.log: every_country, add_modifier, remove_modifier, change_global_variable,
+# set_global_variable, set_bar_progress (journal_entry), trigger_event, create_diplomatic_play. Event target: capital.
+
+# Country scope (the crown holder). Renews the cordon for a year: each duke who borders Mousillon pays its upkeep, eased
+# while the crown has strengthened the towers this year (global variable wh_cordon_strengthened, wh_bretonnia_mousillon.1);
+# the crown keeps the cordon. Removed before added, so nothing stacks; a duke who no longer borders Mousillon drops out.
+wh_cordon_apply = {
+	every_country = {
+		limit = { wh_is_bretonnian_duke = yes }
+		remove_modifier = wh_cordon_upkeep
+		remove_modifier = wh_cordon_upkeep_eased
+		if = {
+			limit = { wh_borders_mousillon = yes }
+			if = {
+				limit = { has_global_variable = wh_cordon_strengthened }
+				add_modifier = { name = wh_cordon_upkeep_eased days = 366 }
+			}
+			else = {
+				add_modifier = { name = wh_cordon_upkeep days = 366 }
+			}
+		}
+	}
+	remove_modifier = wh_cordon_kept
+	add_modifier = { name = wh_cordon_kept days = 366 }
+}
+
+# Country scope (the crown holder). The cordon falls or passes to another crown: every cordon modifier comes off.
+wh_cordon_lift = {
+	every_country = {
+		limit = { wh_is_bretonnian_duke = yes }
+		remove_modifier = wh_cordon_upkeep
+		remove_modifier = wh_cordon_upkeep_eased
+	}
+	remove_modifier = wh_cordon_kept
+	remove_modifier = wh_cordon_strengthened
+}
+
+# Country scope (the crown holder). The journal's bar shows the global stirring.
+wh_red_duke_sync_bar = {
+	je:je_wh_bretonnia_mousillon ?= {
+		set_bar_progress = {
+			name = wh_red_duke_stirring_progress_bar
+			value = global_var:wh_red_duke_stirring
+		}
+	}
+}
+
+# Country scope (the crown holder), once a year. The Red Duke stirs: +1 a year while the towers are strengthened, +3
+# while they are left to the dukes (from 0, about 33 years to 100 if never strengthened, 100 if always). Each threshold
+# event fires once (30 smugglers, 60 the dead walk, 90 the knights demand action).
+wh_red_duke_stir = {
+	if = {
+		limit = { has_global_variable = wh_cordon_strengthened }
+		change_global_variable = { name = wh_red_duke_stirring add = 1 }
+	}
+	else = {
+		change_global_variable = { name = wh_red_duke_stirring add = 3 }
+	}
+	wh_red_duke_sync_bar = yes
+	if = {
+		limit = {
+			global_var:wh_red_duke_stirring >= 30
+			NOT = { has_global_variable = wh_red_duke_stir_30 }
+		}
+		set_global_variable = wh_red_duke_stir_30
+		trigger_event = { id = wh_bretonnia_mousillon.2 popup = yes }
+	}
+	if = {
+		limit = {
+			global_var:wh_red_duke_stirring >= 60
+			NOT = { has_global_variable = wh_red_duke_stir_60 }
+		}
+		set_global_variable = wh_red_duke_stir_60
+		trigger_event = { id = wh_bretonnia_mousillon.3 popup = yes }
+	}
+	if = {
+		limit = {
+			global_var:wh_red_duke_stirring >= 90
+			NOT = { has_global_variable = wh_red_duke_stir_90 }
+		}
+		set_global_variable = wh_red_duke_stir_90
+		trigger_event = { id = wh_bretonnia_mousillon.4 popup = yes }
+	}
+}
+
+# Any scope; parameter MODIFIER. Five years of $MODIFIER$ on every state of the crown or a duke that borders one of
+# Mousillon's states: where smugglers cross and the dead walk (wh_bretonnia_mousillon.2-.3). Parameter shape of
+# vanilla's 00_lobby_effects.txt. every_scope_state is docs/effects.log; any_neighbouring_state docs/triggers.log.
+wh_mousillon_marches_add_modifier = {
+	every_country = {
+		limit = {
+			OR = {
+				wh_is_bretonnian_duke = yes
+				wh_holds_bretonnian_crown = yes
+			}
+		}
+		every_scope_state = {
+			limit = {
+				any_neighbouring_state = { owner ?= c:MOU }
+			}
+			add_modifier = { name = $MODIFIER$ days = normal_modifier_time }
+		}
+	}
+}
+
+# Country scope (the crown holder). Phase 4c: the Red Duke breaks out and rides for Aquitaine, his old seat. Mousillon
+# opens a play to conquer Aquitaine's capital (the Kislev journals' create_diplomatic_play shape,
+# wh_kislev_erengrad_events.txt), unless Aquitaine is gone or already at war with him; then the cordon falls.
+wh_red_duke_breakout = {
+	c:MOU ?= {
+		if = {
+			limit = {
+				exists = c:AQU
+				exists = c:AQU.capital
+				NOT = { has_war_with = c:AQU }
+			}
+			create_diplomatic_play = {
+				name = wh_bretonnia_mousillon_breakout
+				target_country = c:AQU
+				type = dp_conquer_state
+				target_state = c:AQU.capital
+				add_war_goal = {
+					holder = c:MOU
+					type = conquer_state
+					target_state = c:AQU.capital
+				}
+			}
+		}
+	}
+	wh_cordon_lift = yes
+}

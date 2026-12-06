@@ -202,3 +202,25 @@ wh_can_start_grail_quest = {
 		}
 	}
 }
+
+# #12199 -------------------------------------------------------------------------------------------------------------
+# The Redemption of Mousillon: the King's cordon and the Red Duke's stirring. The journal is
+# common/journal_entries/wh_bretonnia_mousillon.txt. Triggers confirmed in docs/triggers.log: exists,
+# is_adjacent_to_country, has_variable. MOU is the Red Duke's realm (#12182, #12188); it is never hard-coded as the
+# crown's foe beyond this section.
+
+# Country scope. True for a duke of the crown whose land borders Mousillon: he keeps and supplies the cordon's towers
+# (canon: two dozen towers under castellans, supplied by the neighbouring dukedoms, BotD pp.19-20). Today only LYO.
+wh_borders_mousillon = {
+	wh_is_bretonnian_duke = yes
+	exists = c:MOU
+	is_adjacent_to_country = c:MOU
+}
+
+# Country scope. True for the crown holder while Mousillon stands outside the bond of the dukes: the cordon journal's
+# is_shown_when_inactive and possible. A redeemed Mousillon (a duke of the crown again, #12199 phase 4a) ends it.
+wh_mousillon_cordon_stands = {
+	wh_holds_bretonnian_crown = yes
+	exists = c:MOU
+	c:MOU ?= { wh_is_bretonnian_duke = no }
+}

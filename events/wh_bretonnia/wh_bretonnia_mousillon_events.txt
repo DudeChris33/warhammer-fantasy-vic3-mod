@@ -1,0 +1,187 @@
+﻿namespace = wh_bretonnia_mousillon
+
+# Bretonnia: the Redemption of Mousillon (#12199): common/journal_entries/wh_bretonnia_mousillon.txt. Root is the crown
+# holder in every event but .7, which Aquitaine also receives. Canon frame: the Cordon Sanitaire (BotD pp.19-22), the
+# smuggling port and the undead in the hills (BotD pp.6-9), knights pressing Louen to act (2500-02), the Red Duke once
+# Duke of Aquitaine, beaten at Ceren Field (1454, 1932). Every rule and number is INVENTED (Chris, 2026-12-05: "Build
+# as recommended"). No randomness. Ids .5 (the Redemption proclaimed) and .6 (Mousillon redeemed) are kept for phases 3
+# and 4a, built with the Errantry War (#12196).
+# Effects confirmed in docs/effects.log: add_modifier, set_global_variable, trigger_event, every_country.
+
+# The cordon, each year: strengthen the towers at the crown's cost (the Red Duke stirs slowly, the dukes pay less) or
+# leave them to the dukes. The AI is evenly split.
+wh_bretonnia_mousillon.1 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mousillon.1.t
+	desc = wh_bretonnia_mousillon.1.d
+	flavor = wh_bretonnia_mousillon.1.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_mousillon_cordon_stands = yes
+	}
+
+	option = {
+		name = wh_bretonnia_mousillon.1.a
+		set_global_variable = { name = wh_cordon_strengthened value = yes days = 365 }
+		remove_modifier = wh_cordon_strengthened
+		add_modifier = { name = wh_cordon_strengthened days = 365 }
+		wh_cordon_apply = yes
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = wh_bretonnia_mousillon.1.b
+		default_option = yes
+		wh_cordon_apply = yes
+		ai_chance = { base = 50 }
+	}
+}
+
+# The stirring reaches 30: smugglers cross the swamp and the hills.
+wh_bretonnia_mousillon.2 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mousillon.2.t
+	desc = wh_bretonnia_mousillon.2.d
+	flavor = wh_bretonnia_mousillon.2.f
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mousillon.2.a
+		default_option = yes
+		wh_mousillon_marches_add_modifier = { MODIFIER = wh_mousillon_smugglers }
+	}
+}
+
+# The stirring reaches 60: the dead walk in the hills beyond the towers.
+wh_bretonnia_mousillon.3 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mousillon.3.t
+	desc = wh_bretonnia_mousillon.3.d
+	flavor = wh_bretonnia_mousillon.3.f
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mousillon.3.a
+		default_option = yes
+		wh_mousillon_marches_add_modifier = { MODIFIER = wh_mousillon_dread }
+	}
+}
+
+# The stirring reaches 90: the knights demand that the King redeem Mousillon by Errantry.
+wh_bretonnia_mousillon.4 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mousillon.4.t
+	desc = wh_bretonnia_mousillon.4.d
+	flavor = wh_bretonnia_mousillon.4.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mousillon.4.a
+		default_option = yes
+		add_modifier = { name = wh_knights_demand_redemption days = 3650 }
+	}
+}
+
+# 4c: the Red Duke breaks out and rides for Aquitaine. Sent to the crown holder and to Aquitaine; the play is opened by
+# the journal's outcome (wh_red_duke_breakout) before this fires.
+wh_bretonnia_mousillon.7 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mousillon.7.t
+	desc = wh_bretonnia_mousillon.7.d
+	flavor = wh_bretonnia_mousillon.7.f
+
+	event_image = {
+		video = "unspecific_fire"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mousillon.7.a
+		default_option = yes
+	}
+}
+
+# 4b: fifty years and the cordon still stands. Its upkeep and the crown's authority from it stay for good.
+wh_bretonnia_mousillon.8 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mousillon.8.t
+	desc = wh_bretonnia_mousillon.8.d
+	flavor = wh_bretonnia_mousillon.8.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mousillon.8.a
+		default_option = yes
+		every_country = {
+			limit = { wh_borders_mousillon = yes }
+			remove_modifier = wh_cordon_upkeep
+			remove_modifier = wh_cordon_upkeep_eased
+			add_modifier = { name = wh_cordon_upkeep }
+		}
+		remove_modifier = wh_cordon_kept
+		add_modifier = { name = wh_cordon_kept }
+	}
+}

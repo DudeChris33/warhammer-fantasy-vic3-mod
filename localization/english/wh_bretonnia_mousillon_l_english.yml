@@ -1,0 +1,70 @@
+﻿l_english:
+ # Bretonnia: the Redemption of Mousillon (#12199): common/journal_entries/wh_bretonnia_mousillon.txt,
+ # common/static_modifiers/wh_bretonnia_mousillon_modifiers.txt, events/wh_bretonnia/wh_bretonnia_mousillon_events.txt.
+ # Citations are the epic dossier's wiki footnotes, not first-hand reads (BotD = WFRP2 Barony of the Damned, KotG =
+ # WFRP2 Knights of the Grail, NDM = WFRP2 Night's Dark Masters). The mechanic and every number are INVENTED.
+
+ # Source: BotD pp.19-22 (the Cordon Sanitaire); invented wording
+ je_wh_bretonnia_mousillon:0 "The Cordon of Mousillon"
+ je_wh_bretonnia_mousillon_reason:0 "Two dozen towers ring the cursed dukedom of Mousillon, each under a castellan, supplied by the dukes whose lands march with it. Behind them the Red Duke waits, and the King's knights ask how long the wasteland must go unredeemed."
+ # invented
+ wh_red_duke_stirring_progress_bar:0 "The Red Duke Stirs"
+ wh_red_duke_stirring_progress_bar_desc:0 "Stirring: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|0]/100). It rises by 3 a year while the towers are left to the dukes and by 1 while the crown strengthens them."
+ wh_red_duke_stirring_full_tt:0 "The Red Duke's stirring has reached 100"
+ wh_red_duke_not_at_war_tt:0 "Mousillon is not at war"
+ wh_bretonnia_mousillon_breakout:0 "The Red Duke Rides for Aquitaine"
+
+ # Source: BotD pp.19-20 (towers supplied by the neighbouring dukedoms; strengthened by Louen in 2500); invented wording
+ wh_cordon_upkeep:0 "Keeping the Cordon"
+ wh_cordon_upkeep_desc:0 "Our lands march with Mousillon, and the towers of the cordon on our side are ours to garrison and supply."
+ wh_cordon_upkeep_eased:0 "Keeping the Cordon (Royal Aid)"
+ wh_cordon_upkeep_eased_desc:0 "The crown has strengthened the towers this year, and our share of the cordon's cost is lighter."
+ wh_cordon_kept:0 "The King's Cordon"
+ wh_cordon_kept_desc:0 "The cordon about Mousillon is kept by royal order, and every duke who supplies it answers to the crown."
+ wh_cordon_strengthened:0 "Strengthening the Cordon"
+ wh_cordon_strengthened_desc:0 "The crown pays for new garrisons and repairs along the towers of the cordon."
+ # Source: BotD pp.6-9, 21-22 (the smuggling port, the undead in the hills); invented wording
+ wh_mousillon_smugglers:0 "Smugglers of Mousillon"
+ wh_mousillon_smugglers_desc:0 "Boats slip through the swamp and mules over the hills between the towers, and honest trade suffers for it."
+ wh_mousillon_dread:0 "The Dead Walk"
+ wh_mousillon_dread_desc:0 "Corpses have been seen walking in the hills beyond the cordon. The sick do not recover, and no one will settle here."
+ # Source: knights pressing Louen to act on Mousillon (2500-02, as the epic dossier cites it); invented wording
+ wh_knights_demand_redemption:0 "The Knights Demand Redemption"
+ wh_knights_demand_redemption_desc:0 "The knights of the realm say the King has let the wasteland fester too long, and that Mousillon must be redeemed by Errantry."
+
+ # invented
+ wh_bretonnia_mousillon.1.t:0 "The Towers of the Cordon"
+ wh_bretonnia_mousillon.1.d:0 "The castellans of the cordon send their yearly reckoning: towers in need of repair, garrisons short of men, supplies that the dukes have been slow to send. Will the crown strengthen the towers at its own cost, or leave them to the dukes whose lands march with Mousillon?"
+ wh_bretonnia_mousillon.1.f:0 "\"What the King does not watch, the Red Duke will.\""
+ wh_bretonnia_mousillon.1.a:0 "Strengthen the towers at the crown's cost"
+ wh_bretonnia_mousillon.1.b:0 "The dukes will keep their towers"
+
+ # Source: BotD pp.21-22 (smuggling past the cordon); invented wording
+ wh_bretonnia_mousillon.2.t:0 "Smugglers in the Swamp"
+ wh_bretonnia_mousillon.2.d:0 "The castellans report boats moving at night through the swamp below the towers, and mule trains on the hill paths between them. Something in Mousillon is paying well for what they carry."
+ wh_bretonnia_mousillon.2.f:0 "\"No honest man trades with Mousillon. That is why the dishonest ones grow rich.\""
+ wh_bretonnia_mousillon.2.a:0 "Double the watch"
+
+ # Source: BotD pp.6-9 (undead among the lords of Mousillon); invented wording
+ wh_bretonnia_mousillon.3.t:0 "The Dead Walk"
+ wh_bretonnia_mousillon.3.d:0 "A patrol from the towers did not return. The men sent after it found the patrol's horses, and later, on the hill road at dusk, the patrol itself, walking back toward Mousillon."
+ wh_bretonnia_mousillon.3.f:0 "\"Burn them, and pray to the Lady that it was enough.\""
+ wh_bretonnia_mousillon.3.a:0 "Burn the dead and hold the line"
+
+ # Source: knights pressing Louen to act on Mousillon (2500-02, as the epic dossier cites it); invented wording
+ wh_bretonnia_mousillon.4.t:0 "The Knights Demand Redemption"
+ wh_bretonnia_mousillon.4.d:0 "At court the knights speak of nothing else. The dead walk at the edge of the realm, smugglers grow fat on the cursed port, and the King keeps a wall of towers instead of riding out. A king who will not redeem Mousillon, they say, is no true knight."
+ wh_bretonnia_mousillon.4.f:0 "\"The wasteland was given to be redeemed by Errantry. Two hundred years, and no one has redeemed it.\""
+ wh_bretonnia_mousillon.4.a:0 "Their time will come"
+
+ # Source: the Red Duke, once Duke of Aquitaine, beaten at Ceren Field (1454, 1932); NDM p.33 (at large); invented wording
+ wh_bretonnia_mousillon.7.t:0 "The Red Duke Rides"
+ wh_bretonnia_mousillon.7.d:0 "The towers of the cordon have fallen dark one by one. Out of Mousillon rides the Red Duke at the head of his dead knights, and he does not ride for the King. He rides for Aquitaine, the dukedom he held long before he died."
+ wh_bretonnia_mousillon.7.f:0 "\"Twice he was beaten at Ceren Field. Twice he was never found.\""
+ wh_bretonnia_mousillon.7.a:0 "To arms!"
+
+ # Source: BotD pp.19-22 (the Cordon); invented wording
+ wh_bretonnia_mousillon.8.t:0 "The Cordon Stands"
+ wh_bretonnia_mousillon.8.d:0 "Fifty years the towers have stood about Mousillon. The Red Duke has not ridden out, and no king has ridden in. The cordon is no longer a measure of the moment but a fact of the realm, and the dukes who keep it will keep it for good."
+ wh_bretonnia_mousillon.8.f:0 "\"Neither redeemed nor lost. Watched.\""
+ wh_bretonnia_mousillon.8.a:0 "Let the towers stand"
