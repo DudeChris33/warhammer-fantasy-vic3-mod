@@ -150,6 +150,25 @@
       "confidence": "medium",
       "note": "Estalian colony Santa Magritta: lustrian_colony package (the Comandante rules, WFRP Lustria p.211)."
     },
+    "BRG": {
+      "profile": "lustrian_colony",
+      "confidence": "low",
+      "note": "Bretonnian colony Bregonne (#12202): lustrian_colony package, plus the Bretonnian estates law its social hierarchy needs.",
+      "laws": {
+        "lawgroup_bretonnian_estates": "law_peasants_duty_enforced",
+        "lawgroup_education_system": "law_no_schools"
+      },
+      "justify": {
+        "laws.lawgroup_bretonnian_estates": {
+          "source": "inferred (#12202: BRG names social_hierarchy = bretonnian_estates in 19_lustria.txt, as every Bretonnian realm, peoples.md)",
+          "why": "The estates law group is linked to the bretonnian_estates hierarchy, so a tag naming it needs the group; law_peasants_duty_enforced is the Bretonnian baseline (03_brettonia.json)."
+        },
+        "laws.lawgroup_education_system": {
+          "source": "validate_country_history.py (#12202)",
+          "why": "The profile's law_religious_schools needs rationalism, which the Brettonia preset lacks (the colonies TLC and ESC take the Southern one); law_no_schools is the Bretonnian baseline (03_brettonia.json)."
+        }
+      }
+    },
     "SSD": {
       "profile": "exiled_hold",
       "confidence": "low",

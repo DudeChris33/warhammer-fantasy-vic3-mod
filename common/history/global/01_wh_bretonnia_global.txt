@@ -38,4 +38,12 @@ GLOBAL = {
 	# The Red Duke's stirring starts at 0 (INVENTED). The cordon journal (common/journal_entries/wh_bretonnia_mousillon.txt)
 	# opens on the crown holder by its own possible and reads this global variable.
 	set_global_variable = { name = wh_red_duke_stirring value = 0 }
+
+	# #12202 ---------------------------------------------------------------------------------------------------------
+	# Bregonne (BRG) holds the Scorpion Coast's northern cape at the start, so its state takes the name now: the four hooks
+	# that call wh_assign_bretonnia_state_names are not proven to fire for history's own create_state. LZA's part keeps its
+	# name (the effect resets it).
+	s:STATE_SCORPION_COAST = {
+		every_scope_state = { wh_assign_bretonnia_state_names = yes }
+	}
 }

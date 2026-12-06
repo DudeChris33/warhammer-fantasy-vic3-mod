@@ -5,3 +5,7 @@
  KON_ADJ:0 "Konquata"
  AMZ:0 "the Amazons"
  AMZ_ADJ:0 "Amazon"
+ # #12202: BRG and BRG_ADJ collide with vanilla (Borgu). The colony and its name are canon (White Dwarf 204 p37; WFRP4
+ # Lustria p47); the adjective "Bregonnais" is INVENTED.
+ BRG:0 "Bregonne"
+ BRG_ADJ:0 "Bregonnais"

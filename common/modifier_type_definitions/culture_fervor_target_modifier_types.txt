@@ -546,3 +546,13 @@ country_fervor_target_colonial_high_elf_add={
 		ai_value=0
 	}
 }
+
+# ---- Board item #12202, bregonnais ----
+
+country_fervor_target_bregonnais_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}

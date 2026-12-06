@@ -115,6 +115,15 @@
 			country = c:PAR
 			type = wh_dukedom
 		}
+		# [#12202] Bregonne, the Bretonnian colony on the Scorpion Coast (Chris, 2026-12-04, question 1897: a start realm, a colony).
+		# The crown holder's, not Parravon's (its canon founder's dukedom): a colonial subject needs an overlord of at least
+		# minor_power that outranks it (vanilla subject_type_colony), which the King meets and a single duchy likely does not.
+		# Colonial tag, so the colony type (as MAG -> ESC). If error.log shows initializefrombookmark.cpp:1430 for it, the
+		# fallback is a recognized BRG with no pact.
+		create_diplomatic_pact = {
+			country = c:BRG
+			type = colony
+		}
 	}
 	c:LOT ?= {
 		# The Phoenix King rules all Ten Kingdoms; Finubar, the Phoenix King at start, is Lothern's prince (WFB High Elves army book) (#8444).

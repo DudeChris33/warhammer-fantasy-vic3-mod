@@ -190,6 +190,8 @@
 		set_relations = { country = c:TLC value = -40 }
 		# Lizardmen against the Estalian colony: invaders of the Great Plan's jungles (Lexicanum: Lizardmen; WFRP Lustria)
 		set_relations = { country = c:ESC value = -40 }
+		# [#12202] Lizardmen against the Bretonnian colony: invaders of the Great Plan's jungles (Lexicanum: Lizardmen; WFRP Lustria)
+		set_relations = { country = c:BRG value = -40 }
 		# Lizardmen and the Amazons: wary neighbours in the jungle (Lexicanum: Amazons, Lizardmen)
 		set_relations = { country = c:AMZ value = -30 }
 		# Lizardmen and the High Elves of the Citadel of Dusk share old Slann and Elven ties (Lexicanum: Citadel of Dusk, Great Plan)
@@ -212,6 +214,8 @@
 		set_relations = { country = c:TLC value = -40 }
 		# Lizardmen against the Estalian colony: invaders of the Great Plan's jungles (Lexicanum: Lizardmen; WFRP Lustria)
 		set_relations = { country = c:ESC value = -40 }
+		# [#12202] Lizardmen against the Bretonnian colony: invaders of the Great Plan's jungles (Lexicanum: Lizardmen; WFRP Lustria)
+		set_relations = { country = c:BRG value = -40 }
 		# Lizardmen and the Amazons: wary neighbours in the jungle (Lexicanum: Amazons, Lizardmen)
 		set_relations = { country = c:AMZ value = -30 }
 		# Lizardmen and the High Elves of the Citadel of Dusk share old Slann and Elven ties (Lexicanum: Citadel of Dusk, Great Plan)
@@ -232,6 +236,8 @@
 		set_relations = { country = c:TLC value = -40 }
 		# Lizardmen against the Estalian colony: invaders of the Great Plan's jungles (Lexicanum: Lizardmen; WFRP Lustria)
 		set_relations = { country = c:ESC value = -40 }
+		# [#12202] Lizardmen against the Bretonnian colony: invaders of the Great Plan's jungles (Lexicanum: Lizardmen; WFRP Lustria)
+		set_relations = { country = c:BRG value = -40 }
 		# Lizardmen and the Amazons: wary neighbours in the jungle (Lexicanum: Amazons, Lizardmen)
 		set_relations = { country = c:AMZ value = -30 }
 		# Lizardmen and the High Elves of the Citadel of Dusk share old Slann and Elven ties (Lexicanum: Citadel of Dusk, Great Plan)
@@ -250,6 +256,8 @@
 		set_relations = { country = c:TLC value = -40 }
 		# Lizardmen against the Estalian colony: invaders of the Great Plan's jungles (Lexicanum: Lizardmen; WFRP Lustria)
 		set_relations = { country = c:ESC value = -40 }
+		# [#12202] Lizardmen against the Bretonnian colony: invaders of the Great Plan's jungles (Lexicanum: Lizardmen; WFRP Lustria)
+		set_relations = { country = c:BRG value = -40 }
 		# Lizardmen and the Amazons: wary neighbours in the jungle (Lexicanum: Amazons, Lizardmen)
 		set_relations = { country = c:AMZ value = -30 }
 		# Lizardmen and the High Elves of the Citadel of Dusk share old Slann and Elven ties (Lexicanum: Citadel of Dusk, Great Plan)
@@ -266,6 +274,8 @@
 		set_relations = { country = c:TLC value = -40 }
 		# Lizardmen against the Estalian colony: invaders of the Great Plan's jungles (Lexicanum: Lizardmen; WFRP Lustria)
 		set_relations = { country = c:ESC value = -40 }
+		# [#12202] Lizardmen against the Bretonnian colony: invaders of the Great Plan's jungles (Lexicanum: Lizardmen; WFRP Lustria)
+		set_relations = { country = c:BRG value = -40 }
 		# Lizardmen and the Amazons: wary neighbours in the jungle (Lexicanum: Amazons, Lizardmen)
 		set_relations = { country = c:AMZ value = -30 }
 		# Lizardmen and the High Elves of the Citadel of Dusk share old Slann and Elven ties (Lexicanum: Citadel of Dusk, Great Plan)
@@ -292,6 +302,8 @@
 		set_relations = { country = c:TLC value = -40 }
 		# Amazons against the Old World colonists who push into their jungle (Lexicanum: Amazons)
 		set_relations = { country = c:ESC value = -40 }
+		# [#12202] Amazons against the Old World colonists who push into their jungle (Lexicanum: Amazons)
+		set_relations = { country = c:BRG value = -40 }
 	}
 	# [#12190] Bretonnia's starting diplomacy beyond the crown (Chris, 2026-12-05: the 47-line table as recommended).
 	# Canon gives a direction and a reason, never a number: every value below is INVENTED. Source keys as in the

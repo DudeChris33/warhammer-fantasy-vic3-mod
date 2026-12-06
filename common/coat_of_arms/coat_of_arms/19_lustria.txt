@@ -444,6 +444,25 @@ ESC = {
 	}
 }
 
+# BRG - Bregonne, the Bretonnian colony (#12202). Disclosed invention, as TLC and ESC: the parent charge on a split field
+# over the colonial green base (house style rule 6). The parent is Parravon, its founder Baron Marcel's dukedom (Chris,
+# 2026-12-04, question 1897 row 5a: "arms in Parravon's colours"): PAR's azure falcon on its pearl field.
+# Disclosed reuse: ce_falcon.dds is PAR's (03_brettonia.txt), the same tinctures on the upper half only.
+# Slots: ce_falcon 3 (03_brettonia.txt PAR).
+BRG = {
+	pattern = "pattern_horizontal_split_01.tga"
+	color1 = "pearl"
+	color2 = "green_dark"
+
+	colored_emblem = {
+		texture = "ce_falcon.dds"
+		color1 = "azure"
+		color2 = "azure"
+		color3 = "golden"
+		instance = { position = { 0.5 0.34 } scale = { 0.5 0.5 } }
+	}
+}
+
 # SSD - Spine of Sotek Dwarfs, the Mine of the Bearded Skulls. Total War minor faction (Hugrim Redaxe), tier 3 (registry planning/tag_registry.md:1069). Dwarf (dawi) hold house style of 04_karaz_ankor.txt: one charge on a solid brown field, no Lizardmen frame. Canon-soft, name-derived: the Spine of Sotek is a mountain range, so a mountain in gold. Disclosed reuse: ce_roe_mountain is also KIZ (orange on green_dark/brown), VLG and DRZ (grey on black) and TRA. The field is brown_light, the palette tincture nearest the legend colour 115,81,63 (CIELAB dE 13.4).
 # Slots: ce_roe_mountain 2 (04_karaz_ankor.txt:420 KIZ, VLG, DRZ, 05_southern_realms.txt TRA).
 SSD = {

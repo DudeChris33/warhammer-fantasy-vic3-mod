@@ -1930,6 +1930,15 @@
    ],
    "note": "defined in 19_lustria.txt (#10181). Estalian colony."
   },
+  "BRG": {
+   "name": "Bregonne",
+   "color": [
+    186,
+    170,
+    206
+   ],
+   "note": "defined in 19_lustria.txt (#12202). Bretonnian colony on the Scorpion Coast's northern cape, a colony of COU. dE76 12.1 to the nearest legend entry (PAR), far from every Lustrian owner."
+  },
   "LZA": {
    "name": "Skinks of the Northern Coasts",
    "color": [

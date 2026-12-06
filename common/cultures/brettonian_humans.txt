@@ -70,6 +70,64 @@ bretonnian = {
 	}
 }
 
+################ Bregonnais — the colony-born of Bregonne, on Lustria's Scorpion Coast ################
+# [#12202] Chris, 2026-12-04, question 1897 row 5a: "a new colonial culture" for Bregonne (BRG). The colony is canon
+# (Baron Marcel of Parravon, 2510: White Dwarf 204 p37; WFRP4 Lustria p47); the culture and its name are INVENTED.
+# heritage_bretonnian_human and sphere_bretonnian are reused from bretonnian on purpose (peoples.md: a colony-born
+# offshoot reuses its parent's heritage and language, as colonial_high_elf, #11938), so the estates (bretonnian_estates,
+# keyed on the heritage) and the ducal titles take it with no change. Same faith. No obsession: the wine is Bordeleaux's.
+# color is BRG's entry in mapgen/config/state_ownership_legend.json. Name lists, graphics and ethnicities are
+# bretonnian's, copied.
+
+bregonnais = {
+	color= rgb{ 186 170 206 }
+	religion = the_lady
+	heritage = heritage_bretonnian_human
+	language = sphere_bretonnian
+
+	obsessions = { }
+
+	traditions = { }
+
+	male_common_first_names = {
+		Gilles Louen Thierry Renaud Alberic Corentin Armand Guillaume Hugues Jerrod
+		Chilfroy Baudouin Fastred Gaubert Tancred Eudes Bohemond Raoul Anselme Gaspard
+		Floribert Marcus Adalbrand Yvain
+	}
+
+	female_common_first_names = {
+		Isabeau Repanse Adele Blanchefleur Cerise Elienne Genevieve Heloise Isolde Jehanne
+		Mathilde Odile Perrette Sybille Yvette Alienor Constance Melisende Bertrade Guenievre
+		Clarisse Aveline
+	}
+
+	noble_last_names = {
+		de_Lyonesse de_Bastonne de_Bordeleaux de_Couronne de_Gisoreux de_Montfort de_Carcassonne
+		de_Quenelles de_Parravon d_Artois d_Aquitaine de_Brionne de_Languille de_Beaulieu
+		de_Montauban de_Sangreal
+		de_Garamont de_Sangasse de_Beau_Geste de_Desfleuve de_Galliard de_la_Tour	# [#12191] canon houses (KotG, via the wiki)
+	}
+
+	common_last_names = {
+		Boulanger Charpentier Bouvier Meunier Chevrier Tonnelier Fauconnier Bergier
+		Vigneron Charretier Poulain Laboureur Faucheur Sabotier Chandelier Marechal
+	}
+
+	male_regal_first_names = {
+		Louen Gilles Tancred Bohemond Guillaume Baudouin Eudes
+	}
+
+	female_regal_first_names = {
+		Isabeau Repanse Alienor Guenievre Constance Melisende
+	}
+
+	graphics = european
+	ethnicities = {
+		1 = caucasian_brown_hair
+		1 = caucasian_dark_hair
+	}
+}
+
 ################ Mousillon — Bretonnia's rotten limb: the same tongue, archaic and grim ################
 # [#12191] Back from vampire.txt (Chris, 2026-12-05, ruling 24 B2): Mousillon's commoners are human,
 # "inbred and horribly mutated" (KotG pp81-83), "generally Human" (BotD pp6-9). Its own heritage,

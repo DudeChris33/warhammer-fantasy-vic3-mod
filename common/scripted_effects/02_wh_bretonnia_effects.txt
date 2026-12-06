@@ -952,7 +952,7 @@ wh_bretonnia_release_as_dukedom = {
 }
 
 # [#12202] State scope. Names that follow the owner (the Empire's Westerland pattern, wh_assign_empire_state_names):
-#   N1 a Scorpion Coast state reads "Bregonne" while its owner's primary culture is Bretonnian (the
+#   N1 a Scorpion Coast state reads "Bregonne" while its owner's primary culture is Bretonnian or Bregonnais (the
 #      colony of Baron Marcel of Parravon, founded 2510: White Dwarf 204 p37; WFRP4 Lustria p47);
 #   N2 the Grave of Cuileux reads "Cuileux" while Cuileux (CUI) owns it.
 # Each is a per-state name, so in a split state only the Bretonnian-held part reads Bregonne. Called from the four
@@ -967,7 +967,12 @@ wh_assign_bretonnia_state_names = {
 		if = {
 			limit = {
 				NOT = { has_game_rule = no_dynamic_naming }
-				owner ?= { country_has_primary_culture = cu:bretonnian }
+				owner ?= {
+					OR = {
+						country_has_primary_culture = cu:bretonnian
+						country_has_primary_culture = cu:bregonnais
+					}
+				}
 			}
 			set_state_name = wh_state_name_bregonne
 		}

@@ -112,7 +112,7 @@ CULTURE_TECH: dict[str, str | None] = {
     **dict.fromkeys(("reiklander", "middenlander", "nordlander", "hochlander", "ostlander", "ostermarker",
                      "talabeclander", "stirlander", "averlander", "wissenlander", "sollander", "sylvanian",
                      "marienburger", "halfling"), _EMPIRE),
-    **dict.fromkeys(("bretonnian", "mousillon"), "effect_starting_technology_brettonia_tech"),
+    **dict.fromkeys(("bretonnian", "mousillon", "bregonnais"), "effect_starting_technology_brettonia_tech"),  # bregonnais: #12202
     "gospodar": "effect_starting_technology_kislev_tech",
     "ungol": "effect_starting_technology_ungol_tech",
     **dict.fromkeys(("tilean", "estalian", "border_princer", "sartosan"), _SOUTHERN),
