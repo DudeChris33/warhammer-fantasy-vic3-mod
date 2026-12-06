@@ -7,6 +7,13 @@ wh_one_kingdom_knights_grievance = {
 	interest_group_approval_add = -2
 }
 
+# Country, five years (wh_absorb_duke), times the dukes absorbed so far: the crown spends authority on each duke it takes
+# in (row A4). The size of vanilla's own -25 authority modifiers (00_rlit_static_modifiers.txt:464).
+wh_one_kingdom_crown_strained = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_add = -25
+}
+
 # Interest group (the devout), five years (wh_one_kingdom_press_on): the King pressed on against the Fay's counsel.
 wh_one_kingdom_fay_defied = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds

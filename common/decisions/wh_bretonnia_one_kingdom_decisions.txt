@@ -2,7 +2,7 @@
 # The design is the review panel's mix (Chris, 2026-12-04: "approved"); every rule is INVENTED. Triggers and effects:
 # the # #12201 sections of common/scripted_triggers/07_wh_bretonnia_triggers.txt and
 # common/scripted_effects/02_wh_bretonnia_effects.txt. Effects confirmed in docs/effects.log: add_journal_entry,
-# trigger_event, ordered_subject_or_below, save_scope_as.
+# trigger_event, ordered_subject_or_below, save_scope_as, set_global_variable.
 
 # Proclaim One Kingdom (rows A3 and B2): opens the road, je_wh_bretonnia_one_kingdom.
 wh_bretonnia_one_kingdom_proclaim = {
@@ -17,6 +17,11 @@ wh_bretonnia_one_kingdom_proclaim = {
 	}
 
 	when_taken = {
+		# The journal's immediate reads the count, so it is set first (kept when a new crown holder proclaims again).
+		if = {
+			limit = { NOT = { has_global_variable = wh_one_kingdom_absorbed } }
+			set_global_variable = { name = wh_one_kingdom_absorbed value = 0 }
+		}
 		add_journal_entry = { type = je_wh_bretonnia_one_kingdom }
 		trigger_event = { id = wh_bretonnia_one_kingdom.1 popup = yes }
 	}

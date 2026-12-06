@@ -834,9 +834,11 @@ wh_one_kingdom_sync_bar = {
 	}
 }
 
-# Country scope (the crown holder), with scope:wh_won_duke. The crown absorbs a duke (row A4) and pays for it (row A5):
-# the knights resent it for five years (the landowners; the knights' own group once #12193 is merged into it), and every
-# duke still out grows warier (+5 liberty desire). At 4 and 8 absorbed the Fay Enchantress speaks (.4, .5).
+# Country scope (the crown holder), with scope:wh_won_duke. The crown absorbs a duke and spends authority on it (row A4:
+# wh_one_kingdom_crown_strained, -25 per duke absorbed so far, refreshed for five years, so each duke costs more than the
+# last), and pays for it (row A5): the knights resent it for five years (the landowners; the knights' own group once
+# #12193 is merged into it), and every duke still out grows warier (+5 liberty desire). At 4 and 8 absorbed the Fay
+# Enchantress speaks (.4, .5).
 wh_absorb_duke = {
 	annex_with_incorporation = scope:wh_won_duke
 	if = {
@@ -844,6 +846,12 @@ wh_absorb_duke = {
 		set_global_variable = { name = wh_one_kingdom_absorbed value = 0 }
 	}
 	change_global_variable = { name = wh_one_kingdom_absorbed add = 1 }
+	remove_modifier = wh_one_kingdom_crown_strained
+	add_modifier = {
+		name = wh_one_kingdom_crown_strained
+		days = 1825
+		multiplier = global_var:wh_one_kingdom_absorbed
+	}
 	ig:ig_landowners ?= {
 		remove_modifier = wh_one_kingdom_knights_grievance
 		add_modifier = { name = wh_one_kingdom_knights_grievance days = 1825 }

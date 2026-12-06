@@ -22,6 +22,8 @@
  # invented
  wh_one_kingdom_knights_grievance:0 "A Great Fief Swallowed"
  wh_one_kingdom_knights_grievance_desc:0 "The knights of the realm hold their lands of their dukes. Each duchy the crown takes for itself unsettles every oath they have sworn."
+ wh_one_kingdom_crown_strained:0 "The Crown Overreaches"
+ wh_one_kingdom_crown_strained_desc:0 "Every duchy the crown takes in must be governed from the King's court, and the King's writ is stretched thinner with each."
  wh_one_kingdom_fay_defied:0 "The Fay Defied"
  wh_one_kingdom_fay_defied_desc:0 "The King has pressed on against the counsel of the Fay Enchantress, and the Lady's faithful are troubled."
  wh_one_kingdom_lady_displeased:0 "The Lady's Displeasure"
