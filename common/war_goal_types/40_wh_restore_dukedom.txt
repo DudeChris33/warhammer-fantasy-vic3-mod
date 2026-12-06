@@ -1,11 +1,12 @@
-﻿# The crown's road back for a duke who broke faith. Board item #12181 (epic #12180).
+﻿# The crown's road back for a duke who broke faith, or one freed by an outside power (#12810). Board item #12181 (epic #12180).
 # decision 3 of #12181, open with Chris, on the scope's recommendation: a duke leaves only by the independence war, is then a traitor, and
 # the crown takes him back with no infamy.
 # Shape of vanilla 16_make_protectorate.txt (kind = make_subject), checked line by line against it and against
 # vanilla war_goal_types.md, with:
 #   - subject_type_wh_dukedom: winning restores the pact (a new pact, so liberty desire starts at the engine's initial value);
 #   - infamy = 0, and a flat 10 maneuvers (make_protectorate also scales them by the target's population);
-#   - only the crown holder, only against a country marked wh_ducal_traitor (set by wh_mark_ducal_treason);
+#   - only the crown holder, only against a traitor, or a duke freed by an outside power: a country marked wh_ducal_traitor
+#     (set by wh_mark_ducal_treason) or wh_duke_freed (set by wh_mark_duke_freed, #12810; Chris, 2026-12-06, question 1948);
 #   - make_protectorate's settings minus can_add_for_other_country (allies get nothing) and requires_interest.
 # Also the mirror of the independence goal (re_establish_war_goal of subject_type_wh_dukedom): while a duke fights for
 # his freedom, the King's side holds this goal against him before any marker exists, so valid checks the holder only.
@@ -34,9 +35,14 @@ wh_restore_dukedom = {
 
 	target_type = country
 
-	possible = {	# listed only for the crown holder against a traitor
+	possible = {	# listed only for the crown holder against a traitor, or a duke freed by an outside power
 		wh_holds_bretonnian_crown = yes
-		scope:target_country = { has_variable = wh_ducal_traitor }
+		scope:target_country = {
+			OR = {
+				has_variable = wh_ducal_traitor
+				has_variable = wh_duke_freed	# [#12810]
+			}
+		}
 	}
 
 	valid = {	# the mirror spawned in an independence war exists before the marker can be read: holder check only
@@ -59,6 +65,7 @@ wh_restore_dukedom = {
 	on_enforced = {	# the great fief is held again
 		scope:target_country = {
 			remove_variable = wh_ducal_traitor
+			remove_variable = wh_duke_freed	# [#12810]
 			set_variable = wh_bretonnian_duke
 			if = {	# [#12201] retaken while the One Kingdom road is under way: the crown may absorb him (row A4, broken)
 				limit = { global_var:wh_bretonnian_crown_holder ?= { has_journal_entry = je_wh_bretonnia_one_kingdom } }

@@ -1015,3 +1015,16 @@ wh_mousillon_restoration_claim = {
 		add_claim = scope:wh_restored_mousillon
 	}
 }
+
+# #12810 -------------------------------------------------------------------------------------------------------------
+# Country scope: a duke freed by an outside power (the liberate_subject war goal, common/war_goal_types/
+# 14_liberate_subject.txt on_enforced). He is no longer a duke (wh_bretonnian_duke removed) and carries the marker
+# wh_duke_freed, which the war goal wh_restore_dukedom reads beside wh_ducal_traitor: the crown may take him back,
+# infamy-free (Chris, 2026-12-06, question 1948: "Yes, retake him, no traitor brand"). No relations change: he broke no
+# faith. Canon has no secession; that a fief taken from the crown by a foreign power is still the crown's to reclaim is
+# INVENTED on the feudal bond the epic dossier cites.
+# Effects confirmed in docs/effects.log: remove_variable, set_variable.
+wh_mark_duke_freed = {
+	remove_variable = wh_bretonnian_duke
+	set_variable = wh_duke_freed
+}
