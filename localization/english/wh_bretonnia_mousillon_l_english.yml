@@ -68,3 +68,24 @@
  wh_bretonnia_mousillon.8.d:0 "Fifty years the towers have stood about Mousillon. The Red Duke has not ridden out, and no king has ridden in. The cordon is no longer a measure of the moment but a fact of the realm, and the dukes who keep it will keep it for good."
  wh_bretonnia_mousillon.8.f:0 "\"Neither redeemed nor lost. Watched.\""
  wh_bretonnia_mousillon.8.a:0 "Let the towers stand"
+
+ # Part 2: phase 3 (the Redemption) and ending 4a (Mousillon restored). Source: "a wasteland, to be redeemed by Errantry"
+ # (the King's declaration of 2300, as the epic dossier cites it); no duke since Maldred (2300). The restoration and every
+ # rule are INVENTED; invented wording.
+ wh_mousillon_status_cordon:0 "The towers stand. Behind them the Red Duke waits."
+ wh_mousillon_status_redemption:0 "The Redemption rides: the King's Errantry War is carried into Mousillon."
+ wh_mousillon_redemption_exempt_tt:0 "During the ten years after an Errantry War, the King may proclaim one more only to redeem Mousillon"
+ wh_mousillon_redeemed_tt:0 "Mousillon is redeemed and held of the crown by a new duke"
+ wh_errantry_war_20_redeem_mousillon:0 "Redeem Mousillon: name a new duke"
+ wh_errantry_war_20_redeem_mousillon_tt:0 "Castle Mousillon becomes a dukedom again, the fourteenth, held of the crown by our most decorated knight. The new duke claims the old lands of Mousillon that Lyonesse holds. Any other land the war won stays with the crown."
+ wh_mousillon_redeemed:0 "Mousillon Redeemed"
+ wh_mousillon_redeemed_desc:0 "The King has done what no king has done since Maldred fell: the cursed dukedom is cleansed and has a duke again."
+
+ wh_bretonnia_mousillon.5.t:0 "The Redemption of Mousillon"
+ wh_bretonnia_mousillon.5.d:0 "Two centuries ago a king declared Mousillon a wasteland, to be redeemed by Errantry. Today the heralds cry the Errantry War at every castle gate, and its banner points at the cursed dukedom. The knights who demanded action have their answer: they ride past the towers of the cordon, into the swamp."
+ wh_bretonnia_mousillon.5.f:0 "\"Let the Lady judge who comes back.\""
+ wh_bretonnia_mousillon.5.a:0 "For the Lady and the King!"
+ wh_bretonnia_mousillon.6.t:0 "Mousillon Redeemed"
+ wh_bretonnia_mousillon.6.d:0 "The towers of the cordon are coming down. Where the Red Duke's banner flew, a knight of the King now holds Castle Mousillon as its duke, the first since Maldred. Bretonnia has fourteen dukedoms again, and the knights who rode the Errantry War sing of it in every hall."
+ wh_bretonnia_mousillon.6.f:0 "\"The wasteland is redeemed. Now it must be ruled.\""
+ wh_bretonnia_mousillon.6.a:0 "Long live the Duke of Mousillon"

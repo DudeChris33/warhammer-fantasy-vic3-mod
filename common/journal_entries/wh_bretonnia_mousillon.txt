@@ -1,7 +1,8 @@
 ﻿# Bretonnia: the Redemption of Mousillon (#12199). The crown holder keeps the Cordon Sanitaire about Mousillon; behind it
-# the Red Duke stirs (the bar, wh_red_duke_stirring_progress_bar). It ends in a stalemate behind the cordon (timeout,
-# about fifty years) or the Red Duke's breakout for Aquitaine (the bar full). Mousillon redeemed by Errantry and a new
-# duke installed (phases 3 and 4a) wait on the Errantry War journal (#12196) and come in a later commit of this item.
+# the Red Duke stirs (the bar, wh_red_duke_stirring_progress_bar). It ends three ways: Mousillon redeemed by an Errantry
+# War and restored under a new duke (4a: the King's choice in the war's spoils event, wh_errantry_war.20), a stalemate
+# behind the cordon (4b, timeout, about fifty years) or the Red Duke's breakout for Aquitaine (4c, the bar full).
+# Phase 3, the Redemption, is the Errantry War (#12196) with Mousillon as its foe, once exempt from the ten-year wait.
 # Canon frame: the Cordon (BotD pp.19-22); "a wasteland, to be redeemed by Errantry" (2300); the Red Duke at large
 # (NDM p.33), once Duke of Aquitaine. Mousillon is an opponent only, with no journal of its own. Every rule and number is
 # INVENTED (Chris, 2026-12-05: "Build as recommended"). Effects and triggers: the # #12199 sections of
@@ -32,12 +33,45 @@ je_wh_bretonnia_mousillon = {
 
 	scripted_progress_bar = wh_red_duke_stirring_progress_bar
 
+	status_desc = {	# phase 3: the Redemption rides while an Errantry War against Mousillon runs
+		first_valid = {
+			triggered_desc = {
+				desc = wh_mousillon_status_redemption
+				trigger = { has_global_variable = wh_mousillon_redemption_war }
+			}
+			triggered_desc = {
+				desc = wh_mousillon_status_cordon
+				trigger = { always = yes }
+			}
+		}
+	}
+
 	# Each year the Red Duke stirs (at a rate set by last year's choice), then the King chooses again
 	# (wh_bretonnia_mousillon.1, which renews the cordon).
 	on_yearly_pulse = {
 		effect = {
 			wh_red_duke_stir = yes
 			trigger_event = { id = wh_bretonnia_mousillon.1 }
+		}
+	}
+
+	# 4a: Mousillon is redeemed and a new duke holds it of the crown (wh_mousillon_restore, from the spoils event
+	# wh_errantry_war.20): the cordon comes down for good (wh_bretonnia_mousillon.6).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_mousillon_redeemed_tt
+				has_global_variable = wh_mousillon_restored
+			}
+		}
+		effect = {
+			wh_cordon_lift = yes
+			set_global_variable = wh_mousillon_cordon_ended
+			trigger_event = { id = wh_bretonnia_mousillon.6 popup = yes }
 		}
 	}
 

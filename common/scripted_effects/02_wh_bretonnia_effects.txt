@@ -393,6 +393,79 @@ wh_red_duke_breakout = {
 	set_global_variable = wh_mousillon_cordon_ended
 }
 
+# Part 2 (phase 3 and ending 4a). Chris, 2026-12-05 ("Build as recommended"): an Errantry War on Mousillon is the
+# Redemption, once exempt from the ten-year wait; won, the King may restore Mousillon as the fourteenth dukedom under a
+# new duke on MOU (not land handed to a neighbour). Effects confirmed in docs/effects.log: create_country,
+# create_diplomatic_pact, random_scope_state, transfer_character, set_character_as_ruler, set_global_variable,
+# remove_modifier, add_modifier, trigger_event, set_variable.
+
+# Country scope (the King), from wh_errantry_war_begin when the foe is Mousillon. Phase 3: the exemption is spent if it
+# was needed, the war is marked as the Redemption (the journal's status, the grace in wh_errantry_war_close), and the
+# knights' demand is met (wh_bretonnia_mousillon.4's modifier comes off).
+wh_mousillon_redemption_begins = {
+	if = {
+		limit = { has_global_variable = wh_errantry_war_cooldown }
+		set_global_variable = wh_mousillon_exemption_used
+	}
+	set_global_variable = wh_mousillon_redemption_war
+	remove_modifier = wh_knights_demand_redemption
+	trigger_event = { id = wh_bretonnia_mousillon.5 popup = yes }
+}
+
+# Country scope (the King), wh_errantry_war.20's Redemption option (wh_may_redeem_mousillon). Ending 4a: Castle
+# Mousillon is given to a new Mousillon, made with the free tag as vanilla's Portugal decision makes Spain
+# (ip4_portugal_decisions.txt:233), bound to the crown as a Dukedom, ruled by the King's most decorated knight (else the
+# engine's ruler, as wh_errantry_found_realm), and given #12202's claim on old Mousillon (Lyonesse keeps it). Any other
+# land the war won stays with the crown. wh_mousillon_restored closes the journal's 4a outcome.
+wh_mousillon_restore = {
+	save_scope_as = wh_mousillon_restorer
+	s:STATE_CASTLE_MOUSILLON = {
+		random_scope_state = {
+			limit = {
+				owner = scope:wh_mousillon_restorer
+				has_variable = wh_errantry_spoils
+			}
+			save_scope_as = wh_mousillon_seat
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:wh_mousillon_seat
+			NOT = { exists = c:MOU }
+		}
+		wh_errantry_pick_knight = yes
+		create_country = {
+			tag = MOU
+			origin = root
+			state = scope:wh_mousillon_seat
+		}
+		c:MOU ?= {
+			save_scope_as = wh_mousillon_redeemed
+			set_variable = wh_bretonnian_duke
+			wh_mousillon_restoration_claim = yes
+		}
+		if = {
+			limit = { exists = scope:wh_mousillon_redeemed }
+			create_diplomatic_pact = {
+				country = scope:wh_mousillon_redeemed
+				type = wh_dukedom
+			}
+			if = {
+				limit = { exists = scope:wh_errantry_knight }
+				scope:wh_errantry_knight = {
+					transfer_character = scope:wh_mousillon_redeemed
+					set_character_as_ruler = yes
+				}
+			}
+			set_global_variable = wh_mousillon_restored
+			remove_modifier = wh_knights_demand_redemption
+			remove_modifier = wh_mousillon_redeemed
+			add_modifier = { name = wh_mousillon_redeemed days = 3650 }
+		}
+	}
+	wh_errantry_spoils_clear = yes
+}
+
 # #12696 -------------------------------------------------------------------------------------------------------------
 # The Errantry War's spoils: when the play ends, the King decides in one event (wh_errantry_war.20) what becomes of all
 # the land it won. Chris, 2026-12-05 17:52 ("Accept A, B and C as recommended"): keep it, found one errantry realm from
@@ -737,6 +810,10 @@ wh_errantry_war_begin = {
 	add_journal_entry = { type = je_wh_bretonnia_errantry_war target = scope:wh_errantry_war_foe }
 	trigger_event = { id = wh_errantry_war.1 popup = yes }
 	trigger_event = { id = wh_errantry_war.2 days = 90 popup = yes }
+	if = {	# [#12199] an Errantry War on Mousillon is the Redemption (phase 3)
+		limit = { c:MOU ?= scope:wh_errantry_war_foe }
+		wh_mousillon_redemption_begins = yes
+	}
 }
 
 # Character scope (a commander of the King or of a duke in the war who has won a battle against its enemy). He has
@@ -766,6 +843,11 @@ wh_errantry_war_close = {
 	remove_global_variable = wh_errantry_war_at_war
 	remove_global_variable = wh_errantry_war_target
 	set_global_variable = { name = wh_errantry_war_cooldown days = 3650 }
+	if = {	# [#12199] the Redemption is over: Mousillon's journal waits thirty days for the King's spoils (4a)
+		limit = { has_global_variable = wh_mousillon_redemption_war }
+		remove_global_variable = wh_mousillon_redemption_war
+		set_global_variable = { name = wh_mousillon_redemption_grace days = 30 }
+	}
 }
 
 # Country scope (the King). Victory (rows 7 and 9): every knight of the King or his subjects who won a battle in the war

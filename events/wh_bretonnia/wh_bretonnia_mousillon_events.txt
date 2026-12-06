@@ -4,8 +4,8 @@
 # holder in every event but .7, which Aquitaine also receives. Canon frame: the Cordon Sanitaire (BotD pp.19-22), the
 # smuggling port and the undead in the hills (BotD pp.6-9), knights pressing Louen to act (2500-02), the Red Duke once
 # Duke of Aquitaine, beaten at Ceren Field (1454, 1932). Every rule and number is INVENTED (Chris, 2026-12-05: "Build
-# as recommended"). No randomness. Ids .5 (the Redemption proclaimed) and .6 (Mousillon redeemed) are kept for phases 3
-# and 4a, built with the Errantry War (#12196).
+# as recommended"). No randomness. .5 (the Redemption proclaimed) and .6 (Mousillon redeemed) are phase 3 and ending 4a,
+# which run through the Errantry War (#12196): wh_mousillon_redemption_begins and the spoils event wh_errantry_war.20.
 # Effects confirmed in docs/effects.log: add_modifier, set_global_variable, trigger_event, every_country.
 
 # The cordon, each year: strengthen the towers at the crown's cost (the Red Duke stirs slowly, the dukes pay less) or
@@ -126,6 +126,57 @@ wh_bretonnia_mousillon.4 = {
 		name = wh_bretonnia_mousillon.4.a
 		default_option = yes
 		add_modifier = { name = wh_knights_demand_redemption days = 3650 }
+	}
+}
+
+# Phase 3: the King's Errantry War rides against Mousillon (wh_mousillon_redemption_begins, when the war begins). The
+# knights' demand is met.
+wh_bretonnia_mousillon.5 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mousillon.5.t
+	desc = wh_bretonnia_mousillon.5.d
+	flavor = wh_bretonnia_mousillon.5.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mousillon.5.a
+		default_option = yes
+	}
+}
+
+# 4a: Mousillon is redeemed and restored as the fourteenth dukedom (the journal's outcome, after wh_mousillon_restore).
+wh_bretonnia_mousillon.6 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mousillon.6.t
+	desc = wh_bretonnia_mousillon.6.d
+	flavor = wh_bretonnia_mousillon.6.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mousillon.6.a
+		default_option = yes
 	}
 }
 
