@@ -267,8 +267,8 @@ wh_red_duke_breakout = {
 # common/on_actions/wh_bretonnia_succession_on_actions.txt). Canon: every King must be a Grail Knight; the Fay
 # Enchantress crowns him and may choose among the peers when the heir is unworthy (the epic dossier, wiki footnotes).
 # The procedure is INVENTED on that rule (Chris, 2026-12-04: "B, table as written": the chosen man takes the crown
-# country's throne, the crown does not move). His own duchy is a vanilla personal union for his reign (Chris,
-# 2026-12-05: "Use vanilla's personal union instead") and a Dukedom again at the next accession.
+# country's throne, the crown does not move). His own duchy is a Royal Dukedom for his reign (subject_type_wh_royal_duchy,
+# Chris, 2026-12-05: "Use our own Royal Dukedom") and a Dukedom again at the next accession.
 # Effects confirmed in docs/effects.log: transfer_character, set_character_as_ruler, set_heir, change_subject_type,
 # add_modifier, remove_modifier, set_variable, remove_variable, save_scope_as, trigger_event. Event target: ruler.
 
@@ -301,7 +301,7 @@ wh_crown_on_new_ruler = {
 # scope:wh_fay_duchy (his country) and scope:wh_passed_over (the ruler he replaces). The chosen man moves to the crown
 # country and is made its ruler in one block, as vanilla's rcw_install_leader does
 # (05_russian_civil_war_scripted_effects.txt). The passed-over man is kept as heir if he is still at court (table line
-# 3). The duchy becomes a personal union and is told (.4).
+# 3). The duchy becomes a Royal Dukedom and is told (.4).
 wh_fay_crowns_duke = {
 	save_scope_as = wh_crown_country
 	set_variable = { name = wh_fay_crowning days = 7 }
@@ -320,18 +320,18 @@ wh_fay_crowns_duke = {
 		set_heir = scope:wh_passed_over
 	}
 	scope:wh_fay_duchy = {
-		change_subject_type = subject_type_personal_union
+		change_subject_type = subject_type_wh_royal_duchy
 		trigger_event = { id = wh_bretonnia_succession.4 popup = yes }
 	}
 	set_variable = { name = wh_royal_duchy value = scope:wh_fay_duchy }
 }
 
-# Country scope (the crown holder): the reign that held a duchy in personal union is over, and the duchy is a Dukedom
-# of the crown again. A duchy that has left the union in the meantime is left alone.
+# Country scope (the crown holder): the reign that held a Royal Dukedom is over, and the duchy is a Dukedom of the
+# crown again. A duchy that has left the crown in the meantime (the independence war) is left alone.
 wh_royal_duchy_end = {
 	if = {
 		limit = {
-			var:wh_royal_duchy ?= { is_subject_type = subject_type_personal_union }
+			var:wh_royal_duchy ?= { is_subject_type = subject_type_wh_royal_duchy }
 		}
 		var:wh_royal_duchy = { change_subject_type = subject_type_wh_dukedom }
 	}

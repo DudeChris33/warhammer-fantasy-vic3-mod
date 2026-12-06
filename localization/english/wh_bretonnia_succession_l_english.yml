@@ -6,7 +6,7 @@
 
  # Source: the King must be a Grail Knight, crowned by the Fay Enchantress (dossier); invented wording
  wh_bretonnia_succession.1.t:0 "The Fay Enchantress Chooses"
- wh_bretonnia_succession.1.d:0 "[SCOPE.sCharacter('wh_passed_over').GetFullName] has not drunk from the Grail, and the Fay Enchantress will not crown him. She has come from Quenelles to name the knight the Lady has chosen: [SCOPE.sCharacter('wh_fay_chosen').GetFullName], lord of [SCOPE.sCountry('wh_fay_duchy').GetName], a Grail Knight whom his peers hold in honour. He will rule from our throne, and his own duchy will be held in union with the crown for as long as he reigns."
+ wh_bretonnia_succession.1.d:0 "[SCOPE.sCharacter('wh_passed_over').GetFullName] has not drunk from the Grail, and the Fay Enchantress will not crown him. She has come from Quenelles to name the knight the Lady has chosen: [SCOPE.sCharacter('wh_fay_chosen').GetFullName], lord of [SCOPE.sCountry('wh_fay_duchy').GetName], a Grail Knight whom his peers hold in honour. He will rule from our throne, and his own duchy will be held by the crown as a [concept_wh_royal_duchy] for as long as he reigns."
  wh_bretonnia_succession.1.f:0 "\"The Lady has looked upon the realm, and she has chosen.\""
  wh_bretonnia_succession.1.a:0 "Long live King [SCOPE.sCharacter('wh_fay_chosen').GetFullName]!"
 
@@ -24,7 +24,7 @@
 
  # Source: the King must be a Grail Knight, crowned by the Fay Enchantress (dossier); invented wording
  wh_bretonnia_succession.4.t:0 "Our Duke Is Crowned"
- wh_bretonnia_succession.4.d:0 "The Fay Enchantress has chosen our lord, [SCOPE.sCharacter('wh_new_king').GetFullName], to be King of Bretonnia. He has gone to rule from the throne of [SCOPE.sCountry('wh_crown_country').GetName], and for as long as he reigns our duchy is held in union with the crown."
+ wh_bretonnia_succession.4.d:0 "The Fay Enchantress has chosen our lord, [SCOPE.sCharacter('wh_new_king').GetFullName], to be King of Bretonnia. He has gone to rule from the throne of [SCOPE.sCountry('wh_crown_country').GetName], and for as long as he reigns our duchy is a [concept_wh_royal_duchy] of the crown."
  wh_bretonnia_succession.4.f:0 "\"The Lady honours our house above all others.\""
  wh_bretonnia_succession.4.a:0 "Our duke is King!"
  wh_bretonnia_succession.4.b:0 "Follow him to [SCOPE.sCountry('wh_crown_country').GetName]"
@@ -32,3 +32,26 @@
  # Source: the King must be a Grail Knight (dossier); invented wording
  wh_uncrowned_king:0 "The Uncrowned King"
  wh_uncrowned_king_desc:0 "Our King has not drunk from the Grail, and the Fay Enchantress has not crowned him. The knights obey him, but they know he rules without the Lady's blessing."
+
+ # invented (Chris, 2026-12-05: "Use our own Royal Dukedom"): the crowned duke's own duchy for his reign,
+ # subject_type_wh_royal_duchy, its concept and its pact (common/diplomatic_actions/61_subject_wh_royal_duchy.txt), keys
+ # modelled on the Dukedom's in wh_bretonnia_l_english.yml. The icon is vanilla's personal union icon, reused until the
+ # type has art of its own.
+ subject_type_wh_royal_duchy:0 "@personal_union! $subject_type_wh_royal_duchy_no_icon$"
+ subject_type_wh_royal_duchy_no_icon:0 "$concept_wh_royal_duchy$"
+ concept_wh_royal_duchy:0 "Royal Dukedom"
+ concept_wh_royal_duchy_desc:0 "A $concept_wh_royal_duchy$ ([concept_subject]) is the duchy of a duke the Fay Enchantress has crowned King of Bretonnia. The King rules it in person from his throne for as long as he reigns, and it follows him to every war. Neither side can end the bond, and when he dies it becomes a [concept_wh_dukedom] again under its own heir."
+ wh_royal_duchy:0 "Royal Dukedom"
+ wh_royal_duchy_action_name:0 "[concept_wh_royal_duchy]"
+ wh_royal_duchy_action_propose_name:0 "Make into [concept_wh_royal_duchy]"
+ wh_royal_duchy_action_break_name:0 "Release from the Crown"
+ wh_royal_duchy_action_ask_to_break_name:0 "Renounce the Crown"
+ wh_royal_duchy_desc:0 "Establishes a [concept_wh_royal_duchy] [concept_subject_type] relationship between two [Concept('concept_country', '$concept_countries|q$')]."
+ wh_royal_duchy_pact_desc:0 "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] is a [concept_wh_royal_duchy] of [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]."
+ wh_royal_duchy_action_notification_break_name:0 "Royal Dukedom released"
+ wh_royal_duchy_action_notification_break_desc:0 "[INITIATOR_COUNTRY.GetName] have ended our [concept_wh_royal_duchy] status. We hold our lands of no one."
+ wh_royal_duchy_action_notification_third_party_break_name:0 "[TARGET_COUNTRY.GetName] leaves the Crown"
+ wh_royal_duchy_action_notification_third_party_break_desc:0 "The [concept_wh_royal_duchy] of [TARGET_COUNTRY.GetName] under [INITIATOR_COUNTRY.GetName] has ended."
+ wh_royal_duchy_effect_desc_global:0 "Becomes a [concept_wh_royal_duchy]"
+ wh_royal_duchy_trigger_desc_global:0 "Is a [concept_wh_royal_duchy]"
+ wh_royal_duchy_trigger_false_desc_global:0 "Is #b not#! a [concept_wh_royal_duchy]"

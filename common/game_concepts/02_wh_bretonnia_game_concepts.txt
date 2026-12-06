@@ -2,3 +2,7 @@
 
 # [#12181] the Dukedom, the display name of subject_type_wh_dukedom; as vanilla's concept_protectorate = {}
 concept_wh_dukedom = {}
+
+# [#12197] the Royal Dukedom, the display name of subject_type_wh_royal_duchy; loc in
+# localization/english/wh_bretonnia_succession_l_english.yml
+concept_wh_royal_duchy = {}

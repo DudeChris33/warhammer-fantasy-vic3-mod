@@ -1,0 +1,49 @@
+﻿# The Royal Dukedom pact (#12197): a crowned duke's own duchy, held by the crown for his reign. Type:
+# common/subject_types/02_wh_bretonnia_subject_types.txt. Shape of the Dukedom's 60_subject_wh_dukedom.txt: no one
+# proposes it (only wh_fay_crowns_duke makes it, by change_subject_type), neither side can break it, and unlike vanilla's
+# personal union (22_subject_personal_union.txt) it has no requirement_to_maintain, so a change of government on either
+# side does not end it.
+wh_royal_duchy = {
+	groups = {
+		general
+	}
+	show_in_lens = no
+
+	potential = {	# only wh_fay_crowns_duke creates it
+		always = no
+	}
+
+	pact = {
+		cost = 10
+		has_junior_participant = yes
+		maintenance_paid_by = first_country
+
+		relations_progress_per_day = 1
+		relations_improvement_max = 50
+
+		max_target_involvement = 5000
+		target_involvement_applies_to = source_country
+
+		subject_type = subject_type_wh_royal_duchy
+
+		second_modifier = {}
+
+		actor_can_break = {	# the King does not free his own duchy
+			always = no
+		}
+
+		target_can_break = {	# the duchy leaves only by the independence play
+			always = no
+		}
+
+		manual_break_effect = {}
+
+		auto_break_effect = {}
+	}
+
+	ai = {
+		will_break = {
+			always = no
+		}
+	}
+}
