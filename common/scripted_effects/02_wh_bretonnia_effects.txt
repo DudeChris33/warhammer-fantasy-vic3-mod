@@ -327,7 +327,8 @@ wh_fay_crowns_duke = {
 }
 
 # Country scope (the crown holder): the reign that held a Royal Dukedom is over, and the duchy is a Dukedom of the
-# crown again. A duchy that has left the crown in the meantime (the independence war) is left alone.
+# crown again. A duchy that has left the crown in the meantime (the independence war, a change of government, or annexed
+# when BRE formed) is left alone.
 wh_royal_duchy_end = {
 	if = {
 		limit = {

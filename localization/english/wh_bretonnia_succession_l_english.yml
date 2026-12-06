@@ -40,7 +40,7 @@
  subject_type_wh_royal_duchy:0 "@personal_union! $subject_type_wh_royal_duchy_no_icon$"
  subject_type_wh_royal_duchy_no_icon:0 "$concept_wh_royal_duchy$"
  concept_wh_royal_duchy:0 "Royal Dukedom"
- concept_wh_royal_duchy_desc:0 "A $concept_wh_royal_duchy$ ([concept_subject]) is the duchy of a duke the Fay Enchantress has crowned King of Bretonnia. The King rules it in person from his throne for as long as he reigns, and it follows him to every war. Neither side can end the bond, and when he dies it becomes a [concept_wh_dukedom] again under its own heir."
+ concept_wh_royal_duchy_desc:0 "A $concept_wh_royal_duchy$ ([concept_subject]) is the duchy of a duke the Fay Enchantress has crowned King of Bretonnia. The King rules it in person from his throne for as long as he reigns, and it follows him to every war. Neither side can end the bond by choice, but it ends if either country ceases to be a monarchy, and forming Bretonnia absorbs the duchy. When he dies it becomes a [concept_wh_dukedom] again under its own heir."
  wh_royal_duchy:0 "Royal Dukedom"
  wh_royal_duchy_action_name:0 "[concept_wh_royal_duchy]"
  wh_royal_duchy_action_propose_name:0 "Make into [concept_wh_royal_duchy]"

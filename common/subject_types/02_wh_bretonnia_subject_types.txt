@@ -84,14 +84,16 @@ subject_type_wh_dukedom = {
 }
 
 # The Royal Dukedom (#12197): the duchy of a duke the Fay Enchantress has crowned King, held by the crown for his reign
-# (Chris, 2026-12-05: "Use our own Royal Dukedom", over vanilla's personal union). Set only by wh_fay_crowns_duke and
+# (Chris, 2026-12-05: "Use our own Royal Dukedom", over vanilla's personal union; then "becoming not a monarchy should
+# break it, forming brettonia should swallow it"). Set only by wh_fay_crowns_duke and
 # turned back into a Dukedom at the next accession by wh_royal_duchy_end (common/scripted_effects/02_wh_bretonnia_effects.txt).
 # The Dukedom's keys, with the personal union's ruler and diplomacy: the King rules it in person
 # (use_overlord_ruler = yes, as vanilla personal union :368), so it starts no plays of its own
-# (can_start_own_diplomatic_plays = no, :370). Unlike the personal union it closes every way out of the Dukedom system:
-#   - forming BRE never annexes it (annex_on_country_formation = no; the union's yes, :369);
-#   - neither side can break it, and no monarchy test can end it (common/diplomatic_actions/61_subject_wh_royal_duchy.txt;
-#     the union breaks when either side leaves monarchy, vanilla 22_subject_personal_union.txt);
+# (can_start_own_diplomatic_plays = no, :370). As the personal union, forming BRE annexes it
+# (annex_on_country_formation = yes, :369) and it ends when either side leaves monarchy (the pact's
+# requirement_to_maintain, common/diplomatic_actions/61_subject_wh_royal_duchy.txt, as vanilla
+# 22_subject_personal_union.txt). Every other way out is closed:
+#   - neither side can break it by choice;
 #   - the King cannot push it down to vassal or crown land: no lower, same or higher alternatives (the union lists vassal
 #     and crown land, :387-390);
 #   - no treaty trades it away (common/treaty_articles/30_transfer_subject.txt) and no war takes it.
@@ -99,7 +101,7 @@ subject_type_wh_royal_duchy = {
 	allow_change_country_flag = no	# the duchy keeps its own arms
 	use_overlord_map_color = yes	# as the Dukedom
 	use_overlord_ruler = yes	# the King rules it in person (vanilla personal union :368)
-	annex_on_country_formation = no	# forming BRE swallows no duchy
+	annex_on_country_formation = yes	# forming BRE swallows it (vanilla personal union :369)
 	can_start_own_diplomatic_plays = no	# the King's diplomacy is its diplomacy (vanilla personal union :370)
 	join_overlord_wars = yes	# the feudal summons
 	can_have_subjects = yes	# its vassals stay its own
