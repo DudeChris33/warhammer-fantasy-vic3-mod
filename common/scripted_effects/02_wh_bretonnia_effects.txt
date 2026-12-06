@@ -32,3 +32,85 @@ wh_mark_ducal_treason = {
 		change_relations = { country = scope:wh_traitor_duke value = -30 }
 	}
 }
+
+# #12194 -------------------------------------------------------------------------------------------------------------
+# The knightly career and the Grail Quest. Triggers are in 07_wh_bretonnia_triggers.txt (# #12194).
+# Effects confirmed in docs/effects.log: add_trait, set_character_busy_and_immortal, set_variable, remove_variable,
+# add_journal_entry, save_scope_as. Event targets (docs/event_targets.log): owner.
+
+# Character scope. A man's place on the ladder when the start sweep (01_wh_bretonnia_global.txt) or a hook first sees
+# him (table lines 1-2 and 15): a ruler holds a domain, so he is a Knight of the Realm; an adult heir or general rides
+# errant. Anyone already on the ladder, and anyone wh_can_be_knighted refuses, is left alone.
+wh_assign_knightly_stage = {
+	if = {
+		limit = { wh_can_be_knighted = yes }
+		if = {
+			limit = { is_ruler_of_own_country = yes }
+			add_trait = wh_knight_of_the_realm
+		}
+		else_if = {
+			limit = {
+				OR = {
+					is_heir_of_own_country = yes
+					has_role_of_type = general
+				}
+			}
+			add_trait = wh_knight_errant
+		}
+	}
+}
+
+# Character scope. Dubs a man a Knight Errant (coming of age, recruitment as a general). No-op for a knight. The
+# Errantry War (#12196) may call it.
+wh_make_knight_errant = {
+	if = {
+		limit = { wh_can_be_knighted = yes }
+		add_trait = wh_knight_errant
+	}
+}
+
+# Character scope. A Knight Errant judged proven becomes a Knight of the Realm. No-op on any other stage. The Errantry
+# War (#12196) may call it.
+wh_promote_knight_of_the_realm = {
+	if = {
+		limit = { has_trait = wh_knight_errant }
+		add_trait = wh_knight_of_the_realm
+	}
+}
+
+# Character scope. A new ruler holds a domain: a Knight Errant is promoted, a man not yet dubbed becomes a Knight of
+# the Realm; Questing and Grail Knights keep their stage.
+wh_knight_takes_domain = {
+	if = {
+		limit = { has_trait = wh_knight_errant }
+		wh_promote_knight_of_the_realm = yes
+	}
+	else = {
+		wh_assign_knightly_stage = yes
+	}
+}
+
+# Character scope: the knight who takes the Questing Vow (wh_bretonnia_grail_quest.1). He renounces his domain
+# (Questing Knight), and is busy and cannot die of age while on the road, as vanilla's expedition leaders
+# (ep2_iwakura_events.txt:118-123). His country records him in var:wh_grail_quester and opens the journal.
+wh_grail_quest_begin = {
+	add_trait = wh_questing_knight
+	set_character_busy_and_immortal = yes
+	set_variable = wh_on_grail_quest
+	owner = {
+		set_variable = { name = wh_grail_quester value = prev }
+		add_journal_entry = { type = je_wh_bretonnia_grail_quest }
+	}
+}
+
+# Country scope: the quest is over, whatever its end. The knight is freed (busy and immortal cleared, so a death that
+# follows takes: vanilla clears the mark before kill_character, niger_river_expedition_events.txt:1316-1317) and the
+# realm waits five years (table line 18, INVENTED) before another vow. The caller saves the knight as a scope first.
+wh_grail_quest_end = {
+	var:wh_grail_quester ?= {
+		set_character_busy_and_immortal = no
+		remove_variable = wh_on_grail_quest
+	}
+	remove_variable = wh_grail_quester
+	set_variable = { name = wh_grail_quest_cooldown value = yes days = 1825 }
+}

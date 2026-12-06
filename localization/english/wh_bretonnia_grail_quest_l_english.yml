@@ -1,0 +1,97 @@
+﻿l_english:
+ # Bretonnia: the knightly career and the Grail Quest (#12194): common/character_traits/wh_bretonnia_knightly_traits.txt,
+ # common/journal_entries/wh_bretonnia_grail_quest.txt, common/decisions/wh_bretonnia_grail_quest_decisions.txt,
+ # events/wh_bretonnia/wh_bretonnia_grail_quest_events.txt. Citations are the epic dossier's wiki footnotes, not
+ # first-hand reads (AB6 = Warhammer Armies: Bretonnia 6th ed., KotG = WFRP2 Knights of the Grail).
+
+ # Source: AB6 p.48; KotG pp.29, 98 (the Knight Errant); invented wording
+ wh_knight_errant:0 "Knight Errant"
+ wh_knight_errant_desc:0 "A young knight, newly dubbed and sent out to win his spurs. He seeks glory before all else, and rides at the enemy sooner than he should."
+ # Source: AB6 p.49; KotG pp.21, 29 (the Knight of the Realm); invented wording
+ wh_knight_of_the_realm:0 "Knight of the Realm"
+ wh_knight_of_the_realm_desc:0 "A knight who has proven himself and holds a domain of his own, which he rules and for which he owes his lord service in war."
+ # Source: AB6 pp.43, 49 (the Questing Vow); invented wording
+ wh_questing_knight:0 "Questing Knight"
+ wh_questing_knight_desc:0 "This knight has taken the Questing Vow. He has renounced his lands and kin, put aside the lance for the sword, and will not sleep two nights in one place until he has seen the Grail."
+ # Source: AB6 p.74; KotG pp.11, 19, 37 (the Grail Knight); invented wording
+ wh_grail_knight:0 "Grail Knight"
+ wh_grail_knight_desc:0 "This knight has drunk from the Grail of the Lady. He is a living saint to the people of Bretonnia, and the years touch him lightly."
+
+ # invented
+ wh_bretonnia_grail_quest_vow:0 "The Questing Vow"
+ wh_bretonnia_grail_quest_vow_desc:0 "Let a knight of the realm renounce his lands and ride out in search of the Grail. He may come home a Grail Knight, come home unchanged, or never come home at all."
+ wh_grail_quest_none_riding_tt:0 "No knight of the realm is already on the Grail Quest"
+ wh_grail_quest_cooldown_tt:0 "Five years have passed since the last Grail Quest ended"
+ wh_grail_quest_candidate_tt:0 "A Knight of the Realm or Questing Knight, a general or the heir, is free to take the vow"
+
+ # Source: AB6 pp.43-49 (the Grail Quest); invented wording
+ je_wh_bretonnia_grail_quest:0 "The Grail Quest"
+ je_wh_bretonnia_grail_quest_reason:0 "A knight of the realm has taken the Questing Vow and ridden out in search of the Grail. Few who seek it ever find it."
+ wh_grail_quest_road_full_tt:0 "The road to the Grail is walked to its end"
+ wh_grail_quest_peril_full_tt:0 "The perils of the road overwhelm the knight"
+ wh_grail_quest_called_home_tt:0 "The knight is called home to rule, or no longer serves this realm"
+ wh_grail_quest_unworthy_tt:0 "He remains a Questing Knight and may take up the quest again."
+ wh_grail_road_progress_bar:0 "The Road to the Grail"
+ wh_grail_road_progress_bar_desc:0 "Progress: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/10)"
+ wh_grail_road_progress_monthly:0 "The knight rides on"
+ wh_grail_peril_progress_bar:0 "Peril"
+ wh_grail_peril_progress_bar_desc:0 "Peril: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/10)"
+
+ # Source: AB6 p.49 (the Questing Vow); invented wording
+ wh_bretonnia_grail_quest.1.t:0 "The Questing Vow"
+ wh_bretonnia_grail_quest.1.d:0 "Word has gone round the court that one of our knights will set aside his domain and ride out in search of the Grail. Before the shrine of the Lady he will lay down his lance, renounce his lands and swear never to sleep two nights in one place until he has seen her. Who will take the vow?"
+ wh_bretonnia_grail_quest.1.f:0 "\"I shall not rest, nor know comfort, until I have looked upon the Grail.\""
+ wh_bretonnia_grail_quest.1.a:0 "[SCOPE.sCharacter('wh_grail_candidate_heir').GetFullName] takes the vow"
+ wh_bretonnia_grail_quest.1.b:0 "[SCOPE.sCharacter('wh_grail_candidate_1').GetFullName] takes the vow"
+ wh_bretonnia_grail_quest.1.c:0 "[SCOPE.sCharacter('wh_grail_candidate_2').GetFullName] takes the vow"
+ wh_bretonnia_grail_quest.1.e:0 "No knight will ride this year"
+
+ # invented
+ wh_bretonnia_grail_quest.2.t:0 "A Grail Chapel"
+ wh_bretonnia_grail_quest.2.d:0 "In a quiet valley [SCOPE.sCharacter('wh_grail_knight').GetFullName] came upon a chapel of the Lady, its stones grown over with ivy. He kept vigil there through the night, and rose at dawn knowing which road to take."
+ wh_bretonnia_grail_quest.2.f:0 "The water in the font was cold and clear, and for a moment he saw a lady's face in it."
+ wh_bretonnia_grail_quest.2.a:0 "He kneels before the Lady's shrine"
+
+ # Source: AB5 p.37 (the Rules of Honour: a knight never refuses a challenge), as the epic dossier cites it; invented wording
+ wh_bretonnia_grail_quest.3.t:0 "The Beast of the Wood"
+ wh_bretonnia_grail_quest.3.d:0 "Deep in the forest a monstrous beast bars the path of [SCOPE.sCharacter('wh_grail_knight').GetFullName]. The peasants of the nearby villages have fled before it. He could give battle, or ride around it and keep to his road."
+ wh_bretonnia_grail_quest.3.f:0 "A knight of the Lady does not turn from a foe."
+ wh_bretonnia_grail_quest.3.a:0 "He gives battle"
+ wh_bretonnia_grail_quest.3.b:0 "He rides on"
+
+ # invented
+ wh_bretonnia_grail_quest.4.t:0 "A Lady in Peril"
+ wh_bretonnia_grail_quest.4.d:0 "A burning manor, and a lady crying for help from its tower. [SCOPE.sCharacter('wh_grail_knight').GetFullName] could go to her aid, though the bandits who fired the place are still about, or ride past and keep his vow."
+ wh_bretonnia_grail_quest.4.f:0 "The Lady tests her knights in many guises."
+ wh_bretonnia_grail_quest.4.a:0 "He goes to her aid"
+ wh_bretonnia_grail_quest.4.b:0 "He rides past"
+
+ # invented
+ wh_bretonnia_grail_quest.5.t:0 "Hardship on the Road"
+ wh_bretonnia_grail_quest.5.d:0 "Winter came early in the hills. [SCOPE.sCharacter('wh_grail_knight').GetFullName] has gone many days without shelter or proper food, and his wounds are slow to heal."
+ wh_bretonnia_grail_quest.5.f:0 "Never two nights in one place."
+ wh_bretonnia_grail_quest.5.a:0 "He rides on, hungry and hurt"
+
+ # Source: AB6 p.74; KotG (the Lady on the lake, the Green Knight's test, "few succeed"); invented wording
+ wh_bretonnia_grail_quest.10.t:0 "The Lady of the Lake"
+ wh_bretonnia_grail_quest.10.d_grail:0 "At the end of his road [SCOPE.sCharacter('wh_grail_knight').GetFullName] came to a still lake under the mist. The Green Knight rose to bar his way and fell before him, and the Lady herself held out the Grail. He drank, and has come home a Grail Knight."
+ wh_bretonnia_grail_quest.10.d_unworthy:0 "At the end of his road [SCOPE.sCharacter('wh_grail_knight').GetFullName] came to a still lake under the mist, but the Lady did not show herself to him. He has come home, his vow unfulfilled. He is still a Questing Knight, and may ride out again."
+ wh_bretonnia_grail_quest.10.d_slain:0 "At the end of his road [SCOPE.sCharacter('wh_grail_knight').GetFullName] came to a still lake under the mist. The Green Knight rose from the water to bar his way, and our knight did not rise again."
+ wh_bretonnia_grail_quest.10.f:0 "\"Few who seek the Grail ever find it.\""
+ wh_bretonnia_grail_quest.10.a:0 "A Grail Knight!"
+ wh_bretonnia_grail_quest.10.b:0 "He will seek her again"
+ wh_bretonnia_grail_quest.10.c:0 "The Lady has taken him"
+
+ # invented
+ wh_bretonnia_grail_quest.11.t:0 "Lost on the Road"
+ wh_bretonnia_grail_quest.11.d_slain:0 "The road was too hard. Word has reached us that [SCOPE.sCharacter('wh_grail_knight').GetFullName] fell far from home, and was buried where he fell."
+ wh_bretonnia_grail_quest.11.d_wounded:0 "The road was too hard. [SCOPE.sCharacter('wh_grail_knight').GetFullName] has come home broken in body, his vow unfulfilled."
+ wh_bretonnia_grail_quest.11.f:0 "The Grail is not found by every knight who seeks it."
+ wh_bretonnia_grail_quest.11.a:0 "May the Lady keep him"
+ wh_bretonnia_grail_quest.11.b:0 "He will heal"
+
+ # invented
+ wh_bretonnia_grail_quest.12.t:0 "The Knight Returns"
+ wh_bretonnia_grail_quest.12.d:0 "[SCOPE.sCharacter('wh_grail_knight').GetFullName] has come home from the Grail Quest, his vow unfulfilled. The road is long, and duty has called him back before its end."
+ wh_bretonnia_grail_quest.12.f:0 "Some quests outlast the knight."
+ wh_bretonnia_grail_quest.12.a:0 "Welcome home"

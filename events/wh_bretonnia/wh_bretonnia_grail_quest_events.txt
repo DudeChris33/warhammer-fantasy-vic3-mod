@@ -1,0 +1,424 @@
+﻿namespace = wh_bretonnia_grail_quest
+
+# Bretonnia: the Grail Quest (#12194): common/journal_entries/wh_bretonnia_grail_quest.txt. Root is the knight's country
+# throughout; the knight is var:wh_grail_quester, saved as scope:wh_grail_knight. Canon: the Questing Vow, the Rules of
+# Honour (AB5 p.37), the Lady on the lake and the Green Knight, "few succeed" (AB6 pp.43-49, 74; KotG, as the
+# epic dossier cites them). Every number is INVENTED (table lines 21-24; Chris, 2026-12-05: "Build all seven as
+# recommended"). Randomness only through random_list, the engine's seeded draw. The AI takes the honourable option
+# (ai_chance 100 against 10, table line 25).
+# Effects confirmed in docs/effects.log: add_progress (journal_entry), add_trait, kill_character, random_list,
+# set_variable, remove_variable, save_scope_as, ordered_scope_character, custom_tooltip. Event targets: je, heir.
+
+# The Questing Vow: who rides. Up to three knights: the heir, then the two most popular generals (table line 26).
+wh_bretonnia_grail_quest.1 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_grail_quest.1.t
+	desc = wh_bretonnia_grail_quest.1.d
+	flavor = wh_bretonnia_grail_quest.1.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	immediate = {
+		heir ?= {
+			if = {
+				limit = { wh_can_ride_grail_quest = yes }
+				save_scope_as = wh_grail_candidate_heir
+			}
+		}
+		ordered_scope_character = {
+			limit = {
+				wh_can_ride_grail_quest = yes
+				has_role_of_type = general
+				is_heir_of_own_country = no
+			}
+			order_by = popularity
+			position = 0
+			check_range_bounds = no
+			save_scope_as = wh_grail_candidate_1
+		}
+		ordered_scope_character = {
+			limit = {
+				wh_can_ride_grail_quest = yes
+				has_role_of_type = general
+				is_heir_of_own_country = no
+			}
+			order_by = popularity
+			position = 1
+			check_range_bounds = no
+			save_scope_as = wh_grail_candidate_2
+		}
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.1.a
+		trigger = { exists = scope:wh_grail_candidate_heir }
+		default_option = yes
+		remove_variable = wh_grail_vow_pending
+		scope:wh_grail_candidate_heir = { wh_grail_quest_begin = yes }
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.1.b
+		trigger = { exists = scope:wh_grail_candidate_1 }
+		remove_variable = wh_grail_vow_pending
+		scope:wh_grail_candidate_1 = { wh_grail_quest_begin = yes }
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.1.c
+		trigger = { exists = scope:wh_grail_candidate_2 }
+		remove_variable = wh_grail_vow_pending
+		scope:wh_grail_candidate_2 = { wh_grail_quest_begin = yes }
+		ai_chance = { base = 100 }
+	}
+
+	# Nobody rides after all (also the fallback if every candidate became unfit between the decision and this event).
+	option = {
+		name = wh_bretonnia_grail_quest.1.e
+		remove_variable = wh_grail_vow_pending
+		ai_chance = { base = 0 }
+	}
+}
+
+# A Grail Chapel (table line 27): +1 road.
+wh_bretonnia_grail_quest.2 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_grail_quest.2.t
+	desc = wh_bretonnia_grail_quest.2.d
+	flavor = wh_bretonnia_grail_quest.2.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		var:wh_grail_quester ?= { is_character_alive = yes }
+	}
+
+	immediate = {
+		var:wh_grail_quester = { save_scope_as = wh_grail_knight }
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.2.a
+		default_option = yes
+		je:je_wh_bretonnia_grail_quest ?= {
+			add_progress = { value = 1 name = wh_grail_road_progress_bar }
+		}
+	}
+}
+
+# The Beast of the Wood (table line 28): give battle (60% +2 road, 40% +2 peril) or ride on (-1 road; the Rules of
+# Honour forbid it).
+wh_bretonnia_grail_quest.3 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_grail_quest.3.t
+	desc = wh_bretonnia_grail_quest.3.d
+	flavor = wh_bretonnia_grail_quest.3.f
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		var:wh_grail_quester ?= { is_character_alive = yes }
+	}
+
+	immediate = {
+		var:wh_grail_quester = { save_scope_as = wh_grail_knight }
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.3.a
+		default_option = yes
+		random_list = {
+			60 = {
+				je:je_wh_bretonnia_grail_quest ?= {
+					add_progress = { value = 2 name = wh_grail_road_progress_bar }
+				}
+			}
+			40 = {
+				je:je_wh_bretonnia_grail_quest ?= {
+					add_progress = { value = 2 name = wh_grail_peril_progress_bar }
+				}
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.3.b
+		je:je_wh_bretonnia_grail_quest ?= {
+			add_progress = { value = -1 name = wh_grail_road_progress_bar }
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# A Lady in Peril (table line 29): aid her (+1 road, +1 peril) or ride past (-1 road).
+wh_bretonnia_grail_quest.4 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_grail_quest.4.t
+	desc = wh_bretonnia_grail_quest.4.d
+	flavor = wh_bretonnia_grail_quest.4.f
+
+	event_image = {
+		video = "unspecific_fire"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		var:wh_grail_quester ?= { is_character_alive = yes }
+	}
+
+	immediate = {
+		var:wh_grail_quester = { save_scope_as = wh_grail_knight }
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.4.a
+		default_option = yes
+		je:je_wh_bretonnia_grail_quest ?= {
+			add_progress = { value = 1 name = wh_grail_road_progress_bar }
+			add_progress = { value = 1 name = wh_grail_peril_progress_bar }
+		}
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.4.b
+		je:je_wh_bretonnia_grail_quest ?= {
+			add_progress = { value = -1 name = wh_grail_road_progress_bar }
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Hardship on the Road (table line 30): +2 peril.
+wh_bretonnia_grail_quest.5 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_grail_quest.5.t
+	desc = wh_bretonnia_grail_quest.5.d
+	flavor = wh_bretonnia_grail_quest.5.f
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		var:wh_grail_quester ?= { is_character_alive = yes }
+	}
+
+	immediate = {
+		var:wh_grail_quester = { save_scope_as = wh_grail_knight }
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.5.a
+		default_option = yes
+		je:je_wh_bretonnia_grail_quest ?= {
+			add_progress = { value = 2 name = wh_grail_peril_progress_bar }
+		}
+	}
+}
+
+# The Lady of the Lake (table lines 23, 31): the road is walked. Grail Knight 35, unworthy 60 (he stays a Questing
+# Knight and may ride again, decision 4), slain by the Green Knight 5. Rolled in immediate so the text tells the result.
+wh_bretonnia_grail_quest.10 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_grail_quest.10.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_bretonnia_grail_quest.10.d_grail
+				trigger = { var:wh_grail_quest_result ?= flag:grail }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_grail_quest.10.d_slain
+				trigger = { var:wh_grail_quest_result ?= flag:slain }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_grail_quest.10.d_unworthy
+			}
+		}
+	}
+	flavor = wh_bretonnia_grail_quest.10.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	immediate = {
+		var:wh_grail_quester ?= { save_scope_as = wh_grail_knight }
+		random_list = {
+			35 = { set_variable = { name = wh_grail_quest_result value = flag:grail } }
+			60 = { set_variable = { name = wh_grail_quest_result value = flag:unworthy } }
+			5 = { set_variable = { name = wh_grail_quest_result value = flag:slain } }
+		}
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.10.a
+		trigger = { var:wh_grail_quest_result ?= flag:grail }
+		default_option = yes
+		wh_grail_quest_end = yes
+		remove_variable = wh_grail_quest_result
+		scope:wh_grail_knight ?= { add_trait = wh_grail_knight }
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.10.b
+		trigger = { var:wh_grail_quest_result ?= flag:unworthy }
+		default_option = yes
+		wh_grail_quest_end = yes
+		remove_variable = wh_grail_quest_result
+		custom_tooltip = wh_grail_quest_unworthy_tt
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.10.c
+		trigger = { var:wh_grail_quest_result ?= flag:slain }
+		default_option = yes
+		wh_grail_quest_end = yes
+		remove_variable = wh_grail_quest_result
+		scope:wh_grail_knight ?= { kill_character = yes }
+	}
+}
+
+# Lost on the Road (table lines 23, 32): the peril is full. Slain 35, home wounded 65 (vanilla's wounded trait,
+# common/character_traits/condition_traits.txt).
+wh_bretonnia_grail_quest.11 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_grail_quest.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_bretonnia_grail_quest.11.d_slain
+				trigger = { var:wh_grail_quest_result ?= flag:slain }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_grail_quest.11.d_wounded
+			}
+		}
+	}
+	flavor = wh_bretonnia_grail_quest.11.f
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	immediate = {
+		var:wh_grail_quester ?= { save_scope_as = wh_grail_knight }
+		random_list = {
+			35 = { set_variable = { name = wh_grail_quest_result value = flag:slain } }
+			65 = { set_variable = { name = wh_grail_quest_result value = flag:wounded } }
+		}
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.11.a
+		trigger = { var:wh_grail_quest_result ?= flag:slain }
+		default_option = yes
+		wh_grail_quest_end = yes
+		remove_variable = wh_grail_quest_result
+		scope:wh_grail_knight ?= { kill_character = yes }
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.11.b
+		trigger = { var:wh_grail_quest_result ?= flag:wounded }
+		default_option = yes
+		wh_grail_quest_end = yes
+		remove_variable = wh_grail_quest_result
+		scope:wh_grail_knight ?= { add_trait = wounded }
+	}
+}
+
+# The Knight Returns (table line 33): eight years and no Grail, or called home to rule. Home unchanged.
+wh_bretonnia_grail_quest.12 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_grail_quest.12.t
+	desc = wh_bretonnia_grail_quest.12.d
+	flavor = wh_bretonnia_grail_quest.12.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	immediate = {
+		var:wh_grail_quester ?= { save_scope_as = wh_grail_knight }
+	}
+
+	option = {
+		name = wh_bretonnia_grail_quest.12.a
+		default_option = yes
+		wh_grail_quest_end = yes
+	}
+}

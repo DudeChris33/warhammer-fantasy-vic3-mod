@@ -117,3 +117,88 @@ wh_country_has_red_duke_style = {
 wh_country_has_margrave_style = {
 	c:PAR ?= this
 }
+
+# #12194 -------------------------------------------------------------------------------------------------------------
+# The knightly career and the Grail Quest. The four stage traits are in
+# common/character_traits/wh_bretonnia_knightly_traits.txt; the quest is common/journal_entries/wh_bretonnia_grail_quest.txt.
+# Triggers confirmed in docs/triggers.log: has_trait, is_female, is_adult, is_noble, is_busy, has_role_of_type,
+# is_heir_of_own_country, is_ruler_of_own_country, has_social_hierarchy (country), has_discrimination_trait (culture),
+# has_variable, is_at_war (country). Event targets (docs/event_targets.log): culture (character), owner, heir.
+# character_is_valid_for_events is common/scripted_triggers/00_ep2_victoria_scripted_triggers.txt:203.
+
+# Character scope. True for a character on any stage of the knightly ladder.
+wh_is_bretonnian_knight = {
+	OR = {
+		has_trait = wh_knight_errant
+		has_trait = wh_knight_of_the_realm
+		has_trait = wh_questing_knight
+		has_trait = wh_grail_knight
+	}
+}
+
+# Character scope. The succession item (#12197) reads it on ruler ?= and heir ?=.
+wh_is_grail_knight = {
+	has_trait = wh_grail_knight
+}
+
+# Character scope. Who may be dubbed: a grown man, noble, of the Bretonnian heritage, in a realm of the estates, not
+# already a knight. Canon: knighthood is for noble men (table line 36; Repanse rode disguised). Women, the Red Duke's
+# cursed folk (no Bretonnian heritage) and commoners never pass. Decision 5 (Chris, 2026-12-05): if the pilot shows
+# recruited generals are never noble, drop is_noble here and lean on the estates.
+wh_can_be_knighted = {
+	is_female = no
+	is_adult = yes
+	is_noble = yes
+	culture = { has_discrimination_trait = heritage_bretonnian_human }
+	owner ?= { has_social_hierarchy = bretonnian_estates }
+	wh_is_bretonnian_knight = no
+}
+
+# Character scope. Who may take the Questing Vow (table line 19, decision 2): a Knight of the Realm, or a Questing Knight
+# home unworthy, who is a general or the heir, never the ruler (for a duke the vow is abdication; succession is #12197).
+wh_can_ride_grail_quest = {
+	OR = {
+		has_trait = wh_knight_of_the_realm
+		has_trait = wh_questing_knight
+	}
+	OR = {
+		has_role_of_type = general
+		is_heir_of_own_country = yes
+	}
+	is_ruler_of_own_country = no
+	is_female = no
+	is_busy = no
+	character_is_valid_for_events = yes
+}
+
+# Country scope. Who may send a knight (table line 18): the King or a duke of the crown. Mousillon under the Red Duke
+# cannot until it is a dukedom again (#12199).
+wh_may_send_grail_quest = {
+	OR = {
+		wh_holds_bretonnian_crown = yes
+		wh_is_bretonnian_duke = yes
+	}
+}
+
+# Country scope. The Questing Vow decision's possible: no war, no knight on the road, five years since the last quest
+# ended, and someone to send.
+wh_can_start_grail_quest = {
+	wh_may_send_grail_quest = yes
+	is_at_war = no
+	custom_tooltip = {
+		text = wh_grail_quest_none_riding_tt
+		NOT = { has_variable = wh_grail_quester }
+		NOT = { has_variable = wh_grail_vow_pending }
+	}
+	custom_tooltip = {
+		text = wh_grail_quest_cooldown_tt
+		NOT = { has_variable = wh_grail_quest_cooldown }
+	}
+	custom_tooltip = {
+		text = wh_grail_quest_candidate_tt
+		OR = {
+			any_scope_character = { wh_can_ride_grail_quest = yes }
+			heir ?= { wh_can_ride_grail_quest = yes }
+		}
+	}
+}

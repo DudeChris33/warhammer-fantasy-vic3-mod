@@ -18,6 +18,7 @@ COU_louen_leoncoeur_template = {
 	ideology = ideology_royalist
 	home_region = STATE_COURONNE
 	traits = {
+		wh_grail_knight # [#12194] knightly stage, table line 11
 		brave
 		honorable
 		traditionalist_commander
@@ -80,6 +81,7 @@ COU_amalric_template = {
 	ideology = ideology_traditionalist
 	home_region = STATE_COURONNE
 	traits = {
+		wh_grail_knight # [#12194] knightly stage, table line 11
 		pious
 		brave
 	}
@@ -102,6 +104,7 @@ COU_adalbert_template = {
 	ideology = ideology_traditionalist
 	home_region = STATE_COURONNE
 	traits = {
+		wh_knight_of_the_realm # [#12194] knightly stage, table line 12/14
 		ambitious
 		basic_political_operator
 	}
@@ -125,6 +128,7 @@ QUE_tancred_ii_template = {
 	ideology = ideology_traditionalist
 	home_region = STATE_QUENELLES
 	traits = {
+		wh_grail_knight # [#12194] knightly stage, table line 11
 		brave
 		honorable
 	}
@@ -145,6 +149,7 @@ BOR_alberic_template = {
 	ideology = ideology_traditionalist
 	home_region = STATE_BORDELEAUX
 	traits = {
+		wh_knight_of_the_realm # [#12194] knightly stage, table line 12/14
 		honorable
 		imposing
 	}
@@ -229,6 +234,7 @@ BAS_bohemond_template = {
 	ideology = ideology_traditionalist
 	home_region = STATE_BASTONNE
 	traits = {
+		wh_grail_knight # [#12194] knightly stage, table line 11
 		brave
 		imposing
 	}
@@ -264,6 +270,7 @@ AQU_armand_d_aquitaine_template = {
 	ideology = ideology_traditionalist
 	home_region = STATE_AQUITAINE
 	traits = {
+		wh_knight_errant # [#12194] knightly stage, table line 13
 		reckless
 		brave
 	}
@@ -306,6 +313,7 @@ GIS_hagen_template = {
 	ideology = ideology_traditionalist
 	home_region = STATE_GISOREUX
 	traits = {
+		wh_grail_knight # [#12194] knightly stage, table line 11
 		honorable
 		pious
 	}

@@ -1,0 +1,39 @@
+﻿# The Grail Quest's two bars (#12194), read by common/journal_entries/wh_bretonnia_grail_quest.txt. Shape of vanilla's
+# expedition bars (00_victoria_progress_bars.txt, expedition_progress_bar and expedition_peril_progress_bar) and the
+# monthly_progress block of 00_austrian_progress_bars.txt. Every number is INVENTED (table line 22): the road grows
+# +0.06 a month, the events of events/wh_bretonnia/wh_bretonnia_grail_quest_events.txt move both bars, and either full
+# bar ends the quest. scratchpad/bretonnia/run/12194_odds.py (local) simulates the odds.
+
+wh_grail_road_progress_bar = {
+	name = "wh_grail_road_progress_bar"
+	desc = "wh_grail_road_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				always = yes
+			}
+			add = {
+				desc = "wh_grail_road_progress_monthly"
+				value = 0.06
+			}
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 10
+}
+
+wh_grail_peril_progress_bar = {
+	name = "wh_grail_peril_progress_bar"
+	desc = "wh_grail_peril_progress_bar_desc"
+
+	default_bad = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 10
+}
