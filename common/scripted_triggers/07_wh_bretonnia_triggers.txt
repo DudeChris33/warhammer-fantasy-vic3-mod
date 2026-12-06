@@ -209,14 +209,20 @@ wh_can_start_grail_quest = {
 # common/on_actions/wh_bretonnia_feuds_on_actions.txt). Canon hooks: the WFRP2 2522 standing feuds (KotG), as the epic
 # dossier cites them. Every rule is INVENTED (Chris, 2026-12-05: "Accept as written"). Section placed before #12199's
 # to keep the item order. Triggers confirmed in docs/triggers.log: exists, has_war_with, is_adjacent_to_country,
-# any_neighbouring_state, any_scope_state, any_country. Event targets (docs/event_targets.log): owner, state_region.
+# any_neighbouring_state, any_scope_state, any_country, is_subject_type. Event targets (docs/event_targets.log): owner, state_region.
 
 # Any scope; parameters A and B are two tags. True while both are dukes of the crown and not at war with each other:
-# a feud the King can judge. A pair with the crown in it is never a feud: the King does not judge his own quarrel.
+# a feud the King can judge. A pair with the crown in it is never a feud: the King does not judge his own quarrel, nor
+# one of his own Royal Dukedom (#12197), which keeps the duke's marker; so every duke test in this section also asks for
+# the Dukedom type.
 wh_feud_pair_valid = {
-	c:$A$ ?= { wh_is_bretonnian_duke = yes }
+	c:$A$ ?= {
+		wh_is_bretonnian_duke = yes
+		is_subject_type = subject_type_wh_dukedom
+	}
 	c:$B$ ?= {
 		wh_is_bretonnian_duke = yes
+		is_subject_type = subject_type_wh_dukedom
 		NOT = { has_war_with = c:$A$ }
 	}
 }
@@ -231,13 +237,17 @@ wh_feud_foothills_valid = {
 
 # Any scope. Parravon's tolls (F4): Parravon is a duke, and another duke borders it.
 wh_feud_parravon_valid = {
-	c:PAR ?= { wh_is_bretonnian_duke = yes }
+	c:PAR ?= {
+		wh_is_bretonnian_duke = yes
+		is_subject_type = subject_type_wh_dukedom
+	}
 	any_country = { wh_is_parravon_toll_neighbour = yes }
 }
 
 # Country scope. A duke who borders Parravon and is not at war with it: the other side of the toll feud.
 wh_is_parravon_toll_neighbour = {
 	wh_is_bretonnian_duke = yes
+	is_subject_type = subject_type_wh_dukedom
 	exists = c:PAR
 	NOT = { this = c:PAR }
 	is_adjacent_to_country = c:PAR
@@ -248,6 +258,7 @@ wh_is_parravon_toll_neighbour = {
 wh_feud_lyonesse_valid = {
 	c:LYO ?= {
 		wh_is_bretonnian_duke = yes
+		is_subject_type = subject_type_wh_dukedom
 		any_scope_state = { state_region = s:STATE_MOUSILLON }
 	}
 }
@@ -256,6 +267,7 @@ wh_feud_lyonesse_valid = {
 # wh_is_imperial_country from the Empire's #12149): his knights may ride over the passes (B1).
 wh_borders_imperial_country = {
 	wh_is_bretonnian_duke = yes
+	is_subject_type = subject_type_wh_dukedom
 	any_neighbouring_state = {
 		owner ?= { wh_is_imperial_country = yes }
 	}
@@ -265,6 +277,7 @@ wh_borders_imperial_country = {
 # canon 2512).
 wh_borders_foreign_helmgart = {
 	wh_is_bretonnian_duke = yes
+	is_subject_type = subject_type_wh_dukedom
 	any_neighbouring_state = {
 		state_region = s:STATE_HELMGART
 		owner ?= {
@@ -277,6 +290,7 @@ wh_borders_foreign_helmgart = {
 # Country scope. A duke whose land borders the Massif Orcal: the Orcs come down on him (O1, after Swamphold, 2508).
 wh_borders_massif_orcal = {
 	wh_is_bretonnian_duke = yes
+	is_subject_type = subject_type_wh_dukedom
 	exists = c:MOR
 	is_adjacent_to_country = c:MOR
 }
