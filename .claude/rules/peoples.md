@@ -231,6 +231,9 @@ TAG = {
 `EMP` (`02_empire_formables.txt`) is the one formable with `ai_will_do = { always = no }` and a crown
 gate: its `possible` names `wh_holds_imperial_crown` through a `custom_tooltip`, closed until the
 unification journal (#12144) exists (#12134).
+`BRE` (`03_brettonia_formables.txt`, #12201) is the first journal-gated formable: an explicit `states`
+list (the dukedoms' 24 start states, fraction 0.55), `potential` on `wh_holds_bretonnian_crown`, and
+`possible` and `ai_will_do` on the variable `wh_one_kingdom_ready`, which the One Kingdom journal sets.
 
 Do **not** add `unification_play`, `leadership_play`, `geographic_region` or any other
 major-formation key until the matching plays and regions are authored. `common/diplomatic_plays` now

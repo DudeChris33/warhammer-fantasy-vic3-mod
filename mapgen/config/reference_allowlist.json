@@ -704,6 +704,13 @@
       "class": "unused",
       "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
       "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "movement_wh_one_crown_short",
+      "class": "unused",
+      "reason": "engine-derived short name of the political movement movement_wh_one_crown (vanilla gives every movement a _short key, e.g. movement_german_national_short); no script names it",
+      "item": "#12201"
     }
   ],
   "files": [
