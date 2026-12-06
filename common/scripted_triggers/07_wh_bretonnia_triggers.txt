@@ -218,9 +218,11 @@ wh_borders_mousillon = {
 }
 
 # Country scope. True for the crown holder while Mousillon stands outside the bond of the dukes: the cordon journal's
-# is_shown_when_inactive and possible. A redeemed Mousillon (a duke of the crown again, #12199 phase 4a) ends it.
+# is_shown_when_inactive and possible. A redeemed Mousillon (a duke of the crown again, #12199 phase 4a) ends it, and so
+# does either ending (wh_mousillon_cordon_ended, set by 4b and 4c), so a crown move (#12197) never reopens it.
 wh_mousillon_cordon_stands = {
 	wh_holds_bretonnian_crown = yes
+	NOT = { has_global_variable = wh_mousillon_cordon_ended }
 	exists = c:MOU
 	c:MOU ?= { wh_is_bretonnian_duke = no }
 }

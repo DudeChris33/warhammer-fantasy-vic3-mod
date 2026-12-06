@@ -75,6 +75,7 @@ je_wh_bretonnia_mousillon = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		flags = { timeout }
 		effect = {
+			set_global_variable = wh_mousillon_cordon_ended
 			trigger_event = { id = wh_bretonnia_mousillon.8 popup = yes }
 		}
 	}

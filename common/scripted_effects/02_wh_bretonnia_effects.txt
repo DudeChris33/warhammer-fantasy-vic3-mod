@@ -253,4 +253,5 @@ wh_red_duke_breakout = {
 		}
 	}
 	wh_cordon_lift = yes
+	set_global_variable = wh_mousillon_cordon_ended
 }

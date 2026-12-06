@@ -34,9 +34,9 @@ wh_bretonnia_mousillon.1 = {
 
 	option = {
 		name = wh_bretonnia_mousillon.1.a
-		set_global_variable = { name = wh_cordon_strengthened value = yes days = 365 }
+		set_global_variable = { name = wh_cordon_strengthened value = yes days = 366 }
 		remove_modifier = wh_cordon_strengthened
-		add_modifier = { name = wh_cordon_strengthened days = 365 }
+		add_modifier = { name = wh_cordon_strengthened days = 366 }
 		wh_cordon_apply = yes
 		ai_chance = { base = 50 }
 	}
@@ -44,6 +44,8 @@ wh_bretonnia_mousillon.1 = {
 	option = {
 		name = wh_bretonnia_mousillon.1.b
 		default_option = yes
+		remove_global_variable = wh_cordon_strengthened
+		remove_modifier = wh_cordon_strengthened
 		wh_cordon_apply = yes
 		ai_chance = { base = 50 }
 	}
