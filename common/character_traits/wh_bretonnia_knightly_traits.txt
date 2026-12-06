@@ -1,0 +1,122 @@
+﻿# The knightly career of Bretonnia (#12194): four stages, each replacing the ones below it.
+# Canon: Knight Errant, Knight of the Realm, Questing Knight, Grail Knight (AB6 pp.43-49, 74; KotG pp.11-37, as the
+# epic dossier cites them). Every magnitude is INVENTED (Chris, 2026-12-05: "Build all seven as recommended").
+# Never given at random: empty possible and weight 0, vanilla's shape for traits added by script
+# (special_skill_traits.txt:3-37). Given by the scripted effects in 02_wh_bretonnia_effects.txt (# #12194), the start
+# sweep in common/history/global/01_wh_bretonnia_global.txt and the Grail Quest
+# (common/journal_entries/wh_bretonnia_grail_quest.txt).
+# Health: base 1.0, capped at 2.0 (vanilla defines NCharacters), about +15 years per point above base, so the Grail
+# Knight's +1.00 is the most any trait can give.
+# Modifiers confirmed in docs/modifiers.log: character_health_add :279, character_popularity_add :307,
+# unit_offense_mult :2371, unit_defense_mult :2323, unit_morale_loss_mult :2351,
+# country_legitimacy_headofstate_add :783, interest_group_pop_attraction_mult :1463.
+# Icons: vanilla's cavalry-commander ladder and the explorer icon.
+
+# Dubbed in his late teens and sent out to win his spurs; reckless (AB6 p.48; KotG pp.29, 98).
+wh_knight_errant = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/cavalry_commander.dds"
+
+	character_modifier = {
+		character_health_add = 0.10
+	}
+
+	command_modifier = {
+		unit_offense_mult = 0.05
+		unit_morale_loss_mult = 0.05 # glory-seekers
+	}
+
+	possible = {
+	}
+
+	weight = 0
+
+	replace = {
+	}
+}
+
+# Granted a domain, which he rules, and owes service (AB6 p.49; KotG pp.21, 29).
+wh_knight_of_the_realm = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/experienced_cavalry_commander.dds"
+
+	character_modifier = {
+		character_health_add = 0.25
+	}
+
+	command_modifier = {
+		unit_offense_mult = 0.05
+		unit_defense_mult = 0.05
+	}
+
+	possible = {
+	}
+
+	weight = 0
+
+	replace = {
+		wh_knight_errant
+	}
+}
+
+# Has renounced lands and kin, given up the lance for the sword, and never sleeps two nights in one place
+# (AB6 pp.43, 49). While on the quest he is busy and cannot die of age (set by wh_grail_quest_begin).
+wh_questing_knight = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/explorer.dds"
+
+	character_modifier = {
+		character_health_add = 0.40
+		character_popularity_add = 5
+	}
+
+	command_modifier = {
+		unit_offense_mult = 0.10
+	}
+
+	possible = {
+	}
+
+	weight = 0
+
+	replace = {
+		wh_knight_errant
+		wh_knight_of_the_realm
+	}
+}
+
+# Has drunk from the Grail; a living saint, and a King must be one (AB6 p.74; KotG pp.11, 19, 37).
+wh_grail_knight = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/expert_cavalry_commander.dds"
+
+	character_modifier = {
+		character_health_add = 1.00
+		character_popularity_add = 20
+	}
+
+	command_modifier = {
+		unit_offense_mult = 0.10
+		unit_defense_mult = 0.10
+		unit_morale_loss_mult = -0.10
+	}
+
+	country_modifier = {
+		country_legitimacy_headofstate_add = 10
+	}
+
+	interest_group_modifier = {
+		interest_group_pop_attraction_mult = 0.10
+	}
+
+	possible = {
+	}
+
+	weight = 0
+
+	replace = {
+		wh_knight_errant
+		wh_knight_of_the_realm
+		wh_questing_knight
+	}
+}

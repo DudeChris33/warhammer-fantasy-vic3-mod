@@ -1,0 +1,48 @@
+﻿# Bretonnia's knightly career and Grail Quest (#12194). Each is called from its engine hook's on_actions list in
+# 00_code_on_actions.txt, tagged [#12194]. docs/on_actions.log gives every hook "Expected Scope: none"; the roots below
+# are vanilla's own comments on each hook. The effects are in common/scripted_effects/02_wh_bretonnia_effects.txt.
+
+# Root = Character. A new general (or admiral) is recruited: a noble Bretonnian general starts as a Knight Errant
+# (table line 1). Admirals are not knights (table line 37).
+wh_bretonnia_grail_quest_on_character_recruitment = {
+	trigger = {
+		has_role_of_type = general
+	}
+	effect = {
+		wh_make_knight_errant = yes
+	}
+}
+
+# Root = Character. A noble Bretonnian comes of age and is sent out to win his spurs (table line 1).
+wh_bretonnia_grail_quest_on_character_became_adult = {
+	effect = {
+		wh_make_knight_errant = yes
+	}
+}
+
+# Root = Character. A new heir: if he is already grown, he rides errant (wh_can_be_knighted checks is_adult).
+wh_bretonnia_grail_quest_on_heir_born = {
+	effect = {
+		wh_make_knight_errant = yes
+	}
+}
+
+# Root = Character. A new ruler holds a domain: Knight Errant or undubbed becomes a Knight of the Realm (table line 2).
+# An heir who succeeds while on the Grail Quest is called home by the journal's own outcome.
+wh_bretonnia_grail_quest_on_new_ruler = {
+	effect = {
+		wh_knight_takes_domain = yes
+	}
+}
+
+# Root = Character (the promoted commander). A Knight Errant who reaches rank 3 is judged proven (table line 2: canon,
+# "when judged proven"; rank 3 INVENTED). commander_rank is in docs/triggers.log.
+wh_bretonnia_grail_quest_on_commander_promoted = {
+	trigger = {
+		has_trait = wh_knight_errant
+		commander_rank >= 3
+	}
+	effect = {
+		wh_promote_knight_of_the_realm = yes
+	}
+}

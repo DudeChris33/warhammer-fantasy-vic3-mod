@@ -22,4 +22,15 @@ GLOBAL = {
 	c:BOR ?= { set_variable = wh_bretonnian_duke }
 	c:LAN ?= { set_variable = wh_bretonnian_duke }
 	c:PAR ?= { set_variable = wh_bretonnian_duke }
+
+	# #12194 ---------------------------------------------------------------------------------------------------------
+	# The knightly career at the start (table lines 11-17). The canon knights carry their stage in their templates
+	# (common/character_templates/03_brettonia.txt); everyone else in a realm of the estates is staged here: a ruling
+	# duke a Knight of the Realm, an adult heir or general a Knight Errant (wh_assign_knightly_stage, 02_wh_bretonnia_effects.txt).
+	# The heir is reached through heir ?= as well, since every_scope_character is not proven to list him.
+	every_country = {
+		limit = { has_social_hierarchy = bretonnian_estates }
+		every_scope_character = { wh_assign_knightly_stage = yes }
+		heir ?= { wh_assign_knightly_stage = yes }
+	}
 }

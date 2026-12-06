@@ -1,0 +1,133 @@
+﻿# Bretonnia: the Grail Quest (#12194). A knight of the realm takes the Questing Vow (the decision
+# wh_bretonnia_grail_quest_vow, common/decisions/wh_bretonnia_grail_quest_decisions.txt; event
+# wh_bretonnia_grail_quest.1) and rides out. The road and its peril are two bars
+# (common/scripted_progress_bars/wh_bretonnia_grail_quest_progress_bars.txt); a monthly event pool moves them; he comes
+# home a Grail Knight, comes home unchanged, or dies. Shape of vanilla je_niger_river_expedition (00_niger_river.txt).
+# Canon: the four vows, the Lady on the lake, the Green Knight's test, "few succeed" (AB6 pp.43-49, 74; KotG). The
+# mechanic and every number are INVENTED (Chris, 2026-12-05: "Build all seven as recommended").
+# The knight is the country variable wh_grail_quester (set by wh_grail_quest_begin). Every ending runs
+# wh_grail_quest_end (common/scripted_effects/02_wh_bretonnia_effects.txt) through its event.
+
+je_wh_bretonnia_grail_quest = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	# Added only by wh_grail_quest_begin (add_journal_entry), never activated by itself, so it can be added again for
+	# the next quest: the shape of vanilla's recurring je_ip4_coup (01_coup.txt), which has no is_shown_when_inactive
+	# or possible.
+
+	scripted_progress_bar = wh_grail_road_progress_bar
+	scripted_progress_bar = wh_grail_peril_progress_bar
+
+	# One event in five months on average (table line 22): a Grail Chapel, a beast of the wilds, a lady in peril,
+	# hardship on the road. random_events is the engine's seeded draw.
+	on_monthly_pulse = {
+		random_events = {
+			80 = 0
+			7 = wh_bretonnia_grail_quest.2
+			5 = wh_bretonnia_grail_quest.3
+			4 = wh_bretonnia_grail_quest.4
+			4 = wh_bretonnia_grail_quest.5
+		}
+	}
+
+	# The road is walked: the Lady on the lake and the Green Knight (wh_bretonnia_grail_quest.10).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_grail_quest_road_full_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(wh_grail_road_progress_bar)" >= 10
+				}
+			}
+		}
+		effect = {
+			trigger_event = { id = wh_bretonnia_grail_quest.10 popup = yes }
+		}
+	}
+
+	# The peril overwhelms him (wh_bretonnia_grail_quest.11).
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_grail_quest_peril_full_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(wh_grail_peril_progress_bar)" >= 10
+				}
+			}
+		}
+		effect = {
+			trigger_event = { id = wh_bretonnia_grail_quest.11 popup = yes }
+		}
+	}
+
+	# Called home: the heir on the road has become ruler (#12197's seam: the quest ends unchanged), or he is no longer
+	# this realm's (wh_bretonnia_grail_quest.12).
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_grail_quest_called_home_tt
+				var:wh_grail_quester ?= {
+					is_character_alive = yes
+					OR = {
+						is_ruler_of_own_country = yes
+						NOT = { owner ?= root }
+					}
+				}
+			}
+		}
+		effect = {
+			trigger_event = { id = wh_bretonnia_grail_quest.12 popup = yes }
+		}
+	}
+
+	# Eight years on the road and no Grail (table line 21): he comes home unchanged.
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { timeout }
+		effect = {
+			trigger_event = { id = wh_bretonnia_grail_quest.12 popup = yes }
+		}
+	}
+
+	# The knight is gone (no record, or dead by other means): the journal closes silently and the realm is freed.
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			NOT = {
+				var:wh_grail_quester ?= { is_character_alive = yes }
+			}
+		}
+		effect = {
+			wh_grail_quest_end = yes
+		}
+	}
+
+	timeout = 2920
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
