@@ -1,0 +1,214 @@
+﻿l_english:
+ # Ship names of Bretonnia's fleet dukedoms (#12195), used by
+ # common/ship_name_definitions/00_ship_name_definitions_bretonnia.txt. The sn_wh_brt_ prefix keeps clear of vanilla's
+ # sn_* keys and the Empire's sn_wh_*. Ships take names in list order, so canon names come first and go to the starting
+ # fleets. Canon names follow four patterns: a royal title in French (Grande Roi), virtue words in English (Invincible),
+ # the knight's mount and the wine trade for merchantmen (Destrier, Beaujelois); INVENTED names follow them or name a
+ # canon thing of the duchy. Citations: the local wiki scrape, its footnotes, not first-hand reads. No Total War ship
+ # names exist in the local tables.
+
+ # Bordeleaux (BOR): galleons, the capital ships
+ # canon: Man O' War: Corsair, via the wiki ('Bretonnian Navy'): Admiral Le Fevre's flagship and the three galleons of the centre
+ sn_wh_brt_grande_roi:0 "Grande Roi"
+ # canon: Man O' War: Corsair, via the wiki ('Bretonnian Navy'): Admiral Le Fevre's flagship and the three galleons of the centre
+ sn_wh_brt_invincible:0 "Invincible"
+ # canon: Man O' War: Corsair, via the wiki ('Bretonnian Navy'): Admiral Le Fevre's flagship and the three galleons of the centre
+ sn_wh_brt_indomitable:0 "Indomitable"
+ # canon: Man O' War: Corsair, via the wiki ('Bretonnian Navy'): Admiral Le Fevre's flagship and the three galleons of the centre
+ sn_wh_brt_redoubt:0 "Redoubt"
+ # INVENTED from canon: the holy sea-maid of Bordeleaux's Temple of Manann (wiki 'Cult of Manann')
+ sn_wh_brt_sea_maid_of_bordeleaux:0 "Sea Maid of Bordeleaux"
+ # INVENTED from canon: the Lady's emblem
+ sn_wh_brt_fleur_de_lys:0 "Fleur de Lys"
+ # INVENTED from canon: the founder of Bretonnia
+ sn_wh_brt_gilles_le_breton:0 "Gilles le Breton"
+ # INVENTED from canon: Louis the Righteous (wiki 'Red Duke')
+ sn_wh_brt_louis_le_juste:0 "Louis le Juste"
+ # INVENTED: the Grande Roi's pattern, feminine
+ sn_wh_brt_grande_reine:0 "Grande Reine"
+ # INVENTED: a virtue word, the galleons' pattern
+ sn_wh_brt_resolute:0 "Resolute"
+ # INVENTED: a virtue word, the galleons' pattern
+ sn_wh_brt_valiant:0 "Valiant"
+
+ # Bordeleaux (BOR): cogs and trade vessels, the troop ships
+ # canon: van Delft's flotilla from Castle Bordeleaux to Lustria, The Burning Shore ch.3, via the wiki ('The Hippogriff (Ship)'); undated, a freighter and two cogs, so troop ships
+ sn_wh_brt_hippogriff:0 "Hippogriff"
+ # canon: van Delft's flotilla from Castle Bordeleaux to Lustria, The Burning Shore ch.3, via the wiki ('The Hippogriff (Ship)'); undated, a freighter and two cogs, so troop ships
+ sn_wh_brt_destrier:0 "Destrier"
+ # canon: van Delft's flotilla from Castle Bordeleaux to Lustria, The Burning Shore ch.3, via the wiki ('The Hippogriff (Ship)'); undated, a freighter and two cogs, so troop ships
+ sn_wh_brt_beaujelois:0 "Beaujelois"
+ # INVENTED: a mount, after Destrier
+ sn_wh_brt_courser:0 "Courser"
+ # INVENTED: a mount, after Destrier
+ sn_wh_brt_palfrey:0 "Palfrey"
+ # INVENTED: a mount, after Destrier
+ sn_wh_brt_charger:0 "Charger"
+ # INVENTED from canon: the wine valley and river of Bordeleaux (wiki 'Bordeleaux')
+ sn_wh_brt_morceaux:0 "Morceaux"
+ # INVENTED: the wine trade, after Beaujelois
+ sn_wh_brt_vintner:0 "Vintner"
+
+ # Bordeleaux (BOR): corsairs and buccaneers, the screens
+ # INVENTED: knightly gear
+ sn_wh_brt_lance:0 "Lance"
+ # INVENTED: knightly gear
+ sn_wh_brt_gauntlet:0 "Gauntlet"
+ # INVENTED: knightly gear
+ sn_wh_brt_pennon:0 "Pennon"
+ # INVENTED: knightly gear
+ sn_wh_brt_oriflamme:0 "Oriflamme"
+ # INVENTED: knightly gear
+ sn_wh_brt_escutcheon:0 "Escutcheon"
+ # INVENTED: the knightly career
+ sn_wh_brt_chevalier:0 "Chevalier"
+ # INVENTED: the knightly career
+ sn_wh_brt_paladin:0 "Paladin"
+ # INVENTED: the knightly career
+ sn_wh_brt_errant:0 "Errant"
+ # INVENTED: the knightly career
+ sn_wh_brt_questor:0 "Questor"
+ # INVENTED: the Lady's service
+ sn_wh_brt_damsel:0 "Damsel"
+ # INVENTED: the Lady's service
+ sn_wh_brt_ladys_favour:0 "Lady's Favour"
+ # INVENTED from canon: the haunted island off Bordeleaux's coast
+ sn_wh_brt_silent_isle:0 "Silent Isle"
+ # INVENTED from canon: Bordeleaux's Towerhill (WFRP1 p.275)
+ sn_wh_brt_towerhill:0 "Towerhill"
+ # INVENTED from canon: Verena's tower at Bordeleaux (WFRP2 Knights of the Grail pp.58-59)
+ sn_wh_brt_turris_vigilans:0 "Turris Vigilans"
+ # INVENTED from canon: the Battle of the Tides, 2458, off Mousillon
+ sn_wh_brt_tidebreaker:0 "Tidebreaker"
+ # INVENTED: a virtue word
+ sn_wh_brt_vigilant:0 "Vigilant"
+ # INVENTED: a virtue word
+ sn_wh_brt_dauntless:0 "Dauntless"
+
+ # Brionne (BRI): cogs and trade vessels, the troop ships
+ # INVENTED from canon: the lover's-return tales and courtly poetry of Brionne (WFRP2 Knights of the Grail p.62)
+ sn_wh_brt_safe_return:0 "Safe Return"
+ # INVENTED from canon: the lover's-return tales and courtly poetry of Brionne (WFRP2 Knights of the Grail p.62)
+ sn_wh_brt_constant_heart:0 "Constant Heart"
+ # INVENTED from canon: the lover's-return tales and courtly poetry of Brionne (WFRP2 Knights of the Grail p.62)
+ sn_wh_brt_pilgrim:0 "Pilgrim"
+ # INVENTED from canon: the lover's-return tales and courtly poetry of Brionne (WFRP2 Knights of the Grail p.62)
+ sn_wh_brt_brionne_rose:0 "Brionne Rose"
+ # INVENTED from canon: the lover's-return tales and courtly poetry of Brionne (WFRP2 Knights of the Grail p.62)
+ sn_wh_brt_good_hope:0 "Good Hope"
+ # INVENTED from canon: the lover's-return tales and courtly poetry of Brionne (WFRP2 Knights of the Grail p.62)
+ sn_wh_brt_fair_wind:0 "Fair Wind"
+
+ # Brionne (BRI): corsairs and buccaneers, the screens
+ # INVENTED from canon: Duke Gastille, the Red Hand of Brionne (wiki 'Castle Brionne')
+ sn_wh_brt_red_hand:0 "Red Hand"
+ # INVENTED from canon: Duke Gastille, the Red Hand of Brionne (wiki 'Castle Brionne')
+ sn_wh_brt_gastille:0 "Gastille"
+ # INVENTED from Total War and The Old World place names: the bay
+ sn_wh_brt_bay_of_brionne:0 "Bay of Brionne"
+ # INVENTED from Total War and The Old World place names: the river
+ sn_wh_brt_brienne:0 "Brienne"
+ # INVENTED from Total War and The Old World place names: the gulf
+ sn_wh_brt_bidouze:0 "Bidouze"
+ # INVENTED from canon: Brionnians are born poets (WFRP2 Knights of the Grail p.62)
+ sn_wh_brt_minstrel:0 "Minstrel"
+ # INVENTED from canon: Brionnians are born poets (WFRP2 Knights of the Grail p.62)
+ sn_wh_brt_troubadour:0 "Troubadour"
+ # INVENTED from canon: Brionnians are born poets (WFRP2 Knights of the Grail p.62)
+ sn_wh_brt_balladeer:0 "Balladeer"
+ # INVENTED from canon: Brionnians are born poets (WFRP2 Knights of the Grail p.62)
+ sn_wh_brt_sonnet:0 "Sonnet"
+ # INVENTED from canon: Brionnians are born poets (WFRP2 Knights of the Grail p.62)
+ sn_wh_brt_courtly_love:0 "Courtly Love"
+ # INVENTED from canon: Brionnians are born poets (WFRP2 Knights of the Grail p.62)
+ sn_wh_brt_poets_fancy:0 "Poet's Fancy"
+ # INVENTED from canon: Brionnians are born poets (WFRP2 Knights of the Grail p.62)
+ sn_wh_brt_lovers_return:0 "Lover's Return"
+ # INVENTED from canon: privateering against Estalia (The Old World, Arcane Journal: Kingdom of Bretonnia p.9)
+ sn_wh_brt_letter_of_marque:0 "Letter of Marque"
+ # INVENTED from canon: privateering against Estalia (The Old World, Arcane Journal: Kingdom of Bretonnia p.9)
+ sn_wh_brt_rich_prize:0 "Rich Prize"
+ # INVENTED from canon: privateering against Estalia (The Old World, Arcane Journal: Kingdom of Bretonnia p.9)
+ sn_wh_brt_silver_tongue:0 "Silver Tongue"
+ # INVENTED from canon: privateering against Estalia (The Old World, Arcane Journal: Kingdom of Bretonnia p.9)
+ sn_wh_brt_gallant:0 "Gallant"
+ # INVENTED from canon: privateering against Estalia (The Old World, Arcane Journal: Kingdom of Bretonnia p.9)
+ sn_wh_brt_swashbuckler:0 "Swashbuckler"
+
+ # L'Anguille (LAN): cogs and trade vessels, the troop ships
+ # INVENTED: the merchants' port of the Brethren of the Lighthouse
+ sn_wh_brt_fair_dealing:0 "Fair Dealing"
+ # INVENTED: the merchants' port of the Brethren of the Lighthouse
+ sn_wh_brt_honest_weight:0 "Honest Weight"
+ # INVENTED: the merchants' port of the Brethren of the Lighthouse
+ sn_wh_brt_good_fortune:0 "Good Fortune"
+ # INVENTED: the merchants' port of the Brethren of the Lighthouse
+ sn_wh_brt_safe_harbour:0 "Safe Harbour"
+ # INVENTED: the merchants' port of the Brethren of the Lighthouse
+ sn_wh_brt_merchants_pride:0 "Merchant's Pride"
+ # INVENTED: the merchants' port of the Brethren of the Lighthouse
+ sn_wh_brt_open_ledger:0 "Open Ledger"
+
+ # L'Anguille (LAN): corsairs and buccaneers, the screens
+ # canon place: the Great Lighthouse of L'Anguille (wiki 'Middle Sea', 'Castle L'Anguille')
+ sn_wh_brt_great_lighthouse:0 "Great Lighthouse"
+ # canon place: the strait (wiki)
+ sn_wh_brt_dragons_maw:0 "Dragon's Maw"
+ # canon place: L'Anguille was the High Elf colony of Tor Alessi (wiki)
+ sn_wh_brt_tor_alessi:0 "Tor Alessi"
+ # canon: Admiral Henri Lamorte's victory over the Tomb Kings in 1175 (wiki 'Henri Lamorte')
+ sn_wh_brt_savage_point:0 "Savage Point"
+ # canon person: the admiral of Savage Point (wiki 'Henri Lamorte')
+ sn_wh_brt_henri_lamorte:0 "Henri Lamorte"
+ # canon: the sea monsters of Theralind's Brood
+ sn_wh_brt_theralind:0 "Theralind"
+ # INVENTED: the Brethren of the Lighthouse and the northern coast
+ sn_wh_brt_lighthouse_brother:0 "Lighthouse Brother"
+ # INVENTED: the Brethren of the Lighthouse and the northern coast
+ sn_wh_brt_brethren:0 "Brethren"
+ # INVENTED: the Brethren of the Lighthouse and the northern coast
+ sn_wh_brt_beacon:0 "Beacon"
+ # INVENTED: the Brethren of the Lighthouse and the northern coast
+ sn_wh_brt_watchfire:0 "Watchfire"
+ # INVENTED: the Brethren of the Lighthouse and the northern coast
+ sn_wh_brt_storm_warden:0 "Storm Warden"
+ # INVENTED: the Brethren of the Lighthouse and the northern coast
+ sn_wh_brt_storm_petrel:0 "Storm Petrel"
+ # INVENTED: the Brethren of the Lighthouse and the northern coast
+ sn_wh_brt_northern_star:0 "Northern Star"
+ # INVENTED: the eel of L'Anguille
+ sn_wh_brt_silver_eel:0 "Silver Eel"
+ # INVENTED: the eel of L'Anguille
+ sn_wh_brt_grey_eel:0 "Grey Eel"
+ # INVENTED: the eel of L'Anguille
+ sn_wh_brt_anguille:0 "Anguille"
+ # INVENTED from canon: the forest behind the port
+ sn_wh_brt_arden:0 "Arden"
+
+ # Lyonesse (LYO): cogs and trade vessels, the troop ships
+ # INVENTED: the Lady's service
+ sn_wh_brt_ladys_grace:0 "Lady's Grace"
+ # INVENTED from canon: Repanse the shepherdess
+ sn_wh_brt_shepherds_crook:0 "Shepherd's Crook"
+ # INVENTED from canon: Repanse the shepherdess
+ sn_wh_brt_fair_maid:0 "Fair Maid"
+ # INVENTED from canon: the mottes country of Lyonesse (WFRP2 Knights of the Grail p.74)
+ sn_wh_brt_barley_motte:0 "Barley Motte"
+
+ # Lyonesse (LYO): corsairs and buccaneers, the screens
+ # INVENTED from canon: Duchess Repanse de Lyonesse (wiki)
+ sn_wh_brt_repanse:0 "Repanse"
+ # INVENTED from canon: Thierulf the Lionhearted, the first Grail Companion
+ sn_wh_brt_thierulf:0 "Thierulf"
+ # INVENTED from canon: Thierulf the Lionhearted
+ sn_wh_brt_lionheart:0 "Lionheart"
+ # INVENTED from canon: Repanse the shepherdess
+ sn_wh_brt_shepherdess:0 "Shepherdess"
+ # INVENTED from canon: where the first trebuchet was built (Warhammer Armies: Bretonnia 6th ed. pp.56-57)
+ sn_wh_brt_dason:0 "D'Ason"
+ # INVENTED from canon: the island off Lyonesse (wiki 'Lyonesse')
+ sn_wh_brt_landri:0 "Landri"
+ # INVENTED from canon: Repanse's knights (White Dwarf 210)
+ sn_wh_brt_chevalier_de_lyonesse:0 "Chevalier de Lyonesse"
+ # INVENTED from canon: the mottes country of Lyonesse (WFRP2 Knights of the Grail p.74)
+ sn_wh_brt_mottes:0 "Mottes"

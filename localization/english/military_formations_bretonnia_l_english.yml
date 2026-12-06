@@ -1,0 +1,115 @@
+﻿l_english:
+ # Bretonnia's starting formations by name (#12195). Keys are emitted as `name = <key>` by
+ # mapgen/generate_military_history.py from the `names` block of mapgen/config/military_history/formations.json,
+ # which fails closed on a key missing here. Citations: the Bretonnia lore dossier and the local wiki scrape's
+ # footnotes, not first-hand reads. Canon gives Bretonnia no standing army, only a feudal summons of the dukes'
+ # retinues (dossier 3a; Warhammer Armies: Bretonnia 6th ed.), so each duchy's region armies are its "Host" and
+ # "Levy" (INVENTED); knights, men-at-arms and bowmen are told apart by the named one-battalion detachments.
+
+ # Couronne (COU)
+ # INVENTED: the feudal summons, as above
+ wh_formation_cou_host:0 "Host of Couronne"
+ wh_formation_cou_levy:0 "Levy of Couronne"
+ # INVENTED from canon: the marcher lords of the March of Couronne raise troops without asking (WFRP2 Knights of the Grail pp.67-70)
+ wh_formation_cou_march_host:0 "Host of the March of Couronne"
+ # TW: the Royal Hippogryph Knights unit; canon has only Louen's hippogryph mount and the royal menageries
+ wh_formation_cou_royal_hippogryph_knights:0 "Royal Hippogryph Knights"
+ # TW: Regiment of Renown of Knights Errant (wiki 'Defenders of the Fleur-de-lis'); seat at court INVENTED
+ wh_formation_cou_defenders_fleur_de_lis:0 "Defenders of the Fleur-de-lis"
+
+ # Lyonesse (LYO)
+ # INVENTED: the feudal summons
+ wh_formation_lyo_host:0 "Host of Lyonesse"
+ wh_formation_lyo_levy:0 "Levy of Lyonesse"
+ # TW: Regiment of Renown of Lyonesse, home of Thierulf the Lionhearted (wiki 'Knights of the Lionhearted')
+ wh_formation_lyo_knights_lionhearted:0 "Knights of the Lionhearted"
+ # INVENTED from canon: the Cordon's two dozen towers, supplied by Lyonesse and its neighbours (WFRP2 Barony of the Damned pp.19-22; White Dwarf 202)
+ wh_formation_lyo_cordon_wardens:0 "Cordon Sanitaire Wardens"
+ # INVENTED: rugged coast of many islands, Norse landings from Landri (wiki 'Lyonesse')
+ wh_formation_lyo_coast_squadron:0 "Lyonesse Coast Squadron"
+
+ # Artois (ART)
+ # INVENTED: the feudal summons
+ wh_formation_art_host:0 "Host of Artois"
+ wh_formation_art_levy:0 "Levy of Artois"
+
+ # Gisoreux (GIS)
+ # INVENTED: the feudal summons
+ wh_formation_gis_host:0 "Host of Gisoreux"
+ wh_formation_gis_levy:0 "Levy of Gisoreux"
+ # canon (card game): elite men-at-arms of Gisoreux who block cavalry charges (wiki, Warhammer Warcry card)
+ wh_formation_gis_valiant_fighters:0 "Anglinus's Valiant Fighters"
+
+ # Montfort (MNF)
+ # INVENTED from canon: Castle Montfort closes the western end of Axe Bite Pass behind five tiers of walls (WFRP2 Knights of the Grail pp.79-81)
+ wh_formation_mnf_axe_bite_warders:0 "Axe Bite Warders"
+ # TW: Regiment of Renown of mounted yeomen, saddled castle defenders (wiki 'Wardens of Montfort')
+ wh_formation_mnf_wardens_of_montfort:0 "Wardens of Montfort"
+
+ # Bastonne (BAS)
+ # INVENTED: the feudal summons
+ wh_formation_bas_host:0 "Host of Bastonne"
+ wh_formation_bas_levy:0 "Levy of Bastonne"
+ # TW: Regiment of Renown, Duke Bohemond's foot squires (wiki 'Beastslayers of Bastonne')
+ wh_formation_bas_beastslayers:0 "Beastslayers of Bastonne"
+
+ # Aquitaine (AQU)
+ # INVENTED: the feudal summons
+ wh_formation_aqu_host:0 "Host of Aquitaine"
+ wh_formation_aqu_levy:0 "Levy of Aquitaine"
+
+ # Quenelles (QUE)
+ # INVENTED: the feudal summons
+ wh_formation_que_host:0 "Host of Quenelles"
+ wh_formation_que_levy:0 "Levy of Quenelles"
+ # INVENTED from canon: Viefin, the walled Massif town where every inhabitant fights (WFRP2 Knights of the Grail pp.88-89)
+ wh_formation_que_viefin:0 "Men of Viefin"
+ # TW: Questing Knights, a Regiment of Renown (wiki 'Companions of Quenelles'); the wiki's text is End Times, only Total War's 2502 name is used
+ wh_formation_que_companions:0 "Companions of Quenelles"
+
+ # Carcassonne (CAR)
+ # INVENTED: the feudal summons
+ wh_formation_car_host:0 "Host of Carcassonne"
+ wh_formation_car_levy:0 "Levy of Carcassonne"
+ # canon: the shepherd companies mustered at Castle Carcassonne (WFRP2 Knights of the Grail pp.65-66)
+ wh_formation_car_shepherds:0 "Shepherds of Carcassonne"
+ # canon: greatsword men-at-arms of Baron Larieu of Kharmourt (WFRP2 Career Compendium p.133, via the wiki)
+ wh_formation_car_kharmourts_blades:0 "Kharmourt's Blades"
+
+ # Brionne (BRI)
+ # INVENTED: the feudal summons
+ wh_formation_bri_host:0 "Host of Brionne"
+ wh_formation_bri_levy:0 "Levy of Brionne"
+ # canon-ET: Duke Theodoric's peasant men-at-arms, named "long before" his pilgrimage (End Times vol. I p.76, via the wiki)
+ wh_formation_bri_rapscallards:0 "Rapscallards"
+ # INVENTED from canon: Brionne, a centre of privateering against Estalia (The Old World, Arcane Journal: Kingdom of Bretonnia p.9)
+ wh_formation_bri_privateers:0 "Brionne Privateers"
+
+ # Bordeleaux (BOR)
+ # INVENTED: the feudal summons
+ wh_formation_bor_host:0 "Host of Bordeleaux"
+ wh_formation_bor_levy:0 "Levy of Bordeleaux"
+ # INVENTED: the Navy's galleon port (wiki 'Bordeleaux', 'Bretonnian Navy')
+ wh_formation_bor_grand_fleet:0 "Grand Fleet of Bordeleaux"
+
+ # L'Anguille (LAN)
+ # INVENTED: the feudal summons
+ wh_formation_lan_host:0 "Host of L'Anguille"
+ # INVENTED from canon: the Brethren of the Lighthouse built cannon-armed watchtowers of their own (wiki 'Castle L'Anguille')
+ wh_formation_lan_lighthouse_watch:0 "Lighthouse Watch"
+ # INVENTED from canon: the Great Lighthouse and the Brethren who rule the port (wiki 'Castle L'Anguille')
+ wh_formation_lan_lighthouse_squadron:0 "Lighthouse Squadron"
+
+ # Parravon (PAR)
+ # INVENTED: the feudal summons
+ wh_formation_par_host:0 "Host of Parravon"
+ # INVENTED from canon: the Grey Lady Pass from Ubersreik to Parravon's plains (WFRP2 Sigmar's Heirs p.5)
+ wh_formation_par_grey_lady_wardens:0 "Wardens of the Grey Lady Pass"
+ # TW: Regiment of Renown of Battle Pilgrims, filed under Parravon (wiki 'Holy Wardens of La Maisontaal')
+ wh_formation_par_holy_wardens:0 "Holy Wardens of La Maisontaal"
+ # canon: Parravon is famous for Pegasi and Pegasus Knights (WFRP2 Knights of the Grail p.85; Warhammer Armies: Bretonnia 6th ed. p.54)
+ wh_formation_par_pegasus_knights:0 "Pegasus Knights of Parravon"
+
+ # Mousillon (MOU)
+ # INVENTED: ruling 12 gives Mousillon to the Red Duke (Total War)
+ wh_formation_mou_host:0 "Host of the Red Duke"

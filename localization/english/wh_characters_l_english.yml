@@ -19,6 +19,8 @@
 	WHCHAR_BNR_azhag_last:0 "the Slaughterer"
 	WHCHAR_BOR_alberic_first:0 "Alberic"
 	WHCHAR_BOR_alberic_last:0 "de Bordeleaux"
+	WHCHAR_BOR_le_fevre_first:0 "Jacques"
+	WHCHAR_BOR_le_fevre_last:0 "Le Fevre"
 	WHCHAR_BRI_theodoric_first:0 "Theodoric"
 	WHCHAR_BRI_theodoric_last:0 "de Brionne"
 	WHCHAR_BSB_gazbag_first:0 "Gazbag"
