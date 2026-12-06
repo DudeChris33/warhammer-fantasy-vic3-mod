@@ -1,0 +1,28 @@
+﻿# Bretonnia: the Errantry War (#12196). Called from on_battle_won's on_actions list in 00_code_on_actions.txt, tagged
+# [#12196]. docs/on_actions.log gives the hook "Expected Scope: none"; the scopes below are vanilla's own comment on it.
+# The effects are in common/scripted_effects/02_wh_bretonnia_effects.txt (# #12196).
+
+# Root = the winning country; scope:attacker and scope:defender are the two commanders, scope:enemy_country the loser.
+# A commander of the King or of a duke who answered him, who wins a battle against the war's enemy or its allies, has
+# served (row 7). A non-Bretonnian ally's general is never marked (the owner test).
+wh_bretonnia_errantry_war_on_battle_won = {
+	trigger = {
+		has_global_variable = wh_errantry_war_at_war
+		wh_is_in_errantry_war = yes
+		scope:enemy_country ?= { wh_is_errantry_war_enemy = yes }
+	}
+	effect = {
+		scope:attacker ?= {
+			if = {
+				limit = { owner ?= root }
+				wh_errantry_mark_victor = yes
+			}
+		}
+		scope:defender ?= {
+			if = {
+				limit = { owner ?= root }
+				wh_errantry_mark_victor = yes
+			}
+		}
+	}
+}

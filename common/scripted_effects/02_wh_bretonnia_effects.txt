@@ -416,3 +416,144 @@ wh_errantry_follow_crown = {
 		}
 	}
 }
+
+# #12196 -------------------------------------------------------------------------------------------------------------
+# The Errantry War: the King's call to his knights. The play is dp_wh_errantry_war
+# (common/diplomatic_plays/02_wh_bretonnia_plays.txt), the journal je_wh_bretonnia_errantry_war
+# (common/journal_entries/wh_bretonnia_errantry_war.txt), the events wh_errantry_war.1-.4
+# (events/wh_bretonnia/wh_bretonnia_errantry_war_events.txt), the battle hook
+# common/on_actions/wh_bretonnia_errantry_war_on_actions.txt. Chris's table rulings: Steve's comment 241804 on #12196.
+# Every rule and number is INVENTED. The war's markers, all global (one Errantry War at a time, whoever holds the crown):
+#   wh_errantry_war_running: a play or war is under way (14 days at a time while the play is talked out, then for the
+#     whole war), read by wh_may_proclaim_errantry_war;
+#   wh_errantry_war_at_war: the play has become a war;
+#   wh_errantry_war_target: the enemy, read by the battle hook;
+#   wh_errantry_war_cooldown: ten years from the end of the last (row 10).
+# On the King: wh_errantry_war_won (set by the goal's on_enforced, 41_wh_errantry_conquest.txt) and
+# wh_errantry_war_over (the play's on_war_end). On a knight: wh_errantry_served (won a battle in this war) and
+# wh_errantry_victories (a lifetime count, which #12696's wh_errantry_pick_knight reads).
+# Effects confirmed in docs/effects.log: set_global_variable, remove_global_variable, set_variable, remove_variable,
+# change_variable, add_modifier, remove_modifier, add_journal_entry, trigger_event, every_scope_play_involved,
+# every_country, every_scope_character, save_scope_as, random_list. Event targets (docs/event_targets.log): initiator,
+# target (diplomatic play), owner.
+
+# Diplomatic play scope (dp_wh_errantry_war's on_weekly_pulse). While the play is talked out, it keeps the realm's
+# Errantry War marked as running; once it is a war, the war keeps it.
+wh_errantry_war_play_pulse = {
+	if = {
+		limit = { NOT = { has_global_variable = wh_errantry_war_at_war } }
+		set_global_variable = { name = wh_errantry_war_running days = 14 }
+	}
+}
+
+# Diplomatic play scope (dp_wh_errantry_war's on_war_begins). The King proclaims the war (wh_errantry_war_begin), and
+# every duke of his who fights on his side answers the call (row 6: they join through the ducal bond, join_overlord_wars).
+wh_errantry_war_play_begins = {
+	target = { save_scope_as = wh_errantry_war_foe }
+	initiator = {
+		save_scope_as = wh_errantry_king
+		wh_errantry_war_begin = yes
+	}
+	every_scope_play_involved = {
+		limit = {
+			wh_is_bretonnian_duke = yes
+			is_subject_of = scope:wh_errantry_king
+			NOT = { is_diplomatic_play_enemy_of = scope:wh_errantry_king }
+		}
+		remove_modifier = wh_errantry_war_answered
+		add_modifier = { name = wh_errantry_war_answered }
+	}
+}
+
+# Country scope (the King), with scope:wh_errantry_war_foe. The war begins (rows 5 and 9): the realm's markers, the
+# war-time modifier, the journal, the proclamation (.1) and, three months on, the knights flocking to the banner (.2).
+wh_errantry_war_begin = {
+	set_global_variable = wh_errantry_war_running
+	set_global_variable = wh_errantry_war_at_war
+	set_global_variable = { name = wh_errantry_war_target value = scope:wh_errantry_war_foe }
+	remove_variable = wh_errantry_war_won
+	remove_variable = wh_errantry_war_over
+	remove_modifier = wh_errantry_war_proclaimed
+	add_modifier = { name = wh_errantry_war_proclaimed }
+	add_journal_entry = { type = je_wh_bretonnia_errantry_war target = scope:wh_errantry_war_foe }
+	trigger_event = { id = wh_errantry_war.1 popup = yes }
+	trigger_event = { id = wh_errantry_war.2 days = 90 popup = yes }
+}
+
+# Character scope (a commander of the King or of a duke in the war who has won a battle against its enemy). He has
+# served (row 7) and counts one more Errantry War victory.
+wh_errantry_mark_victor = {
+	set_variable = wh_errantry_served
+	if = {
+		limit = { has_variable = wh_errantry_victories }
+		change_variable = { name = wh_errantry_victories add = 1 }
+	}
+	else = {
+		set_variable = { name = wh_errantry_victories value = 1 }
+	}
+}
+
+# Country scope (the King). The war is over, won or lost: every marker and war-time modifier comes off, and the ten-year
+# wait begins (row 10). Safe to run when the war never began (a demand accepted).
+wh_errantry_war_close = {
+	remove_modifier = wh_errantry_war_proclaimed
+	every_country = {
+		limit = { has_modifier = wh_errantry_war_answered }
+		remove_modifier = wh_errantry_war_answered
+	}
+	remove_variable = wh_errantry_war_won
+	remove_variable = wh_errantry_war_over
+	remove_global_variable = wh_errantry_war_running
+	remove_global_variable = wh_errantry_war_at_war
+	remove_global_variable = wh_errantry_war_target
+	set_global_variable = { name = wh_errantry_war_cooldown days = 3650 }
+}
+
+# Country scope (the King). Victory (rows 7 and 9): every knight of the King or his subjects who won a battle in the war
+# rises one stage (no stage to Knight Errant, Knight Errant to Knight of the Realm; #12194's effects), and the crown's
+# legitimacy rises for ten years.
+wh_errantry_war_victory = {
+	save_scope_as = wh_errantry_king
+	every_country = {
+		limit = {
+			OR = {
+				this = scope:wh_errantry_king
+				is_subject_of = scope:wh_errantry_king
+			}
+		}
+		every_scope_character = {
+			limit = { has_variable = wh_errantry_served }
+			if = {
+				limit = { has_trait = wh_knight_errant }
+				wh_promote_knight_of_the_realm = yes
+			}
+			else_if = {
+				limit = { wh_is_bretonnian_knight = no }
+				wh_make_knight_errant = yes
+			}
+			remove_variable = wh_errantry_served
+		}
+	}
+	remove_modifier = wh_errantry_war_triumph
+	add_modifier = { name = wh_errantry_war_triumph days = 3650 }
+}
+
+# Country scope (the King). Defeat or white peace (row 9): no one rises, and the crown pays in prestige and legitimacy
+# for ten years (canon echo: the host lost in Death Pass, 2488).
+wh_errantry_war_defeat = {
+	save_scope_as = wh_errantry_king
+	every_country = {
+		limit = {
+			OR = {
+				this = scope:wh_errantry_king
+				is_subject_of = scope:wh_errantry_king
+			}
+		}
+		every_scope_character = {
+			limit = { has_variable = wh_errantry_served }
+			remove_variable = wh_errantry_served
+		}
+	}
+	remove_modifier = wh_errantry_war_host_lost
+	add_modifier = { name = wh_errantry_war_host_lost days = 3650 }
+}

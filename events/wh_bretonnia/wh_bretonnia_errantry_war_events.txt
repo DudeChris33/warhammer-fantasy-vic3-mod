@@ -8,6 +8,155 @@
 # common/scripted_triggers/07_wh_bretonnia_triggers.txt. Effects confirmed in docs/effects.log: ordered_scope_state,
 # ordered_direct_subject, save_scope_as. Triggers (docs/triggers.log): has_variable, exists, is_subject_of,
 # is_adjacent_to_state. The AI's weights are row B; ai_chance is the engine's seeded draw.
+# #12196's .1-.4 use the # #12196 effects (wh_errantry_war_close, _victory, _defeat) and docs/effects.log's random_list,
+# set_variable, remove_variable; docs/triggers.log's has_journal_entry, has_variable.
+
+# The Errantry War Proclaimed (row 9). Root: the King, the day his play becomes a war (wh_errantry_war_begin). Flavour:
+# the two answers are the same war.
+wh_errantry_war.1 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.1.t
+	desc = wh_errantry_war.1.d
+	flavor = wh_errantry_war.1.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	immediate = {
+		global_var:wh_errantry_war_target ?= { save_scope_as = wh_errantry_war_foe }
+	}
+
+	option = {
+		name = wh_errantry_war.1.a
+		default_option = yes
+	}
+
+	option = {
+		name = wh_errantry_war.1.b
+	}
+}
+
+# The Knights Flock to the Banner. Root: the King, three months into the war, while it still runs. Flavour: one of two
+# tellings, drawn by random_list (seeded) and read by triggered_desc.
+wh_errantry_war.2 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_errantry_war.2.d_young
+				trigger = { has_variable = wh_errantry_flock_young }
+			}
+			triggered_desc = {
+				desc = wh_errantry_war.2.d_peasants
+			}
+		}
+	}
+	flavor = wh_errantry_war.2.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_wh_bretonnia_errantry_war
+	}
+
+	immediate = {
+		random_list = {
+			50 = {
+				set_variable = { name = wh_errantry_flock_young days = 30 }
+			}
+			50 = {}
+		}
+	}
+
+	option = {
+		name = wh_errantry_war.2.a
+		default_option = yes
+		remove_variable = wh_errantry_flock_young
+	}
+}
+
+# The Knights Return (rows 7 and 9). Root: the King, when the war is won (the journal) or the enemy yields without a
+# fight (the play's on_demand_accepted).
+wh_errantry_war.3 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.3.t
+	desc = wh_errantry_war.3.d
+	flavor = wh_errantry_war.3.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	immediate = {
+		wh_errantry_war_close = yes
+	}
+
+	option = {
+		name = wh_errantry_war.3.a
+		default_option = yes
+		custom_tooltip = wh_errantry_war.3.a.tt
+		wh_errantry_war_victory = yes
+	}
+}
+
+# The Host Is Lost (row 9; canon echo: the host that vanished in Death Pass, 2488). Root: the King, when the war ends in
+# defeat or white peace (the journal).
+wh_errantry_war.4 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.4.t
+	desc = wh_errantry_war.4.d
+	flavor = wh_errantry_war.4.f
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	immediate = {
+		wh_errantry_war_close = yes
+	}
+
+	option = {
+		name = wh_errantry_war.4.a
+		default_option = yes
+		wh_errantry_war_defeat = yes
+	}
+}
 
 # The Spoils of Errantry (row A). Root: the King who led the war, a day after the play ended (wh_errantry_war_spoils).
 wh_errantry_war.20 = {

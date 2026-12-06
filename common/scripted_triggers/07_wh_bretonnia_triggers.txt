@@ -250,3 +250,98 @@ wh_may_be_errantry_knight = {
 	is_ruler_of_own_country = no
 	is_heir_of_own_country = no
 }
+
+# #12196 -------------------------------------------------------------------------------------------------------------
+# The Errantry War: the King's call to his knights. The play is dp_wh_errantry_war
+# (common/diplomatic_plays/02_wh_bretonnia_plays.txt), the journal je_wh_bretonnia_errantry_war
+# (common/journal_entries/wh_bretonnia_errantry_war.txt). Chris's table rulings (2026-12-04 16:28, Steve's comment
+# 241804 on #12196): rows 1, 5-7, 9-11 approved; row 2 widened to targets reached by sea; rows 3, 4 and 8 are #12696's
+# goal (zero infamy). Every rule and number is INVENTED. Triggers confirmed in docs/triggers.log: has_global_variable,
+# is_adjacent_to_country, any_subject_or_below, is_subject_of, is_coastal, any_primary_culture,
+# has_discrimination_trait_group (culture), is_ai, potential_diplomatic_play_power_ratio, has_journal_entry,
+# has_modifier, is_diplomatic_play_ally_of, has_global_variable.
+
+# Country scope. Who may proclaim an Errantry War (row 1, canon "declared by the King only"; row 10): the crown holder
+# or the centralised kingdom, while no Errantry War runs and ten years have passed since the last ended. Both markers
+# are global: there is one Errantry War in the realm at a time, whoever holds the crown.
+wh_may_proclaim_errantry_war = {
+	OR = {
+		wh_holds_bretonnian_crown = yes
+		c:BRE ?= this
+	}
+	custom_tooltip = {
+		text = wh_errantry_war_none_running_tt
+		NOT = { has_global_variable = wh_errantry_war_running }
+	}
+	custom_tooltip = {
+		text = wh_errantry_war_cooldown_tt
+		NOT = { has_global_variable = wh_errantry_war_cooldown }
+	}
+}
+
+# Country scope (the King), with scope:target_country set (the play's possible). A fitting enemy (row 2): never a duke,
+# the crown, an errantry realm or one of the King's own subjects; Mousillon by tag (its folk are human, so the culture
+# test alone would miss it), or a realm whose primary culture is greenskin or undead. It must border the King or one of
+# his dukes, or be reachable by sea: both coastal (Chris, row 2: "can be invaded via the sea (such as araby)"). Araby
+# joins by its culture's heritage group when its realms exist (row 13, #12203).
+wh_is_errantry_war_target = {
+	scope:target_country = {
+		wh_is_bretonnian_duke = no
+		wh_holds_bretonnian_crown = no
+		wh_is_errantry_realm = no
+		NOT = { is_subject_of = root }
+		OR = {
+			c:MOU ?= this
+			any_primary_culture = {
+				OR = {
+					has_discrimination_trait_group = heritage_group_greenskin
+					has_discrimination_trait_group = heritage_group_undead
+				}
+			}
+		}
+	}
+	OR = {
+		is_adjacent_to_country = scope:target_country
+		any_subject_or_below = {
+			wh_is_bretonnian_duke = yes
+			is_adjacent_to_country = scope:target_country
+		}
+		AND = {
+			is_coastal = yes
+			scope:target_country = { is_coastal = yes }
+		}
+	}
+}
+
+# Country scope (the King), with scope:target_country set. Row 11 (Chris: "the ai_will_do should include some sort of
+# 'can we win this' calculation"): an AI King proclaims only when his side, with the allies the engine expects to join
+# both sides, is half again as strong as the enemy's (potential_diplomatic_play_power_ratio, docs/triggers.log; 1.5
+# INVENTED). A player is never held back.
+wh_errantry_war_ai_can_win = {
+	OR = {
+		is_ai = no
+		potential_diplomatic_play_power_ratio = {
+			type = dp_wh_errantry_war
+			target = scope:target_country
+			value >= 1.5
+		}
+	}
+}
+
+# Country scope. A realm fighting the Errantry War: the King who proclaimed it, or a duke who answered his call.
+wh_is_in_errantry_war = {
+	OR = {
+		has_journal_entry = je_wh_bretonnia_errantry_war
+		has_modifier = wh_errantry_war_answered
+	}
+}
+
+# Country scope (the enemy in a battle). The war's target (global variable wh_errantry_war_target, set when the war
+# begins), or a country on its side of the play.
+wh_is_errantry_war_enemy = {
+	has_global_variable = wh_errantry_war_target
+	OR = {
+		global_var:wh_errantry_war_target ?= this
+		is_diplomatic_play_ally_of = global_var:wh_errantry_war_target
+	}
+}
