@@ -68,6 +68,12 @@
 			}
 			ig:ig_rural_folk ?= { set_interest_group_name = ig_kislev_stanitsas }
 		}
+		else_if = { # [#12193] Bretonnia's yeomen and peasantry (localization/english/wh_bretonnia_l_english.yml)
+			limit = {
+				wh_pb_leader_bretonnian = yes
+			}
+			ig:ig_rural_folk ?= { set_interest_group_name = ig_bretonnia_yeomen }
+		}
 	}
 	on_disable = {}
 	priority_cultures = { #Country scope

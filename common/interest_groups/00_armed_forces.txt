@@ -29,11 +29,22 @@
 	on_enable = {
 		# ONLY HANDLE IG TRAITS IN THIS BLOCK
 		ig:ig_armed_forces ?= {
-			# else = {
+			# [#12193] Bretonnian knights keep the Rules of Honour (common/interest_group_traits/01_wh_bretonnia_traits.txt) in the
+			# happy slot that veteran consultation holds in the generic branch: knights scorn new arms, so faster military tech is
+			# the wrong gift. Chris approved the trait 2026-12-05. This block runs in interest-group scope, so the gate goes through owner.
+			if = {
+				limit = {
+					owner = { wh_pb_leader_bretonnian = yes }
+				}
+				set_ig_trait = ig_trait:ig_trait_materiel_waste
+				set_ig_trait = ig_trait:ig_trait_rules_of_honour
+				set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+			}
+			else = {
 				set_ig_trait = ig_trait:ig_trait_materiel_waste
 				set_ig_trait = ig_trait:ig_trait_veteran_consultation
 				set_ig_trait = ig_trait:ig_trait_patriotic_fervor
-			# }
+			}
 		}
 
 		# [#12085] Kislev's own name (localization/english/wh_interest_groups_l_english.yml). Country scope, after the trait block.
@@ -49,6 +60,7 @@
 			# [#12103] Bretonnian knights' Errantry, added beside the generic ideologies (common/ideologies/04_wh_ig_ideologies_flavored.txt).
 			limit = { wh_pb_leader_bretonnian = yes }
 			ig:ig_armed_forces ?= {
+				set_interest_group_name = ig_bretonnia_men_at_arms  # [#12193] localization/english/wh_bretonnia_l_english.yml
 				add_ideology = ideology_errantry
 			}
 		}

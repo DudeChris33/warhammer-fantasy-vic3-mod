@@ -38,8 +38,11 @@
     ],
     "institutions": {},
     "suggested_ig_names": {
-      "ig_landowners": "Knights and Nobility",
-      "ig_devout": "Cult of the Lady (Damsels and Grail Pilgrims)"
+      "ig_landowners": "Knights and Barons",
+      "ig_devout": "Damsels and Grail Pilgrims",
+      "ig_armed_forces": "Knights Errant and Men-at-Arms",
+      "ig_petty_bourgeoisie": "Merchant Clubs",
+      "ig_rural_folk": "Yeomen and Peasantry"
     },
     "source": "canon: WFB 8e Bretonnia army book (knightly caste over peasant serfs, Lady of the Lake, dukes and barons)",
     "why": "Hereditary knightly warrior caste over bound peasants, hereditary feudal offices, the Lady as state cult, land tax, guilds only in the port cities, and knights' disdain for gunpowder Taxed goods are liquor, not wine: the check in validate_taxed_goods.py finds no vineyard in the tag's own market, while subsistence home workshops make liquor everywhere (#6638 phase A). The Peasant's Duty (TW name) is enforced in every dukedom: the peasant-born may not rise into the nobility or the knighthood, and the peasantry is unlettered by law (#12183; the 14 tags whose definition names bretonnian_estates take it from this baseline row, decision 3 of #12183, open with Chris)."

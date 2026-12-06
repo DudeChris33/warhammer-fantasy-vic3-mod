@@ -1,0 +1,13 @@
+﻿# [#12193] Bretonnia's interest-group traits. Set only in the Bretonnian branch of common/interest_groups/00_armed_forces.txt.
+
+# INVENTED trait on a canon concept: the Rules of Honour, by which a knight never flees or retreats (AB5 p.37).
+# Takes the happy slot of ig_trait_veteran_consultation (00_armed_forces_traits.txt:11-18), whose shape it clones; its icon reused (the trait it replaces, so no icon shows twice in the group).
+# Magnitude INVENTED. unit_morale_loss_mult: docs/modifiers.log:2351. Approved by Chris 2026-12-05.
+ig_trait_rules_of_honour = {
+	icon = "gfx/interface/icons/ig_trait_icons/veteran_consultation.dds"
+	min_approval = happy
+
+	modifier = {
+		unit_morale_loss_mult = -0.1
+	}
+}

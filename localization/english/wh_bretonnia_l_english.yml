@@ -37,3 +37,24 @@
 
  # invented: why a hostile play between two dukes is refused (wh_not_a_war_between_dukes); canon: Rules of Honour, AB5 p37, as the epic dossier cites it
  wh_no_war_between_dukes_tt:0 "Not a war between two dukes of Bretonnia: no knight draws his sword on a fellow knight of the realm"
+
+ # #12193 -------------------------------------------------------------------------------------------------------------
+ # Interest-group names for Bretonnian countries, set in each group's on_enable (common/interest_groups/00_*.txt). Approved by Chris 2026-12-05.
+ # canon: barons hold of the King, knights of the realm hold a domain, each keeps his own men-at-arms (KotG pp.21-23, AB6 p.49); name wording invented
+ ig_bretonnia_knights:0 "Knights and Barons"
+ ig_bretonnia_knights_desc:0 "The barons, who hold their land of the King himself, and the knights of the realm, who rule a village or a castle as they please. Each keeps his own men-at-arms, answers his liege's summons and lives by the Code of Chivalry."
+ # canon: the Lady has no priests; Grail Knights, Damsels and Prophetesses under the Fay Enchantress (KotG pp.36-39, AB6 p.77); Grail Pilgrims (AB6 p.51)
+ ig_bretonnia_damsels:0 "Damsels and Grail Pilgrims"
+ ig_bretonnia_damsels_desc:0 "The Lady has no priests. Her faith is kept by Grail Knights, by the Damsels carried off to her Otherworld as children, and by the pilgrims who follow a Grail Knight hoping for her blessing. Her Prophetesses advise the dukes, and the Fay Enchantress crowns the King."
+ # canon: no standing army; lords' men-at-arms and peasant bowmen answer a summons, Knights Errant ride on their errand (KotG; AB6 pp.48, 53); name wording invented
+ ig_bretonnia_men_at_arms:0 "Knights Errant and Men-at-Arms"
+ ig_bretonnia_men_at_arms_desc:0 "Bretonnia keeps no standing army. Young knights ride out on their errand to win a domain, and every lord's men-at-arms and peasant bowmen follow him when the summons comes."
+ # canon: the merchant clubs dominate trade and take a cut in almost every city; the Brethren of the Lighthouse of L'Anguille (BotD pp.6-9, 20-21; KotG pp.44-45)
+ ig_bretonnia_merchant_clubs:0 "Merchant Clubs"
+ ig_bretonnia_merchant_clubs_desc:0 "The clubs that dominate trade in the ports and take a cut in almost every city, the Brethren of the Lighthouse of L'Anguille among them. They are a thin class beside the knights, who hold trade beneath them."
+ # canon: yeoman is the highest a peasant rises (AB6 p.54); peasants bound to the land (AB6 p.42; KotG pp.24-26); matches the estates' classes (#12183)
+ ig_bretonnia_yeomen:0 "Yeomen and Peasantry"
+ ig_bretonnia_yeomen_desc:0 "The yeomen, the highest a peasant may rise, and the peasants bound to their lord's land, who keep a tenth of what they grow. Most pray at a shrine of Shallya before they think of the Lady."
+ # Rules of Honour: canon (AB5 p.37); the trait and its text are invented (common/interest_group_traits/01_wh_bretonnia_traits.txt)
+ ig_trait_rules_of_honour:0 "Rules of Honour"
+ ig_trait_rules_of_honour_desc:0 "A knight draws no bow and flees no field. Where our honour is kept, our men do not break."
