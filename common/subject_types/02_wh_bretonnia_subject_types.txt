@@ -146,3 +146,70 @@ subject_type_wh_errantry_fief = {
 		value = 1	# vanilla protectorate
 	}
 }
+
+# The Royal Dukedom (#12197): the duchy of a duke the Fay Enchantress has crowned King, held by the crown for his reign
+# (Chris, 2026-12-05: "Use our own Royal Dukedom", over vanilla's personal union; then "becoming not a monarchy should
+# break it, forming brettonia should swallow it"). Set only by wh_fay_crowns_duke and
+# turned back into a Dukedom at the next accession by wh_royal_duchy_end (common/scripted_effects/02_wh_bretonnia_effects.txt).
+# The Dukedom's keys, with the personal union's ruler and diplomacy: the King rules it in person
+# (use_overlord_ruler = yes, as vanilla personal union :368), so it starts no plays of its own
+# (can_start_own_diplomatic_plays = no, :370). As the personal union, forming BRE annexes it
+# (annex_on_country_formation = yes, :369) and it ends when either side leaves monarchy (the pact's
+# requirement_to_maintain, common/diplomatic_actions/61_subject_wh_royal_duchy.txt, as vanilla
+# 22_subject_personal_union.txt). Every other way out is closed:
+#   - neither side can break it by choice;
+#   - the King cannot push it down to vassal or crown land: no lower, same or higher alternatives (the union lists vassal
+#     and crown land, :387-390);
+#   - no treaty trades it away (common/treaty_articles/30_transfer_subject.txt) and no war takes it.
+subject_type_wh_royal_duchy = {
+	allow_change_country_flag = no	# the duchy keeps its own arms
+	use_overlord_map_color = yes	# as the Dukedom
+	use_overlord_ruler = yes	# the King rules it in person (vanilla personal union :368)
+	annex_on_country_formation = yes	# forming BRE swallows it (vanilla personal union :369)
+	can_start_own_diplomatic_plays = no	# the King's diplomacy is its diplomacy (vanilla personal union :370)
+	join_overlord_wars = yes	# the feudal summons
+	can_have_subjects = yes	# its vassals stay its own
+	overlord_must_be_higher_rank = no	# a duchy may outrank the crown country
+	overlord_must_be_same_country_type = no	# as every vanilla type
+	use_for_release_country = no
+	gives_prestige_to_overlord = yes
+	can_offer_to_become_in_sway_offers = no
+	can_be_used_in_sway_offers = no
+	can_target_with_transfer_wargoal = no
+
+	diplomatic_action = wh_royal_duchy
+	re_establish_war_goal = wh_restore_dukedom	# a duchy freed by war is retaken as a Dukedom, as any duke
+
+	autonomy_level = 2	# as the Dukedom and the personal union
+	category = same_as_personal_union	# shares the overlord's ruler, as the personal union; what category drives is undocumented
+
+	valid_overlord_country_types = {
+		recognized
+	}
+
+	valid_subject_country_types = {
+		recognized
+		unrecognized
+	}
+
+	valid_overlord_ranks = {
+		great_power
+		major_power
+		minor_power
+		insignificant_power
+	}
+
+	valid_subject_ranks = {
+		great_power
+		major_power
+		minor_power
+		insignificant_power
+		unrecognized_major_power
+		unrecognized_regional_power
+		unrecognized_power
+	}
+
+	ai_value = {
+		value = 1
+	}
+}

@@ -558,6 +558,7 @@ on_new_ruler = {
 	on_actions = {
 		wh_kislev_north_on_new_ruler
 		wh_bretonnia_grail_quest_on_new_ruler # [#12194] common/on_actions/wh_bretonnia_grail_quest_on_actions.txt
+		wh_bretonnia_succession_on_new_ruler # [#12197] common/on_actions/wh_bretonnia_succession_on_actions.txt
 	}
 }
 

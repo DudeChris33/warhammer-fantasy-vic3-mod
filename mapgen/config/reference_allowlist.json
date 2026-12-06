@@ -118,13 +118,6 @@
       "item": "#10331"
     },
     {
-      "kind": "scripted_trigger",
-      "id": "wh_is_grail_knight",
-      "class": "unused",
-      "reason": "seam for the succession item: a King must be a Grail Knight (07_wh_bretonnia_triggers.txt # #12194); no caller until #12197 is built",
-      "item": "#12197"
-    },
-    {
       "kind": "event",
       "id": "generic_laws.2",
       "class": "unused",
@@ -473,6 +466,90 @@
       "class": "unused",
       "reason": "engine-derived key of the diplomatic action wh_dukedom (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
       "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_propose_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_ask_to_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_pact_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_notification_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_notification_break_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_notification_third_party_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_notification_third_party_break_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_effect_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_trigger_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_trigger_false_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
     },
     {
       "kind": "loc",

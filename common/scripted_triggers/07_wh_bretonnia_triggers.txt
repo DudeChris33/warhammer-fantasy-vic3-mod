@@ -156,6 +156,8 @@ wh_can_be_knighted = {
 
 # Character scope. Who may take the Questing Vow (table line 19, decision 2): a Knight of the Realm, or a Questing Knight
 # home unworthy, who is a general or the heir, never the ruler (for a duke the vow is abdication; succession is #12197).
+# [#12197] One ruler may ride: an Uncrowned King (wh_uncrowned_king), who must win the Grail to be crowned (design
+# table line 4). The modifier test is written out, not wh_is_uncrowned_king, which is defined further down.
 wh_can_ride_grail_quest = {
 	OR = {
 		has_trait = wh_knight_of_the_realm
@@ -164,8 +166,15 @@ wh_can_ride_grail_quest = {
 	OR = {
 		has_role_of_type = general
 		is_heir_of_own_country = yes
+		AND = {  # [#12197]
+			is_ruler_of_own_country = yes
+			owner ?= { has_modifier = wh_uncrowned_king }
+		}
 	}
-	is_ruler_of_own_country = no
+	OR = {  # [#12197] was: is_ruler_of_own_country = no
+		is_ruler_of_own_country = no
+		owner ?= { has_modifier = wh_uncrowned_king }
+	}
 	is_female = no
 	is_busy = no
 	character_is_valid_for_events = yes
@@ -249,4 +258,33 @@ wh_may_be_errantry_knight = {
 	wh_is_bretonnian_knight = yes
 	is_ruler_of_own_country = no
 	is_heir_of_own_country = no
+}
+
+# #12197 -------------------------------------------------------------------------------------------------------------
+# The crown and the Grail: who is King next (events/wh_bretonnia/wh_bretonnia_succession_events.txt). Canon: every King
+# must be a Grail Knight, crowned by the Fay Enchantress, who may choose among the peers when there is no worthy heir
+# (the epic dossier, wiki footnotes). The procedure is INVENTED on that rule (Chris, 2026-12-04: "B, table as written").
+# Triggers confirmed in docs/triggers.log: is_ruler_of_own_country, has_modifier, is_subject_type, is_adult. Event
+# targets (docs/event_targets.log): ruler, owner.
+
+# Character scope. Who may hold the crown: a Grail Knight (design table line 2).
+wh_is_fit_to_be_king = {
+	wh_is_grail_knight = yes
+}
+
+# Character scope. The King who rules uncrowned until he wins the Grail (design table line 4).
+wh_is_uncrowned_king = {
+	is_ruler_of_own_country = yes
+	owner ?= { has_modifier = wh_uncrowned_king }
+}
+
+# Country scope. A duke the Fay Enchantress may crown (design table line 3): a Dukedom of the crown whose ruler is a
+# grown Grail Knight.
+wh_may_be_crowned_duke = {
+	wh_is_bretonnian_duke = yes
+	is_subject_type = subject_type_wh_dukedom
+	ruler ?= {
+		wh_is_fit_to_be_king = yes
+		is_adult = yes
+	}
 }

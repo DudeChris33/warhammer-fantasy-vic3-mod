@@ -1,0 +1,14 @@
+﻿# Bretonnia: the crown and the Grail (#12197). Called from on_new_ruler's on_actions list in 00_code_on_actions.txt,
+# tagged [#12197], after #12194's wh_bretonnia_grail_quest_on_new_ruler (so a new ruler is already on the knightly
+# ladder). docs/on_actions.log gives the hook "Expected Scope: none"; the root is vanilla's own comment on it. The
+# effects are in common/scripted_effects/02_wh_bretonnia_effects.txt (# #12197).
+
+# Root = Character (the new ruler). Only in the country that holds the crown of Bretonnia.
+wh_bretonnia_succession_on_new_ruler = {
+	trigger = {
+		owner ?= { wh_holds_bretonnian_crown = yes }
+	}
+	effect = {
+		owner = { wh_crown_on_new_ruler = yes }
+	}
+}

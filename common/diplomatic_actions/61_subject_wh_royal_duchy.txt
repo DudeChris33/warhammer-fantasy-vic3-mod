@@ -1,0 +1,76 @@
+﻿# The Royal Dukedom pact (#12197): a crowned duke's own duchy, held by the crown for his reign. Type:
+# common/subject_types/02_wh_bretonnia_subject_types.txt. Shape of the Dukedom's 60_subject_wh_dukedom.txt: no one
+# proposes it (only wh_fay_crowns_duke makes it, by change_subject_type) and neither side can break it by choice. As
+# vanilla's personal union (22_subject_personal_union.txt) it ends when either side leaves monarchy (Chris, 2026-12-05:
+# "becoming not a monarchy should break it"). Whoever left monarchy is branded a traitor (Chris, 2026-12-05: "whoever
+# stopped being a monarchy should be branded a traitor"; wh_royal_duchy_break), and the two sides take vanilla's
+# 60-month truce.
+wh_royal_duchy = {
+	groups = {
+		general
+	}
+	show_in_lens = no
+
+	potential = {	# only wh_fay_crowns_duke creates it
+		always = no
+	}
+
+	pact = {
+		cost = 10
+		has_junior_participant = yes
+		maintenance_paid_by = first_country
+
+		relations_progress_per_day = 1
+		relations_improvement_max = 50
+
+		max_target_involvement = 5000
+		target_involvement_applies_to = source_country
+
+		subject_type = subject_type_wh_royal_duchy
+
+		second_modifier = {}
+
+		actor_can_break = {	# the King does not free his own duchy
+			always = no
+		}
+
+		target_can_break = {	# the duchy leaves only by the independence play or a change of government
+			always = no
+		}
+
+		requirement_to_maintain = {	# the crown country stays a monarchy (vanilla personal union)
+			trigger = {
+				country_has_monarchy_law = yes
+			}
+		}
+
+		requirement_to_maintain = {	# and so does the duchy
+			trigger = {
+				scope:target_country = {
+					country_has_monarchy_law = yes
+				}
+			}
+		}
+
+		manual_break_effect = {}
+
+		auto_break_effect = {	# root = the crown country, scope:target_country = the duchy (vanilla personal union)
+			wh_royal_duchy_break = yes
+			if = {	# the truce only for a monarchy break, in case the engine also runs this on other ends of the pact
+				limit = {
+					OR = {
+						country_has_monarchy_law = no
+						scope:target_country = { country_has_monarchy_law = no }
+					}
+				}
+				create_bidirectional_truce = { country = scope:target_country months = 60 }
+			}
+		}
+	}
+
+	ai = {
+		will_break = {
+			always = no
+		}
+	}
+}

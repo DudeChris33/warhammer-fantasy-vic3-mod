@@ -102,6 +102,11 @@ wh_grail_quest_begin = {
 	add_trait = wh_questing_knight
 	set_character_busy_and_immortal = yes
 	set_variable = wh_on_grail_quest
+	# [#12197] An Uncrowned King rides as King: the journal does not call him home for being the ruler.
+	if = {
+		limit = { is_ruler_of_own_country = yes }
+		set_variable = wh_rides_as_king
+	}
 	owner = {
 		set_variable = { name = wh_grail_quester value = prev }
 		add_journal_entry = { type = je_wh_bretonnia_grail_quest }
@@ -115,6 +120,7 @@ wh_grail_quest_end = {
 	var:wh_grail_quester ?= {
 		set_character_busy_and_immortal = no
 		remove_variable = wh_on_grail_quest
+		remove_variable = wh_rides_as_king  # [#12197]
 	}
 	remove_variable = wh_grail_quester
 	set_variable = { name = wh_grail_quest_cooldown value = yes days = 1825 }
@@ -414,5 +420,132 @@ wh_errantry_follow_crown = {
 				transfer_subject = scope:wh_errantry_fief_moved
 			}
 		}
+	}
+}
+
+# #12197 -------------------------------------------------------------------------------------------------------------
+# The crown and the Grail: who is King next (events/wh_bretonnia/wh_bretonnia_succession_events.txt, the hook in
+# common/on_actions/wh_bretonnia_succession_on_actions.txt). Canon: every King must be a Grail Knight; the Fay
+# Enchantress crowns him and may choose among the peers when the heir is unworthy (the epic dossier, wiki footnotes).
+# The procedure is INVENTED on that rule (Chris, 2026-12-04: "B, table as written": the chosen man takes the crown
+# country's throne, the crown does not move). His own duchy is a Royal Dukedom for his reign (subject_type_wh_royal_duchy,
+# Chris, 2026-12-05: "Use our own Royal Dukedom") and a Dukedom again at the next accession.
+# Effects confirmed in docs/effects.log: transfer_character, set_character_as_ruler, set_heir, change_subject_type,
+# add_modifier, remove_modifier, set_variable, remove_variable, save_scope_as, trigger_event. Event target: ruler.
+
+# Country scope (the crown holder): a new ruler. The royal duchy of the last reign goes back to a Dukedom and the last
+# reign's Uncrowned King modifier ends; then a Grail Knight rules with nothing more, the Fay Enchantress crowns a Grail
+# Knight duke if there is one (.1), or the new ruler reigns uncrowned (.2). The Fay's own crowning fires the hook again;
+# wh_fay_crowning (seven days, as vanilla's keep_current_ruler_var, 00_code_on_actions.txt:3038) lets it pass.
+wh_crown_on_new_ruler = {
+	if = {
+		limit = { NOT = { has_variable = wh_fay_crowning } }
+		wh_royal_duchy_end = yes
+		wh_uncrowned_king_end = yes
+		if = {
+			limit = {
+				NOT = { ruler ?= { wh_is_fit_to_be_king = yes } }
+				any_subject_or_below = { wh_may_be_crowned_duke = yes }
+			}
+			trigger_event = { id = wh_bretonnia_succession.1 popup = yes }
+		}
+		else_if = {
+			limit = {
+				NOT = { ruler ?= { wh_is_fit_to_be_king = yes } }
+			}
+			trigger_event = { id = wh_bretonnia_succession.2 popup = yes }
+		}
+	}
+}
+
+# Country scope (the crown holder), from wh_bretonnia_succession.1, which saves scope:wh_fay_chosen (the duke's ruler),
+# scope:wh_fay_duchy (his country) and scope:wh_passed_over (the ruler he replaces). The chosen man moves to the crown
+# country and is made its ruler in one block, as vanilla's rcw_install_leader does
+# (05_russian_civil_war_scripted_effects.txt). The passed-over man is kept as heir if he is still at court (table line
+# 3). The duchy becomes a Royal Dukedom and is told (.4).
+wh_fay_crowns_duke = {
+	save_scope_as = wh_crown_country
+	set_variable = { name = wh_fay_crowning days = 7 }
+	scope:wh_passed_over ?= { set_variable = wh_passed_over }
+	scope:wh_fay_chosen = {
+		transfer_character = scope:wh_crown_country
+		set_character_as_ruler = yes
+	}
+	if = {
+		limit = {
+			scope:wh_passed_over ?= {
+				is_character_alive = yes
+				owner ?= scope:wh_crown_country
+			}
+		}
+		set_heir = scope:wh_passed_over
+	}
+	scope:wh_fay_duchy = {
+		change_subject_type = subject_type_wh_royal_duchy
+		trigger_event = { id = wh_bretonnia_succession.4 popup = yes }
+	}
+	set_variable = { name = wh_royal_duchy value = scope:wh_fay_duchy }
+}
+
+# Country scope (the crown country), scope:target_country the duchy: the Royal Dukedom's auto_break_effect
+# (common/diplomatic_actions/61_subject_wh_royal_duchy.txt), run when either side has left monarchy. Whoever left it is
+# branded a traitor (Chris, 2026-12-05: "whoever stopped being a monarchy should be branded a traitor"):
+#   - the duchy: wh_mark_ducal_treason, as a duke who won the independence war, so the crown may take it back by
+#     wh_restore_dukedom, infamy-free;
+#   - the crown country: wh_ducal_traitor, and the duchy thinks worse of it (-30, the treason price). The duchy keeps
+#     wh_bretonnian_duke: it broke no faith. wh_mark_ducal_treason is not used here, as it takes relations from the crown
+#     holder, who is this country. Nothing yet acts on a traitor crown: wh_restore_dukedom is the crown holder's alone.
+wh_royal_duchy_break = {
+	save_scope_as = wh_royal_duchy_crown
+	scope:target_country = {
+		if = {
+			limit = { country_has_monarchy_law = no }
+			wh_mark_ducal_treason = yes
+		}
+	}
+	if = {
+		limit = { country_has_monarchy_law = no }
+		set_variable = wh_ducal_traitor
+		scope:target_country = {
+			change_relations = { country = scope:wh_royal_duchy_crown value = -30 }
+		}
+	}
+}
+
+# Country scope (the crown holder): the reign that held a Royal Dukedom is over, and the duchy is a Dukedom of the
+# crown again. A duchy that has left the crown in the meantime (the independence war, a change of government, or annexed
+# when BRE formed) is left alone.
+wh_royal_duchy_end = {
+	if = {
+		limit = {
+			var:wh_royal_duchy ?= { is_subject_type = subject_type_wh_royal_duchy }
+		}
+		var:wh_royal_duchy = { change_subject_type = subject_type_wh_dukedom }
+	}
+	remove_variable = wh_royal_duchy
+}
+
+# Country scope (the crown holder): the King rules uncrowned (table line 4). Removed before added, so nothing stacks.
+wh_uncrowned_king_begin = {
+	remove_modifier = wh_uncrowned_king
+	add_modifier = { name = wh_uncrowned_king }
+}
+
+# Country scope: the uncrowned reign is over (a new King, or the Grail won, .3).
+wh_uncrowned_king_end = {
+	if = {
+		limit = { has_modifier = wh_uncrowned_king }
+		remove_modifier = wh_uncrowned_king
+	}
+}
+
+# Country scope (the knight's country), from wh_bretonnia_grail_quest.10 when the Grail is won (scope:wh_grail_knight):
+# an Uncrowned King who comes home a Grail Knight is crowned at the chapel (.3).
+wh_crown_grail_won = {
+	if = {
+		limit = {
+			scope:wh_grail_knight ?= { wh_is_uncrowned_king = yes }
+		}
+		trigger_event = { id = wh_bretonnia_succession.3 popup = yes }
 	}
 }
