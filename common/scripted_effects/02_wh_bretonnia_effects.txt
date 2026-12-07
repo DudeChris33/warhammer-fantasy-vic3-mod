@@ -699,7 +699,10 @@ wh_royal_duchy_break = {
 	save_scope_as = wh_royal_duchy_crown
 	scope:target_country = {
 		if = {
-			limit = { country_has_monarchy_law = no }
+			limit = {
+				country_has_monarchy_law = no
+				wh_is_bretonnian_duke = yes	# [#12774 review] not twice, if wh_bretonnian_left_monarchy branded it first
+			}
 			wh_mark_ducal_treason = yes
 		}
 	}
@@ -1215,6 +1218,18 @@ wh_bretonnian_left_monarchy = {
 				remove_diplomatic_pact = {
 					country = scope:wh_traitor
 					type = wh_dukedom
+				}
+			}
+		}
+		else_if = {	# [#12774 review] a Royal Dukedom, the same; its pact's auto_break_effect takes no truce for this
+			limit = {
+				is_subject_type = subject_type_wh_royal_duchy
+				overlord ?= { wh_holds_bretonnian_crown = yes }
+			}
+			overlord = {
+				remove_diplomatic_pact = {
+					country = scope:wh_traitor
+					type = wh_royal_duchy
 				}
 			}
 		}
