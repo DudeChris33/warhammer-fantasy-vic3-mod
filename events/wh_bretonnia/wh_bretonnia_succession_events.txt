@@ -179,3 +179,113 @@ wh_bretonnia_succession.4 = {
 		ai_chance = { base = 0 }
 	}
 }
+
+# [#12774] Bretonnia stays a realm of monarchies (Chris, DM 2026-12-05 21:34-21:36). Fired by the # #12774 effects in
+# common/scripted_effects/02_wh_bretonnia_effects.txt. Every rule is INVENTED; canon frame: the King rules by the Lady's
+# blessing, and a lord who breaks faith is a traitor (the epic dossier).
+
+# The Lady Withdraws Her Blessing. Root: the old crown holder, which has left monarchy; the crown has passed to
+# scope:wh_new_king (wh_bretonnian_crown_pass).
+wh_bretonnia_succession.5 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_succession.5.t
+	desc = wh_bretonnia_succession.5.d
+	flavor = wh_bretonnia_succession.5.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_succession.5.a
+		default_option = yes
+	}
+}
+
+# The Crown Comes to Us. Root: the new King (wh_bretonnian_crown_pass).
+wh_bretonnia_succession.6 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_succession.6.t
+	desc = wh_bretonnia_succession.6.d
+	flavor = wh_bretonnia_succession.6.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_succession.6.a
+		default_option = yes
+		custom_tooltip = wh_bretonnia_succession.6.a.tt
+	}
+}
+
+# The Realm Takes Up Arms. Root: the country that left monarchy, the day the crown opens the war on it
+# (wh_bretonnian_call_to_arms).
+wh_bretonnia_succession.7 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_succession.7.t
+	desc = wh_bretonnia_succession.7.d
+	flavor = wh_bretonnia_succession.7.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_succession.7.a
+		default_option = yes
+		custom_tooltip = wh_bretonnia_succession.7.a.tt
+	}
+}
+
+# The Realm Is Broken. Root: the old crown holder, when no monarchy is left to take the crown
+# (wh_bretonnian_realm_collapse).
+wh_bretonnia_succession.8 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_succession.8.t
+	desc = wh_bretonnia_succession.8.d
+	flavor = wh_bretonnia_succession.8.f
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_succession.8.a
+		default_option = yes
+		custom_tooltip = wh_bretonnia_succession.8.a.tt
+	}
+}

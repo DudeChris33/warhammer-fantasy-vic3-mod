@@ -1622,6 +1622,9 @@ on_law_enactment_ended = {
 # enacted. Therefore using the `currently_enacting_law` link will return the
 # null law
 on_law_activated = {
+	on_actions = {
+		wh_bretonnia_on_law_activated # [#12774] common/on_actions/wh_bretonnia_succession_on_actions.txt
+	}
 	effect = {
 		owner = {
 			if = { # If a currently enacting law is invalidated by an activated law, stop enacting it
