@@ -59,6 +59,13 @@ dp_wh_errantry_war = {
 		wh_may_proclaim_errantry_war = yes
 		wh_is_errantry_war_target = yes
 		wh_errantry_war_ai_can_win = yes
+		trigger_if = {	# [#12199] during the ten-year wait, only the one Redemption of Mousillon
+			limit = { has_global_variable = wh_errantry_war_cooldown }
+			custom_tooltip = {
+				text = wh_mousillon_redemption_exempt_tt
+				c:MOU ?= scope:target_country
+			}
+		}
 	}
 
 	on_weekly_pulse = {

@@ -97,13 +97,6 @@
       "item": "#7820"
     },
     {
-      "kind": "scripted_effect",
-      "id": "wh_mousillon_restoration_claim",
-      "class": "unused",
-      "reason": "row 6 of #12202: the restored MOU's claim on old Mousillon; #12199's ending 4a (not built yet) calls it, and that build deletes this row",
-      "item": "#12202"
-    },
-    {
       "kind": "scripted_trigger",
       "id": "wh_pop_lizardmen_not_skink_or_kroxigor",
       "class": "unused",

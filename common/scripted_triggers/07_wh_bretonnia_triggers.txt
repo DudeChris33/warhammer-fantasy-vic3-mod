@@ -323,11 +323,40 @@ wh_borders_mousillon = {
 # Country scope. True for the crown holder while Mousillon stands outside the bond of the dukes: the cordon journal's
 # is_shown_when_inactive and possible. A redeemed Mousillon (a duke of the crown again, #12199 phase 4a) ends it, and so
 # does either ending (wh_mousillon_cordon_ended, set by 4b and 4c), so a crown move (#12197) never reopens it.
+# Part 2 (phase 3 and 4a) keeps it true in three more cases, so the journal is still open when the King decides the
+# spoils: while a Redemption war runs (wh_mousillon_redemption_war; Mousillon may fall at the peace, days before the war
+# is closed), for thirty days after it ends (wh_mousillon_redemption_grace), and once Mousillon is redeemed
+# (wh_mousillon_restored), until the journal's 4a outcome closes it.
 wh_mousillon_cordon_stands = {
 	wh_holds_bretonnian_crown = yes
 	NOT = { has_global_variable = wh_mousillon_cordon_ended }
-	exists = c:MOU
-	c:MOU ?= { wh_is_bretonnian_duke = no }
+	OR = {
+		c:MOU ?= { wh_is_bretonnian_duke = no }
+		has_global_variable = wh_mousillon_redemption_war
+		has_global_variable = wh_mousillon_redemption_grace
+		has_global_variable = wh_mousillon_restored
+	}
+}
+
+# Country scope (the crown holder). Phase 3: the one Errantry War against Mousillon proclaimed during the ten-year wait
+# (the seam #12196 named). wh_may_proclaim_errantry_war reads it; the play's possible then admits only Mousillon as the
+# target. Spent when that war begins (wh_mousillon_redemption_begins).
+wh_mousillon_redemption_exempt = {
+	NOT = { has_global_variable = wh_mousillon_exemption_used }
+	wh_mousillon_cordon_stands = yes
+}
+
+# Country scope (the King, in wh_errantry_war.20). Ending 4a may be chosen: an Errantry War took Castle Mousillon from
+# Mousillon, which fell with it (its tag is free for the new duke), and the King still holds the state.
+wh_may_redeem_mousillon = {
+	NOT = { exists = c:MOU }
+	NOT = { has_global_variable = wh_mousillon_cordon_ended }
+	s:STATE_CASTLE_MOUSILLON = {
+		any_scope_state = {
+			owner = root
+			has_variable = wh_errantry_spoils
+		}
+	}
 }
 
 # #12696 -------------------------------------------------------------------------------------------------------------
@@ -407,7 +436,10 @@ wh_may_proclaim_errantry_war = {
 	}
 	custom_tooltip = {
 		text = wh_errantry_war_cooldown_tt
-		NOT = { has_global_variable = wh_errantry_war_cooldown }
+		OR = {
+			NOT = { has_global_variable = wh_errantry_war_cooldown }
+			wh_mousillon_redemption_exempt = yes	# [#12199] once, against Mousillon only (the play's possible)
+		}
 	}
 }
 

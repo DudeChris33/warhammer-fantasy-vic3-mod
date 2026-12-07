@@ -256,6 +256,16 @@ wh_errantry_war.20 = {
 		wh_errantry_grant_spoils = yes
 		ai_chance = { base = 20 }
 	}
+
+	option = {	# [#12199] (e) Mousillon taken: redeem it as the fourteenth dukedom under a new duke (ending 4a)
+		name = wh_errantry_war_20_redeem_mousillon
+		trigger = {
+			wh_may_redeem_mousillon = yes
+		}
+		custom_tooltip = wh_errantry_war_20_redeem_mousillon_tt
+		wh_mousillon_restore = yes
+		ai_chance = { base = 200 }
+	}
 }
 
 # The King's Gift (row C). Root: the duke who was granted the spoils.

@@ -43,8 +43,14 @@ wh_mousillon_dread = {
 }
 
 # Country, ten years: the knights demand that the King redeem Mousillon by Errantry (wh_bretonnia_mousillon.4). Phase 3
-# of this journal (with #12196's Errantry War) will lift it when the war is proclaimed.
+# lifts it when an Errantry War on Mousillon begins (wh_mousillon_redemption_begins).
 wh_knights_demand_redemption = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
 	interest_group_ig_landowners_approval_add = -3
+}
+
+# Country, ten years: the King who redeemed Mousillon and restored the fourteenth dukedom (ending 4a, wh_mousillon_restore).
+wh_mousillon_redeemed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 20
 }
