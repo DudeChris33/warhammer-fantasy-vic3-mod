@@ -481,6 +481,7 @@ wh_mousillon_restore = {
 # administration also waits a day, 00_colonial_administration_buttons.txt:124).
 wh_errantry_war_spoils = {
 	trigger_event = { id = wh_errantry_war.20 days = 1 popup = yes }
+	trigger_event = { id = wh_errantry_war.13 days = 2 }	# [#12697] a petitioned war that took nothing forgets its petitioner
 }
 
 # Country scope (the King). The spoils are settled: every marker in the world comes off, not only the King's, so a state
@@ -1109,4 +1110,66 @@ wh_mousillon_restoration_claim = {
 wh_mark_duke_freed = {
 	remove_variable = wh_bretonnian_duke
 	set_variable = wh_duke_freed
+}
+
+# #12697 -------------------------------------------------------------------------------------------------------------
+# A duke petitions the King for an Errantry War (common/diplomatic_actions/62_wh_errantry_petition.txt). The King answers
+# in wh_errantry_war.10. Chris's table (approved 2026-12-05; row 4 ruled 17:03, detail accepted 17:52): the duke backs the
+# King's war from the first day and holds no goal; if the war takes land, wh_errantry_war.20 may grant it to him. Every
+# rule and number is INVENTED. Effects confirmed in docs/effects.log: create_diplomatic_play, set_variable,
+# remove_variable, set_global_variable, remove_global_variable, add_liberty_desire, change_relations, trigger_event,
+# save_scope_as. Event target: capital (docs/event_targets.log).
+
+# Country scope (the King); needs scope:target_country and scope:wh_errantry_petitioner (wh_errantry_war.10's immediate).
+# He proclaims the war (rows 4 and 5): #12196's play against the enemy, with the duke as a backer and one goal, the
+# King's, on the enemy's capital. The petitioner is remembered for the spoils (wh_errantry_war_petitioner, read by
+# wh_errantry_war.20; cleared by wh_errantry_spoils_clear, or by wh_errantry_war.13 when the war took nothing).
+wh_errantry_petition_proclaim = {
+	scope:target_country = {
+		capital = { save_scope_as = wh_errantry_petition_capital }
+	}
+	create_diplomatic_play = {
+		type = dp_wh_errantry_war
+		target_country = scope:target_country
+		add_initiator_backers = { scope:wh_errantry_petitioner }
+		add_war_goal = {
+			holder = root
+			type = wh_errantry_conquest
+			target_state = scope:wh_errantry_petition_capital
+		}
+	}
+	set_variable = { name = wh_errantry_war_petitioner value = scope:wh_errantry_petitioner }
+	wh_errantry_petition_clear = yes
+	scope:wh_errantry_petitioner = {
+		trigger_event = { id = wh_errantry_war.11 popup = yes }
+	}
+}
+
+# Country scope (the King); needs scope:wh_errantry_petitioner. He refuses (row 7): the duke grows less loyal and
+# colder, is told, and no duke may petition for a year (row 8).
+wh_errantry_petition_refuse = {
+	scope:wh_errantry_petitioner = {
+		add_liberty_desire = 5
+		change_relations = { country = root value = -10 }
+		trigger_event = { id = wh_errantry_war.12 popup = yes }
+	}
+	set_global_variable = { name = wh_errantry_petition_refused days = 365 }
+	wh_errantry_petition_clear = yes
+}
+
+# Country scope (the King). The petition is answered: its two records and the realm's lock come off. Never touches
+# wh_errantry_war_petitioner, which lives until the war's spoils are settled.
+wh_errantry_petition_clear = {
+	if = {
+		limit = { has_variable = wh_errantry_petitioner }
+		remove_variable = wh_errantry_petitioner
+	}
+	if = {
+		limit = { has_variable = wh_errantry_petition_target }
+		remove_variable = wh_errantry_petition_target
+	}
+	if = {
+		limit = { has_global_variable = wh_errantry_petition_open }
+		remove_global_variable = wh_errantry_petition_open
+	}
 }
