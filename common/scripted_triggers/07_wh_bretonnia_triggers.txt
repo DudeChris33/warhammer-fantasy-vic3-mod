@@ -323,14 +323,16 @@ wh_borders_mousillon = {
 # Country scope. True for the crown holder while Mousillon stands outside the bond of the dukes: the cordon journal's
 # is_shown_when_inactive and possible. A redeemed Mousillon (a duke of the crown again, #12199 phase 4a) ends it, and so
 # does either ending (wh_mousillon_cordon_ended, set by 4b and 4c), so a crown move (#12197) never reopens it.
-# Part 2 (phase 3 and 4a) keeps it true in two more cases, so the journal is still open when the King decides the
-# spoils: for thirty days after a Redemption war ends (wh_mousillon_redemption_grace; Mousillon may have fallen with its
-# only state), and once Mousillon is redeemed (wh_mousillon_restored), until the journal's 4a outcome closes it.
+# Part 2 (phase 3 and 4a) keeps it true in three more cases, so the journal is still open when the King decides the
+# spoils: while a Redemption war runs (wh_mousillon_redemption_war; Mousillon may fall at the peace, days before the war
+# is closed), for thirty days after it ends (wh_mousillon_redemption_grace), and once Mousillon is redeemed
+# (wh_mousillon_restored), until the journal's 4a outcome closes it.
 wh_mousillon_cordon_stands = {
 	wh_holds_bretonnian_crown = yes
 	NOT = { has_global_variable = wh_mousillon_cordon_ended }
 	OR = {
 		c:MOU ?= { wh_is_bretonnian_duke = no }
+		has_global_variable = wh_mousillon_redemption_war
 		has_global_variable = wh_mousillon_redemption_grace
 		has_global_variable = wh_mousillon_restored
 	}

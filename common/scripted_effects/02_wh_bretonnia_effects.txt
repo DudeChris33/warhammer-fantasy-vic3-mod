@@ -1089,8 +1089,7 @@ wh_assign_bretonnia_state_names = {
 
 # [#12202] Country scope (MOU, restored). Row 6, the loremaster's verdict (2026-12-04, medium confidence): Lyonesse keeps
 # old Mousillon (annexed after 1814: Barons of the Dead p10; Lyonen-ruled in 2502: Knights of the Grail pp74-76), and a
-# restored Mousillon gains only a claim on it, INVENTED. Called by #12199's ending 4a (the restoration), which that
-# item's build adds; nothing here calls it.
+# restored Mousillon gains only a claim on it, INVENTED. Called by #12199's ending 4a (wh_mousillon_restore).
 wh_mousillon_restoration_claim = {
 	save_scope_as = wh_restored_mousillon
 	s:STATE_MOUSILLON = {
