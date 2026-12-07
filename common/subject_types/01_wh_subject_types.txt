@@ -1,0 +1,74 @@
+﻿# The mod's own subject types. Vanilla's common/subject_types/00_subject_types.txt still loads (the folder is not in replace_paths).
+# Board item #12134 (epic #12130). Every key below is one the nine vanilla types use (vanilla 00_subject_types.txt).
+
+# The Imperial Elector: the ten Electors and the Moot under the crown holder (REI at the start).
+# Why not subject_type_protectorate: vanilla's protectorate has overlord_must_be_higher_rank = yes, and every rank from
+# minor_power up sets enforce_subject_rank_check (vanilla common/country_ranks/00_country_ranks.txt), so a protectorate can
+# never rank at or above its overlord. That caps every Elector below Reikland, stops Stirland (itself a subject) from
+# holding Sylvania, and would break the pacts when the crown moves to a lower-ranked house. This type has
+# overlord_must_be_higher_rank = no (as subject_type_personal_union, vanilla :374).
+# Canon behind the flags: Electors keep their own armies, taxes, courts and coin and fight each other (Averland against the
+# Moot 2502, Stirland against Talabecland, the wars of 2512); an Emperor holds only what the Electors concede.
+# Pact: common/diplomatic_actions/58_subject_wh_elector.txt. The Elector may walk out at liberty desire 80 or more through the
+# action wh_leave_the_empire in the same file (Chris, 2026-11-28: "elector pacts should be breakable, like how marienburg
+# did"; 2026-12-03: shown always, clickable at the threshold); the crown's road back is the war goal wh_restore_elector
+# (re_establish_war_goal below).
+subject_type_wh_elector = {
+	allow_change_country_flag = no	# Electors keep their own arms
+	use_overlord_map_color = no	# each Elector keeps its colour; the bloc map mode shows the Empire
+	use_overlord_ruler = no
+	annex_on_country_formation = no	# forming EMP does not swallow the Electors; #12144 decides by script
+	can_start_own_diplomatic_plays = yes	# Electors fight each other
+	join_overlord_wars = no	# owed troops come by the crown's call (the wh_imperial_muster modifier), not in every war
+	can_have_subjects = yes	# Stirland over Sylvania
+	overlord_must_be_higher_rank = no	# the fix: no rank cap on Electors
+	overlord_must_be_same_country_type = no	# the Moot is unrecognized
+	use_for_release_country = no
+	gives_prestige_to_overlord = yes	# the Emperor's standing rests on the Empire
+	can_offer_to_become_in_sway_offers = no	# outsiders cannot buy an Elector
+	can_be_used_in_sway_offers = no
+	can_target_with_transfer_wargoal = no	# nor take one by war
+
+	diplomatic_action = wh_elector
+	re_establish_war_goal = wh_restore_elector	# an Elector freed by war is retaken as an Elector, infamy-free
+
+	autonomy_level = 2	# as protectorate
+	category = same_as_puppet	# as protectorate
+
+	# Empty lists: no vanilla type writes an empty alternatives list (vanilla omits one list per type, never all three).
+	# Unverified that the parser accepts them; if error.log objects, omit the keys. The Emperor cannot reduce an Elector
+	# (canon: no Elector acknowledges it) and an Elector leaves by wh_leave_the_empire or the independence play.
+	lower_autonomy_subject_type_alternatives = { }
+	higher_autonomy_subject_type_alternatives = { }
+	same_autonomy_subject_type_alternatives = { }
+
+	valid_overlord_country_types = {
+		recognized
+	}
+
+	valid_subject_country_types = {
+		recognized
+		unrecognized
+	}
+
+	valid_overlord_ranks = {
+		great_power
+		major_power
+		minor_power
+		insignificant_power
+	}
+
+	valid_subject_ranks = {
+		great_power
+		major_power
+		minor_power
+		insignificant_power
+		unrecognized_major_power
+		unrecognized_regional_power
+		unrecognized_power
+	}
+
+	ai_value = {
+		value = 1	# as protectorate
+	}
+}

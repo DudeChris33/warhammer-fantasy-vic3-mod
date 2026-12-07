@@ -130,14 +130,6 @@ VSY = {
 	}
 }
 
-VEM = {
-	flag_definition = {
-		coa = VEM
-		priority = 100
-		trigger = { always = yes }
-	}
-}
-
 MAR = {
 	flag_definition = {
 		coa = MAR

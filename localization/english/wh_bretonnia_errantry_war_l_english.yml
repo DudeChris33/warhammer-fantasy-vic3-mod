@@ -1,0 +1,55 @@
+﻿l_english:
+ # Bretonnia: the Errantry War (#12196): common/diplomatic_plays/02_wh_bretonnia_plays.txt (dp_wh_errantry_war),
+ # common/journal_entries/wh_bretonnia_errantry_war.txt, common/static_modifiers/wh_bretonnia_errantry_war_modifiers.txt,
+ # events/wh_bretonnia/wh_bretonnia_errantry_war_events.txt (.1-.4; #12696's .20-.21 are in wh_bretonnia_l_english.yml).
+ # Citations are the epic dossier's wiki footnotes, not first-hand reads.
+
+ # invented: the play, modelled on vanilla's conquer_state keys (diplomatic_plays_l_english.yml), as dp_wh_restore_dukedom
+ dp_wh_errantry_war:0 "Errantry War"
+ dp_wh_errantry_war_tooltip:0 "#header Proclaim an $dp_wh_errantry_war$ [concept_diplomatic_play]#!\n$TOOLTIP_DELIMITER$\n$dp_wh_errantry_war_desc$"
+ dp_wh_errantry_war_desc:0 "Call the knights of Bretonnia to an Errantry War against an enemy of the realm, to take its land as $war_goal_wh_errantry_conquest_type_name$. Costs no [concept_infamy]. The dukes ride with their King, and every knight who wins a battle rises on the knightly ladder when the war is won."
+ wh_errantry_war_none_running_tt:0 "No Errantry War is under way"
+ wh_errantry_war_cooldown_tt:0 "Ten years have passed since the last Errantry War ended, or the one Redemption of Mousillon is still to be ridden"
+
+ # Source: the three Errantry Wars before 2502 and the grand campaign (dossier); invented wording
+ je_wh_bretonnia_errantry_war:0 "The Errantry War"
+ je_wh_bretonnia_errantry_war_reason:0 "The King has proclaimed an Errantry War, and the knights of Bretonnia ride to win their spurs and keep what they conquer. If the war is won, every knight who has won a battle in it will rise; if it is lost, the crown will pay for it."
+ wh_errantry_war_won_tt:0 "The war is over, and the knights have taken what they rode for"
+ wh_errantry_war_lost_tt:0 "The war is over, and nothing was won"
+
+ # invented
+ wh_errantry_war_proclaimed:0 "Errantry War Proclaimed"
+ wh_errantry_war_proclaimed_desc:0 "The King has proclaimed an Errantry War. Knights flock to the banner, eager for glory and for land of their own."
+ wh_errantry_war_answered:0 "Answered the King's Call"
+ wh_errantry_war_answered_desc:0 "Our duke rides with the King in the Errantry War, and our knights ride with him."
+ wh_errantry_war_triumph:0 "Triumph of Errantry"
+ wh_errantry_war_triumph_desc:0 "The Errantry War was won. The King's knights came home with new lands and new honours, and the realm remembers who led them."
+ wh_errantry_war_host_lost:0 "The Host Is Lost"
+ wh_errantry_war_host_lost_desc:0 "The Errantry War ended in failure. The realm mourns the knights who did not come home, and the barons ask whether the King should have called them out at all."
+
+ # Source: the King alone declares an Errantry War (dossier); invented wording
+ wh_errantry_war.1.t:0 "The Errantry War Is Proclaimed"
+ wh_errantry_war.1.d:0 "From the steps of the palace the heralds cry the King's word to every corner of the realm: an Errantry War against [SCOPE.sCountry('wh_errantry_war_foe').GetName]. Every knight who would win his spurs, and every lord who would win new lands, is to ride to the royal banner."
+ wh_errantry_war.1.f:0 "\"For the Lady and the King!\""
+ wh_errantry_war.1.a:0 "For the Lady and the King!"
+ wh_errantry_war.1.b:0 "Let every knight win his spurs"
+
+ # Source: young knights flock to an Errantry War (dossier); invented wording
+ wh_errantry_war.2.t:0 "The Knights Flock to the Banner"
+ wh_errantry_war.2.d_young:0 "They come from every dukedom, the younger sons of barons and the heirs of distant manors, their armour bright and their pennants new. Not one of them has a domain of his own, and every one of them means to come home with one."
+ wh_errantry_war.2.d_peasants:0 "Behind the knights march the peasant levies and the bowmen, as they always have, and the camp followers with their carts. The heralds count the lances in the thousands, and still more ride in each week."
+ wh_errantry_war.2.f:0 "\"A knight without land is a knight without a war.\""
+ wh_errantry_war.2.a:0 "Glory awaits them"
+
+ # Source: knights keep what they conquer (dossier); invented wording
+ wh_errantry_war.3.t:0 "The Knights Return"
+ wh_errantry_war.3.d:0 "The Errantry War is won. The knights ride home under their banners to the sound of trumpets, and the King gives honours to those who won his battles. The young men who rode out as Knights Errant come home Knights of the Realm."
+ wh_errantry_war.3.f:0 "\"They rode out boys and came home lords.\""
+ wh_errantry_war.3.a:0 "Honour to the victors!"
+ wh_errantry_war.3.a.tt:0 "Every knight of the crown or its dukes who won a battle in the war rises one stage on the knightly ladder."
+
+ # Source: the host that vanished in Death Pass, 2488 (dossier); invented wording
+ wh_errantry_war.4.t:0 "The Host Is Lost"
+ wh_errantry_war.4.d:0 "The Errantry War is over, and it has won nothing. Too many banners will not come home, and in the halls of the dukes the barons whisper that the King led them out for his own glory and left them to die."
+ wh_errantry_war.4.f:0 "\"Remember Death Pass.\""
+ wh_errantry_war.4.a:0 "We will remember them"

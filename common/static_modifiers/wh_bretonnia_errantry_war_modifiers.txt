@@ -1,0 +1,30 @@
+﻿# Bretonnia: the Errantry War (#12196), common/journal_entries/wh_bretonnia_errantry_war.txt. Chris's table rows 5, 6
+# and 9 (approved 2026-12-04, Steve's comment 241804 on #12196). Every value is INVENTED. Modifier types confirmed in
+# docs/modifiers.log. The landowners stand in for the knights' interest group until #12193 lands (row 5).
+
+# Country, for the war (wh_errantry_war_begin to wh_errantry_war_close): the King has proclaimed an Errantry War.
+wh_errantry_war_proclaimed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	unit_morale_recovery_mult = 0.1
+	interest_group_ig_landowners_approval_add = 2
+	country_prestige_add = 10
+}
+
+# Country, for the war: a duke who answered the King's call (row 6).
+wh_errantry_war_answered = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	unit_morale_recovery_mult = 0.1
+}
+
+# Country, ten years: the Errantry War was won (row 9).
+wh_errantry_war_triumph = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+# Country, ten years: the host was lost, by defeat or white peace (row 9).
+wh_errantry_war_host_lost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_add = -10
+	country_legitimacy_base_add = -5
+}

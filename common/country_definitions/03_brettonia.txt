@@ -20,6 +20,14 @@
 # right land: after a state rename or regeneration, remap capitals by seat hub (peoples.md).
 # Country display names/adjectives live in localization/english/countries_brettonia_l_english.yml.
 # The BRE formation rule lives in common/country_formation/03_brettonia_formables.txt.
+# [#12183] social_hierarchy = bretonnian_estates (the estates of Bretonnia; its law group is
+# lawgroup_bretonnian_estates, start law law_peasants_duty_enforced) sits after tier, as in 19_lustria.txt, on BRE,
+# the thirteen dukedoms and MOU; MOR, SKZ and the wood-elf realms do not take it. A releasable Bretonnian tag takes
+# it too, or it loses the law group on release. Two lines are decisions of #12183, open with Chris, built on their
+# first option: MOU keeps the estates (decision 3; inert until its commoners carry heritage_bretonnian_human, #12191;
+# to drop it, delete MOU's line here and give the 13 other tags their own laws row in
+# mapgen/config/country_history/03_brettonia.json instead of the baseline row), and a formed BRE keeps them
+# (decision 4; to drop it, delete BRE's line).
 
 ################ BRE — Bretonnia; the formable kingdom of the united dukedoms ################
 # Formable only: bretonnian ONLY. The mousillon culture is excluded — the cursed dukedom is
@@ -29,6 +37,7 @@ BRE = {
 	color = { 46 80 148 }
 	country_type = recognized
 	tier = kingdom
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_COURONNE # Couronne, held by COU at start
 }
@@ -42,6 +51,7 @@ COU = {
 	color = { 66 104 168 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_COURONNE
 }
@@ -52,6 +62,7 @@ LYO = {
 	color = { 96 140 196 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	# C1: the Lyonesse city hub is in STATE_LYONESSE.
 	capital = STATE_LYONESSE
@@ -63,6 +74,7 @@ ART = {
 	color = { 157 143 68 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_ARTOIS
 }
@@ -74,6 +86,7 @@ GIS = {
 	color = { 122 92 150 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_GISOREUX
 }
@@ -84,6 +97,7 @@ MNF = {
 	color = { 88 112 128 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	# C1: the Montfort city hub is in STATE_MONTFORT.
 	capital = STATE_MONTFORT
@@ -95,6 +109,7 @@ BAS = {
 	color = { 196 168 72 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_BASTONNE
 }
@@ -105,6 +120,7 @@ AQU = {
 	color = { 42 122 138 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_AQUITAINE
 }
@@ -115,6 +131,7 @@ QUE = {
 	color = { 76 132 90 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_QUENELLES
 }
@@ -125,8 +142,9 @@ CAR = {
 	color = { 176 96 52 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
-	capital = STATE_WEST_CARCASSONNE # Carcassonne
+	capital = STATE_CARCASSONNE # Carcassonne
 }
 
 ################ BRI — Brionne; the river dukedom of hard men ################
@@ -135,6 +153,7 @@ BRI = {
 	color = { 148 62 74 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_BRIONNE
 }
@@ -145,6 +164,7 @@ BOR = {
 	color = { 122 48 96 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_BORDELEAUX
 }
@@ -155,6 +175,7 @@ LAN = {
 	color = { 59 148 164 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_L_ANGUILLE
 }
@@ -165,19 +186,59 @@ PAR = {
 	color = { 158 158 178 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { bretonnian }
 	capital = STATE_PARRAVON
 }
 
-################ MOU — Mousillon; the cursed dukedom ################
+# #12202: two realms a player can release (common/country_creation/03_bretonnia_releasables.txt). Each owns nothing at
+# the start and keeps its capital because its release list gives it land (peoples.md, capital exception to C3). A
+# release by the King or a duke lands as a Dukedom (wh_bretonnia_releasables_on_actions.txt). Colours are new, not a
+# culture colour: CIELAB dE76 at least 10 from every neighbouring owner and 6 from every other tag.
+
+################ MCO — the Marches of Couronne; the Earl's march toward the Wasteland ################
+# Canon name and fief: an earl's march inside Couronne, "not a dukedom, may eventually become one", whose Earl
+# Adalbert would hold it directly from the King (Knights of the Grail pp29, 70). The releasable realm is INVENTED.
+# Colour: a lighter Couronne blue, dE 10.7 from COU.
+
+MCO = {
+	color = { 70 120 200 }
+	country_type = recognized
+	tier = principality
+	social_hierarchy = bretonnian_estates
+	cultures = { bretonnian }
+	capital = STATE_MARCHES_OF_COURONNE # inside its release list (capital exception to C3)
+}
+
+################ CUI — Cuileux; the dukedom lost to the Orcs in 930 ################
+# Canon name: one of the two dukedoms lost before 979, overrun by Gragabad's Orcs in 930; its land is Quenelles's in
+# 2502, and canon gives only a peasant "heir of Cuileux" (Knights of the Grail pp14-16, 89-90). The restored realm is
+# INVENTED (Chris, 2026-12-04, question 1895 row 3). Colour: a pale forest green, dE 13.2 from QUE.
+
+CUI = {
+	color = { 100 160 130 }
+	country_type = recognized
+	tier = principality
+	social_hierarchy = bretonnian_estates
+	cultures = { bretonnian }
+	capital = STATE_GRAVE_OF_CUILEUX # inside its release list (capital exception to C3)
+}
+
+################ MOU — Mousillon; the cursed dukedom under the Red Duke ################
+# Ruler: the Red Duke (TW: Total War: Warhammer III's start position gives the Mousillon region to
+# the faction wh_main_vmp_mousillon, whose permitted general is wh_dlc05_vmp_red_duke; Chris,
+# 2026-11-29, "give to red duke"; #12182). Canon has the dukedom vacant since 2300 and the Red Duke
+# at large in the Forest of Chalons; the mod follows Total War. His character is #12188's.
 # Deliberately off-palette: the sickly green-black of the mousillon culture, reading as apart
 # from the heraldic blue-and-gold of the other thirteen. Recognized on paper — the duchy
-# still exists in law — but excluded from BRE's formation.
+# still exists in law, so its ruler keeps the Duke title — but excluded from BRE's formation.
+# Culture mousillon only and country type recognized: #12182 decisions 1 and 2, first options.
 
 MOU = {
 	color = { 46 58 46 }
 	country_type = recognized
 	tier = principality
+	social_hierarchy = bretonnian_estates
 	cultures = { mousillon }
 	# The city of Mousillon is the city hub of STATE_CASTLE_MOUSILLON; there is no plain
 	# STATE_MOUSILLON. LORE FLAG.
@@ -188,11 +249,12 @@ MOU = {
 # Not a dukedom — a remnant Orc & Goblin holdout inside Bretonnian territory, never fully cleared
 # when the kingdom was founded. cultures reference orc/goblin from common/cultures/greenskin.txt
 # (cross-file reference; those are the mod's only Greenskin cultures, and this holding is
-# geographically Bretonnian rather than Badlands, per Chris). No named warlord or tribe attested —
-# checked against tabletop, Old World Lexicanum, and Total War; a fan-site "Evil Sunz Tribe" claim
-# was rejected as unreliable (not in any GW/wiki source, and suspiciously duplicates a 40K Ork klan
-# name) — see planning/tag_registry.md. Named by location rather than tribe as a flagged exception
-# to this mod's tribal-society naming convention; revisit if a real name ever surfaces.
+# geographically Bretonnian rather than Badlands, per Chris). Canon names no tribe or warlord here.
+# Total War gives the massif_orcal region to Grom the Paunch's Broken Axe (TW:
+# wh2_dlc15_grn_broken_axe), but this mod already ships that tribe as BKA (06_badlands.txt), so
+# the name is not free. A fan-site "Evil Sunz Tribe" claim was rejected as unreliable (no GW or
+# wiki source; it duplicates a 40K Ork klan name). Named by location as a flagged exception to the
+# tribal-society naming convention (#12182 decision 3 / ruling 19, first option: keep the name).
 
 MOR = {
 	color = { 92 118 56 }
@@ -202,18 +264,23 @@ MOR = {
 	capital = STATE_MASSIF_ORCAL
 }
 
-################ SKZ — Skullsmasherz; the Grey Mountains warband on Bretonnia's southern flank ################
-# Not a dukedom — Ugrok Craktoof's orc tribe, holding the Grey Mountains against Bretonnia's
-# southern march (on the map: STATE_PALE_SISTERS, its only state). Moved here from 06_badlands.txt (manual audit, 2026-09-03): geographically this
-# is Bretonnia's border range, not Badlands territory. cultures reference orc from
-# common/cultures/greenskin.txt (cross-file reference, as with MOR above).
+################ SKZ — Skullsmasherz; the orc tribe of the Pale Sisters ################
+# Not a dukedom — an orc tribe holding STATE_PALE_SISTERS, its only state, in Bretonnia's
+# north-east. The tribe is Total War's (TW: wh_main_grn_skullsmasherz owns the grung_zint region);
+# no book names it or a warlord for it. Its ruler, Ugrok Craktoof, is INVENTED and kept by Chris
+# (#12182 decision 4 / ruling 20, 2026-12-04). Moved here from 06_badlands.txt
+# (manual audit, 2026-09-03): geographically this is Bretonnia's border range, not Badlands
+# territory. cultures reference orc from common/cultures/greenskin.txt (cross-file reference, as
+# with MOR above).
 
 SKZ = {
 	color = { 61 106 42 }
 	country_type = unrecognized
 	tier = principality
 	cultures = { mountain_orc }
-	capital = STATE_PALE_SISTERS # non-canon (C2): its only holding, in the Grey Mountains
+	# C1: the state holds the city hub Garban Hold, the canon orc warren (WFRP2 Knights of the
+	# Grail p79, via the wiki), placed here by the Old World mod's region table.
+	capital = STATE_PALE_SISTERS # Garban Hold
 }
 
 ################################################################################

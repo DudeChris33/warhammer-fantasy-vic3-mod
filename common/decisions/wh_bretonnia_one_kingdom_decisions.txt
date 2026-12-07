@@ -1,0 +1,64 @@
+﻿# Bretonnia: One Kingdom (#12201). Two decisions for the crown holder, shape of #12194's wh_bretonnia_grail_quest_vow.
+# The design is the review panel's mix (Chris, 2026-12-04: "approved"); every rule is INVENTED. Triggers and effects:
+# the # #12201 sections of common/scripted_triggers/07_wh_bretonnia_triggers.txt and
+# common/scripted_effects/02_wh_bretonnia_effects.txt. Effects confirmed in docs/effects.log: add_journal_entry,
+# trigger_event, ordered_subject_or_below, save_scope_as, set_global_variable.
+
+# Proclaim One Kingdom (rows A3 and B2): opens the road, je_wh_bretonnia_one_kingdom.
+wh_bretonnia_one_kingdom_proclaim = {
+	is_shown = {
+		wh_holds_bretonnian_crown = yes
+		NOT = { has_journal_entry = je_wh_bretonnia_one_kingdom }
+		NOT = { has_variable = wh_one_kingdom_ready }
+	}
+
+	possible = {
+		wh_may_proclaim_one_kingdom = yes
+	}
+
+	when_taken = {
+		# The journal's immediate reads the count, so it is set first (kept when a new crown holder proclaims again).
+		if = {
+			limit = { NOT = { has_global_variable = wh_one_kingdom_absorbed } }
+			set_global_variable = { name = wh_one_kingdom_absorbed value = 0 }
+		}
+		add_journal_entry = { type = je_wh_bretonnia_one_kingdom }
+		trigger_event = { id = wh_bretonnia_one_kingdom.1 popup = yes }
+	}
+
+	ai_chance = {
+		value = 1
+	}
+}
+
+# Absorb a Duke (row A4): the most prestigious duke the crown may absorb is put to the King (.2 won, .3 broken), who
+# absorbs him or lets him be. Not while the King heeds the Fay's counsel (wh_one_kingdom_paused, ten years).
+wh_bretonnia_one_kingdom_absorb = {
+	is_shown = {
+		has_journal_entry = je_wh_bretonnia_one_kingdom
+	}
+
+	possible = {
+		NOT = { has_global_variable = wh_one_kingdom_paused }
+		any_subject_or_below = { wh_duke_can_be_won = yes }
+	}
+
+	when_taken = {
+		ordered_subject_or_below = {
+			limit = { wh_duke_can_be_won = yes }
+			order_by = prestige
+			save_scope_as = wh_won_duke
+		}
+		if = {
+			limit = { scope:wh_won_duke = { has_variable = wh_one_kingdom_retaken } }
+			trigger_event = { id = wh_bretonnia_one_kingdom.3 popup = yes }
+		}
+		else = {
+			trigger_event = { id = wh_bretonnia_one_kingdom.2 popup = yes }
+		}
+	}
+
+	ai_chance = {
+		value = 1
+	}
+}

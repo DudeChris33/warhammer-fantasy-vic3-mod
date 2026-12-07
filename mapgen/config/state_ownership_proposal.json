@@ -227,8 +227,8 @@
   },
   "STATE_CARCASSONNE": {
    "owner": "CAR",
-   "confidence": "inferred",
-   "note": "Salignac-la-Rouge"
+   "confidence": "canon",
+   "note": "Carcassonne hub"
   },
   "STATE_CASTLE_ALEXANDRONOV": {
    "owner": "UNG",
@@ -471,6 +471,11 @@
    "owner": "NLD",
    "confidence": "canon",
    "note": "Salzenmund hub"
+  },
+  "STATE_GLANBORIELLE": {
+   "owner": "CAR",
+   "confidence": "inferred",
+   "note": "Salignac-la-Rouge"
   },
   "STATE_THE_VELDT": {
    "owner": "OSM",
@@ -1538,11 +1543,6 @@
   "STATE_WEST_AVERLAND": {
    "owner": "AVE",
    "confidence": "inferred"
-  },
-  "STATE_WEST_CARCASSONNE": {
-   "owner": "CAR",
-   "confidence": "canon",
-   "note": "Carcassonne hub"
   },
   "STATE_WEST_DARK_LANDS": {
    "owner": "unowned",

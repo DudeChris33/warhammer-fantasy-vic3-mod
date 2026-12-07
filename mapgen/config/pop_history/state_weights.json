@@ -306,8 +306,8 @@
    "canon_cities": []
   },
   "STATE_CARCASSONNE": {
-   "area_px": 2547,
-   "arable_milli": 703284,
+   "area_px": 2568,
+   "arable_milli": 812966,
    "cities": 1,
    "canon_cities": []
   },
@@ -577,7 +577,7 @@
   },
   "STATE_DRAKWALD_FOREST": {
    "area_px": 5137,
-   "arable_milli": 4954360,
+   "arable_milli": 4954361,
    "cities": 2,
    "canon_cities": []
   },
@@ -851,6 +851,12 @@
    "cities": 1,
    "canon_cities": []
   },
+  "STATE_GLANBORIELLE": {
+   "area_px": 2547,
+   "arable_milli": 703284,
+   "cities": 1,
+   "canon_cities": []
+  },
   "STATE_GLOOMWRACK_COAST": {
    "area_px": 4700,
    "arable_milli": 1497688,
@@ -979,7 +985,7 @@
   },
   "STATE_HOCHLAND": {
    "area_px": 3415,
-   "arable_milli": 1466182,
+   "arable_milli": 1466181,
    "cities": 1,
    "canon_cities": []
   },
@@ -1980,7 +1986,7 @@
   "STATE_LAURELORN_FOREST": {
    "area_px": 1487,
    "arable_milli": 1272180,
-   "cities": 0,
+   "cities": 1,
    "canon_cities": []
   },
   "STATE_LOST_KHYPNIA": {
@@ -2045,7 +2051,7 @@
   },
   "STATE_MARIENBURG": {
    "area_px": 2728,
-   "arable_milli": 1475050,
+   "arable_milli": 1475049,
    "cities": 1,
    "canon_cities": []
   },
@@ -2346,7 +2352,7 @@
   "STATE_NORTH_QUENELLES": {
    "area_px": 1527,
    "arable_milli": 716941,
-   "cities": 0,
+   "cities": 1,
    "canon_cities": []
   },
   "STATE_NORTH_SHIFTING_ISLES": {
@@ -3230,12 +3236,6 @@
   "STATE_WEST_AVERLAND": {
    "area_px": 2562,
    "arable_milli": 2195022,
-   "cities": 1,
-   "canon_cities": []
-  },
-  "STATE_WEST_CARCASSONNE": {
-   "area_px": 2568,
-   "arable_milli": 812966,
    "cities": 1,
    "canon_cities": []
   },

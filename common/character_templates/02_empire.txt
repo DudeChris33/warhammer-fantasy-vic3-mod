@@ -178,7 +178,7 @@ HOC_aldebrand_ludenhof_template = {
 	last_name = WHCHAR_HOC_aldebrand_ludenhof_last
 	historical = yes
 	culture = cu:hochlander
-	religion = rel:old_faith
+	religion = rel:cult_of_taal_and_rhya
 	ruler = yes
 	noble = yes
 	birth_date = 2455.1.1
@@ -233,13 +233,13 @@ OSM_wolfram_hertwig_template = {
 
 # Source: https://whfb.lexicanum.com/wiki/Helmut_Feuerbach
 # Confidence: medium
-# Note: Lexicanum has him go missing late in the 2512 Bretonnia campaign; shown here as the ruler at game start.
+# Note: Elector in 2502 in the army-book line; WFRP4 makes him Elector only from 2512 (Empire in Flames Companion). WFRP2 Terror in Talabheim p.49 (written for about 2522) has coup rumours and many who "would rather see him disappear"; no source read has him missing before then.
 TAL_helmut_feuerbach_template = {
 	first_name = WHCHAR_TAL_helmut_feuerbach_first
 	last_name = WHCHAR_TAL_helmut_feuerbach_last
 	historical = yes
 	culture = cu:talabeclander
-	religion = rel:old_faith
+	religion = rel:cult_of_taal_and_rhya
 	ruler = yes
 	noble = yes
 	birth_date = 2460.1.1
@@ -316,6 +316,7 @@ WIS_emmanuelle_von_liebwitz_template = {
 # Source: Lexicanum "Vlad von Carstein", "Von Carstein" (https://whfb.lexicanum.com/wiki/Vlad_von_Carstein)
 # Confidence: low
 # Note: NON-CANON PLACEMENT (Chris's request, #10450). Vlad died at the Siege of Altdorf in 2051 IC and is restored only in 2524 IC (End Times, out of scope), so he is dead at 2502 in every edition. Traits from Lexicanum ("feral charm", "ferocious temper"; led every Vampire War campaign). Immortal with a prime-of-life birth_date.
+# Note: NOT CREATED AT START since #12146 (Chris, 2026-11-28: Sylvania starts as the mortal county SYL under Stirland; VSY owns nothing). Kept for later vampire content.
 VSY_vlad_template = {
 	first_name = WHCHAR_VSY_vlad_first
 	last_name = WHCHAR_VSY_vlad_last
@@ -358,6 +359,217 @@ VSY_mannfred_template = {
 	traits = {
 		ruthless
 		ambitious
+	}
+	on_created = {
+		set_character_immortal = yes
+	}
+}
+
+# Source: Warhammer Fantasy Wiki "Luitpold (Prince)" (The Prince of Altdorf, Total War tie-in set in 2502: Karl Franz's young son; WFRP4 Altdorf: Crown of the Empire p.18 and Empire in Ruins p.5, written for 2512: legitimised son of Maria-Luise von Walfen, heir until Drachenfels, c.2505), cited via the wiki, not read first-hand.
+# Confidence: medium for the heir; low for the birth year.
+# INVENTED: birth_date (canon gives no year; "young son" in 2502, tutored in arms in Beasts in Velvet; 2492 makes him 10, a child, as Karl Franz, born 2470, would have a son of about that age). Interest group and ideology follow his father's house.
+# Note: a child heir carries trait_child (vanilla BEL_leopold_II_saxe_coburg_gotha_template). Shown as Crown Prince by gov_wh_imperial_crown (#12135); the crown itself passes by election (#12140).
+REI_luitpold_template = {
+	first_name = WHCHAR_REI_luitpold_first
+	last_name = WHCHAR_REI_luitpold_last
+	historical = yes
+	culture = cu:reiklander
+	religion = rel:cult_of_sigmar
+	heir = yes
+	noble = yes
+	birth_date = 2492.1.1
+	interest_group = ig_landowners
+	ideology = ideology_royalist
+	home_region = STATE_REIKLAND_PROPER
+	traits = {
+		trait_child
+	}
+}
+
+# Source: Warhammer Fantasy Wiki "Immanuel-Ferrand Holswig-Schliestein" and "Council of State" (WFRP4 Empire in Ruins p.12: High Chancellor and Master of Spies, the Council "unchanged since 2502"; Winds of Magic p.108), cited via the wiki, not read first-hand. Written for 2512.
+# Confidence: medium for the office in 2502; low for the birth year.
+# INVENTED: birth_date (Karl Franz's uncle; canon gives no age; 2442 makes him 60). Interest group ig_landowners (the Emperor's house among the nobles) and ideology_authoritarian (he believes the Empire needs power centralised in his nephew, EiR p.12) are Claude's reading; traits tactful and basic_diplomat from "normally a careful diplomat".
+# Note: a Grey wizard; no magic trait exists. His office passes to Siegfried von Walfen by 2522, outside the start.
+REI_immanuel_ferrand_template = {
+	first_name = WHCHAR_REI_immanuel_ferrand_first
+	last_name = WHCHAR_REI_immanuel_ferrand_last
+	historical = yes
+	culture = cu:reiklander
+	religion = rel:cult_of_sigmar
+	role = politician
+	noble = yes
+	birth_date = 2442.1.1
+	interest_group = ig_landowners
+	ideology = ideology_authoritarian
+	home_region = STATE_REIKLAND_PROPER
+	traits = {
+		tactful
+		basic_diplomat
+	}
+	on_created = {
+		set_as_interest_group_leader = yes
+	}
+}
+
+# Source: Warhammer Fantasy Wiki "Lotte Hochsvoll" (WFRP4 Altdorf: Crown of the Empire p.20: Baroness of Stimmswald, high chancellor of the Fisc) and "Council of State" (Chancellor of the Exchequer in 2512 and 2522), cited via the wiki, not read first-hand.
+# Confidence: medium for the office in 2502; low for the birth year.
+# INVENTED: birth_date (canon gives no age; 2460, so 62 in 2522, when she still sits). Interest group ig_industrialists (the Imperial purse) and ideology_moderate are Claude's choices; cautious from her family's name for prudence, political_appointee because she "is deeply disinterested in keeping detailed accounts" and delegates them.
+REI_lotte_hochsvoll_template = {
+	first_name = WHCHAR_REI_lotte_hochsvoll_first
+	last_name = WHCHAR_REI_lotte_hochsvoll_last
+	historical = yes
+	culture = cu:reiklander
+	religion = rel:cult_of_sigmar
+	role = politician
+	noble = yes
+	female = yes
+	birth_date = 2460.1.1
+	interest_group = ig_industrialists
+	ideology = ideology_moderate
+	home_region = STATE_REIKLAND_PROPER
+	traits = {
+		cautious
+		political_appointee
+	}
+	on_created = {
+		set_as_interest_group_leader = yes
+	}
+}
+
+# Source: Warhammer Fantasy Wiki "Agatha von Böhrn" (WFRP2 Sigmar's Heirs p.24; WFRP4 Core pp.55, 277-278; Adventure Afoot in the Reikland p.6), cited via the wiki, not read first-hand. Supreme Law Lord of the Empire in the 2512 and 2522 councils.
+# Confidence: medium for the office in 2502; low for the birth year.
+# INVENTED: birth_date (her elder sister is Baroness of Böhrn; 2462 is a guess). Interest group ig_petty_bourgeoisie (the courts and their lawyers) and ideology_reformer (she may have financed the Revolutionary Movement, AAitR p.6) are Claude's reading; erudite ("one of the most intelligent people in the Empire") and tactful.
+# Note: a lector of Verena; the mod has no Verena faith (religion is to be redone), so she keeps her culture's Sigmar.
+REI_agatha_von_bohrn_template = {
+	first_name = WHCHAR_REI_agatha_von_bohrn_first
+	last_name = WHCHAR_REI_agatha_von_bohrn_last
+	historical = yes
+	culture = cu:reiklander
+	religion = rel:cult_of_sigmar
+	role = politician
+	noble = yes
+	female = yes
+	birth_date = 2462.1.1
+	interest_group = ig_petty_bourgeoisie
+	ideology = ideology_reformer
+	home_region = STATE_REIKLAND_PROPER
+	traits = {
+		erudite
+		tactful
+	}
+	on_created = {
+		set_as_interest_group_leader = yes
+	}
+}
+
+# Source: Warhammer Fantasy Wiki "Adalmann von Hopfberg" (WFRP2 Shades of Empire p.77; WFRP4 Core p.277; Archives of the Empire II p.78), cited via the wiki, not read first-hand.
+# Confidence: medium (Sea Lord of the First Fleet in the 2512 and 2522 frames; committed, senile, to the Great Hospice of Frederheim around 2500, the fleet running itself).
+# INVENTED: birth_date ("elderly" and senile; 2430 makes him 72). Ideology and interest group are Claude's choices.
+# Note: the First Fleet's admiral. Created by the military-history generator inside REI's block and moved to the fleet with transfer_to_formation (vanilla's pattern for starting commanders), never in common/history/characters.
+REI_adalmann_von_hopfberg_template = {
+	first_name = WHCHAR_REI_adalmann_von_hopfberg_first
+	last_name = WHCHAR_REI_adalmann_von_hopfberg_last
+	historical = yes
+	culture = cu:reiklander
+	religion = rel:cult_of_sigmar
+	role = admiral
+	noble = yes
+	birth_date = 2430.1.1
+	interest_group = ig_armed_forces
+	ideology = ideology_traditionalist
+	home_region = STATE_REIKLAND_PROPER
+	traits = {
+		senile
+		basic_naval_commander
+	}
+}
+
+# Source: Warhammer Fantasy Wiki "Hisme Stoutheart" (Warhammer Armies: The Empire 6th ed. pp.4, 56; 7th ed. p.22, the Halfling Rebellion of 2502; 8th ed. p.13; WFRP2 Sigmar's Heirs pp.24, 59-61; The Prince of Altdorf), cited via the wiki, not read first-hand.
+# Confidence: high for the office in 2502; low for the birth year.
+# INVENTED: birth_date (canon gives no age; Sigmar's Heirs, written for about 2522, has him elected at the last ten triennial Moots, so first about 2492; 2440 makes him 52 then and 62 in 2502). Interest group and ideology are Claude's; hedonist and romantic from "unquenchable passions for food and amorous pursuits".
+# Note: male, as most sources; Sigmar's Heirs pp.59-61 once calls Hisme female. A widower. Titled Elder by gov_wh_moot_elders (#12135).
+MOO_hisme_stoutheart_template = {
+	first_name = WHCHAR_MOO_hisme_stoutheart_first
+	last_name = WHCHAR_MOO_hisme_stoutheart_last
+	historical = yes
+	culture = cu:halfling
+	religion = rel:cult_of_esmeralda
+	ruler = yes
+	birth_date = 2440.1.1
+	interest_group = ig_rural_folk
+	ideology = ideology_traditionalist
+	home_region = STATE_MOOTLAND
+	traits = {
+		hedonist
+		romantic
+	}
+}
+
+# Source: Warhammer Fantasy Wiki "Luitpold van Rasmerswijk" and "House van Raemerswijk" (WFRP1 Marienburg: Sold Down the River pp.31-32), cited via the wiki, not read first-hand. Written for 2512.
+# Confidence: medium (the Staadtholder is chosen yearly from the Ten, MSDtR pp.26-29; his tenure in 2502 is assumed).
+# INVENTED: nothing but the reading of the traits and ideology. birth_date from canon: 62 in 2512, so 2450.
+# Note: spelled Raemerswijk, as the house; the wiki's person page has Rasmerswijk. Hedonist (Estalian claret "starting at breakfast"), compliant ("will never threaten the interests of the other Directors"). Title from #12141's gov_wh_marienburg_directorate and #12135's RULER_TITLE_STAADTHOLDER.
+MAR_luitpold_van_raemerswijk_template = {
+	first_name = WHCHAR_MAR_luitpold_van_raemerswijk_first
+	last_name = WHCHAR_MAR_luitpold_van_raemerswijk_last
+	historical = yes
+	culture = cu:marienburger
+	religion = rel:cult_of_manann
+	ruler = yes
+	birth_date = 2450.1.1
+	interest_group = ig_industrialists
+	ideology = ideology_moderate
+	home_region = STATE_MARIENBURG
+	traits = {
+		hedonist
+		compliant
+	}
+}
+
+# Source: Warhammer Fantasy Wiki "Jaan van de Kuypers" (WFRP1 Marienburg: Sold Down the River pp.26, 30, 68), cited via the wiki, not read first-hand. Written for 2512.
+# Confidence: medium.
+# INVENTED: the traits and ideology are Claude's reading (ambitious; ruthless: he secretly summoned the daemon that killed his family, MSDtR p.68; basic_political_operator: he commands eight votes and has never lost one). birth_date from canon: 57 in 2512, so 2455.
+# Note: leads the Merchant Houses (ig_industrialists, #12137's name for Marienburg).
+MAR_jaan_van_de_kuypers_template = {
+	first_name = WHCHAR_MAR_jaan_van_de_kuypers_first
+	last_name = WHCHAR_MAR_jaan_van_de_kuypers_last
+	historical = yes
+	culture = cu:marienburger
+	religion = rel:cult_of_manann
+	role = politician
+	birth_date = 2455.1.1
+	interest_group = ig_industrialists
+	ideology = ideology_market_liberal
+	home_region = STATE_MARIENBURG
+	traits = {
+		ambitious
+		ruthless
+		basic_political_operator
+	}
+	on_created = {
+		set_as_interest_group_leader = yes
+	}
+}
+
+# Source: Warhammer Fantasy Wiki "Marrisith" (WFRP4 Archives of the Empire I pp.77, 80, 81), cited via the wiki, not read first-hand; confirmed on Lexicanum "Laurelorn Forest" (read 2026-11-28, #12136): "the current Queen, Marrisith", citing Archives of the Empire Vol I, "Laurelorn Forest", pp.72-86. Written for 2512.
+# Confidence: medium (name and office confirmed on Lexicanum; "current" is the 2512 frame).
+# INVENTED: birth_date (canon: she has ruled for centuries; immortal with a prime-of-life date, as every Elf character). Interest group, ideology and traits are Claude's reading (cautious: she "delegates a great deal of authority to the High Council"; pious: her Everqueen lineage and bond with the forest spirits).
+# Note: no surname in canon; last_name omitted, as LOT_aislinn_template.
+LAU_marrisith_template = {
+	first_name = WHCHAR_LAU_marrisith_first
+	historical = yes
+	culture = cu:wood_elf
+	religion = rel:cult_of_isha_and_kurnous
+	ruler = yes
+	noble = yes
+	female = yes
+	birth_date = 2465.1.1
+	interest_group = ig_landowners
+	ideology = ideology_traditionalist
+	home_region = STATE_LAURELORN_FOREST
+	traits = {
+		cautious
+		pious
 	}
 	on_created = {
 		set_character_immortal = yes

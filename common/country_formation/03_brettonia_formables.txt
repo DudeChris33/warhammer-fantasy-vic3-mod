@@ -1,25 +1,68 @@
 ﻿# Country formation — Bretonnia. Board item #3417 (epic #3414).
 # BRE (Bretonnia) is the region's only formable; every other 03_brettonia tag is a start tag.
 #
-# Deliberately minor/culture-based in shape: no unification_play, leadership_play or
+# Deliberately minor in shape: no unification_play, leadership_play or
 # geographic_region key. common/diplomatic_plays and common/geographic_regions are blanked via
 # .metadata/metadata.json's replace_paths and hold no entries, so referencing either would point at
 # content that does not exist. Revisit when those databases are authored.
-# Triggers used below are confirmed in docs/triggers.log (both country scope):
+# Triggers used below are confirmed in docs/triggers.log (all country scope):
 #   is_country_type = <country type>
 #   country_has_primary_culture = <culture>
+#   has_variable = <name>
 
 # bretonnian ONLY: the mousillon culture is deliberately excluded, so the cursed dukedom
 # can never form the kingdom (parallel to EMP excluding sylvanian_vampire).
 
+# [#12201] One Kingdom: BRE is the kingdom brought under one crown (Chris, 2026-11-29, ruling 1), formed only by the
+# crown holder at the end of the road (je_wh_bretonnia_one_kingdom, which sets wh_one_kingdom_ready). The design is the
+# review panel's mix (Chris, 2026-12-04: "approved"); the land and the fraction are INVENTED.
+# The land (row A2): the 24 states the thirteen dukedoms hold at the start (mapgen/derived/state_ownership.json), with
+# Lyonesse's Mousillon; not the Massif Orcal, Castle Mousillon or the Forgotten Isles. The formation counts only states
+# the former owns, and the dukes' land is the road's own count, so the fraction is set to what nine absorptions are sure
+# to reach: the crown's 2 plus the nine smallest duchies' 12 is 14 of 24 (0.58); 0.55 asks for 14 (Challenge 1).
+# A Mousillon redeemed by #12199 (ending 4a, not built) is not on the list yet.
 BRE = {
-	use_culture_states = yes
-	required_states_fraction = 0.75
-	ai_will_do = { always = yes }
+	states = {
+		STATE_AQUITAINE
+		STATE_ARTOIS
+		STATE_BASTONNE
+		STATE_BORDELEAUX
+		STATE_BREGANALLE
+		STATE_BRIONNE
+		STATE_CARCASSONNE
+		STATE_CASTLE_SANGASSE
+		STATE_CHATEAU_LOVARRE
+		STATE_COURONNE
+		STATE_GISOREUX
+		STATE_GLANBORIELLE
+		STATE_GRAVE_OF_CUILEUX
+		STATE_GREY_LADY_PASS
+		STATE_L_ANGUILLE
+		STATE_LYONESSE
+		STATE_LYONESSE_HILLS
+		STATE_MARCHES_OF_COURONNE
+		STATE_MONTFORT
+		STATE_MOUSILLON
+		STATE_NORTH_QUENELLES
+		STATE_OIS_GAP
+		STATE_PARRAVON
+		STATE_QUENELLES
+	}
+	required_states_fraction = 0.55
+
+	# Shown to the crown holder only (row A1): not the crusaders or a stray duke.
+	potential = {
+		wh_holds_bretonnian_crown = yes
+	}
 
 	possible = {
 		is_country_type = recognized
 		country_has_primary_culture = cu:bretonnian
+		has_variable = wh_one_kingdom_ready
+	}
+
+	ai_will_do = {
+		has_variable = wh_one_kingdom_ready
 	}
 }
 

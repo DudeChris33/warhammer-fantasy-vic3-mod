@@ -2,15 +2,17 @@
 # in common/government_types (01_monarchies, 01_regencies, 01_social_monarchies). Every duchy and grand-duchy
 # variant requires this = yes and every principality and grand-principality variant requires it = no, so each
 # pair is mutually exclusive again and file order no longer decides the title.
-# Canon: Bretonnia's dukedoms and Mousillon; the Empire's Grand Dukes of Middenland, Stirland and Talabecland
-# (Sigmar's Heirs, WFRP 2e, pp. 53, 85, 89). Adding a culture here moves that people's principality-tier
+# Canon: Bretonnia's dukedoms and Mousillon; the Empire's Grand Dukes of Middenland and Talabecland
+# (Sigmar's Heirs, WFRP 2e, pp. 53, 89). Adding a culture here moves that people's principality-tier
 # monarchies from Prince to Duke titles.
+# Stirland left this list in #12135: the army-book line the mod ships styles Alberich Grand Count of Stirland
+# (the Warhammer Fantasy wiki's "Alberich Haupt-Anderssen" footnote and the Sigmar's Heirs quote "Grand County of
+# Stirland"); WFRP4's Grand Duke belongs to a timeline the mod does not use. See wh_country_has_grand_count_style.
 wh_country_has_ducal_titles = {
 	OR = {
 		country_has_primary_culture = cu:bretonnian
 		country_has_primary_culture = cu:mousillon
 		country_has_primary_culture = cu:middenlander
-		country_has_primary_culture = cu:stirlander
 		country_has_primary_culture = cu:talabeclander
 	}
 }
@@ -23,4 +25,85 @@ wh_country_has_ducal_titles = {
 wh_country_is_tzardom = {
 	exists = c:KIS
 	c:KIS ?= this
+}
+
+# The Empire's seats (#12135, epic #12130). Each tag trigger gates one government type in
+# common/government_types/01_monarchies.txt (or 02_presidential_republics.txt for the Moot) and so decides the title
+# shown before the ruler's name. Tags, not cultures: the style belongs to the seat, and a country released later keeps its
+# tag. One title is shown per ruler, so a second style (Countess of Nuln, Prince of Altdorf) cannot appear. Citations are
+# the Warhammer Fantasy wiki's footnotes, not first-hand reads of the books: SH = WFRP2 Sigmar's Heirs, TEW = The Empire
+# at War, AotE1 = WFRP4 Archives of the Empire I, EiRC = WFRP4 Empire in Ruins Companion, NDM = Night's Dark Masters.
+
+# [#12135] The Emperor's government type (gov_wh_imperial_crown). True for the crown holder (wh_holds_imperial_crown), and for
+# REI before the crown is first seated. The engine picks a country's government type while country history runs, and the
+# crown is seated later, in common/history/global/00_wh_global.txt (global history runs last), so wh_holds_imperial_crown
+# alone was still false for REI at that pick and Reikland started as a Grand Principality (Chris's pilot, 2026-12-03).
+# The global flag wh_imperial_crown_seated is set in that history file just before the crown and never removed, so after
+# the start only the crown holder passes: a later crown move still works, and REI is not crowned again if the holder falls.
+# REI is the start holder named in that history file. Triggers confirmed in docs/triggers.log: has_global_variable.
+wh_country_wears_imperial_crown = {
+	OR = {
+		wh_holds_imperial_crown = yes
+		AND = {
+			NOT = { has_global_variable = wh_imperial_crown_seated }
+			c:REI ?= this
+		}
+	}
+}
+
+# Grand Prince (Duke is #9394's wh_country_has_ducal_titles, so the two Grand Dukes read Grand Duke). REI is the
+# Grand Principality of Reikland and OST Ostland, Grand Prince of Ostland (SH p.73); REI reads this style only while
+# it does not hold the Imperial crown, because gov_wh_imperial_crown is listed first.
+wh_country_is_imperial_grand_seat = {
+	OR = {
+		c:REI ?= this
+		c:MID ?= this
+		c:OST ?= this
+		c:TAL ?= this
+	}
+}
+
+# Grand Count: Stirland (the army-book line styles Alberich Grand Count; WFRP4's Grand Duke is a timeline the mod
+# does not use), Averland (Grand Count of Averland) and Wissenland (Grand Countess Emmanuelle von Liebwitz; "Countess of
+# Nuln" cannot show, one title only).
+wh_country_has_grand_count_style = {
+	OR = {
+		c:STI ?= this
+		c:AVE ?= this
+		c:WIS ?= this
+	}
+}
+
+# Grand Baron: Hochland (SH p.49), Nordland (SH p.63) and the Grand Barony of Sudenland (Etelka Toppenheimer, TEW and
+# AotE1; Magnus created it in 2305). SOL is releasable only and owns nothing at the start.
+wh_country_has_grand_baron_style = {
+	OR = {
+		c:HOC ?= this
+		c:NLD ?= this
+		c:SOL ?= this
+	}
+}
+
+# Chancellor of the League of Ostermark (SH p.68).
+wh_country_has_league_style = {
+	c:OSM ?= this
+}
+
+# Count of Sylvania: the von Carsteins' County of Sylvania, a fief of Stirland (NDM). VSY is the vampire county and SYL
+# the mortal one, Stirland's subject at the start (#12146).
+wh_country_has_count_style = {
+	OR = {
+		c:SYL ?= this
+		c:VSY ?= this
+	}
+}
+
+# The Moot's Elder, elected by the Grand Council of Elders (Hisme Stoutheart, SH and AotE1).
+wh_country_is_the_moot = {
+	c:MOO ?= this
+}
+
+# Marienburg's Directorate: the Staadtholder of the ten houses (#12141). Tag, not culture: the seat holds the type.
+wh_country_is_marienburg = {
+	c:MAR ?= this
 }

@@ -1,0 +1,42 @@
+﻿# Bretonnia: the crown and the Grail (#12197). Called from on_new_ruler's on_actions list in 00_code_on_actions.txt,
+# tagged [#12197], after #12194's wh_bretonnia_grail_quest_on_new_ruler (so a new ruler is already on the knightly
+# ladder). docs/on_actions.log gives the hook "Expected Scope: none"; the root is vanilla's own comment on it. The
+# effects are in common/scripted_effects/02_wh_bretonnia_effects.txt (# #12197).
+
+# Root = Character (the new ruler). Only in the country that holds the crown of Bretonnia.
+wh_bretonnia_succession_on_new_ruler = {
+	trigger = {
+		owner ?= { wh_holds_bretonnian_crown = yes }
+	}
+	effect = {
+		owner = { wh_crown_on_new_ruler = yes }
+	}
+}
+
+# [#12774] Bretonnia stays a realm of monarchies. Called from on_law_activated's on_actions list in
+# 00_code_on_actions.txt, tagged [#12774]. Root = the law; owner = its country (vanilla's own comment on the hook).
+# Membership is tested first, so every other law change in the world costs one variable read. A country that leaves
+# monarchy is handled once (wh_left_monarchy); a monarchy again by its own hand, it may be handled again.
+wh_bretonnia_on_law_activated = {
+	trigger = {
+		owner ?= { wh_is_bretonnian_realm_member = yes }
+	}
+	effect = {
+		owner = {
+			if = {
+				limit = {
+					country_has_monarchy_law = no
+					NOT = { has_variable = wh_left_monarchy }
+				}
+				wh_bretonnian_left_monarchy = yes
+			}
+			else_if = {
+				limit = {
+					country_has_monarchy_law = yes
+					has_variable = wh_left_monarchy
+				}
+				remove_variable = wh_left_monarchy
+			}
+		}
+	}
+}

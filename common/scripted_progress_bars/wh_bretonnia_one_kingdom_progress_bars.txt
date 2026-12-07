@@ -1,0 +1,15 @@
+﻿# One Kingdom (#12201), read by common/journal_entries/wh_bretonnia_one_kingdom.txt: dukes absorbed by the crown. The
+# value is set from the global variable wh_one_kingdom_absorbed by wh_one_kingdom_sync_bar
+# (common/scripted_effects/02_wh_bretonnia_effects.txt), so it carries over a change of crown. Shape of #12199's
+# wh_red_duke_stirring_progress_bar. Nine of the twelve dukes beside the crown (row A4, INVENTED).
+
+wh_one_kingdom_progress_bar = {
+	name = "wh_one_kingdom_progress_bar"
+	desc = "wh_one_kingdom_progress_bar_desc"
+
+	default_green = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 9
+}

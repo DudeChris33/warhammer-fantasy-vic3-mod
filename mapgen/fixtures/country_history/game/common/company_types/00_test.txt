@@ -1,0 +1,6 @@
+company_fx_guild = {
+	building_types = { building_fx_mill }
+}
+company_fx_traders = {
+	building_types = { building_fx_port }
+}

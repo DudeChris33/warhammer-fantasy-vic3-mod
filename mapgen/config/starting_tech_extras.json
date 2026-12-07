@@ -1,5 +1,5 @@
 {
- "_comment": "Hand-authored input for generate_country_history.py: per-tag starting technologies ON TOP OF the culture-group preset in common/scripted_effects/00_starting_inventions.txt (prerequisites included, preset baseline already subtracted). Emitted as add_technology_researched lines after the preset. Tags that own no state at the start date are ignored. Converted 2026-10-17 from planning/starting_tech_per_country.txt (proposal, Chris approved wiring it in); the Skaven clan roles SKRYRE, MOULDER, PESTILENS, ESHIN have no tags yet and were left out (the XS* placeholders get the preset only). 2026-10-24 (#8459): BJO keeps its trade techs (moved here from mapgen/config/country_history, which no longer holds tech); MAR, REM, VER and MOO gain democracy, so their republic and franchise laws are unlocked (loremaster: republics or elective in the setting). REI and SAP lose medical_degrees: the empire and high_elf presets now grant it. 2026-11-09 (#10453): AMZ gains navigation (an island people needs boats; lore call, flagged for Chris), so its Dragon Isles and Blood Hall start with a port. 2026-12-03 (#12561): KIS gains colonization and its prerequisite international_relations at start (Chris); the Tzar Looks North event enacts law_frontier_colonization instead of granting the tech. 2026-12-04 (#12642): KIS and LOT lose international_relations, because the kislev and high_elf presets now grant it (tier 3-4 standard, Chris).",
+ "_comment": "Hand-authored input for generate_country_history.py: per-tag starting technologies ON TOP OF the culture-group preset in common/scripted_effects/00_starting_inventions.txt (prerequisites included, preset baseline already subtracted). Emitted as add_technology_researched lines after the preset. Tags that own no state at the start date are ignored. Converted 2026-10-17 from planning/starting_tech_per_country.txt (proposal, Chris approved wiring it in); the Skaven clan roles SKRYRE, MOULDER, PESTILENS, ESHIN have no tags yet and were left out (the XS* placeholders get the preset only). 2026-10-24 (#8459): BJO keeps its trade techs (moved here from mapgen/config/country_history, which no longer holds tech); MAR, REM, VER and MOO gain democracy, so their republic and franchise laws are unlocked (loremaster: republics or elective in the setting). REI and SAP lose medical_degrees: the empire and high_elf presets now grant it. 2026-11-09 (#10453): AMZ gains navigation (an island people needs boats; lore call, flagged for Chris), so its Dragon Isles and Blood Hall start with a port. 2026-12-03 (#12561): KIS gains colonization and its prerequisite international_relations at start (Chris); the Tzar Looks North event enacts law_frontier_colonization instead of granting the tech. 2026-12-04 (#12642): KIS and LOT lose international_relations, because the kislev and high_elf presets now grant it (tier 3-4 standard, Chris). 2026-12-05 (#12192): the Bretonnian extras are kept as approved on 2026-10-17; only COU's medical_degrees has a canon reason (the High Temple of Shallya at Couronne, WFRP2 Tome of Salvation p.55; it unlocks COU's charitable health system), the rest (COU rationalism, academia, banking; QUE all three; AQU, BRI, LAN admiralty; BOR admiralty, drydocks) are INVENTED.",
  "tags": {
   "REI": [
    "mechanical_tools",
@@ -42,11 +42,6 @@
   ],
   "MID": [
    "napoleonic_warfare"
-  ],
-  "CRB": [
-   "admiralty",
-   "paddle_steamer",
-   "banking"
   ],
   "MOO": [
    "canneries",
@@ -252,6 +247,10 @@
    "colonization"
   ],
   "ESC": [
+   "colonization"
+  ],
+  "BRG": [
+   "international_relations",
    "colonization"
   ],
   "AMZ": [

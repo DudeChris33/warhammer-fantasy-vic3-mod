@@ -1,0 +1,628 @@
+﻿# Bretonnia's scripted triggers. Shared by every item of epic #12180: append only, one section per item, and never
+# rename or change the meaning of a trigger another item calls.
+
+# #12181 -------------------------------------------------------------------------------------------------------------
+# The crown and the dukes. Later Bretonnia items call these instead of hard-coding c:COU.
+# Triggers confirmed in docs/triggers.log: has_variable, custom_tooltip, nand. The global_var comparison follows
+# vanilla 00_diplomacy_triggers.txt (is_china_unification_pair), as the Empire's 06_wh_empire_triggers.txt does.
+
+# Country scope. True for the country that holds the crown of Bretonnia (COU at the start). The marker is the global
+# variable wh_bretonnian_crown_holder, set only by wh_set_bretonnian_crown_holder
+# (common/scripted_effects/02_wh_bretonnia_effects.txt). If the holder country is destroyed, ?= fails closed: nobody
+# holds the crown until it is set again.
+wh_holds_bretonnian_crown = {
+	global_var:wh_bretonnian_crown_holder ?= this
+}
+
+# Country scope. True for the twelve dukes who hold a great fief of the crown. The country variable wh_bretonnian_duke
+# is set in common/history/global/01_wh_bretonnia_global.txt, removed by wh_mark_ducal_treason or wh_mark_duke_freed
+# (#12810) and set again by the war goal wh_restore_dukedom.
+wh_is_bretonnian_duke = {
+	has_variable = wh_bretonnian_duke
+}
+
+# Country scope (the initiator) with scope:target_country set, as in a diplomatic play's possible. False when both
+# sides are dukes: no knight draws his sword on a fellow Bretonnian knight outside trial by combat or tourney (Rules of
+# Honour, AB5 p37, as the epic dossier cites it). Called by every hostile and make-subject play in
+# common/diplomatic_plays/00_diplomatic_plays.txt, and by the three make-subject war goals (15_make_dominion.txt,
+# 16_make_protectorate.txt, 17_make_tributary.txt), since a goal can also be added in another war (decision 2 of #12181,
+# open with Chris, on the scope's recommendation; to let dukes fight, delete those 26 lines tagged [#12181] or [#12810]).
+# Feuds between dukes are events (#12198).
+wh_not_a_war_between_dukes = {
+	custom_tooltip = {
+		text = wh_no_war_between_dukes_tt
+		NAND = {
+			wh_is_bretonnian_duke = yes
+			scope:target_country ?= { wh_is_bretonnian_duke = yes }
+		}
+	}
+}
+
+# #12183 -------------------------------------------------------------------------------------------------------------
+# The estates of Bretonnia and the Peasant's Duty. All pop scope; the pop types' qualifications run in the candidate
+# pop's scope (common/pop_types/aristocrats.txt and officers.txt, last branch, tagged [#12183]).
+# Triggers confirmed in docs/triggers.log: has_social_class (pop), has_law (country), is_peasant_under_serfdom
+# (common/scripted_triggers/00_scripted_triggers.txt). Event target owner (pop -> country) in docs/event_targets.log.
+# The rule beside the start laws: law_serfdom owns the land and the peasants pop (is_peasant_under_serfdom zeroes its
+# aristocrat and officer qualification), law_warrior_caste owns the officers while it stands (only the upper stratum
+# qualifies); the Duty bars only what neither does, so no pop is zeroed twice. If a duke drops serfdom or the warrior
+# caste, the Duty's bar takes those cases over with no edit.
+
+# True for a pop of the peasant-born estates: the peasantry and the yeomen. False for any pop outside the estates.
+# FALLBACK (has_social_class is used nowhere in vanilla script; if the in-game tooltip check shows it does not resolve
+# in a qualification, replace the trigger below with this one, which tests the same pops by profession):
+# wh_pop_is_peasant_born = {
+# 	OR = {
+# 		is_pop_type = laborers
+# 		is_pop_type = peasants
+# 		is_pop_type = slaves
+# 		is_pop_type = soldiers
+# 		is_pop_type = farmers
+# 	}
+# 	culture = { has_discrimination_trait = heritage_bretonnian_human }
+# 	owner ?= { has_social_hierarchy = bretonnian_estates }
+# }
+wh_pop_is_peasant_born = {
+	OR = {
+		has_social_class = bretonnian_peasantry
+		has_social_class = bretonnian_yeomen
+	}
+}
+
+# Aristocrats: a peasant-born pop not already zeroed by serfdom, while its owner enforces the Duty.
+# Who is barred is decision 2 of #12183, open with Chris, built on its first option (the peasant-born only). Option (b),
+# every commoner, replaces the first line below with
+#	OR = { wh_pop_is_peasant_born = yes  has_social_class = bretonnian_freemen }
+# (under the fallback above, is_pop_type tests for the freemen's eight professions instead).
+wh_pop_estates_bar_aristocrats = {
+	wh_pop_is_peasant_born = yes
+	is_peasant_under_serfdom = no
+	owner ?= { has_law = law_type:law_peasants_duty_enforced }
+}
+
+# Officers: the aristocrats bar, only while the owner does not keep law_warrior_caste (which already bars every
+# non-upper candidate, the peasant-born included).
+wh_pop_estates_bar_officers = {
+	wh_pop_estates_bar_aristocrats = yes
+	owner ?= { NOT = { has_law = law_type:law_warrior_caste } }
+}
+
+# #12189 -------------------------------------------------------------------------------------------------------------
+# Ruler styles for the government types in common/government_types/01_monarchies.txt (tagged [#12189]). Triggers
+# confirmed in docs/triggers.log: has_global_variable; the tag test follows wh_country_has_count_style
+# (04_wh_government_triggers.txt).
+
+# Country scope. The crown type's gate: the crown holder, or COU before global history sets the crown
+# (common/history/global/01_wh_bretonnia_global.txt). The government pick runs during country history, before that, so
+# without the fallback COU would start as a Duke. Same shape as the Empire's wh_country_wears_imperial_crown
+# (04_wh_government_triggers.txt, #12135). Once the crown is set, only the holder passes, so a crown move (#12197)
+# carries the title. Only the realm's collapse removes wh_bretonnian_crown_holder (#12774), and it sets the never-removed
+# wh_bretonnian_crown_vacant first, so COU does not pass again as if the crown were unset (the Empire keeps
+# wh_imperial_crown_seated for the same reason).
+wh_country_wears_bretonnian_crown = {
+	OR = {
+		wh_holds_bretonnian_crown = yes
+		AND = {
+			NOT = { has_global_variable = wh_bretonnian_crown_holder }
+			NOT = { has_global_variable = wh_bretonnian_crown_vacant }	# [#12774]
+			c:COU ?= this
+		}
+	}
+}
+
+# Country scope. The Red Duke's Mousillon (TW; Chris 2026-11-29 "give to red duke"): MOU while it is not a duke of the
+# crown. A Mousillon restored to the crown (#12199 sets wh_bretonnian_duke) reads Duke again through gov_duchy.
+wh_country_has_red_duke_style = {
+	c:MOU ?= this
+	wh_is_bretonnian_duke = no
+}
+
+# Country scope. The Margrave of Parravon (TW: "a title often used in formal letters"; not Knights of the Grail).
+wh_country_has_margrave_style = {
+	c:PAR ?= this
+}
+
+# #12194 -------------------------------------------------------------------------------------------------------------
+# The knightly career and the Grail Quest. The four stage traits are in
+# common/character_traits/wh_bretonnia_knightly_traits.txt; the quest is common/journal_entries/wh_bretonnia_grail_quest.txt.
+# Triggers confirmed in docs/triggers.log: has_trait, is_female, is_adult, is_noble, is_busy, has_role_of_type,
+# is_heir_of_own_country, is_ruler_of_own_country, has_social_hierarchy (country), has_discrimination_trait (culture),
+# has_variable, is_at_war (country). Event targets (docs/event_targets.log): culture (character), owner, heir.
+# character_is_valid_for_events is common/scripted_triggers/00_ep2_victoria_scripted_triggers.txt:203.
+
+# Character scope. True for a character on any stage of the knightly ladder.
+wh_is_bretonnian_knight = {
+	OR = {
+		has_trait = wh_knight_errant
+		has_trait = wh_knight_of_the_realm
+		has_trait = wh_questing_knight
+		has_trait = wh_grail_knight
+	}
+}
+
+# Character scope. The succession item (#12197) reads it on ruler ?= and heir ?=.
+wh_is_grail_knight = {
+	has_trait = wh_grail_knight
+}
+
+# Character scope. Who may be dubbed: a grown man, noble, of the Bretonnian heritage, in a realm of the estates, not
+# already a knight. Canon: knighthood is for noble men (table line 36; Repanse rode disguised). Women, the Red Duke's
+# cursed folk (no Bretonnian heritage) and commoners never pass. Decision 5 (Chris, 2026-12-05): if the pilot shows
+# recruited generals are never noble, drop is_noble here and lean on the estates.
+wh_can_be_knighted = {
+	is_female = no
+	is_adult = yes
+	is_noble = yes
+	culture = { has_discrimination_trait = heritage_bretonnian_human }
+	owner ?= { has_social_hierarchy = bretonnian_estates }
+	wh_is_bretonnian_knight = no
+}
+
+# Character scope. Who may take the Questing Vow (table line 19, decision 2): a Knight of the Realm, or a Questing Knight
+# home unworthy, who is a general or the heir, never the ruler (for a duke the vow is abdication; succession is #12197).
+# [#12197] One ruler may ride: an Uncrowned King (wh_uncrowned_king), who must win the Grail to be crowned (design
+# table line 4). The modifier test is written out, not wh_is_uncrowned_king, which is defined further down.
+wh_can_ride_grail_quest = {
+	OR = {
+		has_trait = wh_knight_of_the_realm
+		has_trait = wh_questing_knight
+	}
+	OR = {
+		has_role_of_type = general
+		is_heir_of_own_country = yes
+		AND = {  # [#12197]
+			is_ruler_of_own_country = yes
+			owner ?= { has_modifier = wh_uncrowned_king }
+		}
+	}
+	OR = {  # [#12197] was: is_ruler_of_own_country = no
+		is_ruler_of_own_country = no
+		owner ?= { has_modifier = wh_uncrowned_king }
+	}
+	is_female = no
+	is_busy = no
+	character_is_valid_for_events = yes
+}
+
+# Country scope. Who may send a knight (table line 18): the King or a duke of the crown. Mousillon under the Red Duke
+# cannot until it is a dukedom again (#12199).
+wh_may_send_grail_quest = {
+	OR = {
+		wh_holds_bretonnian_crown = yes
+		wh_is_bretonnian_duke = yes
+	}
+}
+
+# Country scope. The Questing Vow decision's possible: no war, no knight on the road, five years since the last quest
+# ended, and someone to send.
+wh_can_start_grail_quest = {
+	wh_may_send_grail_quest = yes
+	is_at_war = no
+	custom_tooltip = {
+		text = wh_grail_quest_none_riding_tt
+		NOT = { has_variable = wh_grail_quester }
+		NOT = { has_variable = wh_grail_vow_pending }
+	}
+	custom_tooltip = {
+		text = wh_grail_quest_cooldown_tt
+		NOT = { has_variable = wh_grail_quest_cooldown }
+	}
+	custom_tooltip = {
+		text = wh_grail_quest_candidate_tt
+		OR = {
+			any_scope_character = { wh_can_ride_grail_quest = yes }
+			heir ?= { wh_can_ride_grail_quest = yes }
+		}
+	}
+}
+
+# #12198 -------------------------------------------------------------------------------------------------------------
+# Feuds and incidents: the dukes' quarrels, knights over the Imperial border, Orcs out of the Massif Orcal
+# (events/wh_bretonnia/wh_bretonnia_feuds_events.txt, wh_bretonnia_border_events.txt; the pulse is
+# common/on_actions/wh_bretonnia_feuds_on_actions.txt). Canon hooks: the WFRP2 2522 standing feuds (KotG), as the epic
+# dossier cites them. Every rule is INVENTED (Chris, 2026-12-05: "Accept as written"). Section placed before #12199's
+# to keep the item order. Triggers confirmed in docs/triggers.log: exists, has_war_with, is_adjacent_to_country,
+# any_neighbouring_state, any_scope_state, any_country, is_subject_type. Event targets (docs/event_targets.log): owner, state_region.
+
+# Any scope; parameters A and B are two tags. True while both are dukes of the crown and not at war with each other:
+# a feud the King can judge. A pair with the crown in it is never a feud: the King does not judge his own quarrel, nor
+# one of his own Royal Dukedom (#12197), which keeps the duke's marker; so every duke test in this section also asks for
+# the Dukedom type.
+wh_feud_pair_valid = {
+	c:$A$ ?= {
+		wh_is_bretonnian_duke = yes
+		is_subject_type = subject_type_wh_dukedom
+	}
+	c:$B$ ?= {
+		wh_is_bretonnian_duke = yes
+		is_subject_type = subject_type_wh_dukedom
+		NOT = { has_war_with = c:$A$ }
+	}
+}
+
+# Any scope. Montfort's foothill lords (F3): Montfort against Bastonne or Quenelles.
+wh_feud_foothills_valid = {
+	OR = {
+		wh_feud_pair_valid = { A = MNF B = BAS }
+		wh_feud_pair_valid = { A = MNF B = QUE }
+	}
+}
+
+# Any scope. Parravon's tolls (F4): Parravon is a duke, and another duke borders it.
+wh_feud_parravon_valid = {
+	c:PAR ?= {
+		wh_is_bretonnian_duke = yes
+		is_subject_type = subject_type_wh_dukedom
+	}
+	any_country = { wh_is_parravon_toll_neighbour = yes }
+}
+
+# Country scope. A duke who borders Parravon and is not at war with it: the other side of the toll feud.
+wh_is_parravon_toll_neighbour = {
+	wh_is_bretonnian_duke = yes
+	is_subject_type = subject_type_wh_dukedom
+	exists = c:PAR
+	NOT = { this = c:PAR }
+	is_adjacent_to_country = c:PAR
+	NOT = { has_war_with = c:PAR }
+}
+
+# Any scope. Lyonesse's north and its Old Mousillese south (F5): Lyonesse is a duke and holds land in Mousillon.
+wh_feud_lyonesse_valid = {
+	c:LYO ?= {
+		wh_is_bretonnian_duke = yes
+		is_subject_type = subject_type_wh_dukedom
+		any_scope_state = { state_region = s:STATE_MOUSILLON }
+	}
+}
+
+# Country scope. A duke whose land borders an Imperial country (the Emperor, an Elector or their subject,
+# wh_is_imperial_country from the Empire's #12149): his knights may ride over the passes (B1).
+wh_borders_imperial_country = {
+	wh_is_bretonnian_duke = yes
+	is_subject_type = subject_type_wh_dukedom
+	any_neighbouring_state = {
+		owner ?= { wh_is_imperial_country = yes }
+	}
+}
+
+# Country scope. A duke whose land borders Helmgart held by someone outside the bond of the dukes: Baugard's raid (B2,
+# canon 2512).
+wh_borders_foreign_helmgart = {
+	wh_is_bretonnian_duke = yes
+	is_subject_type = subject_type_wh_dukedom
+	any_neighbouring_state = {
+		state_region = s:STATE_HELMGART
+		owner ?= {
+			wh_is_bretonnian_duke = no
+			wh_holds_bretonnian_crown = no
+		}
+	}
+}
+
+# Country scope. A duke whose land borders the Massif Orcal: the Orcs come down on him (O1, after Swamphold, 2508).
+wh_borders_massif_orcal = {
+	wh_is_bretonnian_duke = yes
+	is_subject_type = subject_type_wh_dukedom
+	exists = c:MOR
+	is_adjacent_to_country = c:MOR
+}
+
+# #12199 -------------------------------------------------------------------------------------------------------------
+# The Redemption of Mousillon: the King's cordon and the Red Duke's stirring. The journal is
+# common/journal_entries/wh_bretonnia_mousillon.txt. Triggers confirmed in docs/triggers.log: exists,
+# is_adjacent_to_country, has_variable. MOU is the Red Duke's realm (#12182, #12188); it is never hard-coded as the
+# crown's foe beyond this section.
+
+# Country scope. True for a duke of the crown whose land borders Mousillon: he keeps and supplies the cordon's towers
+# (canon: two dozen towers under castellans, supplied by the neighbouring dukedoms, BotD pp.19-20). Today only LYO.
+wh_borders_mousillon = {
+	wh_is_bretonnian_duke = yes
+	exists = c:MOU
+	is_adjacent_to_country = c:MOU
+}
+
+# Country scope. True for the crown holder while Mousillon stands outside the bond of the dukes: the cordon journal's
+# is_shown_when_inactive and possible. A redeemed Mousillon (a duke of the crown again, #12199 phase 4a) ends it, and so
+# does either ending (wh_mousillon_cordon_ended, set by 4b and 4c), so a crown move (#12197) never reopens it.
+# Part 2 (phase 3 and 4a) keeps it true in three more cases, so the journal is still open when the King decides the
+# spoils: while a Redemption war runs (wh_mousillon_redemption_war; Mousillon may fall at the peace, days before the war
+# is closed), for thirty days after it ends (wh_mousillon_redemption_grace), and once Mousillon is redeemed
+# (wh_mousillon_restored), until the journal's 4a outcome closes it.
+wh_mousillon_cordon_stands = {
+	wh_holds_bretonnian_crown = yes
+	NOT = { has_global_variable = wh_mousillon_cordon_ended }
+	OR = {
+		c:MOU ?= { wh_is_bretonnian_duke = no }
+		has_global_variable = wh_mousillon_redemption_war
+		has_global_variable = wh_mousillon_redemption_grace
+		has_global_variable = wh_mousillon_restored
+	}
+}
+
+# Country scope (the crown holder). Phase 3: the one Errantry War against Mousillon proclaimed during the ten-year wait
+# (the seam #12196 named). wh_may_proclaim_errantry_war reads it; the play's possible then admits only Mousillon as the
+# target. Spent when that war begins (wh_mousillon_redemption_begins).
+wh_mousillon_redemption_exempt = {
+	NOT = { has_global_variable = wh_mousillon_exemption_used }
+	wh_mousillon_cordon_stands = yes
+}
+
+# Country scope (the King, in wh_errantry_war.20). Ending 4a may be chosen: an Errantry War took Castle Mousillon from
+# Mousillon, which fell with it (its tag is free for the new duke), and the King still holds the state.
+wh_may_redeem_mousillon = {
+	NOT = { exists = c:MOU }
+	NOT = { has_global_variable = wh_mousillon_cordon_ended }
+	s:STATE_CASTLE_MOUSILLON = {
+		any_scope_state = {
+			owner = root
+			has_variable = wh_errantry_spoils
+		}
+	}
+}
+
+# #12696 -------------------------------------------------------------------------------------------------------------
+# The Errantry War's spoils and the realms founded from them. The goal is common/war_goal_types/41_wh_errantry_conquest.txt;
+# the King's event is wh_errantry_war.20 (events/wh_bretonnia/wh_bretonnia_errantry_war_events.txt). Triggers confirmed
+# in docs/triggers.log: has_variable, any_scope_state, has_role_of_type, is_ruler_of_own_country, is_heir_of_own_country.
+
+# Country scope. A realm founded from an Errantry War's spoils (row 2: never a duke).
+wh_is_errantry_realm = {
+	has_variable = wh_errantry_realm
+}
+
+# Country scope (the King). He holds land an Errantry War won (the goal's on_enforced marks it).
+wh_has_errantry_spoils = {
+	any_scope_state = { has_variable = wh_errantry_spoils }
+}
+
+# Character scope. Who may rule a new errantry realm: a general who is a Bretonnian knight (#12194's knightly stage),
+# never the ruler or the heir (row 4).
+wh_may_be_errantry_knight = {
+	has_role_of_type = general
+	wh_is_bretonnian_knight = yes
+	is_ruler_of_own_country = no
+	is_heir_of_own_country = no
+}
+
+# #12197 -------------------------------------------------------------------------------------------------------------
+# The crown and the Grail: who is King next (events/wh_bretonnia/wh_bretonnia_succession_events.txt). Canon: every King
+# must be a Grail Knight, crowned by the Fay Enchantress, who may choose among the peers when there is no worthy heir
+# (the epic dossier, wiki footnotes). The procedure is INVENTED on that rule (Chris, 2026-12-04: "B, table as written").
+# Triggers confirmed in docs/triggers.log: is_ruler_of_own_country, has_modifier, is_subject_type, is_adult. Event
+# targets (docs/event_targets.log): ruler, owner.
+
+# Character scope. Who may hold the crown: a Grail Knight (design table line 2).
+wh_is_fit_to_be_king = {
+	wh_is_grail_knight = yes
+}
+
+# Character scope. The King who rules uncrowned until he wins the Grail (design table line 4).
+wh_is_uncrowned_king = {
+	is_ruler_of_own_country = yes
+	owner ?= { has_modifier = wh_uncrowned_king }
+}
+
+# Country scope. A duke the Fay Enchantress may crown (design table line 3): a Dukedom of the crown whose ruler is a
+# grown Grail Knight.
+wh_may_be_crowned_duke = {
+	wh_is_bretonnian_duke = yes
+	is_subject_type = subject_type_wh_dukedom
+	ruler ?= {
+		wh_is_fit_to_be_king = yes
+		is_adult = yes
+	}
+}
+
+# #12196 -------------------------------------------------------------------------------------------------------------
+# The Errantry War: the King's call to his knights. The play is dp_wh_errantry_war
+# (common/diplomatic_plays/02_wh_bretonnia_plays.txt), the journal je_wh_bretonnia_errantry_war
+# (common/journal_entries/wh_bretonnia_errantry_war.txt). Chris's table rulings (2026-12-04 16:28, Steve's comment
+# 241804 on #12196): rows 1, 5-7, 9-11 approved; row 2 widened to targets reached by sea; rows 3, 4 and 8 are #12696's
+# goal (zero infamy). Every rule and number is INVENTED. Triggers confirmed in docs/triggers.log: has_global_variable,
+# is_adjacent_to_country, any_subject_or_below, is_subject_of, is_coastal, any_primary_culture,
+# has_discrimination_trait_group (culture), is_ai, potential_diplomatic_play_power_ratio, has_journal_entry,
+# has_modifier, is_diplomatic_play_ally_of, has_global_variable.
+
+# Country scope. Who may proclaim an Errantry War (row 1, canon "declared by the King only"; row 10): the crown holder
+# or the centralised kingdom, while no Errantry War runs and ten years have passed since the last ended. Both markers
+# are global: there is one Errantry War in the realm at a time, whoever holds the crown.
+wh_may_proclaim_errantry_war = {
+	OR = {
+		wh_holds_bretonnian_crown = yes
+		c:BRE ?= this
+	}
+	custom_tooltip = {
+		text = wh_errantry_war_none_running_tt
+		NOT = { has_global_variable = wh_errantry_war_running }
+	}
+	custom_tooltip = {
+		text = wh_errantry_war_cooldown_tt
+		OR = {
+			NOT = { has_global_variable = wh_errantry_war_cooldown }
+			wh_mousillon_redemption_exempt = yes	# [#12199] once, against Mousillon only (the play's possible)
+		}
+	}
+}
+
+# Country scope (the King), with scope:target_country set (the play's possible). A fitting enemy (row 2): never a duke,
+# the crown, an errantry realm or one of the King's own subjects; Mousillon by tag (its folk are human, so the culture
+# test alone would miss it), or a realm whose primary culture is greenskin or undead. It must border the King or one of
+# his dukes, or be reachable by sea: both coastal (Chris, row 2: "can be invaded via the sea (such as araby)"). Araby
+# joins by its culture's heritage group when its realms exist (row 13, #12203).
+wh_is_errantry_war_target = {
+	scope:target_country = {
+		wh_is_bretonnian_duke = no
+		wh_holds_bretonnian_crown = no
+		wh_is_errantry_realm = no
+		NOT = { is_subject_of = root }
+		OR = {
+			c:MOU ?= this
+			any_primary_culture = {
+				OR = {
+					has_discrimination_trait_group = heritage_group_greenskin
+					has_discrimination_trait_group = heritage_group_undead
+				}
+			}
+		}
+	}
+	OR = {
+		is_adjacent_to_country = scope:target_country
+		any_subject_or_below = {
+			wh_is_bretonnian_duke = yes
+			is_adjacent_to_country = scope:target_country
+		}
+		AND = {
+			is_coastal = yes
+			scope:target_country = { is_coastal = yes }
+		}
+	}
+}
+
+# Country scope (the King), with scope:target_country set. Row 11 (Chris: "the ai_will_do should include some sort of
+# 'can we win this' calculation"): an AI King proclaims only when his side, with the allies the engine expects to join
+# both sides, is half again as strong as the enemy's (potential_diplomatic_play_power_ratio, docs/triggers.log; 1.5
+# INVENTED). A player is never held back.
+wh_errantry_war_ai_can_win = {
+	OR = {
+		is_ai = no
+		potential_diplomatic_play_power_ratio = {
+			type = dp_wh_errantry_war
+			target = scope:target_country
+			value >= 1.5
+		}
+	}
+}
+
+# Country scope. A realm fighting the Errantry War: the King who proclaimed it, or a duke who answered his call.
+wh_is_in_errantry_war = {
+	OR = {
+		has_journal_entry = je_wh_bretonnia_errantry_war
+		has_modifier = wh_errantry_war_answered
+	}
+}
+
+# Country scope (the enemy in a battle). The war's target (global variable wh_errantry_war_target, set when the war
+# begins), or a country on its side of the play.
+wh_is_errantry_war_enemy = {
+	has_global_variable = wh_errantry_war_target
+	OR = {
+		global_var:wh_errantry_war_target ?= this
+		is_diplomatic_play_ally_of = global_var:wh_errantry_war_target
+	}
+}
+
+# #12201 -------------------------------------------------------------------------------------------------------------
+# One Kingdom: the road from a crowned duke to a centralised Bretonnia (common/journal_entries/
+# wh_bretonnia_one_kingdom.txt). The design is the review panel's mix (Chris, 2026-12-04: "approved"): Plan A's
+# crown-led road, gated on Bretonnian fervor. Every number is INVENTED.
+# Triggers confirmed in docs/triggers.log: government_legitimacy, culture_current_fervor, has_journal_entry,
+# has_variable, has_global_variable, is_subject_type, liberty_desire, game_date, is_ai. Event targets
+# (docs/event_targets.log): ruler, relations.
+
+# Country scope. The crown holder may proclaim the road (design rows A3 and B2): a Grail Knight King, legitimacy 60 and
+# Bretonnian fervor 40, with no road under way. The AI waits until 2550 (row A10: canon never centralises, so the AI
+# road is rare; a date, not a dice roll, keeps it deterministic).
+wh_may_proclaim_one_kingdom = {
+	wh_holds_bretonnian_crown = yes
+	NOT = { has_journal_entry = je_wh_bretonnia_one_kingdom }
+	NOT = { has_variable = wh_one_kingdom_ready }
+	ruler ?= { wh_is_grail_knight = yes }
+	government_legitimacy >= 60
+	cu:bretonnian = { culture_current_fervor >= 40 }
+	trigger_if = {
+		limit = { is_ai = yes }
+		game_date >= 2550.1.1
+	}
+}
+
+# Country scope (a subject), evaluated with root = the crown holder. A duke the crown may absorb (row A4). Won: a Dukedom
+# whose liberty desire is 25 or less and whose relations with the crown are amicable (50). Broken: a duke retaken by
+# the war goal wh_restore_dukedom while the road was under way (wh_one_kingdom_retaken), whatever his mood.
+wh_duke_can_be_won = {
+	wh_is_bretonnian_duke = yes
+	is_subject_type = subject_type_wh_dukedom
+	OR = {
+		has_variable = wh_one_kingdom_retaken
+		AND = {
+			liberty_desire <= 25
+			relations:root >= relations_threshold:amicable
+		}
+	}
+}
+
+# Country scope (the crown holder). The road is walked: nine dukes absorbed (row A4, out of the twelve beside the crown,
+# which leaves room for holdouts). The count is the global variable wh_one_kingdom_absorbed, so it survives a change of
+# crown (Challenge 4).
+wh_one_kingdom_progress_met = {
+	has_global_variable = wh_one_kingdom_absorbed
+	global_var:wh_one_kingdom_absorbed >= 9
+}
+
+# #12697 -------------------------------------------------------------------------------------------------------------
+# A duke petitions the King for an Errantry War (common/diplomatic_actions/62_wh_errantry_petition.txt; the King's answer
+# is wh_errantry_war.10). Chris's table (approved 2026-12-05): rows 1, 2 and 8. Every rule and number is INVENTED.
+# Triggers confirmed in docs/triggers.log: has_variable, has_global_variable, exists, is_subject_of.
+
+# Country scope (the duke). He may petition now (rows 1 and 8): a duke whose King could proclaim an Errantry War, his own
+# five-year wait over, no petition open in the realm and none refused within the year.
+wh_may_petition_errantry_war = {
+	wh_is_bretonnian_duke = yes
+	custom_tooltip = {
+		text = wh_errantry_petition_cooldown_tt
+		NOT = { has_variable = wh_errantry_petition_cooldown }
+	}
+	custom_tooltip = {
+		text = wh_errantry_petition_open_tt
+		NOT = { has_global_variable = wh_errantry_petition_open }
+	}
+	custom_tooltip = {
+		text = wh_errantry_petition_refused_tt
+		NOT = { has_global_variable = wh_errantry_petition_refused }
+	}
+	overlord ?= { wh_may_proclaim_errantry_war = yes }
+}
+
+# Country scope (the King, in wh_errantry_war.10), with scope:target_country and scope:wh_errantry_petitioner saved. The
+# petition can still be granted: the King may proclaim, the enemy is still a fitting target (during the ten-year wait,
+# only Mousillon, as the play's possible), and the petitioner is still his duke.
+wh_errantry_petition_still_valid = {
+	exists = scope:target_country
+	exists = scope:wh_errantry_petitioner
+	wh_may_proclaim_errantry_war = yes
+	wh_is_errantry_war_target = yes
+	trigger_if = {
+		limit = { has_global_variable = wh_errantry_war_cooldown }
+		c:MOU ?= scope:target_country
+	}
+	scope:wh_errantry_petitioner = {
+		wh_is_bretonnian_duke = yes
+		is_subject_of = root
+		NOT = { is_subject_type = subject_type_wh_royal_duchy }	# [#12826] crowned while his petition was open
+	}
+}
+
+# #12774 -------------------------------------------------------------------------------------------------------------
+# Bretonnia stays a realm of monarchies (Chris, DM 2026-12-05 21:34-21:36): a Bretonnian country that leaves monarchy is
+# a traitor, the realm wars it back, a crown that leaves passes to the Fay's choice, and with no monarchy left the realm
+# collapses. Effects: the # #12774 section of 02_wh_bretonnia_effects.txt. Every rule is INVENTED. Triggers confirmed in
+# docs/triggers.log: has_variable, has_global_variable, is_subject_type, has_war_with, is_subject. Monarchy is
+# country_has_monarchy_law (common/scripted_triggers/00_scripted_triggers.txt: law_monarchy or law_social_monarchy).
+
+# Country scope. A country of the realm whose change of government matters: the crown holder, a duke, or a country already
+# branded a traitor (a Royal Dukedom's break, #12197, may brand it before the law hook runs).
+wh_is_bretonnian_realm_member = {
+	OR = {
+		wh_holds_bretonnian_crown = yes
+		wh_is_bretonnian_duke = yes
+		has_variable = wh_ducal_traitor
+	}
+}
+
+# Country scope. Who the Fay Enchantress may give the crown (Q1), and who answers the realm's call to arms: a loyal
+# duke, still a monarchy.
+wh_may_receive_bretonnian_crown = {
+	wh_is_bretonnian_duke = yes
+	NOT = { has_variable = wh_ducal_traitor }
+	country_has_monarchy_law = yes
+}

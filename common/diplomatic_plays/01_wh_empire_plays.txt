@@ -1,0 +1,30 @@
+﻿# The Empire's own diplomatic plays. Board item #12134 (epic #12130). Keys per vanilla diplomatic_plays.md.
+
+# The crown holder takes back an Elector who left the Empire (war goal: common/war_goal_types/39_wh_restore_elector.txt).
+# Infamy-free (Chris, 2026-11-28) and nothing else can be added to it: no other goal, free or paid.
+dp_wh_restore_elector = {
+	war_goal = wh_restore_elector
+
+	requires_interest_marker = no
+	initiator_can_add_war_goals = no
+	add_infamy_for_starting_initiator_wargoals = no
+
+	texture = "gfx/interface/icons/war_goals/make_protectorate.dds"
+
+	selectable_in_lens = {
+		wh_holds_imperial_crown = yes
+	}
+
+	possible = {
+		wh_holds_imperial_crown = yes
+		scope:target_country = { has_variable = wh_imperial_seceded }
+	}
+
+	ai_acceptance_max = 90	# as dp_make_protectorate
+
+	on_weekly_pulse = {}
+
+	on_war_begins = {}
+
+	on_war_end = {}
+}

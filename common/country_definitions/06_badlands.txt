@@ -147,9 +147,9 @@ BLV = {
 	country_type = unrecognized
 	tier = principality
 	cultures = { goblin }
-	# LORE FLAG: the painted start map gives BLV only a slice of West Middenland, not land
-	# south of Black Fire Pass as the lore note above says.
-	capital = STATE_WEST_MIDDENLAND # non-canon: its only holding (3-province slice of 11; MID holds the rest and every hub)
+	# Owns nothing at start since #12132 (Chris, 2026-12-03): its West Middenland slice is MID's;
+	# dormant until under-cities and warbands can be represented.
+	capital = STATE_WEST_MIDDENLAND # was non-canon C2 (its former slice); no seat south of Black Fire Pass is placed yet
 }
 
 ################ RDV — Redvenom ################

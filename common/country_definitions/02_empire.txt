@@ -20,7 +20,7 @@
 # Never use a STATE_LAND_<n> key. No offline gate checks these keys: after any state rename or
 # regeneration, grep "capital =" in common/country_definitions/ against map_data/state_regions/.
 # Country display names/adjectives live in localization/english/countries_empire_l_english.yml.
-# The EMP and VEM formation rules live in common/country_formation/02_empire_formables.txt.
+# The EMP formation rule lives in common/country_formation/02_empire_formables.txt.
 
 ################ EMP — The Empire; the formable unified realm of Sigmar ################
 # Formable only: carries all twelve human Electorate cultures. Excludes halfling, marienburger
@@ -105,8 +105,7 @@ TAL = {
 	country_type = recognized
 	tier = principality
 	cultures = { talabeclander }
-	# Talabheim. ASSUMPTION to re-check after the next full.ora export: Chris has fixed the
-	# Talabheim border there, and STATE_NORTH_TALABECLAND is the state Talabheim should sit in.
+	# Talabheim; the hub is moved into STATE_NORTH_TALABECLAND by #12139.
 	capital = STATE_NORTH_TALABECLAND
 }
 
@@ -147,7 +146,7 @@ SOL = {
 	country_type = recognized
 	tier = principality
 	cultures = { sollander }
-	# Sudenburg is not on the map; Solland (WIS-held at start) stands for the seat. LORE FLAG.
+	# Sudenburg is not on the map and Pfeildorf left it (#12139); STATE_SOLLAND (Moasach, WIS-held at start) stands for the seat. LORE FLAG.
 	capital = STATE_SOLLAND
 }
 
@@ -167,9 +166,10 @@ MOO = {
 SYL = {
 	color = { 62 52 72 }
 	country_type = recognized
-	tier = grand_principality
+	# principality: a county of Stirland, held as Stirland's protectorate at the start (#12146, option b2)
+	tier = principality
 	cultures = { sylvanian }
-	# Drakenhof, held by VSY at start; the human claimant keeps the canon seat (C1). LORE FLAG.
+	# Drakenhof, SYL's own at the start (#12146); the canon seat (C1). LORE FLAG.
 	capital = STATE_DRAKENHOF
 }
 
@@ -182,21 +182,6 @@ VSY = {
 	tier = kingdom
 	cultures = { sylvanian_vampire }
 	capital = STATE_DRAKENHOF
-}
-
-################ VEM — the Von Carstein Empire; the von Carsteins' Empire-wide conquest ################
-# Formable only: VSY conquers the whole Empire and seats itself on Altdorf. Still purely
-# sylvanian_vampire in culture — this is a conquest tag, not a cultural unification, unlike EMP.
-# unrecognized, same as VSY: no Imperial or foreign power accepts an undead throne as legitimate,
-# however much territory it actually holds.
-# TODO: tag/display name "Von Carstein Empire" is a placeholder — revisit for a better in-world name.
-
-VEM = {
-	color = { 58 20 28 }
-	country_type = unrecognized
-	tier = empire
-	cultures = { sylvanian_vampire }
-	capital = STATE_REIKLAND_PROPER # Altdorf, seized from the Empire
 }
 
 ################ MAR — Marienburg; the seceded Wasteland ################
@@ -232,15 +217,17 @@ BRK = {
 	capital = STATE_MIDDLE_MOUNTAINS # Brass Keep
 }
 
-################ CRB — Carroburg; the Middenland free city on the Reik ################
-# A city-state within Middenland's sphere, famed for the Carroburg Greatswords' stand in its siege.
+################ CRB — the Duchy of Carroburg (WFRP4 von Bildhofens), releasable from Middenland ################
+# Owns nothing at the start; common/country_creation/02_empire_releasables.txt releases it on STATE_DRAKWALD_FOREST (#12149).
+# principality, not city_state: a Duke under the middenlander ducal government types (the von Bildhofens were Dukes of
+# Carroburg, WFRP4). Famed for the Carroburg Greatswords' stand in its siege.
 
 CRB = {
 	color = { 112 122 154 }
 	country_type = recognized
-	tier = city_state
+	tier = principality
 	cultures = { middenlander }
-	capital = STATE_DRAKWALD_FOREST # Carroburg; CRB holds most of the state, SCU the rest
+	capital = STATE_DRAKWALD_FOREST # Carroburg, CRB's canon seat; inside its release list, so the capital exception to C3 applies (peoples.md)
 }
 
 ################ ESH — Clan Eshin; West Ostermark ################
@@ -254,7 +241,7 @@ ESH = {
 	country_type = unrecognized
 	tier = principality
 	cultures = { skaven }
-	capital = STATE_WEST_OSTERMARK # C2: its only holding, a slice of the state; OSM holds the rest
+	capital = STATE_WEST_OSTERMARK # C1 (soft canon seat); #12132 repaints the state wholly OSM, leaving ESH nothing
 }
 
 ################ SCU — Clan Scruten; Drakwald Forest ################
@@ -268,7 +255,7 @@ SCU = {
 	country_type = unrecognized
 	tier = principality
 	cultures = { skaven }
-	capital = STATE_DRAKWALD_FOREST # C2: its only holding, a slice of the state; CRB holds the rest; canon seat under Middenheim (held by another tag)
+	capital = STATE_DRAKWALD_FOREST # was C2 (its Drakwald slice); since #12132 (Chris, 2026-12-03) the slice is MID's and SCU owns nothing (dormant); canon seat under Middenheim (held by another tag)
 }
 
 ################################################################################
@@ -295,12 +282,12 @@ GRW = {
 
 ################ LAU — Laurelorn; the elven enclave of the Laurelorn Forest ################
 # Canon-firm place: the elf-held forest north of the Wasteland. Filed here by geography:
-# STATE_WEST_NORDLAND sits in map_data/state_regions/02_empire.txt.
+# STATE_LAURELORN_FOREST sits in map_data/state_regions/01_kislev.txt.
 
 LAU = {
 	color = { 102 204 90 }
 	country_type = unrecognized
 	tier = principality
 	cultures = { wood_elf }
-	capital = STATE_WEST_NORDLAND # Laurelorn; LAU holds the forest slice of the state, NLD the rest
+	capital = STATE_LAURELORN_FOREST # Laurelorn; LAU's own forest state
 }

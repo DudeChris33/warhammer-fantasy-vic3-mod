@@ -55,25 +55,6 @@
       "confidence": "low",
       "note": "Brass Keep's Chaos garrison; `norscan` is a disclosed stand-in culture (tag_registry.md)."
     },
-    "CRB": {
-      "confidence": "low",
-      "note": "Baseline unchanged: Middenland free city on the Reik.",
-      "justify": {
-        "suggested_ig_names": {
-          "source": "canon: WFB 8e Empire army book (Middenheim, city of Ulric; Middenland is Ulric's heartland)",
-          "why": "Ulric, not Sigmar, is the province's dominant cult."
-        }
-      },
-      "suggested_ig_names": {
-        "ig_landowners": "Elector Counts and Nobility",
-        "ig_devout": "Cult of Ulric"
-      }
-    },
-    "GRW": {
-      "profile": "wood_elf_realm",
-      "confidence": "low",
-      "note": "Wood-elf enclave."
-    },
     "HOC": {
       "confidence": "medium"
     },
@@ -84,24 +65,24 @@
     },
     "MAR": {
       "confidence": "high",
+      "note": "Navy: no override, so the baseline law_merchant_navy stands: Marienburg has no state navy, its fleets are the houses' (the Imperial Second Fleet passed to the house fleets in 2378; the Staadtholder may commandeer house and temple ships in an emergency; WFRP1 Marienburg: Sold Down the River p.28, via the wiki, written for 2512). The validator rejects an explicit repeat of the baseline.",
       "laws": {
         "lawgroup_governance_principles": "law_parliamentary_republic",
         "lawgroup_distribution_of_power": "law_wealth_voting",
         "lawgroup_church_and_state": "law_freedom_of_conscience",
-        "lawgroup_citizenship": "law_national_supremacy",
+        "lawgroup_citizenship": "law_cultural_exclusion",
         "lawgroup_army_model": "law_professional_army",
         "lawgroup_bureaucracy": "law_elected_bureaucrats",
-        "lawgroup_navy_model": "law_professional_navy",
         "lawgroup_economic_system": "law_laissez_faire",
         "lawgroup_trade_policy": "law_free_trade",
-        "lawgroup_taxation": "law_per_capita_based_taxation",
+        "lawgroup_taxation": "law_consumption_based_taxation",
         "lawgroup_land_reform": "law_peasant_proprietorship",
         "lawgroup_migration": "law_no_migration_controls",
-        "lawgroup_labour_associations": "law_combination_acts"
+        "lawgroup_labour_associations": "law_anti_strike_laws"
       },
       "ruling_igs": [
-        "ig_petty_bourgeoisie",
-        "ig_industrialists"
+        "ig_industrialists",
+        "ig_devout"
       ],
       "justify": {
         "laws.lawgroup_governance_principles": {
@@ -117,8 +98,8 @@
           "why": "No state cult."
         },
         "laws.lawgroup_citizenship": {
-          "source": "inferred",
-          "why": "Guild-franchise city; no subjecthood."
+          "source": "canon, via the wiki and written for 2512: the foreign quarters and ghettos with their own Watch arrangements (Elftown, the Dwarf quarter, the Nipponese quarter, the Indie ghetto, the Arabyan quarters; WFRP1 Marienburg: Sold Down the River pp.35-42; research D3). Low confidence: the weakest of the law swaps.",
+          "why": "Citizenship is open, but Wastelander identity is paramount and the other peoples live in their own quarters."
         },
         "laws.lawgroup_army_model": {
           "source": "canon: WFRP Marienburg (Marienburg pays professional mercenary and guard regiments)",
@@ -127,10 +108,6 @@
         "laws.lawgroup_bureaucracy": {
           "source": "canon: WFRP Marienburg (offices elected by the merchant councils)",
           "why": "Elected administrators."
-        },
-        "laws.lawgroup_navy_model": {
-          "source": "canon: WFRP Marienburg (Marienburg is the Empire's greatest naval and merchant port)",
-          "why": "A standing war fleet as well as merchantmen."
         },
         "laws.lawgroup_economic_system": {
           "source": "canon: WFRP Marienburg (trade-first free port)",
@@ -141,8 +118,8 @@
           "why": "Free trade."
         },
         "laws.lawgroup_taxation": {
-          "source": "inferred",
-          "why": "Per-capita tax on a monetised city economy."
+          "source": "canon, via the wiki and written for 2512: the Directors' own Excise Service, which collects taxes and tariffs, since 2399 (WFRP1 Marienburg: Sold Down the River pp.17-20; research A9)",
+          "why": "An excise service taxes goods, not heads: a consumption tax. A poll tax has no source."
         },
         "laws.lawgroup_land_reform": {
           "source": "inferred",
@@ -153,19 +130,19 @@
           "why": "Open borders."
         },
         "laws.lawgroup_labour_associations": {
-          "source": "inferred",
-          "why": "Laissez-faire disallows the guild system."
+          "source": "canon, via the wiki: riots against the anti-guild laws in 2449, after which the Directorate rescinded them and limited strikes (WFRP1 Marienburg: Sold Down the River p.21; WFRP4 Sea of Claws pp.6-7)",
+          "why": "Strikes are limited, not guilds restored: laissez-faire disallows the guild system, so the combination acts give way to anti-strike laws."
         },
         "ruling_igs": {
-          "source": "canon: WFRP Marienburg (merchant houses and shipping magnates)",
-          "why": "Merchants and shipping magnates."
+          "source": "canon, via the wiki and written for 2512: the Directorate is the heads of the ten richest houses, the high priests of Manann, Verena, Shallya and Haendryk, and the Rector of Baron Henryk's College (WFRP1 Marienburg: Sold Down the River pp.26-29)",
+          "why": "The Merchant Houses (industrialists) and the cults (devout) hold the Directorate's seats; the petty bourgeoisie sit in the Burgerhof, the lower house, and leave the ruling pair."
         },
         "next_election": {
-          "source": "inferred",
-          "why": "Starting elections are spread over four dates (REM, MAR, MOO, VER) so they do not fall on one day; #6640 governs how they run."
+          "source": "INVENTED: canon chooses the Staadtholder every year (WFRP1 Marienburg: Sold Down the River pp.26-29) and the engine's election interval is a global define, so a yearly term cannot be written as data",
+          "why": "The first election is set to 2502.10.1 so that a Staadtholder change falls inside the first year of play; before this the date was 2503.4.1, one of four dates spread so starting elections do not share a day (REM, MAR, MOO, VER; #6640 governs how they run)."
         }
       },
-      "next_election": "2503.4.1"
+      "next_election": "2502.10.1"
     },
     "MID": {
       "confidence": "high",
@@ -268,13 +245,12 @@
       "confidence": "high",
       "note": "Home of Altdorf, the Imperial capital; the Emperor is its Elector Count."
     },
-    "SCU": {
-      "profile": "skaven_placeholder",
-      "confidence": "low",
-      "note": "Skaven clan: Clan Scruten (Drakwald, near Middenheim); replaces the placeholder (#10199)."
-    },
     "STI": {
       "confidence": "medium"
+    },
+    "SYL": {
+      "confidence": "low",
+      "note": "A mortal county under Stirland (#12146). No law of its own: it takes Stirland's baseline laws, institutions and army model, so it fields the barracks a county of Stirland would (the retired tier system had given it professional army and no health system)."
     },
     "TAL": {
       "confidence": "medium",
@@ -287,86 +263,6 @@
         "suggested_ig_names": {
           "source": "inferred (unverified): Talabheim as the centre of the cult of Taal is from memory of WFRP 2e Sigmar's Heirs",
           "why": "Taal's cult is strong in Talabecland beside Sigmar."
-        }
-      }
-    },
-    "VSY": {
-      "confidence": "high",
-      "laws": {
-        "lawgroup_distribution_of_power": "law_autocracy",
-        "lawgroup_army_model": "law_peasant_levies",
-        "lawgroup_citizenship": "law_national_supremacy",
-        "lawgroup_land_reform": "law_serfdom",
-        "lawgroup_education_system": "law_no_schools",
-        "lawgroup_health_system": "law_no_health_system",
-        "lawgroup_policing": "law_no_police",
-        "lawgroup_slavery": "law_debt_slavery",
-        "lawgroup_migration": "law_closed_borders",
-        "lawgroup_trade_policy": "law_isolationism",
-        "lawgroup_bureaucracy": "law_hereditary_bureaucrats"
-      },
-      "ruling_igs": [
-        "ig_armed_forces",
-        "ig_devout"
-      ],
-      "tax_level": "low",
-      "institutions": {},
-      "justify": {
-        "laws.lawgroup_distribution_of_power": {
-          "source": "canon: WFB 8e Vampire Counts (the Count of Sylvania rules absolutely)",
-          "why": "A vampire lord answers to no assembly."
-        },
-        "laws.lawgroup_army_model": {
-          "source": "canon: WFB 8e Vampire Counts (raised dead and press-ganged levies)",
-          "why": "Levies raised by necromancy."
-        },
-        "laws.lawgroup_citizenship": {
-          "source": "inferred",
-          "why": "The living are subjects of the blood-line."
-        },
-        "laws.lawgroup_land_reform": {
-          "source": "canon: WFB 8e Vampire Counts (peasants are cattle bound to the land)",
-          "why": "Serfdom is the mildest fit for feudal terror."
-        },
-        "laws.lawgroup_education_system": {
-          "source": "inferred",
-          "why": "No public schooling."
-        },
-        "laws.lawgroup_health_system": {
-          "source": "inferred",
-          "why": "No health system."
-        },
-        "laws.lawgroup_policing": {
-          "source": "inferred",
-          "why": "The dead are the police."
-        },
-        "laws.lawgroup_slavery": {
-          "source": "canon: WFB 8e Vampire Counts (the living serve as blood-stock)",
-          "why": "Debt slavery is the closest law to bondage of the living."
-        },
-        "laws.lawgroup_migration": {
-          "source": "canon: WFB Vampire Counts (Sylvania is closed off by cursed borders)",
-          "why": "Closed borders."
-        },
-        "laws.lawgroup_trade_policy": {
-          "source": "inferred",
-          "why": "Isolationist realm."
-        },
-        "laws.lawgroup_bureaucracy": {
-          "source": "inferred",
-          "why": "Hereditary retainers."
-        },
-        "ruling_igs": {
-          "source": "canon: WFB 8e Vampire Counts (vampire lords and their necromantic cult)",
-          "why": "Undead soldiery and the cult are the ruling blocs."
-        },
-        "tax_level": {
-          "source": "inferred",
-          "why": "A poor agrarian land."
-        },
-        "institutions": {
-          "source": "inferred",
-          "why": "No public schools or health."
         }
       }
     },

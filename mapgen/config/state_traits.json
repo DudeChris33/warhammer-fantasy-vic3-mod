@@ -38,6 +38,7 @@
     {"state": "STATE_WESTERN_QUITTAX", "anchor": [2034, 2344], "traits": ["state_trait_lustrian_jungle_fevers"], "source": "biome_grid jungle 0.76 (#10270): Lustrian Jungle Fevers, modelled on vanilla malaria (#10185)", "note": ""},
     {"state": "STATE_TLAXTLAN", "anchor": [2016, 2210], "traits": ["state_trait_lustrian_jungle_fevers"], "source": "biome_grid jungle 0.77 (#10270): Lustrian Jungle Fevers, modelled on vanilla malaria (#10185)", "note": ""},
     {"state": "STATE_PIRANHA_SWAMPS", "anchor": [1866, 2176], "traits": ["state_trait_lustrian_jungle_fevers"], "source": "biome_grid jungle 0.80 (#10270): Lustrian Jungle Fevers, modelled on vanilla malaria (#10185)", "note": ""},
-    {"state": "STATE_PILLARS_OF_UNSEEN_CONSTELLATIONS", "anchor": [1773, 2156], "traits": ["state_trait_lustrian_jungle_fevers"], "source": "biome_grid jungle 0.79 (#10270): Lustrian Jungle Fevers, modelled on vanilla malaria (#10185)", "note": ""}
+    {"state": "STATE_PILLARS_OF_UNSEEN_CONSTELLATIONS", "anchor": [1773, 2156], "traits": ["state_trait_lustrian_jungle_fevers"], "source": "biome_grid jungle 0.79 (#10270): Lustrian Jungle Fevers, modelled on vanilla malaria (#10185)", "note": ""},
+    {"state": "STATE_MARIENBURG", "anchor": [3964, 785], "traits": ["state_trait_wh_port_of_marienburg", "state_trait_wh_elftown"], "source": "canon (#12141): Marienburg, the Old World's greatest harbour and entrepot, and Sith Rionnasc (Elftown), the Sea Elf quarter under the 2150 Treaty of Amity and Commerce (Marienburg: Sold Down the River, p. 21)", "note": "approved by Chris 2026-11-28 ('great' for both); modifier magnitudes INVENTED, modelled on vanilla natural harbours; anchor from land_regions_worksheet.csv"}
   ]
 }

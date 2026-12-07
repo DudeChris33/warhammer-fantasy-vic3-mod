@@ -4,8 +4,9 @@ One merge (a shared profile from ``profiles.json`` or the region baseline, then 
 consumer, so they cannot disagree: the slave-pop gate (``pop_history.load_slavery``)
 and the package ``generate_country_history`` emits (#6638 phase B): every law group
 (``starting_laws``, ``country_history.plan(laws=...)``), the ruling IGs, institutions and next election
-(``starting_politics``, ``plan(politics=...)``), the tax lines (``starting_budget``) and the native
-conscription of a decentralized tag (``starting_conscription``). Neutral on purpose: the pop generator must
+(``starting_politics``, ``plan(politics=...)``), the tax lines (``starting_budget``), the native
+conscription of a decentralized tag (``starting_conscription``) and the start companies (``starting_companies``,
+``plan(companies=...)``, #12148). Neutral on purpose: the pop generator must
 not import the country emitter.
 
 Pure and deterministic: files are read in sorted order, no clock, no randomness.
@@ -24,7 +25,9 @@ SLAVERY_GROUP = "lawgroup_slavery"
 PROFILES_FILE = "profiles.json"
 #: Package fields other than ``laws`` (which merge per law group); a tag value replaces the whole field.
 DIRECT_FIELDS = ("ruling_igs", "tax_level", "taxed_goods", "tariffs", "institutions", "next_election",
-                 "suggested_ig_names", "native_conscription")
+                 "suggested_ig_names", "native_conscription", "companies")
+#: Direct fields only a tag entry may set (never a baseline or a profile): a company is one tag's, in one home state.
+TAG_ONLY_FIELDS = ("companies",)
 
 
 class ConfigError(ValueError):
@@ -109,6 +112,13 @@ def starting_conscription(resolved: dict[str, Resolved]) -> dict[str, int]:
     guarded by ``is_country_type = decentralized``); ``country_history.plan`` and the validator enforce it."""
     return {tag: r.package["native_conscription"] for tag, r in sorted(resolved.items())
             if "native_conscription" in r.package}
+
+
+def starting_companies(resolved: dict[str, Resolved]) -> dict[str, list[tuple[str, str, str | None]]]:
+    """``{tag: [(company type, home state, establishment date or None)]}`` in data order, for the tags whose package
+    sets ``companies`` (#12148). The generator emits ``add_company`` and the ``company:<id>`` block for each."""
+    return {tag: [(c["type"], c["state"], c.get("established")) for c in r.package["companies"]]
+            for tag, r in sorted(resolved.items()) if r.package.get("companies")}
 
 
 def starting_laws(resolved: dict[str, Resolved]) -> dict[str, list[str]]:

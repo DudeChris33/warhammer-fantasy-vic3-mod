@@ -13,7 +13,7 @@
  "impassable_sea_provinces": 15,
  "placeholder_land_provinces": 208,
  "archipelago_land_provinces": 83,
- "id_high_water": 23675,
+ "id_high_water": 23677,
  "cells": [
   {
    "label": 1,
@@ -2153,7 +2153,7 @@
    ],
    "hex": "xAF4E65",
    "id": 93,
-   "area": 285,
+   "area": 430,
    "coastal": false,
    "impassable": false,
    "placeholder": false,
@@ -2249,7 +2249,7 @@
    ],
    "hex": "xDE52E4",
    "id": 1556,
-   "area": 226,
+   "area": 266,
    "coastal": true,
    "impassable": false,
    "placeholder": false,
@@ -2633,7 +2633,7 @@
    ],
    "hex": "xE43543",
    "id": 15348,
-   "area": 272,
+   "area": 329,
    "coastal": true,
    "impassable": false,
    "placeholder": false,
@@ -3609,7 +3609,7 @@
    ],
    "hex": "x519D38",
    "id": 2568,
-   "area": 367,
+   "area": 363,
    "coastal": true,
    "impassable": false,
    "placeholder": false,
@@ -52611,13 +52611,13 @@
    "label": 3288,
    "kind": "land",
    "color": [
-    78,
-    220,
-    196
+    139,
+    75,
+    182
    ],
-   "hex": "x4EDCC4",
-   "id": 1780,
-   "area": 358,
+   "hex": "x8B4BB6",
+   "id": 1782,
+   "area": 721,
    "coastal": false,
    "impassable": false,
    "placeholder": false,
@@ -52627,13 +52627,13 @@
    "label": 3289,
    "kind": "land",
    "color": [
-    139,
-    75,
-    182
+    41,
+    131,
+    47
    ],
-   "hex": "x8B4BB6",
-   "id": 1782,
-   "area": 556,
+   "hex": "x29832F",
+   "id": 7129,
+   "area": 269,
    "coastal": false,
    "impassable": false,
    "placeholder": false,
@@ -52643,13 +52643,13 @@
    "label": 3290,
    "kind": "land",
    "color": [
-    41,
-    131,
-    47
+    129,
+    128,
+    79
    ],
-   "hex": "x29832F",
-   "id": 7129,
-   "area": 255,
+   "hex": "x81804F",
+   "id": 9791,
+   "area": 424,
    "coastal": false,
    "impassable": false,
    "placeholder": false,
@@ -52665,7 +52665,7 @@
    ],
    "hex": "x700C57",
    "id": 15755,
-   "area": 328,
+   "area": 339,
    "coastal": false,
    "impassable": false,
    "placeholder": false,
@@ -52675,13 +52675,13 @@
    "label": 3292,
    "kind": "land",
    "color": [
-    129,
-    128,
-    79
+    101,
+    242,
+    33
    ],
-   "hex": "x81804F",
-   "id": 9791,
-   "area": 390,
+   "hex": "x65F221",
+   "id": 1785,
+   "area": 438,
    "coastal": false,
    "impassable": false,
    "placeholder": false,
@@ -52691,14 +52691,14 @@
    "label": 3293,
    "kind": "land",
    "color": [
-    101,
-    242,
-    33
+    64,
+    152,
+    140
    ],
-   "hex": "x65F221",
-   "id": 1785,
-   "area": 453,
-   "coastal": false,
+   "hex": "x40988C",
+   "id": 1788,
+   "area": 294,
+   "coastal": true,
    "impassable": false,
    "placeholder": false,
    "archipelago": false
@@ -52707,13 +52707,13 @@
    "label": 3294,
    "kind": "land",
    "color": [
-    64,
-    152,
-    140
+    222,
+    208,
+    5
    ],
-   "hex": "x40988C",
-   "id": 1788,
-   "area": 398,
+   "hex": "xDED005",
+   "id": 7130,
+   "area": 302,
    "coastal": true,
    "impassable": false,
    "placeholder": false,
@@ -52723,13 +52723,13 @@
    "label": 3295,
    "kind": "land",
    "color": [
-    222,
-    208,
-    5
+    138,
+    113,
+    241
    ],
-   "hex": "xDED005",
-   "id": 7130,
-   "area": 392,
+   "hex": "x8A71F1",
+   "id": 23676,
+   "area": 198,
    "coastal": true,
    "impassable": false,
    "placeholder": false,
@@ -53385,8 +53385,8 @@
    ],
    "hex": "x1A7307",
    "id": 15764,
-   "area": 416,
-   "coastal": true,
+   "area": 309,
+   "coastal": false,
    "impassable": false,
    "placeholder": false,
    "archipelago": false
@@ -53395,14 +53395,14 @@
    "label": 3337,
    "kind": "land",
    "color": [
-    193,
     234,
-    241
+    255,
+    60
    ],
-   "hex": "xC1EAF1",
-   "id": 9625,
-   "area": 269,
-   "coastal": false,
+   "hex": "xEAFF3C",
+   "id": 1836,
+   "area": 314,
+   "coastal": true,
    "impassable": false,
    "placeholder": false,
    "archipelago": false
@@ -53411,13 +53411,13 @@
    "label": 3338,
    "kind": "land",
    "color": [
-    174,
-    144,
-    74
+    193,
+    234,
+    241
    ],
-   "hex": "xAE904A",
-   "id": 1834,
-   "area": 609,
+   "hex": "xC1EAF1",
+   "id": 9625,
+   "area": 244,
    "coastal": false,
    "impassable": false,
    "placeholder": false,
@@ -53427,14 +53427,14 @@
    "label": 3339,
    "kind": "land",
    "color": [
-    234,
-    255,
-    60
+    174,
+    144,
+    74
    ],
-   "hex": "xEAFF3C",
-   "id": 1836,
-   "area": 241,
-   "coastal": true,
+   "hex": "xAE904A",
+   "id": 1834,
+   "area": 628,
+   "coastal": false,
    "impassable": false,
    "placeholder": false,
    "archipelago": false
@@ -55289,7 +55289,7 @@
    ],
    "hex": "x4E10D4",
    "id": 1924,
-   "area": 442,
+   "area": 443,
    "coastal": false,
    "impassable": false,
    "placeholder": false,
@@ -55353,7 +55353,7 @@
    ],
    "hex": "x3175BC",
    "id": 7571,
-   "area": 479,
+   "area": 490,
    "coastal": false,
    "impassable": false,
    "placeholder": false,
@@ -55369,7 +55369,7 @@
    ],
    "hex": "x652631",
    "id": 1929,
-   "area": 373,
+   "area": 359,
    "coastal": false,
    "impassable": false,
    "placeholder": false,
@@ -55433,7 +55433,7 @@
    ],
    "hex": "xD87E5A",
    "id": 7574,
-   "area": 370,
+   "area": 376,
    "coastal": true,
    "impassable": false,
    "placeholder": false,
@@ -55449,7 +55449,7 @@
    ],
    "hex": "xDE0415",
    "id": 1933,
-   "area": 197,
+   "area": 193,
    "coastal": true,
    "impassable": false,
    "placeholder": false,
@@ -57577,7 +57577,7 @@
    ],
    "hex": "x9F8022",
    "id": 1986,
-   "area": 185,
+   "area": 278,
    "coastal": true,
    "impassable": false,
    "placeholder": false,
@@ -57603,22 +57603,6 @@
    "label": 3600,
    "kind": "land",
    "color": [
-    243,
-    4,
-    113
-   ],
-   "hex": "xF30471",
-   "id": 1993,
-   "area": 293,
-   "coastal": false,
-   "impassable": false,
-   "placeholder": false,
-   "archipelago": false
-  },
-  {
-   "label": 3601,
-   "kind": "land",
-   "color": [
     219,
     239,
     20
@@ -57632,7 +57616,7 @@
    "archipelago": false
   },
   {
-   "label": 3602,
+   "label": 3601,
    "kind": "land",
    "color": [
     24,
@@ -57641,14 +57625,14 @@
    ],
    "hex": "x185E06",
    "id": 1990,
-   "area": 468,
+   "area": 237,
    "coastal": true,
    "impassable": false,
    "placeholder": false,
    "archipelago": false
   },
   {
-   "label": 3603,
+   "label": 3602,
    "kind": "land",
    "color": [
     1,
@@ -57657,14 +57641,14 @@
    ],
    "hex": "x0148A9",
    "id": 1985,
-   "area": 405,
+   "area": 548,
    "coastal": false,
    "impassable": false,
    "placeholder": false,
    "archipelago": false
   },
   {
-   "label": 3604,
+   "label": 3603,
    "kind": "land",
    "color": [
     195,
@@ -57673,14 +57657,14 @@
    ],
    "hex": "xC3DF75",
    "id": 11080,
-   "area": 375,
+   "area": 396,
    "coastal": true,
    "impassable": false,
    "placeholder": false,
    "archipelago": false
   },
   {
-   "label": 3605,
+   "label": 3604,
    "kind": "land",
    "color": [
     249,
@@ -57696,6 +57680,22 @@
    "archipelago": false
   },
   {
+   "label": 3605,
+   "kind": "land",
+   "color": [
+    218,
+    152,
+    46
+   ],
+   "hex": "xDA982E",
+   "id": 23675,
+   "area": 340,
+   "coastal": true,
+   "impassable": false,
+   "placeholder": false,
+   "archipelago": false
+  },
+  {
    "label": 3606,
    "kind": "land",
    "color": [
@@ -57705,7 +57705,7 @@
    ],
    "hex": "x0A19CE",
    "id": 1998,
-   "area": 520,
+   "area": 390,
    "coastal": false,
    "impassable": false,
    "placeholder": false,
@@ -68665,8 +68665,8 @@
    ],
    "hex": "xBBA71B",
    "id": 7652,
-   "area": 380,
-   "coastal": true,
+   "area": 272,
+   "coastal": false,
    "impassable": false,
    "placeholder": false,
    "archipelago": false
@@ -68681,7 +68681,7 @@
    ],
    "hex": "xF8160D",
    "id": 7653,
-   "area": 282,
+   "area": 407,
    "coastal": true,
    "impassable": false,
    "placeholder": false,
@@ -68697,7 +68697,7 @@
    ],
    "hex": "x312BC0",
    "id": 9539,
-   "area": 325,
+   "area": 312,
    "coastal": false,
    "impassable": false,
    "placeholder": false,

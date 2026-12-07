@@ -1,0 +1,56 @@
+﻿# The Dukedom pact: a great fief held of the crown of Bretonnia. Board item #12181 (epic #12180).
+# Type: common/subject_types/02_wh_bretonnia_subject_types.txt. The history rows read `type = wh_dukedom`;
+# mapgen/validate_country_history.py maps that to subject_type_wh_dukedom.
+# Shape of vanilla 19_subject_protectorate.txt:1-47. Differences from the protectorate:
+#   - neither side can break the pact (actor_can_break and target_can_break always = no): canon has no lawful
+#     secession, and the King does not free a duke; a duke leaves only by the independence war (decision 3 of #12181, open with Chris,
+#     on the scope's recommendation; to allow a walk-out, give target_can_break a liberty-desire test as the Elector's
+#     58_subject_wh_elector.txt does);
+#   - empty break effects (no 60-month truces), so a crown move (#12197) can remove and recreate pacts cleanly;
+#   - cost 10, as the protectorate (decision 4 of #12181, open with Chris: liberty desire and influence as today's protectorates;
+#     for free pacts set cost = 0).
+# No income transfer, as the protectorate.
+wh_dukedom = {
+	groups = {
+		general
+	}
+	show_in_lens = no
+
+	potential = {	# only history and the war goal wh_restore_dukedom create it
+		always = no
+	}
+
+	pact = {
+		cost = 10
+		has_junior_participant = yes
+		maintenance_paid_by = first_country
+
+		relations_progress_per_day = 1
+		relations_improvement_max = 50
+
+		max_target_involvement = 5000
+		target_involvement_applies_to = source_country
+
+		subject_type = subject_type_wh_dukedom
+
+		second_modifier = {}
+
+		actor_can_break = {	# the King cannot free a duke
+			always = no
+		}
+
+		target_can_break = {	# a duke leaves only by the independence play
+			always = no
+		}
+
+		manual_break_effect = {}	# no truce, no traitor mark: a crown move removes pacts cleanly
+
+		auto_break_effect = {}	# no truce
+	}
+
+	ai = {
+		will_break = {
+			always = no
+		}
+	}
+}

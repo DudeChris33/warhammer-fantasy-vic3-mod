@@ -266,7 +266,7 @@ def load_battalions(formations_dir: Path) -> dict[tuple[str, str], dict[str, int
     from . import military_history as mh   # deferred: only the carve needs it
     out: dict[tuple[str, str], dict[str, int]] = {}
     for f in files:
-        for tag, _kind, _hq, items in mh.parse_emitted(f.read_text(encoding="utf-8-sig")):
+        for tag, _kind, _hq, items, *_name_scope in mh.parse_emitted(f.read_text(encoding="utf-8-sig")):
             for kind, uid, count, state in items:
                 if kind != "unit":
                     continue

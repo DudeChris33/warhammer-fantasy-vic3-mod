@@ -48,6 +48,14 @@
 
 	on_enforced = {
 		# script effect on top of the predefined code effect
+		# [#12134] root = the holder, the country that wins its freedom. An Elector who wins independence by war has left the
+		# Empire like one who broke his pact: he is marked, and the crown holder may take him back by wh_restore_elector.
+		# Unverified: every vanilla on_enforced is empty, so content here has not been seen to run.
+		if = {
+			limit = { wh_is_imperial_elector = yes }
+			wh_mark_imperial_secession = yes
+		}
+		if = { limit = { wh_is_bretonnian_duke = yes } wh_mark_ducal_treason = yes }	# [#12181] a duke who wins his freedom is a traitor; the crown may take him back by wh_restore_dukedom
 	}
 
 	mirrored_wargoal = {

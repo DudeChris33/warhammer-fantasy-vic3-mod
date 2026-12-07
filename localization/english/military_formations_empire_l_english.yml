@@ -1,0 +1,69 @@
+﻿l_english:
+ # The Empire's starting formations by name (#12143). Keys are emitted as `name = <key>` by
+ # mapgen/generate_military_history.py from the `names` block of mapgen/config/military_history/formations.json,
+ # which fails closed on a key missing here. Citations: the Empire lore dossier's research files (C1 state troops,
+ # C2 knightly orders, C4 the navy), read through the local wiki scrape's footnotes, not first-hand.
+
+ # State troops, one per tag and strategic region
+ # canon: state troops in provincial colours, Reikland white (C1, Uniforms & Heraldry of the Empire p.40)
+ wh_formation_rei_state_troops:0 "Reikland State Troops"
+ # canon: C1 (Uniforms & Heraldry p.26)
+ wh_formation_mid_state_troops:0 "Middenland State Troops"
+ # INVENTED: Middenland's Schadensumpf slice cannot fold into its main region (no room), so it is a second formation; canon names no garrison there
+ wh_formation_mid_schadensumpf:0 "Schadensumpf Watch"
+ # canon: C1 (Uniforms & Heraldry p.28)
+ wh_formation_nld_state_troops:0 "Nordland State Troops"
+ # canon: C1 (Uniforms & Heraldry p.18)
+ wh_formation_hoc_state_troops:0 "Hochland State Troops"
+ # canon: C1 (Uniforms & Heraldry p.36)
+ wh_formation_ost_state_troops:0 "Ostland State Troops"
+ # INVENTED: Ostland's northern states (Bohsenfels, North Ostland) sit in region_kislev and form their own army; canon names no such force
+ wh_formation_ost_border_watch:0 "Ostland Border Watch"
+ # canon: C1 (Uniforms & Heraldry p.34)
+ wh_formation_osm_state_troops:0 "Ostermark State Troops"
+ # canon: C1 (Uniforms & Heraldry p.46)
+ wh_formation_tal_state_troops:0 "Talabecland State Troops"
+ # canon: C1 (Uniforms & Heraldry pp.42-43)
+ wh_formation_sti_state_troops:0 "Stirland State Troops"
+ # canon: C1 (Uniforms & Heraldry pp.14-15)
+ wh_formation_ave_state_troops:0 "Averland State Troops"
+ # canon: C1 (Uniforms & Heraldry p.52)
+ wh_formation_wis_state_troops:0 "Wissenland State Troops"
+ # canon: C1 "Moot: militias" (Uniforms & Heraldry p.56)
+ wh_formation_moo_militia:0 "Moot Militia"
+
+ # Knightly orders at their seats (one-battalion detachments; battalion size INVENTED)
+ # canon: Grand Order, Altdorf, HQ Castle Reikguard (C2; Warhammer Armies: The Empire 7th/8th ed.)
+ wh_formation_rei_reiksguard:0 "The Reiksguard"
+ # canon: founded by Magnus 2305, seat not given, training school in Grünburg (C2); seat state INVENTED: the state holding the Grünburg hub (Reikwald Forest)
+ wh_formation_rei_knights_griffon:0 "Knights Griffon"
+ # canon: High Temple of Ulric, Middenheim (C2)
+ wh_formation_mid_white_wolf:0 "Knights of the White Wolf"
+ # canon: Middenheim chapter, tied to House Todbringer (C2; WFRP1 Middenheim: City of Chaos)
+ wh_formation_mid_knights_panther:0 "Knights Panther"
+ # canon: shrine in Talabheim (C2; WFRP2 Career Compendium pp.124-125); seat North Talabecland, Talabheim's state
+ wh_formation_tal_blazing_sun:0 "Knights of the Blazing Sun"
+ # canon: Heldenhame Keep, Talabecland (C2); seat state INVENTED: Heldenhame is on no hub of our map, so the Elector's capital state
+ wh_formation_tal_sigmars_blood:0 "Order of Sigmar's Blood"
+ # canon: Ostland, Grandmaster Leopold von Raukov (C2); seat state INVENTED within canon: canon says Ostland only, so the capital's state (South Ostland, Wolfenburg)
+ wh_formation_ost_knights_bull:0 "Knights of the Bull"
+ # canon: Essen, Ostermark (C2); seat West Ostermark
+ wh_formation_osm_everlasting_light:0 "Knights of the Everlasting Light"
+ # canon: chapter house Averheim; its fortress on Averland's border is unplaced (C2)
+ wh_formation_ave_black_bear:0 "Order of the Black Bear"
+
+ # Fleet
+ # canon: Magnus renamed the Reikland navy the Imperial First Fleet; in 2502 the only Imperial fleet, at the Reiksport in Altdorf, mostly wargalleys, river-bound by Marienburg's tolls (C4; wiki 'Imperial Navy', WFRP2 Shades of Empire)
+ wh_formation_rei_first_fleet:0 "The First Fleet"
+
+ # Marienburg (#12141): canon, via the wiki and written for 2512 (WFRP1 Marienburg: Sold Down the River pp.28, 35-42; research A9, C4, D3)
+ # canon: the private militias of the Ten, permanent since 2378
+ wh_formation_mar_house_militias:0 "Militias of the Ten"
+ # canon: the Watch is the core of the militia and each ward owes crossbowmen
+ wh_formation_mar_black_caps:0 "Black Caps and Ward Crossbowmen"
+ # canon: the Directorate hires Tilean mercenaries (research D3; MSDtR)
+ wh_formation_mar_free_companies:0 "Tilean Free Companies"
+ # canon: the Imperial Second Fleet passed to the house fleets in 2378 (research A9, C4)
+ wh_formation_mar_house_fleets:0 "House Fleets of the Ten"
+ # canon: van de Kuypers keeps twelve or more war carracks and 500 marines (MSDtR pp.35-42); the flotilla's 30 ships are INVENTED scale
+ wh_formation_mar_kuypers_flotilla:0 "Van de Kuypers Flotilla"

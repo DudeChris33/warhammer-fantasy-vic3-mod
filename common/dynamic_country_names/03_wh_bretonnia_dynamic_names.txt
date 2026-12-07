@@ -1,0 +1,21 @@
+﻿# Bretonnia's dynamic country names (#12696). Format: vanilla's dynamic_country_names.md; shape of vanilla's colonial
+# administrations (00_dynamic_country_names.txt:987-1050). This is the mod's only DEFAULT block here.
+
+DEFAULT = {
+	# An errantry realm (wh_errantry_realm, set by wh_errantry_found_realm) is the "Errantry Domain", with its overlord's
+	# name in front (row 3a, Chris's plan approval 2026-12-04 22:13). INVENTED.
+	dynamic_country_name = {
+		name = dyn_c_wh_errantry_realm
+		adjective = dyn_c_wh_errantry_realm_adj
+		use_overlord_prefix = yes
+
+		priority = 100
+
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				has_variable = wh_errantry_realm
+			}
+		}
+	}
+}

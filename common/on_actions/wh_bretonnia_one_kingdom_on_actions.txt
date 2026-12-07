@@ -1,0 +1,13 @@
+﻿# Bretonnia: One Kingdom (#12201). Called from on_country_formed's on_actions list in 00_code_on_actions.txt, tagged
+# [#12201]. docs/on_actions.log gives the hook "Expected Scope: none"; the root is vanilla's own comment on it
+# (Root = Country). The effect is in common/scripted_effects/02_wh_bretonnia_effects.txt (# #12201).
+
+# Root = Country (the country just formed). Only BRE.
+wh_bretonnia_one_kingdom_on_country_formed = {
+	trigger = {
+		c:BRE ?= this
+	}
+	effect = {
+		wh_one_kingdom_founded = yes
+	}
+}

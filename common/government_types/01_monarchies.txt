@@ -21,6 +21,345 @@ gov_crown_land_governor_generic = {
 	}
 }
 
+# The Empire's crown holder (#12135): whichever country holds the Imperial crown, whatever its own tier, shows Emperor or Empress with a Crown Prince
+# or Crown Princess as heir (Emperor: every source; Crown Prince: The Old World / research A7; Crown Princess is the derived female form).
+# Listed first among the Empire's types, so the provincial styles below need no "does not hold the crown" test and a holder that
+# loses the crown falls back to its own style. A regency shows Regent; a republic or theocracy holder keeps its own title.
+# [#12135] Order (#6642, first match wins): listed before every vanilla-shaped monarchy type so no earlier type shadows it.
+gov_wh_imperial_crown = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_EMPEROR"
+	female_ruler = "RULER_TITLE_EMPRESS"
+
+	male_heir = "RULER_TITLE_CROWN_PRINCE"
+	female_heir = "RULER_TITLE_CROWN_PRINCESS"
+
+	possible = {
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+		NOT = {
+			has_law_or_variant = law_type:law_technocracy
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		wh_country_wears_imperial_crown = yes	# [#12135] the crown holder, or REI before the crown is seated
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# Grand Prince of Reikland and of Ostland (Sigmar's Heirs, army books; Ostland SH p.73): a tag gate, not the country tier (#12135).
+# Copied from gov_grand_principality; the Duke/Prince split is #9394's wh_country_has_ducal_titles.
+# [#12135] Order (#6642, first match wins): listed before every vanilla-shaped monarchy type so no earlier type shadows it.
+gov_wh_grand_principality = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_GRAND_PRINCE"
+	female_ruler = "RULER_TITLE_GRAND_PRINCESS"
+
+	male_heir = "" # Empty on purpose
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+		NOT = {
+			has_law_or_variant = law_type:law_technocracy
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		wh_country_is_imperial_grand_seat = yes
+		wh_country_has_ducal_titles = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# Grand Duke of Middenland and of Talabecland (Sigmar's Heirs pp.53, 89): copied from gov_grand_duchy, a tag gate (#12135).
+# [#12135] Order (#6642, first match wins): listed before every vanilla-shaped monarchy type so no earlier type shadows it.
+gov_wh_grand_duchy = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_GRAND_DUKE"
+	female_ruler = "RULER_TITLE_GRAND_DUCHESS"
+
+	male_heir = "" # Empty on purpose
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+		NOT = {
+			has_law_or_variant = law_type:law_technocracy
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		wh_country_is_imperial_grand_seat = yes
+		wh_country_has_ducal_titles = yes
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# Grand Count of Stirland and of Averland, Grand Countess of Wissenland (army books; Stirland: the wiki's Alberich Haupt-Anderssen
+# footnote and the Sigmar's Heirs quote "Grand County of Stirland"). Copied from gov_grand_principality (#12135).
+# [#12135] Order (#6642, first match wins): listed before every vanilla-shaped monarchy type so no earlier type shadows it.
+gov_wh_grand_county = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_GRAND_COUNT"
+	female_ruler = "RULER_TITLE_GRAND_COUNTESS"
+
+	male_heir = "" # Empty on purpose
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+		NOT = {
+			has_law_or_variant = law_type:law_technocracy
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		wh_country_has_grand_count_style = yes
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# Grand Baron of Hochland (Sigmar's Heirs p.49) and of Nordland (p.63); the Grand Barony of Sudenland (TEW, Archives of the Empire I).
+# Copied from gov_grand_principality (#12135).
+# [#12135] Order (#6642, first match wins): listed before every vanilla-shaped monarchy type so no earlier type shadows it.
+gov_wh_grand_barony = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_GRAND_BARON"
+	female_ruler = "RULER_TITLE_GRAND_BARONESS"
+
+	male_heir = "" # Empty on purpose
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+		NOT = {
+			has_law_or_variant = law_type:law_technocracy
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		wh_country_has_grand_baron_style = yes
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# Chancellor of the League of Ostermark (Sigmar's Heirs p.68), the one head of state the League shows. Copied from gov_grand_principality (#12135).
+# [#12135] Order (#6642, first match wins): listed before every vanilla-shaped monarchy type so no earlier type shadows it.
+gov_wh_league = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_CHANCELLOR"
+	female_ruler = "RULER_TITLE_CHANCELLOR"
+
+	male_heir = "" # Empty on purpose
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+		NOT = {
+			has_law_or_variant = law_type:law_technocracy
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		wh_country_has_league_style = yes
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# Count or Countess of Sylvania, the von Carsteins' county (Night's Dark Masters), for the vampire and the mortal tag alike. Copied from
+# gov_grand_principality; the heir is empty as in vanilla's tier types (#12135).
+# [#12135] Order (#6642, first match wins): listed before every vanilla-shaped monarchy type so no earlier type shadows it.
+gov_wh_county = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_COUNT"
+	female_ruler = "RULER_TITLE_COUNTESS"
+
+	male_heir = "" # Empty on purpose
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+		NOT = {
+			has_law_or_variant = law_type:law_technocracy
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		wh_country_has_count_style = yes
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# [#12189] Bretonnia's types (epic #12180), right after the Empire's block and before every vanilla-shaped type
+# (#6642: the first type whose possible passes wins, in file order). Gated by the crown marker and by tag
+# (common/scripted_triggers/07_wh_bretonnia_triggers.txt); COU only until the crown is set, so a crown move (#12197) carries the title.
+
+# The King of Bretonnia (canon, every army book): whichever country holds the crown of Bretonnia, whatever its tier, shows
+# King or Queen, with a Prince or Princess as heir (canon: Louen "took the Questing Vow as a young prince", The Court
+# Beneath, as Lexicanum cites it; Queen regnant is canon silent, vanilla's key). A holder that loses the crown falls back
+# to its own style. A regency shows Regent; a republic or theocracy holder keeps its own title. Copied from
+# gov_wh_imperial_crown (#12135). Listed after it: a country holding both crowns shows Emperor.
+gov_wh_bretonnian_crown = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+
+	possible = {
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+		NOT = {
+			has_law_or_variant = law_type:law_technocracy
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		wh_country_wears_bretonnian_crown = yes	# [#12189] the crown holder, or COU before the crown is set
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# The Red Duke's Mousillon (TW: wh_main_vmp_mousillon led by wh_dlc05_vmp_red_duke; Chris 2026-11-29 "give to red duke").
+# Not a loyal dukedom: the Red Duke holds no fief of the crown. "Red Duke" is a title, not a name (canon: "the title of the
+# Red Duke belongs to multiple Vampires", Werner, The Red Duke, prologue, as the wiki cites it). Heir empty: an immortal.
+# Gated by tag and by the absence of the duke flag, so a Mousillon restored to the crown (#12199 sets wh_bretonnian_duke)
+# reads Duke again through gov_duchy. Copied from gov_wh_county (#12135).
+gov_wh_red_duke = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_RED_DUKE"
+	female_ruler = "RULER_TITLE_RED_DUCHESS"
+
+	male_heir = "" # Empty on purpose
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+		NOT = {
+			has_law_or_variant = law_type:law_technocracy
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		wh_country_has_red_duke_style = yes
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# The Margrave of Parravon (TW: Cassyon "is also known as the Margrave of Parravon, a title often used in formal letters";
+# the wiki cites Total War: Warhammer, not Knights of the Grail). Gated by tag. Copied from gov_wh_county (#12135).
+gov_wh_margraviate = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_MARGRAVE"
+	female_ruler = "RULER_TITLE_MARGRAVINE"
+
+	male_heir = "" # Empty on purpose
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		OR = {
+			has_law = law_type:law_monarchy
+			has_law = law_type:law_social_monarchy
+		}
+		NOT = {
+			has_law_or_variant = law_type:law_technocracy
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		wh_country_has_margrave_style = yes
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
 gov_enlightened_despotate = {
 	transfer_of_power = hereditary
 

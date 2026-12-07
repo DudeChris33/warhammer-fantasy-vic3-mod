@@ -17,7 +17,7 @@ Filed by epic #3414 (child #3415).
 - [x] 00 Norsca (14)
 - [x] 01 Kislev (10)
 - [x] 02 Empire (24)
-- [x] 03 Bretonnia (23)
+- [x] 03 Bretonnia (25)
 - [x] 04 Karaz Ankor (29)
 - [x] 05 Southern Realms (29)
 - [x] 06 Badlands (11)
@@ -35,7 +35,7 @@ Filed by epic #3414 (child #3415).
 - [x] 18 Naggaroth (7)
 - [x] 19 Lustria (30)
 
-**Total: 268 tags** (16 formables, 229 starts, 3 releasables, 20 reserved; recounted from the roster rows in #12082, UNO included) — all 20 regions resolved (17 with tags; Ind, Khuresh,
+**Total: 268 tags** (15 formables, 228 starts, 4 releasables, 21 reserved; recounted from the roster rows in #12149, UNO included) — all 20 regions resolved (17 with tags; Ind, Khuresh,
 Nippon deferred with 0), plus the `98_unclaimed` placeholder owner `UNO` (#6391). Content is **honest, well-attested Warhammer
 Fantasy Battle canon** — Total War video-game inventions excluded unless explicitly folded into
 Warhammer: The Old World (2023+) and confirmed by Chris.
@@ -88,8 +88,9 @@ Warhammer: The Old World (2023+) and confirmed by Chris.
 - **`releasable`** (#12082) is a kind for a tag that is defined, owns nothing at the start and has an entry in
   `common/country_creation/`, so a player can release it from the country holding its land (convention in
   `.claude/rules/peoples.md`). Like a formable it needs no `country_history` entry: `validate_country_history.py`
-  errors on one (`dormant/` included is not read). Today `PRA`, `UNG` and `ERE`; `KIS` stays `start` (it owns land and
-  also has a release entry).
+  errors on one (`dormant/` included is not read). Today `PRA`, `UNG`, `ERE`, `CRB` (#12149), `MCO` and `CUI` (#12202); `KIS` and `SYL` stay `start` (they own land and
+  also have a release entry). `SOL`'s entry waits on Chris. `VSY` has none on purpose (it appears through the Sylvania
+  story). Talabheim and Nuln as city-states were considered and left out (#12149).
 - **Six Kislev tags retired** (#12082, 2026-11-28). When #12081 unified Kislev as `KIS`, the six tags
   `KSV`, `TRO`, `BOL`, `VOL`, `DOL` and `ROP` were left owning nothing and were retired. They are now `reserved`
   rows: the codes are frozen and never reused or renamed, and their definitions, arms, flags, loc and per-tag
@@ -161,6 +162,7 @@ BOR
 BPR
 BRC
 BRE
+BRG
 BRI
 BRK
 BRN
@@ -181,6 +183,7 @@ COU
 CRB
 CRM
 CTH
+CUI
 CXC
 DGF
 DLO
@@ -270,6 +273,7 @@ MAG
 MAH
 MAR
 MAW
+MCO
 MDR
 MGL
 MID
@@ -477,7 +481,7 @@ are those in `common/country_definitions/01_kislev.txt`. History: the nine-start
 | DOL | `01_kislev` | Dolgan | reserved | `ungol` | — | retired (#12082), never reuse |
 | ROP | `01_kislev` | Roppsmenn | reserved | `ungol` | — | retired (#12082), never reuse |
 
-### 02 EMPIRE (per province culture, wood_elf) — 24 tags; EMP + VEM formable
+### 02 EMPIRE (per province culture, wood_elf) — 24 tags; EMP formable; VEM retired
 
 10 Electoral provinces + Solland + The Moot + Sylvania + Marienburg (the seceded Wasteland). Sylvania
 split into a human tag (`SYL`) and a Vampire tag (`VSY`, von Carstein) per Chris. Marienburg (`MAR`)
@@ -490,13 +494,11 @@ reiklander, middenlander, nordlander, hochlander, ostlander, ostermarker, talabe
 averlander, wissenlander, sollander, sylvanian (human). **Excludes** halfling (the Moot),
 sylvanian_vampire, and marienburger (Marienburg seceded — reintegration is a future journal event).
 
-**`VEM` The Von Carstein Empire** (name is a placeholder — TODO, revisit for a better in-world
-name) — a second, later-added formable (manual audit, 2026-09-03): VSY conquers the whole Empire
-and seats itself on Altdorf instead of the human Electorates unifying. Purely `sylvanian_vampire`
-in culture (a conquest tag, not a cultural unification like EMP), `empire` tier, `unrecognized`
-type like its parent VSY. Reikland, Middenland and Wissenland are `grand_principality`; the other
-seven Electors, Marienburg and Solland are `principality` (Chris, 2026-09-04); Sylvania (human) stays
-`grand_principality`; Sylvania (Vampire) is `kingdom` (Chris, 2026-09-04); the Moot is `principality`
+**`VEM` The Von Carstein Empire** is retired (#12132, Chris 2026-11-28): the second formable, where VSY
+conquered the whole Empire, is gone with its definition, formation rule, arms, flag and loc. The code is frozen
+and never reused. Reikland, Middenland and Wissenland are `grand_principality`; the other
+seven Electors, Marienburg and Solland are `principality` (Chris, 2026-09-04); Sylvania (human) is `principality`, Stirland's protectorate at the start
+(#12146, Chris 2026-11-28); Sylvania (Vampire) is `kingdom` (Chris, 2026-09-04); the Moot is `principality`
 and `unrecognized` (not a recognized Electorate).
 
 **`BRK` Brass Keep** — registry-only for now (manual audit, 2026-09-03), like the Eastern Steppes
@@ -525,26 +527,27 @@ Phase B added two wood-elf realms filed here by the geography of their states: `
 | STI | `02_empire` | Stirland | start | `stirlander` | Wurtbad |  |
 | AVE | `02_empire` | Averland | start | `averlander` | Averheim |  |
 | WIS | `02_empire` | Wissenland | start | `wissenlander` | Nuln |  |
-| SOL | `02_empire` | Solland | start | `sollander` | Sudenburg | destroyed province claimant |
+| SOL | `02_empire` | Solland | start | `sollander` | Sudenburg | destroyed province claimant; owns nothing. Its release entry (name Sudenland or Solland, and which states) waits on Chris (#12149 table rows 1 and 2), so the kind stays `start` for now |
 | MOO | `02_empire` | The Moot | start | `halfling` | Eicheschatten | halfling homeland |
-| SYL | `02_empire` | Sylvania (human) | start | `sylvanian` | Drakenhof | the living population of Sylvania |
-| VSY | `02_empire` | House von Carstein | start | `sylvanian_vampire` | Drakenhof | von Carstein undead start |
-| VEM | `02_empire` | The Von Carstein Empire | formable | `sylvanian_vampire` | Altdorf | VSY conquers the whole Empire; name TODO |
+| SYL | `02_empire` | Sylvania (human) | start | `sylvanian` | Drakenhof | the mortal County of Sylvania; owns West and East Sylvania, Drakenhof and Auld Ryding as Stirland's `protectorate` (#12146, Chris 2026-11-28); ruler random; also has a release entry (list `STATE_DRAKENHOF`, `STATE_EAST_SYLVANIA`, `STATE_WEST_SYLVANIA`, `STATE_AULD_RYDING`) so it can return if annexed, as `KIS` (#12149); stays `start` |
+| VSY | `02_empire` | House von Carstein | start | `sylvanian_vampire` | Drakenhof | von Carstein vampires; owns nothing at start since #12146 (Sylvania is `SYL`'s), entry in `dormant/`; Vlad not created |
+| VEM | `02_empire` | The Von Carstein Empire | reserved | `sylvanian_vampire` | — | retired (#12132), never reuse |
 | MAR | `02_empire` | Marienburg (the Wasteland) | start | `marienburger` | Marienburg | seceded province Westerland; mercantile city-state |
 | BRK | `02_empire` | Brass Keep | start | `norscan` | Brass Keep | Nurgle-held fortress, Middle Mountains; captured 2302 IC, never retaken; contained by the Empire's "the Picket"; `norscan` is a disclosed stand-in culture (#6373) |
-| CRB | `02_empire` | Carroburg | start | `middenlander` | Carroburg | `recognized`/`city_state`; Middenland free city on the Reik (#6373) |
+| CRB | `02_empire` | Carroburg | releasable | `middenlander` | Carroburg | `recognized`/`principality`: the Duchy of Carroburg, von Bildhofens (WFRP4), no longer a free city (#12149; first a Middenland free city, #6373); release list `STATE_DRAKWALD_FOREST`, from Middenland |
 | ESH | `02_empire` | Clan Eshin | start | `skaven` | — (owns nothing at start; Mordheim slice returned to OSM, 2026-11-09) | Skaven clan; assassins near Mordheim (soft); `principality`/`unrecognized` (#10199). Owns no land so no HQ port-travel error; entry in `dormant/` |
 | XSA | `02_empire` | Skaven Clan A (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by ESH (#10199); never reuse |
-| SCU | `02_empire` | Clan Scruten | start | `skaven` | Drakwald Forest (non-canon) | Skaven clan; Under-Middenheim enclave (canon-firm), Drakwald placement inferred; `principality`/`unrecognized` (#10199) |
+| SCU | `02_empire` | Clan Scruten | start | `skaven` | — (owns nothing at start; Drakwald slice returned to MID, #12132) | Skaven clan; Under-Middenheim enclave (canon-firm), Drakwald placement inferred; `principality`/`unrecognized` (#10199). Owns nothing at start; dormant (Chris, 2026-12-03: until under-cities and warbands can be represented), entry in `dormant/` |
 | XSB | `02_empire` | Skaven Clan B (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by SCU (#10199); never reuse |
 | XSC | `02_empire` | Skaven Clan C (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by nothing: land to TAL (Volgen) (#10199); never reuse |
 | GRW | `02_empire` | Gryphon Wood | start | `wood_elf` | Gryphon Wood | `principality`/`unrecognized`; wood-elf enclave; name provisional, Chris to redo (#6373) |
 | LAU | `02_empire` | Laurelorn | start | `wood_elf` | Laurelorn | `principality`/`unrecognized`; elven enclave of the Laurelorn Forest (#6373) |
 
-### 03 BRETTONIA (bretonnian, mousillon, wood_elf) — 23 tags; BRE formable
+### 03 BRETTONIA (bretonnian, mousillon, wood_elf) — 25 tags; BRE formable
 
 The 14 dukedoms are confirmed complete canon — no 15th, and Mousillon is one of the 14 (the cursed
-dukedom, no ruling Duke). At honest ceiling (no density lever). BRE formable is `bretonnian` only —
+dukedom; canon leaves it without a duke since 2300, and the mod gives it to the Red Duke as Total War does,
+TW, Chris 2026-11-29, #12182). At honest ceiling (no density lever). BRE formable is `bretonnian` only —
 Mousillon's cursed culture is excluded, parallel to EMP excluding the vampire culture. (Approved
 2026-08-30.)
 
@@ -554,13 +557,15 @@ kingdom was founded. Lives here rather than in `06_badlands` because `common/cou
 files are organized by geography, not culture (see that region's entry); its `mountain_orc`/`goblin`
 culture ids are a cross-file reference to `common/cultures/greenskin.txt`, the mod's only
 Greenskin cultures. Named by location rather than tribe — a flagged exception to this mod's
-tribal-society naming convention — because no well-attested tribe/warlord name exists for it;
-checked tabletop, *Warhammer: The Old World* Lexicanum, and Total War, and rejected a fan site's
-"Evil Sunz Tribe" claim as unreliable (not in any GW/wiki source, and suspiciously duplicates a
-40K Ork klan name). Revisit if a real name ever surfaces.
+tribal-society naming convention — because canon names no tribe or warlord for it. Total War gives
+the Massif to Grom the Paunch's Broken Axe (TW), which this mod already ships as `BKA`, so that name
+is not free; a fan site's "Evil Sunz Tribe" claim was rejected as unreliable (no GW or wiki source;
+it duplicates a 40K Ork klan name). The name stays (ruling 19, #12182).
 
-**`SKZ` Skullsmasherz** moved here from `06_badlands` on manual audit (2026-09-03) — Ugrok
-Craktoof's orc tribe, holding the Grey Mountains on Bretonnia's southern flank. Reclassified as
+**`SKZ` Skullsmasherz** moved here from `06_badlands` on manual audit (2026-09-03) — Total War's
+orc tribe (TW: `wh_main_grn_skullsmasherz`), holding the Pale Sisters in Bretonnia's north-east from
+Garban Hold, the canon orc warren (WFRP2 *Knights of the Grail* p79). No source names a warlord for
+it; its ruler Ugrok Craktoof is INVENTED and kept by Chris (ruling 20, #12182). Reclassified as
 Bretonnian geography (the border range itself, not Badlands territory beyond it), same
 geography-not-culture filing principle as `MOR` above; `mountain_orc` culture id is a cross-file reference
 to `common/cultures/greenskin.txt`.
@@ -571,9 +576,22 @@ here by the geography of their states (Athel Loren sits in Bretonnia's state fil
 no region file of their own (see *Conventions*). All carry `wood_elf` and are
 `unrecognized`/`principality`. Names approved by Chris (2026-10-01).
 
+**Releasable realms (#12202).** Two realms a player can release, each `releasable` with a canon name and INVENTED arms and
+adjective (Chris, 2026-12-04, question 1895 rows 1 and 3; `common/country_creation/03_bretonnia_releasables.txt`): `MCO` the
+Marches of Couronne (Earl Adalbert's march, "not a dukedom, may eventually become one", *Knights of the Grail* pp29, 70)
+and `CUI` Cuileux (the dukedom lost to the Orcs in 930, *Knights of the Grail* pp14-16). Released by the King or a duke,
+either lands as a Dukedom. Glanborielle (`GLB`, code free, not taken) waits on Chris now that #12185 named its state.
+Names that follow the owner: the Grave of Cuileux reads "Cuileux" under `CUI`, and a Scorpion Coast state "Bregonne"
+under a Bretonnian owner (`wh_assign_bretonnia_state_names`).
+
+**Errantry realms (#12696).** A realm the King founds from an Errantry War's spoils is a dynamic country
+(`create_dynamic_country`, the engine's `D00`-`D99` slots, shared with revolutions and releases), not a tag of
+this registry. It carries `wh_errantry_realm`, is named "Errantry Domain" with its overlord's name in front
+(`common/dynamic_country_names/03_wh_bretonnia_dynamic_names.txt`) and is held as an Errantry Fief.
+
 | TAG | Region file | Polity | Kind | Primary culture | Placeholder capital | Notes |
 |-----|-------------|--------|------|-----------------|---------------------|-------|
-| BRE | `03_brettonia` | Bretonnia | formable | `bretonnian` | Couronne | the King unites the dukedoms (excl. Mousillon) |
+| BRE | `03_brettonia` | Bretonnia | formable | `bretonnian` | Couronne | the King unites the dukedoms (excl. Mousillon); crown holder only, after the One Kingdom journal (#12201) |
 | COU | `03_brettonia` | Couronne | start | `bretonnian` | Couronne |  |
 | LYO | `03_brettonia` | Lyonesse | start | `bretonnian` | Lyonesse |  |
 | ART | `03_brettonia` | Artois | start | `bretonnian` | Artois |  |
@@ -587,9 +605,11 @@ no region file of their own (see *Conventions*). All carry `wood_elf` and are
 | BOR | `03_brettonia` | Bordeleaux | start | `bretonnian` | Bordeleaux |  |
 | LAN | `03_brettonia` | L'Anguille | start | `bretonnian` | L'Anguille |  |
 | PAR | `03_brettonia` | Parravon | start | `bretonnian` | Parravon |  |
-| MOU | `03_brettonia` | Mousillon | start | `mousillon` | Mousillon | the cursed city / undead |
-| MOR | `03_brettonia` | Massif Orcal | start | `mountain_orc`, `goblin` | Massif Orcal | remnant Greenskin holdout, Bretonnian heartland; named by location, no tribe attested — TODO revisit |
-| SKZ | `03_brettonia` | Skullsmasherz | start | `mountain_orc` | Pale Sisters (non-canon) | Ugrok Craktoof; Grey Mtns, Bretonnia's southern flank |
+| MCO | `03_brettonia` | Marches of Couronne | releasable | `bretonnian` | Marches of Couronne | `recognized`/`principality`; canon name, INVENTED realm, arms and adjective (#12202); release list `STATE_MARCHES_OF_COURONNE`, from Couronne; lands as a Dukedom |
+| CUI | `03_brettonia` | Cuileux | releasable | `bretonnian` | Grave of Cuileux | `recognized`/`principality`; the dukedom lost in 930, canon name, INVENTED realm, arms and adjective (#12202); release list `STATE_GRAVE_OF_CUILEUX`, from Quenelles; lands as a Dukedom |
+| MOU | `03_brettonia` | Mousillon | start | `mousillon` | Mousillon | the cursed dukedom under the Red Duke (TW, #12182); holds Castle Mousillon |
+| MOR | `03_brettonia` | Massif Orcal | start | `mountain_orc`, `goblin` | Massif Orcal | remnant Greenskin holdout, Bretonnian heartland; named by location, no tribe in canon (TW's Broken Axe is `BKA`; ruling 19, #12182) |
+| SKZ | `03_brettonia` | Skullsmasherz | start | `mountain_orc` | Pale Sisters (Garban Hold) | TW tribe in the Pale Sisters; ruler Ugrok Craktoof INVENTED, kept (ruling 20, #12182) |
 | ANM | `03_brettonia` | Anmyr | start | `wood_elf` | Anmyr | `principality`/`unrecognized`; realm of Athel Loren (#6373) |
 | ARG | `03_brettonia` | Argwylon | start | `wood_elf` | Argwylon | `principality`/`unrecognized`; realm of Athel Loren (Durthu's, TW:W) (#6373) |
 | TLS | `03_brettonia` | Talsyn | start | `wood_elf` | Talsyn | `principality`/`unrecognized`; realm of Athel Loren (Orion's, TW:W) (#6373) |
@@ -766,8 +786,8 @@ that region. (Approved 2026-08-30.)
 2026-09-03):** a tag's script entry lives in the file for the region it's physically located in,
 even if its culture is defined elsewhere. Two Greenskin tags physically on/inside Bretonnia are
 defined in `03_brettonia.txt` instead of here — Massif Orcal (`MOR`, the Bretonnian *heartland*
-above the Forest of Chalons) from the start, and Skullsmasherz (`SKZ`, the Grey Mountains on
-Bretonnia's southern flank) moved there on a later manual audit the same day, once Chris confirmed
+above the Forest of Chalons) from the start, and Skullsmasherz (`SKZ`, the Pale Sisters in
+Bretonnia's north-east) moved there on a later manual audit the same day, once Chris confirmed
 the border range itself reads as Bretonnian rather than Badlands geography — see that region's
 entry for both tags' full writeup. Both still use `mountain_orc`/`goblin` culture ids from
 `common/cultures/greenskin.txt` (a cross-file culture reference; those are the mod's only
@@ -791,7 +811,7 @@ instead).
 | BNR | `06_badlands` | Bonerattlaz | start | `mountain_orc` | Northern World's Edge (non-canon) | Azhag the Slaughterer; N. World's Edge |
 | BTO | `06_badlands` | Broken Tooth | start | `mountain_orc` | The Cauldron (non-canon) | absorbed by Gorbad's Ironclaws before 1707 IC, and Gorbad built the Iron Rock (Wikipedia summary of the O&G army books); no source places the tribe in 2502; disclosed revival, owner under review in #9038; ruler "Crusher Zogoth" unsourced |
 | BRN | `06_badlands` | Broken Nose | start | `goblin` | Novalone Pass (non-canon) | Goblin tribe of the Vaults |
-| BLV | `06_badlands` | Black Venom | start | `goblin` | West Middenland (non-canon, BLV slice) | Forest Goblin tribe, S. of Black Fire Pass |
+| BLV | `06_badlands` | Black Venom | start | `goblin` | — (owns nothing at start; West Middenland slice returned to MID, #12132) | Forest Goblin tribe, S. of Black Fire Pass. Owns nothing at start; dormant (Chris, 2026-12-03: until under-cities and warbands can be represented), entry in `dormant/` |
 | RDV | `06_badlands` | Redvenom | start | `goblin` | Marshes of Madness (non-canon) | Snagla Grobspit's Forest Goblins |
 | STR | `06_badlands` | Strigoi Remnants | start | `sylvanian_vampire` | Old Strygos | Strigoi remnant in STATE_OLD_STRYGOS; `unrecognized`; culture is a disclosed stand-in, no Strigoi culture authored (Chris, 2026-10-03) |
 
@@ -1014,7 +1034,7 @@ Tor Anrok and Monte Castello stay untagged. (Approved 2026-08-30.)
 | KKR | `18_naggaroth` | Karond Kar | start | `PLACEHOLDER` | Karond Kar | Slaver's Gate / Tower of Despair |
 | HGF | `18_naggaroth` | Hag Graef | start | `PLACEHOLDER` | Hag Graef | the Dark Crag (second city) |
 
-### 19 LUSTRIA (Lizardmen, PLACEHOLDER + norscan, dawi_sotek) — 31 tags; LUS formable
+### 19 LUSTRIA (Lizardmen, PLACEHOLDER + norscan, dawi_sotek, bregonnais) — 32 tags; LUS formable
 
 The temple-cities of the Lizardmen, at max density (Chris approved TW:W as a name source, as with the
 greenskins/Cathay). LUS is the Slann reuniting the Old Ones' dominion. All Lizardmen rows are
@@ -1084,6 +1104,7 @@ of Xlanhuapec and Tlaxtlan, and the Bretonnian colony.
 | TLC | `19_lustria` | Nuevo Luccini | start | `tilean` | Cactus Coast | about 1 state; Nuevo Luccini, a Tilean pirate port on the Cactus Coast (Town Cryer 15, *Lustria: Cities of Gold* p. 17, via Lexicanum 2026-11-05), a named settlement so not `invented`; `principality`/`unrecognized` Painted (#10181): Cactus Coast. |
 | ESC | `19_lustria` | Santa Magritta | start | `estalian` | Volcanic Islands | about 1 state; Santa Magritta, an Estalian settlement on Columbo's Island with a large harbour (Town Cryer 15, p. 17, via Lexicanum 2026-11-05); `principality`/`unrecognized` Painted (#10181): the unowned slice of the Volcanic Islands (LOT keeps 7 provinces); Columbo's Island not placed by #10178. |
 | BRC | `19_lustria` | Bretonnian Colony | start | `bretonnian` | Forgotten Isles | about 1 state; Bretonnian New World outpost, `invented` tier: Lexicanum names no Bretonnian settlement, only Prince Rodrik's 1847 IC raid (Chris, #10177); `principality`/`unrecognized` Painted (#10181): Forgotten Isles. |
+| BRG | `19_lustria` | Bregonne | start | `bregonnais` | Scorpion Coast | `principality`/`colonial`, a colony of `COU` (#12202); the canon Bretonnian colony of Baron Marcel of Parravon, founded 2510 (White Dwarf 204 p37; WFRP4 *Lustria* p47), at the start by Chris's call (2026-12-04, question 1897: "only a few provinces along the scorpion coast, similar to vanilla's sierra lione"); its culture `bregonnais` is new and INVENTED. Painted (#12202): the six northern-cape provinces of the Scorpion Coast, port included; `LZA` keeps the rest. Not `BRC` (retired 2026-11-19, an invented colony on the Forgotten Isles) |
 | SSD | `19_lustria` | Spine of Sotek Dwarfs | start | `dawi_sotek` | Mine of the Bearded Skulls | Total War minor faction (Hugrim Redaxe; TW wiki: a Creative Assembly creation), tier 3. Tabletop has only the Mine of the Bearded Skulls (WFRP4e *Lustria* p. 33, a possible lost Dwarf mine) and an unlaunched Barak Varr expedition. Kept at Chris's call (2026-11-06) as an exception to the 13-holds rule; `principality`/`unrecognized`; Painted (#10181): Mine of the Bearded Skulls |
 | LZA | `19_lustria` | Skinks of the Northern Coasts | start | `slann skink saurus kroxigor` | Scorpion Coast | decentralized Lizardmen holdings, about 5 states of the empty jungle; `decentralized`/`principality`; regional split and names set by #10178/#10181; never renamed into a polity (#10177, Chris: jungle goes to decentralized Lizardmen) `decentralized`; 7 states (north coasts and north-east). |
 | LZB | `19_lustria` | Skinks of the Malliente Swamps | start | `slann skink saurus kroxigor` | Hualotal | as `LZA` `decentralized`; 6 states (west and the western islands). |

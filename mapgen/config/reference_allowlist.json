@@ -137,6 +137,608 @@
       "class": "unused",
       "reason": "long text of the Lizardmen species bar; no pop type names it (the bar's desc is QUALIFICATIONS_WH_SPECIES)",
       "item": "#8465"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_elector_action_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_elector (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_elector_action_propose_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_elector (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_elector_action_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_elector (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_elector_action_ask_to_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_elector (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_elector_pact_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_elector (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_elector_action_notification_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_elector (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_elector_action_notification_break_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_elector (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_elector_action_notification_third_party_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_elector (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_elector_action_notification_third_party_break_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_elector (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_elector_effect_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_elector (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_elector_trigger_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_elector (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_elector_trigger_false_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_elector (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_restore_elector_type_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_restore_elector (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_restore_elector",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_restore_elector (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_restore_elector_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_restore_elector (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_restore_elector_sway_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_restore_elector (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_imperial_peace_action_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_imperial_peace (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_imperial_peace_action_propose_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_imperial_peace (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_imperial_peace_proposal_notification_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_imperial_peace, which requires approval (the game builds <id>_proposal_* from the action id, as vanilla's violate_sovereignty_proposal_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_imperial_peace_proposal_notification_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_imperial_peace, which requires approval (the game builds <id>_proposal_* from the action id, as vanilla's violate_sovereignty_proposal_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_imperial_peace_proposal_notification_effects_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_imperial_peace, which requires approval (the game builds <id>_proposal_* from the action id, as vanilla's violate_sovereignty_proposal_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_petition_errantry_war_action_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_petition_errantry_war (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12697"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_petition_errantry_war_action_propose_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_petition_errantry_war (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12697"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_petition_errantry_war_action_notification_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_petition_errantry_war (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12697"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_petition_errantry_war_action_notification_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_petition_errantry_war (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12697"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_imperial_peace_proposal_accepted_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_imperial_peace, which requires approval (the game builds <id>_proposal_* from the action id, as vanilla's violate_sovereignty_proposal_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_imperial_peace_proposal_accepted_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_imperial_peace, which requires approval (the game builds <id>_proposal_* from the action id, as vanilla's violate_sovereignty_proposal_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_imperial_peace_proposal_declined_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_imperial_peace, which requires approval (the game builds <id>_proposal_* from the action id, as vanilla's violate_sovereignty_proposal_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_imperial_peace_proposal_declined_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_imperial_peace, which requires approval (the game builds <id>_proposal_* from the action id, as vanilla's violate_sovereignty_proposal_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_imperial_peace_proposal_third_party_accepted_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_imperial_peace, which requires approval (the game builds <id>_proposal_* from the action id, as vanilla's violate_sovereignty_proposal_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_imperial_peace_proposal_third_party_accepted_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_imperial_peace, which requires approval (the game builds <id>_proposal_* from the action id, as vanilla's violate_sovereignty_proposal_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_imperial_peace_proposal_third_party_declined_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_imperial_peace, which requires approval (the game builds <id>_proposal_* from the action id, as vanilla's violate_sovereignty_proposal_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_imperial_peace_proposal_third_party_declined_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_imperial_peace, which requires approval (the game builds <id>_proposal_* from the action id, as vanilla's violate_sovereignty_proposal_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_leave_the_empire_action_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_leave_the_empire (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_leave_the_empire_action_propose_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_leave_the_empire (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_leave_the_empire_action_notification_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_leave_the_empire (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_leave_the_empire_action_notification_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_leave_the_empire (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_leave_the_empire_action_notification_third_party_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_leave_the_empire (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_leave_the_empire_action_notification_third_party_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_leave_the_empire (the game builds it from the action id, as vanilla's expel_diplomats_* keys); no script names it",
+      "item": "#12134"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_dukedom_action_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_dukedom (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_dukedom_action_propose_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_dukedom (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_dukedom_action_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_dukedom (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_dukedom_action_ask_to_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_dukedom (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_dukedom_pact_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_dukedom (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_dukedom_action_notification_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_dukedom (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_dukedom_action_notification_break_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_dukedom (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_dukedom_action_notification_third_party_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_dukedom (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_dukedom_action_notification_third_party_break_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_dukedom (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_dukedom_effect_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_dukedom (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_dukedom_trigger_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_dukedom (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_dukedom_trigger_false_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_dukedom (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_propose_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_ask_to_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_pact_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_notification_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_notification_break_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_notification_third_party_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_action_notification_third_party_break_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_effect_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_trigger_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_royal_duchy_trigger_false_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_royal_duchy (the game builds it from the action id, as vanilla's personal_union_* keys); no script names it",
+      "item": "#12197"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_restore_dukedom_type_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_restore_dukedom (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_restore_dukedom",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_restore_dukedom (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_restore_dukedom_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_restore_dukedom (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_restore_dukedom_sway_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_restore_dukedom (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#12181"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_propose_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_ask_to_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_pact_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_notification_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_notification_break_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_notification_third_party_break_name",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_action_notification_third_party_break_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_effect_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_trigger_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "wh_errantry_fief_trigger_false_desc_global",
+      "class": "unused",
+      "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_errantry_conquest_type_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_errantry_conquest",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_errantry_conquest_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_errantry_conquest_sway_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_errantry_conquest_partial",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_errantry_conquest_desc_partial",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_errantry_conquest (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_conquer_state*); no script names it until the Errantry War play's loc (#12196)",
+      "item": "#12696"
+    },
+    {
+      "kind": "loc",
+      "id": "movement_wh_one_crown_short",
+      "class": "unused",
+      "reason": "engine-derived short name of the political movement movement_wh_one_crown (vanilla gives every movement a _short key, e.g. movement_german_national_short); no script names it",
+      "item": "#12201"
     }
   ],
   "files": [

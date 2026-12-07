@@ -322,6 +322,9 @@ liberty_desire_weekly_change = { #AKA liberty_desire_weekly_progress
 		limit = {
 			OR = {
 				is_diplomatic_action_type = protectorate
+				is_diplomatic_action_type = wh_elector	# [#12134] Electors' liberty desire moves as protectorates' did
+				is_diplomatic_action_type = wh_dukedom	# [#12181] dukes' liberty desire moves as protectorates' did
+				is_diplomatic_action_type = wh_royal_duchy	# [#12197] and a crowned duke's own duchy as a Dukedom's
 				is_diplomatic_action_type = tributary
 			}
 		}
@@ -449,6 +452,9 @@ liberty_desire_weekly_change = { #AKA liberty_desire_weekly_progress
 		limit = {
 			OR = {
 				is_diplomatic_action_type = protectorate
+				is_diplomatic_action_type = wh_elector	# [#12134] Electors' liberty desire moves as protectorates' did
+				is_diplomatic_action_type = wh_dukedom	# [#12181] dukes' liberty desire moves as protectorates' did
+				is_diplomatic_action_type = wh_royal_duchy	# [#12197] and a crowned duke's own duchy as a Dukedom's
 				is_diplomatic_action_type = tributary
 			}
 		}

@@ -674,3 +674,15 @@ colonial_high_elf_fervor_target_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	country_fervor_target_colonial_high_elf_add = 1
 }
+
+# ---- Board item #12202, bregonnais ----
+
+bregonnais_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_bregonnais_add = 1
+}
+
+bregonnais_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_bregonnais_add = 1
+}

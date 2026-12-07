@@ -1,0 +1,49 @@
+﻿# Bretonnia's start-of-game global history. Shared by every item of epic #12180: append only, one section per item.
+# Global history runs after all other history (vanilla 00_global.txt: "This is executed last among all history"), so
+# every country and pact exists here. A second file in this folder loads like the second files of history/diplomacy
+# (one top-level GLOBAL block per file, as vanilla's own multi-file history folders repeat DIPLOMACY = { });
+# mapgen/validate_country_history.py reads every file in the folder.
+GLOBAL = {
+	# #12181 ---------------------------------------------------------------------------------------------------------
+	# The crown and the dukes. COU holds the crown at the start (King Louen Leoncoeur, Duke of Couronne, crowned 2500);
+	# the twelve dukes who hold a great fief of him (common/history/diplomacy/00_subject_relationships.txt, type
+	# wh_dukedom) carry wh_bretonnian_duke. Mousillon (vacant in canon, the Red Duke's here), MOR, SKZ and the wood elves
+	# are outside the bond and carry nothing.
+	c:COU ?= { wh_set_bretonnian_crown_holder = yes }
+	c:LYO ?= { set_variable = wh_bretonnian_duke }
+	c:ART ?= { set_variable = wh_bretonnian_duke }
+	c:GIS ?= { set_variable = wh_bretonnian_duke }
+	c:MNF ?= { set_variable = wh_bretonnian_duke }
+	c:BAS ?= { set_variable = wh_bretonnian_duke }
+	c:AQU ?= { set_variable = wh_bretonnian_duke }
+	c:QUE ?= { set_variable = wh_bretonnian_duke }
+	c:CAR ?= { set_variable = wh_bretonnian_duke }
+	c:BRI ?= { set_variable = wh_bretonnian_duke }
+	c:BOR ?= { set_variable = wh_bretonnian_duke }
+	c:LAN ?= { set_variable = wh_bretonnian_duke }
+	c:PAR ?= { set_variable = wh_bretonnian_duke }
+
+	# #12194 ---------------------------------------------------------------------------------------------------------
+	# The knightly career at the start (table lines 11-17). The canon knights carry their stage in their templates
+	# (common/character_templates/03_brettonia.txt); everyone else in a realm of the estates is staged here: a ruling
+	# duke a Knight of the Realm, an adult heir or general a Knight Errant (wh_assign_knightly_stage, 02_wh_bretonnia_effects.txt).
+	# The heir is reached through heir ?= as well, since every_scope_character is not proven to list him.
+	every_country = {
+		limit = { has_social_hierarchy = bretonnian_estates }
+		every_scope_character = { wh_assign_knightly_stage = yes }
+		heir ?= { wh_assign_knightly_stage = yes }
+	}
+
+	# #12199 ---------------------------------------------------------------------------------------------------------
+	# The Red Duke's stirring starts at 0 (INVENTED). The cordon journal (common/journal_entries/wh_bretonnia_mousillon.txt)
+	# opens on the crown holder by its own possible and reads this global variable.
+	set_global_variable = { name = wh_red_duke_stirring value = 0 }
+
+	# #12202 ---------------------------------------------------------------------------------------------------------
+	# Bregonne (BRG) holds the Scorpion Coast's northern cape at the start, so its state takes the name now: the four hooks
+	# that call wh_assign_bretonnia_state_names are not proven to fire for history's own create_state. LZA's part keeps its
+	# name (the effect resets it).
+	s:STATE_SCORPION_COAST = {
+		every_scope_state = { wh_assign_bretonnia_state_names = yes }
+	}
+}

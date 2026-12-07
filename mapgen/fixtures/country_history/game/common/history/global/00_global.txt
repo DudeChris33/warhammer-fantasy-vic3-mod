@@ -1,0 +1,3 @@
+GLOBAL = {
+	c:FXV ?= { fx_set_crown_holder = yes }
+}

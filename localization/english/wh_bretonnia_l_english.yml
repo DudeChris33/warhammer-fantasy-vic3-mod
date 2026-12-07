@@ -1,0 +1,141 @@
+﻿l_english:
+ # Shared by every item of epic #12180 (Bretonnia): append only, one section per item, and never rename a key another item uses.
+
+ # #12181 -------------------------------------------------------------------------------------------------------------
+ # invented: canon calls a duchy a "great fief" held of the King; "Dukedom" is the tag registry's word (decision 5 of #12181, open with Chris, on the scope's recommendation; to rename, change concept_wh_dukedom and the two action name keys below).
+ # The icon is vanilla's protectorate icon, reused until the type has art of its own.
+ subject_type_wh_dukedom:0 "@protectorate! $subject_type_wh_dukedom_no_icon$"
+ subject_type_wh_dukedom_no_icon:0 "$concept_wh_dukedom$"
+ concept_wh_dukedom:0 "Dukedom"
+ concept_wh_dukedom_desc:0 "A $concept_wh_dukedom$ ([concept_subject]) is a great fief held of the crown of Bretonnia. Its duke rules it in his own right and may start [Concept('concept_diplomatic_play','$concept_diplomatic_plays|q$')] of his own, but never against a fellow duke, and he must answer the King's summons to every war. A duke who wins his freedom by war is a traitor, and the King may take him back."
+
+ # invented: the pact's action texts, modelled on vanilla's protectorate keys (diplomacy_l_english.yml:1449-1490); the pact cannot be broken by either side, so the break texts show only if a script ends it
+ wh_dukedom:0 "Dukedom"
+ wh_dukedom_action_name:0 "[concept_wh_dukedom]"
+ wh_dukedom_action_propose_name:0 "Make into [concept_wh_dukedom]"
+ wh_dukedom_action_break_name:0 "Release from the Crown"
+ wh_dukedom_action_ask_to_break_name:0 "Renounce the Crown"
+ wh_dukedom_desc:0 "Establishes a [concept_wh_dukedom] [concept_subject_type] relationship between two [Concept('concept_country', '$concept_countries|q$')]."
+ wh_dukedom_pact_desc:0 "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] is a [concept_wh_dukedom] of [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]."
+ wh_dukedom_action_notification_break_name:0 "Dukedom released"
+ wh_dukedom_action_notification_break_desc:0 "[INITIATOR_COUNTRY.GetName] have ended our [concept_wh_dukedom] status. We hold our lands of no one."
+ wh_dukedom_action_notification_third_party_break_name:0 "[TARGET_COUNTRY.GetName] leaves the Crown"
+ wh_dukedom_action_notification_third_party_break_desc:0 "The [concept_wh_dukedom] of [TARGET_COUNTRY.GetName] under [INITIATOR_COUNTRY.GetName] has ended."
+ wh_dukedom_effect_desc_global:0 "Becomes a [concept_wh_dukedom]"
+ wh_dukedom_trigger_desc_global:0 "Is a [concept_wh_dukedom]"
+ wh_dukedom_trigger_false_desc_global:0 "Is #b not#! a [concept_wh_dukedom]"
+
+ # invented: the war goal and play that take back a duke who broke faith (common/war_goal_types/40_wh_restore_dukedom.txt); modelled on vanilla's make_protectorate keys (diplomatic_plays_l_english.yml:373-375, 705-709), as the Empire's restore-Elector keys
+ dp_wh_restore_dukedom:0 "$war_goal_wh_restore_dukedom_type_name$"
+ dp_wh_restore_dukedom_tooltip:0 "#header Start a $dp_wh_restore_dukedom$ [concept_diplomatic_play]#!\n$TOOLTIP_DELIMITER$\n$dp_wh_restore_dukedom_desc$"
+ dp_wh_restore_dukedom_desc:0 "Sets the initiating [concept_war_goal] to force a traitor duke to hold his lands of the crown again as a [concept_wh_dukedom]. Costs no [concept_infamy], and no other [concept_war_goal] can be added."
+ war_goal_wh_restore_dukedom_type_name:0 "Restore Dukedom"
+ war_goal_wh_restore_dukedom_type_desc:0 "Force a duke who broke faith with the crown to become a [concept_wh_dukedom] again."
+ war_goal_wh_restore_dukedom:0 "[WAR_GOAL_DRAFT.GetTarget.GetName] [concept_wh_dukedom]"
+ war_goal_wh_restore_dukedom_desc:0 "[WAR_GOAL_DRAFT.GetHolder.GetName] forces [WAR_GOAL_DRAFT.GetTarget.GetName] to hold its lands of the crown again as a [concept_wh_dukedom]."
+ war_goal_wh_restore_dukedom_sway_desc:0 "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join your side by forcing [WAR_GOAL_DRAFT.GetTarget.GetName] back under the crown as a [concept_wh_dukedom]."
+
+ # invented: why a hostile play between two dukes is refused (wh_not_a_war_between_dukes); canon: Rules of Honour, AB5 p37, as the epic dossier cites it
+ wh_no_war_between_dukes_tt:0 "Not a war between two dukes of Bretonnia: no knight draws his sword on a fellow knight of the realm"
+
+ # #12193 -------------------------------------------------------------------------------------------------------------
+ # Interest-group names for Bretonnian countries, set in each group's on_enable (common/interest_groups/00_*.txt). Approved by Chris 2026-12-05.
+ # canon: barons hold of the King, knights of the realm hold a domain, each keeps his own men-at-arms (KotG pp.21-23, AB6 p.49); name wording invented
+ ig_bretonnia_knights:0 "Knights and Barons"
+ ig_bretonnia_knights_desc:0 "The barons, who hold their land of the King himself, and the knights of the realm, who rule a village or a castle as they please. Each keeps his own men-at-arms, answers his liege's summons and lives by the Code of Chivalry."
+ # canon: the Lady has no priests; Grail Knights, Damsels and Prophetesses under the Fay Enchantress (KotG pp.36-39, AB6 p.77); Grail Pilgrims (AB6 p.51)
+ ig_bretonnia_damsels:0 "Damsels and Grail Pilgrims"
+ ig_bretonnia_damsels_desc:0 "The Lady has no priests. Her faith is kept by Grail Knights, by the Damsels carried off to her Otherworld as children, and by the pilgrims who follow a Grail Knight hoping for her blessing. Her Prophetesses advise the dukes, and the Fay Enchantress crowns the King."
+ # canon: no standing army; lords' men-at-arms and peasant bowmen answer a summons, Knights Errant ride on their errand (KotG; AB6 pp.48, 53); name wording invented
+ ig_bretonnia_men_at_arms:0 "Knights Errant and Men-at-Arms"
+ ig_bretonnia_men_at_arms_desc:0 "Bretonnia keeps no standing army. Young knights ride out on their errand to win a domain, and every lord's men-at-arms and peasant bowmen follow him when the summons comes."
+ # canon: the merchant clubs dominate trade and take a cut in almost every city; the Brethren of the Lighthouse of L'Anguille (BotD pp.6-9, 20-21; KotG pp.44-45)
+ ig_bretonnia_merchant_clubs:0 "Merchant Clubs"
+ ig_bretonnia_merchant_clubs_desc:0 "The clubs that dominate trade in the ports and take a cut in almost every city, the Brethren of the Lighthouse of L'Anguille among them. They are a thin class beside the knights, who hold trade beneath them."
+ # canon: yeoman is the highest a peasant rises (AB6 p.54); peasants bound to the land (AB6 p.42; KotG pp.24-26); matches the estates' classes (#12183)
+ ig_bretonnia_yeomen:0 "Yeomen and Peasantry"
+ ig_bretonnia_yeomen_desc:0 "The yeomen, the highest a peasant may rise, and the peasants bound to their lord's land, who keep a tenth of what they grow. Most pray at a shrine of Shallya before they think of the Lady."
+ # Rules of Honour: canon (AB5 p.37); the trait and its text are invented (common/interest_group_traits/01_wh_bretonnia_traits.txt)
+ ig_trait_rules_of_honour:0 "Rules of Honour"
+ ig_trait_rules_of_honour_desc:0 "A knight draws no bow and flees no field. Where our honour is kept, our men do not break."
+
+ # #12696 -------------------------------------------------------------------------------------------------------------
+ # invented: the Errantry Fief, a realm the King founds from an Errantry War's spoils; modelled on the Dukedom's keys above (vanilla protectorate's)
+ subject_type_wh_errantry_fief:0 "@protectorate! $subject_type_wh_errantry_fief_no_icon$"
+ subject_type_wh_errantry_fief_no_icon:0 "$concept_wh_errantry_fief$"
+ concept_wh_errantry_fief:0 "Errantry Fief"
+ concept_wh_errantry_fief_desc:0 "An $concept_wh_errantry_fief$ ([concept_subject]) is a realm the King of Bretonnia founds from the land his knights won in an Errantry War, ruled by the knight who fought best for it. It keeps its own diplomacy but owes no summons to war, holds no vassals of its own, and passes to each new King with the crown."
+ wh_errantry_fief:0 "Errantry Fief"
+ wh_errantry_fief_action_name:0 "[concept_wh_errantry_fief]"
+ wh_errantry_fief_action_propose_name:0 "Make into [concept_wh_errantry_fief]"
+ wh_errantry_fief_action_break_name:0 "Release the Errantry Fief"
+ wh_errantry_fief_action_ask_to_break_name:0 "Renounce the Crown"
+ wh_errantry_fief_desc:0 "Establishes an [concept_wh_errantry_fief] [concept_subject_type] relationship between two [Concept('concept_country', '$concept_countries|q$')]."
+ wh_errantry_fief_pact_desc:0 "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] is an [concept_wh_errantry_fief] of [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]."
+ wh_errantry_fief_action_notification_break_name:0 "Errantry Fief released"
+ wh_errantry_fief_action_notification_break_desc:0 "[INITIATOR_COUNTRY.GetName] have ended our [concept_wh_errantry_fief] status. We hold our lands of no one."
+ wh_errantry_fief_action_notification_third_party_break_name:0 "[TARGET_COUNTRY.GetName] leaves the Crown"
+ wh_errantry_fief_action_notification_third_party_break_desc:0 "The [concept_wh_errantry_fief] of [TARGET_COUNTRY.GetName] under [INITIATOR_COUNTRY.GetName] has ended."
+ wh_errantry_fief_effect_desc_global:0 "Becomes an [concept_wh_errantry_fief]"
+ wh_errantry_fief_trigger_desc_global:0 "Is an [concept_wh_errantry_fief]"
+ wh_errantry_fief_trigger_false_desc_global:0 "Is #b not#! an [concept_wh_errantry_fief]"
+
+ # invented: the Errantry War's goal (common/war_goal_types/41_wh_errantry_conquest.txt); modelled on vanilla conquer_state's keys (diplomatic_plays_l_english.yml:535-539, 575-576)
+ war_goal_wh_errantry_conquest_type_name:0 "Errantry Conquest"
+ war_goal_wh_errantry_conquest_type_desc:0 "Win a [concept_state] for the crown of Bretonnia in an Errantry War. Costs no [concept_infamy]; when the war ends, the King decides what becomes of the land."
+ war_goal_wh_errantry_conquest:0 "Win [WAR_GOAL_DRAFT.GetTargetState.GetCountry.GetFlagTextIcon] [WAR_GOAL_DRAFT.GetTargetState.GetName] by Errantry"
+ war_goal_wh_errantry_conquest_desc:0 "[WAR_GOAL_DRAFT.GetHolder.GetName] wins the [concept_state] of [WAR_GOAL_DRAFT.GetTargetState.GetName] from [WAR_GOAL_DRAFT.GetTarget.GetName] by Errantry"
+ war_goal_wh_errantry_conquest_sway_desc:0 "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join your side by forcing [WAR_GOAL_DRAFT.GetWarGoalStakeholder.GetName] to cede them [WAR_GOAL_DRAFT.GetTargetState.GetName]."
+ war_goal_wh_errantry_conquest_partial:0 "Win part of [WAR_GOAL_DRAFT.GetTargetState.GetCountry.GetFlagTextIcon] [WAR_GOAL_DRAFT.GetTargetState.GetName] by Errantry"
+ war_goal_wh_errantry_conquest_desc_partial:0 "[WAR_GOAL_DRAFT.GetHolder.GetName] wins the part of the [concept_state] of [WAR_GOAL_DRAFT.GetTargetState.GetName] that [WAR_GOAL_DRAFT.GetTarget.GetName] took from them"
+
+ # invented (row 3a, Chris's plan approval 2026-12-04 22:13): the errantry realm's name, with its overlord's name in front (common/dynamic_country_names/03_wh_bretonnia_dynamic_names.txt)
+ dyn_c_wh_errantry_realm:0 "Errantry Domain"
+ dyn_c_wh_errantry_realm_adj:0 "Errantry"
+
+ # invented: the King's choice over the Errantry War's spoils (wh_errantry_war.20, row A) and the duke's notice (wh_errantry_war.21, row C); canon frame: "every knight can win higher status and keep what he conquers"
+ wh_errantry_war.20.t:0 "The Spoils of Errantry"
+ wh_errantry_war.20.d:0 "The Errantry War is over, and the land our knights won is the crown's. Barons and knights errant crowd the hall, each with a claim on what he took. What becomes of the land is for the King alone to say, and he must say it for all of it at once."
+ wh_errantry_war.20.f:0 "\"Every knight may win higher status and keep what he conquers, if the King allows it.\""
+ wh_errantry_war.20.a:0 "It remains crown land"
+ wh_errantry_war.20.a.tt:0 "The land the war won stays with the crown."
+ wh_errantry_war.20.b:0 "Found a realm for our finest knight"
+ wh_errantry_war.20.b.tt:0 "All the land the war won becomes one new realm, an [concept_wh_errantry_fief] of the crown, ruled by our most decorated knight and bound by our laws."
+ wh_errantry_war.20.c:0 "Grant it to the duke who asked for this war"
+ wh_errantry_war.20.c.tt:0 "All the land the war won passes to [SCOPE.sCountry('wh_errantry_petitioner').GetName], who petitioned for the war."
+ wh_errantry_war.20.d_option:0 "Grant it to the duke whose lands border it"
+ wh_errantry_war.20.d.tt:0 "All the land the war won passes to [SCOPE.sCountry('wh_errantry_neighbour').GetName], whose lands border it."
+ wh_errantry_war.21.t:0 "The King's Gift"
+ wh_errantry_war.21.d:0 "A herald rides in under the royal fleur-de-lis. The land the King's knights won in the Errantry War is ours now, granted of the crown, to hold and to guard."
+ wh_errantry_war.21.f:0 "\"What is won by the lance is held by the King's word.\""
+ wh_errantry_war.21.a:0 "We are honoured"
+
+ # #12697 -------------------------------------------------------------------------------------------------------------
+ # canon frame: Louen's knights press him for an Errantry War on Mousillon (2500-02, the epic dossier); the action, its rules and every text below are invented. Action keys as vanilla expel_diplomats (diplomacy_l_english.yml:647-652).
+ wh_petition_errantry_war:0 "Petition for an Errantry War"
+ wh_petition_errantry_war_action_name:0 "Petition for an Errantry War"
+ wh_petition_errantry_war_action_propose_name:0 "Petition for an Errantry War"
+ wh_petition_errantry_war_desc:0 "Ask our King to proclaim an Errantry War against this enemy on our border. He may proclaim it, and we fight at his side from the first day, or refuse."
+ wh_petition_errantry_war_action_notification_name:0 "A petition for war against us"
+ wh_petition_errantry_war_action_notification_desc:0 "[INITIATOR_COUNTRY.GetName] has petitioned the King of Bretonnia to proclaim an Errantry War against us."
+ wh_errantry_petition_sent_tt:0 "Our King will hear the petition and answer within 30 days. We may not petition again for 5 years."
+ wh_errantry_petition_cooldown_tt:0 "Five years have passed since we last petitioned the King"
+ wh_errantry_petition_open_tt:0 "No other duke's petition awaits the King's answer"
+ wh_errantry_petition_refused_tt:0 "The King has refused no petition within the year"
+ wh_errantry_petition_border_tt:0 "The enemy borders our lands"
+ wh_errantry_war.10.t:0 "A Petition for Errantry"
+ wh_errantry_war.10.d:0 "The envoys of [SCOPE.sCountry('wh_errantry_petitioner').GetName] kneel before the throne. Their duke's knights have watched [SCOPE.sCountry('target_country').GetName] across his border long enough; they beg the King to proclaim an Errantry War and let every knight of the realm ride against it."
+ wh_errantry_war.10.f:0 "\"Sire, the knights of the realm stand ready. Give them the word.\""
+ wh_errantry_war.10.a:0 "Proclaim the Errantry War"
+ wh_errantry_war.10.a.tt:0 "We proclaim an Errantry War against [SCOPE.sCountry('target_country').GetName], with [SCOPE.sCountry('wh_errantry_petitioner').GetName] at our side from the first day. If the war takes land, we decide what becomes of it."
+ wh_errantry_war.10.b:0 "Refuse the petition"
+ wh_errantry_war.10.c:0 "The moment has passed"
+ wh_errantry_war.11.t:0 "The King Proclaims"
+ wh_errantry_war.11.d:0 "Heralds cry it in every market square: the King has heard our petition and proclaimed an Errantry War. Our knights ride at his side from the first day."
+ wh_errantry_war.11.f:0 "\"For the Lady and the King!\""
+ wh_errantry_war.11.a:0 "To horse!"
+ wh_errantry_war.11.a.tt:0 "If the war takes land, the King will decide what becomes of it, and may grant it to us."
+ wh_errantry_war.12.t:0 "The King Refuses"
+ wh_errantry_war.12.d:0 "Our envoys return with the King's answer: there will be no Errantry War. The court whispers that the crown cares little for the troubles of our border, and our knights grumble at their idle lances."
+ wh_errantry_war.12.f:0 "\"The King's word is law, even when it is the wrong word.\""
+ wh_errantry_war.12.a:0 "We shall remember this"

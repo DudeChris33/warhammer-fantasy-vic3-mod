@@ -1,0 +1,126 @@
+﻿l_english:
+ # Bretonnia: feuds and incidents (#12198): events/wh_bretonnia/wh_bretonnia_feuds_events.txt,
+ # events/wh_bretonnia/wh_bretonnia_border_events.txt, common/static_modifiers/wh_bretonnia_feuds_modifiers.txt.
+ # Citations are the epic dossier's wiki footnotes, not first-hand reads (KotG = WFRP2 Knights of the Grail, B6 =
+ # Warhammer Armies: Bretonnia 6th ed.). The mechanics and every number are INVENTED.
+
+ # Source: the WFRP2 2522 standing feud of Bordeleaux and L'Anguille over the sea trade (KotG p58); invented wording
+ wh_bretonnia_feuds.1.t:0 "The Wine and the Wharves"
+ wh_bretonnia_feuds.1.d:0 "The merchants of [SCOPE.sCountry('wh_feud_a').GetName] and [SCOPE.sCountry('wh_feud_b').GetName] have come to blows on the quays again, and now their dukes have come to court. Each accuses the other of stealing cargoes, bribing harbour masters and turning foreign ships away. Both demand that the King settle the matter."
+ wh_bretonnia_feuds.1.f:0 "\"There is wine enough in Bretonnia for every ship. There is not, it seems, harbour enough for two dukes.\""
+ # Source: the WFRP2 2522 standing feud of Gisoreux and Bastonne over the river (KotG); canon does not name the river; invented wording
+ wh_bretonnia_feuds.2.t:0 "The Disputed River"
+ wh_bretonnia_feuds.2.d:0 "The river between [SCOPE.sCountry('wh_feud_a').GetName] and [SCOPE.sCountry('wh_feud_b').GetName] has shifted its bed again, and with it the mills, the fords and the tolls. The lords on both banks have burned each other's weirs, and the two dukes now ask the King to say where one dukedom ends and the other begins."
+ wh_bretonnia_feuds.2.f:0 "\"The river does not care whose it is. Its dukes care for nothing else.\""
+ # Source: the WFRP2 2522 standing feud of Montfort's foothill lords against Bastonne and Quenelles (KotG); invented wording
+ wh_bretonnia_feuds.3.t:0 "The Foothill Lords"
+ wh_bretonnia_feuds.3.d:0 "The hard lords of [SCOPE.sCountry('wh_feud_a').GetName]'s foothills have come down again into the lands of [SCOPE.sCountry('wh_feud_b').GetName], driving off herds and raising towers on the lower slopes. Each duke says the hills are his by right, and each has brought his charters to court."
+ wh_bretonnia_feuds.3.f:0 "\"A Montfort knight owns whatever he can see from his tower. They build their towers high.\""
+ # Source: the WFRP2 2522 standing feud over Parravon's tolls (KotG); invented wording
+ wh_bretonnia_feuds.4.t:0 "Parravon's Tolls"
+ wh_bretonnia_feuds.4.d:0 "[SCOPE.sCountry('wh_feud_a').GetName] has raised its tolls on the mountain road again, and [SCOPE.sCountry('wh_feud_b').GetName] says its merchants are being bled white. The Margrave says the road is his to keep and the passes his to guard. His neighbour says the road belongs to Bretonnia."
+ wh_bretonnia_feuds.4.f:0 "\"Every coin taken at the pass is a coin that does not reach the King.\""
+ wh_bretonnia_feuds.4.e:0 "Order the toll lifted"
+
+ # invented
+ wh_bretonnia_feuds.1.a:0 "Rule for [SCOPE.sCountry('wh_feud_a').GetName]"
+ wh_bretonnia_feuds.1.b:0 "Rule for [SCOPE.sCountry('wh_feud_b').GetName]"
+ wh_bretonnia_feuds.1.c:0 "Let it be settled by trial by combat"
+ wh_bretonnia_feuds.1.d:0 "Let them quarrel"
+ wh_bretonnia_feuds.2.a:0 "$wh_bretonnia_feuds.1.a$"
+ wh_bretonnia_feuds.2.b:0 "$wh_bretonnia_feuds.1.b$"
+ wh_bretonnia_feuds.2.c:0 "$wh_bretonnia_feuds.1.c$"
+ wh_bretonnia_feuds.2.d:0 "$wh_bretonnia_feuds.1.d$"
+ wh_bretonnia_feuds.3.a:0 "$wh_bretonnia_feuds.1.a$"
+ wh_bretonnia_feuds.3.b:0 "$wh_bretonnia_feuds.1.b$"
+ wh_bretonnia_feuds.3.c:0 "$wh_bretonnia_feuds.1.c$"
+ wh_bretonnia_feuds.3.d:0 "$wh_bretonnia_feuds.1.d$"
+ wh_bretonnia_feuds.4.a:0 "$wh_bretonnia_feuds.1.a$"
+ wh_bretonnia_feuds.4.b:0 "$wh_bretonnia_feuds.1.b$"
+ wh_bretonnia_feuds.4.c:0 "$wh_bretonnia_feuds.1.c$"
+ wh_bretonnia_feuds.4.d:0 "$wh_bretonnia_feuds.1.d$"
+
+ # Source: the WFRP2 2522 quarrel of Lyonesse's north and its Old Mousillese south (KotG); Lyonesse annexed Mousillon's north in 1814 (B6 pp.38-39); invented wording
+ wh_bretonnia_feuds.5.t:0 "The Old Mousillese"
+ wh_bretonnia_feuds.5.d:0 "The southern lords of Lyonesse still call themselves Mousillese, though their land has been the Duke's for seven hundred years. The northern barons say they cannot be trusted so near the cursed dukedom, and want their castles and their tolls. The south says it has guarded the marches longer than the north has had a name."
+ wh_bretonnia_feuds.5.f:0 "\"Blood will out, they say in the north. They say it of the south.\""
+ wh_bretonnia_feuds.5.a:0 "Favour the north"
+ wh_bretonnia_feuds.5.b:0 "Favour the south"
+ wh_bretonnia_feuds.5.c:0 "Let it be"
+
+ # Source: Earl Adalbert, lord of the March of Couronne (KotG pp.67-70); invented wording
+ wh_bretonnia_feuds.6.t:0 "The Earl of the March"
+ wh_bretonnia_feuds.6.d:0 "Earl Adalbert has come to court with his knights behind him. The March, he says, has guarded the northern border since before the dukedoms had names, and he asks to hold it directly of the King, answerable to no one else. The other barons of the crown are watching to see what the King will say."
+ wh_bretonnia_feuds.6.f:0 "\"I ask only what my fathers held, Majesty. And what my sons will hold after me.\""
+ wh_bretonnia_feuds.6.a:0 "Grant the March to him, directly of the crown"
+ wh_bretonnia_feuds.6.b:0 "The March stays as it is"
+
+ # Source: Louen Leoncoeur's four tournaments a year (as the epic dossier cites it); invented wording
+ wh_bretonnia_feuds.10.t:0 "The King's Tournament"
+ wh_bretonnia_feuds.10.d:0 "The season of tourneys has come round again. A royal tournament would bring every duke and his knights to court, to break lances instead of each other's peace, but the lists, the feasts and the prizes are paid from the crown's purse."
+ wh_bretonnia_feuds.10.f:0 "\"A knight who has been unhorsed before the King forgets for a while that he was ever angry with his neighbour.\""
+ wh_bretonnia_feuds.10.a:0 "Proclaim the tournament"
+ wh_bretonnia_feuds.10.b:0 "Not this year"
+
+ # invented
+ wh_bretonnia_feuds.20.t:0 "The King's Ruling"
+ wh_bretonnia_feuds.20.d:0 "The King has given his word in our quarrel, and the matter is closed. Our knights grumble, as knights do, but there is nothing in his ruling we cannot live with."
+ wh_bretonnia_feuds.20.d_fester:0 "The King has refused to rule in our quarrel and lets it run on. Our barons will keep their swords sharp and their grudges warm, and the matter is anything but closed."
+ wh_bretonnia_feuds.20.d_lost:0 "The King has ruled against us. Our knights are furious, and the barons say that a duke who swallows such a judgment will not be a duke for long. We may accept it with what grace we can, or appeal it, and let the King know we have not forgotten."
+ wh_bretonnia_feuds.20.f:0 "\"The King is the first among knights. First, not only.\""
+ wh_bretonnia_feuds.20.a:0 "Accept the King's word"
+ wh_bretonnia_feuds.20.b:0 "Appeal the ruling"
+
+ # Source: Baugard's raid on Helmgart, 2512 (as the epic dossier cites it); invented wording
+ wh_bretonnia_border.1.t:0 "Knights over the Passes"
+ wh_bretonnia_border.1.d:0 "Some of our knights, chasing a private grudge, have ridden over the passes into [SCOPE.sCountry('wh_raid_target').GetName]. They burned a toll house, took horses and hostages and rode home singing. Now [SCOPE.sCountry('wh_raid_target').GetName]'s envoys demand to know whether they rode in our name."
+ wh_bretonnia_border.1.f:0 "\"A knight's quarrel is his own. A duke's is everyone's.\""
+ wh_bretonnia_border.1.a:0 "Disown them"
+ wh_bretonnia_border.1.b:0 "They rode for our honour"
+ wh_bretonnia_border.1.c:0 "Pay for what they took"
+ wh_bretonnia_border.2.t:0 "Baugard's Raid on Helmgart"
+ wh_bretonnia_border.2.d:0 "A knight named Baugard has led a band of our knights over the pass and fallen on Helmgart, the fortress-town that guards the road out of [SCOPE.sCountry('wh_raid_target').GetName]. The garrison drove him off, but the walls are scorched, and [SCOPE.sCountry('wh_raid_target').GetName] wants to know who to blame."
+ wh_bretonnia_border.2.f:0 "\"Helmgart has stood at the head of the pass for a thousand years. Baugard thought it had stood long enough.\""
+ wh_bretonnia_border.2.a:0 "$wh_bretonnia_border.1.a$"
+ wh_bretonnia_border.2.b:0 "$wh_bretonnia_border.1.b$"
+ wh_bretonnia_border.2.c:0 "$wh_bretonnia_border.1.c$"
+ # Source: Clairvaux seizes Helmgart, 2515 (as the epic dossier cites it); invented wording
+ wh_bretonnia_border.3.t:0 "Clairvaux Takes Helmgart"
+ wh_bretonnia_border.3.d:0 "Where Baugard failed, the knight Clairvaux has succeeded. His men opened Helmgart's gate by night, and his banner now flies over the fortress at the head of the pass. [SCOPE.sCountry('wh_raid_target').GetName] has sent word that it will have Helmgart back, by treaty or by war."
+ wh_bretonnia_border.3.f:0 "\"He took it for the Lady. He will hold it, he says, for the King.\""
+ wh_bretonnia_border.3.a:0 "Helmgart is ours"
+ wh_bretonnia_border.3.b:0 "Give it back"
+ wh_bretonnia_helmgart_seized:0 "The Seizure of Helmgart"
+
+ # Source: the Battle of Swamphold, 2508 (as the epic dossier cites it); invented wording
+ wh_bretonnia_border.10.t:0 "The Orcs Come Down"
+ wh_bretonnia_border.10.d:0 "Fires burn on the slopes of the Massif Orcal, and the peasants of the border villages are running for the castles. A greenskin host has come down out of the mountains, and it is heading for our land."
+ wh_bretonnia_border.10.f:0 "\"Every few years the mountains spill over. Every few years we push them back.\""
+ wh_bretonnia_border.10.a:0 "Ride out and meet them"
+ wh_bretonnia_border.10.b:0 "Hold the walls"
+ wh_bretonnia_border.10.c:0 "Call on the King"
+ wh_bretonnia_border.11.t:0 "A Duke Calls for Aid"
+ wh_bretonnia_border.11.d:0 "A greenskin host has come down out of the Massif Orcal into [SCOPE.sCountry('wh_orcs_caller').GetName]'s lands, and its duke calls on the King to ride to his aid, as the King is sworn to do."
+ wh_bretonnia_border.11.f:0 "\"The King protects the realm. The duke would like to know whether that includes his part of it.\""
+ wh_bretonnia_border.11.a:0 "The King rides!"
+ wh_bretonnia_border.11.b:0 "The duke must hold his own walls"
+
+ # invented
+ wh_feud_festering:0 "A Festering Feud"
+ wh_feud_festering_desc:0 "The King let our quarrel with a neighbouring duke run on unresolved. Our lords spend their time and their taxes on it."
+ wh_trial_victor:0 "Victor of a Trial by Combat"
+ wh_trial_victor_desc:0 "Our champion won the trial by combat before the King, and the realm has not stopped talking about it."
+ wh_raid_disowned:0 "Raiders Disowned"
+ wh_raid_disowned_desc:0 "We disowned our own knights' raid over the border, and some say we disowned our honour with them."
+ wh_helmgart_returned:0 "Helmgart Given Back"
+ wh_helmgart_returned_desc:0 "We gave Helmgart back to its lord, and the knights who took it say we shamed them."
+ wh_riding_against_the_orcs:0 "Riding Against the Orcs"
+ wh_riding_against_the_orcs_desc:0 "Our knights have ridden out to meet the greenskins coming down from the Massif Orcal."
+ wh_orcs_held_the_walls:0 "The Walls Held"
+ wh_orcs_held_the_walls_desc:0 "The castles held against the greenskins, but everything outside the walls was burned."
+ wh_march_direct_tenure:0 "The March Holds of the King"
+ wh_march_direct_tenure_desc:0 "The Earl of the March answers to the King alone, and the other barons ask why they should not do the same."
+ wh_march_tenure_refused:0 "The Earl Refused"
+ wh_march_tenure_refused_desc:0 "The King refused Earl Adalbert's petition, and the barons of the crown have taken his part."
+ wh_lyonesse_favours_the_south:0 "The South Favoured"
+ wh_lyonesse_favours_the_south_desc:0 "The Duke took the part of his Old Mousillese lords, and the northern barons say he has forgotten who his friends are."

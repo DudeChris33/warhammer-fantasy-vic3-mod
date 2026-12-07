@@ -22,7 +22,7 @@
 
 ################ Nehekharan — the Tomb Kings; the living dead of the Great Land ################
 # heritage_nehekharan sits in its OWN trait group (heritage_group_nehekharan), deliberately apart
-# from heritage_group_undead, which holds the vampire/Mousillon Nagashite line: Nehekhara's dead
+# from heritage_group_undead, which holds the vampire Nagashite line: Nehekhara's dead
 # are risen by the Mortuary Cult's own rites and make war on the necromancers who defiled them.
 # Keeping the two undead traditions distinct is this culture's whole thesis, so the name lists
 # deliberately exclude every name belonging to the Nagashite side (Nagash, Neferata, Arkhan,

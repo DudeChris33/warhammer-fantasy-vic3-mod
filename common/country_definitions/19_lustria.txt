@@ -139,6 +139,24 @@ ESC = {
 	capital = STATE_VOLCANIC_ISLANDS # Columbo's Island; seat inferred: no named hub
 }
 
+################ BRG - Bregonne; the Bretonnian colony on the Scorpion Coast (#12202) ################
+# Canon colony, founded by Baron Marcel of Parravon in 2510 (White Dwarf 204 p37; WFRP4 Lustria p47). The realm at the
+# 2502 start is INVENTED: Chris, 2026-12-04, question 1897 ("it should exist at game start with only a few provinces
+# along the scorpion coast, similar to vanilla's sierra lione"; a colony; "a new colonial culture"). It holds the six
+# northern-cape provinces of the Scorpion Coast, port included; LZA keeps the rest. A colony of the crown holder COU
+# (common/history/diplomacy/00_subject_relationships.txt), so colonial, as ESC. The colour is copied exactly from
+# mapgen/config/state_ownership_legend.json (painted start owner; lilac, dE76 12.1 from PAR, the founder's dukedom).
+# social_hierarchy as every Bretonnian realm (peoples.md): bregonnais carries heritage_bretonnian_human.
+
+BRG = {
+	color = { 186 170 206 }
+	country_type = colonial
+	tier = principality
+	social_hierarchy = bretonnian_estates
+	cultures = { bregonnais }
+	capital = STATE_SCORPION_COAST # the colony's port, Scorpion Wharf, is its seat (seat inferred: no named hub)
+}
+
 ################ SSD - Spine of Sotek Dwarfs; TW-sourced minor faction (Hugrim Redaxe), no tabletop hold: WFRP4e has only the Mine of the Bearded Skulls and an unlaunched expedition. Tier 3, kept at Chris's call 2026-11-06 ################
 
 SSD = {

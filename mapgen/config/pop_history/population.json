@@ -820,6 +820,12 @@
    "source": "inferred: tech tier 5 (mapgen/config/country_history)",
    "why": "Tier 5: agrarian realm; most pops are poor and unlettered."
   },
+  "SYL": {
+   "wealth": "low",
+   "literacy": "low",
+   "source": "INVENTED: canon gives no figure (#12146); Sylvania is Stirland's poorest, most neglected land (SH pp85-89)",
+   "why": "A neglected county of impoverished nobles and cowed peasants."
+  },
   "WIS": {
    "wealth": "high",
    "literacy": "high",
@@ -909,6 +915,12 @@
    "literacy": "low",
    "source": "inferred: canon rank (#10183); canon gives no figures",
    "why": "Hexoatl and Itza keep scribes and priests (middling); other jungle holdings low; Skaven, Amazon, Norse and lesser temple societies little schooling; colonies medium wealth, low literacy."
+  },
+  "BRG": {
+   "wealth": "medium",
+   "literacy": "low",
+   "source": "inferred: canon rank (#10183); canon gives no figures",
+   "why": "As the other Lustrian colonies (TLC, ESC): medium wealth, low literacy."
   },
   "SSD": {
    "wealth": "low",

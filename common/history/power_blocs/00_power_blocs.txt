@@ -1,9 +1,11 @@
 ﻿POWER_BLOCS = {
 	# Bloc names are mod loc keys (localization/english/wh_power_blocs_l_english.yml). founding_date is the start date for all
 	# blocs; the lore dates are far earlier than Vic3's calendar. No DLC-gated extra principle is added (vanilla adds one).
+	# Bretonnia's bloc starts with two principles by Chris's ruling (#12790).
 
 	# The Empire of Sigmar: the Elector Counts and the Emperor (WFB Empire army book). Electors are REI's subjects and join
 	# automatically.
+	# [#12134] c:REI = the crown holder at the start; moving this with the crown is #12140's
 	c:REI ?= {
 		create_power_bloc = {
 			name = WH_BLOC_EMPIRE_OF_SIGMAR
@@ -12,6 +14,24 @@
 			founding_date = 2502.1.1
 			identity = identity_sovereign_empire
 			principle = principle_vassalization_1
+
+			# subjects are automatically part of the bloc
+		}
+	}
+
+	# Bretonnia: Couronne and the twelve Dukes (#12790; Chris, 2026-12-06: an ideological union led by Couronne). The Dukedoms
+	# are COU's subjects and join automatically; MOU, MOR, SKZ and the wood elves are not. The King is always in the COU realm
+	# (#12197 moves the ruler, not the tag); forming BRE keeps the same country.
+	c:COU ?= {
+		create_power_bloc = {
+			name = wh_bloc_name_companions_of_the_grail	# Source: Lexicanum "Grail Knight" (#10451); Chris, 2026-12-06, question 1949
+			map_color = { 66 104 168 }	# COU's own colour
+
+			founding_date = 2502.1.1
+			identity = identity_ideological_union
+			# Chris's ruling: "ideological unity" is read as the identity's primary group, Ideological Truth
+			principle = principle_ideological_truth_1
+			principle = principle_market_unification_2
 
 			# subjects are automatically part of the bloc
 		}

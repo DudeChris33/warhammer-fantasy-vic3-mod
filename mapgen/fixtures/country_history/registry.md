@@ -24,3 +24,4 @@
 | FXT | `01_bad` | Upsilon | start | `x` | — | native_conscription with no matching scripted effect |
 | FXU | `01_bad` | Psi | releasable | `x` | — | releasable given an entry |
 | FXW | `00_test` | Omega | start | `x` | — | government trigger is a tag gate (`exists = c:X`, `c:X ?= this`, #12083) |
+| FXV | `00_test` | Psi | start | `x` | — | government trigger reads the start crown marker (`global_var:N ?= this`, #12135) |

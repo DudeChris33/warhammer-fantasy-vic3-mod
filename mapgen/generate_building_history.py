@@ -131,6 +131,15 @@ def run_fixture_check(fixture: Path) -> None:
     # industry (#6637): in the owner's most populous state when it has the tech; a tag without it reports the drop
     mill = [(u.key, u.tag, x.levels) for u in p.units for x in u.placed if x.building == "building_fix_mill"]
     assert mill == [("STATE_DELTA", "AAA", 1)], mill
+    # start companies (#12148): add_company and its company: block keep AAA resolved, and the override's mapped
+    # building is owned by the company, every level, in vanilla's shape (no financial district)
+    assert world.tags["AAA"].companies == {"company_fixture_mill"}, world.tags["AAA"].companies
+    assert [x.company for u in p.units for x in u.placed if x.building == "building_fix_mill"] == ["company_fixture_mill"]
+    assert ("\t\t\t\tbuilding = \"building_fix_mill\"\n\t\t\t\tadd_ownership = {\n\t\t\t\t\tcompany = {\n"
+            "\t\t\t\t\t\ttype = company_fixture_mill\n\t\t\t\t\t\tcountry = \"c:AAA\"\n\t\t\t\t\t\tlevels = 1\n") \
+        in "".join(texts.values()), "company ownership in vanilla's add_ownership shape"
+    assert by[("STATE_DELTA", "AAA")].owner_levels.get("building_financial_district") is None, \
+        "a company-owned building adds no owner-building levels"
     assert any(b == "building_fix_mill" and "tech gate" in why for u in p.units if u.tag == "BBB" for b, why in u.dropped),         "BBB lacks manufacturies: the industry is dropped and the drop is reported"
     # small-state minimum (#6637): just above the floor one farm level fits the 40 % job cap, below it the unit stays empty
     eps, zeta = by[("STATE_EPSILON", "AAA")], by[("STATE_ZETA", "AAA")]
@@ -215,6 +224,17 @@ def run_fixture_check(fixture: Path) -> None:
     refuses(edit("profiles.json", lambda d: d["archetypes"]["basic"].__setitem__("industry", {"building_fix_mill": -1})), "industry must be")
     refuses(edit("profiles.json", lambda d: d["tags"].pop("BBB")), "no profiles.json entry")
     refuses(edit("profiles.json", lambda d: d["archetypes"]["basic"].__setitem__("workforce_share", 0.9)), "job_share_cap")
+    # start companies (#12148) fail closed
+    refuses(edit("state_overrides.json", lambda d: d["states"][0]["companies"].__setitem__("building_wheat_farm",
+                                                                                         "company_fixture_mill")),
+            "building_wheat_farm", "not in the row's buildings")
+    refuses(edit("state_overrides.json", lambda d: d["states"][0]["companies"].__setitem__("building_fix_mill",
+                                                                                         "company_fixture_nope")),
+            "company_fixture_nope", "not defined in common/company_types")
+    refuses(edit("state_overrides.json", lambda d: d["states"][0]["companies"].__setitem__("building_fix_mill",
+                                                                                         "company_fixture_unadded")),
+            "company_fixture_unadded", "c:AAA", "common/history/countries")
+    refuses(edit("state_overrides.json", lambda d: d["states"][0].__setitem__("companies", {})), "companies must be")
     # idle top-up config (#11821)
     for bad in (0, 1.5, "0.5", None):
         refuses(edit("profiles.json", lambda d, b=bad: d.__setitem__("idle_target", b)), "idle_target")
@@ -366,6 +386,9 @@ def run_fixture_check(fixture: Path) -> None:
     broken({first: base.rstrip("\n}\n") + "\n"}, "balance")
     drop = base.replace('activate_production_methods = { "pm_basic_farming" }', "activate_production_methods = { }", 1)
     broken({first: drop}, "no method for group")
+    owner_file = next(f for f, t in texts.items() if "type = company_fixture_mill" in t)
+    broken({owner_file: texts[owner_file].replace("type = company_fixture_mill", "type = company_fixture_unadded", 1)},
+           "ownership company 'company_fixture_unadded' is not added by c:AAA")
     # the parity caps (#12166): two blocks of one type in one holding, and levels over a (tightened) table
     at = base.index("\t\t\tcreate_building = {")
     blk = base[at:base.index("\n\t\t\t}\n", at) + 6]

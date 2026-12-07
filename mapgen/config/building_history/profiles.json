@@ -794,6 +794,9 @@
   "ESC": {
    "archetype": "lustrian_colony"
   },
+  "BRG": {
+   "archetype": "lustrian_colony"
+  },
   "ESH": {
    "archetype": "skaven_clan"
   },
@@ -1175,6 +1178,9 @@
   },
   "STR": {
    "archetype": "vampire_realm"
+  },
+  "SYL": {
+   "archetype": "imperial_frontier"
   },
   "TAL": {
    "archetype": "imperial_rich"

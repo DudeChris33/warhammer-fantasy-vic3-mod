@@ -19,7 +19,7 @@
     {
       "id": 1,
       "name": "temperate",
-      "land_cells": 105814
+      "land_cells": 105850
     },
     {
       "id": 2,
@@ -69,7 +69,7 @@
     {
       "id": 11,
       "name": "swamp",
-      "land_cells": 3431
+      "land_cells": 3395
     },
     {
       "id": 12,
@@ -79,15 +79,15 @@
   ],
   "seed": 20260720,
   "inputs": {
-    "provinces_index.json": "495fa0087e5a340eae8a60c2855ab7a0dcca92d471bb5cd2aa4867497e2df697",
+    "provinces_index.json": "b2e62afde63f560dd3d8364083143b944f8873907a1905c356a792b7d23fcf96",
     "land_regions_index.json": "d04227e510ae91ebf54af8a73c798059092ba4c6795920dbde5d57f61d32ac77",
-    "hub_worksheet.json": "55f8751fa7d87a2c2b73e634706a39bd667f22aecc473282811cfe335640e1f9",
-    "climate_overrides.json": "2dd6c2e3119fafca22580b36194501e76efa4bc63e68abe82a22d9b00a2da294",
+    "hub_worksheet.json": "52178c13572f54637995a7f8f3772e6bb6c142cc52b4e9ae2e7e694eade1cfe8",
+    "climate_overrides.json": "c7d217644d9fecad6e388eae01070ba11f922a71bfc419f388dfece02b73886d",
     "climate_oldworld_pairs.json": "0644eb6e887302c207b9cf75265520b217bc1af65e1b08b74a1998d05eb48399",
     "land_sea_mask.png": "402ecc01d562b6dd18c5ec842146be9dafda8f2c1d298dd55f9c2f187944bc53",
     "lake_mask.png": "6ca50fc417fb052fa4361894a45fdf83a0d75efe998da7879229d1179e5813d1",
     "heightmap.png": "8f8c5845fa4abcec8eb8dae1a4595088f236d86260cfacebaa17a9fce52f7bfc",
     "climate_zones.png layer_sha256": "678a2638c9d0184f991133b43a5c5d46605d87eb41dc0cdd6e7285aad991a6cd"
   },
-  "grid_sha256": "7a37c1bcafb278fbcbc1bd56528f9256d830606fefe7a3be791695abdce09fed"
+  "grid_sha256": "a1f6aa2d6174e58f514d84aad091640c3b0a731bde4f451e273b6494563ee18e"
 }

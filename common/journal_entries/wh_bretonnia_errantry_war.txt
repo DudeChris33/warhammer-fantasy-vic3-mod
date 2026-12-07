@@ -1,0 +1,75 @@
+﻿# Bretonnia: the Errantry War (#12196). The King proclaims it with the play dp_wh_errantry_war
+# (common/diplomatic_plays/02_wh_bretonnia_plays.txt); when the play becomes a war, wh_errantry_war_begin adds this
+# entry, targeted on the enemy. It ends with the war: won (the goal wh_errantry_conquest was enforced: .3, the knights
+# rise) or lost (defeat or white peace: .4). The war's own screen is its progress, so the entry has no bar.
+# Canon: three Errantry Wars before 2502; "a grand campaign in which every knight can win higher status and keep what
+# he conquers" (the epic dossier, wiki footnotes). Every rule and number is INVENTED (Chris's table rulings, Steve's
+# comment 241804 on #12196). Effects: the # #12196 section of common/scripted_effects/02_wh_bretonnia_effects.txt.
+
+je_wh_bretonnia_errantry_war = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	# Added only by wh_errantry_war_begin (add_journal_entry), never activated by itself, so it can be added again for
+	# the next war: no is_shown_when_inactive or possible (the region-story rule in .claude/rules/scripting.md).
+
+	# Won: the play's on_war_end marks the war over, and the goal's on_enforced marked it won (.3).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_errantry_war_won_tt
+				has_variable = wh_errantry_war_over
+				has_variable = wh_errantry_war_won
+			}
+		}
+		effect = {
+			trigger_event = { id = wh_errantry_war.3 popup = yes }
+		}
+	}
+
+	# Lost: the war is over and no goal was won, by defeat or white peace (.4).
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_errantry_war_lost_tt
+				has_variable = wh_errantry_war_over
+				NOT = { has_variable = wh_errantry_war_won }
+			}
+		}
+		effect = {
+			trigger_event = { id = wh_errantry_war.4 popup = yes }
+		}
+	}
+
+	# The war ended without the play's hook (the crown passed mid-war, or the hook did not reach the King): the entry
+	# closes silently and the realm is freed for the next one.
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			is_at_war = no
+			NOT = { has_variable = wh_errantry_war_over }
+		}
+		effect = {
+			wh_errantry_war_close = yes
+		}
+	}
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

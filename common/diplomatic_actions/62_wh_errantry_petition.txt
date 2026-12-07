@@ -1,0 +1,67 @@
+﻿# A duke petitions his King for an Errantry War. Board item #12697 (epic #12180). Chris's table (approved 2026-12-05):
+# a Bretonnian duke takes it on an enemy that borders him and that the King could proclaim an Errantry War on (#12196's
+# wh_is_errantry_war_target, judged from the King's side); the King answers in wh_errantry_war.10
+# (events/wh_bretonnia/wh_bretonnia_errantry_war_events.txt). A diplomatic action, not a decision, so the duke picks the
+# enemy on the map. Shape of vanilla's expel_diplomats (01_expel_diplomats.txt: no approval, accept_effect, ai block;
+# diplomatic_action.md). The petition travels as variables on the King, not saved scopes, so his event reads them
+# however late he answers within the 30 days. Canon frame: Louen's knights press him for an Errantry War on Mousillon
+# (2500-02). INVENTED: every rule and number (rows 1-3, 8 and 9).
+wh_petition_errantry_war = {
+	groups = {
+		general
+	}
+
+	requires_approval = no
+	should_notify_third_parties = no
+	show_effect_in_tooltip = yes
+
+	selectable = {
+		wh_is_bretonnian_duke = yes
+	}
+
+	potential = {	# row 2: a fitting enemy for the King (the play's own rule; during the ten-year wait, only Mousillon)
+		NOT = { is_subject_type = subject_type_wh_royal_duchy }	# [#12826] the King's own duchy never petitions him
+		overlord ?= { wh_is_errantry_war_target = yes }
+		scope:target_country = {
+			NOT = { is_subject_of = root.overlord }
+		}
+		trigger_if = {
+			limit = { has_global_variable = wh_errantry_war_cooldown }
+			c:MOU ?= scope:target_country
+		}
+	}
+
+	possible = {
+		wh_may_petition_errantry_war = yes
+		custom_tooltip = {	# row 2: the duke speaks for his own frontier
+			text = wh_errantry_petition_border_tt
+			is_adjacent_to_country = scope:target_country
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = wh_errantry_petition_sent_tt
+		set_variable = { name = wh_errantry_petition_cooldown days = 1825 }
+		set_global_variable = { name = wh_errantry_petition_open days = 30 }
+		save_scope_as = wh_errantry_petitioner
+		overlord = {
+			set_variable = { name = wh_errantry_petitioner value = scope:wh_errantry_petitioner days = 30 }
+			set_variable = { name = wh_errantry_petition_target value = scope:target_country days = 30 }
+			trigger_event = { id = wh_errantry_war.10 popup = yes }
+		}
+	}
+
+	ai = {	# row 9: rarely, and only when the King could win it (#12196's row-11 test, from the King's side)
+		evaluation_chance = {
+			value = 0.05
+		}
+
+		propose_score = {
+			value = 50
+		}
+
+		will_propose = {
+			overlord ?= { wh_errantry_war_ai_can_win = yes }
+		}
+	}
+}

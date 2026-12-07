@@ -123,6 +123,22 @@ PAR = {
 	}
 }
 
+MCO = {
+	flag_definition = {
+		coa = MCO
+		priority = 100
+		trigger = { always = yes }
+	}
+}
+
+CUI = {
+	flag_definition = {
+		coa = CUI
+		priority = 100
+		trigger = { always = yes }
+	}
+}
+
 MOU = {
 	flag_definition = {
 		coa = MOU

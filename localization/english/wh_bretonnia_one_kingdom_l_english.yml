@@ -1,0 +1,67 @@
+﻿l_english:
+ # Bretonnia: One Kingdom (#12201): common/decisions/wh_bretonnia_one_kingdom_decisions.txt,
+ # common/journal_entries/wh_bretonnia_one_kingdom.txt, events/wh_bretonnia/wh_bretonnia_one_kingdom_events.txt,
+ # common/static_modifiers/wh_bretonnia_one_kingdom_modifiers.txt, common/political_movements/wh_bretonnia_movements.txt.
+ # Canon never centralises Bretonnia: every line below is invented, on the canon frame of the Fay Enchantress as the
+ # Lady's prophetess (the epic dossier, wiki footnotes).
+
+ # invented
+ wh_bretonnia_one_kingdom_proclaim:0 "Proclaim One Kingdom"
+ wh_bretonnia_one_kingdom_proclaim_desc:0 "Since Gilles le Breton the King has ruled through his dukes, each lord of his own great fief. Let the crown declare that Bretonnia shall be one kingdom under one King, and take the great fiefs back into its own hand, one duke at a time."
+ wh_bretonnia_one_kingdom_absorb:0 "Absorb a Duke"
+ wh_bretonnia_one_kingdom_absorb_desc:0 "Put it to the most prestigious duke who is loyal to the crown, or who has been brought back to it by the sword, that his great fief should pass into the King's own hand."
+
+ # invented
+ je_wh_bretonnia_one_kingdom:0 "One Kingdom"
+ je_wh_bretonnia_one_kingdom_reason:0 "The King has proclaimed that Bretonnia shall be one kingdom. Each duke who gives up his great fief, or is made to, brings the realm closer to a single crown. When nine have been absorbed, the Kingdom of Bretonnia may be proclaimed."
+ wh_one_kingdom_progress_met_tt:0 "Nine dukes have been absorbed into the crown"
+ wh_one_kingdom_paused_tt:0 "No duke may be absorbed for ten years."
+ wh_one_kingdom_progress_bar:0 "Dukes Absorbed"
+ wh_one_kingdom_progress_bar_desc:0 "Dukes absorbed: #v [JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|0]/9#!"
+
+ # invented
+ wh_one_kingdom_knights_grievance:0 "A Great Fief Swallowed"
+ wh_one_kingdom_knights_grievance_desc:0 "The knights of the realm hold their lands of their dukes. Each duchy the crown takes for itself unsettles every oath they have sworn."
+ wh_one_kingdom_crown_strained:0 "The Crown Overreaches"
+ wh_one_kingdom_crown_strained_desc:0 "Every duchy the crown takes in must be governed from the King's court, and the King's writ is stretched thinner with each."
+ wh_one_kingdom_fay_defied:0 "The Fay Defied"
+ wh_one_kingdom_fay_defied_desc:0 "The King has pressed on against the counsel of the Fay Enchantress, and the Lady's faithful are troubled."
+ wh_one_kingdom_lady_displeased:0 "The Lady's Displeasure"
+ wh_one_kingdom_lady_displeased_desc:0 "The Fay Enchantress has spoken against the King's road, and his right to rule is questioned."
+ wh_one_kingdom_founded:0 "One Kingdom"
+ wh_one_kingdom_founded_desc:0 "Bretonnia stands under one crown for the first time since Gilles le Breton, and the King's writ runs further than ever before."
+
+ # invented
+ movement_wh_one_crown:0 "One Crown Movement"
+ movement_wh_one_crown_short:0 "One Crown"
+ movement_wh_one_crown_name:0 "One Crown Movement"
+
+ # invented
+ wh_bretonnia_one_kingdom.1.t:0 "One Kingdom"
+ wh_bretonnia_one_kingdom.1.d:0 "Before the assembled court the King has declared that Bretonnia shall no longer be a realm of fourteen great fiefs held of the crown, but one kingdom under one King. Heralds ride for every ducal seat. Some dukes will give up their lands for the King's favour. Others will have to be made to."
+ wh_bretonnia_one_kingdom.1.f:0 "\"The Lady gave this land to Gilles, not to his dukes.\""
+ wh_bretonnia_one_kingdom.1.a:0 "So be it."
+ wh_bretonnia_one_kingdom.2.t:0 "A Duke Kneels"
+ wh_bretonnia_one_kingdom.2.d:0 "The Duke of [SCOPE.sCountry('wh_won_duke').GetName] has come to court. He is loyal, and he is ready to give up his great fief into the King's own hand and to hold his lands as a baron of the crown."
+ wh_bretonnia_one_kingdom.2.f:0 "\"My father held this fief of yours. I will hold my lands of you still.\""
+ wh_bretonnia_one_kingdom.2.a:0 "Take the fief into the crown."
+ wh_bretonnia_one_kingdom.2.b:0 "Not yet."
+ wh_bretonnia_one_kingdom.3.t:0 "A Traitor's Fief"
+ wh_bretonnia_one_kingdom.3.d:0 "[SCOPE.sCountry('wh_won_duke').GetName] broke faith with the crown and has been brought back to it by the sword. Its lord has no standing left to refuse the King, who may now take the great fief into his own hand."
+ wh_bretonnia_one_kingdom.3.f:0 "\"He forswore his oath. He keeps nothing.\""
+ wh_bretonnia_one_kingdom.3.a:0 "Take the fief into the crown."
+ wh_bretonnia_one_kingdom.3.b:0 "Let him keep it, for now."
+ wh_bretonnia_one_kingdom.4.t:0 "The Fay Enchantress Speaks"
+ wh_bretonnia_one_kingdom.4.d:0 "The Fay Enchantress has come to court unannounced. Four great fiefs have passed into the crown, she says, and the Lady watches. She asks the King whether this road is the Lady's will, or only his own."
+ wh_bretonnia_one_kingdom.4.f:0 "\"The Lady chose Gilles. She did not choose his ambition.\""
+ wh_bretonnia_one_kingdom.4.a:0 "We will heed her, and wait."
+ wh_bretonnia_one_kingdom.4.b:0 "The crown's road is the Lady's road."
+ wh_bretonnia_one_kingdom.5.t:0 "The Fay's Warning"
+ wh_bretonnia_one_kingdom.5.d:0 "Eight great fiefs have passed into the crown, and the Fay Enchantress has come again. This time she does not ask. She warns the King that a King who sets himself above the Lady's will may not remain King."
+ wh_bretonnia_one_kingdom.5.f:0 "\"Kings have been unmade before.\""
+ wh_bretonnia_one_kingdom.5.a:0 "We will heed her, and wait."
+ wh_bretonnia_one_kingdom.5.b:0 "We will finish what we began."
+ wh_bretonnia_one_kingdom.6.t:0 "The Kingdom of Bretonnia"
+ wh_bretonnia_one_kingdom.6.d:0 "The great fiefs are one. At Couronne the King has been proclaimed sovereign of a single Kingdom of Bretonnia, and the dukes who remain hold their lands of him alone."
+ wh_bretonnia_one_kingdom.6.f:0 "\"One land, one crown, one Lady.\""
+ wh_bretonnia_one_kingdom.6.a:0 "Long live the King."

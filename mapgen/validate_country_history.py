@@ -35,14 +35,22 @@ Hard errors (exit 1):
 * a ``native_conscription`` that is not an integer 1-12 naming an ``effect_native_conscription_N`` in
   ``common/scripted_effects``, one on an owner whose country definition is not ``decentralized`` (the effect only
   acts on decentralized countries), or none on a decentralized owner (#10182: it is the only military setup such a
-  country has, and the generator emits no tax lines for it).
+  country has, and the generator emits no tax lines for it);
+* ``companies`` (#12148) on a baseline or profile (tag-level only), or a tag's list that is empty or malformed, names
+  a company type not in ``common/company_types``, lists one twice, homes one in a state the tag does not own (or
+  hold a slice of) at the start, or gives an ``established`` date that is not null or ``YYYY.M.D`` on or before the
+  start date.
 
 The government type is computed, never written: the first ``common/government_types`` entry, in
 file order, whose ``possible`` passes (the engine's rule), from the laws, the definition's tier and
 type, the ruling IGs, the subject type (``common/history/diplomacy`` pacts), the owned-state
 count (``any_scope_state = { count <= N }``) and a tag gate: ``exists = c:X`` is true when X owns land at the
 start (unknown when the owners are not loaded) and ``c:X ?= ROOT`` (or ``this`` / ``root``) is true when the
-tag being evaluated is X (#12083). Scripted triggers are resolved through their definitions.
+tag being evaluated is X (#12083). Scripted triggers are resolved through their definitions. A start-time global
+marker is read too (#12135): a scripted effect whose body holds one ``set_global_variable = { name = N value = this }``
+(beside, at most, ``add_modifier``/``remove_modifier`` and ``global_var:...`` scope blocks, #12134), called as
+``c:TAG ?= { <effect> = yes }`` in ``common/history/global``, makes ``global_var:N ?= this`` true for TAG and false for every
+other tag; an N no history sets is undecided.
 
 Warnings never change the exit code: a government-type trigger that cannot be fully
 evaluated before the pick (ruler- or market-dependent), a tag with no country definition (its tech is not
@@ -226,6 +234,8 @@ class GameData:
         self.triggers = {k: v for k, v in _read_dir(game_root, "common/scripted_triggers")
                          if isinstance(v, list)}
 
+        self.start_globals = self._load_start_globals(game_root)
+
         self.definitions: dict[str, dict] = {}
         for key, body in _read_dir(game_root, "common/country_definitions"):
             if isinstance(body, list) and any(k == "tier" for k, _ in body):
@@ -236,9 +246,40 @@ class GameData:
                     "social_hierarchy": next(iter(_vals(body, "social_hierarchy")), None),
                 }
 
+        self.company_types = {k for k, v in _read_dir(game_root, "common/company_types") if isinstance(v, list)}
+
         self.goods = self._id_set([vanilla_root, game_root], "common/goods", BUNDLED_GOODS, "goods")
         self.institutions = self._id_set([vanilla_root, game_root], "common/institutions",
                                          BUNDLED_INSTITUTIONS, "institutions")
+
+    @staticmethod
+    def _load_start_globals(game_root: Path) -> dict[str, str]:
+        """``{global variable name: tag}`` the start history sets (#12135). A scripted effect counts when its body holds
+        exactly one ``set_global_variable = { name = N value = this }`` and nothing else but ``add_modifier`` /
+        ``remove_modifier`` and ``global_var:...`` scope blocks (the crown's muster moves with it, #12134); it is read
+        where ``common/history/global`` calls it as
+        ``c:TAG ?= { <effect> = yes }`` directly under a top-level block. Later calls win, as the engine's last write would."""
+        setters: dict[str, str] = {}
+        for key, body in _read_dir(game_root, "common/scripted_effects"):
+            if not isinstance(body, list):
+                continue
+            sets = [e for e in body if e[0] == "set_global_variable"]
+            others_ok = all(e[0] in ("set_global_variable", "add_modifier", "remove_modifier")
+                            or (isinstance(e[0], str) and e[0].startswith("global_var:")) for e in body)
+            if len(sets) == 1 and others_ok and isinstance(sets[0][1], list):
+                fields = dict((k, v) for k, v in sets[0][1] if k is not None)
+                if fields.get("value") == "this" and isinstance(fields.get("name"), str):
+                    setters[key] = fields["name"]
+        out: dict[str, str] = {}
+        for _, block in _read_dir(game_root, "common/history/global"):
+            if not isinstance(block, list):
+                continue
+            for k, v in block:
+                if k and k.startswith("c:") and isinstance(v, list):
+                    for ek, ev in v:
+                        if ek in setters and ev == "yes":
+                            out[setters[ek]] = k[2:]
+        return out
 
     def _id_set(self, roots, rel: str, fallback: frozenset, what: str) -> frozenset:
         for root in roots:
@@ -388,6 +429,9 @@ def _eval_one(key: str, value, ctx: Ctx):
         return None if ctx.owners is None else value[2:] in ctx.owners
     if key.startswith("c:") and isinstance(value, str) and value in ("ROOT", "root", "this"):
         return None if ctx.tag is None else ctx.tag == key[2:]
+    if key.startswith("global_var:") and isinstance(value, str) and value in ("ROOT", "root", "this"):
+        holder = ctx.game.start_globals.get(key[len("global_var:"):])
+        return None if holder is None or ctx.tag is None else ctx.tag == holder
     if key.startswith("ig:") and isinstance(value, list):
         ruling = key[3:] in ctx.igs
         inner = [(k, v) for k, v in value if k != "is_in_government"]
@@ -432,6 +476,7 @@ class Inputs:
     owners: set | None = None                         # tags that own land at start (None = gate off)
     counts: dict = field(default_factory=dict)        # tag -> states owned at start
     subjects: dict = field(default_factory=dict)      # tag -> subject type id (subject_type_protectorate, ...)
+    states: dict | None = None                        # tag -> land states it owns or holds a slice of (None = gate off)
 
 
 SUBJECT_PACT = re.compile(r"create_diplomatic_pact\s*=\s*\{\s*country\s*=\s*c:(\w+)\s*type\s*=\s*(\w+)")
@@ -580,6 +625,46 @@ def check_package(pkg: dict, game: GameData, where: str,
         err("next_election set but the laws hold no elections")
 
 
+COMPANY_KEYS = ("type", "state", "established")
+
+
+def check_companies(companies, game: GameData, where: str, errors: list[str], owned: set | None) -> None:
+    """A tag's ``companies`` (#12148): a non-empty list of ``{type, state, established}``; each ``type`` is defined in
+    ``common/company_types`` and listed once, ``state`` is a land state the tag owns or holds a slice of at the start
+    (``owned``; ``None`` = ownership not loaded, check skipped), ``established`` is null or ``YYYY.M.D`` on or before
+    the start date."""
+    def err(msg):
+        errors.append(f"{where}: {msg}")
+
+    if not isinstance(companies, list) or not companies:
+        err("companies must be a non-empty list of {type, state, established}")
+        return
+    seen: set[str] = set()
+    for c in companies:
+        if not isinstance(c, dict) or set(c) != set(COMPANY_KEYS):
+            err(f"malformed company entry {c!r} (exactly the keys {', '.join(COMPANY_KEYS)}; established may be null)")
+            continue
+        cid, state, est = c["type"], c["state"], c["established"]
+        if cid not in game.company_types:
+            err(f"unknown company type {cid!r} (not in common/company_types)")
+        elif cid in seen:
+            err(f"company {cid} is listed twice")
+        seen.add(cid)
+        if owned is not None and state not in owned:
+            err(f"company {cid}: home state {state!r} is not a land state the tag owns at the start")
+        if est is not None:
+            m = re.fullmatch(r"(\d{1,4})\.(\d{1,2})\.(\d{1,2})", str(est))
+            if not m or not 1 <= int(m.group(2)) <= 12 or not 1 <= int(m.group(3)) <= 31 \
+                    or (int(m.group(1)), int(m.group(2)), int(m.group(3))) > (START_YEAR, 1, 1):
+                err(f"company {cid}: established {est!r} must be null or YYYY.M.D on or before {START_YEAR}.1.1")
+
+
+def _tag_only(pkg: dict, where: str, errors: list[str]) -> None:
+    for fld in cc.TAG_ONLY_FIELDS:
+        if fld in pkg:
+            errors.append(f"{where}: {fld} is tag-level only (set it on the tag entry)")
+
+
 def _justify_keys(tag: dict) -> set[str]:
     keys = {f for f in DIRECT_FIELDS if f in tag}
     keys |= {f"laws.{g}" for g in tag.get("laws", {})}
@@ -612,6 +697,7 @@ def validate_profiles(path: Path, game: GameData, profiles: dict | None) -> tupl
             errors.append(f"{where}: unknown field {fld}")
         if not _source_why(prof):
             errors.append(f"{where}: needs a non-empty source and why")
+        _tag_only(prof, where, errors)
         check_package(prof, game, where, errors, warnings, check_institutions=True)
     return errors, warnings, len(profiles)
 
@@ -646,6 +732,7 @@ def validate_region_file(path: Path, game: GameData, registry: dict, inp: Inputs
         errors.append(f"{name}: baseline has unknown field {fld}")
     if not _source_why(baseline):
         errors.append(f"{name}: baseline needs a non-empty source and why")
+    _tag_only(baseline, f"{name} baseline", errors)
     check_package(baseline, game, f"{name} baseline", errors, warnings)
 
     region_tags = {t: kind for t, (r, kind) in registry.items() if r == stem}
@@ -713,6 +800,9 @@ def validate_region_file(path: Path, game: GameData, registry: dict, inp: Inputs
         hierarchy = (game.definitions.get(tag) or {}).get("social_hierarchy")
         check_package(eff, game, where, errors, warnings, covered=covered, label=label, check_institutions=True,
                       hierarchy=hierarchy)
+        if "companies" in entry:
+            check_companies(entry["companies"], game, where, errors,
+                            None if inp.states is None else inp.states.get(tag, set()))
         ctype = (game.definitions.get(tag) or {}).get("country_type")
         if "native_conscription" in eff and ctype is not None and ctype != ch.DECENTRALIZED:
             errors.append(f"{where}: native_conscription is set but the tag is {ctype}, not decentralized; "
@@ -761,6 +851,11 @@ def run(game_root: Path, data_dir: Path, registry_path: Path, files: list[str] |
         doc = json.loads(ownership_path.read_text(encoding="utf-8"))
         inp.owners = ch.owner_tags(doc) - {"UNO"}
         inp.counts = ch.owner_state_counts(doc)
+        inp.states = {}
+        for key, rec in doc["states"].items():
+            if rec.get("scope") != "placeholder":
+                for tag in [rec["owner"]] if "owner" in rec else [sl["owner"] for sl in rec.get("owners", [])]:
+                    inp.states.setdefault(tag, set()).add(key)
     if subjects_dir is not None:
         inp.subjects = load_subjects(subjects_dir)
     paths = cc.region_files(data_dir)

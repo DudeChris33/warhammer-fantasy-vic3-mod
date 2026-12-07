@@ -17,6 +17,8 @@ from the localized name; the engine reads every file name), in vanilla's order (
     		activate_law = law_type:law_professional_army
     		...                                   (one line per law group, sorted by group)
     		set_institution_investment_level = { institution = institution_schools level = 1 }
+    		add_company = company_type:company_x
+    		company:company_x = { set_company_establishment_date = 2012.1.1 set_company_state_region = s:STATE_X }
     	}
     }
 
@@ -52,7 +54,10 @@ Rules
   the conscription line, the tax lines, one ``activate_law = law_type:<id>`` per law group
   (``plan(laws=...)``, sorted by group by ``country_config.starting_laws``) and one
   ``set_institution_investment_level = { institution = <id> level = <n> }`` per institution above level 0
-  (sorted by id), and **no** politics effect: the data covers all 24 unlinked groups (plus
+  (sorted by id), then, last, per start company of the data (``plan(companies=...)``, #12148, data order)
+  ``add_company = company_type:<id>`` and ``company:<id> = { set_company_establishment_date = <d>
+  set_company_state_region = s:<STATE> }`` (vanilla ``pru - prussia.txt``; no date line when ``established`` is
+  null), and **no** politics effect: the data covers all 24 unlinked groups (plus
   ``lawgroup_lizardmen_caste`` on a tag under ``lizardmen_caste_system``, #8465), the effect only 15. Blocks are one
   line each, so the one-string-per-effect model, the parser and the byte compare need no nesting. Tariffs are
   not emitted (no tag sets one).
@@ -107,7 +112,7 @@ CULTURE_TECH: dict[str, str | None] = {
     **dict.fromkeys(("reiklander", "middenlander", "nordlander", "hochlander", "ostlander", "ostermarker",
                      "talabeclander", "stirlander", "averlander", "wissenlander", "sollander", "sylvanian",
                      "marienburger", "halfling"), _EMPIRE),
-    **dict.fromkeys(("bretonnian", "mousillon"), "effect_starting_technology_brettonia_tech"),
+    **dict.fromkeys(("bretonnian", "mousillon", "bregonnais"), "effect_starting_technology_brettonia_tech"),  # bregonnais: #12202
     "gospodar": "effect_starting_technology_kislev_tech",
     "ungol": "effect_starting_technology_ungol_tech",
     **dict.fromkeys(("tilean", "estalian", "border_princer", "sartosan"), _SOUTHERN),
@@ -162,6 +167,9 @@ _EFFECT_USE = re.compile(r"\badd_technology_researched\s*=\s*(\w+)|\bactivate_la
                          r"|\big:(\w+)\s*\?=\s*\{\s*add_ruling_interest_group\s*=\s*yes\s*\}"
                          r"|\bset_institution_investment_level\s*=\s*\{\s*institution\s*=\s*(\w+)\s*level\s*=\s*(\d+)\s*\}"
                          r"|\bset_next_election_date\s*=\s*([\d.]+)"
+                         r"|\badd_company\s*=\s*company_type:(\w+)"
+                         r"|\bcompany:(\w+)\s*=\s*\{\s*(?:set_company_establishment_date\s*=\s*([\d.]+)\s*)?"
+                         r"set_company_state_region\s*=\s*s:(\w+)\s*\}"
                          r"|\b(\w+)\s*=\s*yes\b")
 _EFFECT_DEF = re.compile(r"^(\w+)\s*=\s*\{", re.M)
 ADD_TECH = "add_technology_researched"
@@ -171,8 +179,12 @@ ADD_TAXED_GOODS = "add_taxed_goods = g:"
 RULING_IG = "ig:{} ?= {{ add_ruling_interest_group = yes }}"
 SET_INSTITUTION = "set_institution_investment_level = {{ institution = {} level = {} }}"
 SET_ELECTION = "set_next_election_date = "
+ADD_COMPANY = "add_company = company_type:"
+#: The company's own block (vanilla ``pru - prussia.txt``): its date line only when the data gives one (#12148).
+COMPANY_BLOCK = "company:{} = {{ {}set_company_state_region = s:{} }}"
+COMPANY_DATE = "set_company_establishment_date = {} "
 #: Prefixes of the package lines that ``check()`` byte-compares against the plan instead of looking up.
-PACKAGE_PREFIXES = ("ig:", "set_institution_investment_level = ", SET_ELECTION)
+PACKAGE_PREFIXES = ("ig:", "set_institution_investment_level = ", SET_ELECTION, ADD_COMPANY, "company:")
 CONSCRIPTION_EFFECT = "effect_native_conscription_"
 DECENTRALIZED = "decentralized"
 TAX_LEVELS = ("very_low", "low", "medium", "high", "very_high")
@@ -425,7 +437,8 @@ def plan(ownership_doc: dict, cultures: dict[str, tuple[str, ...]],
          *,
          politics: dict[str, tuple[list[str], list[tuple[str, int]], str | None]] | None = None,
          coastal: set[str] | None = None,
-         law_ids: dict[str, str] | None = None) -> Plan:
+         law_ids: dict[str, str] | None = None,
+         companies: dict[str, list[tuple[str, str, str | None]]] | None = None) -> Plan:
     """What to emit. Raises :class:`OwnershipError` for a defined owner whose culture
     has no starting-technology preset, or (when ``laws`` is given) one with no entry in it, or a
     ``conscription`` level on a tag that is not decentralized (or when ``country_types`` is not given).
@@ -433,7 +446,9 @@ def plan(ownership_doc: dict, cultures: dict[str, tuple[str, ...]],
     ``politics`` (``country_config.starting_politics``) switches a tag with a package to the full layout (no politics
     effect, #6638 phase B); a tag with starting laws but no package then raises. ``coastal``
     (:func:`load_coastal_owners`) drops the navy line of a package tag outside it, and needs ``law_ids``
-    (``{law id: law group}``) to find that line. ``None`` keeps the old shape for every tag."""
+    (``{law id: law group}``) to find that line. ``None`` keeps the old shape for every tag. ``companies``
+    (``country_config.starting_companies``) appends each start company to a package tag's block; one on a tag with no
+    package raises."""
     blocks: list[tuple[str, list[str]]] = []
     held: list[str] = []
     navy_omitted: list[str] = []
@@ -489,11 +504,17 @@ def plan(ownership_doc: dict, cultures: dict[str, tuple[str, ...]],
             tax = [f"{SET_TAX_LEVEL}{level}"] + [f"{ADD_TAXED_GOODS}{g}" for g in goods]
         law_lines = [f"{ACTIVATE_LAW}{law}" for law in tag_laws]
         tech_lines = ([tech] if tech else []) + techs + conscript
+        firms = (companies or {}).get(tag, [])
+        if firms and not package:
+            raise OwnershipError(f"c:{tag}: start companies but no politics package in mapgen/config/country_history")
         if package:
             igs, institutions, election = politics[tag]
             blocks.append((tag, ([f"{SET_ELECTION}{election}"] if election else [])
                            + [RULING_IG.format(ig) for ig in igs] + tech_lines + tax + law_lines
-                           + [SET_INSTITUTION.format(i, lvl) for i, lvl in institutions]))
+                           + [SET_INSTITUTION.format(i, lvl) for i, lvl in institutions]
+                           + [line for cid, state, est in firms
+                              for line in (f"{ADD_COMPANY}{cid}",
+                                           COMPANY_BLOCK.format(cid, COMPANY_DATE.format(est) if est else "", state))]))
         else:
             blocks.append((tag, tech_lines + [POLITICS_EFFECT] + tax + law_lines))
     return Plan(blocks=blocks, held_back=held, navy_omitted=navy_omitted, trade_swaps=swaps)
@@ -539,8 +560,12 @@ def render(blocks: list[tuple[str, list[str]]], names: dict[str, str]) -> dict[s
 # ---------------------------------------------------------------------------
 
 def _canonical(tech: str, law: str, lvl: str, good: str, ig: str, inst: str, inst_lvl: str, election: str,
-               eff: str) -> str:
+               add_co: str, co: str, co_date: str, co_state: str, eff: str) -> str:
     """The plan's string for one :data:`_EFFECT_USE` match (whitespace folded to the emitted form)."""
+    if add_co:
+        return f"{ADD_COMPANY}{add_co}"
+    if co:
+        return COMPANY_BLOCK.format(co, COMPANY_DATE.format(co_date) if co_date else "", co_state)
     if tech:
         return f"{ADD_TECH} = {tech}"
     if law:
@@ -587,13 +612,14 @@ def check(texts: dict[str, str] | None, ownership_doc: dict, cultures: dict[str,
           conscription: dict[str, int] | None = None,
           *,
           politics: dict[str, tuple[list[str], list[tuple[str, int]], str | None]] | None = None,
-          coastal: set[str] | None = None) -> tuple[list[str], list[str]]:
+          coastal: set[str] | None = None,
+          companies: dict[str, list[tuple[str, str, str | None]]] | None = None) -> tuple[list[str], list[str]]:
     """Validate the emitted files (``{file name: text}``). Returns ``(errors, held_back)``;
     ``held_back`` lists JSON owners with no definition (the caller decides whether that is
-    an error). ``politics`` and ``coastal`` are :func:`plan`'s (``coastal`` reuses ``law_ids``)."""
+    an error). ``politics``, ``coastal`` and ``companies`` are :func:`plan`'s (``coastal`` reuses ``law_ids``)."""
     try:
         p = plan(ownership_doc, cultures, extras, laws, preset_techs, trade_gate, budget, country_types, conscription,
-                 politics=politics, coastal=coastal, law_ids=law_ids)
+                 politics=politics, coastal=coastal, law_ids=law_ids, companies=companies)
     except OwnershipError as exc:
         return [str(exc)], []
     if not texts:

@@ -23,7 +23,25 @@
   },
   "tags": {
     "FXA": {
-      "confidence": "high"
+      "confidence": "high",
+      "companies": [
+        {
+          "type": "company_fx_guild",
+          "state": "STATE_A",
+          "established": "2012.1.1"
+        },
+        {
+          "type": "company_fx_traders",
+          "state": "STATE_A",
+          "established": null
+        }
+      ],
+      "justify": {
+        "companies": {
+          "source": "fixture",
+          "why": "two start companies (#12148): one dated, one with no establishment date"
+        }
+      }
     },
     "FXB": {
       "profile": "republic",
@@ -57,6 +75,9 @@
       "confidence": "high"
     },
     "FXW": {
+      "confidence": "high"
+    },
+    "FXV": {
       "confidence": "high"
     },
     "FXP": {

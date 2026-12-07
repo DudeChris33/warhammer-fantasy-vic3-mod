@@ -1,0 +1,24 @@
+﻿# Starting commanders of the brettonia tags (#12195). Created only by mapgen/generate_military_history.py inside the
+# owner's block and moved to the formation with transfer_to_formation (vanilla's pattern for starting commanders), never
+# in common/history/characters. A file of its own so the court of 2502 (03_brettonia.txt, #12188) stays untouched.
+
+# Source: Warhammer Fantasy Wiki "Bretonnian Navy" (Man O' War: Corsair), cited via the wiki, not read first-hand: Admiral Le Fevre of the Bretonnian Fleet, on the aftcastle of the Grande Roi.
+# Confidence: medium (canon rank and surname; undated, so his command in 2502 is a liberty).
+# INVENTED: the first name Jacques, birth_date, ideology and interest group.
+# Note: the Grand Fleet of Bordeleaux's admiral (Chris, 2026-12-05: build as recommended, #12195 decision 4).
+BOR_le_fevre_template = {
+	first_name = WHCHAR_BOR_le_fevre_first
+	last_name = WHCHAR_BOR_le_fevre_last
+	historical = yes
+	culture = cu:bretonnian
+	religion = rel:the_lady
+	role = admiral
+	noble = yes
+	birth_date = 2455.1.1
+	interest_group = ig_armed_forces
+	ideology = ideology_traditionalist
+	home_region = STATE_BORDELEAUX
+	traits = {
+		basic_naval_commander
+	}
+}

@@ -21,11 +21,12 @@
       "lawgroup_free_speech": "law_right_of_assembly",
       "lawgroup_labor_rights": "law_no_workers_rights",
       "lawgroup_childrens_rights": "law_child_labor_allowed",
-      "lawgroup_rights_of_women": "law_women_own_property",
+      "lawgroup_rights_of_women": "law_no_womens_rights",
       "lawgroup_welfare": "law_no_social_security",
       "lawgroup_migration": "law_migration_controls",
       "lawgroup_slavery": "law_slavery_banned",
-      "lawgroup_labour_associations": "law_guild_system"
+      "lawgroup_labour_associations": "law_guild_system",
+      "lawgroup_bretonnian_estates": "law_peasants_duty_enforced"
     },
     "ruling_igs": [
       "ig_landowners",
@@ -37,11 +38,14 @@
     ],
     "institutions": {},
     "suggested_ig_names": {
-      "ig_landowners": "Knights and Nobility",
-      "ig_devout": "Cult of the Lady (Damsels and Grail Pilgrims)"
+      "ig_landowners": "Knights and Barons",
+      "ig_devout": "Damsels and Grail Pilgrims",
+      "ig_armed_forces": "Knights Errant and Men-at-Arms",
+      "ig_petty_bourgeoisie": "Merchant Clubs",
+      "ig_rural_folk": "Yeomen and Peasantry"
     },
-    "source": "canon: WFB 8e Bretonnia army book (knightly caste over peasant serfs, Lady of the Lake, dukes and barons)",
-    "why": "Hereditary knightly warrior caste over bound peasants, hereditary feudal offices, the Lady as state cult, land tax, guilds only in the port cities, and knights' disdain for gunpowder Taxed goods are liquor, not wine: the check in validate_taxed_goods.py finds no vineyard in the tag's own market, while subsistence home workshops make liquor everywhere (#6638 phase A)."
+    "source": "canon: Warhammer Armies: Bretonnia 6th ed (2003) pp.12-15, 42 (the dukes; Vows of Bretonnia, nine tenths of the crop to the lord); canon: WFRP2 Knights of the Grail pp.11-13, 103 (women may not own property; Damsels and Prophetesses are the exception), pp.25-26 (commoners, freemen), pp.36-37 (the Lady's cult); canon: WFRP2 Old World Armoury p.58 (Bretonnian brandy)",
+    "why": "Hereditary knightly warrior caste over bound peasants, hereditary feudal offices, the Lady as state cult, land tax, guilds only in the port cities, no property for women, and knights' disdain for gunpowder. Taxed goods are liquor (canon brandy, made everywhere by subsistence home workshops); a dukedom whose own market makes wine taxes wine instead (#12192; validate_taxed_goods.py checks each). The Peasant's Duty (TW name) is enforced in every dukedom: the peasant-born may not rise into the nobility or the knighthood, and the peasantry is unlettered by law (#12183; the 14 tags whose definition names bretonnian_estates take it from this baseline row, decision 3 of #12183, open with Chris)."
   },
   "tags": {
     "ANM": {
@@ -51,7 +55,15 @@
     },
     "AQU": {
       "confidence": "low",
-      "note": "Baseline unchanged: ducal realm with no distinct canon institutions."
+      "justify": {
+        "taxed_goods": {
+          "source": "canon: WFRP2 Knights of the Grail pp.6-8 (orchards and vineyards on the hills, not named per dukedom); derived: validate_taxed_goods.py finds a building_vineyard in this tag's own states (Aquitaine)",
+          "why": "Taxes wine, which its own market makes, in place of the region's liquor (#12192)."
+        }
+      },
+      "taxed_goods": [
+        "wine"
+      ]
     },
     "ARG": {
       "profile": "wood_elf_realm",
@@ -64,7 +76,15 @@
     },
     "BAS": {
       "confidence": "low",
-      "note": "Baseline unchanged: ducal realm with no distinct canon institutions."
+      "justify": {
+        "taxed_goods": {
+          "source": "canon: WFRP2 Knights of the Grail pp.6-8 (orchards and vineyards on the hills, not named per dukedom); derived: validate_taxed_goods.py finds a building_vineyard in this tag's own states (Bastonne)",
+          "why": "Taxes wine, which its own market makes, in place of the region's liquor (#12192)."
+        }
+      },
+      "taxed_goods": [
+        "wine"
+      ]
     },
     "BOR": {
       "confidence": "medium",
@@ -74,12 +94,12 @@
       ],
       "justify": {
         "ruling_igs": {
-          "source": "canon: WFB 8e Bretonnia (Bordeleaux is the great trading port)",
-          "why": "Merchant houses share power with the duke in the port city."
+          "source": "canon: WFRP2 Knights of the Grail p.58, WFRP2 Old World Armoury pp.11-13 (the port's trade with Marienburg, Erengrad, Barak Varr and Tilea, and its wealth); inferred (merchants share power with the duke)",
+          "why": "The merchant clubs of the great wine port share power with the duke."
         },
         "taxed_goods": {
-          "source": "derived: validate_taxed_goods.py finds a building_vineyard in this tag's own states",
-          "why": "Keeps wine, the good its market produces at the start, while the region's other tags tax liquor."
+          "source": "canon: WFRP2 Knights of the Grail pp.58-59 (the Morceaux valley, the best wine in Bretonnia); derived: validate_taxed_goods.py finds a building_vineyard in this tag's own states",
+          "why": "Taxes wine, which its own market makes, in place of the region's liquor."
         }
       },
       "taxed_goods": [
@@ -88,31 +108,78 @@
     },
     "BRI": {
       "confidence": "low",
-      "note": "Baseline unchanged: ducal realm with no distinct canon institutions."
+      "justify": {
+        "taxed_goods": {
+          "source": "canon: WFRP2 Knights of the Grail pp.6-8 (orchards and vineyards on the hills, not named per dukedom); derived: validate_taxed_goods.py finds a building_vineyard in this tag's own states (Brionne)",
+          "why": "Taxes wine, which its own market makes, in place of the region's liquor (#12192)."
+        }
+      },
+      "taxed_goods": [
+        "wine"
+      ]
     },
     "CAR": {
       "confidence": "low",
-      "note": "Baseline unchanged: ducal realm with no distinct canon institutions."
+      "ruling_igs": [
+        "ig_landowners",
+        "ig_devout",
+        "ig_armed_forces"
+      ],
+      "justify": {
+        "ruling_igs": {
+          "source": "canon: WFRP2 Knights of the Grail pp.64-66 (shepherd-warriors, the mustering camp, constant war with the Orcs); inferred (the soldiery as a third ruling bloc)",
+          "why": "Carcassonne's armed shepherds and men-at-arms rule beside its knights and the Lady's cult (#12192)."
+        }
+      }
     },
     "COU": {
       "confidence": "medium",
       "laws": {
-        "lawgroup_distribution_of_power": "law_autocracy"
+        "lawgroup_distribution_of_power": "law_autocracy",
+        "lawgroup_health_system": "law_charitable_health_system"
       },
       "justify": {
         "laws.lawgroup_distribution_of_power": {
-          "source": "canon: WFB 8e Bretonnia (the King is Duke of Couronne and rules his own domain directly)",
+          "source": "canon: Warhammer Armies: Bretonnia 6th ed (2003) p.12 (Louen is King and, as a separate title, Duke of Couronne); inferred (autocracy)",
           "why": "The royal duchy is ruled by the crown, not a council of peers."
+        },
+        "laws.lawgroup_health_system": {
+          "source": "canon: WFRP2 Tome of Salvation p.55 (the High Temple of Shallya and its Matriarch at Couronne), p.23 (little political clout); WFRP2 Knights of the Grail p.40 (Shallya the peasants' main faith); inferred (a charity health system)",
+          "why": "The Shallyan hospices of Couronne care for the sick as charity (#12192)."
+        },
+        "institutions": {
+          "source": "derived: law_charitable_health_system grants institution_health_system",
+          "why": "The hospices are funded from the start (#12192)."
         }
+      },
+      "institutions": {
+        "institution_health_system": 1
       }
     },
     "GIS": {
-      "confidence": "low",
-      "note": "Baseline unchanged: ducal realm with no distinct canon institutions."
+      "confidence": "medium",
+      "justify": {
+        "taxed_goods": {
+          "source": "canon: WFRP2 Knights of the Grail p.73 (Valle Florida's Floridan wine); derived: validate_taxed_goods.py finds a building_vineyard in this tag's own states",
+          "why": "Taxes wine, which its own market makes, in place of the region's liquor (#12192)."
+        }
+      },
+      "taxed_goods": [
+        "wine"
+      ]
     },
     "LAN": {
-      "confidence": "low",
-      "note": "Baseline unchanged: coastal duchy without canon institutional detail."
+      "confidence": "medium",
+      "ruling_igs": [
+        "ig_landowners",
+        "ig_petty_bourgeoisie"
+      ],
+      "justify": {
+        "ruling_igs": {
+          "source": "canon: WFRP2 Knights of the Grail pp.44-45 (the Brethren of the Lighthouse run L'Anguille through the ducal steward Godemar Fitzgodric, the wealthiest merchant in Bretonnia), pp.40, 59 (coastal nobles worship Manann first)",
+          "why": "The merchant clubs rule the port beside the nobles; the Lady's cult is weak on this coast (#12192)."
+        }
+      }
     },
     "LYO": {
       "confidence": "low",
@@ -129,46 +196,73 @@
     },
     "MOU": {
       "confidence": "medium",
+      "note": "The Red Duke's cursed dukedom (TW: wh_main_vmp_mousillon with the general wh_dlc05_vmp_red_duke; Chris 2026-11-29, #12182). Canon leaves it vacant since 2300.",
       "laws": {
-        "lawgroup_trade_policy": "law_isolationism",
-        "lawgroup_migration": "law_closed_borders"
+        "lawgroup_army_model": "law_peasant_levies",
+        "lawgroup_distribution_of_power": "law_autocracy",
+        "lawgroup_migration": "law_closed_borders",
+        "lawgroup_rights_of_women": "law_women_own_property",
+        "lawgroup_trade_policy": "law_isolationism"
       },
       "ruling_igs": [
         "ig_armed_forces",
         "ig_landowners"
       ],
       "justify": {
-        "laws.lawgroup_trade_policy": {
-          "source": "canon: WFB 8e Bretonnia (Mousillon is shunned; no trade)",
-          "why": "Canon alone: the shunned duchy is cut off. The Mousillon preset keeps international_trade, so Mercantilism would be legal."
+        "laws.lawgroup_army_model": {
+          "source": "TW: the Red Duke's Vampire Counts raise the dead (wh_main_vmp_mousillon)",
+          "why": "The Red Duke raises the dead and levies the living, as the mod's other undead realms do (#12192)."
+        },
+        "laws.lawgroup_distribution_of_power": {
+          "source": "TW: the Red Duke rules Mousillon absolutely (wh_main_vmp_mousillon)",
+          "why": "A vampire lord's absolute rule, as VMP, STR and VSY (#12192)."
         },
         "laws.lawgroup_migration": {
-          "source": "canon: WFB 8e Bretonnia (Mousillon's borders are closed by curse and quarantine)",
+          "source": "canon: WFRP2 Barony of the Damned pp.19-20 (the Cordon: two dozen towers by royal order)",
           "why": "Closed borders."
         },
+        "laws.lawgroup_rights_of_women": {
+          "source": "canon: WFRP2 Barony of the Damned pp.6-9 (noble heiresses hold property and bear arms in Mousillon)",
+          "why": "Mousillon is laxer than the rest of Bretonnia and keeps women's property (#12192)."
+        },
+        "laws.lawgroup_trade_policy": {
+          "source": "canon: WFRP2 Barony of the Damned pp.19-22 (the Cordon Sanitaire; the only legal traffic is taxed at Grenouille Gate); TW: the Red Duke's realm",
+          "why": "Canon alone: the shunned duchy is cut off. The Mousillon preset keeps international_trade, so Mercantilism would be legal."
+        },
         "ruling_igs": {
-          "source": "canon: WFB 8e Bretonnia (Mousillon's fallen knights)",
-          "why": "Fallen knights and their armed retinues."
+          "source": "canon: WFRP2 Barony of the Damned pp.6-9 (petty lords answering to none, undead among them); TW: the Red Duke's Vampire Counts",
+          "why": "Fallen knights, black-helmed lords and their armed retinues."
         }
       }
     },
-    "OKP": {
-      "profile": "wood_elf_realm",
-      "confidence": "low",
-      "note": "Wood-elf realm of Athel Loren."
-    },
     "PAR": {
       "confidence": "low",
-      "note": "Baseline unchanged: ducal realm with no distinct canon institutions."
+      "justify": {
+        "taxed_goods": {
+          "source": "canon: WFRP2 Knights of the Grail pp.6-8 (orchards and vineyards on the hills, not named per dukedom); derived: validate_taxed_goods.py finds a building_vineyard in this tag's own states (Parravon)",
+          "why": "Taxes wine, which its own market makes, in place of the region's liquor (#12192)."
+        }
+      },
+      "taxed_goods": [
+        "wine"
+      ]
     },
     "QUE": {
       "confidence": "low",
-      "note": "Baseline unchanged: ducal realm with no distinct canon institutions."
+      "justify": {
+        "taxed_goods": {
+          "source": "canon: WFRP2 Knights of the Grail pp.6-8 (orchards and vineyards on the hills, not named per dukedom); derived: validate_taxed_goods.py finds a building_vineyard in this tag's own states (Quenelles, the Grave of Cuileux)",
+          "why": "Taxes wine, which its own market makes, in place of the region's liquor (#12192)."
+        }
+      },
+      "taxed_goods": [
+        "wine"
+      ]
     },
     "SKZ": {
       "profile": "greenskin_holdout",
       "confidence": "medium",
-      "note": "Orc tribe on the Grey Mountains flank of Bretonnia."
+      "note": "Total War orc tribe (TW: wh_main_grn_skullsmasherz) in the Pale Sisters, seated at Garban Hold; its ruler Ugrok Craktoof is INVENTED, kept by Chris (#12182 ruling 20)."
     },
     "TLS": {
       "profile": "wood_elf_realm",

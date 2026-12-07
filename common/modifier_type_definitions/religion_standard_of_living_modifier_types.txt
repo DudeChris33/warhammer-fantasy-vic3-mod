@@ -61,6 +61,30 @@ state_cult_of_morr_standard_of_living_add={
 	}
 }
 
+state_cult_of_taal_and_rhya_standard_of_living_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+state_cult_of_manann_standard_of_living_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+state_cult_of_esmeralda_standard_of_living_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
 # ---- Ancestor gods (dwarfs) ----
 
 state_cult_of_ancestors_standard_of_living_add={

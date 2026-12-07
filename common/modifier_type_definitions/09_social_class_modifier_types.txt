@@ -14,3 +14,11 @@ country_lizardmen_casteless_qualification_growth_other_class_mult = {
 	color = good
 	percent = yes
 }
+
+# [#12183] Used by law_peasants_duty_enforced (common/laws/00_bretonnian_estates.txt). Shape: vanilla
+# 09_social_class_modifier_types.txt:425-429 (country_strata_commoners_peasants_education_access_mult).
+country_bretonnian_peasantry_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}

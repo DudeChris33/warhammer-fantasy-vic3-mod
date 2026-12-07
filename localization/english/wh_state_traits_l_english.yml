@@ -1,3 +1,6 @@
 ﻿l_english:
  # State trait names for common/state_traits/00_generic_traits.txt (vanilla names live in vanilla localization/english/map).
  state_trait_lustrian_jungle_fevers:0 "Lustrian Jungle Fevers"
+ # Empire state traits, common/state_traits/02_empire_traits.txt (#12141).
+ state_trait_wh_port_of_marienburg:0 "Port of Marienburg"
+ state_trait_wh_elftown:0 "Elftown (Treaty of 2150)"

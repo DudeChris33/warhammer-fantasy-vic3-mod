@@ -1,0 +1,141 @@
+﻿# The Emperor's Peace. Board item #12134 (epic #12130).
+# Chris, 2026-11-28: "allow the emperor to enforce peace between two electors at the cost of liberty desire".
+# Chris, 2026-12-03: "the Peace costs the Emperor authority for a while" (R2) and "an Elector may refuse the Peace. Refusal gives
+# the crown holder an infamy-free war goal, as the walk-out does; not an automatic war" (R3).
+# The crown holder commands the Elector who opened a play against a fellow Elector (target_country = that aggressor; the other
+# Elector is the play's target). The aggressor must answer: requires_approval = yes, with accept_effect and decline_effect, the
+# shape of vanilla's ultimatum violate_sovereignty (03_violate_sovereignty.txt: the refusal has its own consequence) and of the
+# subject requests with a decline_effect (38_subjects_increase_autonomy.txt, 42_subjects_request_market_control.txt). Both effects
+# run with root = the Emperor and scope:target_country = the Elector, as in those files.
+#   - Accepted: wh_impose_imperial_peace (common/scripted_effects/01_wh_empire_effects.txt) ends every feud the aggressor
+#     started, puts a truce between the two and charges liberty desire; the Emperor takes the timed modifier
+#     wh_imperial_peace_cost (common/static_modifiers/wh_empire_modifiers.txt, -10 % authority for 24 months, INVENTED).
+#   - Refused: the Elector is treated as having walked out: wh_elector_walk_out frees him, marks him wh_imperial_seceded, takes
+#     him out of the bloc and costs -30 relations with the crown. That marker opens the crown's infamy-free war goal
+#     wh_restore_elector (play dp_wh_restore_elector); no war starts by itself. Vic3 has no war between an overlord and its own
+#     subject, so the war goal needs him out. His feud is not ended: he refused to end it.
+# A player Elector sees the choice in vanilla's diplomatic-demand popup ("If accepted" / "If rejected", gui/popups.gui), with
+# the refusal spelled out by the custom tooltip wh_imperial_peace_refusal_tt and the _proposal_notification_effects_desc key.
+# Every number is INVENTED (canon gives none): aggressor +10 before war and +15 at war, defender +5 at war, 36-month truce,
+# a 365-day cooldown on the Emperor (spent whether the Elector accepts or refuses, as vanilla sets its request catalysts in both
+# effects), the authority price above, and the AI refusal rule in accept_score. From the pact's start liberty desire (50) two
+# accepted peaces at war put an aggressor at the walk-out line (80, actions/58_subject_wh_elector.txt): an Emperor who stamps on
+# every feud loses Electors.
+# Effects confirmed in docs/effects.log: set_variable, add_modifier, remove_modifier, hidden_effect, custom_tooltip; triggers
+# in docs/triggers.log: has_modifier, liberty_desire, enemy_occupation, initiator_is, is_war.
+wh_imperial_peace = {
+	groups = {
+		overlord
+	}
+
+	requires_approval = yes
+	should_notify_third_parties = yes
+	show_effect_in_tooltip = yes
+
+	texture = "gfx/interface/icons/diplomatic_action_icons/guarantee_independence.dds"
+
+	selectable = {
+		wh_holds_imperial_crown = yes
+	}
+
+	potential = {
+		scope:target_country = { wh_is_imperial_elector = yes }
+		NOT = { scope:target_country = root }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = wh_imperial_peace_needs_feud_tt
+			any_diplomatic_play = {
+				initiator_is = scope:target_country
+				wh_is_imperial_feud_play = yes
+			}
+		}
+		custom_tooltip = {
+			text = wh_imperial_peace_on_cooldown_tt
+			NOT = { has_variable = wh_imperial_peace_cooldown }
+		}
+	}
+
+	accept_effect = {
+		set_variable = { name = wh_imperial_peace_cooldown days = 365 }	# INVENTED: one command a year; in a Turmoil the Emperor must choose
+		hidden_effect = {	# refresh, not stack: one copy, the timer restarts
+			if = {
+				limit = { has_modifier = wh_imperial_peace_cost }
+				remove_modifier = wh_imperial_peace_cost
+			}
+		}
+		add_modifier = { name = wh_imperial_peace_cost months = 24 }	# INVENTED: see the modifier's comment
+		scope:target_country = { wh_impose_imperial_peace = yes }
+	}
+
+	decline_effect = {	# the Elector refuses: he walks out of the Empire, and the crown may march on him at no infamy
+		set_variable = { name = wh_imperial_peace_cooldown days = 365 }
+		custom_tooltip = wh_imperial_peace_refusal_tt
+		scope:target_country = { wh_elector_walk_out = yes }
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.25
+		}
+
+		# root = the AI Emperor. With requires_approval he proposes only when the Elector would accept (diplomatic_action.md),
+		# so an AI Emperor never provokes a refusal. He steps in only when an Elector is being destroyed or bled, and never
+		# pushes anyone to the walk-out line.
+		will_propose = {
+			scope:target_country = { liberty_desire < 65 }	# +15 must not reach 80
+			any_diplomatic_play = {
+				initiator_is = scope:target_country
+				wh_is_imperial_feud_play = yes
+				is_war = yes
+				target = { liberty_desire < 75 }	# +5 must not reach 80 either
+				OR = {
+					target = { enemy_occupation >= 0.25 }	# an Elector being destroyed
+					war = { war_duration_months >= 24 }	# or bled
+				}
+			}
+		}
+
+		propose_score = {
+			value = 50
+		}
+
+		# root = the AI Elector asked to stand down (diplomatic_action.md: in the ai block the AI country is always root).
+		# INVENTED rule: an Elector obeys unless defying is likely to pay, that is when he already leans out of the Empire
+		# (liberty desire 60 or more: an accepted peace at war would put him at 75, a step from the walk-out line) or his feud war
+		# is clearly won (the defender a quarter occupied, himself under a tenth). Either alone outweighs the duty.
+		accept_score = {
+			value = 0
+
+			add = {
+				desc = "wh_imperial_peace_accept_duty"
+				value = 50
+			}
+
+			if = {
+				limit = { liberty_desire >= 60 }
+				add = {
+					desc = "wh_imperial_peace_accept_liberty_desire"
+					value = -100
+				}
+			}
+
+			if = {
+				limit = {
+					enemy_occupation < 0.1
+					any_diplomatic_play = {
+						initiator_is = root
+						wh_is_imperial_feud_play = yes
+						is_war = yes
+						target = { enemy_occupation >= 0.25 }
+					}
+				}
+				add = {
+					desc = "wh_imperial_peace_accept_winning_feud"
+					value = -100
+				}
+			}
+		}
+	}
+}

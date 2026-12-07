@@ -35,7 +35,7 @@ Nothing in `docs/*.log` documents the `common/cultures` database — this schema
 - `heritage = <id>` and `language = <id>` — **separate top-level fields**, each a single discrimination-trait id from `common/discrimination_traits/`. They are NOT wrapped in a `traits = { }` block — that shape was tried and is rejected outright by the parser.
 - **A new `heritage_*` trait must join a power bloc name family (#10451).** Bloc names are drawn by the leader's heritage: `common/scripted_triggers/03_wh_power_bloc_name_triggers.txt` holds one `wh_pb_leader_<family>` per family (28 families covering all 33 heritages; `wh_pb_leader_lizardmen` takes the whole `heritage_group_lizardmen`) plus the umbrella `wh_pb_leader_has_name_family`. Add the trait to an existing family trigger or create a family, and give it at least 2 names with no identity gate in `common/power_bloc_names/00_power_bloc_names.txt` (with loc in `wh_power_blocs_l_english.yml`); otherwise that leader falls through to the 3 generic fallback names.
 - `traditions = { }` — required; an empty block is currently valid and is what this mod uses.
-- `obsessions = { }` — goods ids; empty until this mod defines its own goods (`common/goods/` is not in `replace_paths`, so vanilla's goods still load).
+- `obsessions = { }` — goods ids (`common/goods/` is not in `replace_paths`, so vanilla's goods load); empty for most cultures, `bretonnian` carries `wine` (#12191).
 - Name lists (`male_common_first_names`, `female_common_first_names`, `noble_last_names`, `common_last_names`), `graphics` and `ethnicities` using vanilla portrait/graphics ids (custom art is out of scope for now). `graphics = european` also opts the culture's rulers, heirs, commanders and IG leaders into European rank clothing (`european_clothes_trigger`, #6639). #9046 added `graphics = arabic` (`arabic_clothes_trigger`) and `graphics = south_asian` (`indian_clothes_trigger`); `east_asian` is shared across unrelated peoples, so there the triggers key on culture id instead: `cu:cathayan` (Chinese court/imperial dress), `cu:nipponese` (Japanese dress), and `khureshi`, `hobgoblin`, `cathayan_orc`, `kurgan` plus the four Lizardmen species (`decentralised_americas`; by `heritage_group_lizardmen`, #8465) are added to `european_clothes_trigger`. A new culture on any other graphics value, or a new `east_asian` culture not named in those triggers, stays in default peasant clothes until `common/scripted_triggers/00_clothes_triggers.txt` takes it.
 - **A colony-born offshoot reuses its parent's `heritage` and `language` outright** (#11938, `colonial_high_elf` "Uranai" from `high_elf`). Under `law_national_supremacy` a shared trait gives 40+30 acceptance and a shared trait group only 20+15 (`common/laws/00_citizenship.txt:290-301`), so a new trait in the same group would open a 20-35 point gap between colony and homeland; vanilla `australian` reuses `heritage_british` and `language_anglophone` the same way. With no new heritage it needs no power bloc name family change.
 
@@ -62,6 +62,16 @@ The Lizardmen are four cultures, `slann`, `skink`, `saurus`, `kroxigor` (`common
 - No Slann pops are placed at start (`mapgen/config/pop_history/state_overrides.json` mixes skink/saurus/kroxigor only); Slann appear as characters, though `lizardmen_slann` exists so a Slann pop would have a class.
 
 **Culture-tied laws in a vanilla law group.** The second instance after the caste law: `law_free_stanitsas` (`common/laws/01_land_reform.txt`, #12081), Kislev's land-reform law. It sits in vanilla's `lawgroup_land_reform` as a `parent = law_tenant_farmers` variant, so it inherits that law's ideological stances; `is_visible` limits it to countries with a primary culture of `heritage_kislevite_human`; and its `country_can_found_cossack_host_bool` modifier is what lets a country found Stanitsas (`building_cossack_host`, #12088). `KIS` starts with it (`mapgen/config/country_history/01_kislev.json`). Copy this shape (vanilla group, `parent`, heritage-gated `is_visible`) for the next people-specific law rather than adding a law group.
+
+### Profession-keyed estates: Bretonnia (#12183)
+
+A Bretonnian noble and peasant share one culture, so the estates key on **profession**, not species (shape: vanilla `social_classes/01_edo_system.txt`). A class is `allowed_professions` plus `pop_criteria` and is not stored: a pop's class follows its current work. Decisions 1 to 7 of #12183 are open with Chris; each comment names the line that reverses it.
+
+- **Hierarchy.** `bretonnian_estates` (`common/social_hierarchies/00_social_hierarchies.txt`, `pop_criteria` the culture's `heritage_bretonnian_human`, so a later Bretonnian culture joins by heritage; `mousillon` joins by `heritage_mousillon`, an Old World human heritage since #12191) is named by `social_hierarchy =` on `BRE`, the thirteen dukedoms and `MOU` in `03_brettonia.txt`, after `tier`. A releasable Bretonnian tag needs the line too.
+- **Classes** (`common/social_classes/02_bretonnian_estates.txt`, no class `pop_criteria`): `bretonnian_nobility` (upper: aristocrats, officers), `bretonnian_freemen` (middle: academics, bureaucrats, capitalists, clergymen, clerks, engineers, machinists, shopkeepers), `bretonnian_yeomen` (middle: farmers), `bretonnian_peasantry` (lower: laborers, peasants, slaves, soldiers) and the catch-all `bretonnian_without_estate` (every profession), **last**. The four partition the 15 professions; the catch-all is reached only by a pop type none lists.
+- **Law.** `lawgroup_bretonnian_estates` (`linked_social_hierarchy = bretonnian_estates`) holds `law_peasants_duty_enforced` (listed first; the `03_brettonia` country-history baseline, so all 14 tags; class modifier `country_bretonnian_peasantry_education_access_mult = -0.5`, declared in `09_social_class_modifier_types.txt`) and `law_peasants_duty_relaxed` (`ai_will_do = { always = no }`), in `common/laws/00_bretonnian_estates.txt`. Stances on the group in seven ideologies of `common/ideologies/00_ig_ideologies.txt` copy vanilla's `law_hindu_caste_enforced`/`_not_enforced` (hierarchic strongly approves enforced, disapproves relaxed).
+- **The bar beside the start laws.** `law_serfdom` already zeroes a `peasants` pop's aristocrat and officer qualification (`is_peasant_under_serfdom`) and `law_warrior_caste` every non-upper officer candidate, so the Duty bars only what neither does: `wh_pop_estates_bar_aristocrats` (peasant-born via `wh_pop_is_peasant_born`, i.e. `has_social_class` peasantry or yeomen; `is_peasant_under_serfdom = no`; owner enforces the Duty) and `wh_pop_estates_bar_officers` (that, while the owner lacks `law_warrior_caste`), in `common/scripted_triggers/07_wh_bretonnia_triggers.txt`. Each is the last branch of its pop type's `qualifications`, `desc = "QUALIFICATIONS_WH_ESTATES"`, tagged `[#12183]`. No pop takes two zeroes, and the Duty takes over a case if a duke drops serfdom or the warrior caste.
+- **Unproven in game:** `has_social_class` inside a qualification (vanilla never uses it in script). A commented-out profession-based `wh_pop_is_peasant_born` sits above the live one, ready to swap. Loc: `wh_social_hierarchy_l_english.yml`, `wh_pop_types_l_english.yml`.
 
 ## `common/religions/` standard-of-living + icon requirements
 
@@ -220,6 +230,13 @@ TAG = {
 }
 ```
 
+`EMP` (`02_empire_formables.txt`) is the one formable with `ai_will_do = { always = no }` and a crown
+gate: its `possible` names `wh_holds_imperial_crown` through a `custom_tooltip`, closed until the
+unification journal (#12144) exists (#12134).
+`BRE` (`03_brettonia_formables.txt`, #12201) is the first journal-gated formable: an explicit `states`
+list (the dukedoms' 24 start states, fraction 0.55), `potential` on `wh_holds_bretonnian_crown`, and
+`possible` and `ai_will_do` on the variable `wh_one_kingdom_ready`, which the One Kingdom journal sets.
+
 Do **not** add `unification_play`, `leadership_play`, `geographic_region` or any other
 major-formation key until the matching plays and regions are authored. `common/diplomatic_plays` now
 holds 31 generic plays but none for unification or leadership, and `common/geographic_regions` is still
@@ -253,6 +270,19 @@ TAG = {
   `validate_country_history.py` errors on a `country_history` entry for such a tag, as for a formable.
   `validate_map.py` (`_check_country_creation`) lints every entry: a defined non-dynamic tag, land states only, none
   twice, no tag twice in the folder. It cannot tell whether a key points at the right land after a rename or redraw.
+- **AI guard** (#12149, `02_empire_releasables.txt`): a release the computer must never make carries, besides
+  `ai_will_do = { always = no }`, `possible = { OR = { NOT = { exists = scope:war_goal_holder } scope:war_goal_holder ?= { is_ai = no } } }`
+  (vanilla's documented `scope:war_goal_holder` idiom, `00_releasable_countries.txt` header), so an AI cannot force the
+  release by a war goal either. Unverified in game: that a player still sees the liberate war goal.
+- **The Empire's entries** (#12149, `02_empire_releasables.txt`): `CRB` (`STATE_DRAKWALD_FOREST`, a duchy: tier
+  `principality`) and `SYL` (its four states, a dead entry until Stirland loses them, as `KIS`). `SOL`'s entry waits on
+  Chris (name and states). `VSY` has none on purpose: it appears only through the Sylvania story. A released country
+  gets no `wh_imperial_elector`, so no vote. Talabheim and Nuln as city-states were considered and left out.
+- **Bretonnia's entries** (#12202, `03_bretonnia_releasables.txt`): `MCO` (`STATE_MARCHES_OF_COURONNE`) and `CUI`
+  (`STATE_GRAVE_OF_CUILEUX`), both `principality` with `social_hierarchy = bretonnian_estates`. A release by the King or a
+  duke is turned into a Dukedom by script (`wh_bretonnia_release_as_dukedom`, from `on_country_released_as_own_subject` and
+  `_overlord_subject`; vanilla's AUS crown-land hook is the shape), with `wh_bretonnian_duke` when held of the crown.
+  Unverified until a release in game. Glanborielle waits on Chris.
 - **Open, pilot owed** (not observed; do not state as fact): what an actual release gives the new country (laws,
   government type, ruler, technology, money, interest-group names); the subject pact and which units move; the
   war-goal path; which `on_country_released_*` hook fires; what overlapping lists do. `ai_will_do = { always = no }`

@@ -1,0 +1,23 @@
+﻿# Dynamic country names of the Empire. Board item #12149 (epic #12130); #12146 appends the VSY block.
+# Shape: vanilla common/dynamic_country_names/00_dynamic_country_names.txt (BEL). The folder was blanked (replace_paths).
+# The state half of the Westerland rename is common/scripted_effects/01_wh_empire_effects.txt wh_assign_empire_state_names.
+
+# MAR -- Marienburg reads Westerland while it stands inside the Empire (rejoined by agreement, as a subject of the crown
+# holder or of an Elector). Westerland was the Imperial province; Marienburg bought its way out in 2429 (Chris, 2026-11-29).
+# The adjective stays Marienburger (MAR_ADJ): canon names the people Marienburgers. is_main_tag_only: the rename is for MAR
+# itself, not for a country that merely holds its land.
+MAR = {
+	dynamic_country_name = {
+		name = dyn_c_wh_westerland
+		adjective = MAR_ADJ
+
+		is_main_tag_only = yes
+		priority = 0
+
+		trigger = {	# [#12149] the trigger runs in country_definition scope; the country is scope:actor (vanilla's idiom,
+			# 00_dynamic_country_names.txt and 00_coa_triggers.txt coa_def_*_flag_trigger)
+			exists = scope:actor
+			scope:actor ?= { wh_is_imperial_country = yes }
+		}
+	}
+}

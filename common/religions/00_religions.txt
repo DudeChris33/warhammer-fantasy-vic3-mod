@@ -63,6 +63,30 @@ cult_of_morr = {
 	taboos = { }
 }
 
+# Taal and Rhya are the sanctioned cult of Talabecland and strong in Hochland, one joint cult (dossier s.7, research B4). Icon is a vanilla placeholder. Stopgap until religion is redone (#12133).
+cult_of_taal_and_rhya = {
+	icon = "gfx/interface/icons/religion_icons/shinto.dds"
+	heritage = heritage_old_world_pantheon
+	color = { 0.42 0.62 0.22 }
+	taboos = { }
+}
+
+# Manann is Marienburg's patron; his high temple holds a seat on the Directorate (MSDtR pp.26-29; dossier s.7). Icon is a vanilla placeholder. Stopgap until religion is redone (#12133).
+cult_of_manann = {
+	icon = "gfx/interface/icons/religion_icons/sikh.dds"
+	heritage = heritage_old_world_pantheon
+	color = { 0.15 0.30 0.55 }
+	taboos = { }
+}
+
+# Esmeralda leads the Halfling gods (dossier s.7). Icon is a vanilla placeholder. Stopgap until religion is redone (#12133).
+cult_of_esmeralda = {
+	icon = "gfx/interface/icons/religion_icons/hindu.dds"
+	heritage = heritage_old_world_pantheon
+	color = { 0.78 0.38 0.30 }
+	taboos = { }
+}
+
 ################ Ancestor gods (dwarfs) ################
 
 cult_of_ancestors = {

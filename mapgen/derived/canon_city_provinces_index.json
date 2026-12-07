@@ -2481,7 +2481,7 @@
     4218,
     758
    ],
-   "province_label": 3289,
+   "province_label": 3288,
    "province_hex": "x8B4BB6",
    "impassable": false
   },
@@ -2691,7 +2691,7 @@
     4226,
     780
    ],
-   "province_label": 3293,
+   "province_label": 3292,
    "province_hex": "x65F221",
    "impassable": false
   },
@@ -2721,7 +2721,7 @@
     3974,
     782
    ],
-   "province_label": 3339,
+   "province_label": 3337,
    "province_hex": "xEAFF3C",
    "impassable": false
   },
@@ -2741,7 +2741,7 @@
     3953,
     785
    ],
-   "province_label": 3338,
+   "province_label": 3339,
    "province_hex": "xAE904A",
    "impassable": false
   },
@@ -2771,7 +2771,7 @@
     4242,
     789
    ],
-   "province_label": 3294,
+   "province_label": 3293,
    "province_hex": "x40988C",
    "impassable": false
   },
@@ -2971,7 +2971,7 @@
     4215,
     806
    ],
-   "province_label": 3295,
+   "province_label": 3294,
    "province_hex": "xDED005",
    "impassable": false
   },
@@ -3091,7 +3091,7 @@
     4216,
     818
    ],
-   "province_label": 3604,
+   "province_label": 3603,
    "province_hex": "xC3DF75",
    "impassable": false
   },
@@ -3151,7 +3151,7 @@
     4240,
     820
    ],
-   "province_label": 3601,
+   "province_label": 3600,
    "province_hex": "xDBEF14",
    "impassable": false
   },

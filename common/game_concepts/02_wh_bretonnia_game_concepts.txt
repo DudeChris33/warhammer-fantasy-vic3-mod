@@ -1,0 +1,11 @@
+﻿# Bretonnia's game concepts. Board item #12181 (epic #12180); loc in localization/english/wh_bretonnia_l_english.yml.
+
+# [#12181] the Dukedom, the display name of subject_type_wh_dukedom; as vanilla's concept_protectorate = {}
+concept_wh_dukedom = {}
+
+# [#12696] the Errantry Fief, the display name of subject_type_wh_errantry_fief; as vanilla's concept_protectorate = {}
+concept_wh_errantry_fief = {}
+
+# [#12197] the Royal Dukedom, the display name of subject_type_wh_royal_duchy; loc in
+# localization/english/wh_bretonnia_succession_l_english.yml
+concept_wh_royal_duchy = {}

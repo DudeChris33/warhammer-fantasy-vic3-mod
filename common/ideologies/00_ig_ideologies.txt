@@ -201,6 +201,10 @@ ideology_hierarchic = {
 		law_multicultural = disapprove
 	}
 
+	lawgroup_bretonnian_estates = {  # [#12183] stances of vanilla law_hindu_caste_enforced / _not_enforced (vanilla :204-208)
+		law_peasants_duty_enforced = strongly_approve
+		law_peasants_duty_relaxed = disapprove
+	}
 
 	lawgroup_army_model = {
 		law_peasant_levies = approve
@@ -295,6 +299,11 @@ ideology_pious = {
 
 ideology_agrarian = {
 	icon = "gfx/interface/icons/ideology_icons/agrarian.dds"
+
+	lawgroup_bretonnian_estates = {  # [#12183] stances of vanilla law_hindu_caste_enforced / _not_enforced (vanilla :311-315)
+		law_peasants_duty_enforced = strongly_disapprove
+		law_peasants_duty_relaxed = neutral
+	}
 
 	lawgroup_economic_system = {
 		law_agrarianism = approve
@@ -429,6 +438,11 @@ ideology_meritocratic = {
 		law_labour_suffrage = strongly_disapprove
 	}
 
+	lawgroup_bretonnian_estates = {  # [#12183] stances of vanilla law_hindu_caste_enforced / _not_enforced (vanilla :479-483)
+		law_peasants_duty_enforced = disapprove
+		law_peasants_duty_relaxed = neutral
+	}
+
 	lawgroup_bureaucracy = {
 		law_elected_bureaucrats = approve
 		law_military_bureaucrats = neutral
@@ -514,6 +528,11 @@ ideology_militarist = {
 ideology_loyalist = {
 	icon = "gfx/interface/icons/ideology_icons/loyalist.dds"
 
+	lawgroup_bretonnian_estates = {  # [#12183] stances of vanilla law_hindu_caste_enforced / _not_enforced (vanilla :578-582)
+		law_peasants_duty_enforced = approve
+		law_peasants_duty_relaxed = neutral
+	}
+
 	lawgroup_bureaucracy = {
 		law_appointed_bureaucrats = neutral
 		law_elected_bureaucrats = disapprove
@@ -595,6 +614,11 @@ ideology_liberal = {
 
 ideology_anti_clerical = {
 	icon = "gfx/interface/icons/ideology_icons/anti_clerical.dds"
+
+	lawgroup_bretonnian_estates = {  # [#12183] stances of vanilla law_hindu_caste_enforced / _not_enforced (vanilla :667-671)
+		law_peasants_duty_enforced = strongly_disapprove
+		law_peasants_duty_relaxed = neutral
+	}
 
 	lawgroup_church_and_state = {
 		# [#3410] dropped law_state_atheism = neutral (law removed)
@@ -768,6 +792,11 @@ ideology_internationalist = {
 
 ideology_egalitarian = {
 	icon = "gfx/interface/icons/ideology_icons/egalitarian.dds"
+
+	lawgroup_bretonnian_estates = {  # [#12183] stances of vanilla law_hindu_caste_enforced / _not_enforced (vanilla :779-783)
+		law_peasants_duty_enforced = strongly_disapprove
+		law_peasants_duty_relaxed = neutral
+	}
 
 	lawgroup_education_system = {
 		law_public_schools = approve
@@ -1141,6 +1170,11 @@ ideology_defensist = {
 }
 ideology_materialist = {
 	icon = "gfx/interface/icons/ideology_icons/nihilist.dds"
+
+	lawgroup_bretonnian_estates = {  # [#12183] stances of vanilla law_hindu_caste_enforced / _not_enforced (vanilla :1238-1242)
+		law_peasants_duty_enforced = strongly_disapprove
+		law_peasants_duty_relaxed = neutral
+	}
 
 	lawgroup_church_and_state = {
 		# [#3410] dropped law_state_atheism = approve (law removed)

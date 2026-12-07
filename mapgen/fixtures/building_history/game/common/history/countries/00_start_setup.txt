@@ -6,6 +6,11 @@ COUNTRIES = {
 		set_tax_level = medium
 		add_taxed_goods = g:grain
 		set_institution_investment_level = { institution = institution_schools level = 1 }
+		add_company = company_type:company_fixture_mill
+		company:company_fixture_mill = {
+			set_company_establishment_date = 2400.1.1
+			set_company_state_region = s:STATE_DELTA
+		}
 	}
 	c:BBB ?= {
 		effect_fixture_tier_6 = yes

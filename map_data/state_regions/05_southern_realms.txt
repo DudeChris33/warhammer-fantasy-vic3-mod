@@ -394,7 +394,7 @@ STATE_NORTH_TILEA = {
     }
     naval_exit_id = 3079
 }
-STATE_WEST_CARCASSONNE = {
+STATE_CARCASSONNE = {
     id = 93
     subsistence_building = "building_subsistence_pasture"
     provinces = { x10B575 x5B689F x738613 x998219 xAEECEE xBD3126 xD44683 }
@@ -736,7 +736,7 @@ STATE_CHATEAU_LOVARRE = {
         building_logging_camp = 1
     }
 }
-STATE_CARCASSONNE = {
+STATE_GLANBORIELLE = {
     id = 501
     subsistence_building = "building_subsistence_pasture"
     provinces = { x09F951 x498A2E x727DFC x7B4F21 x899359 xCDF4D8 xE23BEC }

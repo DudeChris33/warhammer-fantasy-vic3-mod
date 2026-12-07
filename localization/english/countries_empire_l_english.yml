@@ -31,8 +31,6 @@
  SYL_ADJ:0 "Sylvanian"
  VSY:0 "House von Carstein"
  VSY_ADJ:0 "Sylvanian"
- VEM:0 "The Von Carstein Empire"
- VEM_ADJ:0 "Imperial"
 
  # Board item #6373 phase A (2026-10-01): newly defined owner tags.
  CRB:0 "Carroburg"

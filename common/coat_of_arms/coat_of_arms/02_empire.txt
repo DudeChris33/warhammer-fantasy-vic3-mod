@@ -325,23 +325,6 @@ VSY = {
 	}
 }
 
-# VEM — EMP's own eagle, recoloured blood-red/black instead of black/gold: the
-# Empire's own symbol corrupted by conquest. Deliberately legible as "EMP's eagle,
-# wrong" rather than a new design, to read as the conquest tag it is.
-VEM = {
-	pattern = "pattern_solid.tga"
-	color1 = "black"
-	color2 = "black"
-
-	colored_emblem = {
-		texture = "ce_eagle_double_headed.dds"
-		color1 = "red_dark"
-		color2 = "black"
-		color3 = "white"
-		instance = { position = { 0.5 0.5 } scale = { 0.8 0.8 } }
-	}
-}
-
 # MAR — mercantile port-city identity is canon-firm (the Directorate, seceded IC
 # 2429); ship-as-blazon is unverified but loremaster-approved, and gets the claim
 # over Nordland (stronger thematic fit). Existing map colour (teal) already reads

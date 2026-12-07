@@ -1,0 +1,59 @@
+﻿# Bretonnia: One Kingdom (#12201), the road from a crowned duke to a centralised Bretonnia (BRE). The crown holder
+# proclaims it (wh_bretonnia_one_kingdom_proclaim, common/decisions/wh_bretonnia_one_kingdom_decisions.txt) and takes the
+# dukes one by one (wh_bretonnia_one_kingdom_absorb): won by favour, or broken and retaken by the war goal
+# wh_restore_dukedom. At nine absorbed the road is walked and BRE may be formed (common/country_formation/
+# 03_brettonia_formables.txt). The design is the review panel's mix (Chris, 2026-12-04: "approved"): Plan A's crown-led
+# road, gated on Bretonnian fervor, with the "One Crown" movement behind it. Canon never centralises Bretonnia; the road
+# and every number are INVENTED. Shape of #12194's je_wh_bretonnia_grail_quest: added only by the decision, so it has no
+# is_shown_when_inactive or possible and can be added again by a new crown holder.
+
+je_wh_bretonnia_one_kingdom = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	immediate = {
+		wh_one_kingdom_sync_bar = yes
+	}
+
+	scripted_progress_bar = wh_one_kingdom_progress_bar
+
+	# Nine dukes absorbed (row A4): the road is walked and the kingdom may be formed.
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_one_kingdom_progress_met_tt
+				wh_one_kingdom_progress_met = yes
+			}
+		}
+		effect = {
+			set_variable = wh_one_kingdom_ready
+		}
+	}
+
+	# The crown has passed to another (Challenge 4): the journal closes silently, the count stays in the global variable,
+	# and the new holder may proclaim the road again.
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			wh_holds_bretonnian_crown = no
+		}
+		effect = {
+			remove_variable = wh_one_kingdom_ready
+		}
+	}
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

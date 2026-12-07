@@ -77,6 +77,36 @@ cult_of_morr_standard_of_living_modifier_negative = {
 	state_cult_of_morr_standard_of_living_add = 1
 }
 
+cult_of_taal_and_rhya_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cult_of_taal_and_rhya_standard_of_living_add = 1
+}
+
+cult_of_taal_and_rhya_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cult_of_taal_and_rhya_standard_of_living_add = 1
+}
+
+cult_of_manann_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cult_of_manann_standard_of_living_add = 1
+}
+
+cult_of_manann_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cult_of_manann_standard_of_living_add = 1
+}
+
+cult_of_esmeralda_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cult_of_esmeralda_standard_of_living_add = 1
+}
+
+cult_of_esmeralda_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cult_of_esmeralda_standard_of_living_add = 1
+}
+
 # ---- Ancestor gods (dwarfs) ----
 
 cult_of_ancestors_standard_of_living_modifier_positive = {

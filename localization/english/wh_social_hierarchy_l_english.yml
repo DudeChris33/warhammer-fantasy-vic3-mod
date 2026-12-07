@@ -39,3 +39,40 @@
  country_lizardmen_casteless_qualification_growth_same_class_mult_desc:0 "A percentage increase or decrease to Qualification Growth for the $lizardmen_casteless$ [concept_social_class] towards professions in the $lizardmen_casteless$ [concept_social_class]"
  country_lizardmen_casteless_qualification_growth_other_class_mult:0 "Qualification Growth outside the $lizardmen_casteless$ [concept_social_class] for $lizardmen_casteless$"
  country_lizardmen_casteless_qualification_growth_other_class_mult_desc:0 "A percentage increase or decrease to Qualification Growth for the $lizardmen_casteless$ towards professions in any other [concept_social_class]"
+
+ # The estates of Bretonnia, their classes, the Peasant's Duty and its class modifier. Board item #12183.
+ # Script: common/social_hierarchies/00_social_hierarchies.txt, common/social_classes/02_bretonnian_estates.txt,
+ # common/law_groups/00_laws.txt, common/laws/00_bretonnian_estates.txt, common/modifier_type_definitions/09_social_class_modifier_types.txt.
+ # The names are decision 7 of #12183, open with Chris, built on its first option: a rename is this file only.
+ # Canon (WFB 8e Bretonnia, as the epic's lore dossier cites it) unless marked TW or INVENTED.
+
+ #hierarchy: bretonnian_estates
+ bretonnian_estates:0 "Estates of Bretonnia"
+ bretonnian_estates_desc:0 "The order the Lady blessed: the knightly nobility rules and fights, a thin class of freemen trades and keeps the towns and ports, the yeomen hold their own fields, and the peasantry works the land of its lords. A man is born into his estate, and a peasant may rise no higher than a yeoman."
+ bretonnian_estates_trigger_desc:0 "Belongs to a [concept_culture] that has the #b $heritage_bretonnian_human$#! or #b $heritage_mousillon$#! [concept_heritage_trait]"
+
+ #classes: bretonnian_estates
+ bretonnian_nobility:0 "Nobility"
+ bretonnian_nobility_desc:0 "The lords and knights of Bretonnia, sworn to the Lady and to the King, who hold the land and lead its hosts."
+ bretonnian_freemen:0 "Freemen"
+ bretonnian_freemen_desc:0 "The merchants, guildsmen, clerks and clergy of the towns and the great ports: free men, but no knights."
+ bretonnian_yeomen:0 "Yeomen"
+ bretonnian_yeomen_desc:0 "Free farmers who hold their own fields: the highest estate a peasant-born Bretonnian may reach."
+ bretonnian_peasantry:0 "Peasantry"
+ bretonnian_peasantry_desc:0 "The field peasants, labourers and men-at-arms, bound to their lord's land. They keep a tenth of what they grow."
+ bretonnian_without_estate:0 "Without Estate"
+ bretonnian_without_estate_desc:0 "Bretonnians in work that belongs to no estate."
+
+ #law group and laws
+ lawgroup_bretonnian_estates:0 "The Estates"
+ lawgroup_bretonnian_estates_desc:0 "Whether the peasant-born are held to their estate."
+ # TW: Total War: Warhammer edict wh_main_edict_brt_the_peasants_duty
+ law_peasants_duty_enforced:0 "The Peasant's Duty"
+ law_peasants_duty_enforced_desc:0 "The peasant's duty is to work his lord's land and keep a tenth of what he grows. By law he may not learn his letters, bear lance, sword or plate, build in stone or hold gold, and none of the peasant-born, yeomen included, may rise into the nobility or the knighthood."
+ # INVENTED: the relaxed law has no canon or TW name
+ law_peasants_duty_relaxed:0 "The Duty Relaxed"
+ law_peasants_duty_relaxed_desc:0 "The old bars on the peasant-born are no longer enforced: a yeoman or a man-at-arms of merit may be raised to the nobility."
+
+ #modifiers: bretonnian_peasantry
+ country_bretonnian_peasantry_education_access_mult:0 "[concept_education_access] for the $bretonnian_peasantry$ [concept_social_class]"
+ country_bretonnian_peasantry_education_access_mult_desc:0 "A percentage increase or decrease to [concept_education_access] for the $bretonnian_peasantry$ [concept_social_class]"

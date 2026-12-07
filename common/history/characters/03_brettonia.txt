@@ -6,6 +6,15 @@
 		create_character = { # Morgiana le Fay
 			template = COU_morgiana_le_fay_template
 		}
+		create_character = { # Isabeau, Louen's daughter and heir
+			template = COU_isabeau_template
+		}
+		create_character = { # Amalric of Gaudaron
+			template = COU_amalric_template
+		}
+		create_character = { # Earl Adalbert of the March
+			template = COU_adalbert_template
+		}
 	}
 	c:QUE ?= {
 		create_character = { # Tancred II d'Quenelles
@@ -18,8 +27,8 @@
 		}
 	}
 	c:BRI ?= {
-		create_character = { # Theoderic de Brionne
-			template = BRI_theoderic_template
+		create_character = { # Theodoric de Brionne
+			template = BRI_theodoric_template
 		}
 	}
 	c:CAR ?= {
@@ -38,8 +47,44 @@
 		}
 	}
 	c:AQU ?= {
-		create_character = { # Armand d'Aquitaine
+		create_character = { # the Duke of Aquitaine, random (Armand's elder brother)
+			template = AQU_random_duke_template
+		}
+		create_character = { # Armand d'Aquitaine, heir
 			template = AQU_armand_d_aquitaine_template
+		}
+	}
+	c:ART ?= {
+		create_character = { # Chilfroy d'Artois
+			template = ART_chilfroy_template
+		}
+	}
+	c:GIS ?= {
+		create_character = { # Hagen de Gisoreux
+			template = GIS_hagen_template
+		}
+	}
+	c:MNF ?= {
+		create_character = { # Folcard de Montfort
+			template = MNF_folcard_template
+		}
+	}
+	c:LAN ?= {
+		create_character = { # Taubert de L'Anguille
+			template = LAN_taubert_template
+		}
+	}
+	c:PAR ?= {
+		create_character = { # the Duke of Parravon, random (Cassyon's father)
+			template = PAR_random_duke_template
+		}
+		create_character = { # Cassyon d'Parravon, heir
+			template = PAR_cassyon_template
+		}
+	}
+	c:MOU ?= {
+		create_character = { # the Red Duke
+			template = MOU_red_duke_template
 		}
 	}
 	c:SKZ ?= {

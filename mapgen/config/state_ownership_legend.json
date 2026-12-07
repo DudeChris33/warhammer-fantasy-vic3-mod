@@ -278,7 +278,8 @@
     62,
     52,
     72
-   ]
+   ],
+   "note": "Holds the four Sylvanian states at start as Stirland's protectorate (#12146, option b2)."
   },
   "VSY": {
    "name": "Sylvania (Vampire)",
@@ -286,7 +287,8 @@
     94,
     32,
     44
-   ]
+   ],
+   "note": "Owns nothing at start since #12146 (Sylvania is SYL's); no VSY-coloured pixel in the paint."
   },
   "MAR": {
    "name": "Marienburg (the Wasteland)",
@@ -427,7 +429,8 @@
     46,
     58,
     46
-   ]
+   ],
+   "note": "The Red Duke's cursed dukedom (TW; Chris 2026-11-29, #12182). Holds Castle Mousillon; Lyonesse keeps the state named Mousillon."
   },
   "MOR": {
    "name": "Massif Orcal",
@@ -977,7 +980,7 @@
     66,
     30
    ],
-   "note": "nudged: definition colour was within dE 4.5 of BKA"
+   "note": "nudged: definition colour was within dE 4.5 of BKA; owns nothing at start since #12132 (its West Middenland slice is MID's; dormant until under-cities and warbands can be represented, Chris 2026-12-03)"
   },
   "RDV": {
    "name": "Redvenom",
@@ -1927,6 +1930,15 @@
    ],
    "note": "defined in 19_lustria.txt (#10181). Estalian colony."
   },
+  "BRG": {
+   "name": "Bregonne",
+   "color": [
+    186,
+    170,
+    206
+   ],
+   "note": "defined in 19_lustria.txt (#12202). Bretonnian colony on the Scorpion Coast's northern cape, a colony of COU. dE76 12.1 to the nearest legend entry (PAR), far from every Lustrian owner."
+  },
   "LZA": {
    "name": "Skinks of the Northern Coasts",
    "color": [
@@ -2026,7 +2038,7 @@
     205,
     92
    ],
-   "note": "defined in common/country_definitions/02_empire.txt (#6373). Wood-elf realm (wood_elf culture). Name provisional (Chris will revisit)."
+   "note": "defined in common/country_definitions/02_empire.txt (#6373). Wood-elf realm (wood_elf culture). Owns nothing at start since #12132 (Gryphon Wood is OSM's); #12097 removes the tag."
   },
   "LAU": {
    "name": "Laurelorn",
@@ -2134,7 +2146,7 @@
     122,
     154
    ],
-   "note": "defined in common/country_definitions/02_empire.txt (#6373)."
+   "note": "defined in common/country_definitions/02_empire.txt (#6373). Owns nothing at start since #12132 (Carroburg is MID's); releasable."
   },
   "ESH": {
    "name": "Clan Eshin",
@@ -2143,7 +2155,7 @@
     150,
     24
    ],
-   "note": "defined in common/country_definitions/02_empire.txt (#10199); Skaven clan; West Ostermark slice (Mordheim-adjacent, soft)"
+   "note": "defined in common/country_definitions/02_empire.txt (#10199); Skaven clan; owns nothing at start (no ESH-coloured pixel in the paint)"
   },
   "SCU": {
    "name": "Clan Scruten",
@@ -2152,7 +2164,7 @@
     102,
     18
    ],
-   "note": "defined in common/country_definitions/02_empire.txt (#10199); Skaven clan; Drakwald slice (Middenheim-adjacent, inferred placement)"
+   "note": "defined in common/country_definitions/02_empire.txt (#10199); Skaven clan; owns nothing at start since #12132 (its Drakwald slice is MID's; dormant until under-cities and warbands can be represented, Chris 2026-12-03)"
   },
   "MDR": {
    "name": "Clan Moulder",

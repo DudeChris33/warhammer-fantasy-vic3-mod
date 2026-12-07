@@ -1,0 +1,8 @@
+﻿l_english:
+ # Dynamic names of the Empire. Board item #12149 (epic #12130).
+ # Westerland was the Imperial province that became Marienburg's land; Marienburg bought its independence in 2429 IC
+ # (dossier empire-lore-dossier, section 3). Shown for the country while MAR is inside the Empire
+ # (common/dynamic_country_names/02_empire.txt) and for the state called The Wasteland while an Imperial country owns it
+ # (wh_assign_empire_state_names). The key has no STATE_ prefix so validate_references.py does not read it as a state.
+ dyn_c_wh_westerland:0 "Westerland"
+ wh_state_name_westerland:0 "Westerland"

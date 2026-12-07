@@ -1,0 +1,26 @@
+﻿# Bretonnia: the Questing Vow (#12194), which opens the Grail Quest (common/journal_entries/wh_bretonnia_grail_quest.txt).
+# The mod's first decision. Shape of vanilla niger_river_expedition (common/decisions/niger_river_expedition_decision.txt),
+# for AI and player alike: vanilla's AI simulates its expeditions, here it runs the real journal.
+# Who may send and who may ride: wh_can_start_grail_quest and wh_can_ride_grail_quest
+# (common/scripted_triggers/07_wh_bretonnia_triggers.txt). Costs nothing but the knight (table line 20: the vow renounces
+# possessions). AI (table line 25, INVENTED): takes it whenever it can, so about one quest per realm every eight years.
+
+wh_bretonnia_grail_quest_vow = {
+	is_shown = {
+		wh_may_send_grail_quest = yes
+	}
+
+	possible = {
+		wh_can_start_grail_quest = yes
+	}
+
+	when_taken = {
+		# Blocks the decision while the vow event waits for an answer; every option of .1 removes it.
+		set_variable = { name = wh_grail_vow_pending value = yes days = 30 }
+		trigger_event = { id = wh_bretonnia_grail_quest.1 popup = yes }
+	}
+
+	ai_chance = {
+		value = 1
+	}
+}

@@ -1,0 +1,435 @@
+﻿namespace = wh_errantry_war
+
+# Bretonnia: the Errantry War. This file is shared by its items: #12696 (the spoils, .20-.21), #12196 (the journal,
+# .1-.4) and #12697 (a duke's petition, .10-.13). Chris, 2026-12-05 17:52 ("Accept A, B and C as recommended"): when the
+# war ends with land taken, the King decides in one event what becomes of all of it. Every rule and number is INVENTED;
+# canon: "a grand campaign in which every knight can win higher status and keep what he conquers" (#12196).
+# Effects and triggers: the # #12696 sections of common/scripted_effects/02_wh_bretonnia_effects.txt and
+# common/scripted_triggers/07_wh_bretonnia_triggers.txt. Effects confirmed in docs/effects.log: ordered_scope_state,
+# ordered_direct_subject, save_scope_as. Triggers (docs/triggers.log): has_variable, exists, is_subject_of,
+# is_adjacent_to_state. The AI's weights are row B; ai_chance is the engine's seeded draw.
+# #12196's .1-.4 use the # #12196 effects (wh_errantry_war_close, _victory, _defeat) and docs/effects.log's random_list,
+# set_variable, remove_variable; docs/triggers.log's has_journal_entry, has_variable.
+
+# The Errantry War Proclaimed (row 9). Root: the King, the day his play becomes a war (wh_errantry_war_begin). Flavour:
+# the two answers are the same war.
+wh_errantry_war.1 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.1.t
+	desc = wh_errantry_war.1.d
+	flavor = wh_errantry_war.1.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	immediate = {
+		global_var:wh_errantry_war_target ?= { save_scope_as = wh_errantry_war_foe }
+	}
+
+	option = {
+		name = wh_errantry_war.1.a
+		default_option = yes
+	}
+
+	option = {
+		name = wh_errantry_war.1.b
+	}
+}
+
+# The Knights Flock to the Banner. Root: the King, three months into the war, while it still runs. Flavour: one of two
+# tellings, drawn by random_list (seeded) and read by triggered_desc.
+wh_errantry_war.2 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_errantry_war.2.d_young
+				trigger = { has_variable = wh_errantry_flock_young }
+			}
+			triggered_desc = {
+				desc = wh_errantry_war.2.d_peasants
+			}
+		}
+	}
+	flavor = wh_errantry_war.2.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		has_journal_entry = je_wh_bretonnia_errantry_war
+	}
+
+	immediate = {
+		random_list = {
+			50 = {
+				set_variable = { name = wh_errantry_flock_young days = 30 }
+			}
+			50 = {}
+		}
+	}
+
+	option = {
+		name = wh_errantry_war.2.a
+		default_option = yes
+		remove_variable = wh_errantry_flock_young
+	}
+}
+
+# The Knights Return (rows 7 and 9). Root: the King, when the war is won (the journal) or the enemy yields without a
+# fight (the play's on_demand_accepted).
+wh_errantry_war.3 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.3.t
+	desc = wh_errantry_war.3.d
+	flavor = wh_errantry_war.3.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	immediate = {
+		wh_errantry_war_close = yes
+	}
+
+	option = {
+		name = wh_errantry_war.3.a
+		default_option = yes
+		custom_tooltip = wh_errantry_war.3.a.tt
+		wh_errantry_war_victory = yes
+	}
+}
+
+# The Host Is Lost (row 9; canon echo: the host that vanished in Death Pass, 2488). Root: the King, when the war ends in
+# defeat or white peace (the journal).
+wh_errantry_war.4 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.4.t
+	desc = wh_errantry_war.4.d
+	flavor = wh_errantry_war.4.f
+
+	event_image = {
+		video = "unspecific_devastation"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	immediate = {
+		wh_errantry_war_close = yes
+	}
+
+	option = {
+		name = wh_errantry_war.4.a
+		default_option = yes
+		wh_errantry_war_defeat = yes
+	}
+}
+
+# The Spoils of Errantry (row A). Root: the King who led the war, a day after the play ended (wh_errantry_war_spoils).
+wh_errantry_war.20 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.20.t
+	desc = wh_errantry_war.20.d
+	flavor = wh_errantry_war.20.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_has_errantry_spoils = yes
+	}
+
+	immediate = {
+		ordered_scope_state = {	# the realm's capital, if one is founded: the most populous spoils state
+			limit = { has_variable = wh_errantry_spoils }
+			order_by = state_population
+			position = 0
+			check_range_bounds = no
+			save_scope_as = wh_errantry_capital
+		}
+		if = {	# the duke who petitioned for the war (#12697), while he is still a duke of this King
+			limit = { has_variable = wh_errantry_war_petitioner }
+			var:wh_errantry_war_petitioner ?= {
+				if = {
+					limit = {
+						wh_is_bretonnian_duke = yes
+						is_subject_of = root
+					}
+					save_scope_as = wh_errantry_petitioner
+				}
+			}
+		}
+		if = {	# the richest duke whose land borders the capital, if he is not the petitioner (row A, option d)
+			limit = { exists = scope:wh_errantry_capital }
+			ordered_direct_subject = {
+				limit = {
+					wh_is_bretonnian_duke = yes
+					is_adjacent_to_state = scope:wh_errantry_capital
+					NOT = { scope:wh_errantry_petitioner ?= this }
+				}
+				order_by = gdp
+				position = 0
+				check_range_bounds = no
+				save_scope_as = wh_errantry_neighbour
+			}
+		}
+	}
+
+	option = {	# (a) keep it as crown land
+		name = wh_errantry_war.20.a
+		default_option = yes
+		custom_tooltip = wh_errantry_war.20.a.tt
+		wh_errantry_spoils_clear = yes
+		ai_chance = { base = 30 }
+	}
+
+	option = {	# (b) found one errantry realm from all of it
+		name = wh_errantry_war.20.b
+		trigger = {
+			exists = scope:wh_errantry_capital
+		}
+		custom_tooltip = wh_errantry_war.20.b.tt
+		wh_errantry_found_realm = yes
+		ai_chance = { base = 40 }
+	}
+
+	option = {	# (c) grant it to the duke who petitioned for the war
+		name = wh_errantry_war.20.c
+		trigger = {
+			exists = scope:wh_errantry_petitioner
+		}
+		scope:wh_errantry_petitioner = { save_scope_as = wh_errantry_grantee }
+		custom_tooltip = wh_errantry_war.20.c.tt
+		wh_errantry_grant_spoils = yes
+		ai_chance = { base = 50 }
+	}
+
+	option = {	# (d) grant it to the duke whose land borders it
+		name = wh_errantry_war.20.d_option
+		trigger = {
+			exists = scope:wh_errantry_neighbour
+		}
+		scope:wh_errantry_neighbour = { save_scope_as = wh_errantry_grantee }
+		custom_tooltip = wh_errantry_war.20.d.tt
+		wh_errantry_grant_spoils = yes
+		ai_chance = { base = 20 }
+	}
+
+	option = {	# [#12199] (e) Mousillon taken: redeem it as the fourteenth dukedom under a new duke (ending 4a)
+		name = wh_errantry_war_20_redeem_mousillon
+		trigger = {
+			wh_may_redeem_mousillon = yes
+		}
+		custom_tooltip = wh_errantry_war_20_redeem_mousillon_tt
+		wh_mousillon_restore = yes
+		ai_chance = { base = 200 }
+	}
+}
+
+# The King's Gift (row C). Root: the duke who was granted the spoils.
+wh_errantry_war.21 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.21.t
+	desc = wh_errantry_war.21.d
+	flavor = wh_errantry_war.21.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_errantry_war.21.a
+		default_option = yes
+	}
+}
+
+# #12697 -------------------------------------------------------------------------------------------------------------
+# A duke's petition (common/diplomatic_actions/62_wh_errantry_petition.txt). Chris's table (approved 2026-12-05): rows
+# 6 and 7. Effects: the # #12697 section of common/scripted_effects/02_wh_bretonnia_effects.txt; triggers: the # #12697
+# section of 07_wh_bretonnia_triggers.txt. Triggers confirmed in docs/triggers.log: has_variable, exists. The AI King's
+# weights are row 6; ai_chance is the engine's seeded draw.
+
+# The Petition (row 6). Root: the King, the day a duke petitions. The petitioner and the enemy come as variables on the
+# King (30 days); if either is no longer fit when he answers, only option (c) shows, at no cost.
+wh_errantry_war.10 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.10.t
+	desc = wh_errantry_war.10.d
+	flavor = wh_errantry_war.10.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	immediate = {
+		var:wh_errantry_petitioner ?= { save_scope_as = wh_errantry_petitioner }
+		var:wh_errantry_petition_target ?= { save_scope_as = target_country }
+	}
+
+	option = {	# (a) proclaim the Errantry War
+		name = wh_errantry_war.10.a
+		trigger = {
+			wh_errantry_petition_still_valid = yes
+		}
+		custom_tooltip = wh_errantry_war.10.a.tt
+		wh_errantry_petition_proclaim = yes
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { wh_errantry_war_ai_can_win = yes }
+				add = 70
+			}
+		}
+	}
+
+	option = {	# (b) refuse the petition
+		name = wh_errantry_war.10.b
+		default_option = yes
+		trigger = {
+			wh_errantry_petition_still_valid = yes
+		}
+		wh_errantry_petition_refuse = yes
+		ai_chance = {
+			base = 95
+			modifier = {
+				trigger = { wh_errantry_war_ai_can_win = yes }
+				add = -70
+			}
+		}
+	}
+
+	option = {	# (c) the moment has passed: the enemy or the duke is no longer fit, or the King may not proclaim
+		name = wh_errantry_war.10.c
+		trigger = {
+			NOT = { wh_errantry_petition_still_valid = yes }
+		}
+		wh_errantry_petition_clear = yes
+	}
+}
+
+# The King Proclaims (row 4). Root: the duke who petitioned, the day the King proclaims.
+wh_errantry_war.11 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.11.t
+	desc = wh_errantry_war.11.d
+	flavor = wh_errantry_war.11.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_errantry_war.11.a
+		default_option = yes
+		custom_tooltip = wh_errantry_war.11.a.tt
+	}
+}
+
+# The King Refuses (row 7). Root: the duke who petitioned, the day the King refuses; the liberty desire and relations
+# are already applied (wh_errantry_petition_refuse) and shown on the King's option.
+wh_errantry_war.12 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.12.t
+	desc = wh_errantry_war.12.d
+	flavor = wh_errantry_war.12.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_errantry_war.12.a
+		default_option = yes
+	}
+}
+
+# Hidden. Root: the King, two days after an Errantry War's play ended (wh_errantry_war_spoils). A petitioned war that
+# took nothing never shows .20, so its petitioner record is cleared here; while spoils still await the King's answer, the
+# trigger fails and .20's options clear it instead (wh_errantry_spoils_clear).
+wh_errantry_war.13 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_variable = wh_errantry_war_petitioner
+		wh_has_errantry_spoils = no
+	}
+
+	immediate = {
+		remove_variable = wh_errantry_war_petitioner
+	}
+}

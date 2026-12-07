@@ -1,6 +1,5 @@
 ﻿# Country formation — the Empire. Board item #3416 (epic #3414).
-# Two formables: EMP (the human Electorates unify) and VEM (the von Carsteins conquer the whole
-# Empire instead). Every other 02_empire tag is a start tag.
+# One formable: EMP (the human Electorates unify). Every other 02_empire tag is a start tag.
 #
 # Deliberately minor/culture-based in shape: no unification_play, leadership_play or
 # geographic_region key. common/diplomatic_plays and common/geographic_regions are blanked via
@@ -13,10 +12,16 @@
 EMP = {
 	use_culture_states = yes
 	required_states_fraction = 0.75
-	ai_will_do = { always = yes }
+	# [#12134] Closed until the unification journal (#12144) exists: the computer never forms it, and
+	# only the crown holder can. Precedent: vanilla HRE has ai_will_do = no.
+	ai_will_do = { always = no }
 
 	possible = {
 		is_country_type = recognized
+		custom_tooltip = {
+			text = wh_emp_needs_imperial_crown_tt
+			wh_holds_imperial_crown = yes
+		}
 		OR = {
 			country_has_primary_culture = cu:reiklander
 			country_has_primary_culture = cu:middenlander
@@ -33,19 +38,3 @@ EMP = {
 		}
 	}
 }
-
-VEM = {
-	use_culture_states = yes
-	required_states_fraction = 0.75
-	ai_will_do = { always = yes }
-
-	possible = {
-		is_country_type = unrecognized
-		country_has_primary_culture = cu:sylvanian_vampire
-	}
-}
-# TODO (post-states epic): VEM's gate is identical to VSY's own — it's trivially formable by any
-# VSY-tagged country the instant land states exist, which doesn't represent "conquered the whole
-# Empire." Once map_data/state_regions/ exists, tighten this to require ownership of the other
-# Electorates' core states (or an equivalent province-count/capital-owned condition), not just a
-# fraction of the vampires' own culture states.

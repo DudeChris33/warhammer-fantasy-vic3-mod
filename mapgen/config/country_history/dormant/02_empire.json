@@ -1,5 +1,5 @@
 {
-  "_note": "Dormant: these start tags own no state at the start date (mapgen/derived/state_ownership.json), so the validator and the generators do not read this folder and the entries may be stale. When a tag gains land, move its entry back into the region file (and its baseline here if the region file is gone).",
+  "_note": "Dormant: these start tags own no state at the start date (mapgen/derived/state_ownership.json), so the validator and the generators do not read this folder and the entries may be stale. When a tag gains land, move its entry back into the region file (and its baseline here if the region file is gone). SOL is a start tag that owns nothing; CRB is releasable (common/country_creation/02_empire_releasables.txt, #12149), so its entry here is a stale baseline and is never read.",
   "region": "02_empire",
   "baseline": {
     "laws": {
@@ -66,27 +66,114 @@
       },
       "note": "Claimant: Solland was destroyed (1707 IC) and owns no land at start."
     },
-    "SYL": {
-      "confidence": "low",
-      "laws": {
-        "lawgroup_army_model": "law_professional_army",
-        "lawgroup_health_system": "law_no_health_system"
-      },
-      "justify": {
-        "laws.lawgroup_army_model": {
-          "source": "inferred",
-          "why": "Tier 4 has no mandatory_service."
-        },
-        "laws.lawgroup_health_system": {
-          "source": "inferred",
-          "why": "Tier 4 has no medical_degrees."
-        }
-      }
-    },
     "ESH": {
       "profile": "skaven_placeholder",
       "confidence": "low",
       "note": "Skaven clan: Clan Eshin (West Ostermark, near Mordheim); replaces the placeholder (#10199)."
+    },
+    "CRB": {
+      "confidence": "low",
+      "note": "Releasable since #12149 (kind releasable, no country_history entry once it is read): the Duchy of Carroburg, WFRP4 von Bildhofens, released from Middenland.",
+      "justify": {
+        "suggested_ig_names": {
+          "source": "canon: WFB 8e Empire army book (Middenheim, city of Ulric; Middenland is Ulric's heartland)",
+          "why": "Ulric, not Sigmar, is the province's dominant cult."
+        }
+      },
+      "suggested_ig_names": {
+        "ig_landowners": "Elector Counts and Nobility",
+        "ig_devout": "Cult of Ulric"
+      }
+    },
+    "GRW": {
+      "profile": "wood_elf_realm",
+      "confidence": "low",
+      "note": "Wood-elf enclave."
+    },
+    "VSY": {
+      "confidence": "high",
+      "laws": {
+        "lawgroup_distribution_of_power": "law_autocracy",
+        "lawgroup_army_model": "law_peasant_levies",
+        "lawgroup_citizenship": "law_national_supremacy",
+        "lawgroup_land_reform": "law_serfdom",
+        "lawgroup_education_system": "law_no_schools",
+        "lawgroup_health_system": "law_no_health_system",
+        "lawgroup_policing": "law_no_police",
+        "lawgroup_slavery": "law_debt_slavery",
+        "lawgroup_migration": "law_closed_borders",
+        "lawgroup_trade_policy": "law_isolationism",
+        "lawgroup_bureaucracy": "law_hereditary_bureaucrats"
+      },
+      "ruling_igs": [
+        "ig_armed_forces",
+        "ig_devout"
+      ],
+      "tax_level": "low",
+      "institutions": {},
+      "justify": {
+        "laws.lawgroup_distribution_of_power": {
+          "source": "canon: WFB 8e Vampire Counts (the Count of Sylvania rules absolutely)",
+          "why": "A vampire lord answers to no assembly."
+        },
+        "laws.lawgroup_army_model": {
+          "source": "canon: WFB 8e Vampire Counts (raised dead and press-ganged levies)",
+          "why": "Levies raised by necromancy."
+        },
+        "laws.lawgroup_citizenship": {
+          "source": "inferred",
+          "why": "The living are subjects of the blood-line."
+        },
+        "laws.lawgroup_land_reform": {
+          "source": "canon: WFB 8e Vampire Counts (peasants are cattle bound to the land)",
+          "why": "Serfdom is the mildest fit for feudal terror."
+        },
+        "laws.lawgroup_education_system": {
+          "source": "inferred",
+          "why": "No public schooling."
+        },
+        "laws.lawgroup_health_system": {
+          "source": "inferred",
+          "why": "No health system."
+        },
+        "laws.lawgroup_policing": {
+          "source": "inferred",
+          "why": "The dead are the police."
+        },
+        "laws.lawgroup_slavery": {
+          "source": "canon: WFB 8e Vampire Counts (the living serve as blood-stock)",
+          "why": "Debt slavery is the closest law to bondage of the living."
+        },
+        "laws.lawgroup_migration": {
+          "source": "canon: WFB Vampire Counts (Sylvania is closed off by cursed borders)",
+          "why": "Closed borders."
+        },
+        "laws.lawgroup_trade_policy": {
+          "source": "inferred",
+          "why": "Isolationist realm."
+        },
+        "laws.lawgroup_bureaucracy": {
+          "source": "inferred",
+          "why": "Hereditary retainers."
+        },
+        "ruling_igs": {
+          "source": "canon: WFB 8e Vampire Counts (vampire lords and their necromantic cult)",
+          "why": "Undead soldiery and the cult are the ruling blocs."
+        },
+        "tax_level": {
+          "source": "inferred",
+          "why": "A poor agrarian land."
+        },
+        "institutions": {
+          "source": "inferred",
+          "why": "No public schools or health."
+        }
+      }
+    },
+    "SCU": {
+      "profile": "skaven_placeholder",
+      "confidence": "low",
+      "note": "Skaven clan: Clan Scruten (Drakwald, near Middenheim); replaces the placeholder (#10199). Owns nothing at start; dormant (Chris, 2026-12-03, #12132: until under-cities and warbands can be represented); its Drakwald province went to MID."
     }
   }
 }

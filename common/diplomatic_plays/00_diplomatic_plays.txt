@@ -35,6 +35,7 @@ dp_open_market = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			NOT = { is_subject_of = root }
@@ -60,6 +61,7 @@ dp_regime_change = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			NOT = { is_subject_of = root }
@@ -86,6 +88,7 @@ dp_ban_slavery = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			NOT = { is_subject_of = root }
@@ -110,6 +113,7 @@ dp_conquer_state = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			NOT = { is_subject_of = root }
@@ -137,6 +141,7 @@ dp_return_state = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 		}
@@ -161,6 +166,7 @@ dp_liberate_subject = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			is_subject = yes
@@ -187,6 +193,7 @@ dp_liberate_country = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		diplomatic_play_has_no_relations_blockers = yes
 	}
 
@@ -345,6 +352,7 @@ dp_take_treaty_port = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			NOT = { is_subject_of = root }
@@ -368,6 +376,7 @@ dp_make_tributary = {
 
 	possible = {
 		aggressive_diplomatic_plays_permitted = yes
+		wh_not_a_war_between_dukes = yes  # [#12810]
 	}
 
 	ai_acceptance_max = 90
@@ -386,6 +395,7 @@ dp_make_dominion = {
 
 	possible = {
 		aggressive_diplomatic_plays_permitted = yes
+		wh_not_a_war_between_dukes = yes  # [#12810]
 	}
 
 	ai_acceptance_max = 90
@@ -404,6 +414,7 @@ dp_make_protectorate = {
 
 	possible = {
 		aggressive_diplomatic_plays_permitted = yes
+		wh_not_a_war_between_dukes = yes  # [#12810]
 	}
 
 	ai_acceptance_max = 90
@@ -424,6 +435,7 @@ dp_transfer_subject = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			is_subject = yes
@@ -623,6 +635,7 @@ dp_contain_threat = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			NOT = { is_subject_of = root }
@@ -688,6 +701,7 @@ dp_force_nationalization = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_subject_of = root }
 		}
@@ -719,6 +733,7 @@ dp_give_foreign_investment_rights = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_subject_of = root }
 		}
@@ -750,6 +765,7 @@ dp_demand_strait_access = {
 		aggressive_diplomatic_plays_permitted = yes
 		has_technology_researched = international_relations
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			NOT = { is_subject_of = root }
@@ -783,6 +799,7 @@ dp_demand_toll_exemption = {
 		aggressive_diplomatic_plays_permitted = yes
 		has_technology_researched = international_relations
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			NOT = { is_subject_of = root }
@@ -815,6 +832,7 @@ dp_demand_no_tolls = {
 		aggressive_diplomatic_plays_permitted = yes
 		has_technology_researched = international_relations
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			NOT = { is_subject_of = root }
@@ -847,6 +865,7 @@ dp_demand_no_strait_closure = {
 		aggressive_diplomatic_plays_permitted = yes
 		has_technology_researched = international_relations
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			NOT = { is_subject_of = root }
@@ -907,6 +926,7 @@ dp_annex_war = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			NOT = { is_subject_of = root }
@@ -932,6 +952,7 @@ dp_humiliation = {
 	possible = {
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_subject_of = root }
 		}
@@ -965,6 +986,7 @@ dp_return_state_to_subject = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 		}
@@ -988,6 +1010,7 @@ dp_release_as_subject = {
 		NOT = { is_country_type = decentralized }
 		aggressive_diplomatic_plays_permitted = yes
 		NOT = { is_subject_of = scope:target_country }
+		wh_not_a_war_between_dukes = yes  # [#12181]
 		diplomatic_play_has_no_relations_blockers = yes
 	}
 

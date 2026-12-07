@@ -835,6 +835,12 @@
    "why": "Sylvania is a blighted province; its human peasantry is cowed rather than extinct. Hunger of Kemmler's host and the Forest of Gloom are small.",
    "confidence": "low"
   },
+  "SYL": {
+   "canon": 112000,
+   "source": "INVENTED: canon gives no population for Sylvania in 2502 (#12146)",
+   "why": "Keeps the four Sylvanian states at about the 2.8M people they held under VSY before #12132 moved West Ostermark's slice to OSM: a poor, thin county, below Stirland (190,000).",
+   "confidence": "low"
+  },
   "WIS": {
    "canon": 300000,
    "source": "inferred: Empire provinces ranked by canon prominence (WFRP 4e Empire in Flames / Sigmar's Heirs, Total War)",
@@ -923,6 +929,12 @@
    "canon": 4000,
    "source": "inferred: canon rank (#10183); canon gives no figures",
    "why": "Canon-scale people (game = x5), ranked by canon importance: Hexoatl and Itza the great temple-cities, the outer Lizardmen holdings and Skaven/Vampire Coast next, colonial toeholds least. Figures are rank-based, not canon.",
+   "confidence": "low"
+  },
+  "BRG": {
+   "canon": 2000,
+   "source": "inferred: canon rank (#10183); canon gives no figures (Bregonne is founded in 2510 in canon, so in 2502 it is the newest toehold)",
+   "why": "Canon-scale people (game = x5), ranked by canon importance: colonial toeholds least, and Bregonne the youngest of them, so half of Santa Magritta (ESC 4000).",
    "confidence": "low"
   },
   "SSD": {

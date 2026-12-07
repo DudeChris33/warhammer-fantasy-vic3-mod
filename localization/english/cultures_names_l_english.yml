@@ -254,6 +254,13 @@
  de_Beaulieu:0 "de Beaulieu"
  de_Montauban:0 "de Montauban"
  de_Sangreal:0 "de Sangreal"
+ # [#12191] canon houses (KotG, via the wiki): Garamont (Calard), Sangasse (Maloric), Gaston de Beau Geste, Castle Desfleuve, Gaston de Galliard, Tristan de la Tour
+ de_Garamont:0 "de Garamont"
+ de_Sangasse:0 "de Sangasse"
+ de_Beau_Geste:0 "de Beau Geste"
+ de_Desfleuve:0 "de Desfleuve"
+ de_Galliard:0 "de Galliard"
+ de_la_Tour:0 "de la Tour"
 
  # bretonnian — common last names
  Charpentier:0 "Charpentier"

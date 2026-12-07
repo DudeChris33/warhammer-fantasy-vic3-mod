@@ -15,6 +15,20 @@
 		create_character = { # Ludwig Schwarzhelm
 			template = REI_ludwig_schwarzhelm_template
 		}
+		create_character = { # Prince Luitpold, heir (#12136)
+			template = REI_luitpold_template
+		}
+		create_character = { # Immanuel-Ferrand Holswig-Schliestein (#12136)
+			template = REI_immanuel_ferrand_template
+		}
+		create_character = { # Lotte Hochsvoll (#12136)
+			template = REI_lotte_hochsvoll_template
+		}
+		create_character = { # Agatha von Böhrn (#12136)
+			template = REI_agatha_von_bohrn_template
+		}
+		# Adalmann von Hopfberg (REI_adalmann_von_hopfberg_template) is not created here: the military-history generator
+		# creates him as the First Fleet's admiral (mapgen/config/military_history/formations.json, names REI, #12136).
 	}
 	c:MID ?= {
 		create_character = { # Boris Todbringer
@@ -64,9 +78,24 @@
 			template = WIS_emmanuelle_von_liebwitz_template
 		}
 	}
-	c:VSY ?= {
-		create_character = { # Vlad von Carstein (non-canon at 2502, #10450)
-			template = VSY_vlad_template
+	c:MOO ?= {
+		create_character = { # Hisme Stoutheart (#12136)
+			template = MOO_hisme_stoutheart_template
 		}
 	}
+	c:MAR ?= {
+		create_character = { # Luitpold van Raemerswijk, Staadtholder (#12136)
+			template = MAR_luitpold_van_raemerswijk_template
+		}
+		create_character = { # Jaan van de Kuypers (#12136)
+			template = MAR_jaan_van_de_kuypers_template
+		}
+	}
+	c:LAU ?= {
+		create_character = { # Queen Marrisith (#12136)
+			template = LAU_marrisith_template
+		}
+	}
+	# [#12146] No c:SYL block: the mortal County of Sylvania's ruler is left random (Chris, 2026-11-28, as for BRK and SCU).
+	# VSY owns nothing at the start, so Vlad (VSY_vlad_template, #10450) is not created; his template is kept.
 }

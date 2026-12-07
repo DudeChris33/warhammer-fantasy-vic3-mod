@@ -1,0 +1,120 @@
+﻿l_english:
+ # Ship names of the Empire (REI) and Marienburg (MAR) (#12143), used by
+ # common/ship_name_definitions/00_ship_name_definitions_empire.txt. The sn_wh_ prefix keeps clear of vanilla's sn_*
+ # keys. Ships take names in list order, so the canon names come first and go to the starting fleets; a list that runs
+ # out falls back to the owner's hubs, states and surnames. Citations: the local wiki scrape (page named), its
+ # footnotes, not first-hand reads; INVENTED where canon is silent, with the reason.
+
+ # Imperial (REI)
+ # canon: Imperial warship in Bretonnian waters "in the early 2500s IC", Lord Reichen von Telland (wiki 'Imperial Navy', WFRP2 Shades of Empire)
+ sn_wh_unerschrocken:0 "Unerschrocken"
+ # canon: Karl Franz's greatship at Stuttburg, 2505 IC (wiki 'Battle of Stuttburg', White Dwarf 243 p.31)
+ sn_wh_pride_of_sigmar:0 "Pride of Sigmar"
+ # canon: flagship of the Grand Theogonist Volkmar (wiki 'Heldenhammer', Dreadfleet); later stolen by Jaego Roth, undated
+ sn_wh_heldenhammer:0 "Heldenhammer"
+ # TW: Jacob Wulfhart's Imperial Navy warship (wiki 'Jacob Wulfhart', Curse of the Vampire Coast); vanilla's sn_vengeance shares the display, kept under its own key
+ sn_wh_vengeance:0 "Vengeance"
+ # canon: a rogue Imperial Navy warship (wiki 'Dirk Halstadt', Town Cryer 26 p.24; Mordheim era, a historical name)
+ sn_wh_the_irrepressible:0 "The Irrepressible"
+ # INVENTED: canon names no other First Fleet ship; Magnus founded the fleet's name (C4)
+ sn_wh_magnus_der_fromme:0 "Magnus der Fromme"
+ # INVENTED from canon: Sigmar's hammer
+ sn_wh_ghal_maraz:0 "Ghal Maraz"
+ # INVENTED from canon: the fleet's harbour in Altdorf (C4)
+ sn_wh_reiksport:0 "Reiksport"
+ # INVENTED from canon: the marines' nickname "river wardens" (C4)
+ sn_wh_reikwacht:0 "Reikwacht"
+ # INVENTED from canon: the marines' nickname "shipswords" (C4)
+ sn_wh_schiffschwert:0 "Schiffschwert"
+ # INVENTED from canon: Sigmar's tribe
+ sn_wh_unberogen:0 "Unberogen"
+ # INVENTED from canon: the Reiksguard's HQ (C2)
+ sn_wh_castle_reikguard:0 "Castle Reikguard"
+ # INVENTED from canon place
+ sn_wh_altdorf:0 "Altdorf"
+ # INVENTED from canon place (Vorbergland city hub)
+ sn_wh_bogenhafen:0 "Bögenhafen"
+ # INVENTED from canon place (Reikwald Forest city hub)
+ sn_wh_ubersreik:0 "Übersreik"
+ # INVENTED from canon place
+ sn_wh_helmgart:0 "Helmgart"
+ # INVENTED from canon place
+ sn_wh_grunburg:0 "Grünburg"
+ # INVENTED from canon place (a Reikland free town, dossier)
+ sn_wh_kemperbad:0 "Kemperbad"
+ # INVENTED: "Sigmar's Wrath", Sigmarite navy (Heldenhammer precedent)
+ sn_wh_sigmars_zorn:0 "Sigmars Zorn"
+ # INVENTED: "Griffon's Pride", the Imperial griffon
+ sn_wh_greifenstolz:0 "Greifenstolz"
+ # INVENTED: "Reik Eagle"
+ sn_wh_reiksadler:0 "Reiksadler"
+ # INVENTED: "Unbending", in the manner of Unerschrocken
+ sn_wh_unbeugsam:0 "Unbeugsam"
+ # INVENTED: "Iron Watch"
+ sn_wh_eiserne_wacht:0 "Eiserne Wacht"
+ # INVENTED: "Emperor's Pride"
+ sn_wh_kaiserstolz:0 "Kaiserstolz"
+ # INVENTED: "Hammer of the Reik"
+ sn_wh_hammer_des_reik:0 "Hammer des Reik"
+ # INVENTED: "River Wolf", a wargalley pack name (wiki 'Empire Wargalley': "hunting pack formation")
+ sn_wh_flusswolf:0 "Flusswolf"
+ # INVENTED: "Storm Bird"
+ sn_wh_sturmvogel:0 "Sturmvogel"
+ # INVENTED: the twin-tailed comet of Sigmar
+ sn_wh_kometenfeuer:0 "Kometenfeuer"
+ # INVENTED: "Glory of the Empire"
+ sn_wh_reichsglanz:0 "Reichsglanz"
+ # INVENTED: "Loyal Reikland"
+ sn_wh_treue_reikland:0 "Treue Reikland"
+
+ # Marienburg (MAR)
+ # canon: a Marienburg trading ship (wiki 'Thanquol', fn 6c, a Thanquol novel)
+ sn_wh_black_mary:0 "The Black Mary"
+ # INVENTED from canon: Marienburg's sea wall (wiki 'Marienburg')
+ sn_wh_vloedmuur:0 "Vloedmuur"
+ # INVENTED from canon place (wiki 'Marienburg')
+ sn_wh_reiksmouth:0 "Reiksmouth"
+ # INVENTED from canon district (wiki 'Marienburg')
+ sn_wh_suiddock:0 "Suiddock"
+ # INVENTED from canon district
+ sn_wh_tempelwijk:0 "Tempelwijk"
+ # INVENTED from canon street
+ sn_wh_rijksweg:0 "Rijksweg"
+ # INVENTED from canon canal
+ sn_wh_noordmuur:0 "Noordmuur"
+ # INVENTED from canon bridge
+ sn_wh_draaienbrug:0 "Draaienbrug"
+ # INVENTED from canon: the city council
+ sn_wh_stadsraad:0 "Stadsraad"
+ # INVENTED from canon: the council's lower house
+ sn_wh_burgerhof:0 "Burgerhof"
+ # INVENTED from canon: the Directorate
+ sn_wh_directorate:0 "Directeur"
+ # INVENTED from canon district (Sith Rionnasc)
+ sn_wh_elftown:0 "Elftown"
+ # INVENTED from canon: the baron who treated with the Sea Elves (wiki 'Marienburg')
+ sn_wh_van_hoogmans:0 "Baron van Hoogmans"
+ # INVENTED: "Manann's Grace", the city's patron (dossier section 7)
+ sn_wh_mananns_genade:0 "Mananns Genade"
+ # INVENTED: "Manann's Trident"
+ sn_wh_mananns_drietand:0 "Mananns Drietand"
+ # INVENTED: "Sea Lord"
+ sn_wh_zeeheer:0 "Zeeheer"
+ # INVENTED: the guilder, Marienburg's coin (wiki 'Marienburg': "a guilder per pipe")
+ sn_wh_goudgulden:0 "Goudgulden"
+ # INVENTED from canon: the country's own name since 2429
+ sn_wh_wasteland:0 "Wasteland"
+ # INVENTED: "Freedom", the independence of 2429
+ sn_wh_vrijheid_2429:0 "Vrijheid"
+ # INVENTED: "Toll Lord", the Reik tolls (dossier section 8)
+ sn_wh_tolheer:0 "Tolheer"
+ # INVENTED from canon: the battle of 2429 that won independence (wiki 'Imperial Navy')
+ sn_wh_grootscher_marsh:0 "Grootscher Marsh"
+ # INVENTED from canon place (wiki 'Imperial Navy')
+ sn_wh_siert:0 "Siert"
+ # INVENTED: "Mermaid", a Manann motif
+ sn_wh_zeemeermin:0 "Zeemeermin"
+ # INVENTED: "Storm Breaker"
+ sn_wh_stormbreker:0 "Stormbreker"
+ # INVENTED: "Wealth", the merchant houses
+ sn_wh_rijkdom:0 "Rijkdom"

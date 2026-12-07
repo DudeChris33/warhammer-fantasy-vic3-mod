@@ -1,0 +1,35 @@
+﻿# Bretonnia: One Kingdom (#12201), common/scripted_effects/02_wh_bretonnia_effects.txt (# #12201). Every value is INVENTED
+# (Chris, 2026-12-04: "approved", the review panel's mix). Modifier types confirmed in docs/modifiers.log.
+
+# Interest group (the landowners, the knights), five years (wh_absorb_duke): a great fief has been swallowed by the crown.
+wh_one_kingdom_knights_grievance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -2
+}
+
+# Country, five years (wh_absorb_duke), times the dukes absorbed so far: the crown spends authority on each duke it takes
+# in (row A4). The size of vanilla's own -25 authority modifiers (00_rlit_static_modifiers.txt:464).
+wh_one_kingdom_crown_strained = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_add = -25
+}
+
+# Interest group (the devout), five years (wh_one_kingdom_press_on): the King pressed on against the Fay's counsel.
+wh_one_kingdom_fay_defied = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_approval_add = -2
+}
+
+# Country, ten years (wh_one_kingdom_press_on): the Lady's prophetess has spoken against the road (row A5, -10).
+wh_one_kingdom_lady_displeased = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -10
+}
+
+# Country, twenty years (wh_one_kingdom_founded): the realm under one crown (row A7). Sizes of vanilla's own +0.1
+# authority modifiers.
+wh_one_kingdom_founded = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_mult = 0.1
+	country_bureaucracy_mult = 0.1
+}

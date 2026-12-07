@@ -1,0 +1,1372 @@
+﻿# Bretonnia's scripted effects. Shared by every item of epic #12180: append only, one section per item, and never
+# rename or change the meaning of an effect another item calls.
+
+# #12181 -------------------------------------------------------------------------------------------------------------
+# The crown of Bretonnia, as an office. The global variable wh_bretonnian_crown_holder names the country that holds it.
+# This effect is the only thing that sets it: a crown move (#12197) is one call in the new holder's scope, and the old
+# holder loses the marker in the same step (one slot). The start holder is set in
+# common/history/global/01_wh_bretonnia_global.txt. Read it through wh_holds_bretonnian_crown
+# (common/scripted_triggers/07_wh_bretonnia_triggers.txt).
+# Keep the body to the one set_global_variable: mapgen/validate_country_history.py reads the start crown only from a
+# setter of that shape (beside, at most, add_modifier/remove_modifier and global_var: blocks).
+# The global_var: block (#12696) moves the old King's errantry realms to the new holder before the marker moves; at
+# game start the global is unset, so it does nothing.
+# Effects confirmed in docs/effects.log: set_global_variable. Shape after vanilla 00_victoria_ip5_scripted_effects.txt
+# (set_global_variable with value = this), as the Empire's wh_set_imperial_crown_holder.
+wh_set_bretonnian_crown_holder = {
+	global_var:wh_bretonnian_crown_holder ?= {	# [#12696] the old King's errantry realms follow the crown
+		wh_errantry_follow_crown = yes
+	}
+	set_global_variable = { name = wh_bretonnian_crown_holder value = this }
+}
+
+# Country scope: a duke who has broken faith with the crown (independence won by war, common/war_goal_types/
+# 10_independence.txt on_enforced). He is no longer a duke (wh_bretonnian_duke removed) and carries the marker
+# wh_ducal_traitor, which has no expiry and is what the war goal wh_restore_dukedom reads: the crown's claim is never
+# dropped. Canon: a duke who breaks faith is a traitor, not a seceding state (Maldred of Mousillon, stripped of title
+# and nobility in 2297, as the epic dossier cites it).
+# INVENTED: the -30 relations with the crown holder (vanilla's refused-request price, 38_subjects_increase_autonomy.txt,
+# as the Empire's wh_mark_imperial_secession).
+# Effects confirmed in docs/effects.log: save_scope_as, remove_variable, set_variable, change_relations (the log's
+# example names the key tcountry; every vanilla use writes country =).
+wh_mark_ducal_treason = {
+	save_scope_as = wh_traitor_duke
+	remove_variable = wh_bretonnian_duke
+	set_variable = wh_ducal_traitor
+	global_var:wh_bretonnian_crown_holder ?= {
+		change_relations = { country = scope:wh_traitor_duke value = -30 }
+	}
+}
+
+# #12194 -------------------------------------------------------------------------------------------------------------
+# The knightly career and the Grail Quest. Triggers are in 07_wh_bretonnia_triggers.txt (# #12194).
+# Effects confirmed in docs/effects.log: add_trait, set_character_busy_and_immortal, set_variable, remove_variable,
+# add_journal_entry, save_scope_as. Event targets (docs/event_targets.log): owner.
+
+# Character scope. A man's place on the ladder when the start sweep (01_wh_bretonnia_global.txt) or a hook first sees
+# him (table lines 1-2 and 15): a ruler holds a domain, so he is a Knight of the Realm; an adult heir or general rides
+# errant. Anyone already on the ladder, and anyone wh_can_be_knighted refuses, is left alone.
+wh_assign_knightly_stage = {
+	if = {
+		limit = { wh_can_be_knighted = yes }
+		if = {
+			limit = { is_ruler_of_own_country = yes }
+			add_trait = wh_knight_of_the_realm
+		}
+		else_if = {
+			limit = {
+				OR = {
+					is_heir_of_own_country = yes
+					has_role_of_type = general
+				}
+			}
+			add_trait = wh_knight_errant
+		}
+	}
+}
+
+# Character scope. Dubs a man a Knight Errant (coming of age, recruitment as a general). No-op for a knight. The
+# Errantry War (#12196) may call it.
+wh_make_knight_errant = {
+	if = {
+		limit = { wh_can_be_knighted = yes }
+		add_trait = wh_knight_errant
+	}
+}
+
+# Character scope. A Knight Errant judged proven becomes a Knight of the Realm. No-op on any other stage. The Errantry
+# War (#12196) may call it.
+wh_promote_knight_of_the_realm = {
+	if = {
+		limit = { has_trait = wh_knight_errant }
+		add_trait = wh_knight_of_the_realm
+	}
+}
+
+# Character scope. A new ruler holds a domain: a Knight Errant is promoted, a man not yet dubbed becomes a Knight of
+# the Realm; Questing and Grail Knights keep their stage.
+wh_knight_takes_domain = {
+	if = {
+		limit = { has_trait = wh_knight_errant }
+		wh_promote_knight_of_the_realm = yes
+	}
+	else = {
+		wh_assign_knightly_stage = yes
+	}
+}
+
+# Character scope: the knight who takes the Questing Vow (wh_bretonnia_grail_quest.1). He renounces his domain
+# (Questing Knight), and is busy and cannot die of age while on the road, as vanilla's expedition leaders
+# (ep2_iwakura_events.txt:118-123). His country records him in var:wh_grail_quester and opens the journal.
+wh_grail_quest_begin = {
+	add_trait = wh_questing_knight
+	set_character_busy_and_immortal = yes
+	set_variable = wh_on_grail_quest
+	# [#12197] An Uncrowned King rides as King: the journal does not call him home for being the ruler.
+	if = {
+		limit = { is_ruler_of_own_country = yes }
+		set_variable = wh_rides_as_king
+	}
+	owner = {
+		set_variable = { name = wh_grail_quester value = prev }
+		add_journal_entry = { type = je_wh_bretonnia_grail_quest }
+	}
+}
+
+# Country scope: the quest is over, whatever its end. The knight is freed (busy and immortal cleared, so a death that
+# follows takes: vanilla clears the mark before kill_character, niger_river_expedition_events.txt:1316-1317) and the
+# realm waits five years (table line 18, INVENTED) before another vow. The caller saves the knight as a scope first.
+wh_grail_quest_end = {
+	var:wh_grail_quester ?= {
+		set_character_busy_and_immortal = no
+		remove_variable = wh_on_grail_quest
+		remove_variable = wh_rides_as_king  # [#12197]
+	}
+	remove_variable = wh_grail_quester
+	set_variable = { name = wh_grail_quest_cooldown value = yes days = 1825 }
+}
+
+# #12198 -------------------------------------------------------------------------------------------------------------
+# Feuds and incidents: how the King settles a feud between two dukes (wh_bretonnia_feuds.1-.4) and the yearly
+# tournament (wh_bretonnia_feuds.10). Triggers are in 07_wh_bretonnia_triggers.txt (# #12198); modifiers in
+# common/static_modifiers/wh_bretonnia_feuds_modifiers.txt. Canon: trial by combat is the one lawful sword between
+# knights; Louen holds four tournaments a year (as the epic dossier cites them). Every number is INVENTED (Chris,
+# 2026-12-05: "Accept as written"). The feud events save the two dukes as scope:wh_feud_a and scope:wh_feud_b in their
+# immediate, and these effects read those scopes. Section placed before #12199's to keep the item order.
+# Effects confirmed in docs/effects.log: add_liberty_desire (does nothing unless the scope is a subject), change_relations,
+# set_variable, remove_variable, add_modifier, remove_modifier, random_list, random_country, trigger_event,
+# set_global_variable.
+
+# Country scope (the crown holder); WINNER and LOSER are scope:wh_feud_a and scope:wh_feud_b, in either order. The
+# King's judgment: the loser resents it (liberty desire +5) and the two dukes think worse of each other (-10).
+wh_feud_judgment = {
+	$LOSER$ = {
+		add_liberty_desire = 5
+		set_variable = { name = wh_feud_lost_ruling days = 60 }
+		change_relations = { country = $WINNER$ value = -10 }
+	}
+	wh_feud_notify_dukes = yes
+}
+
+# Country scope (the crown holder). Trial by combat, a seeded 50/50: the victor's house wins renown for five years, the
+# vanquished resents the outcome (liberty desire +5). Honour is satisfied, so relations do not change.
+wh_feud_trial_by_combat = {
+	random_list = {
+		50 = {
+			wh_feud_trial_outcome = { VICTOR = scope:wh_feud_a VANQUISHED = scope:wh_feud_b }
+		}
+		50 = {
+			wh_feud_trial_outcome = { VICTOR = scope:wh_feud_b VANQUISHED = scope:wh_feud_a }
+		}
+	}
+	wh_feud_notify_dukes = yes
+}
+
+# Any scope; VICTOR and VANQUISHED are the two dukes. Called only by wh_feud_trial_by_combat.
+wh_feud_trial_outcome = {
+	$VICTOR$ = {
+		remove_modifier = wh_trial_victor
+		add_modifier = { name = wh_trial_victor days = normal_modifier_time }
+	}
+	$VANQUISHED$ = {
+		add_liberty_desire = 5
+		set_variable = { name = wh_feud_lost_ruling days = 60 }
+	}
+}
+
+# Country scope (the crown holder). The King lets the feud fester: both dukes carry wh_feud_festering for five years,
+# each remembering the other (variable wh_feud_festering_with) so a tournament can end the pair's feud together.
+# wh_feud_left_to_fester (60 days) gives the dukes' event .20 its fester text.
+wh_feud_fester = {
+	scope:wh_feud_a = {
+		remove_modifier = wh_feud_festering
+		add_modifier = { name = wh_feud_festering days = normal_modifier_time }
+		set_variable = { name = wh_feud_festering_with value = scope:wh_feud_b days = 1825 }
+	}
+	scope:wh_feud_b = {
+		remove_modifier = wh_feud_festering
+		add_modifier = { name = wh_feud_festering days = normal_modifier_time }
+		set_variable = { name = wh_feud_festering_with value = scope:wh_feud_a days = 1825 }
+	}
+	scope:wh_feud_a = { set_variable = { name = wh_feud_left_to_fester days = 60 } }
+	scope:wh_feud_b = { set_variable = { name = wh_feud_left_to_fester days = 60 } }
+	wh_feud_notify_dukes = yes
+}
+
+# Country scope (the crown holder). Each duke of the feud hears the King's ruling (wh_bretonnia_feuds.20): the loser of
+# a judgment or a trial may appeal it.
+wh_feud_notify_dukes = {
+	scope:wh_feud_a = {
+		trigger_event = { id = wh_bretonnia_feuds.20 popup = yes }
+	}
+	scope:wh_feud_b = {
+		trigger_event = { id = wh_bretonnia_feuds.20 popup = yes }
+	}
+}
+
+# Country scope (the crown holder). A tournament ends one festering feud: a festering duke (seeded pick) and the duke he
+# feuds with both lose wh_feud_festering. A duke who festers with two others keeps the third duke's half.
+wh_feud_tournament_clear = {
+	random_country = {
+		limit = {
+			wh_is_bretonnian_duke = yes
+			has_modifier = wh_feud_festering
+		}
+		var:wh_feud_festering_with ?= {
+			remove_modifier = wh_feud_festering
+			remove_variable = wh_feud_festering_with
+		}
+		remove_modifier = wh_feud_festering
+		remove_variable = wh_feud_festering_with
+	}
+}
+
+# Country scope (the crown holder), from the yearly pulse; FEUD is the feud's short id (f1-f4), EVENT its crown event.
+# The feud rests ten years after it is raised, whatever the King decides.
+wh_feud_pulse_start = {
+	set_global_variable = { name = wh_feud_$FEUD$_cooldown value = yes days = 3650 }
+	trigger_event = { id = $EVENT$ popup = yes }
+}
+
+# Country scope (the crown holder), from the yearly pulse. The Orcs come down on one duke who borders the Massif Orcal
+# (seeded pick); the next host comes no sooner than ten years later.
+wh_feud_pulse_orcs_come_down = {
+	set_global_variable = wh_orcs_first_done
+	set_global_variable = { name = wh_orcs_cooldown value = yes days = 3650 }
+	random_country = {
+		limit = { wh_borders_massif_orcal = yes }
+		trigger_event = { id = wh_bretonnia_border.10 popup = yes }
+	}
+}
+
+# Country scope (a duke who borders the Massif Orcal). He holds the walls: each of his states that borders the Massif
+# carries wh_orcs_held_the_walls for five years (wh_bretonnia_border.10, and .11 when the King refuses his call).
+# every_scope_state is docs/effects.log; any_neighbouring_state docs/triggers.log.
+wh_orcs_hold_the_walls = {
+	every_scope_state = {
+		limit = {
+			any_neighbouring_state = { owner ?= c:MOR }
+		}
+		remove_modifier = wh_orcs_held_the_walls
+		add_modifier = { name = wh_orcs_held_the_walls days = normal_modifier_time }
+	}
+}
+
+# #12199 -------------------------------------------------------------------------------------------------------------
+# The Redemption of Mousillon: the King's cordon and the Red Duke's stirring (common/journal_entries/wh_bretonnia_mousillon.txt,
+# events/wh_bretonnia/wh_bretonnia_mousillon_events.txt, modifiers in
+# common/static_modifiers/wh_bretonnia_mousillon_modifiers.txt). Canon frame: the Cordon Sanitaire's two dozen towers,
+# supplied by the neighbouring dukedoms and strengthened by Louen in 2500 (BotD pp.19-20); the Red Duke at large
+# (NDM p.33); his old seat as Duke of Aquitaine (Ceren Field, 1454 and 1932). Every rule and number is INVENTED (Chris,
+# 2026-12-05: "Build as recommended"). The stirring is the global variable wh_red_duke_stirring (0-100, seeded in
+# common/history/global/01_wh_bretonnia_global.txt), so it survives a change of crown; the journal's bar mirrors it.
+# Effects confirmed in docs/effects.log: every_country, add_modifier, remove_modifier, change_global_variable,
+# set_global_variable, set_bar_progress (journal_entry), trigger_event, create_diplomatic_play. Event target: capital.
+
+# Country scope (the crown holder). Renews the cordon for a year: each duke who borders Mousillon pays its upkeep, eased
+# while the crown has strengthened the towers this year (global variable wh_cordon_strengthened, wh_bretonnia_mousillon.1);
+# the crown keeps the cordon. Removed before added, so nothing stacks; a duke who no longer borders Mousillon drops out.
+wh_cordon_apply = {
+	every_country = {
+		limit = { wh_is_bretonnian_duke = yes }
+		remove_modifier = wh_cordon_upkeep
+		remove_modifier = wh_cordon_upkeep_eased
+		if = {
+			limit = { wh_borders_mousillon = yes }
+			if = {
+				limit = { has_global_variable = wh_cordon_strengthened }
+				add_modifier = { name = wh_cordon_upkeep_eased days = 366 }
+			}
+			else = {
+				add_modifier = { name = wh_cordon_upkeep days = 366 }
+			}
+		}
+	}
+	remove_modifier = wh_cordon_kept
+	add_modifier = { name = wh_cordon_kept days = 366 }
+}
+
+# Country scope (the crown holder). The cordon falls or passes to another crown: every cordon modifier comes off.
+wh_cordon_lift = {
+	every_country = {
+		limit = { wh_is_bretonnian_duke = yes }
+		remove_modifier = wh_cordon_upkeep
+		remove_modifier = wh_cordon_upkeep_eased
+	}
+	remove_modifier = wh_cordon_kept
+	remove_modifier = wh_cordon_strengthened
+}
+
+# Country scope (the crown holder). The journal's bar shows the global stirring.
+wh_red_duke_sync_bar = {
+	je:je_wh_bretonnia_mousillon ?= {
+		set_bar_progress = {
+			name = wh_red_duke_stirring_progress_bar
+			value = global_var:wh_red_duke_stirring
+		}
+	}
+}
+
+# Country scope (the crown holder), once a year. The Red Duke stirs: +1 a year while the towers are strengthened, +3
+# while they are left to the dukes (from 0, about 33 years to 100 if never strengthened, 100 if always). Each threshold
+# event fires once (30 smugglers, 60 the dead walk, 90 the knights demand action).
+wh_red_duke_stir = {
+	if = {
+		limit = { has_global_variable = wh_cordon_strengthened }
+		change_global_variable = { name = wh_red_duke_stirring add = 1 }
+	}
+	else = {
+		change_global_variable = { name = wh_red_duke_stirring add = 3 }
+	}
+	wh_red_duke_sync_bar = yes
+	if = {
+		limit = {
+			global_var:wh_red_duke_stirring >= 30
+			NOT = { has_global_variable = wh_red_duke_stir_30 }
+		}
+		set_global_variable = wh_red_duke_stir_30
+		trigger_event = { id = wh_bretonnia_mousillon.2 popup = yes }
+	}
+	if = {
+		limit = {
+			global_var:wh_red_duke_stirring >= 60
+			NOT = { has_global_variable = wh_red_duke_stir_60 }
+		}
+		set_global_variable = wh_red_duke_stir_60
+		trigger_event = { id = wh_bretonnia_mousillon.3 popup = yes }
+	}
+	if = {
+		limit = {
+			global_var:wh_red_duke_stirring >= 90
+			NOT = { has_global_variable = wh_red_duke_stir_90 }
+		}
+		set_global_variable = wh_red_duke_stir_90
+		trigger_event = { id = wh_bretonnia_mousillon.4 popup = yes }
+	}
+}
+
+# Any scope; parameter MODIFIER. Five years of $MODIFIER$ on every state of the crown or a duke that borders one of
+# Mousillon's states: where smugglers cross and the dead walk (wh_bretonnia_mousillon.2-.3). Parameter shape of
+# vanilla's 00_lobby_effects.txt. every_scope_state is docs/effects.log; any_neighbouring_state docs/triggers.log.
+wh_mousillon_marches_add_modifier = {
+	every_country = {
+		limit = {
+			OR = {
+				wh_is_bretonnian_duke = yes
+				wh_holds_bretonnian_crown = yes
+			}
+		}
+		every_scope_state = {
+			limit = {
+				any_neighbouring_state = { owner ?= c:MOU }
+			}
+			add_modifier = { name = $MODIFIER$ days = normal_modifier_time }
+		}
+	}
+}
+
+# Country scope (the crown holder). Phase 4c: the Red Duke breaks out and rides for Aquitaine, his old seat. Mousillon
+# opens a play to conquer Aquitaine's capital (the Kislev journals' create_diplomatic_play shape,
+# wh_kislev_erengrad_events.txt), unless Aquitaine is gone or already at war with him; then the cordon falls.
+wh_red_duke_breakout = {
+	c:MOU ?= {
+		if = {
+			limit = {
+				exists = c:AQU
+				exists = c:AQU.capital
+				NOT = { has_war_with = c:AQU }
+			}
+			create_diplomatic_play = {
+				name = wh_bretonnia_mousillon_breakout
+				target_country = c:AQU
+				type = dp_conquer_state
+				target_state = c:AQU.capital
+				add_war_goal = {
+					holder = c:MOU
+					type = conquer_state
+					target_state = c:AQU.capital
+				}
+			}
+		}
+	}
+	wh_cordon_lift = yes
+	set_global_variable = wh_mousillon_cordon_ended
+}
+
+# Part 2 (phase 3 and ending 4a). Chris, 2026-12-05 ("Build as recommended"): an Errantry War on Mousillon is the
+# Redemption, once exempt from the ten-year wait; won, the King may restore Mousillon as the fourteenth dukedom under a
+# new duke on MOU (not land handed to a neighbour). Effects confirmed in docs/effects.log: create_country,
+# create_diplomatic_pact, random_scope_state, transfer_character, set_character_as_ruler, set_global_variable,
+# remove_modifier, add_modifier, trigger_event, set_variable.
+
+# Country scope (the King), from wh_errantry_war_begin when the foe is Mousillon. Phase 3: the exemption is spent if it
+# was needed, the war is marked as the Redemption (the journal's status, the grace in wh_errantry_war_close), and the
+# knights' demand is met (wh_bretonnia_mousillon.4's modifier comes off).
+wh_mousillon_redemption_begins = {
+	if = {
+		limit = { has_global_variable = wh_errantry_war_cooldown }
+		set_global_variable = wh_mousillon_exemption_used
+	}
+	set_global_variable = wh_mousillon_redemption_war
+	remove_modifier = wh_knights_demand_redemption
+	trigger_event = { id = wh_bretonnia_mousillon.5 popup = yes }
+}
+
+# Country scope (the King), wh_errantry_war.20's Redemption option (wh_may_redeem_mousillon). Ending 4a: Castle
+# Mousillon is given to a new Mousillon, made with the free tag as vanilla's Portugal decision makes Spain
+# (ip4_portugal_decisions.txt:233), bound to the crown as a Dukedom, ruled by the King's most decorated knight (else the
+# engine's ruler, as wh_errantry_found_realm), and given #12202's claim on old Mousillon (Lyonesse keeps it). Any other
+# land the war won stays with the crown. wh_mousillon_restored closes the journal's 4a outcome.
+wh_mousillon_restore = {
+	save_scope_as = wh_mousillon_restorer
+	s:STATE_CASTLE_MOUSILLON = {
+		random_scope_state = {
+			limit = {
+				owner = scope:wh_mousillon_restorer
+				has_variable = wh_errantry_spoils
+			}
+			save_scope_as = wh_mousillon_seat
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:wh_mousillon_seat
+			NOT = { exists = c:MOU }
+		}
+		wh_errantry_pick_knight = yes
+		create_country = {
+			tag = MOU
+			origin = root
+			state = scope:wh_mousillon_seat
+		}
+		c:MOU ?= {
+			save_scope_as = wh_mousillon_redeemed
+			set_variable = wh_bretonnian_duke
+			wh_mousillon_restoration_claim = yes
+		}
+		if = {
+			limit = { exists = scope:wh_mousillon_redeemed }
+			create_diplomatic_pact = {
+				country = scope:wh_mousillon_redeemed
+				type = wh_dukedom
+			}
+			if = {
+				limit = { exists = scope:wh_errantry_knight }
+				scope:wh_errantry_knight = {
+					transfer_character = scope:wh_mousillon_redeemed
+					set_character_as_ruler = yes
+				}
+			}
+			set_global_variable = wh_mousillon_restored
+			remove_modifier = wh_knights_demand_redemption
+			remove_modifier = wh_mousillon_redeemed
+			add_modifier = { name = wh_mousillon_redeemed days = 3650 }
+		}
+	}
+	wh_errantry_spoils_clear = yes
+}
+
+# #12696 -------------------------------------------------------------------------------------------------------------
+# The Errantry War's spoils: when the play ends, the King decides in one event (wh_errantry_war.20) what becomes of all
+# the land it won. Chris, 2026-12-05 17:52 ("Accept A, B and C as recommended"): keep it, found one errantry realm from
+# it, or grant it to the petitioning or the neighbouring duke. Every rule is INVENTED. Triggers: the # #12696 section of
+# 07_wh_bretonnia_triggers.txt. Effects confirmed in docs/effects.log: trigger_event, every_state, every_scope_state,
+# remove_variable, set_variable, save_scope_as, ordered_scope_character, create_dynamic_country, create_diplomatic_pact,
+# transfer_character, set_character_as_ruler, copy_laws, set_state_owner, every_direct_subject, transfer_subject.
+# Event target: command_limit_num_units (docs/event_targets.log).
+
+# Country scope (the King). Called by the Errantry War play (#12196) from on_war_end (through initiator) and
+# on_demand_accepted. The event comes a day later, because nothing says whether on_war_end runs before the peace enforces
+# the goals; its own trigger (wh_has_errantry_spoils) hides it when the war took nothing (vanilla's colonial
+# administration also waits a day, 00_colonial_administration_buttons.txt:124).
+wh_errantry_war_spoils = {
+	trigger_event = { id = wh_errantry_war.20 days = 1 popup = yes }
+	trigger_event = { id = wh_errantry_war.13 days = 2 }	# [#12697] a petitioned war that took nothing forgets its petitioner
+}
+
+# Country scope (the King). The spoils are settled: every marker in the world comes off, not only the King's, so a state
+# ceded, granted or lost never carries one into a later war; and the petition (#12697) is spent.
+wh_errantry_spoils_clear = {
+	every_state = {
+		limit = { has_variable = wh_errantry_spoils }
+		remove_variable = wh_errantry_spoils
+	}
+	if = {
+		limit = { has_variable = wh_errantry_war_petitioner }
+		remove_variable = wh_errantry_war_petitioner
+	}
+}
+
+# Country scope (the King). His most decorated knight: the most Errantry War victories (var:wh_errantry_victories, counted
+# by #12196), then the largest command. Saved as scope:wh_errantry_knight; none if no general is a knight (row 4).
+wh_errantry_pick_knight = {
+	ordered_scope_character = {
+		limit = { wh_may_be_errantry_knight = yes }
+		order_by = {
+			value = 0
+			if = {
+				limit = { has_variable = wh_errantry_victories }
+				add = var:wh_errantry_victories
+				multiply = 1000
+			}
+			add = command_limit_num_units
+		}
+		position = 0
+		check_range_bounds = no
+		save_scope_as = wh_errantry_knight
+	}
+}
+
+# The new realm's scope (create_dynamic_country's on_created). It is an errantry realm, remembers its founder and takes
+# the King's laws (row 5).
+wh_errantry_realm_found = {
+	set_variable = wh_errantry_realm
+	if = {
+		limit = { exists = scope:wh_errantry_knight }
+		set_variable = { name = wh_errantry_founder value = scope:wh_errantry_knight }
+	}
+	copy_laws = scope:wh_errantry_holder
+}
+
+# Country scope (the King); needs scope:wh_errantry_capital, the most populous spoils state he holds (wh_errantry_war.20
+# immediate). Option (b): all the war's spoils become one realm, held of the crown as an Errantry Fief and ruled by his
+# most decorated knight. Founded as vanilla founds its colonial administrations (00_colonial_administration_buttons.txt:80-
+# 122): create_dynamic_country from states the King owns, then the pact. No color, so the realm inherits the King's
+# (no random colour in multiplayer). If no dynamic slot is free, nothing is founded and the land stays crown land.
+# The knight moves and is crowned in one block, as vanilla's rcw_install_leader (05_russian_civil_war_scripted_effects.txt:
+# 3338, 3380).
+wh_errantry_found_realm = {
+	save_scope_as = wh_errantry_holder
+	every_state = {	# only states the King still holds are ceded
+		limit = {
+			has_variable = wh_errantry_spoils
+			NOT = { owner = scope:wh_errantry_holder }
+		}
+		remove_variable = wh_errantry_spoils
+	}
+	if = {
+		limit = { exists = scope:wh_errantry_capital }
+		wh_errantry_pick_knight = yes
+		create_dynamic_country = {
+			origin = root
+			country_type = recognized
+			tier = principality
+			culture = cu:bretonnian
+			religion = rel:the_lady
+			capital = scope:wh_errantry_capital
+			social_hierarchy = bretonnian_estates
+			cede_state_trigger = {
+				has_variable = wh_errantry_spoils
+			}
+			on_created = {
+				wh_errantry_realm_found = yes
+			}
+		}
+		if = {
+			limit = {
+				scope:wh_errantry_capital.owner = { wh_is_errantry_realm = yes }
+			}
+			scope:wh_errantry_capital.owner = { save_scope_as = wh_errantry_new_realm }
+			create_diplomatic_pact = {
+				country = scope:wh_errantry_new_realm
+				type = wh_errantry_fief
+			}
+			if = {
+				limit = { exists = scope:wh_errantry_knight }
+				scope:wh_errantry_knight = {
+					transfer_character = scope:wh_errantry_new_realm
+					set_character_as_ruler = yes
+				}
+			}
+			else = {	# no knight: the engine's ruler is the founder
+				scope:wh_errantry_new_realm = {
+					ruler ?= { save_scope_as = wh_errantry_engine_ruler }
+					if = {
+						limit = { exists = scope:wh_errantry_engine_ruler }
+						set_variable = { name = wh_errantry_founder value = scope:wh_errantry_engine_ruler }
+					}
+				}
+			}
+		}
+	}
+	wh_errantry_spoils_clear = yes
+}
+
+# Country scope (the King); needs scope:wh_errantry_grantee. Options (c) and (d): every spoils state he holds goes to the
+# duke, who is told (wh_errantry_war.21, row C).
+wh_errantry_grant_spoils = {
+	every_scope_state = {
+		limit = { has_variable = wh_errantry_spoils }
+		set_state_owner = scope:wh_errantry_grantee
+	}
+	scope:wh_errantry_grantee = {
+		trigger_event = { id = wh_errantry_war.21 popup = yes }
+	}
+	wh_errantry_spoils_clear = yes
+}
+
+# The old crown holder's scope, called from wh_set_bretonnian_crown_holder inside its global_var: block, so prev is the
+# new holder. Every errantry realm held of the old King passes to the new one (row 10: a King's realm follows the crown).
+wh_errantry_follow_crown = {
+	prev = { save_scope_as = wh_errantry_new_crown }
+	if = {
+		limit = {
+			NOT = { this = scope:wh_errantry_new_crown }
+		}
+		every_direct_subject = {
+			limit = { wh_is_errantry_realm = yes }
+			save_scope_as = wh_errantry_fief_moved
+			scope:wh_errantry_new_crown = {
+				transfer_subject = scope:wh_errantry_fief_moved
+			}
+		}
+	}
+}
+
+# #12197 -------------------------------------------------------------------------------------------------------------
+# The crown and the Grail: who is King next (events/wh_bretonnia/wh_bretonnia_succession_events.txt, the hook in
+# common/on_actions/wh_bretonnia_succession_on_actions.txt). Canon: every King must be a Grail Knight; the Fay
+# Enchantress crowns him and may choose among the peers when the heir is unworthy (the epic dossier, wiki footnotes).
+# The procedure is INVENTED on that rule (Chris, 2026-12-04: "B, table as written": the chosen man takes the crown
+# country's throne, the crown does not move). His own duchy is a Royal Dukedom for his reign (subject_type_wh_royal_duchy,
+# Chris, 2026-12-05: "Use our own Royal Dukedom") and a Dukedom again at the next accession.
+# Effects confirmed in docs/effects.log: transfer_character, set_character_as_ruler, set_heir, change_subject_type,
+# add_modifier, remove_modifier, set_variable, remove_variable, save_scope_as, trigger_event. Event target: ruler.
+
+# Country scope (the crown holder): a new ruler. The royal duchy of the last reign goes back to a Dukedom and the last
+# reign's Uncrowned King modifier ends; then a Grail Knight rules with nothing more, the Fay Enchantress crowns a Grail
+# Knight duke if there is one (.1), or the new ruler reigns uncrowned (.2). The Fay's own crowning fires the hook again;
+# wh_fay_crowning (seven days, as vanilla's keep_current_ruler_var, 00_code_on_actions.txt:3038) lets it pass.
+wh_crown_on_new_ruler = {
+	if = {
+		limit = { NOT = { has_variable = wh_fay_crowning } }
+		wh_royal_duchy_end = yes
+		wh_uncrowned_king_end = yes
+		if = {
+			limit = {
+				NOT = { ruler ?= { wh_is_fit_to_be_king = yes } }
+				any_subject_or_below = { wh_may_be_crowned_duke = yes }
+			}
+			trigger_event = { id = wh_bretonnia_succession.1 popup = yes }
+		}
+		else_if = {
+			limit = {
+				NOT = { ruler ?= { wh_is_fit_to_be_king = yes } }
+			}
+			trigger_event = { id = wh_bretonnia_succession.2 popup = yes }
+		}
+	}
+}
+
+# Country scope (the crown holder), from wh_bretonnia_succession.1, which saves scope:wh_fay_chosen (the duke's ruler),
+# scope:wh_fay_duchy (his country) and scope:wh_passed_over (the ruler he replaces). The chosen man moves to the crown
+# country and is made its ruler in one block, as vanilla's rcw_install_leader does
+# (05_russian_civil_war_scripted_effects.txt). The passed-over man is kept as heir if he is still at court (table line
+# 3). The duchy becomes a Royal Dukedom and is told (.4).
+wh_fay_crowns_duke = {
+	save_scope_as = wh_crown_country
+	set_variable = { name = wh_fay_crowning days = 7 }
+	scope:wh_passed_over ?= { set_variable = wh_passed_over }
+	scope:wh_fay_chosen = {
+		transfer_character = scope:wh_crown_country
+		set_character_as_ruler = yes
+	}
+	if = {
+		limit = {
+			scope:wh_passed_over ?= {
+				is_character_alive = yes
+				owner ?= scope:wh_crown_country
+			}
+		}
+		set_heir = scope:wh_passed_over
+	}
+	scope:wh_fay_duchy = {
+		change_subject_type = subject_type_wh_royal_duchy
+		trigger_event = { id = wh_bretonnia_succession.4 popup = yes }
+	}
+	set_variable = { name = wh_royal_duchy value = scope:wh_fay_duchy }
+}
+
+# Country scope (the crown country), scope:target_country the duchy: the Royal Dukedom's auto_break_effect
+# (common/diplomatic_actions/61_subject_wh_royal_duchy.txt), run when either side has left monarchy. Whoever left it is
+# branded a traitor (Chris, 2026-12-05: "whoever stopped being a monarchy should be branded a traitor"):
+#   - the duchy: wh_mark_ducal_treason, as a duke who won the independence war, so the crown may take it back by
+#     wh_restore_dukedom, infamy-free;
+#   - the crown country: wh_ducal_traitor, and the duchy thinks worse of it (-30, the treason price). The duchy keeps
+#     wh_bretonnian_duke: it broke no faith. wh_mark_ducal_treason is not used here, as it takes relations from the crown
+#     holder, who is this country. Nothing yet acts on a traitor crown: wh_restore_dukedom is the crown holder's alone.
+wh_royal_duchy_break = {
+	save_scope_as = wh_royal_duchy_crown
+	scope:target_country = {
+		if = {
+			limit = {
+				country_has_monarchy_law = no
+				wh_is_bretonnian_duke = yes	# [#12774 review] not twice, if wh_bretonnian_left_monarchy branded it first
+			}
+			wh_mark_ducal_treason = yes
+		}
+	}
+	if = {
+		limit = { country_has_monarchy_law = no }
+		set_variable = wh_ducal_traitor
+		scope:target_country = {
+			change_relations = { country = scope:wh_royal_duchy_crown value = -30 }
+		}
+	}
+}
+
+# Country scope (the crown holder): the reign that held a Royal Dukedom is over, and the duchy is a Dukedom of the
+# crown again. A duchy that has left the crown in the meantime (the independence war, a change of government, or annexed
+# when BRE formed) is left alone.
+wh_royal_duchy_end = {
+	if = {
+		limit = {
+			var:wh_royal_duchy ?= { is_subject_type = subject_type_wh_royal_duchy }
+		}
+		var:wh_royal_duchy = { change_subject_type = subject_type_wh_dukedom }
+	}
+	remove_variable = wh_royal_duchy
+}
+
+# Country scope (the crown holder): the King rules uncrowned (table line 4). Removed before added, so nothing stacks.
+wh_uncrowned_king_begin = {
+	remove_modifier = wh_uncrowned_king
+	add_modifier = { name = wh_uncrowned_king }
+}
+
+# Country scope: the uncrowned reign is over (a new King, or the Grail won, .3).
+wh_uncrowned_king_end = {
+	if = {
+		limit = { has_modifier = wh_uncrowned_king }
+		remove_modifier = wh_uncrowned_king
+	}
+}
+
+# Country scope (the knight's country), from wh_bretonnia_grail_quest.10 when the Grail is won (scope:wh_grail_knight):
+# an Uncrowned King who comes home a Grail Knight is crowned at the chapel (.3).
+wh_crown_grail_won = {
+	if = {
+		limit = {
+			scope:wh_grail_knight ?= { wh_is_uncrowned_king = yes }
+		}
+		trigger_event = { id = wh_bretonnia_succession.3 popup = yes }
+	}
+}
+
+# #12196 -------------------------------------------------------------------------------------------------------------
+# The Errantry War: the King's call to his knights. The play is dp_wh_errantry_war
+# (common/diplomatic_plays/02_wh_bretonnia_plays.txt), the journal je_wh_bretonnia_errantry_war
+# (common/journal_entries/wh_bretonnia_errantry_war.txt), the events wh_errantry_war.1-.4
+# (events/wh_bretonnia/wh_bretonnia_errantry_war_events.txt), the battle hook
+# common/on_actions/wh_bretonnia_errantry_war_on_actions.txt. Chris's table rulings: Steve's comment 241804 on #12196.
+# Every rule and number is INVENTED. The war's markers, all global (one Errantry War at a time, whoever holds the crown):
+#   wh_errantry_war_running: a play or war is under way (14 days at a time while the play is talked out, then for the
+#     whole war), read by wh_may_proclaim_errantry_war; set from the play's first day by on_diplomatic_play_started
+#     (wh_bretonnia_errantry_war_on_play_started) and by wh_errantry_petition_proclaim [#12826];
+#   wh_errantry_war_at_war: the play has become a war;
+#   wh_errantry_war_target: the enemy, read by the battle hook;
+#   wh_errantry_war_cooldown: ten years from the end of the last (row 10).
+# On the King: wh_errantry_war_won (set by the goal's on_enforced, 41_wh_errantry_conquest.txt) and
+# wh_errantry_war_over (the play's on_war_end). On a knight: wh_errantry_served (won a battle in this war) and
+# wh_errantry_victories (a lifetime count, which #12696's wh_errantry_pick_knight reads).
+# Effects confirmed in docs/effects.log: set_global_variable, remove_global_variable, set_variable, remove_variable,
+# change_variable, add_modifier, remove_modifier, add_journal_entry, trigger_event, every_scope_play_involved,
+# every_country, every_scope_character, save_scope_as, random_list. Event targets (docs/event_targets.log): initiator,
+# target (diplomatic play), owner.
+
+# Diplomatic play scope (dp_wh_errantry_war's on_weekly_pulse). While the play is talked out, it keeps the realm's
+# Errantry War marked as running; once it is a war, the war keeps it.
+wh_errantry_war_play_pulse = {
+	if = {
+		limit = { NOT = { has_global_variable = wh_errantry_war_at_war } }
+		set_global_variable = { name = wh_errantry_war_running days = 14 }
+	}
+}
+
+# Diplomatic play scope (dp_wh_errantry_war's on_war_begins). The King proclaims the war (wh_errantry_war_begin), and
+# every duke of his who fights on his side answers the call (row 6: they join through the ducal bond, join_overlord_wars).
+wh_errantry_war_play_begins = {
+	target = { save_scope_as = wh_errantry_war_foe }
+	initiator = {
+		save_scope_as = wh_errantry_king
+		wh_errantry_war_begin = yes
+	}
+	every_scope_play_involved = {
+		limit = {
+			wh_is_bretonnian_duke = yes
+			is_subject_of = scope:wh_errantry_king
+			NOT = { is_diplomatic_play_enemy_of = scope:wh_errantry_king }
+		}
+		remove_modifier = wh_errantry_war_answered
+		add_modifier = { name = wh_errantry_war_answered }
+	}
+}
+
+# Country scope (the King), with scope:wh_errantry_war_foe. The war begins (rows 5 and 9): the realm's markers, the
+# war-time modifier, the journal, the proclamation (.1) and, three months on, the knights flocking to the banner (.2).
+wh_errantry_war_begin = {
+	set_global_variable = wh_errantry_war_running
+	set_global_variable = wh_errantry_war_at_war
+	set_global_variable = { name = wh_errantry_war_target value = scope:wh_errantry_war_foe }
+	remove_variable = wh_errantry_war_won
+	remove_variable = wh_errantry_war_over
+	remove_modifier = wh_errantry_war_proclaimed
+	add_modifier = { name = wh_errantry_war_proclaimed }
+	add_journal_entry = { type = je_wh_bretonnia_errantry_war target = scope:wh_errantry_war_foe }
+	trigger_event = { id = wh_errantry_war.1 popup = yes }
+	trigger_event = { id = wh_errantry_war.2 days = 90 popup = yes }
+	if = {	# [#12199] an Errantry War on Mousillon is the Redemption (phase 3)
+		limit = { c:MOU ?= scope:wh_errantry_war_foe }
+		wh_mousillon_redemption_begins = yes
+	}
+}
+
+# Character scope (a commander of the King or of a duke in the war who has won a battle against its enemy). He has
+# served (row 7) and counts one more Errantry War victory.
+wh_errantry_mark_victor = {
+	set_variable = wh_errantry_served
+	if = {
+		limit = { has_variable = wh_errantry_victories }
+		change_variable = { name = wh_errantry_victories add = 1 }
+	}
+	else = {
+		set_variable = { name = wh_errantry_victories value = 1 }
+	}
+}
+
+# Country scope (the King). The war is over, won or lost: every marker and war-time modifier comes off, and the ten-year
+# wait begins (row 10). Safe to run when the war never began (a demand accepted).
+wh_errantry_war_close = {
+	remove_modifier = wh_errantry_war_proclaimed
+	every_country = {
+		limit = { has_modifier = wh_errantry_war_answered }
+		remove_modifier = wh_errantry_war_answered
+	}
+	remove_variable = wh_errantry_war_won
+	remove_variable = wh_errantry_war_over
+	remove_global_variable = wh_errantry_war_running
+	remove_global_variable = wh_errantry_war_at_war
+	remove_global_variable = wh_errantry_war_target
+	set_global_variable = { name = wh_errantry_war_cooldown days = 3650 }
+	if = {	# [#12199] the Redemption is over: Mousillon's journal waits thirty days for the King's spoils (4a)
+		limit = { has_global_variable = wh_mousillon_redemption_war }
+		remove_global_variable = wh_mousillon_redemption_war
+		set_global_variable = { name = wh_mousillon_redemption_grace days = 30 }
+	}
+}
+
+# Country scope (the King). Victory (rows 7 and 9): every knight of the King or his subjects who won a battle in the war
+# rises one stage (no stage to Knight Errant, Knight Errant to Knight of the Realm; #12194's effects), and the crown's
+# legitimacy rises for ten years.
+wh_errantry_war_victory = {
+	save_scope_as = wh_errantry_king
+	every_country = {
+		limit = {
+			OR = {
+				this = scope:wh_errantry_king
+				is_subject_of = scope:wh_errantry_king
+			}
+		}
+		every_scope_character = {
+			limit = { has_variable = wh_errantry_served }
+			if = {
+				limit = { has_trait = wh_knight_errant }
+				wh_promote_knight_of_the_realm = yes
+			}
+			else_if = {
+				limit = { wh_is_bretonnian_knight = no }
+				wh_make_knight_errant = yes
+			}
+			remove_variable = wh_errantry_served
+		}
+	}
+	remove_modifier = wh_errantry_war_triumph
+	add_modifier = { name = wh_errantry_war_triumph days = 3650 }
+}
+
+# Country scope (the King). Defeat or white peace (row 9): no one rises, and the crown pays in prestige and legitimacy
+# for ten years (canon echo: the host lost in Death Pass, 2488).
+wh_errantry_war_defeat = {
+	save_scope_as = wh_errantry_king
+	every_country = {
+		limit = {
+			OR = {
+				this = scope:wh_errantry_king
+				is_subject_of = scope:wh_errantry_king
+			}
+		}
+		every_scope_character = {
+			limit = { has_variable = wh_errantry_served }
+			remove_variable = wh_errantry_served
+		}
+	}
+	remove_modifier = wh_errantry_war_host_lost
+	add_modifier = { name = wh_errantry_war_host_lost days = 3650 }
+}
+
+# #12201 -------------------------------------------------------------------------------------------------------------
+# One Kingdom (common/journal_entries/wh_bretonnia_one_kingdom.txt). Triggers in 07_wh_bretonnia_triggers.txt
+# (# #12201). Every number is INVENTED (Chris, 2026-12-04: "approved", the review panel's mix).
+# Effects confirmed in docs/effects.log: annex_with_incorporation, set_global_variable, change_global_variable,
+# set_bar_progress, add_modifier, remove_modifier, add_liberty_desire, every_subject_or_below, trigger_event,
+# set_variable, remove_variable, remove_global_variable, every_country, exile_character, random_list.
+
+# Country scope (the crown holder). The bar shows the global count, so it carries over a change of crown.
+wh_one_kingdom_sync_bar = {
+	je:je_wh_bretonnia_one_kingdom ?= {
+		set_bar_progress = {
+			name = wh_one_kingdom_progress_bar
+			value = global_var:wh_one_kingdom_absorbed
+		}
+	}
+}
+
+# Country scope (the crown holder), with scope:wh_won_duke. The crown absorbs a duke and spends authority on it (row A4:
+# wh_one_kingdom_crown_strained, -25 per duke absorbed so far, refreshed for five years, so each duke costs more than the
+# last), and pays for it (row A5): the knights resent it for five years (the landowners; the knights' own group once
+# #12193 is merged into it), and every duke still out grows warier (+5 liberty desire). At 4 and 8 absorbed the Fay
+# Enchantress speaks (.4, .5).
+wh_absorb_duke = {
+	annex_with_incorporation = scope:wh_won_duke
+	if = {
+		limit = { NOT = { has_global_variable = wh_one_kingdom_absorbed } }
+		set_global_variable = { name = wh_one_kingdom_absorbed value = 0 }
+	}
+	change_global_variable = { name = wh_one_kingdom_absorbed add = 1 }
+	remove_modifier = wh_one_kingdom_crown_strained
+	add_modifier = {
+		name = wh_one_kingdom_crown_strained
+		days = 1825
+		multiplier = global_var:wh_one_kingdom_absorbed
+	}
+	ig:ig_landowners ?= {
+		remove_modifier = wh_one_kingdom_knights_grievance
+		add_modifier = { name = wh_one_kingdom_knights_grievance days = 1825 }
+	}
+	every_subject_or_below = {
+		limit = { wh_is_bretonnian_duke = yes }
+		add_liberty_desire = 5
+	}
+	wh_one_kingdom_sync_bar = yes
+	if = {
+		limit = {
+			global_var:wh_one_kingdom_absorbed >= 8
+			NOT = { has_global_variable = wh_one_kingdom_fay_spoke_8 }
+		}
+		set_global_variable = wh_one_kingdom_fay_spoke_8
+		trigger_event = { id = wh_bretonnia_one_kingdom.5 popup = yes }
+	}
+	else_if = {
+		limit = {
+			global_var:wh_one_kingdom_absorbed >= 4
+			NOT = { has_global_variable = wh_one_kingdom_fay_spoke_4 }
+		}
+		set_global_variable = wh_one_kingdom_fay_spoke_4
+		trigger_event = { id = wh_bretonnia_one_kingdom.4 popup = yes }
+	}
+}
+
+# Country scope (the crown holder). The King presses on against the Fay's counsel (row A5): the devout resent it for
+# five years and legitimacy falls by 10 for ten years. The second time, one chance in four that the Fay deposes him
+# (the loremaster's note: in canon she can depose a King). He is sent into exile, and the crown's own succession
+# (#12197, wh_crown_on_new_ruler) finds the next King. random_list is the engine's seeded draw.
+wh_one_kingdom_press_on = {
+	ig:ig_devout ?= {
+		remove_modifier = wh_one_kingdom_fay_defied
+		add_modifier = { name = wh_one_kingdom_fay_defied days = 1825 }
+	}
+	remove_modifier = wh_one_kingdom_lady_displeased
+	add_modifier = { name = wh_one_kingdom_lady_displeased days = 3650 }
+	if = {
+		limit = { has_global_variable = wh_one_kingdom_pressed_on }
+		random_list = {
+			3 = {}
+			1 = {
+				ruler ?= { exile_character = yes }
+			}
+		}
+	}
+	set_global_variable = wh_one_kingdom_pressed_on
+}
+
+# Country scope (the formed BRE), from wh_bretonnia_one_kingdom_on_country_formed (row A7 and B10). BRE takes the crown
+# and twenty years of founding vigour, every Bretonnian country hears of it (.6), and the road's markers are cleared.
+# The dukes still out stay its Dukedoms (subject_type_wh_dukedom has annex_on_country_formation = no); a Royal Dukedom
+# is swallowed by the engine (#12197).
+wh_one_kingdom_founded = {
+	wh_set_bretonnian_crown_holder = yes
+	remove_modifier = wh_one_kingdom_founded
+	add_modifier = { name = wh_one_kingdom_founded days = 7300 }
+	remove_variable = wh_one_kingdom_ready
+	remove_global_variable = wh_one_kingdom_absorbed
+	remove_global_variable = wh_one_kingdom_fay_spoke_4
+	remove_global_variable = wh_one_kingdom_fay_spoke_8
+	remove_global_variable = wh_one_kingdom_pressed_on
+	every_country = {
+		limit = { country_has_primary_culture = cu:bretonnian }
+		trigger_event = { id = wh_bretonnia_one_kingdom.6 popup = yes }
+	}
+}
+
+# #12202 -------------------------------------------------------------------------------------------------------------
+# Realms that can break away or return. The releases are common/country_creation/03_bretonnia_releasables.txt; the
+# hook is common/on_actions/wh_bretonnia_releasables_on_actions.txt.
+# Effects confirmed in docs/effects.log: change_subject_type (716), set_variable (4933), set_state_name (4876),
+# reset_state_name (4411), add_claim (78). Triggers in docs/triggers.log: is_subject (4927), country_has_primary_culture
+# (1525), has_game_rule (as wh_assign_empire_state_names).
+
+# Country scope (the released country). A Marches of Couronne or a Cuileux released by the King or one of his dukes
+# holds its land as a Dukedom of its new overlord, not the engine's own bond (vanilla's AUS crown-land hook,
+# 00_code_on_actions.txt:2121, is the shape). Held of the crown, it is one of the King's dukes (wh_bretonnian_duke);
+# held of a duke, it is that duke's vassal and carries no marker. Released by anyone else, it keeps the engine's bond.
+# Unverified until a release in game: which bond the engine gives first, and that change_subject_type takes a pact the
+# engine made in the same tick.
+wh_bretonnia_release_as_dukedom = {
+	if = {
+		limit = {
+			OR = {
+				c:MCO ?= this
+				c:CUI ?= this
+			}
+			is_subject = yes
+			overlord = {
+				OR = {
+					wh_holds_bretonnian_crown = yes
+					wh_is_bretonnian_duke = yes
+				}
+			}
+		}
+		change_subject_type = subject_type_wh_dukedom
+		if = {
+			limit = {
+				overlord = { wh_holds_bretonnian_crown = yes }
+			}
+			set_variable = wh_bretonnian_duke
+		}
+	}
+}
+
+# [#12202] State scope. Names that follow the owner (the Empire's Westerland pattern, wh_assign_empire_state_names):
+#   N1 a Scorpion Coast state reads "Bregonne" while its owner's primary culture is Bretonnian or Bregonnais (the
+#      colony of Baron Marcel of Parravon, founded 2510: White Dwarf 204 p37; WFRP4 Lustria p47);
+#   N2 the Grave of Cuileux reads "Cuileux" while Cuileux (CUI) owns it.
+# Each is a per-state name, so in a split state only the Bretonnian-held part reads Bregonne. Called from the four
+# hooks beside wh_assign_empire_state_names (00_code_on_actions.txt) and, for Bregonne at the start, from global
+# history (01_wh_bretonnia_global.txt, # #12202). The keys have no STATE_ prefix
+# (localization/english/wh_dynamic_names_bretonnia_l_english.yml).
+wh_assign_bretonnia_state_names = {
+	if = {
+		limit = {
+			state_region = s:STATE_SCORPION_COAST
+		}
+		if = {
+			limit = {
+				NOT = { has_game_rule = no_dynamic_naming }
+				owner ?= {
+					OR = {
+						country_has_primary_culture = cu:bretonnian
+						country_has_primary_culture = cu:bregonnais
+					}
+				}
+			}
+			set_state_name = wh_state_name_bregonne
+		}
+		else = {
+			reset_state_name = yes
+		}
+	}
+	else_if = {
+		limit = {
+			state_region = s:STATE_GRAVE_OF_CUILEUX
+		}
+		if = {
+			limit = {
+				NOT = { has_game_rule = no_dynamic_naming }
+				owner ?= c:CUI
+			}
+			set_state_name = wh_state_name_cuileux
+		}
+		else = {
+			reset_state_name = yes
+		}
+	}
+}
+
+# [#12202] Country scope (MOU, restored). Row 6, the loremaster's verdict (2026-12-04, medium confidence): Lyonesse keeps
+# old Mousillon (annexed after 1814: Barons of the Dead p10; Lyonen-ruled in 2502: Knights of the Grail pp74-76), and a
+# restored Mousillon gains only a claim on it, INVENTED. Called by #12199's ending 4a (wh_mousillon_restore).
+wh_mousillon_restoration_claim = {
+	save_scope_as = wh_restored_mousillon
+	s:STATE_MOUSILLON = {
+		add_claim = scope:wh_restored_mousillon
+	}
+}
+
+# #12810 -------------------------------------------------------------------------------------------------------------
+# Country scope: a duke freed by an outside power (the liberate_subject war goal, common/war_goal_types/
+# 14_liberate_subject.txt on_enforced). He is no longer a duke (wh_bretonnian_duke removed) and carries the marker
+# wh_duke_freed, which the war goal wh_restore_dukedom reads beside wh_ducal_traitor: the crown may take him back,
+# infamy-free (Chris, 2026-12-06, question 1948: "Yes, retake him, no traitor brand"). No relations change: he broke no
+# faith. Canon has no secession; that a fief taken from the crown by a foreign power is still the crown's to reclaim is
+# INVENTED on the feudal bond the epic dossier cites.
+# Effects confirmed in docs/effects.log: remove_variable, set_variable.
+wh_mark_duke_freed = {
+	remove_variable = wh_bretonnian_duke
+	set_variable = wh_duke_freed
+}
+
+# #12697 -------------------------------------------------------------------------------------------------------------
+# A duke petitions the King for an Errantry War (common/diplomatic_actions/62_wh_errantry_petition.txt). The King answers
+# in wh_errantry_war.10. Chris's table (approved 2026-12-05; row 4 ruled 17:03, detail accepted 17:52): the duke backs the
+# King's war from the first day and holds no goal; if the war takes land, wh_errantry_war.20 may grant it to him. Every
+# rule and number is INVENTED. Effects confirmed in docs/effects.log: create_diplomatic_play, set_variable,
+# remove_variable, set_global_variable, remove_global_variable, add_liberty_desire, change_relations, trigger_event,
+# save_scope_as. Event target: capital (docs/event_targets.log).
+
+# Country scope (the King); needs scope:target_country and scope:wh_errantry_petitioner (wh_errantry_war.10's immediate).
+# He proclaims the war (rows 4 and 5): #12196's play against the enemy, with the duke as a backer and one goal, the
+# King's, on the enemy's capital. The petitioner is remembered for the spoils (wh_errantry_war_petitioner, read by
+# wh_errantry_war.20; cleared by wh_errantry_spoils_clear, or by wh_errantry_war.13 when the war took nothing).
+wh_errantry_petition_proclaim = {
+	scope:target_country = {
+		capital = { save_scope_as = wh_errantry_petition_capital }
+	}
+	create_diplomatic_play = {
+		type = dp_wh_errantry_war
+		target_country = scope:target_country
+		add_initiator_backers = { scope:wh_errantry_petitioner }
+		add_war_goal = {
+			holder = root
+			type = wh_errantry_conquest
+			target_state = scope:wh_errantry_petition_capital
+		}
+	}
+	set_global_variable = { name = wh_errantry_war_running days = 14 }	# [#12826] under way from day one, hook or not
+	set_variable = { name = wh_errantry_war_petitioner value = scope:wh_errantry_petitioner }
+	wh_errantry_petition_clear = yes
+	scope:wh_errantry_petitioner = {
+		trigger_event = { id = wh_errantry_war.11 popup = yes }
+	}
+}
+
+# Country scope (the King); needs scope:wh_errantry_petitioner. He refuses (row 7): the duke grows less loyal and
+# colder, is told, and no duke may petition for a year (row 8).
+wh_errantry_petition_refuse = {
+	scope:wh_errantry_petitioner = {
+		add_liberty_desire = 5
+		change_relations = { country = root value = -10 }
+		trigger_event = { id = wh_errantry_war.12 popup = yes }
+	}
+	set_global_variable = { name = wh_errantry_petition_refused days = 365 }
+	wh_errantry_petition_clear = yes
+}
+
+# Country scope (the King). The petition is answered: its two records and the realm's lock come off. Never touches
+# wh_errantry_war_petitioner, which lives until the war's spoils are settled.
+wh_errantry_petition_clear = {
+	if = {
+		limit = { has_variable = wh_errantry_petitioner }
+		remove_variable = wh_errantry_petitioner
+	}
+	if = {
+		limit = { has_variable = wh_errantry_petition_target }
+		remove_variable = wh_errantry_petition_target
+	}
+	if = {
+		limit = { has_global_variable = wh_errantry_petition_open }
+		remove_global_variable = wh_errantry_petition_open
+	}
+}
+
+# #12774 -------------------------------------------------------------------------------------------------------------
+# Bretonnia stays a realm of monarchies. Chris, DM 2026-12-05: "brettonia is a monarchy system, anyone who becomes a
+# non-monarchy should be declared war on by the others to enforce regime change back to monarchy. if they are all
+# non-monarchies then the system collapses" (21:34; Johann's reading confirmed "yes" at 21:36); Q1 "recommendation
+# accepted": the Fay chooses among the loyal monarchic dukes, Grail Knight rulers first, then prestige, by an ordered
+# pick; Q3 "recommendation approved": Bretonnia's own handover. The hook is wh_bretonnia_on_law_activated
+# (common/on_actions/wh_bretonnia_succession_on_actions.txt); the events are wh_bretonnia_succession.5-.8. Every rule is
+# INVENTED. Effects confirmed in docs/effects.log: ordered_country, every_country, every_direct_subject,
+# random_diplomatic_play, add_initiator_backers, create_diplomatic_play, transfer_subject, make_independent,
+# remove_diplomatic_pact, create_diplomatic_pact, set_variable, remove_variable, set_global_variable,
+# remove_global_variable, save_scope_as, trigger_event.
+
+# Country scope (the country whose new law is not a monarchy). It is branded a traitor (once: wh_left_monarchy, cleared
+# when it is a monarchy again); a duke held of the crown is cut loose so the crown can war him (the pact's break effects
+# are empty); a crown passes to the Fay's choice, or the realm collapses; then the crown holder, if there still is one,
+# calls the realm to arms against it.
+wh_bretonnian_left_monarchy = {
+	save_scope_as = wh_traitor
+	set_variable = wh_left_monarchy
+	if = {
+		limit = { wh_holds_bretonnian_crown = yes }
+		set_variable = wh_ducal_traitor
+		wh_bretonnian_crown_forfeit = yes
+	}
+	else = {
+		if = {
+			limit = { wh_is_bretonnian_duke = yes }
+			wh_mark_ducal_treason = yes
+		}
+		else = {
+			set_variable = wh_ducal_traitor
+		}
+		if = {
+			limit = {
+				is_subject_type = subject_type_wh_dukedom
+				overlord ?= { wh_holds_bretonnian_crown = yes }
+			}
+			overlord = {
+				remove_diplomatic_pact = {
+					country = scope:wh_traitor
+					type = wh_dukedom
+				}
+			}
+		}
+		else_if = {	# [#12774 review] a Royal Dukedom, the same; its pact's auto_break_effect takes no truce for this
+			limit = {
+				is_subject_type = subject_type_wh_royal_duchy
+				overlord ?= { wh_holds_bretonnian_crown = yes }
+			}
+			overlord = {
+				remove_diplomatic_pact = {
+					country = scope:wh_traitor
+					type = wh_royal_duchy
+				}
+			}
+		}
+	}
+	global_var:wh_bretonnian_crown_holder ?= {
+		wh_bretonnian_call_to_arms = yes
+	}
+}
+
+# Country scope (the crown holder who left monarchy; scope:wh_traitor). The Fay's ordered pick among the loyal dukes
+# (Q1): a Grail Knight ruler first, then the most prestige. None left: the realm collapses (Q1b).
+wh_bretonnian_crown_forfeit = {
+	ordered_country = {
+		limit = { wh_may_receive_bretonnian_crown = yes }
+		order_by = {
+			value = prestige
+			if = {
+				limit = { ruler ?= { wh_is_grail_knight = yes } }
+				add = 1000000
+			}
+		}
+		position = 0
+		check_range_bounds = no
+		save_scope_as = wh_new_king
+	}
+	if = {
+		limit = { exists = scope:wh_new_king }
+		wh_bretonnian_crown_pass = yes
+	}
+	else = {
+		wh_bretonnian_realm_collapse = yes
+	}
+}
+
+# Country scope (the old crown holder), scope:wh_new_king. The crown and the realm pass (Q3): the new King is freed if he
+# was a subject and is no longer a duke; the marker moves (and with it the errantry realms, #12696); the old holder's
+# Royal Dukedom is a Dukedom again (wh_royal_duchy_end) and every Dukedom of his goes to the new King; every loyal duke not
+# held of anyone is bound to him. A Royal Dukedom the break already freed (#12197) is such a duke. This and
+# wh_bretonnian_realm_collapse are the only things that take the crown from a holder.
+wh_bretonnian_crown_pass = {
+	save_scope_as = wh_old_king
+	scope:wh_new_king = {
+		if = {
+			limit = { is_subject = yes }
+			make_independent = yes
+		}
+		remove_variable = wh_bretonnian_duke
+		wh_set_bretonnian_crown_holder = yes
+		trigger_event = { id = wh_bretonnia_succession.6 popup = yes }
+	}
+	wh_royal_duchy_end = yes
+	wh_uncrowned_king_end = yes
+	every_direct_subject = {
+		limit = { is_subject_type = subject_type_wh_dukedom }
+		save_scope_as = wh_duke_moved
+		scope:wh_new_king = {
+			transfer_subject = scope:wh_duke_moved
+		}
+	}
+	every_country = {
+		limit = {
+			wh_may_receive_bretonnian_crown = yes
+			is_subject = no
+			NOT = { this = scope:wh_new_king }
+		}
+		save_scope_as = wh_duke_bound
+		scope:wh_new_king = {
+			create_diplomatic_pact = {
+				country = scope:wh_duke_bound
+				type = wh_dukedom
+			}
+		}
+	}
+	trigger_event = { id = wh_bretonnia_succession.5 popup = yes }
+}
+
+# Country scope (the old crown holder). No monarchy is left to take the crown (Q1b): every Dukedom, Royal Dukedom and
+# errantry realm of his goes free, and the crown lies vacant. The dukes keep wh_bretonnian_duke, so a later crown (BRE,
+# #12201) can bind them again. The marker is removed and wh_bretonnian_crown_vacant set, so COU's start fallback in
+# wh_country_wears_bretonnian_crown no longer applies.
+wh_bretonnian_realm_collapse = {
+	wh_royal_duchy_end = yes
+	wh_uncrowned_king_end = yes
+	every_direct_subject = {
+		limit = {
+			OR = {
+				is_subject_type = subject_type_wh_dukedom
+				is_subject_type = subject_type_wh_royal_duchy
+				wh_is_errantry_realm = yes
+			}
+		}
+		make_independent = yes
+	}
+	set_global_variable = wh_bretonnian_crown_vacant
+	remove_global_variable = wh_bretonnian_crown_holder
+	trigger_event = { id = wh_bretonnia_succession.8 popup = yes }
+}
+
+# Country scope (the crown holder), scope:wh_traitor. The realm takes up arms (Q2): the crown opens the infamy-free war
+# to take the traitor back (dp_wh_restore_dukedom, whose goal also restores monarchy), with every loyal duke not held of
+# anyone as a backer (the crown's own dukes join through the bond, join_overlord_wars). Nothing if he is already at war
+# with the traitor. The traitor is told (.7). Opened as the Red Duke's breakout opens its play (#12199).
+wh_bretonnian_call_to_arms = {
+	save_scope_as = wh_realm_crown
+	if = {
+		limit = {
+			NOT = { this = scope:wh_traitor }
+			NOT = { has_war_with = scope:wh_traitor }
+		}
+		create_diplomatic_play = {
+			type = dp_wh_restore_dukedom
+			target_country = scope:wh_traitor
+			war = yes
+			add_war_goal = {
+				holder = scope:wh_realm_crown
+				type = wh_restore_dukedom
+				target_country = scope:wh_traitor
+			}
+		}
+		every_country = {
+			limit = {
+				wh_may_receive_bretonnian_crown = yes
+				is_subject = no
+				NOT = { this = scope:wh_traitor }
+			}
+			save_scope_as = wh_realm_backer
+			random_diplomatic_play = {
+				limit = {
+					initiator_is = scope:wh_realm_crown
+					target_is = scope:wh_traitor
+				}
+				add_initiator_backers = { scope:wh_realm_backer }
+			}
+		}
+		scope:wh_traitor = {
+			trigger_event = { id = wh_bretonnia_succession.7 popup = yes }
+		}
+	}
+}

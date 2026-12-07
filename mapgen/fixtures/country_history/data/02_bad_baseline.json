@@ -16,6 +16,13 @@
     "institutions": {
       "institution_schools": 1
     },
+    "companies": [
+      {
+        "type": "company_fx_guild",
+        "state": "STATE_A",
+        "established": null
+      }
+    ],
     "source": "fixture"
   },
   "tags": {

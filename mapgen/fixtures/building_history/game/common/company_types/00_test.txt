@@ -1,0 +1,6 @@
+company_fixture_mill = {
+	building_types = { building_fix_mill }
+}
+company_fixture_unadded = {
+	building_types = { building_fix_mill }
+}
