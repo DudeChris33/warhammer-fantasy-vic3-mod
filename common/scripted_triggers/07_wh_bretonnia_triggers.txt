@@ -556,3 +556,45 @@ wh_one_kingdom_progress_met = {
 	has_global_variable = wh_one_kingdom_absorbed
 	global_var:wh_one_kingdom_absorbed >= 9
 }
+
+# #12697 -------------------------------------------------------------------------------------------------------------
+# A duke petitions the King for an Errantry War (common/diplomatic_actions/62_wh_errantry_petition.txt; the King's answer
+# is wh_errantry_war.10). Chris's table (approved 2026-12-05): rows 1, 2 and 8. Every rule and number is INVENTED.
+# Triggers confirmed in docs/triggers.log: has_variable, has_global_variable, exists, is_subject_of.
+
+# Country scope (the duke). He may petition now (rows 1 and 8): a duke whose King could proclaim an Errantry War, his own
+# five-year wait over, no petition open in the realm and none refused within the year.
+wh_may_petition_errantry_war = {
+	wh_is_bretonnian_duke = yes
+	custom_tooltip = {
+		text = wh_errantry_petition_cooldown_tt
+		NOT = { has_variable = wh_errantry_petition_cooldown }
+	}
+	custom_tooltip = {
+		text = wh_errantry_petition_open_tt
+		NOT = { has_global_variable = wh_errantry_petition_open }
+	}
+	custom_tooltip = {
+		text = wh_errantry_petition_refused_tt
+		NOT = { has_global_variable = wh_errantry_petition_refused }
+	}
+	overlord ?= { wh_may_proclaim_errantry_war = yes }
+}
+
+# Country scope (the King, in wh_errantry_war.10), with scope:target_country and scope:wh_errantry_petitioner saved. The
+# petition can still be granted: the King may proclaim, the enemy is still a fitting target (during the ten-year wait,
+# only Mousillon, as the play's possible), and the petitioner is still his duke.
+wh_errantry_petition_still_valid = {
+	exists = scope:target_country
+	exists = scope:wh_errantry_petitioner
+	wh_may_proclaim_errantry_war = yes
+	wh_is_errantry_war_target = yes
+	trigger_if = {
+		limit = { has_global_variable = wh_errantry_war_cooldown }
+		c:MOU ?= scope:target_country
+	}
+	scope:wh_errantry_petitioner = {
+		wh_is_bretonnian_duke = yes
+		is_subject_of = root
+	}
+}

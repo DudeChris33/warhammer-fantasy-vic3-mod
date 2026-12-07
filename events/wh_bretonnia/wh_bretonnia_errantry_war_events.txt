@@ -292,3 +292,144 @@ wh_errantry_war.21 = {
 		default_option = yes
 	}
 }
+
+# #12697 -------------------------------------------------------------------------------------------------------------
+# A duke's petition (common/diplomatic_actions/62_wh_errantry_petition.txt). Chris's table (approved 2026-12-05): rows
+# 6 and 7. Effects: the # #12697 section of common/scripted_effects/02_wh_bretonnia_effects.txt; triggers: the # #12697
+# section of 07_wh_bretonnia_triggers.txt. Triggers confirmed in docs/triggers.log: has_variable, exists. The AI King's
+# weights are row 6; ai_chance is the engine's seeded draw.
+
+# The Petition (row 6). Root: the King, the day a duke petitions. The petitioner and the enemy come as variables on the
+# King (30 days); if either is no longer fit when he answers, only option (c) shows, at no cost.
+wh_errantry_war.10 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.10.t
+	desc = wh_errantry_war.10.d
+	flavor = wh_errantry_war.10.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	immediate = {
+		var:wh_errantry_petitioner ?= { save_scope_as = wh_errantry_petitioner }
+		var:wh_errantry_petition_target ?= { save_scope_as = target_country }
+	}
+
+	option = {	# (a) proclaim the Errantry War
+		name = wh_errantry_war.10.a
+		trigger = {
+			wh_errantry_petition_still_valid = yes
+		}
+		custom_tooltip = wh_errantry_war.10.a.tt
+		wh_errantry_petition_proclaim = yes
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { wh_errantry_war_ai_can_win = yes }
+				add = 70
+			}
+		}
+	}
+
+	option = {	# (b) refuse the petition
+		name = wh_errantry_war.10.b
+		default_option = yes
+		trigger = {
+			wh_errantry_petition_still_valid = yes
+		}
+		wh_errantry_petition_refuse = yes
+		ai_chance = {
+			base = 95
+			modifier = {
+				trigger = { wh_errantry_war_ai_can_win = yes }
+				add = -70
+			}
+		}
+	}
+
+	option = {	# (c) the moment has passed: the enemy or the duke is no longer fit, or the King may not proclaim
+		name = wh_errantry_war.10.c
+		trigger = {
+			NOT = { wh_errantry_petition_still_valid = yes }
+		}
+		wh_errantry_petition_clear = yes
+	}
+}
+
+# The King Proclaims (row 4). Root: the duke who petitioned, the day the King proclaims.
+wh_errantry_war.11 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.11.t
+	desc = wh_errantry_war.11.d
+	flavor = wh_errantry_war.11.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_errantry_war.11.a
+		default_option = yes
+		custom_tooltip = wh_errantry_war.11.a.tt
+	}
+}
+
+# The King Refuses (row 7). Root: the duke who petitioned, the day the King refuses; the liberty desire and relations
+# are already applied (wh_errantry_petition_refuse) and shown on the King's option.
+wh_errantry_war.12 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.12.t
+	desc = wh_errantry_war.12.d
+	flavor = wh_errantry_war.12.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_errantry_war.12.a
+		default_option = yes
+	}
+}
+
+# Hidden. Root: the King, two days after an Errantry War's play ended (wh_errantry_war_spoils). A petitioned war that
+# took nothing never shows .20, so its petitioner record is cleared here; while spoils still await the King's answer, the
+# trigger fails and .20's options clear it instead (wh_errantry_spoils_clear).
+wh_errantry_war.13 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_variable = wh_errantry_war_petitioner
+		wh_has_errantry_spoils = no
+	}
+
+	immediate = {
+		remove_variable = wh_errantry_war_petitioner
+	}
+}
