@@ -12,3 +12,31 @@ wh_bretonnia_succession_on_new_ruler = {
 		owner = { wh_crown_on_new_ruler = yes }
 	}
 }
+
+# [#12774] Bretonnia stays a realm of monarchies. Called from on_law_activated's on_actions list in
+# 00_code_on_actions.txt, tagged [#12774]. Root = the law; owner = its country (vanilla's own comment on the hook).
+# Membership is tested first, so every other law change in the world costs one variable read. A country that leaves
+# monarchy is handled once (wh_left_monarchy); a monarchy again by its own hand, it may be handled again.
+wh_bretonnia_on_law_activated = {
+	trigger = {
+		owner ?= { wh_is_bretonnian_realm_member = yes }
+	}
+	effect = {
+		owner = {
+			if = {
+				limit = {
+					country_has_monarchy_law = no
+					NOT = { has_variable = wh_left_monarchy }
+				}
+				wh_bretonnian_left_monarchy = yes
+			}
+			else_if = {
+				limit = {
+					country_has_monarchy_law = yes
+					has_variable = wh_left_monarchy
+				}
+				remove_variable = wh_left_monarchy
+			}
+		}
+	}
+}

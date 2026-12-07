@@ -96,13 +96,15 @@ wh_pop_estates_bar_officers = {
 # (common/history/global/01_wh_bretonnia_global.txt). The government pick runs during country history, before that, so
 # without the fallback COU would start as a Duke. Same shape as the Empire's wh_country_wears_imperial_crown
 # (04_wh_government_triggers.txt, #12135). Once the crown is set, only the holder passes, so a crown move (#12197)
-# carries the title. Never remove wh_bretonnian_crown_holder: once it is gone, COU passes again as if the crown were
-# unset (the Empire keeps a separate never-removed flag, wh_imperial_crown_seated, for the same reason).
+# carries the title. Only the realm's collapse removes wh_bretonnian_crown_holder (#12774), and it sets the never-removed
+# wh_bretonnian_crown_vacant first, so COU does not pass again as if the crown were unset (the Empire keeps
+# wh_imperial_crown_seated for the same reason).
 wh_country_wears_bretonnian_crown = {
 	OR = {
 		wh_holds_bretonnian_crown = yes
 		AND = {
 			NOT = { has_global_variable = wh_bretonnian_crown_holder }
+			NOT = { has_global_variable = wh_bretonnian_crown_vacant }	# [#12774]
 			c:COU ?= this
 		}
 	}
@@ -597,4 +599,29 @@ wh_errantry_petition_still_valid = {
 		wh_is_bretonnian_duke = yes
 		is_subject_of = root
 	}
+}
+
+# #12774 -------------------------------------------------------------------------------------------------------------
+# Bretonnia stays a realm of monarchies (Chris, DM 2026-12-05 21:34-21:36): a Bretonnian country that leaves monarchy is
+# a traitor, the realm wars it back, a crown that leaves passes to the Fay's choice, and with no monarchy left the realm
+# collapses. Effects: the # #12774 section of 02_wh_bretonnia_effects.txt. Every rule is INVENTED. Triggers confirmed in
+# docs/triggers.log: has_variable, has_global_variable, is_subject_type, has_war_with, is_subject. Monarchy is
+# country_has_monarchy_law (common/scripted_triggers/00_scripted_triggers.txt: law_monarchy or law_social_monarchy).
+
+# Country scope. A country of the realm whose change of government matters: the crown holder, a duke, or a country already
+# branded a traitor (a Royal Dukedom's break, #12197, may brand it before the law hook runs).
+wh_is_bretonnian_realm_member = {
+	OR = {
+		wh_holds_bretonnian_crown = yes
+		wh_is_bretonnian_duke = yes
+		has_variable = wh_ducal_traitor
+	}
+}
+
+# Country scope. Who the Fay Enchantress may give the crown (Q1), and who answers the realm's call to arms: a loyal
+# duke, still a monarchy.
+wh_may_receive_bretonnian_crown = {
+	wh_is_bretonnian_duke = yes
+	NOT = { has_variable = wh_ducal_traitor }
+	country_has_monarchy_law = yes
 }

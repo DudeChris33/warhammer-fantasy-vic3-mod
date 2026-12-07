@@ -699,7 +699,10 @@ wh_royal_duchy_break = {
 	save_scope_as = wh_royal_duchy_crown
 	scope:target_country = {
 		if = {
-			limit = { country_has_monarchy_law = no }
+			limit = {
+				country_has_monarchy_law = no
+				wh_is_bretonnian_duke = yes	# [#12774 review] not twice, if wh_bretonnian_left_monarchy branded it first
+			}
 			wh_mark_ducal_treason = yes
 		}
 	}
@@ -1170,5 +1173,198 @@ wh_errantry_petition_clear = {
 	if = {
 		limit = { has_global_variable = wh_errantry_petition_open }
 		remove_global_variable = wh_errantry_petition_open
+	}
+}
+
+# #12774 -------------------------------------------------------------------------------------------------------------
+# Bretonnia stays a realm of monarchies. Chris, DM 2026-12-05: "brettonia is a monarchy system, anyone who becomes a
+# non-monarchy should be declared war on by the others to enforce regime change back to monarchy. if they are all
+# non-monarchies then the system collapses" (21:34; Johann's reading confirmed "yes" at 21:36); Q1 "recommendation
+# accepted": the Fay chooses among the loyal monarchic dukes, Grail Knight rulers first, then prestige, by an ordered
+# pick; Q3 "recommendation approved": Bretonnia's own handover. The hook is wh_bretonnia_on_law_activated
+# (common/on_actions/wh_bretonnia_succession_on_actions.txt); the events are wh_bretonnia_succession.5-.8. Every rule is
+# INVENTED. Effects confirmed in docs/effects.log: ordered_country, every_country, every_direct_subject,
+# random_diplomatic_play, add_initiator_backers, create_diplomatic_play, transfer_subject, make_independent,
+# remove_diplomatic_pact, create_diplomatic_pact, set_variable, remove_variable, set_global_variable,
+# remove_global_variable, save_scope_as, trigger_event.
+
+# Country scope (the country whose new law is not a monarchy). It is branded a traitor (once: wh_left_monarchy, cleared
+# when it is a monarchy again); a duke held of the crown is cut loose so the crown can war him (the pact's break effects
+# are empty); a crown passes to the Fay's choice, or the realm collapses; then the crown holder, if there still is one,
+# calls the realm to arms against it.
+wh_bretonnian_left_monarchy = {
+	save_scope_as = wh_traitor
+	set_variable = wh_left_monarchy
+	if = {
+		limit = { wh_holds_bretonnian_crown = yes }
+		set_variable = wh_ducal_traitor
+		wh_bretonnian_crown_forfeit = yes
+	}
+	else = {
+		if = {
+			limit = { wh_is_bretonnian_duke = yes }
+			wh_mark_ducal_treason = yes
+		}
+		else = {
+			set_variable = wh_ducal_traitor
+		}
+		if = {
+			limit = {
+				is_subject_type = subject_type_wh_dukedom
+				overlord ?= { wh_holds_bretonnian_crown = yes }
+			}
+			overlord = {
+				remove_diplomatic_pact = {
+					country = scope:wh_traitor
+					type = wh_dukedom
+				}
+			}
+		}
+		else_if = {	# [#12774 review] a Royal Dukedom, the same; its pact's auto_break_effect takes no truce for this
+			limit = {
+				is_subject_type = subject_type_wh_royal_duchy
+				overlord ?= { wh_holds_bretonnian_crown = yes }
+			}
+			overlord = {
+				remove_diplomatic_pact = {
+					country = scope:wh_traitor
+					type = wh_royal_duchy
+				}
+			}
+		}
+	}
+	global_var:wh_bretonnian_crown_holder ?= {
+		wh_bretonnian_call_to_arms = yes
+	}
+}
+
+# Country scope (the crown holder who left monarchy; scope:wh_traitor). The Fay's ordered pick among the loyal dukes
+# (Q1): a Grail Knight ruler first, then the most prestige. None left: the realm collapses (Q1b).
+wh_bretonnian_crown_forfeit = {
+	ordered_country = {
+		limit = { wh_may_receive_bretonnian_crown = yes }
+		order_by = {
+			value = prestige
+			if = {
+				limit = { ruler ?= { wh_is_grail_knight = yes } }
+				add = 1000000
+			}
+		}
+		position = 0
+		check_range_bounds = no
+		save_scope_as = wh_new_king
+	}
+	if = {
+		limit = { exists = scope:wh_new_king }
+		wh_bretonnian_crown_pass = yes
+	}
+	else = {
+		wh_bretonnian_realm_collapse = yes
+	}
+}
+
+# Country scope (the old crown holder), scope:wh_new_king. The crown and the realm pass (Q3): the new King is freed if he
+# was a subject and is no longer a duke; the marker moves (and with it the errantry realms, #12696); the old holder's
+# Royal Dukedom is a Dukedom again (wh_royal_duchy_end) and every Dukedom of his goes to the new King; every loyal duke not
+# held of anyone is bound to him. A Royal Dukedom the break already freed (#12197) is such a duke. This and
+# wh_bretonnian_realm_collapse are the only things that take the crown from a holder.
+wh_bretonnian_crown_pass = {
+	save_scope_as = wh_old_king
+	scope:wh_new_king = {
+		if = {
+			limit = { is_subject = yes }
+			make_independent = yes
+		}
+		remove_variable = wh_bretonnian_duke
+		wh_set_bretonnian_crown_holder = yes
+		trigger_event = { id = wh_bretonnia_succession.6 popup = yes }
+	}
+	wh_royal_duchy_end = yes
+	wh_uncrowned_king_end = yes
+	every_direct_subject = {
+		limit = { is_subject_type = subject_type_wh_dukedom }
+		save_scope_as = wh_duke_moved
+		scope:wh_new_king = {
+			transfer_subject = scope:wh_duke_moved
+		}
+	}
+	every_country = {
+		limit = {
+			wh_may_receive_bretonnian_crown = yes
+			is_subject = no
+			NOT = { this = scope:wh_new_king }
+		}
+		save_scope_as = wh_duke_bound
+		scope:wh_new_king = {
+			create_diplomatic_pact = {
+				country = scope:wh_duke_bound
+				type = wh_dukedom
+			}
+		}
+	}
+	trigger_event = { id = wh_bretonnia_succession.5 popup = yes }
+}
+
+# Country scope (the old crown holder). No monarchy is left to take the crown (Q1b): every Dukedom, Royal Dukedom and
+# errantry realm of his goes free, and the crown lies vacant. The dukes keep wh_bretonnian_duke, so a later crown (BRE,
+# #12201) can bind them again. The marker is removed and wh_bretonnian_crown_vacant set, so COU's start fallback in
+# wh_country_wears_bretonnian_crown no longer applies.
+wh_bretonnian_realm_collapse = {
+	wh_royal_duchy_end = yes
+	wh_uncrowned_king_end = yes
+	every_direct_subject = {
+		limit = {
+			OR = {
+				is_subject_type = subject_type_wh_dukedom
+				is_subject_type = subject_type_wh_royal_duchy
+				wh_is_errantry_realm = yes
+			}
+		}
+		make_independent = yes
+	}
+	set_global_variable = wh_bretonnian_crown_vacant
+	remove_global_variable = wh_bretonnian_crown_holder
+	trigger_event = { id = wh_bretonnia_succession.8 popup = yes }
+}
+
+# Country scope (the crown holder), scope:wh_traitor. The realm takes up arms (Q2): the crown opens the infamy-free war
+# to take the traitor back (dp_wh_restore_dukedom, whose goal also restores monarchy), with every loyal duke not held of
+# anyone as a backer (the crown's own dukes join through the bond, join_overlord_wars). Nothing if he is already at war
+# with the traitor. The traitor is told (.7). Opened as the Red Duke's breakout opens its play (#12199).
+wh_bretonnian_call_to_arms = {
+	save_scope_as = wh_realm_crown
+	if = {
+		limit = {
+			NOT = { this = scope:wh_traitor }
+			NOT = { has_war_with = scope:wh_traitor }
+		}
+		create_diplomatic_play = {
+			type = dp_wh_restore_dukedom
+			target_country = scope:wh_traitor
+			war = yes
+			add_war_goal = {
+				holder = scope:wh_realm_crown
+				type = wh_restore_dukedom
+				target_country = scope:wh_traitor
+			}
+		}
+		every_country = {
+			limit = {
+				wh_may_receive_bretonnian_crown = yes
+				is_subject = no
+				NOT = { this = scope:wh_traitor }
+			}
+			save_scope_as = wh_realm_backer
+			random_diplomatic_play = {
+				limit = {
+					initiator_is = scope:wh_realm_crown
+					target_is = scope:wh_traitor
+				}
+				add_initiator_backers = { scope:wh_realm_backer }
+			}
+		}
+		scope:wh_traitor = {
+			trigger_event = { id = wh_bretonnia_succession.7 popup = yes }
+		}
 	}
 }

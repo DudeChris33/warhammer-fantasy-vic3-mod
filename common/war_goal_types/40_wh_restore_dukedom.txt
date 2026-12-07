@@ -67,6 +67,11 @@ wh_restore_dukedom = {
 			remove_variable = wh_ducal_traitor
 			remove_variable = wh_duke_freed	# [#12810]
 			set_variable = wh_bretonnian_duke
+			if = {	# [#12774] Bretonnia is a realm of monarchies: the traitor is a monarchy again
+				limit = { country_has_monarchy_law = no }
+				activate_law = law_type:law_monarchy
+			}
+			remove_variable = wh_left_monarchy	# [#12774]
 			if = {	# [#12201] retaken while the One Kingdom road is under way: the crown may absorb him (row A4, broken)
 				limit = { global_var:wh_bretonnian_crown_holder ?= { has_journal_entry = je_wh_bretonnia_one_kingdom } }
 				set_variable = wh_one_kingdom_retaken
