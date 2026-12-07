@@ -598,6 +598,7 @@ wh_errantry_petition_still_valid = {
 	scope:wh_errantry_petitioner = {
 		wh_is_bretonnian_duke = yes
 		is_subject_of = root
+		NOT = { is_subject_type = subject_type_wh_royal_duchy }	# [#12826] crowned while his petition was open
 	}
 }
 

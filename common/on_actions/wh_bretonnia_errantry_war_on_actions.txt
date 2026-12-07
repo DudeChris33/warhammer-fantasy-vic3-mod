@@ -26,3 +26,16 @@ wh_bretonnia_errantry_war_on_battle_won = {
 		}
 	}
 }
+
+# [#12826] Called from on_diplomatic_play_started's on_actions list in 00_code_on_actions.txt. Root = the play
+# (vanilla's comment on the hook). An Errantry War is marked under way from the day its play starts, whether the King
+# proclaims it from the lens or on a duke's petition, so no second one can start before the play's first weekly pulse.
+# Trigger confirmed in docs/triggers.log: is_diplomatic_play_type.
+wh_bretonnia_errantry_war_on_play_started = {
+	trigger = {
+		is_diplomatic_play_type = dp_wh_errantry_war
+	}
+	effect = {
+		wh_errantry_war_play_pulse = yes
+	}
+}

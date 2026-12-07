@@ -761,7 +761,8 @@ wh_crown_grail_won = {
 # common/on_actions/wh_bretonnia_errantry_war_on_actions.txt. Chris's table rulings: Steve's comment 241804 on #12196.
 # Every rule and number is INVENTED. The war's markers, all global (one Errantry War at a time, whoever holds the crown):
 #   wh_errantry_war_running: a play or war is under way (14 days at a time while the play is talked out, then for the
-#     whole war), read by wh_may_proclaim_errantry_war;
+#     whole war), read by wh_may_proclaim_errantry_war; set from the play's first day by on_diplomatic_play_started
+#     (wh_bretonnia_errantry_war_on_play_started) and by wh_errantry_petition_proclaim [#12826];
 #   wh_errantry_war_at_war: the play has become a war;
 #   wh_errantry_war_target: the enemy, read by the battle hook;
 #   wh_errantry_war_cooldown: ten years from the end of the last (row 10).
@@ -1140,6 +1141,7 @@ wh_errantry_petition_proclaim = {
 			target_state = scope:wh_errantry_petition_capital
 		}
 	}
+	set_global_variable = { name = wh_errantry_war_running days = 14 }	# [#12826] under way from day one, hook or not
 	set_variable = { name = wh_errantry_war_petitioner value = scope:wh_errantry_petitioner }
 	wh_errantry_petition_clear = yes
 	scope:wh_errantry_petitioner = {

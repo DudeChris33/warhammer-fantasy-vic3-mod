@@ -452,6 +452,10 @@ on_spreading_technology = {
 # scope:initiator = Initiator of the play
 # scope:target = Target of the play
 on_diplomatic_play_started = {
+	# [#12826] common/on_actions/wh_bretonnia_errantry_war_on_actions.txt
+	on_actions = {
+		wh_bretonnia_errantry_war_on_play_started
+	}
 	effect = {
 		# [#10328] 1.15: a subject whose own overlord turns on it starts looking for the exit
 		# (vanilla's other branches in this hook are Indian-federation, Egyptian-crisis and unification-supporter content)
