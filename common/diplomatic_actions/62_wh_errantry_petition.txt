@@ -20,6 +20,7 @@ wh_petition_errantry_war = {
 	}
 
 	potential = {	# row 2: a fitting enemy for the King (the play's own rule; during the ten-year wait, only Mousillon)
+		NOT = { is_subject_type = subject_type_wh_royal_duchy }	# [#12826] the King's own duchy never petitions him
 		overlord ?= { wh_is_errantry_war_target = yes }
 		scope:target_country = {
 			NOT = { is_subject_of = root.overlord }
