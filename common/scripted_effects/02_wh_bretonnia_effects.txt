@@ -416,16 +416,12 @@ wh_red_duke_breakout = {
 				exists = c:AQU.capital
 				NOT = { has_war_with = c:AQU }
 			}
+			# The play type supplies the primary goal; adding it again lists it twice (#13007).
 			create_diplomatic_play = {
 				name = wh_bretonnia_mousillon_breakout
 				target_country = c:AQU
 				type = dp_conquer_state
 				target_state = c:AQU.capital
-				add_war_goal = {
-					holder = c:MOU
-					type = conquer_state
-					target_state = c:AQU.capital
-				}
 			}
 		}
 	}
@@ -1220,15 +1216,12 @@ wh_errantry_petition_proclaim = {
 	scope:target_country = {
 		capital = { save_scope_as = wh_errantry_petition_capital }
 	}
+	# The play type supplies the primary goal; adding it again lists it twice (#13007).
 	create_diplomatic_play = {
 		type = dp_wh_errantry_war
 		target_country = scope:target_country
+		target_state = scope:wh_errantry_petition_capital
 		add_initiator_backers = { scope:wh_errantry_petitioner }
-		add_war_goal = {
-			holder = root
-			type = wh_errantry_conquest
-			target_state = scope:wh_errantry_petition_capital
-		}
 	}
 	set_global_variable = { name = wh_errantry_war_running days = 14 }	# [#12826] under way from day one, hook or not
 	set_variable = { name = wh_errantry_war_petitioner value = scope:wh_errantry_petitioner }
@@ -1429,15 +1422,11 @@ wh_bretonnian_call_to_arms = {
 			NOT = { this = scope:wh_traitor }
 			NOT = { has_war_with = scope:wh_traitor }
 		}
+		# The play type supplies the primary goal; adding it again lists it twice (#13007).
 		create_diplomatic_play = {
 			type = dp_wh_restore_dukedom
 			target_country = scope:wh_traitor
 			war = yes
-			add_war_goal = {
-				holder = scope:wh_realm_crown
-				type = wh_restore_dukedom
-				target_country = scope:wh_traitor
-			}
 		}
 		every_country = {
 			limit = {
