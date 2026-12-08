@@ -236,8 +236,8 @@ wh_bretonnia_succession.6 = {
 	}
 }
 
-# The Realm Takes Up Arms. Root: the country that left monarchy, the day the crown opens the war on it
-# (wh_bretonnian_call_to_arms).
+# The Realm Takes Up Arms. Root: the country that left monarchy, the day after the crown opens the war on it
+# (wh_bretonnian_call_to_arms; a day later since #13008).
 wh_bretonnia_succession.7 = {
 	type = country_event
 	placement = root
