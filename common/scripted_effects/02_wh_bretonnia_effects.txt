@@ -136,6 +136,7 @@ wh_grail_quest_end = {
 # Effects confirmed in docs/effects.log: add_liberty_desire (does nothing unless the scope is a subject), change_relations,
 # set_variable, remove_variable, add_modifier, remove_modifier, random_list, random_country, trigger_event,
 # set_global_variable.
+# Trigger confirmed in docs/triggers.log: has_modifier (2749), the guard before every remove_modifier (#13004).
 
 # Country scope (the crown holder); WINNER and LOSER are scope:wh_feud_a and scope:wh_feud_b, in either order. The
 # King's judgment: the loser resents it (liberty desire +5) and the two dukes think worse of each other (-10).
@@ -165,7 +166,10 @@ wh_feud_trial_by_combat = {
 # Any scope; VICTOR and VANQUISHED are the two dukes. Called only by wh_feud_trial_by_combat.
 wh_feud_trial_outcome = {
 	$VICTOR$ = {
-		remove_modifier = wh_trial_victor
+		if = {
+			limit = { has_modifier = wh_trial_victor }
+			remove_modifier = wh_trial_victor
+		}
 		add_modifier = { name = wh_trial_victor days = normal_modifier_time }
 	}
 	$VANQUISHED$ = {
@@ -179,12 +183,18 @@ wh_feud_trial_outcome = {
 # wh_feud_left_to_fester (60 days) gives the dukes' event .20 its fester text.
 wh_feud_fester = {
 	scope:wh_feud_a = {
-		remove_modifier = wh_feud_festering
+		if = {
+			limit = { has_modifier = wh_feud_festering }
+			remove_modifier = wh_feud_festering
+		}
 		add_modifier = { name = wh_feud_festering days = normal_modifier_time }
 		set_variable = { name = wh_feud_festering_with value = scope:wh_feud_b days = 1825 }
 	}
 	scope:wh_feud_b = {
-		remove_modifier = wh_feud_festering
+		if = {
+			limit = { has_modifier = wh_feud_festering }
+			remove_modifier = wh_feud_festering
+		}
 		add_modifier = { name = wh_feud_festering days = normal_modifier_time }
 		set_variable = { name = wh_feud_festering_with value = scope:wh_feud_a days = 1825 }
 	}
@@ -213,7 +223,10 @@ wh_feud_tournament_clear = {
 			has_modifier = wh_feud_festering
 		}
 		var:wh_feud_festering_with ?= {
-			remove_modifier = wh_feud_festering
+			if = {
+				limit = { has_modifier = wh_feud_festering }
+				remove_modifier = wh_feud_festering
+			}
 			remove_variable = wh_feud_festering_with
 		}
 		remove_modifier = wh_feud_festering
@@ -241,14 +254,17 @@ wh_feud_pulse_orcs_come_down = {
 
 # Country scope (a duke who borders the Massif Orcal). He holds the walls: each of his states that borders the Massif
 # carries wh_orcs_held_the_walls for five years (wh_bretonnia_border.10, and .11 when the King refuses his call).
-# every_scope_state is docs/effects.log; any_neighbouring_state docs/triggers.log.
+# every_scope_state is docs/effects.log; any_neighbouring_state and has_modifier (2749, #13004) docs/triggers.log.
 wh_orcs_hold_the_walls = {
 	every_scope_state = {
 		limit = {
 			exists = c:MOR	# [#13005] ?= guards only the left side; an absent c:MOR on the right logs an error
 			any_neighbouring_state = { owner = c:MOR }
 		}
-		remove_modifier = wh_orcs_held_the_walls
+		if = {
+			limit = { has_modifier = wh_orcs_held_the_walls }
+			remove_modifier = wh_orcs_held_the_walls
+		}
 		add_modifier = { name = wh_orcs_held_the_walls days = normal_modifier_time }
 	}
 }
@@ -263,6 +279,7 @@ wh_orcs_hold_the_walls = {
 # common/history/global/01_wh_bretonnia_global.txt), so it survives a change of crown; the journal's bar mirrors it.
 # Effects confirmed in docs/effects.log: every_country, add_modifier, remove_modifier, change_global_variable,
 # set_global_variable, set_bar_progress (journal_entry), trigger_event, create_diplomatic_play. Event target: capital.
+# Trigger confirmed in docs/triggers.log: has_modifier (2749), the guard before every remove_modifier (#13004).
 
 # Country scope (the crown holder). Renews the cordon for a year: each duke who borders Mousillon pays its upkeep, eased
 # while the crown has strengthened the towers this year (global variable wh_cordon_strengthened, wh_bretonnia_mousillon.1);
@@ -270,8 +287,14 @@ wh_orcs_hold_the_walls = {
 wh_cordon_apply = {
 	every_country = {
 		limit = { wh_is_bretonnian_duke = yes }
-		remove_modifier = wh_cordon_upkeep
-		remove_modifier = wh_cordon_upkeep_eased
+		if = {
+			limit = { has_modifier = wh_cordon_upkeep }
+			remove_modifier = wh_cordon_upkeep
+		}
+		if = {
+			limit = { has_modifier = wh_cordon_upkeep_eased }
+			remove_modifier = wh_cordon_upkeep_eased
+		}
 		if = {
 			limit = { wh_borders_mousillon = yes }
 			if = {
@@ -283,7 +306,10 @@ wh_cordon_apply = {
 			}
 		}
 	}
-	remove_modifier = wh_cordon_kept
+	if = {
+		limit = { has_modifier = wh_cordon_kept }
+		remove_modifier = wh_cordon_kept
+	}
 	add_modifier = { name = wh_cordon_kept days = 366 }
 }
 
@@ -291,11 +317,23 @@ wh_cordon_apply = {
 wh_cordon_lift = {
 	every_country = {
 		limit = { wh_is_bretonnian_duke = yes }
-		remove_modifier = wh_cordon_upkeep
-		remove_modifier = wh_cordon_upkeep_eased
+		if = {
+			limit = { has_modifier = wh_cordon_upkeep }
+			remove_modifier = wh_cordon_upkeep
+		}
+		if = {
+			limit = { has_modifier = wh_cordon_upkeep_eased }
+			remove_modifier = wh_cordon_upkeep_eased
+		}
 	}
-	remove_modifier = wh_cordon_kept
-	remove_modifier = wh_cordon_strengthened
+	if = {
+		limit = { has_modifier = wh_cordon_kept }
+		remove_modifier = wh_cordon_kept
+	}
+	if = {
+		limit = { has_modifier = wh_cordon_strengthened }
+		remove_modifier = wh_cordon_strengthened
+	}
 }
 
 # Country scope (the crown holder). The journal's bar shows the global stirring.
@@ -410,7 +448,10 @@ wh_mousillon_redemption_begins = {
 		set_global_variable = wh_mousillon_exemption_used
 	}
 	set_global_variable = wh_mousillon_redemption_war
-	remove_modifier = wh_knights_demand_redemption
+	if = {
+		limit = { has_modifier = wh_knights_demand_redemption }
+		remove_modifier = wh_knights_demand_redemption
+	}
 	trigger_event = { id = wh_bretonnia_mousillon.5 popup = yes }
 }
 
@@ -460,8 +501,14 @@ wh_mousillon_restore = {
 				}
 			}
 			set_global_variable = wh_mousillon_restored
-			remove_modifier = wh_knights_demand_redemption
-			remove_modifier = wh_mousillon_redeemed
+			if = {
+				limit = { has_modifier = wh_knights_demand_redemption }
+				remove_modifier = wh_knights_demand_redemption
+			}
+			if = {
+				limit = { has_modifier = wh_mousillon_redeemed }
+				remove_modifier = wh_mousillon_redeemed
+			}
 			add_modifier = { name = wh_mousillon_redeemed days = 3650 }
 		}
 	}
@@ -636,6 +683,7 @@ wh_errantry_follow_crown = {
 # Chris, 2026-12-05: "Use our own Royal Dukedom") and a Dukedom again at the next accession.
 # Effects confirmed in docs/effects.log: transfer_character, set_character_as_ruler, set_heir, change_subject_type,
 # add_modifier, remove_modifier, set_variable, remove_variable, save_scope_as, trigger_event. Event target: ruler.
+# Trigger confirmed in docs/triggers.log: has_modifier (2749), the guard before every remove_modifier (#13004).
 
 # Country scope (the crown holder): a new ruler. The royal duchy of the last reign goes back to a Dukedom and the last
 # reign's Uncrowned King modifier ends; then a Grail Knight rules with nothing more, the Fay Enchantress crowns a Grail
@@ -734,7 +782,10 @@ wh_royal_duchy_end = {
 
 # Country scope (the crown holder): the King rules uncrowned (table line 4). Removed before added, so nothing stacks.
 wh_uncrowned_king_begin = {
-	remove_modifier = wh_uncrowned_king
+	if = {
+		limit = { has_modifier = wh_uncrowned_king }
+		remove_modifier = wh_uncrowned_king
+	}
 	add_modifier = { name = wh_uncrowned_king }
 }
 
@@ -777,6 +828,7 @@ wh_crown_grail_won = {
 # change_variable, add_modifier, remove_modifier, add_journal_entry, trigger_event, every_scope_play_involved,
 # every_country, every_scope_character, save_scope_as, random_list. Event targets (docs/event_targets.log): initiator,
 # target (diplomatic play), owner.
+# Trigger confirmed in docs/triggers.log: has_modifier (2749), the guard before every remove_modifier (#13004).
 
 # Diplomatic play scope (dp_wh_errantry_war's on_weekly_pulse). While the play is talked out, it keeps the realm's
 # Errantry War marked as running; once it is a war, the war keeps it.
@@ -801,7 +853,10 @@ wh_errantry_war_play_begins = {
 			is_subject_of = scope:wh_errantry_king
 			NOT = { is_diplomatic_play_enemy_of = scope:wh_errantry_king }
 		}
-		remove_modifier = wh_errantry_war_answered
+		if = {
+			limit = { has_modifier = wh_errantry_war_answered }
+			remove_modifier = wh_errantry_war_answered
+		}
 		add_modifier = { name = wh_errantry_war_answered }
 	}
 }
@@ -814,7 +869,10 @@ wh_errantry_war_begin = {
 	set_global_variable = { name = wh_errantry_war_target value = scope:wh_errantry_war_foe }
 	remove_variable = wh_errantry_war_won
 	remove_variable = wh_errantry_war_over
-	remove_modifier = wh_errantry_war_proclaimed
+	if = {
+		limit = { has_modifier = wh_errantry_war_proclaimed }
+		remove_modifier = wh_errantry_war_proclaimed
+	}
 	add_modifier = { name = wh_errantry_war_proclaimed }
 	add_journal_entry = { type = je_wh_bretonnia_errantry_war target = scope:wh_errantry_war_foe }
 	trigger_event = { id = wh_errantry_war.1 popup = yes }
@@ -841,7 +899,10 @@ wh_errantry_mark_victor = {
 # Country scope (the King). The war is over, won or lost: every marker and war-time modifier comes off, and the ten-year
 # wait begins (row 10). Safe to run when the war never began (a demand accepted).
 wh_errantry_war_close = {
-	remove_modifier = wh_errantry_war_proclaimed
+	if = {
+		limit = { has_modifier = wh_errantry_war_proclaimed }
+		remove_modifier = wh_errantry_war_proclaimed
+	}
 	every_country = {
 		limit = { has_modifier = wh_errantry_war_answered }
 		remove_modifier = wh_errantry_war_answered
@@ -884,7 +945,10 @@ wh_errantry_war_victory = {
 			remove_variable = wh_errantry_served
 		}
 	}
-	remove_modifier = wh_errantry_war_triumph
+	if = {
+		limit = { has_modifier = wh_errantry_war_triumph }
+		remove_modifier = wh_errantry_war_triumph
+	}
 	add_modifier = { name = wh_errantry_war_triumph days = 3650 }
 }
 
@@ -904,7 +968,10 @@ wh_errantry_war_defeat = {
 			remove_variable = wh_errantry_served
 		}
 	}
-	remove_modifier = wh_errantry_war_host_lost
+	if = {
+		limit = { has_modifier = wh_errantry_war_host_lost }
+		remove_modifier = wh_errantry_war_host_lost
+	}
 	add_modifier = { name = wh_errantry_war_host_lost days = 3650 }
 }
 
@@ -914,6 +981,7 @@ wh_errantry_war_defeat = {
 # Effects confirmed in docs/effects.log: annex_with_incorporation, set_global_variable, change_global_variable,
 # set_bar_progress, add_modifier, remove_modifier, add_liberty_desire, every_subject_or_below, trigger_event,
 # set_variable, remove_variable, remove_global_variable, every_country, exile_character, random_list.
+# Trigger confirmed in docs/triggers.log: has_modifier (2749), the guard before every remove_modifier (#13004).
 
 # Country scope (the crown holder). The bar shows the global count, so it carries over a change of crown.
 wh_one_kingdom_sync_bar = {
@@ -937,14 +1005,20 @@ wh_absorb_duke = {
 		set_global_variable = { name = wh_one_kingdom_absorbed value = 0 }
 	}
 	change_global_variable = { name = wh_one_kingdom_absorbed add = 1 }
-	remove_modifier = wh_one_kingdom_crown_strained
+	if = {
+		limit = { has_modifier = wh_one_kingdom_crown_strained }
+		remove_modifier = wh_one_kingdom_crown_strained
+	}
 	add_modifier = {
 		name = wh_one_kingdom_crown_strained
 		days = 1825
 		multiplier = global_var:wh_one_kingdom_absorbed
 	}
 	ig:ig_landowners ?= {
-		remove_modifier = wh_one_kingdom_knights_grievance
+		if = {
+			limit = { has_modifier = wh_one_kingdom_knights_grievance }
+			remove_modifier = wh_one_kingdom_knights_grievance
+		}
 		add_modifier = { name = wh_one_kingdom_knights_grievance days = 1825 }
 	}
 	every_subject_or_below = {
@@ -976,10 +1050,16 @@ wh_absorb_duke = {
 # (#12197, wh_crown_on_new_ruler) finds the next King. random_list is the engine's seeded draw.
 wh_one_kingdom_press_on = {
 	ig:ig_devout ?= {
-		remove_modifier = wh_one_kingdom_fay_defied
+		if = {
+			limit = { has_modifier = wh_one_kingdom_fay_defied }
+			remove_modifier = wh_one_kingdom_fay_defied
+		}
 		add_modifier = { name = wh_one_kingdom_fay_defied days = 1825 }
 	}
-	remove_modifier = wh_one_kingdom_lady_displeased
+	if = {
+		limit = { has_modifier = wh_one_kingdom_lady_displeased }
+		remove_modifier = wh_one_kingdom_lady_displeased
+	}
 	add_modifier = { name = wh_one_kingdom_lady_displeased days = 3650 }
 	if = {
 		limit = { has_global_variable = wh_one_kingdom_pressed_on }
@@ -999,7 +1079,10 @@ wh_one_kingdom_press_on = {
 # is swallowed by the engine (#12197).
 wh_one_kingdom_founded = {
 	wh_set_bretonnian_crown_holder = yes
-	remove_modifier = wh_one_kingdom_founded
+	if = {
+		limit = { has_modifier = wh_one_kingdom_founded }
+		remove_modifier = wh_one_kingdom_founded
+	}
 	add_modifier = { name = wh_one_kingdom_founded days = 7300 }
 	remove_variable = wh_one_kingdom_ready
 	remove_global_variable = wh_one_kingdom_absorbed

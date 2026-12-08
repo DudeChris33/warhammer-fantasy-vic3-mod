@@ -6,7 +6,8 @@
 # Duke of Aquitaine, beaten at Ceren Field (1454, 1932). Every rule and number is INVENTED (Chris, 2026-12-05: "Build
 # as recommended"). No randomness. .5 (the Redemption proclaimed) and .6 (Mousillon redeemed) are phase 3 and ending 4a,
 # which run through the Errantry War (#12196): wh_mousillon_redemption_begins and the spoils event wh_errantry_war.20.
-# Effects confirmed in docs/effects.log: add_modifier, set_global_variable, trigger_event, every_country.
+# Effects confirmed in docs/effects.log: add_modifier, remove_modifier, set_global_variable, trigger_event, every_country.
+# Trigger confirmed in docs/triggers.log: has_modifier (2749), the guard before every remove_modifier (#13004).
 
 # The cordon, each year: strengthen the towers at the crown's cost (the Red Duke stirs slowly, the dukes pay less) or
 # leave them to the dukes. The AI is evenly split.
@@ -35,7 +36,10 @@ wh_bretonnia_mousillon.1 = {
 	option = {
 		name = wh_bretonnia_mousillon.1.a
 		set_global_variable = { name = wh_cordon_strengthened value = yes days = 366 }
-		remove_modifier = wh_cordon_strengthened
+		if = {
+			limit = { has_modifier = wh_cordon_strengthened }
+			remove_modifier = wh_cordon_strengthened
+		}
 		add_modifier = { name = wh_cordon_strengthened days = 366 }
 		wh_cordon_apply = yes
 		ai_chance = { base = 50 }
@@ -45,7 +49,10 @@ wh_bretonnia_mousillon.1 = {
 		name = wh_bretonnia_mousillon.1.b
 		default_option = yes
 		remove_global_variable = wh_cordon_strengthened
-		remove_modifier = wh_cordon_strengthened
+		if = {
+			limit = { has_modifier = wh_cordon_strengthened }
+			remove_modifier = wh_cordon_strengthened
+		}
 		wh_cordon_apply = yes
 		ai_chance = { base = 50 }
 	}
@@ -230,11 +237,20 @@ wh_bretonnia_mousillon.8 = {
 		default_option = yes
 		every_country = {
 			limit = { wh_borders_mousillon = yes }
-			remove_modifier = wh_cordon_upkeep
-			remove_modifier = wh_cordon_upkeep_eased
+			if = {
+				limit = { has_modifier = wh_cordon_upkeep }
+				remove_modifier = wh_cordon_upkeep
+			}
+			if = {
+				limit = { has_modifier = wh_cordon_upkeep_eased }
+				remove_modifier = wh_cordon_upkeep_eased
+			}
 			add_modifier = { name = wh_cordon_upkeep }
 		}
-		remove_modifier = wh_cordon_kept
+		if = {
+			limit = { has_modifier = wh_cordon_kept }
+			remove_modifier = wh_cordon_kept
+		}
 		add_modifier = { name = wh_cordon_kept }
 	}
 }
