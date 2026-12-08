@@ -245,7 +245,8 @@ wh_feud_pulse_orcs_come_down = {
 wh_orcs_hold_the_walls = {
 	every_scope_state = {
 		limit = {
-			any_neighbouring_state = { owner ?= c:MOR }
+			exists = c:MOR	# [#13005] ?= guards only the left side; an absent c:MOR on the right logs an error
+			any_neighbouring_state = { owner = c:MOR }
 		}
 		remove_modifier = wh_orcs_held_the_walls
 		add_modifier = { name = wh_orcs_held_the_walls days = normal_modifier_time }
@@ -358,7 +359,8 @@ wh_mousillon_marches_add_modifier = {
 		}
 		every_scope_state = {
 			limit = {
-				any_neighbouring_state = { owner ?= c:MOU }
+				exists = c:MOU	# [#13005] ?= guards only the left side; an absent c:MOU on the right logs an error
+				any_neighbouring_state = { owner = c:MOU }
 			}
 			add_modifier = { name = $MODIFIER$ days = normal_modifier_time }
 		}
@@ -532,7 +534,10 @@ wh_errantry_realm_found = {
 # immediate). Option (b): all the war's spoils become one realm, held of the crown as an Errantry Fief and ruled by his
 # most decorated knight. Founded as vanilla founds its colonial administrations (00_colonial_administration_buttons.txt:80-
 # 122): create_dynamic_country from states the King owns, then the pact. No color, so the realm inherits the King's
-# (no random colour in multiplayer). If no dynamic slot is free, nothing is founded and the land stays crown land.
+# (no random colour in multiplayer). No country_type either: a type key cannot be resolved from a scripted effect (load-
+# time "Failed to read key reference: recognized", #13005), so the realm inherits the King's (docs/effects.log:974).
+# Every crown holder and duke tag is recognized (common/country_definitions/03_brettonia.txt), so the realm is too.
+# If no dynamic slot is free, nothing is founded and the land stays crown land.
 # The knight moves and is crowned in one block, as vanilla's rcw_install_leader (05_russian_civil_war_scripted_effects.txt:
 # 3338, 3380).
 wh_errantry_found_realm = {
@@ -549,7 +554,6 @@ wh_errantry_found_realm = {
 		wh_errantry_pick_knight = yes
 		create_dynamic_country = {
 			origin = root
-			country_type = recognized
 			tier = principality
 			culture = cu:bretonnian
 			religion = rel:the_lady
@@ -1082,7 +1086,8 @@ wh_assign_bretonnia_state_names = {
 		if = {
 			limit = {
 				NOT = { has_game_rule = no_dynamic_naming }
-				owner ?= c:CUI
+				exists = c:CUI	# [#13005] vanilla's shape (00_code_on_actions.txt:1197); owner ?= c:CUI errored while CUI is absent
+				owner = c:CUI
 			}
 			set_state_name = wh_state_name_cuileux
 		}
