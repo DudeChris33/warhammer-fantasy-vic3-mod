@@ -521,11 +521,10 @@ wh_mousillon_restore = {
 # Event target: command_limit_num_units (docs/event_targets.log).
 
 # Country scope (the King). Called by the Errantry War play (#12196) from on_war_end (through initiator) and
-# on_demand_accepted. The event comes a day later, because nothing says whether on_war_end runs before the peace enforces
-# the goals; its own trigger (wh_has_errantry_spoils) hides it when the war took nothing (vanilla's colonial
-# administration also waits a day, 00_colonial_administration_buttons.txt:124).
+# on_demand_accepted. [#13010] The spoils event (.20) is no longer fired here: it comes a day after "The Knights Return"
+# (wh_errantry_war.3's immediate), so victory reads before spoils. Every won war fires .3 (the journal's won outcome, or
+# on_demand_accepted), and only a won war's goal (41_wh_errantry_conquest.txt on_enforced) sets wh_errantry_spoils.
 wh_errantry_war_spoils = {
-	trigger_event = { id = wh_errantry_war.20 days = 1 popup = yes }
 	trigger_event = { id = wh_errantry_war.13 days = 2 }	# [#12697] a petitioned war that took nothing forgets its petitioner
 }
 

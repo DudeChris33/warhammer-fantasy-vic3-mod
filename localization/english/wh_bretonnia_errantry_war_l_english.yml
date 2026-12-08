@@ -43,7 +43,7 @@
 
  # Source: knights keep what they conquer (dossier); invented wording
  wh_errantry_war.3.t:0 "The Knights Return"
- wh_errantry_war.3.d:0 "The Errantry War is won. The knights ride home under their banners to the sound of trumpets, and the King gives honours to those who won his battles. The young men who rode out as Knights Errant come home Knights of the Realm."
+ wh_errantry_war.3.d:0 "The Errantry War is won. The knights ride home under their banners to the sound of trumpets, and the King gives honours to those who won his battles. The Knights Errant who won a battle come home Knights of the Realm; the rest come home with their honours."
  wh_errantry_war.3.f:0 "\"They rode out boys and came home lords.\""
  wh_errantry_war.3.a:0 "Honour to the victors!"
  wh_errantry_war.3.a.tt:0 "Every knight of the crown or its dukes who won a battle in the war rises one stage on the knightly ladder."

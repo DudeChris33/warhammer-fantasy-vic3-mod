@@ -117,6 +117,7 @@ wh_errantry_war.3 = {
 
 	immediate = {
 		wh_errantry_war_close = yes
+		trigger_event = { id = wh_errantry_war.20 days = 1 popup = yes }	# [#13010] the spoils follow the victory
 	}
 
 	option = {
@@ -158,7 +159,8 @@ wh_errantry_war.4 = {
 	}
 }
 
-# The Spoils of Errantry (row A). Root: the King who led the war, a day after the play ended (wh_errantry_war_spoils).
+# The Spoils of Errantry (row A). Root: the King who led the war, a day after "The Knights Return" (.3's immediate,
+# #13010); its trigger hides it when the war took nothing.
 wh_errantry_war.20 = {
 	type = country_event
 	placement = root
