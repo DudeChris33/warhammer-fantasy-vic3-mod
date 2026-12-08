@@ -5,7 +5,7 @@
 # footnotes): Baugard's raid on Helmgart 2512, Clairvaux seizes Helmgart 2515, the Battle of Swamphold 2508. Every rule
 # and number is INVENTED (Chris, 2026-12-05: "Accept as written"). Effects confirmed in docs/effects.log:
 # random_neighbouring_state, save_scope_as, add_modifier, change_relations, add_treasury, set_global_variable,
-# remove_global_variable, create_diplomatic_play, add_war_goal, add_liberty_desire, trigger_event. Event target: owner.
+# remove_global_variable, create_diplomatic_play, add_liberty_desire, trigger_event. Event target: owner.
 
 # B1: knights over the passes, a repeatable kind modelled on Baugard's raid. Root is a duke who borders an Imperial
 # country; scope:wh_raid_target is that country. He disowns his knights, backs them, or pays compensation.
@@ -170,16 +170,12 @@ wh_bretonnia_border.3 = {
 			limit = {
 				NOT = { has_war_with = scope:wh_raid_target }
 			}
+			# The play type supplies the primary goal; adding it again lists it twice (#13007).
 			create_diplomatic_play = {
 				name = wh_bretonnia_helmgart_seized
 				target_country = scope:wh_raid_target
 				type = dp_conquer_state
 				target_state = scope:wh_helmgart_state
-				add_war_goal = {
-					holder = root
-					type = conquer_state
-					target_state = scope:wh_helmgart_state
-				}
 			}
 		}
 		ai_chance = { base = 20 }
