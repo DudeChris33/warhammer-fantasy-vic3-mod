@@ -581,8 +581,9 @@ wh_errantry_realm_found = {
 # immediate). Option (b): all the war's spoils become one realm, held of the crown as an Errantry Fief and ruled by his
 # most decorated knight. Founded as vanilla founds its colonial administrations (00_colonial_administration_buttons.txt:80-
 # 122): create_dynamic_country from states the King owns, then the pact. No color, so the realm inherits the King's
-# (no random colour in multiplayer). No country_type either: a type key cannot be resolved from a scripted effect (load-
-# time "Failed to read key reference: recognized", #13005), so the realm inherits the King's (docs/effects.log:974).
+# (no random colour in multiplayer). No country_type either: naming one here logged "Failed to read key reference:
+# recognized" at load (#13005; cause unconfirmed, and vanilla's create_dynamic_country calls in common/scripted_effects/
+# never name one), so the realm inherits the King's (docs/effects.log:975).
 # Every crown holder and duke tag is recognized (common/country_definitions/03_brettonia.txt), so the realm is too.
 # If no dynamic slot is free, nothing is founded and the land stays crown land.
 # The knight moves and is crowned in one block, as vanilla's rcw_install_leader (05_russian_civil_war_scripted_effects.txt:
