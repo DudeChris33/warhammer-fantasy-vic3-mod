@@ -432,8 +432,8 @@ wh_red_duke_breakout = {
 # Part 2 (phase 3 and ending 4a). Chris, 2026-12-05 ("Build as recommended"): an Errantry War on Mousillon is the
 # Redemption, once exempt from the ten-year wait; won, the King may restore Mousillon as the fourteenth dukedom under a
 # new duke on MOU (not land handed to a neighbour). Effects confirmed in docs/effects.log: create_country,
-# create_diplomatic_pact, random_scope_state, transfer_character, set_character_as_ruler, set_global_variable,
-# remove_modifier, add_modifier, trigger_event, set_variable.
+# copy_laws (849, #13011), create_diplomatic_pact, random_scope_state, transfer_character, set_character_as_ruler,
+# set_global_variable, remove_modifier, add_modifier, trigger_event, set_variable.
 
 # Country scope (the King), from wh_errantry_war_begin when the foe is Mousillon. Phase 3: the exemption is spent if it
 # was needed, the war is marked as the Redemption (the journal's status, the grace in wh_errantry_war_close), and the
@@ -473,13 +473,13 @@ wh_mousillon_restore = {
 			NOT = { exists = c:MOU }
 		}
 		wh_errantry_pick_knight = yes
-		create_country = {
+		create_country = {	# [#13011] no origin: with origin = root the new army took the King's name ("Couronnais Army")
 			tag = MOU
-			origin = root
 			state = scope:wh_mousillon_seat
 		}
 		c:MOU ?= {
 			save_scope_as = wh_mousillon_redeemed
+			copy_laws = scope:wh_mousillon_restorer	# [#13011] the laws origin passed on, as the Errantry fief copies them
 			set_variable = wh_bretonnian_duke
 			wh_mousillon_restoration_claim = yes
 		}
