@@ -20,8 +20,8 @@
 	}
 
 	# Bretonnia: Couronne and the twelve Dukes (#12790; Chris, 2026-12-06: an ideological union led by Couronne). The Dukedoms
-	# are COU's subjects and join automatically; MOU, MOR, SKZ and the wood elves are not. The King is always in the COU realm
-	# (#12197 moves the ruler, not the tag); forming BRE keeps the same country.
+	# are COU's subjects and join automatically; MOU, MOR, SKZ and the wood elves are not. Forming BRE keeps the same
+	# country; if the crown passes to another tag (#12774), wh_bretonnian_crown_pass founds the bloc again on him (#13008).
 	c:COU ?= {
 		create_power_bloc = {
 			name = wh_bloc_name_companions_of_the_grail	# Source: Lexicanum "Grail Knight" (#10451); Chris, 2026-12-06, question 1949

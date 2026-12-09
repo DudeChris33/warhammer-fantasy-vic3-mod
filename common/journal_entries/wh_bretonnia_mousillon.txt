@@ -115,7 +115,9 @@ je_wh_bretonnia_mousillon = {
 	}
 
 	# The crown has passed to another, or Mousillon is gone or bound to the crown: the journal closes silently and the
-	# cordon comes off here; a new crown holder's journal puts it back.
+	# cordon comes off here; a new crown holder's journal puts it back. [#13008] The new King's journal is added at the
+	# crown pass, before this one closes, so the lift would strip his fresh cordon: he puts it back here. The stands check
+	# keeps a cordon that truly fell (Mousillon gone or bound) off when this King's own journal is the one closing.
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
@@ -124,6 +126,15 @@ je_wh_bretonnia_mousillon = {
 		}
 		effect = {
 			wh_cordon_lift = yes
+			global_var:wh_bretonnian_crown_holder ?= {
+				if = {
+					limit = {
+						has_journal_entry = je_wh_bretonnia_mousillon
+						wh_mousillon_cordon_stands = yes
+					}
+					wh_cordon_apply = yes
+				}
+			}
 		}
 	}
 
