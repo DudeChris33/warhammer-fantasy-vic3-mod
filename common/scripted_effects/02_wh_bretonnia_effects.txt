@@ -432,8 +432,9 @@ wh_red_duke_breakout = {
 # Part 2 (phase 3 and ending 4a). Chris, 2026-12-05 ("Build as recommended"): an Errantry War on Mousillon is the
 # Redemption, once exempt from the ten-year wait; won, the King may restore Mousillon as the fourteenth dukedom under a
 # new duke on MOU (not land handed to a neighbour). Effects confirmed in docs/effects.log: create_country,
-# create_diplomatic_pact, random_scope_state, transfer_character, set_character_as_ruler, set_global_variable,
-# remove_modifier, add_modifier, trigger_event, set_variable.
+# copy_laws (849, #13011), set_state_religion (4887, #13011), add_primary_culture (370, #13011),
+# create_character (892, #13011; its on_created runs add_trait, 549), create_diplomatic_pact, random_scope_state, transfer_character, set_character_as_ruler,
+# set_global_variable, remove_modifier, add_modifier, trigger_event, set_variable.
 
 # Country scope (the King), from wh_errantry_war_begin when the foe is Mousillon. Phase 3: the exemption is spent if it
 # was needed, the war is marked as the Redemption (the journal's status, the grace in wh_errantry_war_close), and the
@@ -453,8 +454,8 @@ wh_mousillon_redemption_begins = {
 
 # Country scope (the King), wh_errantry_war.20's Redemption option (wh_may_redeem_mousillon). Ending 4a: Castle
 # Mousillon is given to a new Mousillon, made with the free tag as vanilla's Portugal decision makes Spain
-# (ip4_portugal_decisions.txt:233), bound to the crown as a Dukedom, ruled by the King's most decorated knight (else the
-# engine's ruler, as wh_errantry_found_realm), and given #12202's claim on old Mousillon (Lyonesse keeps it). Any other
+# (ip4_portugal_decisions.txt:233), bound to the crown as a Dukedom, ruled by the King's most decorated knight (else a new
+# Bretonnian Knight of the Realm, #13011), of the Lady's faith and Bretonnian beside its own Mousillon culture (#13011), and given #12202's claim on old Mousillon (Lyonesse keeps it). Any other
 # land the war won stays with the crown. wh_mousillon_restored closes the journal's 4a outcome.
 wh_mousillon_restore = {
 	save_scope_as = wh_mousillon_restorer
@@ -473,13 +474,28 @@ wh_mousillon_restore = {
 			NOT = { exists = c:MOU }
 		}
 		wh_errantry_pick_knight = yes
-		create_country = {
+		create_country = {	# [#13011] no origin: with origin = root the new army took the King's name ("Couronnais Army")
 			tag = MOU
-			origin = root
 			state = scope:wh_mousillon_seat
 		}
 		c:MOU ?= {
 			save_scope_as = wh_mousillon_redeemed
+			copy_laws = scope:wh_mousillon_restorer	# [#13011] the laws origin passed on, as the Errantry fief copies them
+			# [#13011] step 1 (Chris, 2026-12-08: "Yes to all three"): a redeemed Mousillon keeps the Lady, not Nagash,
+			# takes the Bretonnian culture beside its own, and is never ruled by the engine's random duke.
+			set_state_religion = rel:the_lady
+			add_primary_culture = cu:bretonnian
+			if = {
+				limit = { NOT = { exists = scope:wh_errantry_knight } }	# no knight to send: the crown names one
+				create_character = {
+					culture = cu:bretonnian
+					religion = rel:the_lady
+					female = no
+					noble = yes
+					ruler = yes
+					on_created = { add_trait = wh_knight_of_the_realm }
+				}
+			}
 			set_variable = wh_bretonnian_duke
 			wh_mousillon_restoration_claim = yes
 		}
