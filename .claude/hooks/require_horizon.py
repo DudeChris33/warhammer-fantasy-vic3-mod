@@ -4,6 +4,10 @@ The board's Horizon column has slug `moscow` (purpose "horizon"). Items filed
 without it land in the board's "No Horizon" group (2026-11-29: 37 items).
 Covers direct calls and calls routed through invoke_tool. Exit 2 blocks the
 call and hands stderr back to the agent.
+
+Checked: a create on the configured board, and a create that names no board
+(`project=` or `workspace=`, the filing paths of a workspace moved to projects).
+Skipped: a create that names some other board, i.e. another workspace's.
 """
 import json
 import os
@@ -50,7 +54,8 @@ def main():
         return 0
 
     board = configured_board()
-    if board and str(args.get("board", "")) != board:
+    named = str(args.get("board") or "")
+    if board and named and named != board:
         return 0
 
     values = as_dict(args.get("values"))
