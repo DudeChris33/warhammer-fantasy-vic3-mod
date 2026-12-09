@@ -7,4 +7,4 @@
  QUALIFICATIONS_WH_SOLDIERS_BASE:0 "from the base rate for #v $soldiers$#!"
  # The estates bar (#12183): the last branch of aristocrats' and officers' qualifications, under law_peasants_duty_enforced.
  QUALIFICATIONS_WH_ESTATES:0 "from being peasant-born under #v $law_peasants_duty_enforced$#!"
- QUALIFICATIONS_WH_SPECIES_DESC:0"Under #v $law_lizardmen_caste_enforced$#!, Lizardmen pops gain [concept_pop_qualifications] only for the work their species was spawned for: Skinks for the civilian professions, Saurus for #v $officers$#!"
+ QUALIFICATIONS_WH_SPECIES_DESC:0 "Under #v $law_lizardmen_caste_enforced$#!, Lizardmen pops gain [concept_pop_qualifications] only for the work their species was spawned for: Skinks for the civilian professions, Saurus for #v $officers$#!"
