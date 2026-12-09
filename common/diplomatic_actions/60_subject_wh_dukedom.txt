@@ -16,6 +16,8 @@ wh_dukedom = {
 	}
 	show_in_lens = no
 
+	texture = "gfx/interface/icons/lens_toolbar_icons/protectorate.dds"	# stopgap (#13006): vanilla's protectorate icon
+
 	potential = {	# only history and the war goal wh_restore_dukedom create it
 		always = no
 	}
