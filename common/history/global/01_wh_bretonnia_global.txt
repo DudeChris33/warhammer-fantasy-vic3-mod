@@ -36,8 +36,9 @@ GLOBAL = {
 
 	# #12199 ---------------------------------------------------------------------------------------------------------
 	# The Red Duke's stirring starts at 0 (INVENTED). The cordon journal (common/journal_entries/wh_bretonnia_mousillon.txt)
-	# opens on the crown holder by its own possible and reads this global variable.
+	# is added to the crown holder below and reads this global variable.
 	set_global_variable = { name = wh_red_duke_stirring value = 0 }
+	global_var:wh_bretonnian_crown_holder ?= { add_journal_entry = { type = je_wh_bretonnia_mousillon } }	# [#13193]
 
 	# #12202 ---------------------------------------------------------------------------------------------------------
 	# Bregonne (BRG) holds the Scorpion Coast's northern cape at the start, so its state takes the name now: the four hooks
