@@ -1075,6 +1075,13 @@ wh_one_kingdom_press_on = {
 # is swallowed by the engine (#12197).
 wh_one_kingdom_founded = {
 	wh_set_bretonnian_crown_holder = yes
+	if = {	# [#13008] the cordon journal follows the crown now, not at the engine's next activation check
+		limit = {
+			wh_mousillon_cordon_stands = yes
+			NOT = { has_journal_entry = je_wh_bretonnia_mousillon }
+		}
+		add_journal_entry = { type = je_wh_bretonnia_mousillon }
+	}
 	if = {
 		limit = { has_modifier = wh_one_kingdom_founded }
 		remove_modifier = wh_one_kingdom_founded
@@ -1269,7 +1276,9 @@ wh_errantry_petition_clear = {
 # INVENTED. Effects confirmed in docs/effects.log: ordered_country, every_country, every_direct_subject,
 # random_diplomatic_play, add_initiator_backers, create_diplomatic_play, transfer_subject, make_independent,
 # remove_diplomatic_pact, create_diplomatic_pact, set_variable, remove_variable, set_global_variable,
-# remove_global_variable, save_scope_as, trigger_event.
+# remove_global_variable, save_scope_as, trigger_event (days, 5082); [#13008] add_journal_entry 268, create_power_bloc
+# 1052, destroy_power_bloc 1239. Triggers (docs/triggers.log): has_journal_entry 2641, is_power_bloc_leader 4685. Event
+# target: power_bloc (docs/event_targets.log).
 
 # Country scope (the country whose new law is not a monarchy). It is branded a traitor (once: wh_left_monarchy, cleared
 # when it is a monarchy again); a duke held of the crown is cut loose so the crown can war him (the pact's break effects
@@ -1351,6 +1360,10 @@ wh_bretonnian_crown_forfeit = {
 # Royal Dukedom is a Dukedom again (wh_royal_duchy_end) and every Dukedom of his goes to the new King; every loyal duke not
 # held of anyone is bound to him. A Royal Dukedom the break already freed (#12197) is such a duke. This and
 # wh_bretonnian_realm_collapse are the only things that take the crown from a holder.
+# [#13008] The cordon journal and the Companions of the Grail follow the crown at once. The old King's bloc is dissolved
+# and the new King founds it again, as common/history/power_blocs/00_power_blocs.txt does for COU; his Dukedoms join as
+# his subjects. The cost, accepted at scoping: the bloc's mandate, cohesion and leverage start over on each handover
+# (leave_power_bloc would keep them, but docs do not say which member then leads).
 wh_bretonnian_crown_pass = {
 	save_scope_as = wh_old_king
 	scope:wh_new_king = {
@@ -1360,6 +1373,13 @@ wh_bretonnian_crown_pass = {
 		}
 		remove_variable = wh_bretonnian_duke
 		wh_set_bretonnian_crown_holder = yes
+		if = {	# [#13008] the cordon journal follows the crown now, not at the engine's next activation check
+			limit = {
+				wh_mousillon_cordon_stands = yes
+				NOT = { has_journal_entry = je_wh_bretonnia_mousillon }
+			}
+			add_journal_entry = { type = je_wh_bretonnia_mousillon }
+		}
 		trigger_event = { id = wh_bretonnia_succession.6 popup = yes }
 	}
 	wh_royal_duchy_end = yes
@@ -1382,6 +1402,22 @@ wh_bretonnian_crown_pass = {
 			create_diplomatic_pact = {
 				country = scope:wh_duke_bound
 				type = wh_dukedom
+			}
+		}
+	}
+	if = {	# [#13008]
+		limit = { is_power_bloc_leader = yes }
+		power_bloc = { destroy_power_bloc = yes }
+	}
+	scope:wh_new_king = {
+		if = {
+			limit = { is_power_bloc_leader = no }
+			create_power_bloc = {
+				name = wh_bloc_name_companions_of_the_grail
+				map_color = { 66 104 168 }	# as the history file
+				identity = identity_ideological_union
+				principle = principle_ideological_truth_1
+				principle = principle_market_unification_2
 			}
 		}
 	}
@@ -1442,8 +1478,8 @@ wh_bretonnian_call_to_arms = {
 				add_initiator_backers = { scope:wh_realm_backer }
 			}
 		}
-		scope:wh_traitor = {
-			trigger_event = { id = wh_bretonnia_succession.7 popup = yes }
+		scope:wh_traitor = {	# [#13008] a day later, so the crown's news (.5, .6) shows first
+			trigger_event = { id = wh_bretonnia_succession.7 days = 1 popup = yes }
 		}
 	}
 }
