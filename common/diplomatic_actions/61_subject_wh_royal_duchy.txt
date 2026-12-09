@@ -11,6 +11,8 @@ wh_royal_duchy = {
 	}
 	show_in_lens = no
 
+	texture = "gfx/interface/icons/lens_toolbar_icons/personal_union.dds"	# stopgap (#13006): vanilla's personal union icon, as the subject type's @personal_union!
+
 	potential = {	# only wh_fay_crowns_duke creates it
 		always = no
 	}

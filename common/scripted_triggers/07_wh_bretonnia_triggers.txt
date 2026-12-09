@@ -194,9 +194,13 @@ wh_may_send_grail_quest = {
 }
 
 # Country scope. The Questing Vow decision's possible: no war, no knight on the road, five years since the last quest
-# ended, and someone to send.
+# ended, and someone to send. [#13006] Each test sits in a custom_tooltip: the crown test (global_var ?= this) and the
+# OR around it printed raw "has no localization" lines in the decision's tooltip.
 wh_can_start_grail_quest = {
-	wh_may_send_grail_quest = yes
+	custom_tooltip = {  # [#13006]
+		text = wh_grail_quest_sender_tt
+		wh_may_send_grail_quest = yes
+	}
 	is_at_war = no
 	custom_tooltip = {
 		text = wh_grail_quest_none_riding_tt

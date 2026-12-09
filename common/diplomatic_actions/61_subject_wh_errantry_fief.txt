@@ -9,6 +9,8 @@ wh_errantry_fief = {
 	}
 	show_in_lens = no
 
+	texture = "gfx/interface/icons/lens_toolbar_icons/protectorate.dds"	# stopgap (#13006): vanilla's protectorate icon
+
 	potential = {	# only wh_errantry_found_realm creates it
 		always = no
 	}

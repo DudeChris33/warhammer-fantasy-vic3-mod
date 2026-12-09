@@ -11,6 +11,8 @@ wh_petition_errantry_war = {
 		general
 	}
 
+	texture = "gfx/interface/icons/lens_toolbar_icons/military_assistance_request.dds"	# stopgap (#13006): vanilla's request for military assistance, the nearest to asking the King for a war
+
 	requires_approval = no
 	should_notify_third_parties = no
 	show_effect_in_tooltip = yes

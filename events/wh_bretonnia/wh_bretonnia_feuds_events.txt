@@ -61,7 +61,7 @@ wh_bretonnia_feuds.1 = {
 	}
 
 	option = {
-		name = wh_bretonnia_feuds.1.d
+		name = wh_bretonnia_feuds.1.g
 		default_option = yes
 		wh_feud_fester = yes
 		ai_chance = { base = 20 }
@@ -117,7 +117,7 @@ wh_bretonnia_feuds.2 = {
 	}
 
 	option = {
-		name = wh_bretonnia_feuds.2.d
+		name = wh_bretonnia_feuds.2.g
 		default_option = yes
 		wh_feud_fester = yes
 		ai_chance = { base = 20 }
@@ -182,7 +182,7 @@ wh_bretonnia_feuds.3 = {
 	}
 
 	option = {
-		name = wh_bretonnia_feuds.3.d
+		name = wh_bretonnia_feuds.3.g
 		default_option = yes
 		wh_feud_fester = yes
 		ai_chance = { base = 20 }
@@ -241,7 +241,7 @@ wh_bretonnia_feuds.4 = {
 	}
 
 	option = {
-		name = wh_bretonnia_feuds.4.d
+		name = wh_bretonnia_feuds.4.g
 		default_option = yes
 		wh_feud_fester = yes
 		ai_chance = { base = 15 }
