@@ -6,32 +6,32 @@
 
  # Source: the King must be a Grail Knight, crowned by the Fay Enchantress (dossier); invented wording
  wh_bretonnia_succession.1.t:0 "The Fay Enchantress Chooses"
- wh_bretonnia_succession.1.d:0 "[SCOPE.sCharacter('wh_passed_over').GetFullName] has not drunk from the Grail, and the Fay Enchantress will not crown him. She has come from Quenelles to name the knight the Lady has chosen: [SCOPE.sCharacter('wh_fay_chosen').GetFullName], lord of [SCOPE.sCountry('wh_fay_duchy').GetName], a Grail Knight whom his peers hold in honour. He will rule from our throne, and his own duchy will be held by the crown as a [concept_wh_royal_duchy] for as long as he reigns."
+ wh_bretonnia_succession.1.d:0 "[SCOPE.sCharacter('wh_passed_over').GetFullName] has not drunk from the Grail, and the Fay Enchantress will not crown [SCOPE.sCharacter('wh_passed_over').GetHerHim]. She has come from Quenelles to name the knight the Lady has chosen: [SCOPE.sCharacter('wh_fay_chosen').GetFullName], lord of [SCOPE.sCountry('wh_fay_duchy').GetName], a Grail Knight whom [SCOPE.sCharacter('wh_fay_chosen').GetHerHis] peers hold in honour. [SCOPE.sCharacter('wh_fay_chosen').GetSheHe|U] will rule from our throne, and [SCOPE.sCharacter('wh_fay_chosen').GetHerHis] own duchy will be held by the crown as a [concept_wh_royal_duchy] for as long as [SCOPE.sCharacter('wh_fay_chosen').GetSheHe] reigns."
  wh_bretonnia_succession.1.f:0 "\"The Lady has looked upon the realm, and she has chosen.\""
  wh_bretonnia_succession.1.a:0 "Long live King [SCOPE.sCharacter('wh_fay_chosen').GetFullName]!"
 
  # Source: the King must be a Grail Knight (dossier); invented wording
  wh_bretonnia_succession.2.t:0 "The Uncrowned King"
- wh_bretonnia_succession.2.d:0 "No Grail Knight sits among the peers of the realm, and the Fay Enchantress will crown no man who has not drunk from the Grail. [SCOPE.sCharacter('wh_uncrowned').GetFullName] holds the throne, but the knights know he rules without the Lady's blessing. Until he rides out and wins the Grail, his reign is a regency in all but name."
+ wh_bretonnia_succession.2.d:0 "No Grail Knight sits among the peers of the realm, and the Fay Enchantress will crown no man who has not drunk from the Grail. [SCOPE.sCharacter('wh_uncrowned').GetFullName] holds the throne, but the knights know [SCOPE.sCharacter('wh_uncrowned').GetSheHe] rules without the Lady's blessing. Until [SCOPE.sCharacter('wh_uncrowned').GetSheHe] rides out and wins the Grail, [SCOPE.sCharacter('wh_uncrowned').GetHerHis] reign is a regency in all but name."
  wh_bretonnia_succession.2.f:0 "\"A crown is not won by blood alone.\""
- wh_bretonnia_succession.2.a:0 "He must seek the Grail"
+ wh_bretonnia_succession.2.a:0 "[SCOPE.sCharacter('wh_uncrowned').GetSheHe|U] must seek the Grail"
 
  # Source: the King must be a Grail Knight (dossier), the Grail Quest (#12194); invented wording
  wh_bretonnia_succession.3.t:0 "Crowned at the Chapel"
- wh_bretonnia_succession.3.d:0 "[SCOPE.sCharacter('wh_new_king').GetFullName] has come home from the Grail Quest. He has drunk from the Grail, and before the Grail Chapel the Fay Enchantress has set the crown upon his head. No knight will question his right to rule again."
+ wh_bretonnia_succession.3.d:0 "[SCOPE.sCharacter('wh_new_king').GetFullName] has come home from the Grail Quest. [SCOPE.sCharacter('wh_new_king').GetSheHe|U] has drunk from the Grail, and before the Grail Chapel the Fay Enchantress has set the crown upon [SCOPE.sCharacter('wh_new_king').GetHerHis] head. No knight will question [SCOPE.sCharacter('wh_new_king').GetHerHis] right to rule again."
  wh_bretonnia_succession.3.f:0 "\"For the Lady and the King!\""
  wh_bretonnia_succession.3.a:0 "The King is crowned"
 
  # Source: the King must be a Grail Knight, crowned by the Fay Enchantress (dossier); invented wording
  wh_bretonnia_succession.4.t:0 "Our Duke Is Crowned"
- wh_bretonnia_succession.4.d:0 "The Fay Enchantress has chosen our lord, [SCOPE.sCharacter('wh_new_king').GetFullName], to be King of Bretonnia. He has gone to rule from the throne of [SCOPE.sCountry('wh_crown_country').GetName], and for as long as he reigns our duchy is a [concept_wh_royal_duchy] of the crown."
+ wh_bretonnia_succession.4.d:0 "The Fay Enchantress has chosen our lord, [SCOPE.sCharacter('wh_new_king').GetFullName], to be King of Bretonnia. [SCOPE.sCharacter('wh_new_king').GetSheHe|U] has gone to rule from the throne of [SCOPE.sCountry('wh_crown_country').GetName], and for as long as [SCOPE.sCharacter('wh_new_king').GetSheHe] reigns our duchy is a [concept_wh_royal_duchy] of the crown."
  wh_bretonnia_succession.4.f:0 "\"The Lady honours our house above all others.\""
  wh_bretonnia_succession.4.a:0 "Our duke is King!"
- wh_bretonnia_succession.4.b:0 "Follow him to [SCOPE.sCountry('wh_crown_country').GetName]"
+ wh_bretonnia_succession.4.b:0 "Follow [SCOPE.sCharacter('wh_new_king').GetHerHim] to [SCOPE.sCountry('wh_crown_country').GetName]"
 
  # Source: the King must be a Grail Knight (dossier); invented wording
  wh_uncrowned_king:0 "The Uncrowned King"
- wh_uncrowned_king_desc:0 "Our King has not drunk from the Grail, and the Fay Enchantress has not crowned him. The knights obey him, but they know he rules without the Lady's blessing."
+ wh_uncrowned_king_desc:0 "Our King has not drunk from the Grail, and the Fay Enchantress has not crowned our ruler. The knights obey, but they know the throne is held without the Lady's blessing."
 
  # invented (Chris, 2026-12-05: "Use our own Royal Dukedom"): the crowned duke's own duchy for his reign,
  # subject_type_wh_royal_duchy, its concept and its pact (common/diplomatic_actions/61_subject_wh_royal_duchy.txt), keys
