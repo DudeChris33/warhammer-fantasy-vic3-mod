@@ -408,6 +408,8 @@ wh_mousillon_marches_add_modifier = {
 # Country scope (the crown holder). Phase 4c: the Red Duke breaks out and rides for Aquitaine, his old seat. Mousillon
 # opens a play to conquer Aquitaine's capital (the Kislev journals' create_diplomatic_play shape,
 # wh_kislev_erengrad_events.txt), unless Aquitaine is gone or already at war with him; then the cordon falls.
+# Aquitaine is a Dukedom, so the game moves the play onto its overlord: the King defends, and the goal stays Aquitaine's
+# capital. Intended (Chris, 2026-12-08, #13009: "A: the King defends").
 wh_red_duke_breakout = {
 	c:MOU ?= {
 		if = {
