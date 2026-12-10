@@ -38,9 +38,15 @@ wh_bretonnia_one_kingdom_absorb = {
 		has_journal_entry = je_wh_bretonnia_one_kingdom
 	}
 
-	possible = {
-		NOT = { has_global_variable = wh_one_kingdom_paused }
-		any_subject_or_below = { wh_duke_can_be_won = yes }
+	possible = {	# [#13196] each test in a custom_tooltip: bare, they printed raw "has no localization" lines
+		custom_tooltip = {
+			text = wh_one_kingdom_not_paused_tt
+			NOT = { has_global_variable = wh_one_kingdom_paused }
+		}
+		custom_tooltip = {
+			text = wh_one_kingdom_duke_can_be_won_tt
+			any_subject_or_below = { wh_duke_can_be_won = yes }
+		}
 	}
 
 	when_taken = {
@@ -48,6 +54,12 @@ wh_bretonnia_one_kingdom_absorb = {
 			limit = { wh_duke_can_be_won = yes }
 			order_by = prestige
 			save_scope_as = wh_won_duke
+		}
+		# [#13196] INVENTED 30 days: the duke put to the King is not put again until the event window (.2/.3) and the
+		# next-tick annexation have passed, so one duke is never absorbed or counted twice (vanilla's variable cooldown,
+		# antarctica_expedition_decision.txt). A duke the King declines is not asked again for a month.
+		scope:wh_won_duke = {
+			set_variable = { name = wh_one_kingdom_put_to_king value = yes days = 30 }
 		}
 		if = {
 			limit = { scope:wh_won_duke = { has_variable = wh_one_kingdom_retaken } }

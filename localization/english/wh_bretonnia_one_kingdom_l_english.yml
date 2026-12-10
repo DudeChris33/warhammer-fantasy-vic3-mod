@@ -16,6 +16,8 @@
  je_wh_bretonnia_one_kingdom_reason:0 "The King has proclaimed that Bretonnia shall be one kingdom. Each duke who gives up his great fief, or is made to, brings the realm closer to a single crown. When nine have been absorbed, the Kingdom of Bretonnia may be proclaimed."
  wh_one_kingdom_progress_met_tt:0 "Nine dukes have been absorbed into the crown"
  wh_one_kingdom_paused_tt:0 "No duke may be absorbed for ten years."
+ wh_one_kingdom_not_paused_tt:0 "The King is not waiting out the Fay Enchantress's ten years"
+ wh_one_kingdom_duke_can_be_won_tt:0 "A duke is ready to kneel: a Dukedom with liberty desire of 25 or less and amicable relations with the crown, or a traitor retaken while the road is walked"
  wh_one_kingdom_progress_bar:0 "Dukes Absorbed"
  wh_one_kingdom_progress_bar_desc:0 "Dukes absorbed: #v [JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|0]/9#!"
 
