@@ -546,6 +546,7 @@ wh_may_proclaim_one_kingdom = {
 wh_duke_can_be_won = {
 	wh_is_bretonnian_duke = yes
 	is_subject_type = subject_type_wh_dukedom
+	NOT = { has_variable = wh_one_kingdom_put_to_king }	# [#13196] just put to the King (30 days): never twice
 	OR = {
 		has_variable = wh_one_kingdom_retaken
 		AND = {
