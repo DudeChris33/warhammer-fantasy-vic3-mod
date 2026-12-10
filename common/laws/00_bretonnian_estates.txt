@@ -8,8 +8,9 @@
 # Under the enforced law the peasant-born estates (bretonnian_peasantry, bretonnian_yeomen) gain no qualification for
 # aristocrats or officers (wh_pop_estates_bar_aristocrats / wh_pop_estates_bar_officers,
 # common/scripted_triggers/07_wh_bretonnia_triggers.txt). Beside the start laws: law_serfdom already zeroes a peasants
-# pop and law_warrior_caste every non-upper officer candidate, so the Duty bars only what neither does; it adds no
-# bureaucracy-cost or landowner modifier, which law_hereditary_bureaucrats and law_serfdom already carry.
+# pop and law_warrior_caste (or the Knight's Vow, [#13341]) every non-upper officer candidate, so the Duty bars only
+# what neither does; it adds no bureaucracy-cost or landowner modifier, which law_hereditary_bureaucrats and law_serfdom
+# already carry.
 # Enforced is listed first: a Bretonnian tag released later carries the hierarchy but no history law (the Lizardmen
 # precedent, common/laws/00_lizardmen_caste.txt; which law the engine picks is unverified).
 # Shape: common/laws/00_lizardmen_caste.txt (vanilla 00_caste_hegemony.txt, law_hindu_caste_enforced/_not_enforced).

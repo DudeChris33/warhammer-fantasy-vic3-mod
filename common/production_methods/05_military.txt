@@ -8,6 +8,7 @@
 	}
 	disallowing_laws = {
 		law_warrior_caste
+		law_knights_vow  # [#13341]
 	}
 	building_modifiers = {
 		unscaled = {
@@ -30,6 +31,7 @@ pm_general_training = {
 	}
 	disallowing_laws = {
 		law_warrior_caste
+		law_knights_vow  # [#13341]
 	}
 	unlocking_technologies = {
 		general_staff
@@ -54,6 +56,7 @@ pm_advanced_tactics_training = {
 	}
 	disallowing_laws = {
 		law_warrior_caste
+		law_knights_vow  # [#13341]
 	}
 	unlocking_technologies = {
 		military_statistics
@@ -78,6 +81,7 @@ pm_training_streamlining = {
 	}
 	disallowing_laws = {
 		law_warrior_caste
+		law_knights_vow  # [#13341]
 	}
 	unlocking_technologies = {
 		wargaming
@@ -102,6 +106,7 @@ pm_nco_incorporation = {
 	}
 	disallowing_laws = {
 		law_warrior_caste
+		law_knights_vow  # [#13341]
 	}
 	unlocking_technologies = {
 		nco_training
@@ -126,6 +131,7 @@ pm_mobile_warfare_tactics = {
 	}
 	disallowing_laws = {
 		law_warrior_caste
+		law_knights_vow  # [#13341]
 	}
 	unlocking_technologies = {
 		mobile_armor
@@ -152,6 +158,7 @@ pm_samurai_training = {
 	}
 	unlocking_laws = {
 		law_warrior_caste
+		law_knights_vow  # [#13341]
 	}
 	building_modifiers = {
 		unscaled = {
@@ -221,6 +228,7 @@ pm_advanced_tactics_training_conscription = {
 	disallowing_laws = {
 		law_peasant_levies
 		law_warrior_caste
+		law_knights_vow  # [#13341]
 	}
 	building_modifiers = {
 		unscaled = {
@@ -247,6 +255,7 @@ pm_training_streamlining_conscription = {
 	disallowing_laws = {
 		law_peasant_levies
 		law_warrior_caste
+		law_knights_vow  # [#13341]
 	}
 	building_modifiers = {
 		unscaled = {
@@ -273,6 +282,7 @@ pm_nco_incorporation_conscription = {
 	disallowing_laws = {
 		law_peasant_levies
 		law_warrior_caste
+		law_knights_vow  # [#13341]
 	}
 	building_modifiers = {
 		unscaled = {
@@ -299,6 +309,7 @@ pm_mobile_warfare_tactics_conscription = {
 	disallowing_laws = {
 		law_peasant_levies
 		law_warrior_caste
+		law_knights_vow  # [#13341]
 	}
 	building_modifiers = {
 		unscaled = {

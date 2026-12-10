@@ -104,6 +104,87 @@ law_warrior_caste = {
 	}
 }
 
+# [#13341] The Knight's Vow: Bretonnia's own army law, a variant of the levies beside the warrior caste. Canon
+# (Lexicanum, "Bretonnia"): knights hunt with the bow but "refuse to use any ranged weaponry in war, considering it
+# dishonourable"; "Crossbows and gunpowder weapons are all but unknown in Bretonnia"; the peasants are bound to train
+# with the bow. Fandom, "Bretonnia": by his vow a knight "may not use a missile weapon". The game cannot forbid a unit
+# type (no trigger in combat_unit_types, no modifier that bars one), so the vow weakens cannon and the later firearm
+# infantry instead of banning them; line, skirmish and irregular infantry have no per-type modifier and are untouched,
+# so peasant bowmen are raised as before. The modifier block is law_warrior_caste's, line for line, then the vow's own
+# lines (each magnitude INVENTED; Meghana's Approach, 2026-12-10). Leaving the vow, by any route, costs
+# wh_knights_vow_forsworn for five years. law_warrior_caste is read by name in 05_military.txt, officers.txt and
+# 07_wh_bretonnia_triggers.txt; each lists the vow beside it. Shape of the visibility gate: law_free_stanitsas
+# (01_land_reform.txt). Modifiers confirmed in docs/modifiers.log (unit_combat_unit_type_*: 6201-6245); effect
+# add_modifier (docs/effects.log:330).
+law_knights_vow = {
+	group = lawgroup_army_model
+	parent = law_peasant_levies
+	icon = "gfx/interface/icons/law_icons/warrior_caste.dds"
+
+	progressiveness = -50
+
+	is_visible = {
+		any_primary_culture = {
+			has_discrimination_trait = heritage_bretonnian_human
+		}
+	}
+
+	modifier = {
+		country_officers_pol_str_add = 15
+		country_soldiers_pol_str_add = 2
+		country_limit_officers_qualifications_to_upper_strata = yes
+		country_can_only_conscript_peasants_bool = yes
+		country_can_conscript_protected_subsistence_employment_bool = yes
+		state_conscription_rate_add = 0.01
+		unit_morale_loss_mult = -0.15
+		country_military_goods_cost_mult = -0.1
+		state_building_barrack_max_level_add = 50
+		country_military_wages_mult = 0.25
+		state_building_conscription_center_max_level_add = 10
+		# The knights' charge (INVENTED magnitude)
+		unit_combat_unit_type_hussars_offense_mult = 0.25
+		unit_combat_unit_type_dragoons_offense_mult = 0.25
+		unit_combat_unit_type_cuirassiers_offense_mult = 0.25
+		unit_combat_unit_type_lancers_offense_mult = 0.25
+		# No cannon in a knight's host (INVENTED magnitude)
+		unit_combat_unit_type_cannon_artillery_offense_mult = -0.5
+		unit_combat_unit_type_mobile_artillery_offense_mult = -0.5
+		unit_combat_unit_type_shrapnel_artillery_offense_mult = -0.5
+		unit_combat_unit_type_siege_artillery_offense_mult = -0.5
+		unit_combat_unit_type_heavy_tank_offense_mult = -0.5
+		# The later firearm infantry (INVENTED magnitude)
+		unit_combat_unit_type_trench_infantry_offense_add = -10
+		unit_combat_unit_type_squad_infantry_offense_add = -10
+		unit_combat_unit_type_mechanized_infantry_offense_add = -10
+	}
+
+	can_impose = {
+		always = no
+	}
+
+	on_enact = {
+		custom_tooltip = QUALIFICATIONS_OFFICERS_WARRIOR_CASTE_DESC
+	}
+
+	# Breaking the vow, by any route (on_deactivate: vanilla 00_distribution_of_power.txt:156). Five years.
+	on_deactivate = {
+		add_modifier = {
+			name = wh_knights_vow_forsworn
+			days = 1825
+		}
+	}
+
+	# AI will never return to this law (as law_warrior_caste). As a variant of the levies it is left on vanilla's own
+	# schedule: law_professional_army and law_mass_conscription read has_law_or_variant law_peasant_levies.
+	ai_will_do = {
+		always = no
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+	}
+}
+
 law_professional_army = {
 	group = lawgroup_army_model
 	icon = "gfx/interface/icons/law_icons/professional_army.dds"

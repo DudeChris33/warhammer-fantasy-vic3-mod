@@ -1,0 +1,10 @@
+﻿# Bretonnia: the Knight's Vow (#13341), common/laws/00_army_model.txt (law_knights_vow, on_deactivate). The values are
+# INVENTED (Meghana's Approach, 2026-12-10). Modifier types confirmed in docs/modifiers.log: country_prestige_mult (975),
+# interest_group_ig_landowners_approval_add (5153).
+
+# Country, five years after it leaves the Knight's Vow by any route: the knights' honour is forsworn.
+wh_knights_vow_forsworn = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.1
+	interest_group_ig_landowners_approval_add = -3
+}
