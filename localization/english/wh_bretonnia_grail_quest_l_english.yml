@@ -23,7 +23,8 @@
  wh_grail_quest_sender_tt:0 "We are the King of Bretonnia or a duke of the crown"
  wh_grail_quest_none_riding_tt:0 "No knight of the realm is already on the Grail Quest"
  wh_grail_quest_cooldown_tt:0 "Five years have passed since the last Grail Quest ended"
- wh_grail_quest_candidate_tt:0 "A Knight of the Realm or Questing Knight who is a general, the heir or an Uncrowned King is free to take the vow"
+ # [#13190] men only, said plainly (Chris, 2026-12-08: knighthood stays men only)
+ wh_grail_quest_candidate_tt:0 "A man who is a Knight of the Realm or a Questing Knight, and is a general, the heir or an Uncrowned King, is free to take the vow"
 
  # Source: AB6 pp.43-49 (the Grail Quest); invented wording
  je_wh_bretonnia_grail_quest:0 "The Grail Quest"

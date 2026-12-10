@@ -15,6 +15,9 @@
  wh_bretonnia_succession.2.d:0 "No Grail Knight sits among the peers of the realm, and the Fay Enchantress will crown no man who has not drunk from the Grail. [SCOPE.sCharacter('wh_uncrowned').GetFullName] holds the throne, but the knights know [SCOPE.sCharacter('wh_uncrowned').GetSheHe] rules without the Lady's blessing. Until [SCOPE.sCharacter('wh_uncrowned').GetSheHe] rides out and wins the Grail, [SCOPE.sCharacter('wh_uncrowned').GetHerHis] reign is a regency in all but name."
  wh_bretonnia_succession.2.f:0 "\"A crown is not won by blood alone.\""
  wh_bretonnia_succession.2.a:0 "[SCOPE.sCharacter('wh_uncrowned').GetSheHe|U] must seek the Grail"
+ # [#13190] invented: loremaster verdict 2026-12-09 (canon: with no worthy heir the Fay Enchantress chooses; a regent may hold the crown in the heir's name). For a ruler who can never take the vow.
+ wh_bretonnia_succession.2.d_no_vow:0 "No Grail Knight sits among the peers of the realm, and the Fay Enchantress will crown no one who has not drunk from the Grail. [SCOPE.sCharacter('wh_uncrowned').GetFullName] holds the throne, but the knights know [SCOPE.sCharacter('wh_uncrowned').GetSheHe] rules without the Lady's blessing. [SCOPE.sCharacter('wh_uncrowned').GetHerHis|U] reign is a regency in all but name, until [SCOPE.sCharacter('wh_uncrowned').GetHerHis] heir rides home with the Grail or the Fay Enchantress finds a Grail Knight worthy of the crown."
+ wh_bretonnia_succession.2.b:0 "We await the Lady's choice"
 
  # Source: the King must be a Grail Knight (dossier), the Grail Quest (#12194); invented wording
  wh_bretonnia_succession.3.t:0 "Crowned at the Chapel"
@@ -80,3 +83,9 @@
  wh_bretonnia_succession.8.f:0 "\"Without a king, Bretonnia is only a name.\""
  wh_bretonnia_succession.8.a:0 "The crown lies vacant"
  wh_bretonnia_succession.8.a.tt:0 "No country holds the crown of Bretonnia. Every Dukedom, Royal Dukedom and Errantry Fief is free."
+
+ # [#13190] invented: loremaster verdict 2026-12-09 (canon: the King is always a Grail Knight, crowned by the Fay Enchantress; a regent may hold the crown in the heir's name)
+ wh_bretonnia_succession.9.t:0 "The Heir Brings Home the Grail"
+ wh_bretonnia_succession.9.d:0 "[SCOPE.sCharacter('wh_new_king').GetFullName] has come home from the Grail Quest. [SCOPE.sCharacter('wh_new_king').GetSheHe|U] has drunk from the Grail, and before the Grail Chapel the Fay Enchantress has set the crown upon [SCOPE.sCharacter('wh_new_king').GetHerHis] head. [SCOPE.sCharacter('wh_stepping_aside').GetFullName] lays down the crown [SCOPE.sCharacter('wh_stepping_aside').GetSheHe] held in [SCOPE.sCharacter('wh_new_king').GetHerHis] name, and the knights of the realm kneel to their King."
+ wh_bretonnia_succession.9.f:0 "\"The Lady has waited, and the Grail has answered.\""
+ wh_bretonnia_succession.9.a:0 "Long live the King"

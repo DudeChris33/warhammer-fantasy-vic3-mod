@@ -73,12 +73,26 @@ wh_bretonnia_succession.1 = {
 
 # The Uncrowned King (table line 4): no Grail Knight anywhere. The King reigns uncrowned until he wins the Grail; he may
 # take the Questing Vow (wh_can_ride_grail_quest).
+# [#13190] A ruler who can never take the vow (wh_cannot_ride_ever: a woman, or a man with no knight trait) is not told to
+# seek the Grail: the text names the two ways out instead (her heir's Grail, .9; the Fay's choice, wh_fay_may_choose).
+# Triggered desc and option triggers in vanilla's shape (events/1848.txt:372, :743).
 wh_bretonnia_succession.2 = {
 	type = country_event
 	placement = root
 
 	title = wh_bretonnia_succession.2.t
-	desc = wh_bretonnia_succession.2.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_bretonnia_succession.2.d_no_vow
+				trigger = { scope:wh_uncrowned ?= { wh_cannot_ride_ever = yes } }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_succession.2.d
+				trigger = { always = yes }
+			}
+		}
+	}
 	flavor = wh_bretonnia_succession.2.f
 
 	event_image = {
@@ -97,6 +111,14 @@ wh_bretonnia_succession.2 = {
 
 	option = {
 		name = wh_bretonnia_succession.2.a
+		trigger = { NOT = { scope:wh_uncrowned ?= { wh_cannot_ride_ever = yes } } }
+		default_option = yes
+		wh_uncrowned_king_begin = yes
+	}
+
+	option = {	# [#13190]
+		name = wh_bretonnia_succession.2.b
+		trigger = { scope:wh_uncrowned ?= { wh_cannot_ride_ever = yes } }
 		default_option = yes
 		wh_uncrowned_king_begin = yes
 	}
@@ -296,5 +318,47 @@ wh_bretonnia_succession.8 = {
 		name = wh_bretonnia_succession.8.a
 		default_option = yes
 		custom_tooltip = wh_bretonnia_succession.8.a.tt
+	}
+}
+
+# [#13190] The Heir Brings Home the Grail (Chris, 2026-12-10, question 2138: "A, but also B"): the heir of a ruler who
+# reigns Uncrowned and can never take the vow has won the Grail, and the Fay Enchantress crowns him. Fired by
+# wh_crown_grail_won from wh_bretonnia_grail_quest.10, which has already made him a Grail Knight. wh_fay_crowning is not
+# set, so the accession hook (wh_crown_on_new_ruler) ends the Uncrowned modifier and, he being fit, fires nothing more;
+# the modifier is ended here too as a guard. The one who stepped aside stays at court with no title. INVENTED on the
+# loremaster's verdict of 2026-12-09 (a regent may hold the crown in the heir's name). Effects confirmed in
+# docs/effects.log: set_character_as_ruler (4546), save_scope_as (810). Trigger: has_modifier (docs/triggers.log:2752).
+wh_bretonnia_succession.9 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_succession.9.t
+	desc = wh_bretonnia_succession.9.d
+	flavor = wh_bretonnia_succession.9.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		has_modifier = wh_uncrowned_king
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = wh_stepping_aside }
+		scope:wh_grail_knight ?= { save_scope_as = wh_new_king }
+	}
+
+	option = {
+		name = wh_bretonnia_succession.9.a
+		default_option = yes
+		scope:wh_new_king ?= { set_character_as_ruler = yes }
+		wh_uncrowned_king_end = yes
 	}
 }
