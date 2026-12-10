@@ -44,9 +44,9 @@ wh_not_a_war_between_dukes = {
 # Triggers confirmed in docs/triggers.log: has_social_class (pop), has_law (country), is_peasant_under_serfdom
 # (common/scripted_triggers/00_scripted_triggers.txt). Event target owner (pop -> country) in docs/event_targets.log.
 # The rule beside the start laws: law_serfdom owns the land and the peasants pop (is_peasant_under_serfdom zeroes its
-# aristocrat and officer qualification), law_warrior_caste owns the officers while it stands (only the upper stratum
-# qualifies); the Duty bars only what neither does, so no pop is zeroed twice. If a duke drops serfdom or the warrior
-# caste, the Duty's bar takes those cases over with no edit.
+# aristocrat and officer qualification), law_warrior_caste (or law_knights_vow, [#13341]) owns the officers while it
+# stands (only the upper stratum qualifies); the Duty bars only what neither does, so no pop is zeroed twice. If a duke
+# drops serfdom or the warrior caste, the Duty's bar takes those cases over with no edit.
 
 # True for a pop of the peasant-born estates: the peasantry and the yeomen. False for any pop outside the estates.
 # FALLBACK (has_social_class is used nowhere in vanilla script; if the in-game tooltip check shows it does not resolve
@@ -80,11 +80,11 @@ wh_pop_estates_bar_aristocrats = {
 	owner ?= { has_law = law_type:law_peasants_duty_enforced }
 }
 
-# Officers: the aristocrats bar, only while the owner does not keep law_warrior_caste (which already bars every
-# non-upper candidate, the peasant-born included).
+# Officers: the aristocrats bar, only while the owner keeps neither law_warrior_caste nor law_knights_vow (each already
+# bars every non-upper candidate, the peasant-born included; [#13341]).
 wh_pop_estates_bar_officers = {
 	wh_pop_estates_bar_aristocrats = yes
-	owner ?= { NOT = { has_law = law_type:law_warrior_caste } }
+	owner ?= { NOR = { has_law = law_type:law_warrior_caste  has_law = law_type:law_knights_vow } }
 }
 
 # #12189 -------------------------------------------------------------------------------------------------------------

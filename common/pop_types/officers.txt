@@ -98,7 +98,10 @@
 			if = {
 				limit = {
 					owner = {
-						has_law = law_type:law_warrior_caste
+						OR = {  # [#13341] the Knight's Vow keeps the warrior caste's officer bar
+							has_law = law_type:law_warrior_caste
+							has_law = law_type:law_knights_vow
+						}
 					}
 					NOR = {  # [#8465] was: NOT = { strata = upper }
 						strata = upper

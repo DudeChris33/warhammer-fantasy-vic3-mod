@@ -1,0 +1,10 @@
+﻿l_english:
+ # Army model laws added by this mod (common/laws/00_army_model.txt). Board item #13341.
+ # Canon (Lexicanum, "Bretonnia"): knights hunt with the bow but refuse ranged weapons in war as dishonourable;
+ # crossbows and gunpowder are all but unknown; peasants are bound to train with the bow. Fandom, "Bretonnia": by his
+ # vow a knight "may not use a missile weapon". The effects sentence is INVENTED (the law's numbers).
+ law_knights_vow:0 "The Knight's Vow"
+ law_knights_vow_desc:0 "A knight of Bretonnia hunts with the bow, but in war he will not touch a missile weapon: to strike from afar is dishonourable. Crossbows and gunpowder are all but unknown in the realm, and only the peasants, bound by law to train with the bow, shoot. Our knightly horse strikes harder, while cannon and the later firearm regiments fight poorly in a knight's host."
+ # INVENTED: the cost of leaving law_knights_vow (common/static_modifiers/wh_bretonnia_knights_vow_modifiers.txt).
+ wh_knights_vow_forsworn:0 "Vow Forsworn"
+ wh_knights_vow_forsworn_desc:0 "We have set aside the Knight's Vow. The realm's knights and barons count it a stain on our honour."
