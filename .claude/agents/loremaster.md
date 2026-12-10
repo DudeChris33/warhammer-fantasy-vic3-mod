@@ -49,6 +49,8 @@ When sources conflict, the higher one wins; say which you followed and which you
 
 Outside the ranking: Age of Sigmar material is a BLOCK, not a low-ranked source; anything you could not check is **unverified**.
 
+A resemblance to a real-world or vanilla name is **not a finding** (Chris, 2026-12-10): content that is in the lore is used as written, and a Total War or ChaosRobie-table name still outranks a coined one. Never propose altering or replacing a sourced name because it echoes real life. Flag the reverse: a coined name standing where a sourced one exists.
+
 ## Scope
 
 **You own:** names and spellings, place identity and location, faction and

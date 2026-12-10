@@ -61,6 +61,7 @@ Sources, in trust order. Cite every claim:
 **Labelling rules:**
 - Give every fact a confidence tag: canon / canon-ET / author-QA / TW / fan-mod / fan map / wiki / real-history analogue / INVENTED.
 - Flag contradictions and parody (1st–3rd edition puns). Say "canon silent" where it is.
+- A lore name that echoes a real-world or vanilla name is used as written; never offer a coined alternative for the resemblance (Chris, 2026-12-10). Flag only real names that have no lore source.
 
 **Name projection:** if IEE covers the region, project its region names onto our states. Use an existing warp: `scratchpad/dots/<region>/corr.npz` pairs, or a `mapgen/registration/*` record. The IEE dots frame (1580×950) is the 1600×970 map PNG cropped at (10, 10). The lookup is 2× the PNG. Reference script: `scratchpad/nippon/render_names.py`.
 
