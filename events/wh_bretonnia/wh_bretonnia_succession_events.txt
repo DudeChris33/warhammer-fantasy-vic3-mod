@@ -210,13 +210,22 @@ wh_bretonnia_succession.5 = {
 	}
 }
 
-# The Crown Comes to Us. Root: the new King (wh_bretonnian_crown_pass).
+# The Crown Comes to Us. Root: the new King (wh_bretonnian_crown_pass). [#13189] A country that held the crown before
+# (wh_former_bretonnian_king, set by wh_set_bretonnian_crown_holder) reads .6.d_returns: the crown comes back to its house.
 wh_bretonnia_succession.6 = {
 	type = country_event
 	placement = root
 
 	title = wh_bretonnia_succession.6.t
-	desc = wh_bretonnia_succession.6.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_bretonnia_succession.6.d_returns
+				trigger = { has_variable = wh_former_bretonnian_king }
+			}
+			desc = wh_bretonnia_succession.6.d
+		}
+	}
 	flavor = wh_bretonnia_succession.6.f
 
 	event_image = {

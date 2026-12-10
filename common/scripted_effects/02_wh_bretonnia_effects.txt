@@ -10,12 +10,17 @@
 # Keep the body to the one set_global_variable: mapgen/validate_country_history.py reads the start crown only from a
 # setter of that shape (beside, at most, add_modifier/remove_modifier and global_var: blocks).
 # The global_var: block (#12696) moves the old King's errantry realms to the new holder before the marker moves; at
-# game start the global is unset, so it does nothing.
-# Effects confirmed in docs/effects.log: set_global_variable. Shape after vanilla 00_victoria_ip5_scripted_effects.txt
+# game start the global is unset, so it does nothing. [#13189] The same block marks the old holder
+# wh_former_bretonnian_king (never removed), unless the crown is set on him again; .6 reads it on a returning crown.
+# Effects confirmed in docs/effects.log: set_global_variable, set_variable. Shape after vanilla 00_victoria_ip5_scripted_effects.txt
 # (set_global_variable with value = this), as the Empire's wh_set_imperial_crown_holder.
 wh_set_bretonnian_crown_holder = {
 	global_var:wh_bretonnian_crown_holder ?= {	# [#12696] the old King's errantry realms follow the crown
 		wh_errantry_follow_crown = yes
+		if = {	# [#13189] the crown leaves him: he has held it
+			limit = { NOT = { this = prev } }
+			set_variable = wh_former_bretonnian_king
+		}
 	}
 	set_global_variable = { name = wh_bretonnian_crown_holder value = this }
 }
@@ -1451,7 +1456,8 @@ wh_bretonnian_crown_pass = {
 # Country scope (the old crown holder). No monarchy is left to take the crown (Q1b): every Dukedom, Royal Dukedom and
 # errantry realm of his goes free, and the crown lies vacant. The dukes keep wh_bretonnian_duke, so a later crown (BRE,
 # #12201) can bind them again. The marker is removed and wh_bretonnian_crown_vacant set, so COU's start fallback in
-# wh_country_wears_bretonnian_crown no longer applies.
+# wh_country_wears_bretonnian_crown no longer applies. [#13189] He is marked wh_former_bretonnian_king, as
+# wh_set_bretonnian_crown_holder marks a King the crown leaves.
 wh_bretonnian_realm_collapse = {
 	wh_royal_duchy_end = yes
 	wh_uncrowned_king_end = yes
@@ -1466,6 +1472,7 @@ wh_bretonnian_realm_collapse = {
 		make_independent = yes
 	}
 	set_global_variable = wh_bretonnian_crown_vacant
+	set_variable = wh_former_bretonnian_king	# [#13189]
 	remove_global_variable = wh_bretonnian_crown_holder
 	trigger_event = { id = wh_bretonnia_succession.8 popup = yes }
 }
