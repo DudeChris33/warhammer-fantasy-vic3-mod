@@ -38,11 +38,10 @@ MANIFEST
 sources/*
 sources/*/*
 !sources/originals/terraqueous_globe_reprojected.png
-!sources/originals/tww3_ie_parchment.jpg
+!sources/oldworld-first/terraqueous_globe_reprojected - full.xcf
 !sources/oldworld-first/terraqueous_globe_reprojected - full.ora
 
 planning/.cache/
-.claude/maestro.json
 .claude/skills/maestro-**/
 .claude/skills/sites-verify/
 
@@ -64,6 +63,7 @@ scratchpad/
 /common/history/countries/
 /common/history/buildings/
 /common/history/military_formations/
+
 /gfx/map/map_object_data/generated_map_object_locators_*.txt
 
 # Terrain-material TGAs (118 MB each): an exact function of the committed gfx/map/terrain/mask_*.png.
