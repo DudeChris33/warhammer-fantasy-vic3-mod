@@ -1376,7 +1376,8 @@ wh_bretonnian_crown_forfeit = {
 # Country scope (the old crown holder), scope:wh_new_king. The crown and the realm pass (Q3): the new King is freed if he
 # was a subject and is no longer a duke; the marker moves (and with it the errantry realms, #12696); the old holder's
 # Royal Dukedom is a Dukedom again (wh_royal_duchy_end) and every Dukedom of his goes to the new King; every loyal duke not
-# held of anyone is bound to him. A Royal Dukedom the break already freed (#12197) is such a duke. This and
+# held of anyone is bound to him. A Royal Dukedom the break already freed (#12197) is such a duke. [#13194] The old holder
+# himself, unless branded wh_ducal_traitor, is marked a duke again and so bound with them. This and
 # wh_bretonnian_realm_collapse are the only things that take the crown from a holder.
 # [#13008] The cordon journal and the Companions of the Grail follow the crown at once. The old King's bloc is dissolved
 # and the new King founds it again, as common/history/power_blocs/00_power_blocs.txt does for COU; his Dukedoms join as
@@ -1408,6 +1409,11 @@ wh_bretonnian_crown_pass = {
 		scope:wh_new_king = {
 			transfer_subject = scope:wh_duke_moved
 		}
+	}
+	# [#13194] a loyal King who loses the crown is a duke again; a traitor keeps only his brand
+	if = {
+		limit = { NOT = { has_variable = wh_ducal_traitor } }
+		set_variable = wh_bretonnian_duke
 	}
 	every_country = {
 		limit = {
