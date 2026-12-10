@@ -407,6 +407,21 @@ wh_is_uncrowned_king = {
 	owner ?= { has_modifier = wh_uncrowned_king }
 }
 
+# [#13190] Character scope. A ruler who can never take the Questing Vow (wh_can_ride_grail_quest): a woman (knighthood
+# is men only, Chris 2026-12-08) or a man with no knight trait. A stable test (no is_busy), so the Fay's yearly check does
+# not flicker. Triggers confirmed in docs/triggers.log: is_female (4032), has_trait (2474).
+wh_cannot_ride_ever = {
+	OR = {
+		is_female = yes
+		NOT = {
+			OR = {
+				has_trait = wh_knight_of_the_realm
+				has_trait = wh_questing_knight
+			}
+		}
+	}
+}
+
 # Country scope. A duke the Fay Enchantress may crown (design table line 3): a Dukedom of the crown whose ruler is a
 # grown Grail Knight.
 wh_may_be_crowned_duke = {

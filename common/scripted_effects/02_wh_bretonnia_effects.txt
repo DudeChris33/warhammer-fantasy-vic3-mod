@@ -756,6 +756,7 @@ wh_fay_crowns_duke = {
 		trigger_event = { id = wh_bretonnia_succession.4 popup = yes }
 	}
 	set_variable = { name = wh_royal_duchy value = scope:wh_fay_duchy }
+	wh_uncrowned_king_end = yes	# [#13190] wh_fay_crowning makes the accession hook skip, so the modifier ends here
 }
 
 # Country scope (the crown country), scope:target_country the duchy: the Royal Dukedom's auto_break_effect
@@ -818,12 +819,47 @@ wh_uncrowned_king_end = {
 
 # Country scope (the knight's country), from wh_bretonnia_grail_quest.10 when the Grail is won (scope:wh_grail_knight):
 # an Uncrowned King who comes home a Grail Knight is crowned at the chapel (.3).
+# [#13190] Chris, 2026-12-10 (question 2138): "A, but also B". B: the heir of an Uncrowned ruler who can never ride comes
+# home a Grail Knight and is made King (.9). A: a duke's knight wins the Grail, and the Fay Enchantress looks again at once
+# rather than at the next yearly check, and may crown a Grail Knight duke in place of an Uncrowned ruler who can never
+# ride (wh_fay_may_choose). B is tested first.
 wh_crown_grail_won = {
 	if = {
 		limit = {
 			scope:wh_grail_knight ?= { wh_is_uncrowned_king = yes }
 		}
 		trigger_event = { id = wh_bretonnia_succession.3 popup = yes }
+	}
+	else_if = {	# [#13190] B
+		limit = {
+			has_modifier = wh_uncrowned_king
+			ruler ?= { wh_cannot_ride_ever = yes }
+			scope:wh_grail_knight ?= { is_heir_of_own_country = yes }
+		}
+		trigger_event = { id = wh_bretonnia_succession.9 popup = yes }
+	}
+	else_if = {	# [#13190] A
+		limit = { wh_is_bretonnian_duke = yes }
+		global_var:wh_bretonnian_crown_holder ?= { wh_fay_may_choose = yes }
+	}
+}
+
+# [#13190] Country scope (the crown holder): way out A. A ruler who reigns Uncrowned and can never take the vow is
+# replaced by a Grail Knight duke of the Fay Enchantress's choosing (.1, unchanged: the same test as its trigger, the
+# seeded draw, wh_fay_crowns_duke). Called yearly (wh_bretonnia_succession_on_yearly_pulse_country) and when a duke wins
+# the Grail (wh_crown_grail_won). The Fay waits while the ruler's heir rides on the Grail Quest, so way out B is not
+# pre-empted (Meghana's call, 2026-12-10). .1 changes the ruler, so it fires once. Loremaster, 2026-12-09: with no
+# worthy heir, the Fay Enchantress chooses. Triggers confirmed in docs/triggers.log: has_modifier (2752),
+# any_subject_or_below (728), is_heir_of_own_country (4127). Effect: trigger_event (docs/effects.log:5081).
+wh_fay_may_choose = {
+	if = {
+		limit = {
+			has_modifier = wh_uncrowned_king
+			ruler ?= { wh_cannot_ride_ever = yes }
+			any_subject_or_below = { wh_may_be_crowned_duke = yes }
+			NOT = { var:wh_grail_quester ?= { is_heir_of_own_country = yes } }
+		}
+		trigger_event = { id = wh_bretonnia_succession.1 popup = yes }
 	}
 }
 

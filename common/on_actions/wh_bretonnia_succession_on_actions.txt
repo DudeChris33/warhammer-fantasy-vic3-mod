@@ -13,6 +13,18 @@ wh_bretonnia_succession_on_new_ruler = {
 	}
 }
 
+# [#13190] Root = Country. Called from on_yearly_pulse_country's on_actions list in 00_code_on_actions.txt, tagged
+# [#13190], as the feud hook is. Only the crown holder: the Fay Enchantress looks again each year for a Grail Knight duke
+# to crown in place of an Uncrowned ruler who can never take the vow (wh_fay_may_choose).
+wh_bretonnia_succession_on_yearly_pulse_country = {
+	trigger = {
+		wh_holds_bretonnian_crown = yes
+	}
+	effect = {
+		wh_fay_may_choose = yes
+	}
+}
+
 # [#12774] Bretonnia stays a realm of monarchies. Called from on_law_activated's on_actions list in
 # 00_code_on_actions.txt, tagged [#12774]. Root = the law; owner = its country (vanilla's own comment on the hook).
 # Membership is tested first, so every other law change in the world costs one variable read. A country that leaves
