@@ -64,7 +64,9 @@
  wh_bretonnia_succession.5.f:0 "\"The Lady blesses kings, not councils.\""
  wh_bretonnia_succession.5.a:0 "So be it"
  wh_bretonnia_succession.6.t:0 "The Crown Comes to Us"
- wh_bretonnia_succession.6.d:0 "The old King has cast off the throne, and the Fay Enchantress has come to our court with the crown of Bretonnia. The dukes who held of the old King hold of us now, and the realm looks to us to bring the traitor back."
+ # [#13189] invented (loremaster verdict 2026-12-09): canon has the Fay crown and depose Kings, never call a dethroned King a traitor, and never return a crown to a house that lost it, so .6.d_returns is INVENTED
+ wh_bretonnia_succession.6.d:0 "The old King has cast off the throne, and the Fay Enchantress has come to our court with the crown of Bretonnia. The dukes who held of him hold of us now, and the realm looks to us to bring him to heel."
+ wh_bretonnia_succession.6.d_returns:0 "The King has cast off the throne, and the Fay Enchantress has come again to our court, bearing the crown of Bretonnia that our house once wore. The Lady has judged that it belongs to us once more, and the dukes hold of us again."
  wh_bretonnia_succession.6.f:0 "\"Rise, King of Bretonnia, by the grace of the Lady.\""
  wh_bretonnia_succession.6.a:0 "For the Lady and the realm!"
  wh_bretonnia_succession.6.a.tt:0 "We hold the crown of Bretonnia, and the old King's dukes are ours."
