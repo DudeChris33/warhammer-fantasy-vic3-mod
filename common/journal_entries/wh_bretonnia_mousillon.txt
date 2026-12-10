@@ -7,7 +7,9 @@
 # (NDM p.33), once Duke of Aquitaine. Mousillon is an opponent only, with no journal of its own. Every rule and number is
 # INVENTED (Chris, 2026-12-05: "Build as recommended"). Effects and triggers: the # #12199 sections of
 # common/scripted_effects/02_wh_bretonnia_effects.txt and common/scripted_triggers/07_wh_bretonnia_triggers.txt.
-# Gated on the crown, not a tag (wh_mousillon_cordon_stands): it follows the crown if the crown moves (#12197).
+# Added, never self-activated (#13193): global history adds it to the crown holder at the start, and every crown move
+# adds it to the new holder (wh_bretonnian_crown_pass, One Kingdom); the old holder's copy closes by its invalid outcome.
+# No is_shown_when_inactive or possible, so no inactive copy can block an add (vanilla journal_entries.md).
 
 je_wh_bretonnia_mousillon = {
 	icon = "gfx/interface/icons/event_icons/event_skull.dds"
@@ -16,14 +18,6 @@ je_wh_bretonnia_mousillon = {
 
 	activation_description = {
 		always = yes
-	}
-
-	is_shown_when_inactive = {
-		wh_mousillon_cordon_stands = yes
-	}
-
-	possible = {
-		wh_mousillon_cordon_stands = yes
 	}
 
 	immediate = {
