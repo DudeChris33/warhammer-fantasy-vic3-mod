@@ -153,12 +153,17 @@
     "BRG": {
       "profile": "lustrian_colony",
       "confidence": "low",
-      "note": "Bretonnian colony Bregonne (#12202): lustrian_colony package, plus the Bretonnian estates law its social hierarchy needs.",
+      "note": "Bretonnian colony Bregonne (#12202): lustrian_colony package, plus the Bretonnian estates law its social hierarchy needs and the Knight's Vow army law (#13356).",
       "laws": {
+        "lawgroup_army_model": "law_knights_vow",
         "lawgroup_bretonnian_estates": "law_peasants_duty_enforced",
         "lawgroup_education_system": "law_no_schools"
       },
       "justify": {
+        "laws.lawgroup_army_model": {
+          "source": "inferred (#13356: BRG's culture bregonnais carries heritage_bretonnian_human; the vow binds every Bretonnian knight, Lexicanum/Fandom Bretonnia via #13341)",
+          "why": "The Knight's Vow is the army law of every human Bretonnian realm but Mousillon (#13341); the colonial profile's professional army was a generic default."
+        },
         "laws.lawgroup_bretonnian_estates": {
           "source": "inferred (#12202: BRG names social_hierarchy = bretonnian_estates in 19_lustria.txt, as every Bretonnian realm, peoples.md)",
           "why": "The estates law group is linked to the bretonnian_estates hierarchy, so a tag naming it needs the group; law_peasants_duty_enforced is the Bretonnian baseline (03_brettonia.json)."
