@@ -325,9 +325,12 @@ wh_bretonnia_succession.8 = {
 # reigns Uncrowned and can never take the vow has won the Grail, and the Fay Enchantress crowns him. Fired by
 # wh_crown_grail_won from wh_bretonnia_grail_quest.10, which has already made him a Grail Knight. wh_fay_crowning is not
 # set, so the accession hook (wh_crown_on_new_ruler) ends the Uncrowned modifier and, he being fit, fires nothing more;
-# the modifier is ended here too as a guard. The one who stepped aside stays at court with no title. INVENTED on the
-# loremaster's verdict of 2026-12-09 (a regent may hold the crown in the heir's name). Effects confirmed in
-# docs/effects.log: set_character_as_ruler (4546), save_scope_as (810). Trigger: has_modifier (docs/triggers.log:2752).
+# the modifier is ended here too as a guard. The new King is read as the country's heir (wh_crown_grail_won fires .9
+# only when the Grail Knight is the heir), not as scope:wh_grail_knight, which is saved in another event; with no heir
+# nothing changes. The one who stepped aside stays at court with no title. INVENTED on the loremaster's verdict of
+# 2026-12-09 (a regent may hold the crown in the heir's name). Effects confirmed in docs/effects.log:
+# set_character_as_ruler (4546), save_scope_as (4462). Event target: heir (docs/event_targets.log:1129). Triggers:
+# has_modifier (docs/triggers.log:2752), exists (1925).
 wh_bretonnia_succession.9 = {
 	type = country_event
 	placement = root
@@ -352,13 +355,16 @@ wh_bretonnia_succession.9 = {
 
 	immediate = {
 		ruler ?= { save_scope_as = wh_stepping_aside }
-		scope:wh_grail_knight ?= { save_scope_as = wh_new_king }
+		heir ?= { save_scope_as = wh_new_king }
 	}
 
 	option = {
 		name = wh_bretonnia_succession.9.a
 		default_option = yes
-		scope:wh_new_king ?= { set_character_as_ruler = yes }
-		wh_uncrowned_king_end = yes
+		if = {
+			limit = { exists = scope:wh_new_king }
+			scope:wh_new_king = { set_character_as_ruler = yes }
+			wh_uncrowned_king_end = yes
+		}
 	}
 }

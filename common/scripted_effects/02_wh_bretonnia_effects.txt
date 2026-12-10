@@ -820,8 +820,9 @@ wh_uncrowned_king_end = {
 # Country scope (the knight's country), from wh_bretonnia_grail_quest.10 when the Grail is won (scope:wh_grail_knight):
 # an Uncrowned King who comes home a Grail Knight is crowned at the chapel (.3).
 # [#13190] Chris, 2026-12-10 (question 2138): "A, but also B". B: the heir of an Uncrowned ruler who can never ride comes
-# home a Grail Knight and is made King (.9). A: a duke's ruler wins the Grail, and the Fay Enchantress may crown him in
-# place of an Uncrowned ruler who can never ride (wh_fay_may_choose). B is tested first.
+# home a Grail Knight and is made King (.9). A: a duke's knight wins the Grail, and the Fay Enchantress looks again at once
+# rather than at the next yearly check, and may crown a Grail Knight duke in place of an Uncrowned ruler who can never
+# ride (wh_fay_may_choose). B is tested first.
 wh_crown_grail_won = {
 	if = {
 		limit = {
