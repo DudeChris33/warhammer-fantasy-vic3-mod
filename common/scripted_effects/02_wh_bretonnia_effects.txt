@@ -434,7 +434,7 @@ wh_red_duke_breakout = {
 # Part 2 (phase 3 and ending 4a). Chris, 2026-12-05 ("Build as recommended"): an Errantry War on Mousillon is the
 # Redemption, once exempt from the ten-year wait; won, the King may restore Mousillon as the fourteenth dukedom under a
 # new duke on MOU (not land handed to a neighbour). Effects confirmed in docs/effects.log: create_country,
-# copy_laws (849, #13011), set_state_religion (4887, #13011), add_primary_culture (370, #13011),
+# set_state_religion (4887, #13011), add_primary_culture (370, #13011),
 # create_character (892, #13011; its on_created runs add_trait, 549), create_diplomatic_pact, random_scope_state, transfer_character, set_character_as_ruler,
 # set_global_variable, remove_modifier, add_modifier, trigger_event, set_variable.
 
@@ -476,13 +476,13 @@ wh_mousillon_restore = {
 			NOT = { exists = c:MOU }
 		}
 		wh_errantry_pick_knight = yes
-		create_country = {	# [#13011] no origin: with origin = root the new army took the King's name ("Couronnais Army")
+		create_country = {	# [#13195] origin restored: the army name ("Couronnais Army") does not depend on it, and no effect renames a formation
 			tag = MOU
+			origin = root
 			state = scope:wh_mousillon_seat
 		}
 		c:MOU ?= {
 			save_scope_as = wh_mousillon_redeemed
-			copy_laws = scope:wh_mousillon_restorer	# [#13011] the laws origin passed on, as the Errantry fief copies them
 			# [#13011] step 1 (Chris, 2026-12-08: "Yes to all three"): a redeemed Mousillon keeps the Lady, not Nagash,
 			# takes the Bretonnian culture beside its own, and is never ruled by the engine's random duke.
 			set_state_religion = rel:the_lady
