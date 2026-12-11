@@ -11,6 +11,7 @@ test_tag_gate = {
 		}
 	}
 	NOT = { exists = c:FXG }
+	NOT = { has_global_variable = fx_never_set }  # nothing in the start history sets it: false on day one (#13361)
 }
 test_holds_crown = {
 	global_var:fx_crown_holder ?= this

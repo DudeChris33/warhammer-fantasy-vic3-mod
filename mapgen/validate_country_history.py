@@ -50,7 +50,9 @@ tag being evaluated is X (#12083). Scripted triggers are resolved through their 
 marker is read too (#12135): a scripted effect whose body holds one ``set_global_variable = { name = N value = this }``
 (beside, at most, ``add_modifier``/``remove_modifier`` and ``global_var:...`` scope blocks, #12134), called as
 ``c:TAG ?= { <effect> = yes }`` in ``common/history/global``, makes ``global_var:N ?= this`` true for TAG and false for every
-other tag; an N no history sets is undecided.
+other tag; an N no history sets is undecided. ``has_global_variable = N`` is false when nothing in the start history
+may set N (no ``set_global_variable`` of N in ``common/history/global``, nor in a scripted effect named anywhere in
+``common/history``; #13361), and undecided otherwise.
 
 Warnings never change the exit code: a government-type trigger that cannot be fully
 evaluated before the pick (ruler- or market-dependent), a tag with no country definition (its tech is not
@@ -235,6 +237,7 @@ class GameData:
                          if isinstance(v, list)}
 
         self.start_globals = self._load_start_globals(game_root)
+        self.start_global_names = self._load_start_global_names(game_root)
 
         self.definitions: dict[str, dict] = {}
         for key, body in _read_dir(game_root, "common/country_definitions"):
@@ -280,6 +283,34 @@ class GameData:
                         if ek in setters and ev == "yes":
                             out[setters[ek]] = k[2:]
         return out
+
+    @staticmethod
+    def _load_start_global_names(game_root: Path) -> set[str]:
+        """Every global variable the start history may set (#13361): each ``set_global_variable`` name written in
+        ``common/history`` itself, plus each one a scripted effect sets anywhere in its body when that effect's name
+        appears in ``common/history``. A name outside this set is unset on the first day."""
+        def set_names(body) -> set[str]:
+            names: set[str] = set()
+            for k, v in body:
+                if k == "set_global_variable":
+                    if isinstance(v, str):
+                        names.add(v)
+                    elif isinstance(v, list):
+                        names.update(x for kk, x in v if kk == "name" and isinstance(x, str))
+                if isinstance(v, list):
+                    names |= set_names(v)
+            return names
+
+        history_text = "\n".join(p.read_text(encoding="utf-8-sig", errors="replace")
+                                 for p in sorted((game_root / "common/history").rglob("*.txt")))
+        names: set[str] = set()
+        for _, block in _read_dir(game_root, "common/history/global"):
+            if isinstance(block, list):
+                names |= set_names(block)
+        for key, body in _read_dir(game_root, "common/scripted_effects"):
+            if isinstance(body, list) and re.search(rf"\b{re.escape(key)}\b", history_text):
+                names |= set_names(body)
+        return names
 
     def _id_set(self, roots, rel: str, fallback: frozenset, what: str) -> frozenset:
         for root in roots:
@@ -415,6 +446,11 @@ def _eval_one(key: str, value, ctx: Ctx):
         return False if ctx.subject is None else None   # the overlord's own laws are not resolved here
     if key in ("has_variable", "has_modifier"):
         return False  # start tags carry no runtime flags
+    if key == "has_global_variable" and isinstance(value, str):
+        if value not in ctx.game.start_global_names:
+            return False  # nothing in the start history sets it (#13361)
+        ctx.unsupported.add(key)
+        return None
     if key == "any_scope_state" and isinstance(value, list):
         ops = {"count<=": lambda n, x: n <= x, "count>=": lambda n, x: n >= x,
                "count<": lambda n, x: n < x, "count>": lambda n, x: n > x}
