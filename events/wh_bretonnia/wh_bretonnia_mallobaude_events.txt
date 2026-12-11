@@ -4,9 +4,9 @@
 # common/scripted_effects/02_wh_bretonnia_effects.txt. Root is Mousillon or the crown holder; .1, .2, .4, .5 and .6 go to
 # both and read true for either (triggered_desc on c:MOU), .3 and the hidden .7 to Mousillon only. Only .3 (the claim,
 # bow or civil war; Chris, 2026-12-11 09:23) and .7 (a rising that ended unenforced) have effects. #7825 continues at
-# .10. Canon: Barony of the Damned pp.31-32 (the Grail, the turn on the Lady, his tenets; the rumour of Louen's blood), Bretonnia 6th ed. p.39 (2517, a knight in black over an accursed
-# army), Wood Elves 8th ed. p.33 (he takes Mousillon and proclaims himself Duke), as the Fandom export cites them. The
-# wording is INVENTED. No randomness.
+# .10. Canon: Barony of the Damned pp.31-32 (the Grail, the turn on the Lady, his tenets; the rumour of Louen's blood),
+# Bretonnia 6th ed. p.39 (2517, a knight in black over an accursed army), Wood Elves 8th ed. p.33 (he takes Mousillon
+# and proclaims himself Duke), as the Fandom export cites them. The wording is INVENTED. No randomness.
 
 # The Black Knight arrives (wh_mallobaude_arrives).
 wh_bretonnia_mallobaude.1 = {
