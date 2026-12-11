@@ -1203,6 +1203,9 @@ on_diplo_play_war_start = {
 		post_notification = diplo_play_war_start_notification
 		post_notification = diplo_play_war_start_third_party_notification
 	}
+	on_actions = {
+		wh_mousillon_cordon_on_war_start	# [#13393] common/on_actions/wh_bretonnia_mousillon_on_actions.txt
+	}
 }
 
 # Root = Diplomatic Play

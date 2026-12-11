@@ -126,7 +126,8 @@ wh_bretonnia_border.2 = {
 }
 
 # B3: Clairvaux takes Helmgart (2515, by name), only for the duke who backed B2. Root is that duke. He holds it (a play
-# to conquer Helmgart from its lord, in the shape of wh_red_duke_breakout) or gives it back.
+# to conquer Helmgart from its lord, in the shape of the Kislev journals' create_diplomatic_play,
+# wh_kislev_erengrad_events.txt; [#13393]) or gives it back.
 wh_bretonnia_border.3 = {
 	type = country_event
 	placement = root
