@@ -1787,3 +1787,118 @@ wh_mallobaude_grows_old = {
 		set_character_immortal = no
 	}
 }
+
+# #7825 --------------------------------------------------------------------------------------------------------------
+# Mallobaude's war on the King. From 2521, Mousillon's yearly pulse (common/on_actions/wh_bretonnia_mallobaude_on_actions.txt)
+# opens dp_wh_mallobaude_war (common/diplomatic_plays/02_wh_bretonnia_plays.txt) on the crown holder, for the goal
+# wh_mallobaude_usurpation (common/war_goal_types/43_wh_mallobaude_usurpation.txt, kind = custom). Chris: 2177 (if he
+# wins the crown is broken, nobody converts at once, a Heavenly-Kingdom-style boost; a duke who joins him is annexed at
+# once; the dead only as a modifier), 2189 (the AI takes the Kiss 75%; Blood Dragon; the W2 fallback), 2026-12-11 09:26
+# (the Kiss at 60 days, the wood elves at 90), 2187 (the Cordon holds: wh_cordon_holds, #13393). Canon: Mallobaude.wiki
+# (WE8 p.33): the war in 2521, the dukes of Carcassonne, Lyonesse and Artois for him, Arkhan's pact and the Blood Kiss,
+# Athel Loren for the King. INVENTED: every number and the timings' compression.
+# Effects confirmed in docs/effects.log: create_diplomatic_play (956), random_diplomatic_play (3543), join_war (1994),
+# every_direct_subject (1434), every_country (1398), make_independent (2103), annex (575), change_character_culture
+# (634), set_character_immortal (4556), add_modifier (330), remove_modifier (4301), set_global_variable (4623),
+# trigger_event (5079), save_scope_as (4462). Triggers: is_subject_type (4950), is_player (4644), has_modifier (2749),
+# exists (1925). Event targets (docs/event_targets.log): global_var (693), ruler (1495), war and initiator (from a
+# diplomatic play).
+
+# Country scope (Mousillon). The war opens: the Cordon holds on the King and every duke, each Dukedom of the crown is
+# asked a day later (.11), Mousillon is offered the Blood Kiss 60 days in (.12) and Athel Loren is asked 90 days in
+# (.13). Each delayed event checks the war still runs.
+wh_mallobaude_declares = {
+	set_global_variable = wh_mallobaude_war_declared
+	save_scope_as = wh_mallobaude_realm
+	global_var:wh_bretonnian_crown_holder ?= {
+		save_scope_as = wh_mallobaude_foe
+		wh_cordon_holds = yes
+		trigger_event = { id = wh_bretonnia_mallobaude.10 popup = yes }
+		every_direct_subject = {
+			limit = { is_subject_type = subject_type_wh_dukedom }
+			trigger_event = { id = wh_bretonnia_mallobaude.11 days = 1 popup = yes }
+		}
+	}
+	if = {
+		limit = { exists = scope:wh_mallobaude_foe }
+		create_diplomatic_play = {
+			type = dp_wh_mallobaude_war
+			target_country = scope:wh_mallobaude_foe
+			war = yes
+		}
+	}
+	trigger_event = { id = wh_bretonnia_mallobaude.10 popup = yes }
+	trigger_event = { id = wh_bretonnia_mallobaude.12 days = 60 popup = yes }
+	every_country = {
+		limit = {
+			OR = {
+				c:ANM ?= this
+				c:ARG ?= this
+				c:TLS ?= this
+				c:TRG ?= this
+				c:WYD ?= this
+			}
+			is_subject = no
+		}
+		trigger_event = { id = wh_bretonnia_mallobaude.13 days = 90 popup = yes }
+	}
+}
+
+# Country scope (a Dukedom of the crown). He rides with the Serpent (.11.b): freed, then annexed by Mousillon at once
+# (Chris, 2177 Q2). Freed first, so Mousillon never annexes another ruler's subject.
+wh_mallobaude_duke_sworn = {
+	save_scope_as = wh_mallobaude_sworn_duke
+	make_independent = yes
+	c:MOU ?= { annex = scope:wh_mallobaude_sworn_duke }
+}
+
+# Country scope (Mousillon). The Blood Kiss and Arkhan's pact (.12.a): Mallobaude becomes a vampire of an old Bretonnian
+# line (culture blood_dragon, Chris 2189; immortal, the mod's vampire convention), faith unchanged, and the dead march
+# with Mousillon until the war ends.
+wh_mallobaude_blood_kiss = {
+	ruler ?= {
+		change_character_culture = cu:blood_dragon
+		set_character_immortal = yes
+	}
+	add_modifier = { name = wh_mallobaude_dead_march }
+}
+
+# Country scope (an Athel Loren realm). It rides with the King (.13.a): it joins the war on the crown holder's side.
+wh_mallobaude_elves_ride = {
+	save_scope_as = wh_mallobaude_elf
+	global_var:wh_bretonnian_crown_holder ?= { save_scope_as = wh_mallobaude_king }
+	if = {
+		limit = { exists = scope:wh_mallobaude_king }
+		random_diplomatic_play = {
+			limit = { is_diplomatic_play_type = dp_wh_mallobaude_war }
+			war ?= {
+				join_war = {
+					target = scope:wh_mallobaude_elf
+					side = scope:wh_mallobaude_king
+				}
+			}
+		}
+	}
+}
+
+# Country scope (Mousillon); scope:target_country is the crown holder (the goal's on_enforced sets it). He won (2177
+# Q1 A), in this order: the crown is broken and every duke goes free; the King's realm is annexed; Mousillon gets the
+# Shattered Grail's conversion boost, vanilla's Heavenly Kingdom value and length (content_4_modifiers.txt:350-353,
+# heavenly.6.a), and nobody converts at once. Players are told (.14).
+wh_mallobaude_victory = {
+	scope:target_country = { wh_bretonnian_realm_collapse = yes }
+	annex = scope:target_country
+	add_modifier = { name = wh_shattered_grail_spreads days = 3650 }
+	every_country = {
+		limit = { is_player = yes }
+		trigger_event = { id = wh_bretonnia_mallobaude.14 popup = yes }
+	}
+}
+
+# Country scope (Mousillon), when the war ends however it ends: the dead stop marching.
+wh_mallobaude_war_over = {
+	if = {
+		limit = { has_modifier = wh_mallobaude_dead_march }
+		remove_modifier = wh_mallobaude_dead_march
+	}
+}

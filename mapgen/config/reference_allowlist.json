@@ -657,11 +657,23 @@
       "item": "#13361"
     },
     {
-      "kind": "scripted_trigger",
-      "id": "wh_mallobaude_rules_mousillon",
+      "kind": "loc",
+      "id": "war_goal_wh_mallobaude_usurpation_type_desc",
       "class": "unused",
-      "reason": "read by #7825 (Mallobaude's war on the King), which builds after #13361",
-      "item": "#13361"
+      "reason": "engine-derived key of the war goal wh_mallobaude_usurpation (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#7825"
+    },    {
+      "kind": "loc",
+      "id": "war_goal_wh_mallobaude_usurpation",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_mallobaude_usurpation (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#7825"
+    },    {
+      "kind": "loc",
+      "id": "war_goal_wh_mallobaude_usurpation_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_mallobaude_usurpation (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#7825"
     },
     {
       "kind": "loc",

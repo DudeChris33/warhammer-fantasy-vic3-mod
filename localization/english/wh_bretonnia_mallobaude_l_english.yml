@@ -61,3 +61,57 @@
  # canon: B6 p.39; WE8 p.33 (the Knights of the Black Grail, his retinue); values invented
  wh_knights_of_the_black_grail:0 "Knights of the Black Grail"
  wh_knights_of_the_black_grail_desc:0 "Fallen knights in black armour ride with Mallobaude, sworn to the Black Grail."
+
+ # Mallobaude's war on the King (#7825): the # #7825 sections of events/wh_bretonnia/wh_bretonnia_mallobaude_events.txt
+ # and common/scripted_effects/02_wh_bretonnia_effects.txt, dp_wh_mallobaude_war, war goal 43_wh_mallobaude_usurpation.
+ # Canon from Mallobaude.wiki (WE8 p.33; End Times: Nagash), as the Fandom export cites it.
+
+ # canon: WE8 p.33 (on Winter's Eve 2521 he begins his war for the crown; Louen orders the realm to gather); invented wording
+ wh_bretonnia_mallobaude.10.t:0 "The Serpent Rides"
+ wh_bretonnia_mallobaude.10.d:0 "Mallobaude has raised the yellow serpent over Mousillon's walls and named himself the true King of Bretonnia, son of Louen's blood. The Knights of the Black Grail ride at his side. Today we ride on the crown, and on the Lady's lie."
+ wh_bretonnia_mallobaude.10.d_king:0 "Mallobaude has named himself the true King of Bretonnia and marches out of Mousillon with the Knights of the Black Grail. The Cordon's castles have their orders, and every duke of the realm is called to arms. Not every duke will come."
+ wh_bretonnia_mallobaude.10.f:0 "\"The Lady is a lie, and so is the crown she gave you.\""
+ wh_bretonnia_mallobaude.10.a:0 "To war."
+
+ # canon: Mallobaude.wiki:65 (Huebald of Carcassonne, Adalhard of Lyonesse and Chilfroy of Artois declare for him); invented wording
+ wh_bretonnia_mallobaude.11.t:0 "The Serpent's Offer"
+ wh_bretonnia_mallobaude.11.d:0 "A rider under the yellow serpent has come to our court. Mallobaude offers us a place at his side: ride with him against the King, and our lands become his. Our oath binds us to the crown, and the crown is at war with him."
+ wh_bretonnia_mallobaude.11.f:0 "\"An oath to a liar binds no one.\""
+ wh_bretonnia_mallobaude.11.a:0 "We stand by the King."
+ wh_bretonnia_mallobaude.11.b:0 "We ride with the Serpent."
+ wh_mallobaude_sworn_annexed_tt:0 "Your realm is annexed by Mousillon now. If you are a player, your game ends here."
+
+ # canon-ET: Mallobaude.wiki:65 (End Times: Nagash; Arkhan's pact, the dead swell his ranks, the Blood Kiss from an old, long-established Bretonnian line); invented wording
+ wh_bretonnia_mallobaude.12.t:0 "The Liche's Bargain"
+ wh_bretonnia_mallobaude.12.d:0 "A rider of bones came to Mallobaude's camp in the night, sent by Arkhan the Black. The liche offers him the dead of every barrow in Bretonnia. With the offer comes a kiss from an old Bretonnian line of the dead, so that Mallobaude need never die."
+ wh_bretonnia_mallobaude.12.f:0 "\"What is one more curse, to a man who has drunk from the Grail?\""
+ wh_bretonnia_mallobaude.12.a:0 "Take the Blood Kiss."
+ wh_bretonnia_mallobaude.12.b:0 "We ride with the living."
+
+ # canon: Mallobaude.wiki:67 (Athel Loren joins the King, so that no undead kingdom forms on its western border); invented wording
+ wh_bretonnia_mallobaude.13.t:0 "The Forest Is Watching"
+ wh_bretonnia_mallobaude.13.d:0 "Mallobaude's war has reached the eaves of Athel Loren. If he takes the crown, a kingdom of the cursed will stand on the forest's border. The King of Bretonnia has sent riders under the green banner, asking the asrai to ride with him."
+ wh_bretonnia_mallobaude.13.f:0 "\"The forest remembers every war on its border.\""
+ wh_bretonnia_mallobaude.13.a:0 "Ride with the King."
+ wh_bretonnia_mallobaude.13.b:0 "The forest keeps its own counsel."
+
+ # invented: the victory (the game decides; Chris, 2177 Q1 A: the crown is broken and its faith gives way)
+ wh_bretonnia_mallobaude.14.t:0 "The Crown Is Broken"
+ wh_bretonnia_mallobaude.14.d:0 "Mallobaude has won. The King's realm is his, the dukes go each their own way, and no crown sits on any head in Bretonnia. In the King's old lands, the Shattered Grail is preached at every chapel door."
+ wh_bretonnia_mallobaude.14.f:0 "\"There is no Lady, and now there is no King.\""
+ wh_bretonnia_mallobaude.14.a:0 "Bretonnia is broken."
+
+ # invented: the war's play and goal
+ dp_wh_mallobaude_war:0 "$war_goal_wh_mallobaude_usurpation_type_name$"
+ dp_wh_mallobaude_war_desc:0 "Mallobaude's war for the crown of Bretonnia. If he wins, the crown is broken, the King's realm becomes his and the dukes go free."
+ war_goal_wh_mallobaude_usurpation_type_name:0 "The Serpent's Crown"
+ war_goal_wh_mallobaude_usurpation_type_desc:0 "Break the crown of Bretonnia. The dukes go free, the King's realm is annexed, and the Shattered Grail spreads."
+ war_goal_wh_mallobaude_usurpation:0 "The Serpent's Crown"
+ war_goal_wh_mallobaude_usurpation_desc:0 "[WAR_GOAL_DRAFT.GetHolder.GetName] breaks the crown of Bretonnia."
+
+ # canon-ET: Mallobaude.wiki:65 (the dead swell his ranks); values invented
+ wh_mallobaude_dead_march:0 "The Dead March"
+ wh_mallobaude_dead_march_desc:0 "Arkhan's dead march with Mallobaude's host until the war ends."
+ # invented: vanilla's Heavenly Kingdom boost (Chris, 2177 Q1)
+ wh_shattered_grail_spreads:0 "The Shattered Grail Spreads"
+ wh_shattered_grail_spreads_desc:0 "The crown is broken, and Mallobaude's preachers carry the Shattered Grail into every village."

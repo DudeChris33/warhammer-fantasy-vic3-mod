@@ -1,7 +1,7 @@
 ﻿# Bretonnia: Mallobaude, the Black Knight (#13361). Called from on_yearly_pulse_country's on_actions list in
 # 00_code_on_actions.txt, tagged [#13361] (docs/on_actions.log:29, a country pulse). Root = Country. Only Mousillon: the
 # arrival roll from 2514, the claim on the pulse after he arrives (one year later, Chris 2188), and his release to natural
-# death at 60. #7825 adds its branch to the first chain. The effects are in the # #13361 section of
+# death at 60. #7825 adds its branch to the first chain: from 2521, his war on the King. The effects are in the # #13361 section of
 # common/scripted_effects/02_wh_bretonnia_effects.txt.
 
 wh_bretonnia_mallobaude_on_yearly_pulse_country = {
@@ -16,6 +16,10 @@ wh_bretonnia_mallobaude_on_yearly_pulse_country = {
 		else_if = {
 			limit = { wh_mallobaude_may_claim = yes }
 			wh_mallobaude_claim = yes
+		}
+		else_if = {	# [#7825] from 2521, his war on the King
+			limit = { wh_mallobaude_may_declare = yes }
+			wh_mallobaude_declares = yes
 		}
 		if = {
 			limit = { wh_mallobaude_may_grow_old = yes }

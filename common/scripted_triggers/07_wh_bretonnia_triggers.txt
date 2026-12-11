@@ -715,3 +715,28 @@ wh_mallobaude_rules_mousillon = {
 		ruler ?= { has_template = MOU_mallobaude_template }
 	}
 }
+
+# #7825 --------------------------------------------------------------------------------------------------------------
+# Mallobaude's war on the King (the # #7825 sections of common/scripted_effects/02_wh_bretonnia_effects.txt and
+# events/wh_bretonnia/wh_bretonnia_mallobaude_events.txt). Triggers confirmed in docs/triggers.log: game_date (2025),
+# has_global_variable (2548), is_subject (4927), is_at_war (3620), any_diplomatic_play (193), is_diplomatic_play_type
+# (3922). Event target global_var (docs/event_targets.log:693).
+
+# Country scope. Mousillon may declare Mallobaude's war: from 2521 (canon: Winter's Eve 2521, WE8 p.33), once, while he
+# rules it, it is free and at peace (so after #13361's civil war, never during it), and a crown holder other than itself
+# exists (a vacant crown waits).
+wh_mallobaude_may_declare = {
+	c:MOU ?= this
+	game_date >= 2521.1.1
+	NOT = { has_global_variable = wh_mallobaude_war_declared }
+	wh_mallobaude_rules_mousillon = yes
+	is_subject = no
+	is_at_war = no
+	has_global_variable = wh_bretonnian_crown_holder
+	global_var:wh_bretonnian_crown_holder ?= { NOT = { c:MOU ?= this } }
+}
+
+# Any scope. Mallobaude's war (dp_wh_mallobaude_war) is still running.
+wh_mallobaude_war_runs = {
+	any_diplomatic_play = { is_diplomatic_play_type = dp_wh_mallobaude_war }
+}
