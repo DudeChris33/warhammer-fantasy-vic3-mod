@@ -7,18 +7,18 @@
  gov_wh_bretonnian_crown:0 "Crown of Bretonnia"
  gov_wh_bretonnian_crown_desc:0 "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_KING|q$')] or [Concept('concept_ruler','$RULER_TITLE_QUEEN|q$')].\n\n$TRANSFER_OF_POWER_NAME_DESC$"
 
- # wiki prose, "the cursed dukedom" (Mousillon page; its footnote not traced)
- gov_wh_red_duke:0 "Cursed Dukedom"
- gov_wh_red_duke_desc:0 "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_RED_DUKE|q$')] or [Concept('concept_ruler','$RULER_TITLE_RED_DUCHESS|q$')].\n\n$TRANSFER_OF_POWER_NAME_DESC$"
+ # invented (#13372): Mousillon while lawless, the petty lords of the cursed bloodline (BotD pp.6-9) under no duke (KotG p.20)
+ gov_wh_mousillon_lordships:0 "Cursed Lordships"
+ gov_wh_mousillon_lordships_desc:0 "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_WH_LORD|q$')] or [Concept('concept_ruler','$RULER_TITLE_WH_LADY|q$')].\n\n$TRANSFER_OF_POWER_NAME_DESC$"
 
  # invented: the realm of a Margrave (line 17 of the #12189 title table)
  gov_wh_margraviate:0 "Margraviate"
  gov_wh_margraviate_desc:0 "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_MARGRAVE|q$')] or [Concept('concept_ruler','$RULER_TITLE_MARGRAVINE|q$')].\n\n$TRANSFER_OF_POWER_NAME_DESC$"
 
- # canon: "the title of the Red Duke belongs to multiple Vampires" (Werner, The Red Duke, prologue, as the wiki cites it); TW names the lord The Red Duke
- RULER_TITLE_RED_DUKE:0 "Red Duke"
+ # canon: "petty lords" of the cursed bloodline rule Mousillon (BotD pp.6-9); no ducal claim, the King forbade one (KotG p.20) (#13372)
+ RULER_TITLE_WH_LORD:0 "Lord"
  # invented: the female form
- RULER_TITLE_RED_DUCHESS:0 "Red Duchess"
+ RULER_TITLE_WH_LADY:0 "Lady"
  # TW: Cassyon "is also known as the Margrave of Parravon, a title often used in formal letters" (the wiki cites Total War: Warhammer)
  RULER_TITLE_MARGRAVE:0 "Margrave"
  # invented: the female form

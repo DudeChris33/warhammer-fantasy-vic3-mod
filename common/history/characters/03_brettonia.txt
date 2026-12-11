@@ -82,11 +82,6 @@
 			template = PAR_cassyon_template
 		}
 	}
-	c:MOU ?= {
-		create_character = { # the Red Duke
-			template = MOU_red_duke_template
-		}
-	}
 	c:SKZ ?= {
 		create_character = { # Ugrok Craktoof
 			template = SKZ_ugrok_craktoof_template

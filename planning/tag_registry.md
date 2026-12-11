@@ -546,8 +546,8 @@ Phase B added two wood-elf realms filed here by the geography of their states: `
 ### 03 BRETTONIA (bretonnian, mousillon, wood_elf) — 25 tags; BRE formable
 
 The 14 dukedoms are confirmed complete canon — no 15th, and Mousillon is one of the 14 (the cursed
-dukedom; canon leaves it without a duke since 2300, and the mod gives it to the Red Duke as Total War does,
-TW, Chris 2026-11-29, #12182). At honest ceiling (no density lever). BRE formable is `bretonnian` only —
+dukedom; canon leaves it without a duke since 2300, and the mod starts it lawless under its petty lords,
+a monarchy only after Mallobaude's coup, Chris 2026-12-10, #13372). At honest ceiling (no density lever). BRE formable is `bretonnian` only —
 Mousillon's cursed culture is excluded, parallel to EMP excluding the vampire culture. (Approved
 2026-08-30.)
 
@@ -607,7 +607,7 @@ this registry. It carries `wh_errantry_realm`, is named "Errantry Domain" with i
 | PAR | `03_brettonia` | Parravon | start | `bretonnian` | Parravon |  |
 | MCO | `03_brettonia` | Marches of Couronne | releasable | `bretonnian` | Marches of Couronne | `recognized`/`principality`; canon name, INVENTED realm, arms and adjective (#12202); release list `STATE_MARCHES_OF_COURONNE`, from Couronne; lands as a Dukedom |
 | CUI | `03_brettonia` | Cuileux | releasable | `bretonnian` | Grave of Cuileux | `recognized`/`principality`; the dukedom lost in 930, canon name, INVENTED realm, arms and adjective (#12202); release list `STATE_GRAVE_OF_CUILEUX`, from Quenelles; lands as a Dukedom |
-| MOU | `03_brettonia` | Mousillon | start | `mousillon` | Mousillon | the cursed dukedom under the Red Duke (TW, #12182); holds Castle Mousillon |
+| MOU | `03_brettonia` | Mousillon | start | `mousillon` | Mousillon | the cursed dukedom, lawless under its petty lords until Mallobaude's coup (#12182, #13372); holds Castle Mousillon |
 | MOR | `03_brettonia` | Massif Orcal | start | `mountain_orc`, `goblin` | Massif Orcal | remnant Greenskin holdout, Bretonnian heartland; named by location, no tribe in canon (TW's Broken Axe is `BKA`; ruling 19, #12182) |
 | SKZ | `03_brettonia` | Skullsmasherz | start | `mountain_orc` | Pale Sisters (Garban Hold) | TW tribe in the Pale Sisters; ruler Ugrok Craktoof INVENTED, kept (ruling 20, #12182) |
 | ANM | `03_brettonia` | Anmyr | start | `wood_elf` | Anmyr | `principality`/`unrecognized`; realm of Athel Loren (#6373) |

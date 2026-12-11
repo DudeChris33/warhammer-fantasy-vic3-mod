@@ -1550,3 +1550,18 @@ wh_bretonnian_call_to_arms = {
 		}
 	}
 }
+
+# #13372 -------------------------------------------------------------------------------------------------------------
+# Country scope (MOU): the single exit from law_wh_lawless (common/laws/00_distribution_of_power.txt), which freezes every
+# law enactment in Mousillon. Mousillon becomes a monarchy: monarchy first, so gov_wh_mousillon_lordships holds until
+# autocracy lands and MOU goes in one step to gov_absolute_duchy, "Duke" (01_monarchies.txt; culture mousillon is in
+# wh_country_has_ducal_titles); autocracy first would pass through plain gov_chiefdom for a step. law_monarchy does not
+# disallow law_wh_lawless (only law_anarchy). Canon: Mallobaude proclaims himself Duke of the vacant city (WE8 p.33).
+# Callers: #13361 at Mallobaude's coup, and whatever #13361 decides ends lawlessness if he never takes Mousillon.
+# activate_law (docs/effects.log:12), never enact_law or start_enactment (:1293, :4990): starting an enactment is what
+# the freeze forbids. If the in-game check shows the freeze also blocks activate_law, the fallback stays inside this
+# effect (a static modifier removed here first), so callers do not change.
+wh_mousillon_end_lawlessness = {
+	activate_law = law_type:law_monarchy
+	activate_law = law_type:law_autocracy
+}

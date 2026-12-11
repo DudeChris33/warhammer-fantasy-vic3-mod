@@ -397,14 +397,13 @@ PAR_cassyon_template = {
 
 # Source: C.L. Werner, The Red Duke (crusade name "El Syf", tyranny, madness after his tomb; sired by Abhorash, ch.19); Circle of Blood pp.6-8; Warhammer Armies: Vampire Counts 7th ed. pp.26-27. Placement TW: wh_dlc05_vmp_red_duke is the legendary lord of wh_main_vmp_mousillon (#12180 ruling 12).
 # Confidence: medium
-# Note: disclosed liberty, like VSY_vlad_template: canon has him at large in the Forest of Chalons (KotG p.20), not ruling Mousillon. Canon gives no personal name; "El Syf" is the name his Arabyan foes gave him. Culture blood_dragon, his canon bloodline. Immortal; birth INVENTED. Empty last_name, as HEX_mazdamundi_template: without one the engine draws a random surname.
+# Note: not a ruler since #13372 (Mousillon has no ruler at the start; nothing creates him now). Kept for #13366, which makes him an agitator; canon has him at large in the Forest of Chalons (KotG p.20), not ruling Mousillon. Canon gives no personal name; "El Syf" is the name his Arabyan foes gave him. Culture blood_dragon, his canon bloodline. Immortal; birth INVENTED. Empty last_name, as HEX_mazdamundi_template: without one the engine draws a random surname.
 MOU_red_duke_template = {
 	first_name = WHCHAR_MOU_red_duke_first
 	last_name = WHCHAR_MOU_red_duke_last # canon gives none; without a last_name the engine draws one from the blood_dragon list
 	historical = yes
 	culture = cu:blood_dragon
 	religion = rel:cult_of_nagash
-	ruler = yes
 	role = general
 	noble = yes
 	birth_date = 2462.1.1

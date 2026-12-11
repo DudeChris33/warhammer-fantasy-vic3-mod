@@ -110,13 +110,6 @@ wh_country_wears_bretonnian_crown = {
 	}
 }
 
-# Country scope. The Red Duke's Mousillon (TW; Chris 2026-11-29 "give to red duke"): MOU while it is not a duke of the
-# crown. A Mousillon restored to the crown (#12199 sets wh_bretonnian_duke) reads Duke again through gov_duchy.
-wh_country_has_red_duke_style = {
-	c:MOU ?= this
-	wh_is_bretonnian_duke = no
-}
-
 # Country scope. The Margrave of Parravon (TW: "a title often used in formal letters"; not Knights of the Grail).
 wh_country_has_margrave_style = {
 	c:PAR ?= this

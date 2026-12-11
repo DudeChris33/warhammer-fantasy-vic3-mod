@@ -224,14 +224,14 @@ CUI = {
 	capital = STATE_GRAVE_OF_CUILEUX # inside its release list (capital exception to C3)
 }
 
-################ MOU — Mousillon; the cursed dukedom under the Red Duke ################
-# Ruler: the Red Duke (TW: Total War: Warhammer III's start position gives the Mousillon region to
-# the faction wh_main_vmp_mousillon, whose permitted general is wh_dlc05_vmp_red_duke; Chris,
-# 2026-11-29, "give to red duke"; #12182). Canon has the dukedom vacant since 2300 and the Red Duke
-# at large in the Forest of Chalons; the mod follows Total War. His character is #12188's.
+################ MOU — Mousillon; the cursed dukedom, lawless under its petty lords ################
+# No ruler: the King forbade any new Duke of Mousillon after 2300 (KotG p.20), and the petty lords
+# of the cursed bloodline each rule their own lands (BotD pp.6-9). It starts under law_wh_lawless
+# ("Anarchy") and Chiefdom, with an engine-picked Lord or Lady (gov_wh_mousillon_lordships), until
+# wh_mousillon_end_lawlessness makes it a monarchy under a Duke (Chris, 2026-12-10; #13372).
 # Deliberately off-palette: the sickly green-black of the mousillon culture, reading as apart
-# from the heraldic blue-and-gold of the other thirteen. Recognized on paper — the duchy
-# still exists in law, so its ruler keeps the Duke title — but excluded from BRE's formation.
+# from the heraldic blue-and-gold of the other thirteen. Recognized on paper, but excluded
+# from BRE's formation.
 # Culture mousillon only and country type recognized: #12182 decisions 1 and 2, first options.
 
 MOU = {
@@ -240,8 +240,8 @@ MOU = {
 	tier = principality
 	social_hierarchy = bretonnian_estates
 	cultures = { mousillon }
-	# The city of Mousillon is the city hub of STATE_CASTLE_MOUSILLON; there is no plain
-	# STATE_MOUSILLON. LORE FLAG.
+	# The city of Mousillon is the city hub of STATE_CASTLE_MOUSILLON; STATE_MOUSILLON exists and
+	# is held by LYO (map_data/state_regions/03_brettonia.txt).
 	capital = STATE_CASTLE_MOUSILLON # Mousillon
 }
 

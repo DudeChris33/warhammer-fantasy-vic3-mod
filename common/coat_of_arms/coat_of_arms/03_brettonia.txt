@@ -331,7 +331,7 @@ CUI = {
 	}
 }
 
-# MOU — Mousillon, the cursed dukedom under the Red Duke (TW; #12182). INVENTED arms.
+# MOU — Mousillon, the cursed dukedom (#12182). INVENTED arms.
 # Corruption carried by tincture alone, not by
 # a new charge: BRE's own royal fleur-de-lis, unchanged in shape, recoloured
 # sickly Morrslieb-green on black — the kingdom's own arms blighted. A skull was
