@@ -177,7 +177,7 @@ wh_can_ride_grail_quest = {
 	character_is_valid_for_events = yes
 }
 
-# Country scope. Who may send a knight (table line 18): the King or a duke of the crown. Mousillon under the Red Duke
+# Country scope. Who may send a knight (table line 18): the King or a duke of the crown. A lawless Mousillon (#13372)
 # cannot until it is a dukedom again (#12199).
 wh_may_send_grail_quest = {
 	OR = {
@@ -306,22 +306,26 @@ wh_borders_massif_orcal = {
 }
 
 # #12199 -------------------------------------------------------------------------------------------------------------
-# The Redemption of Mousillon: the King's cordon and the Red Duke's stirring. The journal is
-# common/journal_entries/wh_bretonnia_mousillon.txt. Triggers confirmed in docs/triggers.log: exists,
-# is_adjacent_to_country, has_variable. MOU is the Red Duke's realm (#12182, #12188); it is never hard-coded as the
-# crown's foe beyond this section.
+# The Redemption of Mousillon: the King's cordon. The journal is common/journal_entries/wh_bretonnia_mousillon.txt.
+# Triggers confirmed in docs/triggers.log: exists, is_adjacent_to_country, has_variable. MOU is lawless Mousillon
+# (#13372; #12182, #12188); it is never hard-coded as the crown's foe beyond this section. [#13393] No stirring: the
+# Cordon is the King's yearly payment and the first blow of Mousillon's wars.
 
 # Country scope. True for a duke of the crown whose land borders Mousillon: he keeps and supplies the cordon's towers
-# (canon: two dozen towers under castellans, supplied by the neighbouring dukedoms, BotD pp.19-20). Today only LYO.
+# (canon: two dozen towers under castellans, supplied by the neighbouring dukedoms, BotD pp.19-20). [#13393] By pixel
+# adjacency (2026-12-10) Lyonesse, Artois and Gisoreux; Bordeleaux and Bastonne face it only across the Lower Grismerie,
+# a sea state.
 wh_borders_mousillon = {
 	wh_is_bretonnian_duke = yes
 	exists = c:MOU
 	is_adjacent_to_country = c:MOU
 }
 
-# Country scope. True for the crown holder while Mousillon stands outside the bond of the dukes: the cordon journal's
-# is_shown_when_inactive and possible. A redeemed Mousillon (a duke of the crown again, #12199 phase 4a) ends it, and so
-# does either ending (wh_mousillon_cordon_ended, set by 4b and 4c), so a crown move (#12197) never reopens it.
+# Country scope. True for the crown holder while Mousillon stands outside the bond of the dukes. [#13227, #13393] It
+# gates the journal's hidden invalid outcome and its re-apply, wh_bretonnia_mousillon.1's trigger, the war bonus
+# (wh_mousillon_war_on_the_crown) and wh_mousillon_redemption_exempt. A redeemed Mousillon (a duke of the crown again,
+# #12199 phase 4a) ends it, and so does the 4a ending (wh_mousillon_cordon_ended), so a crown move (#12197) never
+# reopens it.
 # Part 2 (phase 3 and 4a) keeps it true in three more cases, so the journal is still open when the King decides the
 # spoils: while a Redemption war runs (wh_mousillon_redemption_war; Mousillon may fall at the peace, days before the war
 # is closed), for thirty days after it ends (wh_mousillon_redemption_grace), and once Mousillon is redeemed
@@ -335,6 +339,22 @@ wh_mousillon_cordon_stands = {
 		has_global_variable = wh_mousillon_redemption_grace
 		has_global_variable = wh_mousillon_restored
 	}
+}
+
+# Diplomatic-play scope. [#13393] A war Mousillon starts on the King or a duke of the crown while the Cordon stands:
+# the trigger of wh_mousillon_cordon_on_war_start (common/on_actions/wh_bretonnia_mousillon_on_actions.txt). A play on a
+# duke may move onto his overlord (join_overlord_wars), so the target may be either. A war the King starts on Mousillon,
+# or Mallobaude's civil war in Mousillon (#13361), is not one. Links confirmed in docs/event_targets.log: initiator
+# (129) and target (1880), diplomatic_play to country.
+wh_mousillon_war_on_the_crown = {
+	initiator ?= { c:MOU ?= this }
+	target ?= {
+		OR = {
+			wh_holds_bretonnian_crown = yes
+			wh_is_bretonnian_duke = yes
+		}
+	}
+	global_var:wh_bretonnian_crown_holder ?= { wh_mousillon_cordon_stands = yes }
 }
 
 # Country scope (the crown holder). Phase 3: the one Errantry War against Mousillon proclaimed during the ten-year wait

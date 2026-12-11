@@ -7,7 +7,7 @@ GLOBAL = {
 	# #12181 ---------------------------------------------------------------------------------------------------------
 	# The crown and the dukes. COU holds the crown at the start (King Louen Leoncoeur, Duke of Couronne, crowned 2500);
 	# the twelve dukes who hold a great fief of him (common/history/diplomacy/00_subject_relationships.txt, type
-	# wh_dukedom) carry wh_bretonnian_duke. Mousillon (vacant in canon, the Red Duke's here), MOR, SKZ and the wood elves
+	# wh_dukedom) carry wh_bretonnian_duke. Mousillon (vacant in canon and lawless here, #13372), MOR, SKZ and the wood elves
 	# are outside the bond and carry nothing.
 	c:COU ?= { wh_set_bretonnian_crown_holder = yes }
 	c:LYO ?= { set_variable = wh_bretonnian_duke }
@@ -35,9 +35,8 @@ GLOBAL = {
 	}
 
 	# #12199 ---------------------------------------------------------------------------------------------------------
-	# The Red Duke's stirring starts at 0 (INVENTED). The cordon journal (common/journal_entries/wh_bretonnia_mousillon.txt)
-	# is added to the crown holder below and reads this global variable.
-	set_global_variable = { name = wh_red_duke_stirring value = 0 }
+	# The cordon journal (common/journal_entries/wh_bretonnia_mousillon.txt) is added to the crown holder. [#13393] It has
+	# no bar, so no stirring seed.
 	global_var:wh_bretonnian_crown_holder ?= { add_journal_entry = { type = je_wh_bretonnia_mousillon } }	# [#13193]
 
 	# #12202 ---------------------------------------------------------------------------------------------------------

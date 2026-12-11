@@ -1,0 +1,13 @@
+﻿# Bretonnia: the Cordon of Mousillon (#13393). Chris, question 2187 (2026-12-11): "the king and his dukes should get a
+# decaying defensive bonus at the start of any war declared on them by mousillon". Called from on_diplo_play_war_start
+# (common/on_actions/00_code_on_actions.txt; docs/on_actions.log), whose root is the diplomatic play. #7825's war, made
+# as a war from the start, calls wh_cordon_holds itself in case this does not fire for it; the refresh makes that one
+# modifier. Trigger in common/scripted_triggers/07_wh_bretonnia_triggers.txt, effect in
+# common/scripted_effects/02_wh_bretonnia_effects.txt.
+
+wh_mousillon_cordon_on_war_start = {
+	trigger = { wh_mousillon_war_on_the_crown = yes }
+	effect = {
+		global_var:wh_bretonnian_crown_holder ?= { wh_cordon_holds = yes }
+	}
+}
