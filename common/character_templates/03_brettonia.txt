@@ -421,6 +421,35 @@ MOU_red_duke_template = {
 	}
 }
 
+# [#13361] Source: WFRP2 Barony of the Damned pp.31-32 (a Questing Knight who drank from a Grail, "saw the truth", cursed
+# the Lady and vowed to end her worship; black armour, a yellow serpent on black); Warhammer Armies: Bretonnia 6th ed. p.39
+# (2517: an accursed army in Mousillon under a knight in black); Wood Elves 8th ed. p.33 (takes Mousillon and proclaims
+# himself Duke). Fandom export footnotes, not first-hand reads.
+# Confidence: medium (the man); low (everything marked INVENTED)
+# Note: spawned by wh_mallobaude_arrives (common/scripted_effects/02_wh_bretonnia_effects.txt) in a year drawn from
+# 2514-2519 (Chris, question 2188); no start history. INVENTED: birth 2477 (37-42 on arrival), culture bretonnian, his faith
+# the_shattered_grail, armed forces. Immortal from arrival to 60, set by the effects, not here. The rumour that he is
+# Louen's bastard stays rumour (loc only). Empty last_name, as the Red Duke's.
+MOU_mallobaude_template = {
+	first_name = WHCHAR_MOU_mallobaude_first
+	last_name = WHCHAR_MOU_mallobaude_last # canon gives none; without a last_name the engine draws a random one
+	historical = yes
+	culture = cu:bretonnian
+	religion = rel:the_shattered_grail
+	role = general
+	noble = yes
+	birth_date = 2477.1.1
+	interest_group = ig_armed_forces
+	ideology = ideology_authoritarian
+	home_region = STATE_CASTLE_MOUSILLON
+	traits = {
+		ambitious
+		wrathful
+		experienced_cavalry_commander
+		wh_knight_of_the_realm
+	}
+}
+
 # Source: INVENTED. No book or Total War names a warlord for the Skullsmasherz (TW tribe); kept by Chris (#12182 ruling 20)
 # Confidence: low
 SKZ_ugrok_craktoof_template = {

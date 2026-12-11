@@ -302,6 +302,7 @@ exile_character = {
 	}
 
 	potential = {
+		NOT = { has_template = MOU_mallobaude_template }  # [#13361] Chris 2188: nobody may exile him
 		is_in_exile_pool = no
 		is_in_void = no
 		is_ruler_of_own_country = no
@@ -849,6 +850,7 @@ retire_commander = {
 	clicksound = "event:/SFX/UI/Military/commander_retire"
 
 	potential = {
+		NOT = { has_template = MOU_mallobaude_template }  # [#13361] Chris 2188: nobody may retire him
 		owner ?= scope:actor
 		is_commander = yes
 		is_ruler_of_own_country = no

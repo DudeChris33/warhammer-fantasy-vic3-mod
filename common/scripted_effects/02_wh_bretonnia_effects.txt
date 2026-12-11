@@ -1515,3 +1515,275 @@ wh_mousillon_undead_keep_nagash = {
 		}
 	}
 }
+
+# #13361 -------------------------------------------------------------------------------------------------------------
+# Mallobaude, the Black Knight. Mousillon's yearly pulse (common/on_actions/wh_bretonnia_mallobaude_on_actions.txt) rolls
+# his arrival from 2514 and, the pulse after, sends his claim (wh_bretonnia_mallobaude.3): bow, and he takes Mousillon;
+# refuse, and he breaks away as the Black Grail (MBG) in a civil war that ends in his rule or his death. Chris: question
+# 2188 (arrival 2514-2519, the claim a year later, nobody may remove him, a natural death ends the story with no frozen
+# laws), the 2026-12-11 09:23 re-scope (accept, or an immediate civil war; if he fails Mousillon stays in anarchy), 2178
+# (the sitting ruler is killed, never the Red Duke; his faith becomes the state religion), 2183 (his law preset).
+# INVENTED: the roll's shape, the three rebel provinces, the host, immortality to 60.
+# Effects confirmed in docs/effects.log: random_list (3645), set_global_variable (4623), create_character (892),
+# save_scope_as (4462), set_character_immortal (4556), trigger_event (5079), ordered_scope_character (2922),
+# activate_law (12), set_character_as_ruler (4546), kill_character (1999), set_state_religion (4887), remove_ideology
+# (4239), add_ideology (225), add_modifier (330), create_country (925), create_diplomatic_play (956),
+# create_military_formation (1006), transfer_character (5061), annex (575), every_scope_character (1694).
+# Triggers in docs/triggers.log: game_date (2025), has_template (3211), has_ideology (2611), exists (1925). Event targets in
+# docs/event_targets.log: c (615), p (797), rel (840), ig (375), ruler (1495), global_var (693), scope (861), owner (533).
+
+# Country scope (Mousillon), from 2514 while he has not come: one roll a year, weighted so that each year from 2514 to
+# 2519 is equally likely (1 in 6, 1 in 5, 1 in 4, 1 in 3, 1 in 2, then certain). Game-seeded, so multiplayer-safe.
+wh_mallobaude_arrival_roll = {
+	if = {
+		limit = { game_date < 2515.1.1 }
+		random_list = {
+			1 = { wh_mallobaude_arrives = yes }
+			5 = { }
+		}
+	}
+	else_if = {
+		limit = { game_date < 2516.1.1 }
+		random_list = {
+			1 = { wh_mallobaude_arrives = yes }
+			4 = { }
+		}
+	}
+	else_if = {
+		limit = { game_date < 2517.1.1 }
+		random_list = {
+			1 = { wh_mallobaude_arrives = yes }
+			3 = { }
+		}
+	}
+	else_if = {
+		limit = { game_date < 2518.1.1 }
+		random_list = {
+			1 = { wh_mallobaude_arrives = yes }
+			2 = { }
+		}
+	}
+	else_if = {
+		limit = { game_date < 2519.1.1 }
+		random_list = {
+			1 = { wh_mallobaude_arrives = yes }
+			1 = { }
+		}
+	}
+	else = {
+		wh_mallobaude_arrives = yes
+	}
+}
+
+# Country scope (Mousillon). He comes as Mousillon's general and cannot die until 60 (Chris, 2188: "nobody should be able
+# to retire, exile, arrest, or assassinate him"; the three interactions are closed on him by template). The news goes to
+# Mousillon and the King (.1).
+wh_mallobaude_arrives = {
+	set_global_variable = wh_mallobaude_arrived
+	create_character = {
+		template = MOU_mallobaude_template
+		save_scope_as = wh_mallobaude
+	}
+	scope:wh_mallobaude = { set_character_immortal = yes }
+	trigger_event = { id = wh_bretonnia_mallobaude.1 popup = yes }
+	global_var:wh_bretonnian_crown_holder ?= {
+		trigger_event = { id = wh_bretonnia_mallobaude.1 popup = yes }
+	}
+}
+
+# Country scope (Mousillon), on the pulse after his arrival, once. If he still serves Mousillon, he claims it (.3: bow
+# or civil war). If he is dead, Mousillon's sitting lord settles the land (Chris, 2188: "mousillon scripted content ends
+# and the game plays out normally, no frozen laws").
+wh_mallobaude_claim = {
+	set_global_variable = wh_mallobaude_claimed
+	if = {
+		limit = { wh_mallobaude_serves_mousillon = yes }
+		trigger_event = { id = wh_bretonnia_mallobaude.3 popup = yes }
+	}
+	else = {
+		wh_mousillon_lordship_settles = yes
+	}
+}
+
+# Country scope (Mousillon). Mallobaude takes Mousillon: it leaves anarchy (wh_mousillon_end_lawlessness: a monarchy
+# under a Duke), he is made ruler, and the lord he displaces is killed in single combat, never the Red Duke
+# (MOU_red_duke_template, kept for #13366; Chris, 2178). His Shattered Grail becomes the state religion, the Devout drop
+# the Lady's ideology, his laws come in (2183), and the Knights of the Black Grail ride with him. The news goes to
+# Mousillon and the King (.2).
+wh_mallobaude_takes_mousillon = {
+	ordered_scope_character = {
+		limit = { has_template = MOU_mallobaude_template }
+		order_by = age
+		save_scope_as = wh_mallobaude
+	}
+	if = {
+		limit = { exists = scope:wh_mallobaude }
+		ruler ?= { save_scope_as = wh_mallobaude_old_ruler }
+		wh_mousillon_end_lawlessness = yes
+		scope:wh_mallobaude = { set_character_as_ruler = yes }
+		if = {
+			limit = {
+				exists = scope:wh_mallobaude_old_ruler
+				scope:wh_mallobaude_old_ruler = {
+					NOT = { has_template = MOU_red_duke_template }
+					NOT = { has_template = MOU_mallobaude_template }
+				}
+			}
+			scope:wh_mallobaude_old_ruler = {
+				set_character_immortal = no
+				kill_character = yes
+			}
+		}
+		set_state_religion = rel:the_shattered_grail
+		ig:ig_devout ?= {
+			if = {
+				limit = { has_ideology = ideology:ideology_grail_moralist }
+				remove_ideology = ideology_grail_moralist
+				add_ideology = ideology_moralist
+			}
+		}
+		wh_mallobaude_imposes_his_laws = yes
+		add_modifier = { name = wh_knights_of_the_black_grail }
+		trigger_event = { id = wh_bretonnia_mallobaude.2 popup = yes }
+		global_var:wh_bretonnian_crown_holder ?= {
+			trigger_event = { id = wh_bretonnia_mallobaude.2 popup = yes }
+		}
+	}
+}
+
+# Country scope. Mallobaude's way of rule (Chris, 2183: "a preset of laws that are imposed alongside the coup that match
+# mallobaude's governing style"): a paid professional army (mercenaries and black powder, BotD pp.31-32) and officers in
+# the offices. Both stay changeable. INVENTED: the mapping.
+wh_mallobaude_imposes_his_laws = {
+	activate_law = law_type:law_professional_army
+	activate_law = law_type:law_military_bureaucrats
+}
+
+# Country scope (Mousillon). Mousillon will not kneel (.3.b): Mallobaude breaks away with the three Mousillon provinces
+# that are neither its city nor its port as the Black Grail (MBG) and makes war on it at once (dp_wh_mallobaude_rising,
+# common/diplomatic_plays/02_wh_bretonnia_plays.txt). If the breakaway cannot be made (a province is no longer
+# Mousillon's), he takes Mousillon as if it had bowed, so he is never left stranded (INVENTED fallback).
+wh_mallobaude_rebels = {
+	ordered_scope_character = {
+		limit = { has_template = MOU_mallobaude_template }
+		order_by = age
+		save_scope_as = wh_mallobaude
+	}
+	if = {
+		limit = {
+			exists = scope:wh_mallobaude
+			NOT = { exists = c:MBG }
+			p:x1F1A2A = { owner ?= root }
+			p:x4473BF = { owner ?= root }
+			p:xA513B2 = { owner ?= root }
+		}
+		create_country = {
+			tag = MBG
+			origin = root
+			province = p:x1F1A2A
+			province = p:x4473BF
+			province = p:xA513B2
+		}
+	}
+	if = {
+		limit = { exists = c:MBG }
+		c:MBG = {
+			wh_mallobaude_rebel_realm = yes
+			create_diplomatic_play = {
+				type = dp_wh_mallobaude_rising
+				target_country = c:MOU
+				war = yes
+			}
+		}
+		trigger_event = { id = wh_bretonnia_mallobaude.5 popup = yes }
+		global_var:wh_bretonnian_crown_holder ?= {
+			trigger_event = { id = wh_bretonnia_mallobaude.5 popup = yes }
+		}
+	}
+	else = {
+		wh_mallobaude_takes_mousillon = yes
+	}
+}
+
+# Country scope (MBG), right after it is made; needs scope:wh_mallobaude. The Black Grail under Mallobaude: a monarchy of
+# his faith and laws, with his knights and a host raised in Mousillon. INVENTED: the host's size.
+wh_mallobaude_rebel_realm = {
+	wh_mousillon_end_lawlessness = yes
+	scope:wh_mallobaude = {
+		transfer_character = c:MBG
+		set_character_as_ruler = yes
+	}
+	set_state_religion = rel:the_shattered_grail
+	wh_mallobaude_imposes_his_laws = yes
+	add_modifier = { name = wh_knights_of_the_black_grail }
+	create_military_formation = {
+		type = army
+		hq_region = sr:region_brettonia
+		name = wh_formation_mbg_host
+		combat_unit = {
+			type = unit_type:combat_unit_type_irregular_infantry
+			state_region = s:STATE_CASTLE_MOUSILLON
+			count = 10
+		}
+		combat_unit = {
+			type = unit_type:combat_unit_type_hussars
+			state_region = s:STATE_CASTLE_MOUSILLON
+			count = 10
+		}
+	}
+}
+
+# Country scope (MBG): the rebels won. Mallobaude goes back to Mousillon, Mousillon takes back the Black Grail's land, and
+# he takes Mousillon as if it had bowed. The player stays Mousillon (no play_as; Mousillon is the survivor tag, so every
+# c:MOU reader keeps working).
+wh_mallobaude_rising_won = {
+	ruler ?= {
+		if = {
+			limit = { has_template = MOU_mallobaude_template }
+			transfer_character = c:MOU
+		}
+	}
+	c:MOU ?= {
+		annex = c:MBG
+		wh_mallobaude_takes_mousillon = yes
+	}
+}
+
+# Country scope (Mousillon): he failed. Immortality is lifted and he dies in the defeat, Mousillon takes back the Black
+# Grail's land, and the lords go back to their quarrels: no law changes, Mousillon stays lawless (Chris, 2026-12-11
+# 09:23: "if he fails mousillon should stay in anarchy"). Nothing in this story runs again.
+wh_mallobaude_rising_failed = {
+	c:MBG ?= {
+		every_scope_character = {
+			limit = { has_template = MOU_mallobaude_template }
+			set_character_immortal = no
+			kill_character = yes
+		}
+	}
+	if = {	# only once: a second call after the annex does nothing
+		limit = { exists = c:MBG }
+		annex = c:MBG
+		trigger_event = { id = wh_bretonnia_mallobaude.6 popup = yes }
+		global_var:wh_bretonnian_crown_holder ?= {
+			trigger_event = { id = wh_bretonnia_mallobaude.6 popup = yes }
+		}
+	}
+}
+
+# Country scope (Mousillon). Mallobaude died before his claim (Chris, 2188): Mousillon's sitting lord ends the anarchy and
+# the game plays on with no frozen laws. No faith or law preset.
+wh_mousillon_lordship_settles = {
+	wh_mousillon_end_lawlessness = yes
+	trigger_event = { id = wh_bretonnia_mallobaude.4 popup = yes }
+	global_var:wh_bretonnian_crown_holder ?= {
+		trigger_event = { id = wh_bretonnia_mallobaude.4 popup = yes }
+	}
+}
+
+# Country scope (Mousillon). Mallobaude is 60 and no vampire: he may die naturally from now on (Chris, 2188). Silent.
+wh_mallobaude_grows_old = {
+	every_scope_character = {
+		limit = { has_template = MOU_mallobaude_template }
+		set_character_immortal = no
+	}
+}

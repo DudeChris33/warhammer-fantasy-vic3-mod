@@ -246,6 +246,20 @@ MOU = {
 	capital = STATE_CASTLE_MOUSILLON # Mousillon
 }
 
+# [#13361] MBG - the Black Grail, Mallobaude's rebel realm. Created only by wh_mallobaude_rebels
+# (common/scripted_effects/02_wh_bretonnia_effects.txt) when Mousillon will not kneel, on three
+# Mousillon provinces, and annexed back by Mousillon when the civil war ends; no start history.
+# Canon: his arms, a yellow serpent on black (Bretonnia 6th ed. p.13); the Knights of the Black Grail
+# (WE8 p.33). INVENTED: the realm, its name and tag. Map colour a dark gold, his serpent's.
+MBG = {
+	color = { 120 96 24 }
+	country_type = recognized
+	tier = principality
+	social_hierarchy = bretonnian_estates
+	cultures = { mousillon }
+	religion = the_shattered_grail
+	capital = STATE_CASTLE_MOUSILLON # Mousillon
+}
 ################ MOR — Massif Orcal; the Greenskin holdout above the Forest of Chalons ################
 # Not a dukedom — a remnant Orc & Goblin holdout inside Bretonnian territory, never fully cleared
 # when the kingdom was founded. cultures reference orc/goblin from common/cultures/greenskin.txt

@@ -408,3 +408,15 @@ cult_of_rigg_standard_of_living_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	state_cult_of_rigg_standard_of_living_add = 1
 }
+
+# ---- The Shattered Grail (Mallobaude), board item #13361 ----
+
+the_shattered_grail_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_the_shattered_grail_standard_of_living_add = 1
+}
+
+the_shattered_grail_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_the_shattered_grail_standard_of_living_add = 1
+}

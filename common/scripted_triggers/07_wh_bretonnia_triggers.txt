@@ -659,3 +659,59 @@ wh_may_receive_bretonnian_crown = {
 	NOT = { has_variable = wh_ducal_traitor }
 	country_has_monarchy_law = yes
 }
+
+# #13361 -------------------------------------------------------------------------------------------------------------
+# Mallobaude, the Black Knight (common/on_actions/wh_bretonnia_mallobaude_on_actions.txt; effects in the # #13361 section
+# of common/scripted_effects/02_wh_bretonnia_effects.txt; events/wh_bretonnia/wh_bretonnia_mallobaude_events.txt). Chris,
+# question 2188: he arrives in a year drawn from 2514-2519 and claims Mousillon a year later; nobody may remove him; if he
+# dies naturally, Mousillon's story ends. Triggers confirmed in docs/triggers.log: game_date (2025), has_global_variable
+# (2548), has_law (2655), any_scope_character (504), has_template (3211), is_in_exile_pool (4221), is_in_void (4314),
+# is_immortal (4177), age (26), has_culture (2416). Event targets in docs/event_targets.log: c (615), ruler (1495),
+# cu (656).
+
+# Country scope. Mallobaude still serves Mousillon: alive, of this country, and neither exiled nor in the void. #7825 reads it.
+wh_mallobaude_serves_mousillon = {
+	c:MOU ?= this
+	any_scope_character = {
+		has_template = MOU_mallobaude_template
+		is_in_exile_pool = no
+		is_in_void = no
+	}
+}
+
+# Country scope. The yearly arrival roll may run: Mousillon, from 2514 (Chris, 2188: "randomly between 2514 and 2519"),
+# before he has come, while it is still lawless (#13372).
+wh_mallobaude_may_arrive = {
+	c:MOU ?= this
+	game_date >= 2514.1.1
+	NOT = { has_global_variable = wh_mallobaude_arrived }
+	has_law = law_type:law_wh_lawless
+}
+
+# Country scope. The claim may run: the pulse after his arrival (one year later, Chris 2188), once, while Mousillon is
+# still lawless.
+wh_mallobaude_may_claim = {
+	c:MOU ?= this
+	has_global_variable = wh_mallobaude_arrived
+	NOT = { has_global_variable = wh_mallobaude_claimed }
+	has_law = law_type:law_wh_lawless
+}
+
+# Country scope. Mallobaude has reached 60 while immortal, and is no vampire (#7825's Blood Kiss makes him blood_dragon):
+# he may die naturally from now on (Chris, 2188). Reads Mousillon's characters only. INVENTED: the age.
+wh_mallobaude_may_grow_old = {
+	c:MOU ?= this
+	any_scope_character = {
+		has_template = MOU_mallobaude_template
+		is_immortal = yes
+		age >= 60
+		NOT = { has_culture = cu:blood_dragon }
+	}
+}
+
+# Any scope. Mallobaude rules Mousillon. Read by #7825.
+wh_mallobaude_rules_mousillon = {
+	c:MOU ?= {
+		ruler ?= { has_template = MOU_mallobaude_template }
+	}
+}

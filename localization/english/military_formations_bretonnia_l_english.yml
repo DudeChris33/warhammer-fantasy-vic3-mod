@@ -113,3 +113,5 @@
  # Mousillon (MOU)
  # INVENTED name (#13372) on canon: the petty lords of Mousillon keep armed retinues and hire brigands (WFRP2 Barony of the Damned pp.6-9; Knights of the Grail p.82)
  wh_formation_mou_host:0 "Retinues of the Cursed Lords"
+ # [#13361] INVENTED name: Mallobaude's rebel host (wh_mallobaude_rebel_realm; the Knights of the Black Grail, WE8 p.33)
+ wh_formation_mbg_host:0 "Host of the Black Grail"
