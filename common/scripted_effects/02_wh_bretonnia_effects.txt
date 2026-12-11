@@ -284,17 +284,16 @@ wh_orcs_hold_the_walls = {
 # war declared on them by mousillon". The price of passing it (Chris, 2026-12-11 11:30): "relations hit and liberty
 # desire increase". Mousillon is lawless (#13372); there is no stirring and no breakout. Every number is INVENTED.
 # Effects confirmed in docs/effects.log: every_country (1400), add_modifier (its is_decaying in vanilla's shape,
-# japan_decisions.txt:50), remove_modifier, set_global_variable, trigger_event, change_relations (702),
-# add_liberty_desire (286). Triggers confirmed in docs/triggers.log: has_modifier (2749), the guard before every
+# japan_decisions.txt:50), remove_modifier, set_global_variable, trigger_event. Triggers confirmed in
+# docs/triggers.log: has_modifier (2749), the guard before every
 # remove_modifier (#13004); is_player (4646).
 
 # Country scope (the crown holder). Renews the cordon for a year. If the crown pays this year (global variable
 # wh_cordon_crown_pays, wh_bretonnia_mousillon.1.a) it carries the whole upkeep; otherwise each duke who borders Mousillon
-# pays its share, and each year he pays he likes the King 10 less and wants his freedom 5 more (C11; INVENTED amounts,
-# +5 the size of #12181's feud resentment above). Removed before added, so nothing stacks; a duke who no longer borders
-# Mousillon drops out.
+# pays its share. The price of passing the bill (C11) is charged in wh_bretonnia_mousillon.1.b, once a year, not here:
+# this also runs at the start and at every crown move. Removed before added, so nothing stacks; a duke who no longer
+# borders Mousillon drops out.
 wh_cordon_apply = {
-	save_scope_as = wh_cordon_keeper
 	every_country = {
 		limit = { wh_is_bretonnian_duke = yes }
 		if = {
@@ -317,8 +316,6 @@ wh_cordon_apply = {
 				wh_borders_mousillon = yes
 			}
 			add_modifier = { name = wh_cordon_upkeep days = 366 }
-			change_relations = { country = scope:wh_cordon_keeper value = -10 }
-			add_liberty_desire = 5
 		}
 	}
 	if = {

@@ -9,11 +9,15 @@
 # (Mousillon redeemed) are phase 3 and ending 4a, which run through the Errantry War (#12196):
 # wh_mousillon_redemption_begins and the spoils event wh_errantry_war.20. Ids .2, .3, .4, .7 and .8 are retired with the
 # stirring and are not reused.
-# Effects confirmed in docs/effects.log: set_global_variable, remove_global_variable, trigger_event.
+# Effects confirmed in docs/effects.log: set_global_variable, remove_global_variable, trigger_event, hidden_effect (1966),
+# every_country, change_relations (702), add_liberty_desire (286).
 # Trigger confirmed in docs/triggers.log: has_global_variable.
 
 # The cordon, each year: who keeps the towers? The crown pays the whole cost, or the dukes on Mousillon's border pay
-# their shares and resent it (wh_cordon_apply). The AI leans to passing the bill.
+# their shares (wh_cordon_apply) and resent it: in .1.b, once a year, each likes the King 10 less and wants his freedom 5
+# more (C11; INVENTED amounts, +5 the size of #12181's feud resentment). Each option's work is hidden, so its
+# custom_tooltip is the whole tooltip and never shows a cost drawn before the option sets or clears
+# wh_cordon_crown_pays. The AI leans to passing the bill.
 wh_bretonnia_mousillon.1 = {
 	type = country_event
 	placement = root
@@ -39,8 +43,10 @@ wh_bretonnia_mousillon.1 = {
 	option = {
 		name = wh_bretonnia_mousillon.1.a
 		custom_tooltip = wh_bretonnia_mousillon.1.a.tt
-		set_global_variable = { name = wh_cordon_crown_pays value = yes days = 366 }
-		wh_cordon_apply = yes
+		hidden_effect = {
+			set_global_variable = { name = wh_cordon_crown_pays value = yes days = 366 }
+			wh_cordon_apply = yes
+		}
 		ai_chance = { base = 40 }
 	}
 
@@ -48,11 +54,21 @@ wh_bretonnia_mousillon.1 = {
 		name = wh_bretonnia_mousillon.1.b
 		default_option = yes
 		custom_tooltip = wh_bretonnia_mousillon.1.b.tt
-		if = {
-			limit = { has_global_variable = wh_cordon_crown_pays }
-			remove_global_variable = wh_cordon_crown_pays
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = wh_cordon_crown_pays }
+				remove_global_variable = wh_cordon_crown_pays
+			}
+			wh_cordon_apply = yes
+			every_country = {
+				limit = {
+					wh_is_bretonnian_duke = yes
+					wh_borders_mousillon = yes
+				}
+				change_relations = { country = root value = -10 }
+				add_liberty_desire = 5
+			}
 		}
-		wh_cordon_apply = yes
 		ai_chance = { base = 60 }
 	}
 }
