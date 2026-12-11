@@ -165,7 +165,7 @@ mortuary_cult = {
 	taboos = { }
 }
 
-################ Undeath (Sylvanian vampires + Mousillon) ################
+################ Undeath (the vampire bloodlines and Mousillon's undead) ################
 
 cult_of_nagash = {
 	icon = "gfx/interface/icons/religion_icons/coptic.dds"

@@ -8,3 +8,5 @@
  blood_dragon:0 "Blood Dragon"
  necrarch:0 "Necrarch"
  vampire_coast:0 "Vampire Coast"
+ # [#13392] Mousillon's undead nobility (vampires, wights and mummies; KotG p82)
+ mousillon_undead:0 "Mousillon Undead"

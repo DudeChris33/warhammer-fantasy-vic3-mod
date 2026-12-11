@@ -60,7 +60,7 @@
     "STATE_CANTABRIO_ROAD": {"anchor": [3683, 1001], "cultures": ["estalian"]},
     "STATE_CARCASSONNE": {"anchor": [3904, 1052], "cultures": ["bretonnian"]},
     "STATE_CASTLE_ALEXANDRONOV": {"anchor": [4266, 599], "cultures": ["ungol"]},
-    "STATE_CASTLE_MOUSILLON": {"anchor": [3820, 866], "cultures": ["bretonnian", "mousillon"]},
+    "STATE_CASTLE_MOUSILLON": {"anchor": [3820, 866], "cultures": ["bretonnian", "mousillon", "mousillon_undead"]},
     "STATE_CASTLE_SANGASSE": {"anchor": [3911, 869], "cultures": ["bretonnian"]},
     "STATE_CAUSEWAY_OF_ZHARR": {"anchor": [4734, 961], "cultures": ["dark_lands_orc"]},
     "STATE_CEFIRO_HILLS": {"anchor": [3595, 1017], "cultures": ["estalian"]},

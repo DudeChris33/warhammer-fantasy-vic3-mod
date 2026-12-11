@@ -556,3 +556,13 @@ country_fervor_target_bregonnais_add={
 		ai_value=0
 	}
 }
+
+# ---- Board item #13392, mousillon_undead ----
+
+country_fervor_target_mousillon_undead_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}

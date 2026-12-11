@@ -64,8 +64,11 @@
 		}
 		else_if = {
 			limit = { country_has_state_religion = rel:the_lady }
+			if = {  # [#13392] canon: no Grail Damsels in Mousillon (BotD); country scope, as the branch limits above
+				limit = { wh_pb_leader_mousillon = no }
+				ig:ig_devout ?= { set_interest_group_name = ig_bretonnia_damsels }  # [#12193] localization/english/wh_bretonnia_l_english.yml
+			}
 			ig:ig_devout ?= {
-				set_interest_group_name = ig_bretonnia_damsels  # [#12193] localization/english/wh_bretonnia_l_english.yml
 				remove_ideology = ideology_moralist
 				add_ideology = ideology_grail_moralist
 			}

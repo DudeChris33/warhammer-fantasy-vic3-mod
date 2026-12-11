@@ -133,14 +133,16 @@ bregonnais = {
 ################ Mousillon — Bretonnia's rotten limb: the same tongue, archaic and grim ################
 # [#12191] Back from vampire.txt (Chris, 2026-12-05, ruling 24 B2): Mousillon's commoners are human,
 # "inbred and horribly mutated" (KotG pp81-83), "generally Human" (BotD pp6-9). Its own heritage,
-# heritage_mousillon, now in heritage_group_old_world_human; the faith stays cult_of_nagash until the
-# religion rebuild (#12184). The estates take the heritage too (common/social_hierarchies).
+# heritage_mousillon, now in heritage_group_old_world_human. The living folk placate Taal and Rhya,
+# and the nobles keep the Lady in form (BotD pp6-9; KotG p83, the Guerac Circle); Nagash belongs to
+# Mousillon's undead, mousillon_undead in vampire.txt (#13392, Chris 2026-12-10). The estates take
+# the heritage too (common/social_hierarchies).
 # Deliberately NOT a foreign people: the register is French like bretonnian, skewed older and
-# funerary. A damned duchy under the Red Duke's shadow, so no regal or noble name lists.
+# funerary. A damned duchy with no duke since 2300 (KotG p20), so no regal or noble name lists.
 
 mousillon = {
 	color= rgb{ 46 58 46 }
-	religion = cult_of_nagash
+	religion = cult_of_taal_and_rhya  # [#13392]
 	heritage = heritage_mousillon
 	language = sphere_bretonnian
 

@@ -686,3 +686,15 @@ bregonnais_cultural_acceptance_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	country_bregonnais_cultural_acceptance_add = 1
 }
+
+# ---- Board item #13392, mousillon_undead ----
+
+mousillon_undead_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_mousillon_undead_cultural_acceptance_add = 1
+}
+
+mousillon_undead_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_mousillon_undead_cultural_acceptance_add = 1
+}

@@ -322,3 +322,50 @@ vampire_coast = {
 		1 = caucasian_northern_brown_hair
 	}
 }
+
+################ Mousillon Undead - the black-helmed lords of the cursed bloodline ################
+# Board item #13392 (Chris, 2026-12-10). Mousillon's undead nobility: the vampires, wights and mummies who have ruled
+# its keeps for centuries (KotG p82; BotD pp6-9). Mousillon's living folk are the human mousillon culture
+# (common/cultures/brettonian_humans.txt, Taal and Rhya); Nagash belongs to the undead alone (Chris 2026-12-10).
+# heritage_vampire is a DISCLOSED stand-in for the wights and mummies too (all of Nagash's undead line): one shared
+# heritage keeps the culture in the undead bloc family and heritage_group_undead. Language sphere_bretonnian, as the
+# vampire lines keep the tongue of the mortals they rose from (header above). Homeland of Castle Mousillon only
+# (mapgen/config/state_homelands.json). Names: canon first (Aucassin, vampire of Chateau Hane, BotD pp32-34, 59;
+# Merovech, Reynolds; Mordac, wight champion, WD198; Corbinian, raised as a wight, Werner "The Red Duke"; Corbus, a
+# Blood Dragon in a Mousillon lord's service; Lenore, NDM pp52-55; Berenice, BotD p59), the rest reused from
+# mousillon's funerary register. noble_last_names are canon Mousillon seats (Hane BotD p59, Biaucaire BotD pp36-37,
+# Rachard KotG p84, Oisement BotD p10); their use as undead house names is INVENTED. No regal lists: no undead
+# primary culture rules a tag. Colour is cosmetic.
+
+mousillon_undead = {
+	color= rgb{ 62 36 52 }
+	religion = cult_of_nagash
+	heritage = heritage_vampire
+	language = sphere_bretonnian
+
+	obsessions = { }
+
+	traditions = { }
+
+	male_common_first_names = {
+		Aucassin Merovech Mordac Corbinian Corbus Mauger Waleran Vulmar Lothair Drogo Hardouin Raimbaut
+	}
+
+	female_common_first_names = {
+		Lenore Berenice Mahaut Richilde Havoise Tiphaine Ysabeau Melusine Clotilde Peronelle
+	}
+
+	noble_last_names = {
+		de_Hane de_Biaucaire de_Rachard d_Oisement
+	}
+
+	common_last_names = {
+		Charnier Ossuaire Linceul Blanchemort Tombelaine Cendrier Noirval Corbeau
+	}
+
+	graphics = european
+	ethnicities = {
+		3 = caucasian_northern_dark_hair
+		1 = caucasian_northern_brown_hair
+	}
+}

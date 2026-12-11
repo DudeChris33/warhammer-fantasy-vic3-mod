@@ -106,6 +106,12 @@
  # invented
  wh_bloc_name_compact_of_the_night:0 "Compact of the Night"
 
+ # mousillon [#13392]
+ # invented; black helms: KotG p82
+ wh_bloc_name_league_of_the_black_helms:0 "League of the Black Helms"
+ # invented; cursed bloodline: BotD pp6-9
+ wh_bloc_name_fellowship_of_the_cursed_bloodline:0 "Fellowship of the Cursed Bloodline"
+
  # asrai
  # Source: Lexicanum "Wood Elves"
  wh_bloc_name_kindreds_of_athel_loren:0 "Kindreds of Athel Loren"
