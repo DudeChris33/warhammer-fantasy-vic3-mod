@@ -1,0 +1,7 @@
+﻿l_english:
+ # Distribution-of-power laws added by this mod (common/laws/00_distribution_of_power.txt). Board item #13372.
+ # Name: Chris's word (2026-12-10, "give it the anarchy law"). Desc canon: the King forbade any new Duke of Mousillon
+ # after 2300 (KotG p.20); petty lords of the cursed bloodline each rule their own lands as their own law (KotG pp.81-83;
+ # BotD pp.6-9). The last sentence (no law can change until one man seizes the realm) is INVENTED, the law's mechanics.
+ law_wh_lawless:0 "Anarchy"
+ law_wh_lawless_desc:0 "No Duke has ruled Mousillon since the King forbade the title, and the petty lords of the cursed bloodline each rule their own lands by their own law, answering to no one. There are no courts and no assembly: no law of the realm can be changed until one man seizes it."

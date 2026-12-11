@@ -1,4 +1,26 @@
-﻿# [#9037] Greenskin warbands, ahead of gov_chiefdom (the first government type whose possible passes wins).
+﻿# [#13372] Mousillon while lawless (law_wh_lawless, 00_distribution_of_power.txt): no Duke since 2300 (KotG p.20), so
+# whoever leads the strongest faction of the petty lords stands first (BotD pp.6-9). The first government type whose
+# possible passes wins, so this sits first, ahead of gov_greenskin_warband and gov_chiefdom (which takes any
+# law_chiefdom holder). Keyed on the law, so it ends with wh_mousillon_end_lawlessness and never reaches a recreated MOU.
+gov_wh_mousillon_lordships = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_WH_LORD"
+	female_ruler = "RULER_TITLE_WH_LADY"
+
+	possible = {
+		has_law = law_type:law_wh_lawless
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+# [#9037] Greenskin warbands, ahead of gov_chiefdom (the first government type whose possible passes wins).
 # UNO is decentralized and goblin: the NOT keeps it on the plain Chiefdom.
 gov_greenskin_warband = {
 	transfer_of_power = dictatorial

@@ -196,10 +196,11 @@
     },
     "MOU": {
       "confidence": "medium",
-      "note": "The Red Duke's cursed dukedom (TW: wh_main_vmp_mousillon with the general wh_dlc05_vmp_red_duke; Chris 2026-11-29, #12182). Canon leaves it vacant since 2300.",
+      "note": "No Duke since 2300, by the King's order (KotG p.20): petty lords of the cursed bloodline each rule their own lands (BotD pp.6-9). Lawless (law_wh_lawless, shown as Anarchy) under Chiefdom until wh_mousillon_end_lawlessness makes it a monarchy at Mallobaude's coup (#13361). Chris 2026-12-10, #13372.",
       "laws": {
         "lawgroup_army_model": "law_peasant_levies",
-        "lawgroup_distribution_of_power": "law_autocracy",
+        "lawgroup_distribution_of_power": "law_wh_lawless",
+        "lawgroup_governance_principles": "law_chiefdom",
         "lawgroup_migration": "law_closed_borders",
         "lawgroup_rights_of_women": "law_women_own_property",
         "lawgroup_trade_policy": "law_isolationism"
@@ -210,12 +211,16 @@
       ],
       "justify": {
         "laws.lawgroup_army_model": {
-          "source": "TW: the Red Duke's Vampire Counts raise the dead (wh_main_vmp_mousillon)",
-          "why": "The Red Duke raises the dead and levies the living, as the mod's other undead realms do (#12192)."
+          "source": "canon: WFRP2 Barony of the Damned pp.6-9 (the land is too poor to keep knights; the lords hire brigands and raise their peasants)",
+          "why": "Peasant levies; no Grail, so no Knight's Vow (#13341)."
         },
         "laws.lawgroup_distribution_of_power": {
-          "source": "TW: the Red Duke rules Mousillon absolutely (wh_main_vmp_mousillon)",
-          "why": "A vampire lord's absolute rule, as VMP, STR and VSY (#12192)."
+          "source": "canon: Knights of the Grail p.20 (no new Duke of Mousillon after 2300, by the King's order), pp.81-83; WFRP2 Barony of the Damned pp.6-9 (petty lords each their own law); Chris 2026-12-10 (#13372)",
+          "why": "Anarchy, the Mousillon-only law_wh_lawless (vanilla law_anarchy is locked by tech and disallowed by law_traditionalism): no law can be enacted until Mallobaude's coup ends it."
+        },
+        "laws.lawgroup_governance_principles": {
+          "source": "canon: WFRP2 Barony of the Damned pp.6-9 (petty lords of the cursed bloodline, answering to none); Knights of the Grail p.20 (no Duke); Chris 2026-12-10 (#13372)",
+          "why": "Chiefdom, the law of local strongmen without central control, opened to the holder of law_wh_lawless; no monarch before the coup."
         },
         "laws.lawgroup_migration": {
           "source": "canon: WFRP2 Barony of the Damned pp.19-20 (the Cordon: two dozen towers by royal order)",
@@ -226,11 +231,11 @@
           "why": "Mousillon is laxer than the rest of Bretonnia and keeps women's property (#12192)."
         },
         "laws.lawgroup_trade_policy": {
-          "source": "canon: WFRP2 Barony of the Damned pp.19-22 (the Cordon Sanitaire; the only legal traffic is taxed at Grenouille Gate); TW: the Red Duke's realm",
+          "source": "canon: WFRP2 Barony of the Damned pp.19-22 (the Cordon Sanitaire; the only legal traffic is taxed at Grenouille Gate)",
           "why": "Canon alone: the shunned duchy is cut off. The Mousillon preset keeps international_trade, so Mercantilism would be legal."
         },
         "ruling_igs": {
-          "source": "canon: WFRP2 Barony of the Damned pp.6-9 (petty lords answering to none, undead among them); TW: the Red Duke's Vampire Counts",
+          "source": "canon: WFRP2 Barony of the Damned pp.6-9 (petty lords answering to none, undead among them)",
           "why": "Fallen knights, black-helmed lords and their armed retinues."
         }
       }

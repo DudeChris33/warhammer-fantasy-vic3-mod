@@ -23,6 +23,7 @@ law_chiefdom = {
 		OR = {
 			is_country_type = decentralized
 			wh_country_is_tribal_realm = yes
+			has_law = law_type:law_wh_lawless  # [#13372] Mousillon while lawless
 		}
 	}
 
@@ -31,6 +32,7 @@ law_chiefdom = {
 		OR = {
 			is_country_type = decentralized
 			wh_country_is_tribal_realm = yes
+			has_law = law_type:law_wh_lawless  # [#13372] Mousillon while lawless
 		}
 	}
 

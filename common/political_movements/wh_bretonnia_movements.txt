@@ -18,7 +18,7 @@ movement_wh_one_crown = {
 
 	can_cause_obstinance = yes
 
-	# Bretonnians wherever their fervor is above 10; never in the kingdom already formed or the Red Duke's Mousillon.
+	# Bretonnians wherever their fervor is above 10; never in the kingdom already formed or in Mousillon.
 	# The crusaders' tags (ORG, ANT) are not defined yet (planning/tag_registry.md); add them here when they are.
 	creation_trigger = {
 		country_has_primary_culture = cu:bretonnian
