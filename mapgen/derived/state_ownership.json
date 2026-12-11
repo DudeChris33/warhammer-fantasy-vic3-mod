@@ -594,28 +594,21 @@
       "x5EF030",
       "x6D3468",
       "x76058D",
-      "x7B78A0",
       "x8449C5",
       "x96C5D4",
       "x9B5F22",
       "xA0D235",
-      "xA9A35A",
       "xB2747F",
       "xB7E792",
-      "xCEFCEF",
-      "xD334C6",
       "xD7CE14",
       "xDD4127",
       "xE6124C",
-      "xF45684",
-      "xFD27A9"
+      "xF45684"
      ]
     },
     {
      "owner": "XLA",
      "provinces": [
-      "x06C4BE",
-      "x0C37D1",
       "x1508F6",
       "x1DDA1B",
       "x234D2E",
@@ -624,10 +617,8 @@
       "x3A628B",
       "x4333B0",
       "x48A6C3",
-      "x5177E8",
       "x56EAFB",
       "x5A490D",
-      "x5FBC20",
       "x66C240",
       "x688D45",
       "x6E0058",
@@ -638,18 +629,14 @@
       "x9359ED",
       "x9CE92D",
       "xA4FC37",
-      "xAA6F4A",
       "xB3406F",
       "xBC1194",
       "xC184A7",
-      "xCA55CC",
-      "xCFC8DF",
       "xD89A04",
       "xE16B29",
       "xE6DE3C",
       "xEFAF61",
       "xF52274",
-      "xF88086",
       "xFDF399"
      ]
     }
@@ -1263,7 +1250,6 @@
      "owner": "GRA",
      "provinces": [
       "x199942",
-      "x30AE9F",
       "x32C3A0",
       "x560834",
       "x56E1F9",
@@ -1272,7 +1258,6 @@
       "x917CE4",
       "x927726",
       "xB076F9",
-      "xB7D0BB",
       "xD3101A"
      ]
     },
@@ -1283,8 +1268,7 @@
       "x0A0BF9",
       "x0E35FB",
       "x212156",
-      "x57A014",
-      "xCC53F6"
+      "x57A014"
      ]
     }
    ],
@@ -2034,8 +2018,8 @@
     6600,
     3367
    ],
-   "owner": "placeholder",
-   "scope": "placeholder"
+   "owner": "unowned",
+   "scope": "drawn"
   },
   "STATE_LAND_179": {
    "id": 179,
@@ -2814,6 +2798,102 @@
    "owner": "unowned",
    "scope": "drawn"
   },
+  "STATE_LAND_848": {
+   "id": 848,
+   "naming_anchor": null,
+   "owner": "placeholder",
+   "scope": "placeholder"
+  },
+  "STATE_LAND_849": {
+   "id": 849,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_850": {
+   "id": 850,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_851": {
+   "id": 851,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_852": {
+   "id": 852,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_853": {
+   "id": 853,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_854": {
+   "id": 854,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_855": {
+   "id": 855,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_856": {
+   "id": 856,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_857": {
+   "id": 857,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_858": {
+   "id": 858,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_859": {
+   "id": 859,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_860": {
+   "id": 860,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_861": {
+   "id": 861,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_862": {
+   "id": 862,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_863": {
+   "id": 863,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
   "STATE_LAURELORN_FOREST": {
    "id": 625,
    "naming_anchor": [
@@ -3422,7 +3502,6 @@
       "x2A5CF4",
       "x417251",
       "x5DFAC1",
-      "x823997",
       "x8C257B",
       "x9A69B3",
       "xA33AD8",
@@ -3434,7 +3513,6 @@
      "owner": "MGL",
      "provinces": [
       "xA73688",
-      "xD099A2",
       "xD6D8A5"
      ]
     }
@@ -3769,7 +3847,6 @@
       "x24BB8F",
       "x5F5F7C",
       "x9BCE6E",
-      "xB75C9C",
       "xC12803",
       "xFD96F5"
      ]
@@ -3782,30 +3859,23 @@
       "x028CE7",
       "x07B12B",
       "x09A5AF",
-      "x0DCFB1",
       "x0F393F",
       "x108250",
-      "x13E062",
       "x152973",
       "x16A0D6",
       "x195375",
       "x19A244",
-      "x1D7D77",
-      "x1DFA98",
       "x200F99",
       "x20DB89",
       "x21F648",
-      "x236DAB",
       "x262E1F",
       "x28E0BE",
       "x2A5821",
-      "x3068D2",
       "x311445",
       "x35DBE5",
       "x37F0E6",
       "x3A8308",
       "x3B4EF8",
-      "x3BFA6B",
       "x3D63F9",
       "x3EFBD9",
       "x46351E",
@@ -3818,48 +3888,39 @@
       "x592079",
       "x59CBEC",
       "x5B357A",
-      "x5E653A",
       "x5FDC9D",
       "x62BD8E",
       "x68ADC2",
       "x6CA972",
       "x6E20D5",
       "x6EECC5",
-      "x6F9838",
       "x724AD7",
       "x745FD8",
       "x76F1FA",
       "x7F94CD",
       "x808F0F",
       "x82F2DF",
-      "x8507E0",
       "x853632",
-      "x8F7EBA",
-      "x90E848",
       "x97A46C",
       "x99B96D",
       "x9C4B8F",
       "x9F2C80",
-      "xA3D3A3",
       "xA49F93",
-      "xA51CB4",
       "xA5E8A4",
       "xAA6175",
       "xAB5BB7",
       "xAD70B8",
       "xAEB9C9",
       "xB4D84F",
-      "xB575ED",
       "xBABAAE",
       "xBC3211",
-      "xBF61D1",
       "xC02DC1",
       "xC176D2",
       "xC1A524",
       "xC4D4E4",
+      "xC91A90",
       "xC9F928",
       "xCA7649",
-      "xCA9FC8",
       "xD0B54C",
       "xD4135E",
       "xD6285F",
@@ -3867,26 +3928,20 @@
       "xD8BA81",
       "xD98671",
       "xDACF82",
-      "xDB9B72",
       "xDD3352",
       "xE04295",
       "xE18BA6",
-      "xE25796",
-      "xE6FEB9",
       "xE7AA2C",
       "xE7CAA9",
-      "xEE587B",
       "xEF3240",
       "xEFA18C",
       "xF09BCE",
       "xF2B0CF",
       "xF3F9E0",
       "xF542F1",
-      "xF6BA54",
       "xF729A0",
       "xF8A103",
       "xF96CF3",
-      "xFAB604",
       "xFB81F4"
      ]
     }
@@ -4615,7 +4670,6 @@
      "owner": "unowned",
      "provinces": [
       "x18C87F",
-      "x7357C1",
       "xA50EDF",
       "xBAB1AC",
       "xFA38E3",
@@ -4780,16 +4834,12 @@
      "owner": "ESC",
      "provinces": [
       "x07340A",
-      "x1E4967",
-      "x26B915",
       "x2C8D9F",
       "x3AD1D7",
       "x5AB859",
       "x602B6C",
-      "x68FC91",
       "x7740C9",
       "x84FEDE",
-      "x8E5626",
       "xA56B83",
       "xB5EA0C",
       "xC1F3F3",
@@ -4805,8 +4855,7 @@
       "x2ADA15",
       "x720EB0",
       "x9AE6D4",
-      "xD9ABC1",
-      "xFDDCC2"
+      "xD9ABC1"
      ]
     }
    ],
@@ -5114,17 +5163,12 @@
      "owner": "ITZ",
      "provinces": [
       "x0085BB",
-      "x05F8CE",
       "x0741DF",
-      "x08AB6D",
-      "x0CB4F2",
       "x0EC9F3",
       "x101304",
       "x109DFA",
-      "x122805",
       "x1D0E2B",
       "x1E573C",
-      "x1EE232",
       "x214602",
       "x23CA4F",
       "x272861",
@@ -5134,16 +5178,12 @@
       "x2D266A",
       "x2F8A3A",
       "x320E87",
-      "x342388",
       "x356C99",
       "x37819A",
-      "x385B5F",
       "x3ADFAC",
-      "x3CF4AD",
       "x4052BF",
       "x4267C0",
       "x43B0D1",
-      "x443BC7",
       "x45C5D2",
       "x4B38E5",
       "x4E96F7",
@@ -5155,14 +5195,11 @@
       "x603941",
       "x614F2D",
       "x624E42",
-      "x632807",
-      "x65AC54",
       "x690A66",
       "x6B1F67",
       "x6BF92C",
       "x6E7D79",
       "x6F086F",
-      "x72F64A",
       "x7A3D64",
       "x7CC1B1",
       "x7D9B76",
@@ -5170,7 +5207,6 @@
       "x801FC3",
       "x8234C4",
       "x830E89",
-      "x85E1A5",
       "x8B05E9",
       "x8B90DF",
       "x8BDFAE",
@@ -5178,7 +5214,6 @@
       "x93D70E",
       "x994A21",
       "x9CA833",
-      "x9D3329",
       "x9EBD34",
       "xA21B46",
       "xA2F50B",
@@ -5189,9 +5224,7 @@
       "xAAEC6B",
       "xAC0257",
       "xAC7676",
-      "xAD016C",
       "xAE4A7D",
-      "xB3BD90",
       "xB5D291",
       "xB7A698",
       "xB930A3",
@@ -5200,11 +5233,8 @@
       "xC201C8",
       "xC28CBE",
       "xC416C9",
-      "xC4F08E",
       "xC55FDA",
-      "xCAD2ED",
       "xCCE7EE",
-      "xD04600",
       "xD25B01",
       "xD3A412",
       "xD5B913",
@@ -5219,11 +5249,7 @@
       "xE75B5D",
       "xE9705E",
       "xEAB96F",
-      "xEEE371",
-      "xF02C82",
-      "xF7B496",
       "xF8FDA7",
-      "xFAE456",
       "xFBEC6D"
      ]
     },

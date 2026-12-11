@@ -386,10 +386,6 @@ region_lower_river_grismerie = {
 	states = { STATE_LOWER_RIVER_GRISMERIE }
 }
 
-region_lower_river_lynsk = {
-	states = { STATE_LOWER_RIVER_LYNSK }
-}
-
 region_lower_river_ruin = {
 	states = { STATE_LOWER_RIVER_RUIN }
 }
@@ -532,6 +528,10 @@ region_sea_of_chaos = {
 
 region_sea_of_chill = {
 	states = { STATE_SEA_OF_CHILL }
+}
+
+region_sea_of_chill_05 = {
+	states = { STATE_SEA_OF_CHILL_05 }
 }
 
 region_sea_of_claws_01 = {
@@ -810,8 +810,8 @@ region_upper_river_grismerie = {
 	states = { STATE_UPPER_RIVER_GRISMERIE }
 }
 
-region_upper_river_lynsk = {
-	states = { STATE_UPPER_RIVER_LYNSK }
+region_upper_river_lynsk_02 = {
+	states = { STATE_UPPER_RIVER_LYNSK_02 }
 }
 
 region_upper_river_ruin = {

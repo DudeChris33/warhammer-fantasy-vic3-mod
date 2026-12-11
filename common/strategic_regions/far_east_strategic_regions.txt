@@ -5,9 +5,9 @@
 }
 
 region_far_ocean_islands = {
-	capital_province = x7C5738
+	capital_province = x1A48E4
 	map_color = { 234 116 70 }
-	states = { STATE_LAND_673 }
+	states = { STATE_LAND_169 STATE_LAND_673 STATE_LAND_854 STATE_LAND_855 STATE_LAND_856 STATE_LAND_857 }
 }
 
 region_khuresh = {
