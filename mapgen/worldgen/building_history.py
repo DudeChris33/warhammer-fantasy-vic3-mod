@@ -34,7 +34,7 @@ starting tech and laws allow it, and every failure goes *closed*:
 * A building needs **every** tech in its ``unlocking_technologies``, and is skipped
   outright if it has a ``possible`` trigger (not provable statically).
 * One production method per group of the building. A method needs every tech in
-  ``unlocking_technologies``, every law in ``unlocking_laws``, none of
+  ``unlocking_technologies``, at least one law in ``unlocking_laws``, none of
   ``disallowing_laws`` (a tag with unresolved laws fails any method that has either law
   list), every method in ``unlocking_production_methods`` among those already chosen for
   the building, and none of ``unlocking_principles`` / ``unlocking_identity`` /
@@ -444,9 +444,8 @@ def pm_gate(pm: Pm, ts: TagState, chosen: set[str]) -> str | None:
     if pm.laws_in or pm.laws_out:
         if not ts.resolved:
             return f"{pm.id} has a law condition and the tag's laws are unresolved"
-        miss = [l for l in pm.laws_in if l not in ts.laws]
-        if miss:
-            return f"{pm.id} needs law {miss[0]}"
+        if pm.laws_in and not any(l in ts.laws for l in pm.laws_in):
+            return f"{pm.id} needs law {' or '.join(pm.laws_in)}"
         bad = [l for l in pm.laws_out if l in ts.laws]
         if bad:
             return f"{pm.id} is disallowed by law {bad[0]}"

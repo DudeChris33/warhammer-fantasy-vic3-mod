@@ -71,6 +71,14 @@ pm_training_basic = {
 		}
 	}
 }
+pm_training_caste = {
+	unlocking_laws = { law_knights_vow law_warrior_caste }
+	building_modifiers = {
+		level_scaled = {
+			building_employment_laborers_add = 0
+		}
+	}
+}
 pm_manor_private = {
 	
 	building_modifiers = {
