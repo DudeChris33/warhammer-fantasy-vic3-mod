@@ -94,6 +94,7 @@ on_yearly_pulse_country = {
 		wh_kislev_straghov_on_yearly_pulse_country # [#12521] common/on_actions/wh_kislev_straghov_on_actions.txt
 		wh_bretonnia_feuds_on_yearly_pulse_country # [#12198] common/on_actions/wh_bretonnia_feuds_on_actions.txt
 		wh_bretonnia_succession_on_yearly_pulse_country # [#13190] common/on_actions/wh_bretonnia_succession_on_actions.txt
+		wh_bretonnia_mallobaude_on_yearly_pulse_country # [#13361] common/on_actions/wh_bretonnia_mallobaude_on_actions.txt
 	}
 }
 

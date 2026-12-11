@@ -15,6 +15,9 @@
  AQU_ADJ:0 "Aquitainian"
  MOU:0 "Mousillon"
  MOU_ADJ:0 "Mousillon"
+ # [#13361] Mallobaude's rebel realm (the Knights of the Black Grail, WE8 p.33); the name is INVENTED.
+ MBG:0 "The Black Grail"
+ MBG_ADJ:0 "Black Grail"
  # #12202: releasable. The name is canon (Knights of the Grail pp14-16); the adjective "Cuileuxois" is INVENTED.
  CUI:0 "Cuileux"
  CUI_ADJ:0 "Cuileuxois"

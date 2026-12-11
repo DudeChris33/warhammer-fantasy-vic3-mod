@@ -16,6 +16,7 @@ arrange_accident = {
 	clicksound = "event:/SFX/DLC/1.3_ip1/UI/exile_character"
 
 	potential = {
+		NOT = { has_template = MOU_mallobaude_template }  # [#13361] Chris 2188: nobody may assassinate him
 		is_in_exile_pool = no
 		is_in_void = no
 		is_ruler_of_own_country = no

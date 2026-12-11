@@ -350,6 +350,21 @@ MOU = {
 	}
 }
 
+# [#13361] MBG - the Black Grail, Mallobaude's rebel realm. Canon-firm: his arms, a yellow serpent on
+# black (Bretonnia 6th ed. p.13). Disclosed substitution: no serpent emblem ships, so the sinuous
+# ce_dragon_tatar stands in for the serpent, as AES does (00_norsca.txt); slots 2, per that usage.
+MBG = {
+	pattern = "pattern_solid.tga"
+	color1 = "black"
+	color2 = "black"
+
+	colored_emblem = {
+		texture = "ce_dragon_tatar.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 0.7 0.7 } }
+	}
+}
 # MOR — Massif Orcal, the Greenskin holdout above the Forest of Chalons (see that
 # tag's own header comment in common/country_definitions/03_brettonia.txt for why
 # it is named by location, not tribe). Invented tribal device: a crude labrys

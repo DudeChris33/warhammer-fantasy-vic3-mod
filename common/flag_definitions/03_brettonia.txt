@@ -147,6 +147,13 @@ MOU = {
 	}
 }
 
+MBG = {	# [#13361]
+	flag_definition = {
+		coa = MBG
+		priority = 100
+		trigger = { always = yes }
+	}
+}
 MOR = {
 	flag_definition = {
 		coa = MOR

@@ -1,0 +1,223 @@
+﻿namespace = wh_bretonnia_mallobaude
+
+# Bretonnia: Mallobaude, the Black Knight (#13361). Sent by the # #13361 section of
+# common/scripted_effects/02_wh_bretonnia_effects.txt. Root is Mousillon or the crown holder; .1, .2, .4, .5 and .6 go to
+# both and read true for either (triggered_desc on c:MOU), .3 to Mousillon only. Only .3 has effects: the claim, bow or
+# civil war (Chris, 2026-12-11 09:23). #7825 continues at .10. Canon: Barony of the Damned pp.31-32 (the Grail, the turn
+# on the Lady, his tenets; the rumour of Louen's blood), Bretonnia 6th ed. p.39 (2517, a knight in black over an accursed
+# army), Wood Elves 8th ed. p.33 (he takes Mousillon and proclaims himself Duke), as the Fandom export cites them. The
+# wording is INVENTED. No randomness.
+
+# The Black Knight arrives (wh_mallobaude_arrives).
+wh_bretonnia_mallobaude.1 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_bretonnia_mallobaude.1.d
+				trigger = { c:MOU ?= root }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_mallobaude.1.d_king
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = wh_bretonnia_mallobaude.1.f
+
+	event_image = {
+		video = "unspecific_fire"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mallobaude.1.a
+		default_option = yes
+	}
+}
+
+# The Serpent takes Mousillon (wh_mallobaude_takes_mousillon).
+wh_bretonnia_mallobaude.2 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_bretonnia_mallobaude.2.d
+				trigger = { c:MOU ?= root }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_mallobaude.2.d_king
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = wh_bretonnia_mallobaude.2.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mallobaude.2.a
+		default_option = yes
+	}
+}
+
+# The Black Knight's Claim (wh_mallobaude_claim): bow, or civil war. Mousillon only, player or AI; the AI bows.
+wh_bretonnia_mallobaude.3 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.3.t
+	desc = wh_bretonnia_mallobaude.3.d
+	flavor = wh_bretonnia_mallobaude.3.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {	# Bow to the Serpent: he takes Mousillon now; the default, so an unanswered popup never starts a war
+		name = wh_bretonnia_mallobaude.3.a
+		default_option = yes
+		custom_tooltip = wh_bretonnia_mallobaude.3.a.tt
+		wh_mallobaude_takes_mousillon = yes
+		ai_chance = { base = 100 }
+	}
+
+	option = {	# Mousillon will not kneel: the civil war, now
+		name = wh_bretonnia_mallobaude.3.b
+		custom_tooltip = wh_bretonnia_mallobaude.3.b.tt
+		wh_mallobaude_rebels = yes
+		ai_chance = { base = 0 }
+	}
+}
+# The Black Knight is dead before his claim; the sitting lord ends the anarchy (wh_mousillon_lordship_settles).
+wh_bretonnia_mallobaude.4 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_bretonnia_mallobaude.4.d
+				trigger = { c:MOU ?= root }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_mallobaude.4.d_king
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = wh_bretonnia_mallobaude.4.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mallobaude.4.a
+		default_option = yes
+	}
+}
+
+# The Black Grail rises: the civil war (wh_mallobaude_rebels).
+wh_bretonnia_mallobaude.5 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_bretonnia_mallobaude.5.d
+				trigger = { c:MOU ?= root }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_mallobaude.5.d_king
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = wh_bretonnia_mallobaude.5.f
+
+	event_image = {
+		video = "unspecific_fire"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mallobaude.5.a
+		default_option = yes
+	}
+}
+
+# The Serpent falls: he died in the defeat and Mousillon stays lawless (wh_mallobaude_rising_failed).
+wh_bretonnia_mallobaude.6 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.6.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_bretonnia_mallobaude.6.d
+				trigger = { c:MOU ?= root }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_mallobaude.6.d_king
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = wh_bretonnia_mallobaude.6.f
+
+	event_image = {
+		video = "unspecific_fire"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mallobaude.6.a
+		default_option = yes
+	}
+}

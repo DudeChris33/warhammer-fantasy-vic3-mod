@@ -1,0 +1,63 @@
+﻿l_english:
+ # Bretonnia: Mallobaude, the Black Knight (#13361): events/wh_bretonnia/wh_bretonnia_mallobaude_events.txt,
+ # common/diplomatic_plays/02_wh_bretonnia_plays.txt (dp_wh_mallobaude_rising),
+ # common/war_goal_types/42_wh_mallobaude_claims_mousillon.txt, common/static_modifiers/wh_bretonnia_mallobaude_modifiers.txt.
+ # Citations are the Fandom export's footnotes, not first-hand reads (BotD = WFRP2 Barony of the Damned; B6 = Warhammer
+ # Armies: Bretonnia 6th ed.; WE8 = Warhammer Armies: Wood Elves 8th ed.). The mechanic, the civil war and every number are
+ # INVENTED (Chris's design, 2026-12-11). Louen's paternity is a whisper only.
+
+ # canon: B6 p.39 (rumours of an accursed army under a knight in black); BotD pp.31-32 (the Grail, the curse on the Lady, the yellow serpent; the rumour of royal blood); invented wording
+ wh_bretonnia_mallobaude.1.t:0 "The Black Knight Arrives"
+ wh_bretonnia_mallobaude.1.d:0 "A knight in black armour has ridden into our fens under a yellow serpent on black. He is Mallobaude, once a Questing Knight, who drank from a Grail at the edge of the Forest of Arden and came back cursing the Lady. He offers his lance to Mousillon, and our lords' men are already listening to him."
+ wh_bretonnia_mallobaude.1.d_king:0 "Word comes out of Mousillon of a knight in black under a yellow serpent. He is Mallobaude, who rode out on the Grail Quest and came home cursing the Lady. Now he rides with the cursed lords of Mousillon. Some at court whisper that he is of royal blood."
+ wh_bretonnia_mallobaude.1.f:0 "\"I drank, and I saw the truth. The Lady is a lie.\""
+ wh_bretonnia_mallobaude.1.a:0 "Watch the black banner."
+
+ # canon: WE8 p.33 (he takes Mousillon and proclaims himself its rightful Duke); BotD p.32 (nobles judged by single combat); invented wording
+ wh_bretonnia_mallobaude.2.t:0 "The Serpent Takes Mousillon"
+ wh_bretonnia_mallobaude.2.d:0 "Mallobaude came to the hall of the lord who held our city and challenged him to single combat before his men. The lord did not leave the hall alive. Mallobaude has proclaimed himself Duke of Mousillon, and his Shattered Grail is our faith now."
+ wh_bretonnia_mallobaude.2.d_king:0 "Mallobaude has taken the city of Mousillon and proclaimed himself its rightful Duke. The lord who held it fell to his sword in single combat. The Knights of the Black Grail ride at his side, and his heralds name no duty to the crown."
+ wh_bretonnia_mallobaude.2.f:0 "\"A Duke of Mousillon again, after two hundred years. And not one of ours.\""
+ wh_bretonnia_mallobaude.2.a:0 "So be it."
+
+ # canon: BotD pp.32-38 (he gathers Mousillon's nobles; some back him, others do not); the choice is Chris's (2026-12-11); invented wording
+ wh_bretonnia_mallobaude.3.t:0 "The Black Knight's Claim"
+ wh_bretonnia_mallobaude.3.d:0 "Mallobaude has called the lords of Mousillon to the ruined cathedral and laid his claim before them: he will be Duke, and the Lady's worship will end. Half the lords have already knelt. If we kneel too, he rules us. If we refuse, he will take what he can by the sword."
+ wh_bretonnia_mallobaude.3.f:0 "\"Kneel to the Serpent, or be judged by it.\""
+ wh_bretonnia_mallobaude.3.a:0 "Bow to the Serpent."
+ wh_bretonnia_mallobaude.3.a.tt:0 "Mallobaude becomes our ruler at once, as Duke of Mousillon."
+ wh_bretonnia_mallobaude.3.b:0 "Mousillon will not kneel!"
+ wh_bretonnia_mallobaude.3.b.tt:0 "Civil war now: Mallobaude breaks away as the Black Grail and attacks. If he wins, he rules us. If he loses, he dies, and Mousillon stays lawless."
+
+ # invented wording (Chris, 2188: if he dies before his claim, Mousillon's story ends and the game plays on)
+ wh_bretonnia_mallobaude.4.t:0 "The Black Knight Is Dead"
+ wh_bretonnia_mallobaude.4.d:0 "Mallobaude is dead before he could press his claim, and the lords who listened to him have gone back to their own lands. Our lord has used the quiet to put the fens under one rule. Mousillon has a Duke again."
+ wh_bretonnia_mallobaude.4.d_king:0 "Mallobaude is dead before he could press his claim. The lord who holds the city of Mousillon has used the quiet to name himself Duke."
+ wh_bretonnia_mallobaude.4.f:0 "\"No Grail for him, and no throne either.\""
+ wh_bretonnia_mallobaude.4.a:0 "So ends the Black Knight."
+
+ # canon: B6 p.13 (the serpent on black); WE8 p.33 (the Knights of the Black Grail); the civil war is invented (Chris, 2026-12-11)
+ wh_bretonnia_mallobaude.5.t:0 "The Black Grail Rises"
+ wh_bretonnia_mallobaude.5.d:0 "We refused him, and Mallobaude has answered with war. The lords who knelt to him have opened their lands to the Black Grail, and his knights ride against our city."
+ wh_bretonnia_mallobaude.5.d_king:0 "The lords of Mousillon refused Mallobaude, and he has risen against them with the lords who knelt. Mousillon is at war with itself under the Black Grail's serpent."
+ wh_bretonnia_mallobaude.5.f:0 "\"Every lord who will not kneel will be judged.\""
+ wh_bretonnia_mallobaude.5.a:0 "To arms."
+
+ # invented wording (Chris, 2026-12-11 09:23: if he fails, Mousillon stays in anarchy)
+ wh_bretonnia_mallobaude.6.t:0 "The Serpent Falls"
+ wh_bretonnia_mallobaude.6.d:0 "Mallobaude is dead, cut down in the defeat of the Black Grail, and his lords have crept back to us. No one rules Mousillon. The lords have gone back to their old quarrels."
+ wh_bretonnia_mallobaude.6.d_king:0 "Mallobaude is dead, cut down by the lords of Mousillon he tried to rule. The Black Grail is broken, and Mousillon has gone back to its quarrelling lords."
+ wh_bretonnia_mallobaude.6.f:0 "\"The Lady is not mocked.\""
+ wh_bretonnia_mallobaude.6.a:0 "Let them quarrel."
+
+ # invented: the civil war's play and goal
+ dp_wh_mallobaude_rising:0 "$war_goal_wh_mallobaude_claims_mousillon_type_name$"
+ dp_wh_mallobaude_rising_desc:0 "Mallobaude's war for Mousillon. It ends in his rule or his death: there is no negotiated peace."
+ war_goal_wh_mallobaude_claims_mousillon_type_name:0 "The Black Knight's Claim"
+ war_goal_wh_mallobaude_claims_mousillon_type_desc:0 "Decide who rules Mousillon. If the Black Grail wins, Mallobaude rules Mousillon. If Mousillon wins, he dies and Mousillon stays lawless."
+ war_goal_wh_mallobaude_claims_mousillon:0 "The Black Knight's Claim"
+ war_goal_wh_mallobaude_claims_mousillon_desc:0 "[WAR_GOAL_DRAFT.GetHolder.GetName] decides who rules Mousillon."
+
+ # canon: B6 p.39; WE8 p.33 (the Knights of the Black Grail, his retinue); values invented
+ wh_knights_of_the_black_grail:0 "Knights of the Black Grail"
+ wh_knights_of_the_black_grail_desc:0 "Fallen knights in black armour ride with Mallobaude, sworn to the Black Grail."

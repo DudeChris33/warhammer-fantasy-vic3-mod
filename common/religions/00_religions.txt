@@ -325,3 +325,16 @@ cult_of_rigg = {
 	color = { 0.45 0.20 0.55 }
 	taboos = { }
 }
+
+################ The Shattered Grail (Mallobaude) - board item #13361 ################
+# Mallobaude drank from a Grail that did nothing, saw a "terrible truth" about the Lady and turned on her (Barony of the
+# Damned pp.31-32, via the Fandom export). INVENTED: the faith, its name and its rules; a heresy inside the Lady's own
+# heritage. Held by Mallobaude from the start; Mousillon takes it as its state religion when he seizes the throne
+# (wh_mallobaude_takes_mousillon). Black and gold, after his yellow serpent on black.
+
+the_shattered_grail = {
+	icon = "gfx/interface/icons/religion_icons/atheist.dds"
+	heritage = heritage_old_world_pantheon
+	color = { 0.45 0.38 0.08 }
+	taboos = { }
+}

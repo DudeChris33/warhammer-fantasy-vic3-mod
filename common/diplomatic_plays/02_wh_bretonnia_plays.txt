@@ -88,3 +88,37 @@ dp_wh_errantry_war = {
 		trigger_event = { id = wh_errantry_war.3 popup = yes }
 	}
 }
+
+# #13361: Mallobaude's rising, the civil war when Mousillon will not kneel (wh_mallobaude_rebels in
+# common/scripted_effects/02_wh_bretonnia_effects.txt). Only the Black Grail (MBG) against Mousillon, and only by script.
+# Flags copied from vanilla dp_revolution (00_diplomatic_plays.txt): no interest marker, no negotiated peace, a mirrored
+# goal, nothing added, no infamy, never selectable. The goal (wh_mallobaude_claims_mousillon, kind custom) decides both
+# endings in its on_enforced; on_war_end treats any end with the Black Grail still standing as his failure.
+dp_wh_mallobaude_rising = {
+	war_goal = wh_mallobaude_claims_mousillon
+
+	requires_interest_marker = no
+	allow_negotiated_peace = no
+	mirror_war_goal = yes
+	initiator_can_add_war_goals = no
+	target_can_add_war_goals = no
+	add_infamy_for_starting_initiator_wargoals = no
+
+	texture = "gfx/interface/icons/war_goals/annex_country.dds"
+
+	selectable_in_lens = {
+		always = no
+	}
+
+	possible = {
+		c:MBG ?= scope:initiator
+		c:MOU ?= scope:target_country
+	}
+
+	on_war_end = {	# no enforced win leaves the Black Grail standing: he failed (Chris, 2026-12-11 09:23)
+		if = {
+			limit = { exists = c:MBG }
+			c:MOU ?= { wh_mallobaude_rising_failed = yes }
+		}
+	}
+}
