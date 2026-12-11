@@ -300,6 +300,11 @@ wh_bretonnia_mallobaude.11 = {
 
 	duration = 3
 
+	trigger = {	# a day late: only while the war runs and he is still a duke of the crown (#7825 review)
+		wh_mallobaude_war_runs = yes
+		is_subject_type = subject_type_wh_dukedom
+	}
+
 	option = {	# Stand by the King: he fights through the bond (join_overlord_wars)
 		name = wh_bretonnia_mallobaude.11.a
 		default_option = yes

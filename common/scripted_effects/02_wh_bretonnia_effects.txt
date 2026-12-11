@@ -1863,14 +1863,16 @@ wh_mallobaude_blood_kiss = {
 	add_modifier = { name = wh_mallobaude_dead_march }
 }
 
-# Country scope (an Athel Loren realm). It rides with the King (.13.a): it joins the war on the crown holder's side.
+# Country scope (an Athel Loren realm). It rides with the King (.13.a): it joins the war on the side of the play's
+# target, the King Mallobaude declared on, even if the crown has since passed (#7825 review). The play's target link:
+# docs/event_targets.log:1880.
 wh_mallobaude_elves_ride = {
 	save_scope_as = wh_mallobaude_elf
-	global_var:wh_bretonnian_crown_holder ?= { save_scope_as = wh_mallobaude_king }
-	if = {
-		limit = { exists = scope:wh_mallobaude_king }
-		random_diplomatic_play = {
-			limit = { is_diplomatic_play_type = dp_wh_mallobaude_war }
+	random_diplomatic_play = {
+		limit = { is_diplomatic_play_type = dp_wh_mallobaude_war }
+		target ?= { save_scope_as = wh_mallobaude_king }
+		if = {
+			limit = { exists = scope:wh_mallobaude_king }
 			war ?= {
 				join_war = {
 					target = scope:wh_mallobaude_elf
@@ -1884,9 +1886,14 @@ wh_mallobaude_elves_ride = {
 # Country scope (Mousillon); scope:target_country is the crown holder (the goal's on_enforced sets it). He won (2177
 # Q1 A), in this order: the crown is broken and every duke goes free; the King's realm is annexed; Mousillon gets the
 # Shattered Grail's conversion boost, vanilla's Heavenly Kingdom value and length (content_4_modifiers.txt:350-353,
-# heavenly.6.a), and nobody converts at once. Players are told (.14).
+# heavenly.6.a), and nobody converts at once. Players are told (.14). If the crown passed during the war (the King left
+# monarchy, wh_bretonnian_left_monarchy), the old King no longer holds it: he is annexed, and the new King's crown is
+# left alone (#7825 review).
 wh_mallobaude_victory = {
-	scope:target_country = { wh_bretonnian_realm_collapse = yes }
+	if = {
+		limit = { scope:target_country = { wh_holds_bretonnian_crown = yes } }
+		scope:target_country = { wh_bretonnian_realm_collapse = yes }
+	}
 	annex = scope:target_country
 	add_modifier = { name = wh_shattered_grail_spreads days = 3650 }
 	every_country = {

@@ -662,13 +662,15 @@
       "class": "unused",
       "reason": "engine-derived key of the war goal wh_mallobaude_usurpation (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
       "item": "#7825"
-    },    {
+    },
+    {
       "kind": "loc",
       "id": "war_goal_wh_mallobaude_usurpation",
       "class": "unused",
       "reason": "engine-derived key of the war goal wh_mallobaude_usurpation (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
       "item": "#7825"
-    },    {
+    },
+    {
       "kind": "loc",
       "id": "war_goal_wh_mallobaude_usurpation_desc",
       "class": "unused",
