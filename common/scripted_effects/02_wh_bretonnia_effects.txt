@@ -1760,13 +1760,13 @@ wh_mallobaude_rising_failed = {
 			kill_character = yes
 		}
 	}
-	if = {
+	if = {	# only once: a second call after the annex does nothing
 		limit = { exists = c:MBG }
 		annex = c:MBG
-	}
-	trigger_event = { id = wh_bretonnia_mallobaude.6 popup = yes }
-	global_var:wh_bretonnian_crown_holder ?= {
 		trigger_event = { id = wh_bretonnia_mallobaude.6 popup = yes }
+		global_var:wh_bretonnian_crown_holder ?= {
+			trigger_event = { id = wh_bretonnia_mallobaude.6 popup = yes }
+		}
 	}
 }
 

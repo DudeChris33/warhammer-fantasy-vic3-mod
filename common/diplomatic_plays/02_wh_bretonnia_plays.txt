@@ -115,10 +115,8 @@ dp_wh_mallobaude_rising = {
 		c:MOU ?= scope:target_country
 	}
 
-	on_war_end = {	# no enforced win leaves the Black Grail standing: he failed (Chris, 2026-12-11 09:23)
-		if = {
-			limit = { exists = c:MBG }
-			c:MOU ?= { wh_mallobaude_rising_failed = yes }
-		}
+	on_war_end = {	# no enforced win leaves the Black Grail standing: he failed (Chris, 2026-12-11 09:23). A day late, so the
+		# goal's on_enforced has run whichever order the engine fires them in; .7 checks MBG then (#13361 review, Marco)
+		c:MOU ?= { trigger_event = { id = wh_bretonnia_mallobaude.7 days = 1 } }
 	}
 }
