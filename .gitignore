@@ -36,10 +36,11 @@ MANIFEST
 # disk only, untracked. mapgen/SOURCES.md's SHA-256 manifest + mapgen/registration/*.json
 # remain the provenance record.
 sources/*
+!sources/*/
 sources/*/*
 !sources/originals/terraqueous_globe_reprojected.png
-!sources/oldworld-first/terraqueous_globe_reprojected - full.xcf
-!sources/oldworld-first/terraqueous_globe_reprojected - full.ora
+# !sources/oldworld-first/terraqueous_globe_reprojected - full.ora
+# !sources/oldworld-first/terraqueous_globe_reprojected - full.xcf
 
 planning/.cache/
 .claude/skills/maestro-**/

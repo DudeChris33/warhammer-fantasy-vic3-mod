@@ -50,5 +50,5 @@ gfx/map/masks/season_placement_mask.dds filter=lfs diff=lfs merge=lfs -text
 gfx/map/map_object_data/*.bin filter=lfs diff=lfs merge=lfs -text
 
 sources/originals/terraqueous_globe_reprojected.png filter=lfs diff=lfs merge=lfs -text
-sources/oldworld-first/terraqueous_globe_reprojected[[:space:]]-[[:space:]]full.xcf filter=lfs diff=lfs merge=lfs -text
-sources/oldworld-first/terraqueous_globe_reprojected[[:space:]]-[[:space:]]full.ora filter=lfs diff=lfs merge=lfs -text
+# sources/oldworld-first/terraqueous_globe_reprojected[[:space:]]-[[:space:]]full.ora filter=lfs diff=lfs merge=lfs -text
+# sources/oldworld-first/terraqueous_globe_reprojected[[:space:]]-[[:space:]]full.xcf filter=lfs diff=lfs merge=lfs -text
