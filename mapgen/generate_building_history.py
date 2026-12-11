@@ -117,6 +117,9 @@ def run_fixture_check(fixture: Path) -> None:
             assert not need, f"{t}: {m} chosen without {need}"
     assert any("pm_basic_farming" in x.pms for t, _, x in allp if t == "BBB")
     assert any("pm_advanced_farming" in x.pms for t, _, x in allp if t == "AAA"), "a tag with the tech takes the default method"
+    # unlocking_laws is any-of (#13404): BBB holds only the second of two army-model laws and gets the method
+    assert [x.pms for t, _, x in allp if t == "BBB" and x.building == "building_barrack"] == [["pm_training_caste"]]
+    assert "unresolved" in bh.pm_gate(world.pms["pm_training_caste"], world.tags["CCC"], set())
     # an unresolvable tech set gets tech-free buildings only
     assert not world.tags["CCC"].resolved and not world.tags["CCC"].techs
     ccc = {x.building for t, _, x in allp if t == "CCC"}

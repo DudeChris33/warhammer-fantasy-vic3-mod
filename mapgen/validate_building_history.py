@@ -18,8 +18,8 @@ and fails on:
   does not ``add_company``, or whose country is not the owner;
 * a building whose ``unlocking_technologies`` are not all researched by the owner, or that
   has a ``possible`` trigger;
-* a production method whose techs are not all researched, whose ``unlocking_laws`` are not
-  all active, whose ``disallowing_laws`` are active, whose ``unlocking_production_methods``
+* a production method whose techs are not all researched, whose ``unlocking_laws`` has none
+  active, whose ``disallowing_laws`` are active, whose ``unlocking_production_methods``
   are not all among the building's chosen methods, or that carries an
   ``unlocking_principles`` / ``unlocking_identity`` / ``unlocking_company_categories`` /
   ``unlocking_geographic_regions`` entry;
@@ -435,9 +435,8 @@ def _check_building(where, tag, resolved, techs, laws, body, buildings, groups, 
             if not resolved:
                 errs.append(f"{where}: {bid}: {m} has a law condition and c:{tag}'s laws are unresolved")
             else:
-                for l in p["laws_in"]:
-                    if l not in laws:
-                        errs.append(f"{where}: {bid}: {m} needs law {l}")
+                if p["laws_in"] and not any(l in laws for l in p["laws_in"]):
+                    errs.append(f"{where}: {bid}: {m} needs law {' or '.join(p['laws_in'])}")
                 for l in p["laws_out"]:
                     if l in laws:
                         errs.append(f"{where}: {bid}: {m} is disallowed by law {l}")
@@ -459,13 +458,17 @@ def main(argv=None) -> int:
     ap.add_argument("--config-dir", type=Path, default=None,
                     help="the building_history config folder (default <root>/mapgen/config/building_history)")
     args = ap.parse_args(argv)
+    n = len(list((args.root / "common" / "history" / "buildings").glob("*.txt")))
+    if n == 0:
+        print("validate_building_history: no files in common/history/buildings; run generate_building_history.py first",
+              file=sys.stderr)
+        return 1
     errs = verify(args.root, args.config_dir)
     for e in errs:
         print(f"ERROR: {e}", file=sys.stderr)
     if errs:
         print(f"validate_building_history: {len(errs)} violation(s)", file=sys.stderr)
         return 1
-    n = len(list((args.root / "common" / "history" / "buildings").glob("*.txt")))
     print(f"validate_building_history: {n} files pass the tech gate and the vanilla parity caps")
     return 0
 
