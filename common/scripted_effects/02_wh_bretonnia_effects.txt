@@ -1550,3 +1550,85 @@ wh_bretonnian_call_to_arms = {
 		}
 	}
 }
+
+# #13361 -------------------------------------------------------------------------------------------------------------
+# Mallobaude, from general to Duke of Mousillon. He serves Mousillon as a general from the start
+# (common/history/characters/03_brettonia.txt); from 2517 its yearly pulse (wh_mallobaude_may_rise, from
+# common/on_actions/wh_bretonnia_mallobaude_on_actions.txt) raises him. An AI ruler falls at once; a player faces his plot
+# (je_wh_bretonnia_mallobaude_plot). Chris, 2026-12-10: coup B, the faith yes, the old ruler killed but never the Red
+# Duke; Mousillon becomes a monarchy at the coup (#13372). Every rule and number is INVENTED.
+# Effects confirmed in docs/effects.log: set_global_variable (4623), trigger_event (5079), add_journal_entry (268),
+# random_scope_character (3873), save_scope_as (4462), activate_law (12), set_character_as_ruler (4546), kill_character
+# (1999), set_state_religion (4887), add_modifier (330), exile_character (1922). Triggers in docs/triggers.log:
+# is_player (4644), has_law (2655), has_template (3211), has_journal_entry (2641), exists (1925). Event targets in
+# docs/event_targets.log: ruler (1495), global_var (693), scope (861).
+
+# Country scope (Mousillon), once. The rising: the news goes to Mousillon and the crown holder (wh_bretonnia_mallobaude.1);
+# an AI ruler is overthrown at once, a player ruler gets the plot journal.
+wh_mallobaude_rises = {
+	trigger_event = { id = wh_bretonnia_mallobaude.1 popup = yes }
+	global_var:wh_bretonnian_crown_holder ?= {
+		trigger_event = { id = wh_bretonnia_mallobaude.1 popup = yes }
+	}
+	if = {
+		limit = { is_player = no }
+		wh_mallobaude_takes_mousillon = yes
+	}
+	else = {
+		add_journal_entry = { type = je_wh_bretonnia_mallobaude_plot }
+	}
+}
+
+# Country scope (Mousillon). Mallobaude takes the throne: Mousillon becomes a monarchy (law_monarchy, and autocracy in
+# place of anarchy, #13372), he is made ruler, and the ruler he overthrows is killed, unless that is the Red Duke
+# (MOU_red_duke_template), who is only displaced and lives on for #13366. Then his rule is recorded (wh_mallobaude_rules,
+# the title gate in wh_country_has_red_duke_style), Mousillon takes his faith, his knights and his journal, and the crown
+# holder hears of it (wh_bretonnia_mallobaude.2).
+wh_mallobaude_takes_mousillon = {
+	random_scope_character = {
+		limit = { has_template = MOU_mallobaude_template }
+		save_scope_as = wh_mallobaude
+	}
+	if = {
+		limit = { exists = scope:wh_mallobaude }
+		ruler ?= { save_scope_as = wh_mallobaude_old_ruler }
+		if = {
+			limit = { NOT = { has_law = law_type:law_monarchy } }
+			activate_law = law_type:law_monarchy
+		}
+		if = {
+			limit = { has_law = law_type:law_anarchy }
+			activate_law = law_type:law_autocracy
+		}
+		scope:wh_mallobaude = { set_character_as_ruler = yes }
+		if = {
+			limit = {
+				exists = scope:wh_mallobaude_old_ruler
+				scope:wh_mallobaude_old_ruler = {
+					NOT = { has_template = MOU_red_duke_template }
+					NOT = { has_template = MOU_mallobaude_template }
+				}
+			}
+			scope:wh_mallobaude_old_ruler = { kill_character = yes }
+		}
+		set_global_variable = wh_mallobaude_rules
+		set_state_religion = rel:the_shattered_grail
+		add_modifier = { name = wh_knights_of_the_black_grail }
+		if = {
+			limit = { NOT = { has_journal_entry = je_wh_bretonnia_mallobaude } }
+			add_journal_entry = { type = je_wh_bretonnia_mallobaude }
+		}
+		global_var:wh_bretonnian_crown_holder ?= {
+			trigger_event = { id = wh_bretonnia_mallobaude.2 popup = yes }
+		}
+	}
+}
+
+# Country scope (Mousillon). The plot has failed: Mallobaude flees into exile and never rises again.
+wh_mallobaude_plot_fails = {
+	set_global_variable = wh_mallobaude_plot_failed
+	random_scope_character = {
+		limit = { has_template = MOU_mallobaude_template }
+		exile_character = yes
+	}
+}

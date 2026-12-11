@@ -1,0 +1,54 @@
+﻿# Mallobaude's plot (#13361), read by je_wh_bretonnia_mallobaude_plot (common/journal_entries/wh_bretonnia_mallobaude.txt).
+# Vanilla's coup bar (je_ip4_coup_progress_bar, 00_ip4_victoria_progress_bars.txt:3), with the plotter read by template
+# (MOU_mallobaude_template) in place of golpista_var and without the abort branch: each week it gains his
+# commander_coup_strength and loses Mousillon's country_coup_resistance (both live in
+# common/script_values/ip4_je_values.txt:16 and :335), and a loyal Mallobaude (loyalty at vanilla's neutral threshold or
+# above) loses loyalty/10. Full at 120: he takes the throne; empty: the plot fails. Start, bounds and formula are vanilla's.
+# Trigger confirmed in docs/triggers.log: has_template (3211), loyalty (5337).
+
+wh_mallobaude_plot_progress_bar = {
+	name = "wh_mallobaude_plot_progress_bar"
+	desc = "wh_mallobaude_plot_progress_bar_desc"
+
+	default_bad = yes
+
+	weekly_progress = {
+		owner = {
+			progress_condition = { # a loyal Mallobaude is slow to strike
+				limit = {
+					any_scope_character = {
+						has_template = MOU_mallobaude_template
+						loyalty >= define:NCharacters|LOYALTY_NEUTRAL_THRESHOLD
+					}
+				}
+				subtract = {
+					desc = "wh_mallobaude_plot_loyal_tt"
+					every_scope_character = {
+						limit = {
+							has_template = MOU_mallobaude_template
+						}
+						value = this.loyalty
+						divide = 10
+					}
+				}
+			}
+			add = {
+				desc = "wh_mallobaude_plot_strength_tt"
+				every_scope_character = {
+					limit = {
+						has_template = MOU_mallobaude_template
+					}
+					value = commander_coup_strength
+				}
+			}
+			subtract = {
+				desc = "wh_mallobaude_plot_resistance_tt"
+				value = owner.country_coup_resistance
+			}
+		}
+	}
+
+	start_value = 10
+	min_value = 0
+	max_value = 120
+}

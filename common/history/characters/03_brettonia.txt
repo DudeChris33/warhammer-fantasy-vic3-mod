@@ -86,6 +86,9 @@
 		create_character = { # the Red Duke
 			template = MOU_red_duke_template
 		}
+		create_character = { # Mallobaude, a general until his rising of 2517 (#13361)
+			template = MOU_mallobaude_template
+		}
 	}
 	c:SKZ ?= {
 		create_character = { # Ugrok Craktoof

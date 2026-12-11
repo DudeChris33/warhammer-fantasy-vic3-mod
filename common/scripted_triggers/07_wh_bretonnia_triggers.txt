@@ -112,9 +112,12 @@ wh_country_wears_bretonnian_crown = {
 
 # Country scope. The Red Duke's Mousillon (TW; Chris 2026-11-29 "give to red duke"): MOU while it is not a duke of the
 # crown. A Mousillon restored to the crown (#12199 sets wh_bretonnian_duke) reads Duke again through gov_duchy.
+# [#13361] So does Mousillon while Mallobaude holds its throne (wh_mallobaude_rules): he proclaimed himself Duke. Under
+# autocracy it falls through to gov_absolute_duchy ("Duke"), the generic type the start laws reach without this gate.
 wh_country_has_red_duke_style = {
 	c:MOU ?= this
 	wh_is_bretonnian_duke = no
+	NOT = { has_global_variable = wh_mallobaude_rules }  # [#13361]
 }
 
 # Country scope. The Margrave of Parravon (TW: "a title often used in formal letters"; not Knights of the Grail).
@@ -645,4 +648,32 @@ wh_may_receive_bretonnian_crown = {
 	wh_is_bretonnian_duke = yes
 	NOT = { has_variable = wh_ducal_traitor }
 	country_has_monarchy_law = yes
+}
+
+# #13361 -------------------------------------------------------------------------------------------------------------
+# Mallobaude, from general to Duke of Mousillon (common/on_actions/wh_bretonnia_mallobaude_on_actions.txt; effects in the
+# # #13361 section of common/scripted_effects/02_wh_bretonnia_effects.txt). Triggers confirmed in docs/triggers.log:
+# game_date (2025), has_global_variable (2548), has_journal_entry (2641), any_scope_character (504), has_template (3211),
+# is_ruler_of_own_country (4810).
+
+# Country scope. Mousillon, on or after 1 January 2517 (Bretonnia 6th ed. p.39: 1539 of the Bretonnian reckoning), while
+# Mallobaude serves it and does not rule it, and neither his rule nor a failed plot is on record and no plot runs. Checked
+# every year with no upper bound: #7825 needs him on the throne. INVENTED: that a sitting ruler is overthrown.
+wh_mallobaude_may_rise = {
+	c:MOU ?= this
+	game_date >= 2517.1.1
+	NOT = { has_global_variable = wh_mallobaude_rules }
+	NOT = { has_global_variable = wh_mallobaude_plot_failed }
+	NOT = { has_journal_entry = je_wh_bretonnia_mallobaude_plot }
+	any_scope_character = {
+		has_template = MOU_mallobaude_template
+		is_ruler_of_own_country = no
+	}
+}
+
+# Country scope. Mallobaude still serves this country (the plot journal closes without a winner when he is gone).
+wh_mallobaude_serves = {
+	any_scope_character = {
+		has_template = MOU_mallobaude_template
+	}
 }

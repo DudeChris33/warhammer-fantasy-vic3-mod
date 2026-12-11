@@ -297,7 +297,9 @@ gov_wh_bretonnian_crown = {
 # Not a loyal dukedom: the Red Duke holds no fief of the crown. "Red Duke" is a title, not a name (canon: "the title of the
 # Red Duke belongs to multiple Vampires", Werner, The Red Duke, prologue, as the wiki cites it). Heir empty: an immortal.
 # Gated by tag and by the absence of the duke flag, so a Mousillon restored to the crown (#12199 sets wh_bretonnian_duke)
-# reads Duke again through gov_duchy. Copied from gov_wh_county (#12135).
+# reads Duke again through gov_duchy. Copied from gov_wh_county (#12135). [#13361] While Mallobaude holds the throne
+# (global variable wh_mallobaude_rules) the gate is false and Mousillon reads Duke through the generic duchy types
+# (gov_absolute_duchy under autocracy).
 gov_wh_red_duke = {
 	transfer_of_power = hereditary
 

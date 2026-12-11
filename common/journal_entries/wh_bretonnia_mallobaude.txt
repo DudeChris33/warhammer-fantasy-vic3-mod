@@ -1,0 +1,120 @@
+﻿# Bretonnia: Mallobaude, from general to Duke of Mousillon (#13361). Two journals, both Mousillon's, both added by script
+# (no is_shown_when_inactive or possible):
+# - je_wh_bretonnia_mallobaude_plot: a player-ruled Mousillon at his rising (wh_mallobaude_rises). His plot, in the shape
+#   of vanilla's coup (je_ip4_coup): the bar wh_mallobaude_plot_progress_bar fills to 120 (he takes the throne,
+#   wh_bretonnia_mallobaude.3) or empties (the plot fails, .4), and fails after two years (INVENTED). The player's answer is
+#   the base game's own: retire him through the character panel; with him gone the plot closes unwon and he never rises.
+# - je_wh_bretonnia_mallobaude: added the day he takes the throne (wh_mallobaude_takes_mousillon). Phase 1, the Serpent
+#   holds Mousillon; #7825 adds his war on the King.
+# Canon: Barony of the Damned pp.31-32; Bretonnia 6th ed. p.39; Wood Elves 8th ed. p.33 (Fandom export). Every rule and
+# number is INVENTED. Effects and triggers: the # #13361 sections of common/scripted_effects/02_wh_bretonnia_effects.txt
+# and common/scripted_triggers/07_wh_bretonnia_triggers.txt. Trigger confirmed in docs/triggers.log:
+# scripted_bar_progress (6662), has_global_variable (2548).
+
+je_wh_bretonnia_mallobaude_plot = {
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = wh_mallobaude_plot_progress_bar
+
+	# The bar is full: Mallobaude takes the throne (wh_bretonnia_mallobaude.3).
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_mallobaude_plot_full_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(wh_mallobaude_plot_progress_bar)" >= 120
+				}
+			}
+		}
+		effect = {
+			wh_mallobaude_takes_mousillon = yes
+			trigger_event = { id = wh_bretonnia_mallobaude.3 popup = yes }
+		}
+	}
+
+	# The bar is empty: the plot fails and he flees into exile (wh_bretonnia_mallobaude.4).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_mallobaude_plot_empty_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(wh_mallobaude_plot_progress_bar)" <= 0
+				}
+			}
+		}
+		effect = {
+			wh_mallobaude_plot_fails = yes
+			trigger_event = { id = wh_bretonnia_mallobaude.4 popup = yes }
+		}
+	}
+
+	# Two years and the bar neither full nor empty: the plot fails all the same (INVENTED).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		flags = { timeout }
+		effect = {
+			wh_mallobaude_plot_fails = yes
+			trigger_event = { id = wh_bretonnia_mallobaude.4 popup = yes }
+		}
+	}
+
+	# He is gone (retired by the player, or dead): the plot closes unwon, and he never rises again.
+	outcome = {
+		conclusion_desc = je_standard_completion_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			wh_mallobaude_serves = no
+		}
+		effect = {
+			set_global_variable = wh_mallobaude_plot_failed
+		}
+	}
+
+	timeout = 730
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_wh_bretonnia_mallobaude = {
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_mallobaude_status_holds
+				trigger = { has_global_variable = wh_mallobaude_rules }
+			}
+		}
+	}
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

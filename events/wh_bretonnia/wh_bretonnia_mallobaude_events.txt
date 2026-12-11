@@ -1,0 +1,109 @@
+﻿namespace = wh_bretonnia_mallobaude
+
+# Bretonnia: Mallobaude, from general to Duke of Mousillon (#13361): common/journal_entries/wh_bretonnia_mallobaude.txt.
+# Popups only: one option each, no effects of their own (the effects run in the # #13361 section of
+# common/scripted_effects/02_wh_bretonnia_effects.txt and in the plot journal's outcomes). Root: Mousillon or the crown
+# holder in .1; the crown holder in .2; Mousillon in .3 and .4. Canon: Barony of the Damned pp.31-32 (the Grail that did
+# nothing, the turn on the Lady, Mousillon's nobles pledged to his claim, black armour with a yellow serpent; the rumour of
+# Louen's blood), Bretonnia 6th ed. p.39 (2517, a knight in black over an accursed army), Wood Elves 8th ed. p.33 (he takes
+# Mousillon and proclaims himself Duke), as the Fandom export cites them. The wording is INVENTED. No randomness.
+
+# The Black Knight rises: Mousillon and the crown holder both receive it, so its text reads true for either.
+wh_bretonnia_mallobaude.1 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.1.t
+	desc = wh_bretonnia_mallobaude.1.d
+	flavor = wh_bretonnia_mallobaude.1.f
+
+	event_image = {
+		video = "unspecific_fire"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mallobaude.1.a
+		default_option = yes
+	}
+}
+
+# A Duke in Black: Mallobaude holds Mousillon's throne. The crown holder.
+wh_bretonnia_mallobaude.2 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.2.t
+	desc = wh_bretonnia_mallobaude.2.d
+	flavor = wh_bretonnia_mallobaude.2.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mallobaude.2.a
+		default_option = yes
+	}
+}
+
+# The plot is full: the Serpent takes the throne. Mousillon (the player who lost it).
+wh_bretonnia_mallobaude.3 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.3.t
+	desc = wh_bretonnia_mallobaude.3.d
+	flavor = wh_bretonnia_mallobaude.3.f
+
+	event_image = {
+		video = "unspecific_fire"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mallobaude.3.a
+		default_option = yes
+	}
+}
+
+# The plot fails: Mallobaude flees into exile. Mousillon.
+wh_bretonnia_mallobaude.4 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.4.t
+	desc = wh_bretonnia_mallobaude.4.d
+	flavor = wh_bretonnia_mallobaude.4.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mallobaude.4.a
+		default_option = yes
+	}
+}

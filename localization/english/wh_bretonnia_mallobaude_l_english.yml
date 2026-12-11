@@ -1,0 +1,48 @@
+﻿l_english:
+ # Bretonnia: Mallobaude, from general to Duke of Mousillon (#13361): common/journal_entries/wh_bretonnia_mallobaude.txt,
+ # common/scripted_progress_bars/wh_bretonnia_mallobaude_progress_bars.txt,
+ # common/static_modifiers/wh_bretonnia_mallobaude_modifiers.txt, events/wh_bretonnia/wh_bretonnia_mallobaude_events.txt.
+ # Citations are the Fandom export's footnotes, not first-hand reads (BotD = WFRP2 Barony of the Damned; B6 = Warhammer
+ # Armies: Bretonnia 6th ed.; WE8 = Warhammer Armies: Wood Elves 8th ed.). The mechanic and every number are INVENTED.
+
+ # Source: BotD pp.31-32 (Mousillon's nobles pledge to his claim); invented wording
+ je_wh_bretonnia_mallobaude_plot:0 "The Black Knight's Plot"
+ je_wh_bretonnia_mallobaude_plot_reason:0 "Mallobaude rides through Mousillon in black armour under a yellow serpent, and the lords of the cursed bloodline pledge themselves to his claim. Unless he is put out of the realm, he will take its throne."
+ # Source: B6 p.39 (the Knights of the Black Grail); WE8 p.33 (he proclaims himself Duke); invented wording
+ je_wh_bretonnia_mallobaude:0 "The Serpent Holds Mousillon"
+ je_wh_bretonnia_mallobaude_reason:0 "Mallobaude sits on the throne of Mousillon and calls himself its rightful Duke. The Knights of the Black Grail ride at his side, and he has not forgotten the King."
+ wh_mallobaude_status_holds:0 "The Black Knight holds Mousillon."
+ # invented: vanilla's coup bar, read for Mallobaude
+ wh_mallobaude_plot_progress_bar:0 "The Black Knight's Plot"
+ wh_mallobaude_plot_progress_bar_desc:0 "Plot: #v [JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|0]#!/120. Each week it gains Mallobaude's strength and loses our resistance to a coup; while he is still loyal it falls by a tenth of his loyalty. Full, he takes the throne; empty, the plot fails."
+ wh_mallobaude_plot_loyal_tt:0 "Mallobaude's loyalty"
+ wh_mallobaude_plot_strength_tt:0 "Mallobaude's strength"
+ wh_mallobaude_plot_resistance_tt:0 "Our resistance to a coup"
+ wh_mallobaude_plot_full_tt:0 "The Black Knight's plot has reached 120"
+ wh_mallobaude_plot_empty_tt:0 "The Black Knight's plot has fallen to 0"
+
+ # Source: B6 p.39 (2517: rumours of an accursed army in Mousillon under a knight in black); BotD pp.31-32 (the Grail that did
+ # nothing; the rumour of royal blood, kept a rumour); invented wording
+ wh_bretonnia_mallobaude.1.t:0 "The Black Knight Rises"
+ wh_bretonnia_mallobaude.1.d:0 "Rumours run out of Mousillon of an accursed host gathering under a knight in black. He is Mallobaude, who rode out on the Grail Quest, drank from a Grail that did nothing, and came home cursing the Lady. Now he rides under a yellow serpent on black, and the lords of the cursed bloodline kneel to him. Some at court whisper that he is of royal blood."
+ wh_bretonnia_mallobaude.1.f:0 "\"The Lady showed me the truth, and I will show it to Bretonnia.\""
+ wh_bretonnia_mallobaude.1.a:0 "Watch the black banner."
+ # Source: WE8 p.33 (he takes the city of Mousillon and proclaims himself its rightful Duke); invented wording
+ wh_bretonnia_mallobaude.2.t:0 "A Duke in Black"
+ wh_bretonnia_mallobaude.2.d:0 "Mallobaude has taken the city of Mousillon and proclaimed himself its rightful Duke. The Knights of the Black Grail ride at his side, and his heralds name no duty to the crown."
+ wh_bretonnia_mallobaude.2.f:0 "\"A Duke of Mousillon again, after two hundred years. And not one of ours.\""
+ wh_bretonnia_mallobaude.2.a:0 "He will answer for it."
+ # invented wording
+ wh_bretonnia_mallobaude.3.t:0 "The Serpent Takes the Throne"
+ wh_bretonnia_mallobaude.3.d:0 "The lords of Mousillon opened their gates to Mallobaude one by one. He came to the throne room in black armour, and the one who sat there did not leave it alive. Mousillon has a Duke again, and he answers to no King."
+ wh_bretonnia_mallobaude.3.f:0 "\"Kneel to the Serpent.\""
+ wh_bretonnia_mallobaude.3.a:0 "Long live the Duke."
+ # invented wording
+ wh_bretonnia_mallobaude.4.t:0 "The Plot Fails"
+ wh_bretonnia_mallobaude.4.d:0 "The lords who pledged themselves to Mallobaude have gone back to their own lands, and his host has melted into the fens. The Black Knight has fled Mousillon with a handful of riders. He will not trouble its throne again."
+ wh_bretonnia_mallobaude.4.f:0 "\"No Grail for him, and no throne either.\""
+ wh_bretonnia_mallobaude.4.a:0 "Good riddance."
+
+ # Source: B6 p.39; WE8 p.33 (the Knights of the Black Grail, his retinue); values invented
+ wh_knights_of_the_black_grail:0 "Knights of the Black Grail"
+ wh_knights_of_the_black_grail_desc:0 "Fallen knights in black armour ride with Mallobaude, sworn to the Black Grail."

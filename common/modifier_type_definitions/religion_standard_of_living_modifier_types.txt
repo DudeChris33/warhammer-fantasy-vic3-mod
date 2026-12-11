@@ -332,3 +332,13 @@ state_cult_of_rigg_standard_of_living_add={
 		ai_value=0
 	}
 }
+
+# ---- The Shattered Grail (Mallobaude), board item #13361 ----
+
+state_the_shattered_grail_standard_of_living_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}

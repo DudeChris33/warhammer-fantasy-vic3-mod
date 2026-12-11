@@ -125,6 +125,9 @@
 	WHCHAR_MOO_hisme_stoutheart_last:0 "Stoutheart"
 	WHCHAR_MOU_red_duke_first:0 "El Syf"
 	WHCHAR_MOU_red_duke_last:0 "" # canon gives none; empty so the engine draws none
+	# [#13361] Mallobaude, the Black Knight (BotD pp.31-32; Bretonnia 6th ed. p.39). Canon gives no surname.
+	WHCHAR_MOU_mallobaude_first:0 "Mallobaude"
+	WHCHAR_MOU_mallobaude_last:0 "" # canon gives none; empty so the engine draws none
 	WHCHAR_MZN_astragoth_ironhand_first:0 "Astragoth"
 	WHCHAR_MZN_astragoth_ironhand_last:0 "Ironhand"
 	WHCHAR_MZN_zhatan_the_black_first:0 "Zhatan"

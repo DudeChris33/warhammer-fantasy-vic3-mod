@@ -422,6 +422,36 @@ MOU_red_duke_template = {
 	}
 }
 
+# [#13361] Source: WFRP2 Barony of the Damned pp.31-32 (a Questing Knight who drank from a Grail that did nothing, saw a
+# "terrible truth" about the Lady and turned on her and the crown; Mousillon's nobles pledge to his claim; black armour, a
+# yellow serpent on black; the dead answer his call); Warhammer Armies: Bretonnia 6th ed. p.39 (2517: an accursed army in
+# Mousillon under a knight in black); Wood Elves 8th ed. p.33 (takes Mousillon and proclaims himself Duke). Fandom export
+# footnotes, not first-hand reads. Created at the start in Mousillon (common/history/characters/03_brettonia.txt); the
+# rising of 2517 puts him on its throne (wh_mallobaude_takes_mousillon, common/scripted_effects/02_wh_bretonnia_effects.txt).
+# Confidence: medium (the rising); low (everything marked INVENTED)
+# Note: INVENTED (Chris's design, 2026-12-10): a general in Mousillon from 2502 (canon has him questing then). Culture
+# bretonnian, Bretonnian-born. Religion the_shattered_grail, his faith (INVENTED name and rules). Birth 2477 INVENTED (25 at
+# the start, 40 at the rising). Human for life: mortal, no vampirism (Chris, 2026-12-10). Armed forces: the plot needs him
+# in an interest group. The rumour that he is Louen's bastard stays rumour (loc only). Empty last_name, as the Red Duke's.
+MOU_mallobaude_template = {
+	first_name = WHCHAR_MOU_mallobaude_first
+	last_name = WHCHAR_MOU_mallobaude_last
+	historical = yes
+	culture = cu:bretonnian
+	religion = rel:the_shattered_grail
+	role = general
+	noble = yes
+	birth_date = 2477.1.1
+	interest_group = ig_armed_forces
+	ideology = ideology_authoritarian
+	home_region = STATE_CASTLE_MOUSILLON
+	traits = {
+		ambitious
+		wrathful
+		experienced_cavalry_commander
+	}
+}
+
 # Source: INVENTED. No book or Total War names a warlord for the Skullsmasherz (TW tribe); kept by Chris (#12182 ruling 20)
 # Confidence: low
 SKZ_ugrok_craktoof_template = {

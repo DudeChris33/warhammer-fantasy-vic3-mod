@@ -1,0 +1,13 @@
+﻿# Bretonnia: Mallobaude, from general to Duke of Mousillon (#13361). Called from on_yearly_pulse_country's on_actions list
+# in 00_code_on_actions.txt, tagged [#13361], as the feud and succession hooks are (docs/on_actions.log:29, a country
+# pulse). Root = Country. Only Mousillon, from 2517 (wh_mallobaude_may_rise); the effects are in the # #13361 section of
+# common/scripted_effects/02_wh_bretonnia_effects.txt.
+
+wh_bretonnia_mallobaude_on_yearly_pulse_country = {
+	trigger = {
+		wh_mallobaude_may_rise = yes
+	}
+	effect = {
+		wh_mallobaude_rises = yes
+	}
+}
