@@ -458,13 +458,17 @@ def main(argv=None) -> int:
     ap.add_argument("--config-dir", type=Path, default=None,
                     help="the building_history config folder (default <root>/mapgen/config/building_history)")
     args = ap.parse_args(argv)
+    n = len(list((args.root / "common" / "history" / "buildings").glob("*.txt")))
+    if n == 0:
+        print("validate_building_history: no files in common/history/buildings; run generate_building_history.py first",
+              file=sys.stderr)
+        return 1
     errs = verify(args.root, args.config_dir)
     for e in errs:
         print(f"ERROR: {e}", file=sys.stderr)
     if errs:
         print(f"validate_building_history: {len(errs)} violation(s)", file=sys.stderr)
         return 1
-    n = len(list((args.root / "common" / "history" / "buildings").glob("*.txt")))
     print(f"validate_building_history: {n} files pass the tech gate and the vanilla parity caps")
     return 0
 
