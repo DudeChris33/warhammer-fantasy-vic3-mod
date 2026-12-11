@@ -1,5 +1,5 @@
-﻿# Mallobaude, from general to Duke of Mousillon (#13361). Modifier types confirmed in docs/modifiers.log (6205, 6209,
-# 6217, 6221).
+﻿# Mallobaude, from general to Duke of Mousillon (#13361), and his war on the King (#7825). Modifier types confirmed in
+# docs/modifiers.log (6205, 6209, 6217, 6221; #7825: 879, 1903, 1923).
 
 # Country, for good, from the day he takes the throne (wh_mallobaude_takes_mousillon): the Knights of the Black Grail, his
 # retinue (Bretonnia 6th ed. p.39; Wood Elves 8th ed. p.33). INVENTED values, below the Knight's Vow's 0.25.
@@ -9,4 +9,19 @@ wh_knights_of_the_black_grail = {
 	unit_combat_unit_type_dragoons_offense_mult = 0.15
 	unit_combat_unit_type_cuirassiers_offense_mult = 0.15
 	unit_combat_unit_type_lancers_offense_mult = 0.15
+}
+
+# Country, from the Blood Kiss (.12.a) until the war ends (wh_mallobaude_war_over): Arkhan's dead march with Mousillon
+# (Mallobaude.wiki:65, WE8 p.33). Only a yes brings them, and only as a modifier (Chris, 2177 Q3). INVENTED values.
+wh_mallobaude_dead_march = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_conscription_rate_add = 0.05
+	country_military_wages_mult = -0.25
+}
+
+# Country, ten years from his victory (wh_mallobaude_victory): the Shattered Grail spreads, nobody converted at once
+# (Chris, 2177 Q1). Vanilla modifier_conversion_of_china's value and icon (content_4_modifiers.txt:350-353).
+wh_shattered_grail_spreads = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_conversion_mult = 0.5
 }

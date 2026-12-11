@@ -236,3 +236,221 @@ wh_bretonnia_mallobaude.7 = {
 		wh_mallobaude_rising_failed = yes
 	}
 }
+
+# #7825 --------------------------------------------------------------------------------------------------------------
+# Mallobaude's war on the King, sent by the # #7825 section of common/scripted_effects/02_wh_bretonnia_effects.txt. .10
+# to the crown holder and Mousillon (triggered_desc on c:MOU), .11 to each Dukedom of the crown, .12 to Mousillon 60 days
+# in, .13 to each free Athel Loren realm 90 days in, .14 to every player at his victory. Chris: 2177, 2189, 2026-12-11
+# 09:26. Canon: Mallobaude.wiki (WE8 p.33; End Times: Nagash), as the Fandom export cites it; the wording and every
+# chance are INVENTED. AI choices by ai_chance only.
+
+# The Serpent rides: the war opens (wh_mallobaude_declares).
+wh_bretonnia_mallobaude.10 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.10.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_bretonnia_mallobaude.10.d
+				trigger = { c:MOU ?= root }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_mallobaude.10.d_king
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = wh_bretonnia_mallobaude.10.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mallobaude.10.a
+		default_option = yes
+	}
+}
+
+# The Serpent's offer to a duke of the crown. Standing by the King is first and the default, so an unanswered popup
+# never annexes anyone. Canon: Carcassonne, Lyonesse and Artois declared for him (Mallobaude.wiki:65), so they lean his way.
+wh_bretonnia_mallobaude.11 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.11.t
+	desc = wh_bretonnia_mallobaude.11.d
+	flavor = wh_bretonnia_mallobaude.11.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {	# a day late: only while the war runs and he is still a duke of the crown (#7825 review)
+		wh_mallobaude_war_runs = yes
+		is_subject_type = subject_type_wh_dukedom
+	}
+
+	option = {	# Stand by the King: he fights through the bond (join_overlord_wars)
+		name = wh_bretonnia_mallobaude.11.a
+		default_option = yes
+		ai_chance = {
+			base = 85
+			modifier = {
+				trigger = {
+					OR = {
+						c:CAR ?= this
+						c:LYO ?= this
+						c:ART ?= this
+					}
+				}
+				add = -45
+			}
+		}
+	}
+
+	option = {	# Ride with the Serpent: freed, then annexed by Mousillon at once (Chris, 2177 Q2)
+		name = wh_bretonnia_mallobaude.11.b
+		custom_tooltip = wh_mallobaude_sworn_annexed_tt
+		wh_mallobaude_duke_sworn = yes
+		ai_chance = {
+			base = 15
+			modifier = {
+				trigger = {
+					OR = {
+						c:CAR ?= this
+						c:LYO ?= this
+						c:ART ?= this
+					}
+				}
+				add = 45
+			}
+		}
+	}
+}
+
+# The Liche's Bargain, 60 days into the war (Chris, 09:26): the Blood Kiss and Arkhan's pact, or not. The AI takes it
+# 75% of the time (Chris, 2189); refusing is the default, so an unanswered popup changes nothing.
+wh_bretonnia_mallobaude.12 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.12.t
+	desc = wh_bretonnia_mallobaude.12.d
+	flavor = wh_bretonnia_mallobaude.12.f
+
+	event_image = {
+		video = "unspecific_fire"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_mallobaude_rules_mousillon = yes
+		wh_mallobaude_war_runs = yes
+	}
+
+	option = {	# Take the Blood Kiss
+		name = wh_bretonnia_mallobaude.12.a
+		wh_mallobaude_blood_kiss = yes
+		ai_chance = { base = 75 }
+	}
+
+	option = {	# Ride with the living
+		name = wh_bretonnia_mallobaude.12.b
+		default_option = yes
+		ai_chance = { base = 25 }
+	}
+}
+
+# The Forest Is Watching, 90 days into the war (Chris, 09:26): an Athel Loren realm rides with the King or stays out. It
+# leans to the King after a Blood Kiss (canon: an undead kingdom on the forest's border, Mallobaude.wiki:67).
+wh_bretonnia_mallobaude.13 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.13.t
+	desc = wh_bretonnia_mallobaude.13.d
+	flavor = wh_bretonnia_mallobaude.13.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = {
+		wh_mallobaude_war_runs = yes
+	}
+
+	option = {	# Ride with the King
+		name = wh_bretonnia_mallobaude.13.a
+		wh_mallobaude_elves_ride = yes
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { c:MOU ?= { has_modifier = wh_mallobaude_dead_march } }
+				add = 30
+			}
+		}
+	}
+
+	option = {	# The forest keeps its own counsel
+		name = wh_bretonnia_mallobaude.13.b
+		default_option = yes
+		ai_chance = {
+			base = 60
+			modifier = {
+				trigger = { c:MOU ?= { has_modifier = wh_mallobaude_dead_march } }
+				add = -30
+			}
+		}
+	}
+}
+
+# The Crown Is Broken: Mallobaude won (wh_mallobaude_victory).
+wh_bretonnia_mallobaude.14 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.14.t
+	desc = wh_bretonnia_mallobaude.14.d
+	flavor = wh_bretonnia_mallobaude.14.f
+
+	event_image = {
+		video = "unspecific_fire"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	option = {
+		name = wh_bretonnia_mallobaude.14.a
+		default_option = yes
+	}
+}

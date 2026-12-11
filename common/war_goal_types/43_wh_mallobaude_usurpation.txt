@@ -1,0 +1,62 @@
+﻿# Mallobaude's war for the crown of Bretonnia, the goal of dp_wh_mallobaude_war (#7825;
+# common/diplomatic_plays/02_wh_bretonnia_plays.txt). kind = custom ("No predefined effect. In case you only want to
+# execute the on_enforced effect, but nothing else", vanilla war_goal_types.md:120-121): no engine annexation runs, so
+# on_enforced sets the order itself in one effect, wh_mallobaude_victory (the realm collapses, then the King is annexed,
+# then the conversion boost; Chris, 2177 Q1 A). Copy of vanilla 00_annex_country.txt (1.15) with: kind custom; settings
+# without can_add_for_other_country (only Mousillon holds it); possible only Mousillon and only in this play (the
+# 41_wh_errantry_conquest.txt pattern); infamy 0; no mirrored goal. Canon: Mallobaude.wiki (WE8 p.33), his war for the
+# crown. INVENTED: every rule above.
+wh_mallobaude_usurpation = {
+	icon = "gfx/interface/icons/war_goals/annex_country.dds"
+
+	kind = custom
+
+	settings = {
+		require_target_be_part_of_war
+		annexes_entire_country
+		skip_build_list
+
+		# Validation
+		validate_conflicts_war_goals_all
+		validate_conflicts_annex_country
+	}
+
+	execution_priority = 80
+
+	contestion_type = control_half_target_country_states
+
+	target_type = country
+
+	possible = {	# only Mousillon, only in Mallobaude's war
+		c:MOU ?= root
+		OR = {
+			NOT = { exists = scope:diplomatic_play }
+			scope:diplomatic_play ?= { is_diplomatic_play_type = dp_wh_mallobaude_war }
+		}
+	}
+
+	valid = {
+		c:MOU ?= root
+	}
+
+	maneuvers = {
+		value = 0
+
+		add = {
+			desc = "MANEUVERS_BASE_VALUE"
+			value = 10
+		}
+	}
+
+	infamy = {
+		value = 0
+	}
+
+	on_enforced = {	# root = Mousillon, scope:target_country = the crown holder
+		wh_mallobaude_victory = yes
+	}
+
+	ai = {
+		is_significant_demand = yes
+	}
+}

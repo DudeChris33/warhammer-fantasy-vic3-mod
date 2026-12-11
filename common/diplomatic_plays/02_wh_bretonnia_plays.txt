@@ -120,3 +120,35 @@ dp_wh_mallobaude_rising = {
 		c:MOU ?= { trigger_event = { id = wh_bretonnia_mallobaude.7 days = 1 } }
 	}
 }
+
+# #7825: Mallobaude's war on the King (wh_mallobaude_declares in common/scripted_effects/02_wh_bretonnia_effects.txt).
+# Mousillon against the crown holder, opened only by script (never in the lens); infamy-free, nothing added. The goal
+# (wh_mallobaude_usurpation, kind custom) does the victory in its on_enforced; on_war_end lifts the Dead March however
+# the war ends. Shape of dp_wh_restore_dukedom above; root in possible is the initiator (vanilla diplomatic_plays.md).
+# INVENTED.
+dp_wh_mallobaude_war = {
+	war_goal = wh_mallobaude_usurpation
+
+	requires_interest_marker = no
+	initiator_can_add_war_goals = no
+	add_infamy_for_starting_initiator_wargoals = no
+
+	texture = "gfx/interface/icons/war_goals/annex_country.dds"
+
+	selectable_in_lens = {
+		always = no
+	}
+
+	possible = {
+		c:MOU ?= this
+		scope:target_country ?= { wh_holds_bretonnian_crown = yes }
+	}
+
+	on_weekly_pulse = {}
+
+	on_war_begins = {}
+
+	on_war_end = {
+		initiator ?= { wh_mallobaude_war_over = yes }
+	}
+}
