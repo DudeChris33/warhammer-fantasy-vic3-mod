@@ -516,9 +516,9 @@
   },
   "MOU": {
    "wealth": "low",
-   "literacy": "low",
+   "literacy": "very_low",
    "source": "inferred: tech tier 5 (mapgen/config/country_history; effect_starting_technology_mousillon_tech)",
-   "why": "Tier 5: agrarian realm; most pops are poor and unlettered."
+   "why": "Tier 5 is low elsewhere; kept very low on purpose: a cursed, plague-ridden backwater (Chris, 2026-12-10, question 2186)."
   },
   "MZN": {
    "wealth": "high",
