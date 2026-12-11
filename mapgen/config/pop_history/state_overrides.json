@@ -874,6 +874,34 @@
    ]
   },
   {
+   "key": "STATE_CASTLE_MOUSILLON",
+   "anchor": [
+    3820,
+    866
+   ],
+   "mode": "replace",
+   "mix": [
+    {
+     "culture": "mousillon",
+     "share": 66,
+     "source": "keeps the default mix the homelands gave before the undead became a homeland (#13392)",
+     "why": "Mousillon's living folk, two to one over the Bretonnians, as before."
+    },
+    {
+     "culture": "bretonnian",
+     "share": 33,
+     "source": "keeps the default mix the homelands gave before the undead became a homeland (#13392)",
+     "why": "The Bretonnian third, as before."
+    },
+    {
+     "culture": "mousillon_undead",
+     "share": 1,
+     "source": "Chris 2026-12-10: about 1% of Castle Mousillon; canon: undead lords in the city and the keeps (KotG p82; BotD pp6-9); share INVENTED (#13392)",
+     "why": "Mousillon's undead nobility, on the Cult of Nagash."
+    }
+   ]
+  },
+  {
    "key": "STATE_MOOTLAND",
    "anchor": [
     4292,

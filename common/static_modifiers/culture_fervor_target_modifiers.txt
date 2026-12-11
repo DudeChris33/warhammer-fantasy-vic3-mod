@@ -686,3 +686,15 @@ bregonnais_fervor_target_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	country_fervor_target_bregonnais_add = 1
 }
+
+# ---- Board item #13392, mousillon_undead ----
+
+mousillon_undead_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_mousillon_undead_add = 1
+}
+
+mousillon_undead_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_mousillon_undead_add = 1
+}

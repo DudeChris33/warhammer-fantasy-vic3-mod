@@ -556,3 +556,13 @@ country_bregonnais_cultural_acceptance_add={
 		ai_value=0
 	}
 }
+
+# ---- Board item #13392, mousillon_undead ----
+
+country_mousillon_undead_cultural_acceptance_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}

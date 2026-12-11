@@ -337,6 +337,18 @@
  Fangeux:0 "Fangeux"
  Linceul:0 "Linceul"
 
+ # mousillon_undead — male common first names [#13392] (the rest reused from mousillon's lists)
+ Aucassin:0 "Aucassin"
+ Mordac:0 "Mordac"
+ Corbinian:0 "Corbinian"
+ Corbus:0 "Corbus"
+
+ # mousillon_undead — noble last names [#13392] (canon Mousillon seats; as house names INVENTED)
+ de_Hane:0 "de Hane"
+ de_Biaucaire:0 "de Biaucaire"
+ de_Rachard:0 "de Rachard"
+ d_Oisement:0 "d'Oisement"
+
  # tilean — male common first names
  Ricco:0 "Ricco"
  Alessio:0 "Alessio"

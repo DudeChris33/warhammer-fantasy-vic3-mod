@@ -240,6 +240,7 @@ MOU = {
 	tier = principality
 	social_hierarchy = bretonnian_estates
 	cultures = { mousillon }
+	religion = the_lady  # [#13392] nobles keep the Lady in form, the folk follow Taal and Rhya (BotD pp7-9; Chris 2026-12-10); vanilla's key (MUG, WUR in 00_countries.txt)
 	# The city of Mousillon is the city hub of STATE_CASTLE_MOUSILLON; STATE_MOUSILLON exists and
 	# is held by LYO (map_data/state_regions/03_brettonia.txt).
 	capital = STATE_CASTLE_MOUSILLON # Mousillon

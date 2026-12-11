@@ -85,10 +85,14 @@ wh_pb_leader_nehekharan = {
 
 wh_pb_leader_undead = {
 	any_primary_culture = {
-		OR = {
-			has_discrimination_trait = heritage_vampire
-			has_discrimination_trait = heritage_mousillon
-		}
+		has_discrimination_trait = heritage_vampire  # [#13392] takes mousillon_undead; heritage_mousillon left for its own family
+	}
+}
+
+# [#13392] Mousillon's living folk are human, not undead (BotD pp6-9; KotG pp81-83): a family of their own.
+wh_pb_leader_mousillon = {
+	any_primary_culture = {
+		has_discrimination_trait = heritage_mousillon
 	}
 }
 
@@ -193,6 +197,7 @@ wh_pb_leader_has_name_family = {
 		wh_pb_leader_hobgoblin = yes
 		wh_pb_leader_nehekharan = yes
 		wh_pb_leader_undead = yes
+		wh_pb_leader_mousillon = yes  # [#13392]
 		wh_pb_leader_asrai = yes
 		wh_pb_leader_asur = yes
 		wh_pb_leader_druchii = yes

@@ -215,6 +215,19 @@ wh_bloc_name_compact_of_the_night = {
 	}
 }
 
+### mousillon ###
+# [#13392] Mousillon's living folk leave the undead family; names are Chris's question (defaults)
+wh_bloc_name_league_of_the_black_helms = {
+	trigger = {
+		wh_pb_leader_mousillon = yes
+	}
+}
+wh_bloc_name_fellowship_of_the_cursed_bloodline = {
+	trigger = {
+		wh_pb_leader_mousillon = yes
+	}
+}
+
 ### asrai ###
 wh_bloc_name_kindreds_of_athel_loren = {
 	trigger = {

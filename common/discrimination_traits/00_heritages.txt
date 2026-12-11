@@ -27,7 +27,7 @@ heritage_hobgoblin = { type = heritage  trait_group = heritage_group_greenskin }
 # Nehekharan — kept apart from the western undead (Tomb Kings are enemies of vampires, not kin).
 heritage_nehekharan = { type = heritage  trait_group = heritage_group_nehekharan }
 
-# Undead — Sylvanian vampires.
+# Undead — the vampire bloodlines, and Mousillon's undead nobility (wights and mummies included, #13392).
 heritage_vampire = { type = heritage  trait_group = heritage_group_undead }
 # [#12191] Mousillon's cursed commoners are human (KotG pp81-83, BotD pp6-9; ruling 24 B2, Chris 2026-12-05):
 # their own heritage, grouped with the Old World's humans.
