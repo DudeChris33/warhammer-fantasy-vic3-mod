@@ -1565,3 +1565,23 @@ wh_mousillon_end_lawlessness = {
 	activate_law = law_type:law_monarchy
 	activate_law = law_type:law_autocracy
 }
+
+# #13403 -------------------------------------------------------------------------------------------------------------
+# Global (no scope needed). Keeps Mousillon's undead (#13392's culture mousillon_undead, common/cultures/vampire.txt) on
+# cult_of_nagash for the whole game, under any state religion and in any country (Chris 2026-12-10, answer to 2186 on
+# #13392: "file the follow-up to keep the undead on Nagash"). Ordinary conversion would drift them at CONVERSION_RATE
+# (vanilla 00_defines.txt, not overridden), and every church-and-state law allows conversion at every acceptance level
+# (common/laws/00_church_and_state.txt). No culture-level conversion key exists (docs/modifiers.log has only state- and
+# country-wide ones, which would also freeze the living mousillon folk), so a monthly sweep turns back any undead pop
+# that drifted: about one month's conversion at most. Called from on_monthly_pulse
+# (common/on_actions/wh_bretonnia_mousillon_undead_on_actions.txt). Undoes scripted conversions of the undead too.
+# cu / rel: global links (docs/event_targets.log:656, :840); every_scope_pop from a culture scope (docs/effects.log:1779);
+# has_pop_religion (docs/triggers.log:2875); change_pop_religion (docs/effects.log:681).
+wh_mousillon_undead_keep_nagash = {
+	cu:mousillon_undead ?= {
+		every_scope_pop = {
+			limit = { NOT = { has_pop_religion = cult_of_nagash } }
+			change_pop_religion = { target = rel:cult_of_nagash value = 1 }
+		}
+	}
+}

@@ -1,0 +1,7 @@
+﻿# Mousillon: the undead keep Nagash (#13403). Called from on_monthly_pulse's on_actions list in 00_code_on_actions.txt,
+# tagged [#13403]. docs/on_actions.log gives the hook no root scope. The effect is in
+# common/scripted_effects/02_wh_bretonnia_effects.txt (# #13403).
+
+wh_bretonnia_mousillon_undead_on_monthly_pulse = {
+	effect = { wh_mousillon_undead_keep_nagash = yes }
+}
