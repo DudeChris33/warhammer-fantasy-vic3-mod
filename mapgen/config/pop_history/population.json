@@ -516,9 +516,9 @@
   },
   "MOU": {
    "wealth": "low",
-   "literacy": "very_low",
-   "source": "inferred: tech tier 6 (mapgen/config/country_history)",
-   "why": "Tier 6: tribal floor."
+   "literacy": "low",
+   "source": "inferred: tech tier 5 (mapgen/config/country_history; effect_starting_technology_mousillon_tech)",
+   "why": "Tier 5: agrarian realm; most pops are poor and unlettered."
   },
   "MZN": {
    "wealth": "high",
