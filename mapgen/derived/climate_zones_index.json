@@ -1801,14 +1801,14 @@
     {
       "name": "",
       "anchor": [
-        2219,
-        369
+        2071,
+        1176
       ],
-      "kind": "placeholder",
-      "land_px": 343309,
+      "kind": "drawn",
+      "land_px": 185067,
       "physics_px": 2717,
       "tww3_px": 3603,
-      "physics_share": 0.0079
+      "physics_share": 0.0147
     },
     {
       "name": "Forgotten Isles",
@@ -1907,13 +1907,13 @@
       "physics_share": 0.0026
     },
     {
-      "name": "Amazonia",
-      "anchor": [
-        1464,
-        875
+      "name": "",
+      "centroid": [
+        1293,
+        940
       ],
-      "kind": "placeholder",
-      "land_px": 425043,
+      "kind": "drawn",
+      "land_px": 185553,
       "physics_px": 1,
       "tww3_px": 25993,
       "physics_share": 0.0
@@ -1985,6 +1985,17 @@
       "no_row_px": 32597,
       "tww3_px": 32597,
       "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        1293,
+        940
+      ],
+      "land_px": 185553,
+      "no_row_px": 25994,
+      "tww3_px": 25993,
+      "physics_px": 1
     },
     {
       "name": "",
@@ -2238,6 +2249,17 @@
       "no_row_px": 6358,
       "tww3_px": 6358,
       "physics_px": 0
+    },
+    {
+      "name": "",
+      "anchor": [
+        2071,
+        1176
+      ],
+      "land_px": 185067,
+      "no_row_px": 6320,
+      "tww3_px": 3603,
+      "physics_px": 2717
     },
     {
       "name": "",

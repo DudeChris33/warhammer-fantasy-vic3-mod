@@ -595,7 +595,6 @@
       "x6D3468",
       "x76058D",
       "x8449C5",
-      "x96C5D4",
       "x9B5F22",
       "xA0D235",
       "xB2747F",
@@ -620,10 +619,8 @@
       "x56EAFB",
       "x5A490D",
       "x66C240",
-      "x688D45",
       "x6E0058",
       "x76D17D",
-      "x7FA2A2",
       "x8515B5",
       "x8DE6DA",
       "x9359ED",
@@ -1250,7 +1247,6 @@
      "owner": "GRA",
      "provinces": [
       "x199942",
-      "x32C3A0",
       "x560834",
       "x56E1F9",
       "x7B61C9",
@@ -1266,7 +1262,6 @@
      "provinces": [
       "x08A26B",
       "x0A0BF9",
-      "x0E35FB",
       "x212156",
       "x57A014"
      ]
@@ -2894,6 +2889,30 @@
    "owner": "unowned",
    "scope": "drawn"
   },
+  "STATE_LAND_864": {
+   "id": 864,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_865": {
+   "id": 865,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_866": {
+   "id": 866,
+   "naming_anchor": null,
+   "owner": "unowned",
+   "scope": "drawn"
+  },
+  "STATE_LAND_867": {
+   "id": 867,
+   "naming_anchor": null,
+   "owner": "placeholder",
+   "scope": "placeholder"
+  },
   "STATE_LAURELORN_FOREST": {
    "id": 625,
    "naming_anchor": [
@@ -3503,7 +3522,6 @@
       "x417251",
       "x5DFAC1",
       "x8C257B",
-      "x9A69B3",
       "xA33AD8",
       "xC8946D",
       "xEDEE02"
@@ -3863,7 +3881,6 @@
       "x108250",
       "x152973",
       "x16A0D6",
-      "x195375",
       "x19A244",
       "x200F99",
       "x20DB89",
@@ -3894,7 +3911,6 @@
       "x6CA972",
       "x6E20D5",
       "x6EECC5",
-      "x724AD7",
       "x745FD8",
       "x76F1FA",
       "x7F94CD",
@@ -3908,10 +3924,8 @@
       "xA49F93",
       "xA5E8A4",
       "xAA6175",
-      "xAB5BB7",
       "xAD70B8",
       "xAEB9C9",
-      "xB4D84F",
       "xBABAAE",
       "xBC3211",
       "xC02DC1",
@@ -3931,11 +3945,9 @@
       "xDD3352",
       "xE04295",
       "xE18BA6",
-      "xE7AA2C",
       "xE7CAA9",
       "xEF3240",
       "xEFA18C",
-      "xF09BCE",
       "xF2B0CF",
       "xF3F9E0",
       "xF542F1",
@@ -4670,7 +4682,6 @@
      "owner": "unowned",
      "provinces": [
       "x18C87F",
-      "xA50EDF",
       "xBAB1AC",
       "xFA38E3",
       "xFBC2EE"
@@ -4842,7 +4853,6 @@
       "x84FEDE",
       "xA56B83",
       "xB5EA0C",
-      "xC1F3F3",
       "xCAC518",
       "xCD72E4",
       "xD90950",
@@ -5169,11 +5179,9 @@
       "x109DFA",
       "x1D0E2B",
       "x1E573C",
-      "x214602",
       "x23CA4F",
       "x272861",
       "x293D62",
-      "x29C858",
       "x2B5263",
       "x2D266A",
       "x2F8A3A",
@@ -5203,7 +5211,6 @@
       "x7A3D64",
       "x7CC1B1",
       "x7D9B76",
-      "x7ED6B2",
       "x801FC3",
       "x8234C4",
       "x830E89",
@@ -5228,7 +5235,6 @@
       "xB5D291",
       "xB7A698",
       "xB930A3",
-      "xBB45A4",
       "xBC8EB5",
       "xC201C8",
       "xC28CBE",
@@ -5245,11 +5251,9 @@
       "xE09F39",
       "xE1E84A",
       "xE27340",
-      "xE4D710",
       "xE75B5D",
       "xE9705E",
       "xEAB96F",
-      "xF8FDA7",
       "xFBEC6D"
      ]
     },
