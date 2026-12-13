@@ -8,6 +8,7 @@
 # (ai_chance 100 against 10, table line 25).
 # Effects confirmed in docs/effects.log: add_progress (journal_entry), add_trait, kill_character, random_list,
 # set_variable, remove_variable, save_scope_as, ordered_scope_character, custom_tooltip. Event targets: je, heir.
+# [#13594] Trigger any_scope_character with count (docs/triggers.log:503-505).
 
 # The Questing Vow: who rides. Up to three knights: the heir, then the two most popular generals (table line 26).
 wh_bretonnia_grail_quest.1 = {
@@ -42,27 +43,44 @@ wh_bretonnia_grail_quest.1 = {
 				save_scope_as = wh_grail_candidate_heir
 			}
 		}
+		# [#13594] The same limit three times below (two picks and the guard); keep them identical. A ruler or heir
+		# already offered in .1.a is never offered again as a general.
 		ordered_scope_character = {
 			limit = {
 				wh_can_ride_grail_quest = yes
 				has_role_of_type = general
 				is_heir_of_own_country = no
+				NOT = { scope:wh_grail_candidate_heir ?= this }
 			}
 			order_by = popularity
 			position = 0
 			check_range_bounds = no
 			save_scope_as = wh_grail_candidate_1
 		}
-		ordered_scope_character = {
+		# [#13594] A second pick only when two qualify: position 1 of a one-item list is capped to the first knight,
+		# who was then offered twice. Vanilla's guard for a second-ranked pick (04_india_buttons.txt:733-753).
+		if = {
 			limit = {
-				wh_can_ride_grail_quest = yes
-				has_role_of_type = general
-				is_heir_of_own_country = no
+				any_scope_character = {
+					wh_can_ride_grail_quest = yes
+					has_role_of_type = general
+					is_heir_of_own_country = no
+					NOT = { scope:wh_grail_candidate_heir ?= this }
+					count > 1
+				}
 			}
-			order_by = popularity
-			position = 1
-			check_range_bounds = no
-			save_scope_as = wh_grail_candidate_2
+			ordered_scope_character = {
+				limit = {
+					wh_can_ride_grail_quest = yes
+					has_role_of_type = general
+					is_heir_of_own_country = no
+					NOT = { scope:wh_grail_candidate_heir ?= this }
+				}
+				order_by = popularity
+				position = 1
+				check_range_bounds = no
+				save_scope_as = wh_grail_candidate_2
+			}
 		}
 	}
 
