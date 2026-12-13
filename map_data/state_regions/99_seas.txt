@@ -70,9 +70,9 @@ STATE_NORTHERN_FAR_OCEAN_01 = {
 	impassable = { x36C852 }
 }
 
-STATE_SEA_OF_FEUDS_03 = {
-	id = 3014
-	provinces = { x733744 }
+STATE_SEA_OF_CHILL_05 = {
+	id = 3334
+	provinces = { x196A4C }
 }
 
 STATE_DRAKEFJORD_BAY = {
@@ -125,9 +125,9 @@ STATE_FAR_IRON_COAST_PLACEHOLDER = {
 	provinces = { xA161FE }
 }
 
-STATE_UPPER_RIVER_LYNSK = {
-	id = 3217
-	provinces = { x3B53CB }
+STATE_UPPER_RIVER_LYNSK_02 = {
+	id = 3025
+	provinces = { x3F9977 }
 }
 
 STATE_MAELSTROM = {
@@ -141,9 +141,9 @@ STATE_COAST_OF_LYONESSE = {
 	provinces = { x1A3FE2 }
 }
 
-STATE_LOWER_RIVER_LYNSK = {
-	id = 3025
-	provinces = { x3F9977 }
+STATE_SEA_OF_FEUDS_03 = {
+	id = 3014
+	provinces = { x733744 }
 }
 
 STATE_EASTERN_ALBION_CHANNEL = {

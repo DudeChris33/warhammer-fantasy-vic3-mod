@@ -188,7 +188,7 @@
     "climate_settings.json": "ac4e66705207cfe625cf14aee18085bd624e94aaa8b03f1c3191b81aa8d18796",
     "climate_assignment.json": "489a1ef0e28ba13785d3300b6ebb514fe5cff3f88f96b46e57d7c0165b34f6e7",
     "ulthuan_climate.json": "4b58e9da964379a205e90615d20ce93d0869755d200448f11d1157fd55186a89",
-    "assignment_sha256": "948eaae7e41d18f5060923fca062ba8c8d844e9d9d577f80fd93bdcc3e8515a7",
+    "assignment_sha256": "a587edcf1d23b08fae7ef6f352d7e6d84f4feee6ffe7b663f0fffc20f262fd76",
     "tww3_grid_sha256": "64851bafd1f475bc1d97d47d2f10f08c18c9889d23f32027605bcb611ab897e8"
   },
   "tww3": {
@@ -494,7 +494,7 @@
       "selector": "polygon",
       "zone": "BWh",
       "selected_px": 258482,
-      "won_px": 257796,
+      "won_px": 257775,
       "lost_to": "g5_south_nehekhara_desert"
     },
     {
@@ -1123,8 +1123,8 @@
       "rank": "canon",
       "selector": "states",
       "zone": "BWh",
-      "selected_px": 10622,
-      "won_px": 10622,
+      "selected_px": 10643,
+      "won_px": 10643,
       "lost_to": null
     },
     {
@@ -1801,14 +1801,14 @@
     {
       "name": "",
       "anchor": [
-        2219,
-        369
+        2071,
+        1176
       ],
-      "kind": "placeholder",
-      "land_px": 343309,
+      "kind": "drawn",
+      "land_px": 185067,
       "physics_px": 2717,
       "tww3_px": 3603,
-      "physics_share": 0.0079
+      "physics_share": 0.0147
     },
     {
       "name": "Forgotten Isles",
@@ -1895,25 +1895,25 @@
       "physics_share": 1.0
     },
     {
-      "name": "Horn of Araby",
-      "anchor": [
-        4193,
-        2127
+      "name": "",
+      "centroid": [
+        3455,
+        1825
       ],
-      "kind": "placeholder",
-      "land_px": 1260433,
+      "kind": "drawn",
+      "land_px": 131418,
       "physics_px": 337,
-      "tww3_px": 193309,
-      "physics_share": 0.0003
+      "tww3_px": 33854,
+      "physics_share": 0.0026
     },
     {
-      "name": "Amazonia",
-      "anchor": [
-        1464,
-        875
+      "name": "",
+      "centroid": [
+        1293,
+        940
       ],
-      "kind": "placeholder",
-      "land_px": 425043,
+      "kind": "drawn",
+      "land_px": 185553,
       "physics_px": 1,
       "tww3_px": 25993,
       "physics_share": 0.0
@@ -1965,6 +1965,17 @@
       "physics_px": 0
     },
     {
+      "name": "",
+      "centroid": [
+        3455,
+        1825
+      ],
+      "land_px": 131418,
+      "no_row_px": 34191,
+      "tww3_px": 33854,
+      "physics_px": 337
+    },
+    {
       "name": "Sentinels of Xeti",
       "anchor": [
         1959,
@@ -1974,6 +1985,17 @@
       "no_row_px": 32597,
       "tww3_px": 32597,
       "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        1293,
+        940
+      ],
+      "land_px": 185553,
+      "no_row_px": 25994,
+      "tww3_px": 25993,
+      "physics_px": 1
     },
     {
       "name": "",
@@ -2230,6 +2252,17 @@
     },
     {
       "name": "",
+      "anchor": [
+        2071,
+        1176
+      ],
+      "land_px": 185067,
+      "no_row_px": 6320,
+      "tww3_px": 3603,
+      "physics_px": 2717
+    },
+    {
+      "name": "",
       "centroid": [
         6103,
         1349
@@ -2270,6 +2303,17 @@
       "land_px": 5296,
       "no_row_px": 5296,
       "tww3_px": 5296,
+      "physics_px": 0
+    },
+    {
+      "name": "",
+      "centroid": [
+        3974,
+        2037
+      ],
+      "land_px": 18439,
+      "no_row_px": 5064,
+      "tww3_px": 5064,
       "physics_px": 0
     },
     {
@@ -2502,6 +2546,17 @@
       "no_row_px": 2488,
       "tww3_px": 0,
       "physics_px": 2488
+    },
+    {
+      "name": "",
+      "centroid": [
+        3992,
+        1875
+      ],
+      "land_px": 52438,
+      "no_row_px": 2418,
+      "tww3_px": 2418,
+      "physics_px": 0
     },
     {
       "name": "",
