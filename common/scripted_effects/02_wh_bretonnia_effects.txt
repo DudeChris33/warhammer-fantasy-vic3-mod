@@ -1657,6 +1657,7 @@ wh_mallobaude_takes_mousillon = {
 wh_mallobaude_imposes_his_laws = {
 	activate_law = law_type:law_professional_army
 	activate_law = law_type:law_military_bureaucrats
+	activate_law = law_type:law_state_religion
 }
 
 # Country scope (Mousillon). Mousillon will not kneel (.3.b): Mallobaude breaks away with the three Mousillon provinces
