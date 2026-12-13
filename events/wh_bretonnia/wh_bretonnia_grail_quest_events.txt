@@ -407,6 +407,7 @@ wh_bretonnia_grail_quest.11 = {
 		wh_grail_quest_end = yes
 		remove_variable = wh_grail_quest_result
 		scope:wh_grail_knight ?= { kill_character = yes }
+		custom_tooltip = wh_grail_quest_slain_tt	# [#13597] the result in words
 	}
 
 	option = {
@@ -416,6 +417,7 @@ wh_bretonnia_grail_quest.11 = {
 		wh_grail_quest_end = yes
 		remove_variable = wh_grail_quest_result
 		scope:wh_grail_knight ?= { add_trait = wounded }
+		custom_tooltip = wh_grail_quest_wounded_tt	# [#13597] the result in words
 	}
 }
 
