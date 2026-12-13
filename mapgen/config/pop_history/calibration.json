@@ -536,9 +536,9 @@
    "confidence": "low"
   },
   "MOU": {
-   "canon": 100000,
-   "source": "inferred: Mousillon is a blighted, depopulated duchy (WFB Bretonnia, 'the Cursed Duchy')",
-   "why": "Cursed Mousillon holds a fraction of a normal duchy's people.",
+   "canon": 10000,
+   "source": "inferred: Mousillon is a blighted, depopulated duchy (WFB Bretonnia, 'the Cursed Duchy'); magnitude INVENTED (#13599)",
+   "why": "A cursed, plague-ridden backwater whose living folk are few and poor on purpose: sized to what its swamp feeds (11 arable levels at vanilla's ~19,000 people per level, plus Mousillon city), not to a normal duchy. At 100,000 it started at twelve times vanilla's density and entirely starving (#13599).",
    "confidence": "medium"
   },
   "MZN": {
