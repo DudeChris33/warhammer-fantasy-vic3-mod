@@ -70,7 +70,7 @@ canal_ash_river_r = {
 	military_block_requires_full_control = no
 
 	first_land_endpoint = x65185C
-	second_land_endpoint = xE15452
+	second_land_endpoint = x6C9FCC
 
 	first_sea_endpoint = x3F00AC
 	second_sea_endpoint = xAB7C34
@@ -134,7 +134,7 @@ canal_bay_of_uzkulak = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x5FD39B
+	first_land_endpoint = xCE30FF
 	second_land_endpoint = xE0E506
 
 	first_sea_endpoint = x450C8A
@@ -616,7 +616,7 @@ canal_maelstrom_se = {
 	military_block_requires_full_control = no
 
 	first_land_endpoint = x30CE78
-	second_land_endpoint = x8650F1
+	second_land_endpoint = xAF4DC1
 
 	first_sea_endpoint = x047396
 	second_sea_endpoint = x5D6AF8
@@ -655,7 +655,7 @@ canal_manaanspoort = {
 	military_block_requires_full_control = no
 
 	first_land_endpoint = x182FB4
-	second_land_endpoint = xABA184
+	second_land_endpoint = xE40B20
 
 	first_sea_endpoint = xC6BB93
 	second_sea_endpoint = xCF8CB8
@@ -680,7 +680,7 @@ canal_marienburg = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = xEAFF3C
+	first_land_endpoint = x14C7FC
 	second_land_endpoint = xFC8EDE
 
 	first_sea_endpoint = x84D98E
@@ -823,7 +823,7 @@ canal_rage_se = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x5342ED
+	first_land_endpoint = x4E1503
 	second_land_endpoint = x542F5A
 
 	first_sea_endpoint = x3D8476
@@ -849,8 +849,8 @@ canal_red_desert = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = xF9B2C0
-	second_land_endpoint = xFCCFD8
+	first_land_endpoint = x1B277C
+	second_land_endpoint = xF9B2C0
 
 	first_sea_endpoint = x032A85
 	second_sea_endpoint = xEF733A
@@ -888,7 +888,7 @@ canal_ruin_u = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x21ED46
+	first_land_endpoint = x3C64E4
 	second_land_endpoint = xD95CF2
 
 	first_sea_endpoint = x2BE22C
@@ -941,7 +941,7 @@ canal_sea_of_wrath_n = {
 	military_block_requires_full_control = no
 
 	first_land_endpoint = x012C5B
-	second_land_endpoint = x1C6BBA
+	second_land_endpoint = x81075D
 
 	first_sea_endpoint = x34B351
 	second_sea_endpoint = xC14880
@@ -953,8 +953,8 @@ canal_sea_of_wrath_s = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x3A1CBE
-	second_land_endpoint = x4DD409
+	first_land_endpoint = x4DD409
+	second_land_endpoint = x5F2784
 
 	first_sea_endpoint = x62DE0B
 	second_sea_endpoint = x6F0D42
@@ -966,7 +966,7 @@ canal_stars_sun = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = xC1A9F7
+	first_land_endpoint = xE2CB11
 	second_land_endpoint = xE4EE8B
 
 	first_sea_endpoint = xAEDA46
@@ -1006,7 +1006,7 @@ canal_tarantula = {
 	military_block_requires_full_control = no
 
 	first_land_endpoint = x3988C6
-	second_land_endpoint = xB5F30E
+	second_land_endpoint = x6C50FD
 
 	first_sea_endpoint = x699A2F
 	second_sea_endpoint = xD9A6EE
