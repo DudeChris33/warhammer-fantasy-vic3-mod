@@ -47,13 +47,12 @@ bretonnian = {
 		Balduin	# [#13600] canon: wiki Balduin of Brionne
 		Beren	# [#13600] canon: wiki Beren of Gisoreux
 		Berenger	# [#13600] canon: wiki Berenger Vaillancourt
-		Bertelis	# [#13600] canon: wiki Bertelis of Garamont
 		Bertrand	# [#13600] canon: wiki Bertrand le Grande
 		Brocard	# [#13600] canon: wiki Brocard the Bold
 		Bruno	# [#13600] canon: wiki Bruno Malvoisin
 		Calard	# [#13600] canon: wiki Calard of Garamont
 		Carleond	# [#13600] canon: wiki Carleond of Couronne
-		Casimir	# [#13600] canon: wiki Casimir Ghislain
+		Casimir	# [#13600] INVENTED
 		Cassyon	# [#13600] canon: wiki Cassyon of Parravon
 		Chambray	# [#13600] canon: wiki Chambray D'Axauex
 		Charles	# [#13600] canon: wiki Charles de la Tete d'Or III
@@ -62,8 +61,8 @@ bretonnian = {
 		Darrepin	# [#13600] canon: wiki Darrepin the Furious
 		Edouard	# [#13600] canon: wiki Edouard Rossereux
 		Estrebert	# [#13600] canon: wiki Estrebert
-		Etienne	# [#13600] canon: wiki Etienne Edouard Villechaize
-		Eustache	# [#13600] canon: wiki Eustache of the Rusting Blade
+		Etienne	# [#13600] INVENTED
+		Eustache	# [#13600] INVENTED
 		Farabus	# [#13600] canon: wiki Farabus of Couronne
 		Fastric	# [#13600] canon: wiki Fastric Ghoulslayer
 		Florian	# [#13600] canon: wiki Florian Lamartine
@@ -80,7 +79,7 @@ bretonnian = {
 		Gefreid	# [#13600] canon: wiki Gefreid the Pure
 		Gerard	# [#13600] canon: wiki Gerard du Lacaren
 		Gilon	# [#13600] canon: wiki Gilon of Aquitaine
-		Gui	# [#13600] canon: wiki Gui de Gavaudan
+		Gui	# [#13600] INVENTED
 		Gundehar	# [#13600] canon: wiki Gundehar of Raisol
 		Gunthar	# [#13600] canon: wiki Gunthar of Garamont
 		Hagen	# [#13600] canon: wiki Hagen of Gisoreux
@@ -126,7 +125,6 @@ bretonnian = {
 		Savaric	# [#13600] canon: wiki Lord Savaric
 		Taubert	# [#13600] canon: wiki Taubert de L'Anguille
 		Taurin	# [#13600] canon: wiki Taurin the Wanderer
-		Tedbald	# [#13600] canon: wiki Tedbald the Broken
 		Theobald	# [#13600] canon: wiki Theobald II
 		Theodoric	# [#13600] canon: wiki Theodoric of Brionne
 		Theudric	# [#13600] canon: wiki Theudric of Carcassonne
@@ -139,7 +137,6 @@ bretonnian = {
 		Beoveld	# [#13600] canon: wiki Sir Beoveld
 		Borlois	# [#13600] canon: wiki Sir Borlois
 		Dagobert	# [#13600] canon: wiki Sir Dagobert
-		Maraulf	# [#13600] canon: wiki Sir Maraulf
 		Notker	# [#13600] canon: wiki Sir Notker
 		Thibault	# [#13600] canon: wiki Sir Thibault
 		Thierbalt	# [#13600] canon: wiki Sir Thierbalt
@@ -149,7 +146,7 @@ bretonnian = {
 		Isabeau Repanse Adele Blanchefleur Cerise Elienne Genevieve Heloise Isolde Jehanne
 		Mathilde Odile Perrette Sybille Yvette Alienor Constance Melisende Bertrade Guenievre
 		Clarisse Aveline
-		Adalene	# [#13600] canon: wiki Adalene Monteaux
+		Adalene	# [#13600] INVENTED
 		Anara	# [#13600] canon: wiki Anara of Garamont
 		Dhuoda	# [#13600] canon: wiki Dhuoda
 		Eleanor	# [#13600] canon: wiki Eleanor de Quenelles
@@ -157,7 +154,7 @@ bretonnian = {
 		Elisse	# [#13600] canon: wiki Elisse Duchaard
 		Gertrude	# [#13600] canon: wiki Gertrude
 		Iselda	# [#13600] canon: wiki Iselda of Aquitaine
-		Marianna	# [#13600] canon: wiki Marianna Chevaux
+		Marianna	# [#13600] INVENTED
 		Morella	# [#13600] canon: wiki Morella d'Arlette
 		Aelis	# [#13600] INVENTED
 		Agnes	# [#13600] INVENTED
@@ -196,12 +193,10 @@ bretonnian = {
 		de_Garamont de_Sangasse de_Beau_Geste de_Desfleuve de_Galliard de_la_Tour	# [#12191] canon houses (KotG, via the wiki)
 		de_Beau_Quest	# [#13600] canon: wiki Agravain de Beau Quest
 		de_Montjoie	# [#13600] canon: wiki Aloys de Montjoie
-		de_Gasgoigne	# [#13600] canon: wiki Alphonse Hercules de Gasgoigne
 		de_Gaudaron	# [#13600] canon: wiki Amalric of Gaudaron
 		d_Austray	# [#13600] canon: wiki Anthelme of Austray
 		de_Chegney	# [#13600] canon: wiki Augustine de Chegney
 		Malvoisin	# [#13600] canon: wiki Bruno Malvoisin
-		Ghislain	# [#13600] canon: wiki Casimir Ghislain
 		Vaillancourt	# [#13600] canon: wiki Berenger Vaillancourt
 		de_la_Tete_d_Or	# [#13600] canon: wiki Charles de la Tete d'Or III
 		Carrard	# [#13600] canon: wiki Leofric Carrard
@@ -212,7 +207,6 @@ bretonnian = {
 		de_Grismerie	# [#13600] canon: wiki Galleran de Grismerie
 		d_Alembencon	# [#13600] canon: wiki Gascard d'Alembencon
 		de_Moreaux	# [#13600] canon: wiki Gilles de Moreaux
-		de_Gavaudan	# [#13600] canon: wiki Gui de Gavaudan
 		du_Lacaren	# [#13600] canon: wiki Gerard du Lacaren
 		de_Raisol	# [#13600] canon: wiki Gundehar of Raisol
 		de_Beaumarchais	# [#13600] canon: wiki Jaques de Beaumarchais
@@ -227,7 +221,6 @@ bretonnian = {
 		d_Armen	# [#13600] canon: wiki Sarlat d'Armen
 		du_Bois_de_Balzac	# [#13600] canon: wiki Tybalt du Bois de Balzac
 		de_Charnorte	# [#13600] canon: wiki Elynesse of Charnorte
-		Monteaux	# [#13600] canon: wiki Adalene Monteaux
 		Duchaard	# [#13600] canon: wiki Elisse Duchaard
 		d_Outremer	# [#13600] canon: wiki Odo d'Outremer and Suliman the Saracen
 		du_Bors	# [#13600] canon: wiki Baron du Bors
@@ -236,7 +229,6 @@ bretonnian = {
 		de_Salles	# [#13600] canon: wiki Seven of Salles
 		Lamorte	# [#13600] canon: wiki Henri Lamorte
 		Rocheteau	# [#13600] canon: wiki Henri-Phillippe Rocheteau
-		Chevaux	# [#13600] canon: wiki Marianna Chevaux
 		de_Chantillon	# [#13600] canon: wiki Chantillon
 		de_Cuileux	# [#13600] canon: wiki Cuileux
 		de_Glanborielle	# [#13600] canon: wiki Glanborielle
@@ -358,13 +350,12 @@ bregonnais = {
 		Balduin	# [#13600] canon: wiki Balduin of Brionne
 		Beren	# [#13600] canon: wiki Beren of Gisoreux
 		Berenger	# [#13600] canon: wiki Berenger Vaillancourt
-		Bertelis	# [#13600] canon: wiki Bertelis of Garamont
 		Bertrand	# [#13600] canon: wiki Bertrand le Grande
 		Brocard	# [#13600] canon: wiki Brocard the Bold
 		Bruno	# [#13600] canon: wiki Bruno Malvoisin
 		Calard	# [#13600] canon: wiki Calard of Garamont
 		Carleond	# [#13600] canon: wiki Carleond of Couronne
-		Casimir	# [#13600] canon: wiki Casimir Ghislain
+		Casimir	# [#13600] INVENTED
 		Cassyon	# [#13600] canon: wiki Cassyon of Parravon
 		Chambray	# [#13600] canon: wiki Chambray D'Axauex
 		Charles	# [#13600] canon: wiki Charles de la Tete d'Or III
@@ -373,8 +364,8 @@ bregonnais = {
 		Darrepin	# [#13600] canon: wiki Darrepin the Furious
 		Edouard	# [#13600] canon: wiki Edouard Rossereux
 		Estrebert	# [#13600] canon: wiki Estrebert
-		Etienne	# [#13600] canon: wiki Etienne Edouard Villechaize
-		Eustache	# [#13600] canon: wiki Eustache of the Rusting Blade
+		Etienne	# [#13600] INVENTED
+		Eustache	# [#13600] INVENTED
 		Farabus	# [#13600] canon: wiki Farabus of Couronne
 		Fastric	# [#13600] canon: wiki Fastric Ghoulslayer
 		Florian	# [#13600] canon: wiki Florian Lamartine
@@ -391,7 +382,7 @@ bregonnais = {
 		Gefreid	# [#13600] canon: wiki Gefreid the Pure
 		Gerard	# [#13600] canon: wiki Gerard du Lacaren
 		Gilon	# [#13600] canon: wiki Gilon of Aquitaine
-		Gui	# [#13600] canon: wiki Gui de Gavaudan
+		Gui	# [#13600] INVENTED
 		Gundehar	# [#13600] canon: wiki Gundehar of Raisol
 		Gunthar	# [#13600] canon: wiki Gunthar of Garamont
 		Hagen	# [#13600] canon: wiki Hagen of Gisoreux
@@ -437,7 +428,6 @@ bregonnais = {
 		Savaric	# [#13600] canon: wiki Lord Savaric
 		Taubert	# [#13600] canon: wiki Taubert de L'Anguille
 		Taurin	# [#13600] canon: wiki Taurin the Wanderer
-		Tedbald	# [#13600] canon: wiki Tedbald the Broken
 		Theobald	# [#13600] canon: wiki Theobald II
 		Theodoric	# [#13600] canon: wiki Theodoric of Brionne
 		Theudric	# [#13600] canon: wiki Theudric of Carcassonne
@@ -450,7 +440,6 @@ bregonnais = {
 		Beoveld	# [#13600] canon: wiki Sir Beoveld
 		Borlois	# [#13600] canon: wiki Sir Borlois
 		Dagobert	# [#13600] canon: wiki Sir Dagobert
-		Maraulf	# [#13600] canon: wiki Sir Maraulf
 		Notker	# [#13600] canon: wiki Sir Notker
 		Thibault	# [#13600] canon: wiki Sir Thibault
 		Thierbalt	# [#13600] canon: wiki Sir Thierbalt
@@ -460,7 +449,7 @@ bregonnais = {
 		Isabeau Repanse Adele Blanchefleur Cerise Elienne Genevieve Heloise Isolde Jehanne
 		Mathilde Odile Perrette Sybille Yvette Alienor Constance Melisende Bertrade Guenievre
 		Clarisse Aveline
-		Adalene	# [#13600] canon: wiki Adalene Monteaux
+		Adalene	# [#13600] INVENTED
 		Anara	# [#13600] canon: wiki Anara of Garamont
 		Dhuoda	# [#13600] canon: wiki Dhuoda
 		Eleanor	# [#13600] canon: wiki Eleanor de Quenelles
@@ -468,7 +457,7 @@ bregonnais = {
 		Elisse	# [#13600] canon: wiki Elisse Duchaard
 		Gertrude	# [#13600] canon: wiki Gertrude
 		Iselda	# [#13600] canon: wiki Iselda of Aquitaine
-		Marianna	# [#13600] canon: wiki Marianna Chevaux
+		Marianna	# [#13600] INVENTED
 		Morella	# [#13600] canon: wiki Morella d'Arlette
 		Aelis	# [#13600] INVENTED
 		Agnes	# [#13600] INVENTED
@@ -507,12 +496,10 @@ bregonnais = {
 		de_Garamont de_Sangasse de_Beau_Geste de_Desfleuve de_Galliard de_la_Tour	# [#12191] canon houses (KotG, via the wiki)
 		de_Beau_Quest	# [#13600] canon: wiki Agravain de Beau Quest
 		de_Montjoie	# [#13600] canon: wiki Aloys de Montjoie
-		de_Gasgoigne	# [#13600] canon: wiki Alphonse Hercules de Gasgoigne
 		de_Gaudaron	# [#13600] canon: wiki Amalric of Gaudaron
 		d_Austray	# [#13600] canon: wiki Anthelme of Austray
 		de_Chegney	# [#13600] canon: wiki Augustine de Chegney
 		Malvoisin	# [#13600] canon: wiki Bruno Malvoisin
-		Ghislain	# [#13600] canon: wiki Casimir Ghislain
 		Vaillancourt	# [#13600] canon: wiki Berenger Vaillancourt
 		de_la_Tete_d_Or	# [#13600] canon: wiki Charles de la Tete d'Or III
 		Carrard	# [#13600] canon: wiki Leofric Carrard
@@ -523,7 +510,6 @@ bregonnais = {
 		de_Grismerie	# [#13600] canon: wiki Galleran de Grismerie
 		d_Alembencon	# [#13600] canon: wiki Gascard d'Alembencon
 		de_Moreaux	# [#13600] canon: wiki Gilles de Moreaux
-		de_Gavaudan	# [#13600] canon: wiki Gui de Gavaudan
 		du_Lacaren	# [#13600] canon: wiki Gerard du Lacaren
 		de_Raisol	# [#13600] canon: wiki Gundehar of Raisol
 		de_Beaumarchais	# [#13600] canon: wiki Jaques de Beaumarchais
@@ -538,7 +524,6 @@ bregonnais = {
 		d_Armen	# [#13600] canon: wiki Sarlat d'Armen
 		du_Bois_de_Balzac	# [#13600] canon: wiki Tybalt du Bois de Balzac
 		de_Charnorte	# [#13600] canon: wiki Elynesse of Charnorte
-		Monteaux	# [#13600] canon: wiki Adalene Monteaux
 		Duchaard	# [#13600] canon: wiki Elisse Duchaard
 		d_Outremer	# [#13600] canon: wiki Odo d'Outremer and Suliman the Saracen
 		du_Bors	# [#13600] canon: wiki Baron du Bors
@@ -547,7 +532,6 @@ bregonnais = {
 		de_Salles	# [#13600] canon: wiki Seven of Salles
 		Lamorte	# [#13600] canon: wiki Henri Lamorte
 		Rocheteau	# [#13600] canon: wiki Henri-Phillippe Rocheteau
-		Chevaux	# [#13600] canon: wiki Marianna Chevaux
 		de_Chantillon	# [#13600] canon: wiki Chantillon
 		de_Cuileux	# [#13600] canon: wiki Cuileux
 		de_Glanborielle	# [#13600] canon: wiki Glanborielle
