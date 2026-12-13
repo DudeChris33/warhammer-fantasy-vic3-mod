@@ -180,7 +180,12 @@ MERGE_FLOOR = 150
 #: join to Nippon's islands. Delta rule on the 2026-11-20 run: R = 586, A = 2,987,816 px,
 #: where A is the summed area of the regions subdivided at the province stage (not the
 #: log's "drawn zone" line): 12150 + 27 + (12150 - 586) * 115331 / 2987816 = 12623.4.
-PROVINCE_TARGET = 12623
+#: Raised 12623 -> 16745 (#13402) after Chris's Dec 9 and Dec 11 full.ora re-exports drew
+#: 19 new states (Chris, 2026-12-12: "Raise the budget and rebuild"). Left at 12623 the
+#: Old World lost about 20% of its provinces. Same rule, with R and A read from
+#: land_regions_index.json (kind "drawn": count, summed area) before and after:
+#: 564 + (12623 - 545) * 6172461 / 4607225 = 16745.3.
+PROVINCE_TARGET = 16745
 #: A province piece below this many px is swallowed into a same-region neighbour
 #: (never across a magenta boundary — the merge stays inside one region).
 MIN_PROVINCE_AREA = 120
