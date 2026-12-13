@@ -897,6 +897,7 @@ wh_errantry_war_close = {
 	remove_global_variable = wh_errantry_war_at_war
 	remove_global_variable = wh_errantry_war_target
 	set_global_variable = { name = wh_errantry_war_cooldown days = 3650 }
+	set_global_variable = { name = wh_errantry_petition_lull days = 365 }	# [#13596] no petition for a year after a war
 	if = {	# [#12199] the Redemption is over: Mousillon's journal waits thirty days for the King's spoils (4a)
 		limit = { has_global_variable = wh_mousillon_redemption_war }
 		remove_global_variable = wh_mousillon_redemption_war
@@ -1237,9 +1238,11 @@ wh_errantry_petition_refuse = {
 	wh_errantry_petition_clear = yes
 }
 
-# Country scope (the King). The petition is answered: its two records and the realm's lock come off. Never touches
+# Country scope (the King). The petition is answered: its two records and the realm's lock come off, and the realm
+# waits a year before the next petition ([#13596], Chris 2026-12-13: "1 year"). Never touches
 # wh_errantry_war_petitioner, which lives until the war's spoils are settled.
 wh_errantry_petition_clear = {
+	set_global_variable = { name = wh_errantry_petition_lull days = 365 }	# [#13596]
 	if = {
 		limit = { has_variable = wh_errantry_petitioner }
 		remove_variable = wh_errantry_petitioner

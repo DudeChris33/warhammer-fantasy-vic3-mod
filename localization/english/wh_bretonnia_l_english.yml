@@ -145,3 +145,7 @@
  wh_errantry_war.12.d:0 "Our envoys return with the King's answer: there will be no Errantry War. The court whispers that the crown cares little for the troubles of our border, and our knights grumble at their idle lances."
  wh_errantry_war.12.f:0 "\"The King's word is law, even when it is the wrong word.\""
  wh_errantry_war.12.a:0 "We shall remember this"
+
+ # #13596
+ # invented: the realm-wide one-year wait between Errantry War petitions (wh_errantry_petition_lull; length Chris, 2026-12-13)
+ wh_errantry_petition_lull_tt:0 "No petition has been answered and no Errantry War has ended within the past year"

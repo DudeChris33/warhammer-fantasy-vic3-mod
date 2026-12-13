@@ -598,7 +598,8 @@ wh_one_kingdom_progress_met = {
 # Triggers confirmed in docs/triggers.log: has_variable, has_global_variable, exists, is_subject_of.
 
 # Country scope (the duke). He may petition now (rows 1 and 8): a duke whose King could proclaim an Errantry War, his own
-# five-year wait over, no petition open in the realm and none refused within the year.
+# five-year wait over, no petition open in the realm and none refused within the year, and the realm's one-year wait
+# after the last answer or Errantry War over ([#13596]).
 wh_may_petition_errantry_war = {
 	wh_is_bretonnian_duke = yes
 	custom_tooltip = {
@@ -612,6 +613,10 @@ wh_may_petition_errantry_war = {
 	custom_tooltip = {
 		text = wh_errantry_petition_refused_tt
 		NOT = { has_global_variable = wh_errantry_petition_refused }
+	}
+	custom_tooltip = {	# [#13596]
+		text = wh_errantry_petition_lull_tt
+		NOT = { has_global_variable = wh_errantry_petition_lull }
 	}
 	overlord ?= { wh_may_proclaim_errantry_war = yes }
 }
