@@ -460,8 +460,8 @@ committed masks differ from the ones the file was saved against. Redo this step 
 4. `python mapgen/check_allowed_provinces.py --stamp "<that file>"`: it copies the file into the repo
    with UTF-8 BOM, LF and a first line `# masks: farmland=<md5> mining=<md5> forestry=<md5>`; then
    `python mapgen/check_allowed_provinces.py` must pass.
-5. Restore the base game (Steam, Verify integrity of game files; see the warning at the top) and
-   `git status` for anything else the SAVE wrote (discard it, as in the heightmap step).
+5. Restore the base game (Steam, Verify integrity of game files; see the warning at the top).
+   `git status` cannot see what the SAVE wrote outside the repo; step 6 clears the mod folder.
 6. The SAVE also rewrites the **deployed mod folder** (2026-12-13: the vegetation `.bin` files
    and 178 new ones, the 24 dynamic mesh files as editor stubs, the terrain masks, the two detail
    TGAs, `nodes.dat`, `spline_network.splnet`, and the state regions and locators reformatted).
