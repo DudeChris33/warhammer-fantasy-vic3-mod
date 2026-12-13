@@ -117,7 +117,6 @@ wh_errantry_war.3 = {
 
 	immediate = {
 		wh_errantry_war_close = yes
-		trigger_event = { id = wh_errantry_war.20 days = 1 popup = yes }	# [#13010] the spoils follow the victory
 	}
 
 	option = {
@@ -125,6 +124,7 @@ wh_errantry_war.3 = {
 		default_option = yes
 		custom_tooltip = wh_errantry_war.3.a.tt
 		wh_errantry_war_victory = yes
+		trigger_event = { id = wh_errantry_war.20 days = 1 popup = yes }	# [#13590] the spoils follow the King's answer
 	}
 }
 
@@ -159,8 +159,8 @@ wh_errantry_war.4 = {
 	}
 }
 
-# The Spoils of Errantry (row A). Root: the King who led the war, a day after "The Knights Return" (.3's immediate,
-# #13010); its trigger hides it when the war took nothing.
+# The Spoils of Errantry (row A). Root: the King who led the war, a day after he answers "The Knights Return" (.3's
+# option, #13590; from .3's immediate both landed the same day, #13010); its trigger hides it when the war took nothing.
 wh_errantry_war.20 = {
 	type = country_event
 	placement = root
