@@ -93,10 +93,12 @@
  war_goal_wh_errantry_conquest_partial:0 "Win part of [WAR_GOAL_DRAFT.GetTargetState.GetCountry.GetFlagTextIcon] [WAR_GOAL_DRAFT.GetTargetState.GetName] by Errantry"
  war_goal_wh_errantry_conquest_desc_partial:0 "[WAR_GOAL_DRAFT.GetHolder.GetName] wins the part of the [concept_state] of [WAR_GOAL_DRAFT.GetTargetState.GetName] that [WAR_GOAL_DRAFT.GetTarget.GetName] took from them"
 
- # [#13191] Total War "Thegan's Errantry" (knight) and "Knights of Origo" (land); pattern ruled by Chris 2026-12-09. The errantry realm's name (common/dynamic_country_names/03_wh_bretonnia_dynamic_names.txt): its founder's first name (var:wh_errantry_founder), else the land. Adjective "Errant": invented.
- dyn_c_wh_errantry_realm:0 "[SelectLocalization( SCOPE.sCountry('actor').MakeScope.Var('wh_errantry_founder').IsSet, 'dyn_c_wh_errantry_realm_knight', 'dyn_c_wh_errantry_realm_land' )]"
- dyn_c_wh_errantry_realm_knight:0 "[SCOPE.sCountry('actor').MakeScope.Var('wh_errantry_founder').GetCharacter.GetFirstNamePossessive] Errantry"
- dyn_c_wh_errantry_realm_land:0 "Knights of $NAME$"
+ # [#13191] Total War "Thegan's Errantry"; pattern ruled by Chris 2026-12-09. The errantry realm's name (common/dynamic_country_names/03_wh_bretonnia_dynamic_names.txt): its founder's first name, one key per name slot. [#13588] A country name has no scope, so it reads the global record wh_errantry_founder_N (vanilla reads globals so in marx_events.2.d); a realm with no founder keeps its land's name. Adjective "Errant": invented.
+ dyn_c_wh_errantry_realm_1:0 "[GetGlobalVariable('wh_errantry_founder_1').GetCharacter.GetFirstNamePossessive] Errantry"
+ dyn_c_wh_errantry_realm_2:0 "[GetGlobalVariable('wh_errantry_founder_2').GetCharacter.GetFirstNamePossessive] Errantry"
+ dyn_c_wh_errantry_realm_3:0 "[GetGlobalVariable('wh_errantry_founder_3').GetCharacter.GetFirstNamePossessive] Errantry"
+ dyn_c_wh_errantry_realm_4:0 "[GetGlobalVariable('wh_errantry_founder_4').GetCharacter.GetFirstNamePossessive] Errantry"
+ dyn_c_wh_errantry_realm_5:0 "[GetGlobalVariable('wh_errantry_founder_5').GetCharacter.GetFirstNamePossessive] Errantry"
  dyn_c_wh_errantry_realm_adj:0 "Errant"
 
  # invented: the King's choice over the Errantry War's spoils (wh_errantry_war.20, row A) and the duke's notice (wh_errantry_war.21, row C); canon frame: "every knight can win higher status and keep what he conquers"

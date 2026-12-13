@@ -2,24 +2,98 @@
 # administrations (00_dynamic_country_names.txt:987-1050). This is the mod's only DEFAULT block here.
 
 DEFAULT = {
-	# An errantry realm (wh_errantry_realm, set by wh_errantry_found_realm) is "<knight>'s Errantry" after its founder, or
-	# "Knights of <land>" when the name text cannot read him (loc keys dyn_c_wh_errantry_realm*). Total War precedent:
-	# "Thegan's Errantry" (knight) and "Knights of Origo" (land); pattern ruled by Chris 2026-12-09 [#13191].
-	# [#13191] The second pilot load showed the land's own name ("Massif Orcal"): the name was most likely read at creation,
-	# before on_created set wh_errantry_realm (inferred, not verified). The capital's wh_errantry_spoils is already set then
-	# (cleared at the end of wh_errantry_found_realm), so the trigger also matches on it. No overlord prefix: the knight is.
+	# An errantry realm is "<knight>'s Errantry" after its founder (loc keys dyn_c_wh_errantry_realm_1 to _5), or its
+	# land's own name when it has none. Total War precedent: "Thegan's Errantry"; pattern ruled by Chris 2026-12-09 [#13191].
+	# [#13588] A country name is drawn with no scope at all, so it reads the founder from the global record
+	# wh_errantry_founder_N, one of five slots set by wh_errantry_found_realm. The name may be read at creation, before
+	# on_created copies the slot to the realm (#13191, inferred), so the capital's slot marker matches too. Only a slot
+	# marker matches, never wh_errantry_spoils: that one also matched Mousillon restored on a spoils seat (PILOT M5).
+	# No overlord prefix: the knight is.
 	dynamic_country_name = {
-		name = dyn_c_wh_errantry_realm
+		name = dyn_c_wh_errantry_realm_1
 		adjective = dyn_c_wh_errantry_realm_adj
 
 		priority = 100
 
 		trigger = {
 			exists = scope:actor
+			has_global_variable = wh_errantry_founder_1
 			scope:actor ?= {
 				OR = {
-					has_variable = wh_errantry_realm
-					capital ?= { has_variable = wh_errantry_spoils }
+					has_variable = wh_errantry_slot_1
+					capital ?= { has_variable = wh_errantry_slot_1 }
+				}
+			}
+		}
+	}
+
+	dynamic_country_name = {
+		name = dyn_c_wh_errantry_realm_2
+		adjective = dyn_c_wh_errantry_realm_adj
+
+		priority = 100
+
+		trigger = {
+			exists = scope:actor
+			has_global_variable = wh_errantry_founder_2
+			scope:actor ?= {
+				OR = {
+					has_variable = wh_errantry_slot_2
+					capital ?= { has_variable = wh_errantry_slot_2 }
+				}
+			}
+		}
+	}
+
+	dynamic_country_name = {
+		name = dyn_c_wh_errantry_realm_3
+		adjective = dyn_c_wh_errantry_realm_adj
+
+		priority = 100
+
+		trigger = {
+			exists = scope:actor
+			has_global_variable = wh_errantry_founder_3
+			scope:actor ?= {
+				OR = {
+					has_variable = wh_errantry_slot_3
+					capital ?= { has_variable = wh_errantry_slot_3 }
+				}
+			}
+		}
+	}
+
+	dynamic_country_name = {
+		name = dyn_c_wh_errantry_realm_4
+		adjective = dyn_c_wh_errantry_realm_adj
+
+		priority = 100
+
+		trigger = {
+			exists = scope:actor
+			has_global_variable = wh_errantry_founder_4
+			scope:actor ?= {
+				OR = {
+					has_variable = wh_errantry_slot_4
+					capital ?= { has_variable = wh_errantry_slot_4 }
+				}
+			}
+		}
+	}
+
+	dynamic_country_name = {
+		name = dyn_c_wh_errantry_realm_5
+		adjective = dyn_c_wh_errantry_realm_adj
+
+		priority = 100
+
+		trigger = {
+			exists = scope:actor
+			has_global_variable = wh_errantry_founder_5
+			scope:actor ?= {
+				OR = {
+					has_variable = wh_errantry_slot_5
+					capital ?= { has_variable = wh_errantry_slot_5 }
 				}
 			}
 		}
