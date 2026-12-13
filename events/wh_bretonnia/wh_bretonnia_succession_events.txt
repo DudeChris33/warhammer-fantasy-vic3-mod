@@ -323,8 +323,8 @@ wh_bretonnia_succession.8 = {
 
 # [#13190] The Heir Brings Home the Grail (Chris, 2026-12-10, question 2138: "A, but also B"): the heir of a ruler who
 # reigns Uncrowned and can never take the vow has won the Grail, and the Fay Enchantress crowns him. Fired by
-# wh_crown_grail_won from wh_bretonnia_grail_quest.10, which has already made him a Grail Knight. wh_fay_crowning is not
-# set, so the accession hook (wh_crown_on_new_ruler) ends the Uncrowned modifier and, he being fit, fires nothing more;
+# wh_crown_grail_won from wh_bretonnia_grail_quest.10, which has already made him a Grail Knight. The new King carries
+# no wh_fay_crowning mark, so the accession hook (wh_crown_on_new_ruler) ends the Uncrowned modifier and, he being fit, fires nothing more;
 # the modifier is ended here too as a guard. The new King is read as the country's heir (wh_crown_grail_won fires .9
 # only when the Grail Knight is the heir), not as scope:wh_grail_knight, which is saved in another event; with no heir
 # nothing changes. The one who stepped aside stays at court with no title. INVENTED on the loremaster's verdict of
