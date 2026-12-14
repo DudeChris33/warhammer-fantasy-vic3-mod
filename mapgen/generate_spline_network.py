@@ -33,7 +33,8 @@ spacing on routed land strips is 8.4 px). Every land road is ``LAND_SPLINE_TYPE`
 
 The **naval layer** (harbour hubs ``0x800000 + state * 100``, naval and coastal
 naval strips with their intermediates, and their lookups) comes from the map
-editor's naval-mode ``AppendAssets`` and is kept byte-for-byte as data: it is
+editor's naval-mode ``AppendAssets`` and is kept byte-for-byte as data, except
+that an anchor x off the canvas is wrapped onto it (#13636): it is
 read from the shipped file, or once from ``--naval-from <path>``
 (``mapgen/MAP_RUNBOOK.md``, "Route network"). The writer refuses a naval layer
 whose harbours are not exactly the current port states plus the passable sea
@@ -324,6 +325,16 @@ def naval_layer(net: Network) -> Network:
     for aid, pos in net.anchors.items():
         if is_harbour(aid) or (aid >= INTERMEDIATE_BASE and aid in used):
             nav.anchors[aid] = pos
+    # [#13636] The editor places the harbour of a sea zone that straddles the
+    # seam at its wrapped centroid, which can land off the canvas (negative x),
+    # outside the navmesh (jomini_spline_network_navmesh.cpp:1183). Wrap it back.
+    for aid in sorted(nav.anchors):
+        xb, zb = nav.anchors[aid]
+        (x,) = struct.unpack("<f", xb)
+        if not 0 <= x < CANVAS_W:
+            wrapped = x % CANVAS_W
+            print(f"note: naval anchor {aid} x {x} -> {wrapped} (off the canvas; wrapped)")
+            nav.anchors[aid] = (f32(wrapped), zb)
     for k, sids in net.lookups.items():
         if all(s in nav.strips for s in sids):
             nav.lookups[k] = sids

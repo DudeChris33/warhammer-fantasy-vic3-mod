@@ -417,7 +417,10 @@ rewrites just those key cells (anchors are never touched).
 `gfx/map/spline_network/spline_network.splnet` is written by `mapgen/generate_spline_network.py`
 (#9555). The script owns the land layer: hubs at our locators, an in-state star and one routed
 road per adjacent state pair. It keeps the naval layer (harbour hubs, sea lanes) that the map
-editor generates, unchanged. Re-run the naval step only when sea zones, ports or state ids
+editor generates, unchanged, except that an anchor the editor places off the canvas is wrapped
+onto it (#13636). The naval step itself still logs `hub anchor 300000 of type 1 is outside
+navigation mesh` for the Sea of Rage (sea state 3000, which straddles the seam); that is expected,
+and the writer moves the point back onto the map. Re-run the naval step only when sea zones, ports or state ids
 change; the writer then refuses with "naval layer is stale for the current map" until it is done:
 
 1. Close the game, `.\deploy.ps1` (so the editor sees the current map). The deployed
