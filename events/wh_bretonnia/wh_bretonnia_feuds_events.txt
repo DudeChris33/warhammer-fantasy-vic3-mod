@@ -6,9 +6,9 @@
 # the WFRP2 2522 standing feuds (KotG), Earl Adalbert of the March (KotG pp.67-70), trial by combat as the one lawful
 # sword between knights, Louen's four tournaments a year. Every rule and number is INVENTED (Chris, 2026-12-05: "Accept
 # as written"). The settlements are scripted effects in common/scripted_effects/02_wh_bretonnia_effects.txt (# #12198).
-# Effects confirmed in docs/effects.log: save_scope_as, random_list, random_country, random_scope_state, add_treasury,
-# change_relations, add_modifier, set_global_variable, add_liberty_desire, every_country, add_radicals_in_state,
-# add_loyalists_in_state, remove_variable.
+# Effects confirmed in docs/effects.log: save_scope_as, add_treasury, change_relations, add_modifier,
+# set_global_variable, add_liberty_desire, every_country, add_radicals_in_state, add_loyalists_in_state,
+# remove_variable. Trigger: exists (docs/triggers.log:1925).
 
 # F1-F4: a feud reaches the King. Root is the crown holder; scope:wh_feud_a and scope:wh_feud_b are the two dukes.
 # He rules for one side, sends the matter to trial by combat, or lets it fester. Both dukes hear the outcome (.20).
@@ -124,8 +124,8 @@ wh_bretonnia_feuds.2 = {
 	}
 }
 
-# F3: Montfort's foothill lords push into Bastonne or Quenelles (WFRP2 2522 hook, KotG). The other duke is a seeded pick
-# among the valid pairs.
+# F3: Montfort's foothill lords push into Bastonne or Quenelles (WFRP2 2522 hook, KotG). The other duke is picked by
+# wh_feud_raise_foothills before the event fires [#13633].
 wh_bretonnia_feuds.3 = {
 	type = country_event
 	placement = root
@@ -147,20 +147,8 @@ wh_bretonnia_feuds.3 = {
 	trigger = {
 		wh_holds_bretonnian_crown = yes
 		wh_feud_foothills_valid = yes
-	}
-
-	immediate = {
-		c:MNF = { save_scope_as = wh_feud_a }
-		random_list = {
-			1 = {
-				trigger = { wh_feud_pair_valid = { A = MNF B = BAS } }
-				c:BAS = { save_scope_as = wh_feud_b }
-			}
-			1 = {
-				trigger = { wh_feud_pair_valid = { A = MNF B = QUE } }
-				c:QUE = { save_scope_as = wh_feud_b }
-			}
-		}
+		exists = scope:wh_feud_a  # [#13633]
+		scope:wh_feud_b ?= { wh_is_foothills_rival = yes }
 	}
 
 	option = {
@@ -189,7 +177,8 @@ wh_bretonnia_feuds.3 = {
 	}
 }
 
-# F4: Parravon's tolls (WFRP2 2522 hook, KotG). The other duke is a seeded pick among Parravon's neighbours. Beside the
+# F4: Parravon's tolls (WFRP2 2522 hook, KotG). The other duke is one of Parravon's neighbours, picked by
+# wh_feud_raise_parravon before the event fires [#13633]. Beside the
 # three settlements, the King may order the toll lifted: Parravon pays, and the two dukes are reconciled.
 wh_bretonnia_feuds.4 = {
 	type = country_event
@@ -212,14 +201,8 @@ wh_bretonnia_feuds.4 = {
 	trigger = {
 		wh_holds_bretonnian_crown = yes
 		wh_feud_parravon_valid = yes
-	}
-
-	immediate = {
-		c:PAR = { save_scope_as = wh_feud_a }
-		random_country = {
-			limit = { wh_is_parravon_toll_neighbour = yes }
-			save_scope_as = wh_feud_b
-		}
+		exists = scope:wh_feud_a  # [#13633]
+		scope:wh_feud_b ?= { wh_is_parravon_toll_neighbour = yes }
 	}
 
 	option = {
@@ -284,12 +267,9 @@ wh_bretonnia_feuds.5 = {
 	trigger = {
 		this = c:LYO
 		wh_feud_lyonesse_valid = yes
-	}
-
-	immediate = {
-		random_scope_state = {
-			limit = { state_region = s:STATE_MOUSILLON }
-			save_scope_as = wh_lyonesse_south
+		scope:wh_lyonesse_south ?= {  # [#13633] picked by wh_feud_raise_lyonesse before the event fires
+			state_region = s:STATE_MOUSILLON
+			owner = root
 		}
 	}
 

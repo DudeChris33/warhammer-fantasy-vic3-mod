@@ -245,6 +245,21 @@ wh_feud_foothills_valid = {
 	}
 }
 
+# Country scope. Bastonne or Quenelles while it and Montfort are a feud the King can judge: the other side of F3. Some
+# country passes this exactly when wh_feud_foothills_valid is true. [#13633]
+wh_is_foothills_rival = {
+	OR = {
+		AND = {
+			c:BAS ?= this
+			wh_feud_pair_valid = { A = MNF B = BAS }
+		}
+		AND = {
+			c:QUE ?= this
+			wh_feud_pair_valid = { A = MNF B = QUE }
+		}
+	}
+}
+
 # Any scope. Parravon's tolls (F4): Parravon is a duke, and another duke borders it.
 wh_feud_parravon_valid = {
 	c:PAR ?= {
