@@ -12,7 +12,7 @@
       "lawgroup_navy_model": "law_merchant_navy",
       "lawgroup_colonization": "law_no_colonial_affairs",
       "lawgroup_economic_system": "law_interventionism",
-      "lawgroup_trade_policy": "law_isolationism",
+      "lawgroup_trade_policy": "law_protectionism",
       "lawgroup_taxation": "law_land_based_taxation",
       "lawgroup_land_reform": "law_tenant_farmers",
       "lawgroup_policing": "law_dedicated_police",
@@ -45,7 +45,7 @@
       "ig_armed_forces": "Infernal Guard"
     },
     "source": "canon: Forge World Tamurkhan: The Throne of Chaos (Chaos Dwarf army list and background): rule by Sorcerer-Prophets of Hashut, slave-driven hell-forges, Overseer castes, Infernal Guard; TW:WH3 Chaos Dwarfs",
-    "why": "A theocracy of the Priests of Hashut over a caste of Overseers and Daemonsmiths: state-run industry, slave economy, censorship and police-terror, forge-armed standing regiments; trade policy is isolationism because the Chaos Dwarf preset lacks stock_exchange, which protectionism needs (#8459)"
+    "why": "A theocracy of the Priests of Hashut over a caste of Overseers and Daemonsmiths: state-run industry, slave economy, censorship and police-terror, forge-armed standing regiments; trade policy is protectionism (Chris 2026-12-13), its stock_exchange granted to GOR, MZN and UZK in starting_tech_extras.json because the Chaos Dwarf preset lacks it"
   },
   "tags": {
     "DLO": {
@@ -59,7 +59,16 @@
     },
     "MZN": {
       "confidence": "high",
-      "note": "Chaos Dwarf city; baseline unchanged. The secret police (central_archives) is dropped: the Chaos Dwarf preset lacks that tech, and the baseline dedicated police and censorship carry the tone (#8459)."
+      "note": "Chaos Dwarf city; baseline plus the secret police, its central_archives granted in starting_tech_extras.json (Chris 2026-12-13).",
+      "laws": {
+        "lawgroup_internal_security": "law_secret_police"
+      },
+      "justify": {
+        "laws.lawgroup_internal_security": {
+          "source": "inferred (Chris 2026-12-13)",
+          "why": "Mingol Zharr-Naggrund, seat of the Sorcerer-Prophets, keeps a secret police over its slaves and castes; the Chaos Dwarf preset lacks central_archives, so MZN gets it as an extra."
+        }
+      }
     },
     "UZK": {
       "confidence": "medium",

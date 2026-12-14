@@ -153,11 +153,10 @@
     "BRG": {
       "profile": "lustrian_colony",
       "confidence": "low",
-      "note": "Bretonnian colony Bregonne (#12202): lustrian_colony package, plus the Bretonnian estates law its social hierarchy needs and the Knight's Vow army law (#13356).",
+      "note": "Bretonnian colony Bregonne (#12202): lustrian_colony package, plus the Bretonnian estates law its social hierarchy needs and the Knight's Vow army law (#13356). Keeps the profile's religious schools: the Brettonia preset lacks rationalism, so BRG gets it in starting_tech_extras.json (Chris 2026-12-13).",
       "laws": {
         "lawgroup_army_model": "law_knights_vow",
-        "lawgroup_bretonnian_estates": "law_peasants_duty_enforced",
-        "lawgroup_education_system": "law_no_schools"
+        "lawgroup_bretonnian_estates": "law_peasants_duty_enforced"
       },
       "justify": {
         "laws.lawgroup_army_model": {
@@ -167,10 +166,6 @@
         "laws.lawgroup_bretonnian_estates": {
           "source": "inferred (#12202: BRG names social_hierarchy = bretonnian_estates in 19_lustria.txt, as every Bretonnian realm, peoples.md)",
           "why": "The estates law group is linked to the bretonnian_estates hierarchy, so a tag naming it needs the group; law_peasants_duty_enforced is the Bretonnian baseline (03_brettonia.json)."
-        },
-        "laws.lawgroup_education_system": {
-          "source": "validate_country_history.py (#12202)",
-          "why": "The profile's law_religious_schools needs rationalism, which the Brettonia preset lacks (the colonies TLC and ESC take the Southern one); law_no_schools is the Bretonnian baseline (03_brettonia.json)."
         }
       }
     },

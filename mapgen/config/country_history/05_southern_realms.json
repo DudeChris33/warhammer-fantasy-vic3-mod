@@ -261,16 +261,7 @@
     "UVE": {
       "profile": "border_prince",
       "confidence": "low",
-      "note": "Kislevite-cultured Border Princes town; package as other princes.",
-      "laws": {
-        "lawgroup_church_and_state": "law_state_religion"
-      },
-      "justify": {
-        "laws.lawgroup_church_and_state": {
-          "source": "derived: effect_starting_technology_kislev_tech lacks rationalism, which law_freedom_of_conscience needs (#8459)",
-          "why": "Uvetovsk's Kislevite culture starts without rationalism, so it keeps the established church; the other Border Princes (southern preset) keep freedom of conscience."
-        }
-      }
+      "note": "Kislevite-cultured Border Princes town; package as other princes, freedom of conscience included: the Kislev preset lacks rationalism, so UVE gets it in starting_tech_extras.json (Chris 2026-12-13)."
     },
     "VER": {
       "confidence": "low",
