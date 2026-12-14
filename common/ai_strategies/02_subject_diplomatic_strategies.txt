@@ -140,6 +140,10 @@
 	possible = {
 		is_subject = yes
 		liberty_desire >= 50
+		# [#13635] A Bretonnian duke's liberty desire is the wish for a better King, never for none (Chris, 2026-12-14):
+		# no AI Dukedom or Royal Dukedom seeks to break free. Its pressure is wh_dukes_want_better_king.
+		NOT = { is_subject_type = subject_type_wh_dukedom }
+		NOT = { is_subject_type = subject_type_wh_royal_duchy }
 	}
 
 	weight = {

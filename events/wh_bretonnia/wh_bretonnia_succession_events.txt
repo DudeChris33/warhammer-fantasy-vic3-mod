@@ -10,7 +10,8 @@
 # (random_subject_or_below), weighted by the duke's relations with the crown: the peers' vote, folded in (table line 3).
 # Effects confirmed in docs/effects.log: random_subject_or_below, save_scope_as, play_as. Triggers (docs/triggers.log):
 # any_subject_or_below, has_modifier, is_player, is_ai. Event targets (docs/event_targets.log): ruler, overlord,
-# relations.
+# relations. [#13635] Also set_variable (docs/effects.log:4933), remove_variable (4380), and the trigger has_variable
+# (docs/triggers.log:3277); scripted effect wh_dukes_welcome_new_king (02_wh_bretonnia_effects.txt).
 
 # The Fay Enchantress Chooses (table line 3): the new King has not drunk from the Grail, and a Grail Knight duke is
 # crowned in his place. The player King is told; the choice is the Fay's (table line 6).
@@ -19,7 +20,18 @@ wh_bretonnia_succession.1 = {
 	placement = root
 
 	title = wh_bretonnia_succession.1.t
-	desc = wh_bretonnia_succession.1.d
+	desc = {
+		first_valid = {
+			triggered_desc = {	# [#13635] the peers have lost faith in the house (wh_crown_on_new_ruler)
+				desc = wh_bretonnia_succession.1.d_peers
+				trigger = { has_variable = wh_fay_peers_call }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_succession.1.d
+				trigger = { always = yes }
+			}
+		}
+	}
 	flavor = wh_bretonnia_succession.1.f
 
 	event_image = {
@@ -68,6 +80,10 @@ wh_bretonnia_succession.1 = {
 		name = wh_bretonnia_succession.1.a
 		default_option = yes
 		wh_fay_crowns_duke = yes
+		if = {	# [#13635]
+			limit = { has_variable = wh_fay_peers_call }
+			remove_variable = wh_fay_peers_call
+		}
 	}
 }
 
@@ -155,6 +171,7 @@ wh_bretonnia_succession.3 = {
 		name = wh_bretonnia_succession.3.a
 		default_option = yes
 		wh_uncrowned_king_end = yes
+		wh_dukes_welcome_new_king = yes	# [#13635] crowned at last: the dukes welcome him now
 	}
 }
 
@@ -333,9 +350,9 @@ wh_bretonnia_succession.8 = {
 
 # [#13190] The Heir Brings Home the Grail (Chris, 2026-12-10, question 2138: "A, but also B"): the heir of a ruler who
 # reigns Uncrowned and can never take the vow has won the Grail, and the Fay Enchantress crowns him. Fired by
-# wh_crown_grail_won from wh_bretonnia_grail_quest.10, which has already made him a Grail Knight. The new King carries
-# no wh_fay_crowning mark, so the accession hook (wh_crown_on_new_ruler) ends the Uncrowned modifier and, he being fit, fires nothing more;
-# the modifier is ended here too as a guard. The new King is read as the country's heir (wh_crown_grail_won fires .9
+# wh_crown_grail_won from wh_bretonnia_grail_quest.10, which has already made him a Grail Knight. [#13635] The new King
+# carries the wh_fay_crowning mark, so the accession hook (wh_crown_on_new_ruler) passes him: the option itself ends any
+# Royal Dukedom and the Uncrowned modifier and gives the dukes' welcome. The new King is read as the country's heir (wh_crown_grail_won fires .9
 # only when the Grail Knight is the heir), not as scope:wh_grail_knight, which is saved in another event; with no heir
 # nothing changes. The one who stepped aside stays at court with no title. INVENTED on the loremaster's verdict of
 # 2026-12-09 (a regent may hold the crown in the heir's name). Effects confirmed in docs/effects.log:
@@ -373,8 +390,15 @@ wh_bretonnia_succession.9 = {
 		default_option = yes
 		if = {
 			limit = { exists = scope:wh_new_king }
-			scope:wh_new_king = { set_character_as_ruler = yes }
+			# [#13635] Marked as the Fay's own crowning marks her man (#13591), so the accession hook passes him and the
+			# dukes' discontent cannot pass over a King the Fay has just crowned; the welcome is given here instead.
+			scope:wh_new_king = {
+				set_variable = { name = wh_fay_crowning days = 7 }
+				set_character_as_ruler = yes
+			}
+			wh_royal_duchy_end = yes	# [#13635] what the skipped hook would have done; a no-op with none recorded
 			wh_uncrowned_king_end = yes
+			wh_dukes_welcome_new_king = yes	# [#13635]
 		}
 	}
 }
