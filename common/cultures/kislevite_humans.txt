@@ -5,7 +5,8 @@
 #   heritage   — a heritage discrimination-trait id from common/discrimination_traits/00_heritages.txt.
 #   language   — a language discrimination-trait id from common/discrimination_traits/01_languages.txt.
 #                heritage and language are SEPARATE top-level culture fields, each taking a single id.
-#   traditions — required field; an empty block is valid and is what this mod uses for now.
+#   traditions — required field; a tradition id from common/discrimination_traits/03_traditions.txt, or empty.
+#                Both cultures carry tradition_scythian, shared with the Kurgan: Scythian descent, not kinship.
 #   obsessions — goods ids; empty until this mod authors common/goods/.
 #   noble_last_names / male_regal_first_names / female_regal_first_names are OPTIONAL (confirmed
 #                against vanilla, where many cultures omit them) and are used here only for the
@@ -29,7 +30,7 @@ gospodar = {
 
 	obsessions = { }
 
-	traditions = { }
+	traditions = { tradition_scythian }
 
 	male_common_first_names = {
 		Boris Kazimir Fyodor Mikhail Dmitri Yevgeni Vladimir Radomir Grigori Bogdan
@@ -78,7 +79,7 @@ ungol = {
 
 	obsessions = { }
 
-	traditions = { }
+	traditions = { tradition_scythian }
 
 	male_common_first_names = {
 		Aydar Bekhan Chagan Dorgan Ergun Iskar Karsan Mirek Nogai Orkhan

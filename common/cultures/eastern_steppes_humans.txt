@@ -11,9 +11,11 @@
 #   language   - sphere_kurgan, in its own sphere_group_kurgan (01_languages.txt). INVENTED name: canon names no everyday
 #                marauder tongue ("Dark Tongue" is the Chaos ritual language and is not used here).
 #                heritage and language are SEPARATE top-level culture fields, each taking a single id.
-#   traditions - required field; an empty block is valid and is what this mod uses for now.
+#   traditions - tradition_scythian (common/discrimination_traits/03_traditions.txt), shared with the Kislevite
+#                gospodar and ungol: the Scythians are the ancestors of the Kurgan and the Gospodars.
 #   obsessions - goods ids; empty until this mod authors common/goods/.
-# The Kurgan get their own heritage and language groups: kin to no one, so they gain none of the +20 / +15 citizenship
+# The Kurgan get their own heritage and language groups: kin to no one (the shared Scythian tradition gives only the
+# smaller tradition acceptance with Kislevites), so they gain none of the +20 / +15 citizenship
 # acceptance a shared trait or trait group gives with Norscans or Old World humans (common/laws/00_citizenship.txt).
 # Kinship with the Norse already comes through the shared chaos_undivided religion.
 # graphics/ethnicities - vanilla ships NO Kurgan portrait set. east_asian + central_asian is a deliberate STAND-IN (the
@@ -41,7 +43,7 @@ kurgan = {
 
 	obsessions = { }
 
-	traditions = { }
+	traditions = { tradition_scythian }
 
 	male_common_first_names = {
 		Khorgar Zhatuk Ulgrak Bardek Tarkhul Vorsag Durgai Kesharr Ogruk Tuvak

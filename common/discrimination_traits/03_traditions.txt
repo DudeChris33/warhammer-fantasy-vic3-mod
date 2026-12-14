@@ -1,0 +1,14 @@
+﻿# Traditions (type = tradition). Vanilla shape (game/common/discrimination_traits/02_traditions.txt): no trait group.
+# A shared tradition links cultures across heritage groups without making them kin: under the citizenship laws it
+# adds country_acceptance_shared_tradition_trait_add (common/laws/00_citizenship.txt: +15 national supremacy, +20
+# racial segregation, +25 cultural exclusion and subjecthood, +10 ethnostate and multicultural). Vanilla precedent:
+# kalmyk keeps heritage_mongolian but carries tradition_russosphere.
+
+# Scythian - descent from the Scythians, the first horse-nomads of the Eastern Steppes, ancestors of the Kurgan and
+# the Gospodars (Riders of the Dead ch. VI). The Gospodars were once a branch of the Kurgan (WFRP2 Realm of the Ice
+# Queen pp. 16-21); northern Kislevites keep Dolgan and Khazag customs (WFRP2 Tome of Corruption p. 151), and the Dolgan
+# share customs with both Gospodars and Ungols (Realm of the Ice Queen p. 16). Carried by gospodar, ungol and kurgan.
+# Heritage is left alone on purpose: Kislevites stay Old World humans, kin to the Empire.
+tradition_scythian = {
+	type = tradition
+}
