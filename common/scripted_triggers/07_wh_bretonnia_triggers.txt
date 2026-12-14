@@ -154,7 +154,7 @@ wh_can_be_knighted = {
 # Character scope. Who may take the Questing Vow (table line 19, decision 2): a Knight of the Realm, or a Questing Knight
 # home unworthy, who is a general or the heir, never the ruler (for a duke the vow is abdication; succession is #12197).
 # [#12197] One ruler may ride: an Uncrowned King (wh_uncrowned_king), who must win the Grail to be crowned (design
-# table line 4). The modifier test is written out, not wh_is_uncrowned_king, which is defined further down.
+# table line 4). [#13631] Read through wh_has_uncrowned_modifier (the King's or the Queen's modifier).
 wh_can_ride_grail_quest = {
 	OR = {
 		has_trait = wh_knight_of_the_realm
@@ -165,12 +165,12 @@ wh_can_ride_grail_quest = {
 		is_heir_of_own_country = yes
 		AND = {  # [#12197]
 			is_ruler_of_own_country = yes
-			owner ?= { has_modifier = wh_uncrowned_king }
+			owner ?= { wh_has_uncrowned_modifier = yes }  # [#13631]
 		}
 	}
 	OR = {  # [#12197] was: is_ruler_of_own_country = no
 		is_ruler_of_own_country = no
-		owner ?= { has_modifier = wh_uncrowned_king }
+		owner ?= { wh_has_uncrowned_modifier = yes }  # [#13631]
 	}
 	is_female = no
 	is_busy = no
@@ -417,7 +417,7 @@ wh_is_fit_to_be_king = {
 # Character scope. The King who rules uncrowned until he wins the Grail (design table line 4).
 wh_is_uncrowned_king = {
 	is_ruler_of_own_country = yes
-	owner ?= { has_modifier = wh_uncrowned_king }
+	owner ?= { wh_has_uncrowned_modifier = yes }  # [#13631]
 }
 
 # [#13190] Character scope. A ruler who can never take the Questing Vow (wh_can_ride_grail_quest): a woman (knighthood
@@ -739,4 +739,15 @@ wh_mallobaude_may_declare = {
 # Any scope. Mallobaude's war (dp_wh_mallobaude_war) is still running.
 wh_mallobaude_war_runs = {
 	any_diplomatic_play = { is_diplomatic_play_type = dp_wh_mallobaude_war }
+}
+
+# #13631 -------------------------------------------------------------------------------------------------------------
+# Country scope. The ruler reigns uncrowned: the crown holder carries wh_uncrowned_king, or wh_uncrowned_queen for a
+# woman (wh_uncrowned_king_begin picks one). Every "uncrowned" read goes through here. Trigger confirmed in
+# docs/triggers.log: has_modifier (2752).
+wh_has_uncrowned_modifier = {
+	OR = {
+		has_modifier = wh_uncrowned_king
+		has_modifier = wh_uncrowned_queen
+	}
 }
