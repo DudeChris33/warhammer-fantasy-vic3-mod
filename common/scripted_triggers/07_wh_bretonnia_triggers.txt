@@ -770,15 +770,15 @@ wh_has_uncrowned_modifier = {
 # #13635 -------------------------------------------------------------------------------------------------------------
 # Country scope (the crown holder). The dukes want a better King (Chris, 2026-12-14: "The liberty desire of monarchy
 # dukes should represent their desire for a new better king, not for no king at all"): at least half of the crown's
-# direct subjects are Dukedoms at liberty desire 50 or more. The share counts every direct subject (the Royal Dukedom
+# direct subjects are Dukedoms at liberty desire 60 or more. The share counts every direct subject (the Royal Dukedom
 # and any errantry fief count as content), so with twelve Dukedoms and a Royal Dukedom it takes seven. INVENTED: the
-# half and the 50 (the line where the AI's break_free strategy used to open). Read by wh_crown_on_new_ruler at a Grail
-# Knight's accession. Triggers confirmed in docs/triggers.log: any_direct_subject with percent (206), is_subject_type
+# half and the 60, above the 50 every pact starts at (vanilla INITIAL_LIBERTY_DESIRE, 00_defines.txt), so a fresh
+# realm does not meet it (Meghana, 2026-12-14). Read by wh_crown_on_new_ruler at a Grail Knight's accession. Triggers confirmed in docs/triggers.log: any_direct_subject with percent (206), is_subject_type
 # (4950), liberty_desire (5246).
 wh_dukes_want_better_king = {
 	any_direct_subject = {
 		percent >= 0.5
 		is_subject_type = subject_type_wh_dukedom
-		liberty_desire >= 50
+		liberty_desire >= 60
 	}
 }
