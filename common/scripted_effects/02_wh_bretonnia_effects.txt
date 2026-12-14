@@ -775,7 +775,7 @@ wh_crown_grail_won = {
 
 # [#13190] Country scope (the crown holder): way out A. A ruler who reigns Uncrowned and can never take the vow is
 # replaced by a Grail Knight duke of the Fay Enchantress's choosing (.1, unchanged: the same test as its trigger, the
-# seeded draw, wh_fay_crowns_duke). Called yearly (wh_bretonnia_succession_on_yearly_pulse_country) and when a duke wins
+# seeded draw, wh_fay_crowns_duke). Called a week after the yearly pulse (wh_bretonnia_succession.10, #13634) and when a duke wins
 # the Grail (wh_crown_grail_won). The Fay waits while the ruler's heir rides on the Grail Quest, so way out B is not
 # pre-empted (Meghana's call, 2026-12-10). .1 changes the ruler, so it fires once. Loremaster, 2026-12-09: with no
 # worthy heir, the Fay Enchantress chooses. Triggers confirmed in docs/triggers.log: has_modifier (2752),
