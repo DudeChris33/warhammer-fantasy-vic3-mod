@@ -438,3 +438,36 @@ change; the writer then refuses with "naval layer is stale for the current map" 
 
 About a fifth of the editor's naval paths fail on this map (#9784). A harbour left with no lane
 on an island state with no land neighbour logs `travel_connection_definition.cpp:252`.
+
+
+## Allowed provinces (map editor SAVE)
+
+`common/terrain_manipulators/provinces/allowed_provinces.txt` (#13606) lists, per dynamic mask
+(`mask_dynamic_farmland`, `_mining`, `_forestry`), a `checksum` of the mask and the provinces the
+terrain manipulators may paint. Only the editor writes it: its province numbering and checksum were
+not reproduced offline (2026-12-13). When the file does not match the masks the game loads, it
+logs `terrain_manipulator.cpp:150` ("go to the map_editor and hit SAVE") at the main menu and
+again at game start. `python mapgen/check_allowed_provinces.py` (offline gate) fails once
+committed masks differ from the ones the file was saved against. Redo this step after any
+`generate_dynamic_masks.py` regen whose masks are committed:
+
+1. Close the game, `.\deploy.ps1`.
+2. Launch the map editor with the mod; once the map has loaded, **Save**.
+3. Find the file the editor wrote: on 2026-11-29 (the heightmap repack) it was the **base game's**
+   `steamapps/common/Victoria 3/game/common/terrain_manipulators/provinces/allowed_provinces.txt`
+   (the timestamp shows it); check the deployed mod's `common/terrain_manipulators/provinces/` too
+   and take whichever is newest.
+4. `python mapgen/check_allowed_provinces.py --stamp "<that file>"`: it copies the file into the repo
+   with UTF-8 BOM, LF and a first line `# masks: farmland=<md5> mining=<md5> forestry=<md5>`; then
+   `python mapgen/check_allowed_provinces.py` must pass.
+5. Restore the base game (Steam, Verify integrity of game files; see the warning at the top).
+   `git status` cannot see what the SAVE wrote outside the repo; step 6 clears the mod folder.
+6. The SAVE also rewrites the **deployed mod folder** (2026-12-13: the vegetation `.bin` files
+   and 178 new ones, the 24 dynamic mesh files as editor stubs, the terrain masks, the two detail
+   TGAs, `nodes.dat`, `spline_network.splnet`, and the state regions and locators reformatted).
+   Keep none of it: each file has its owner (`.claude/rules/testing.md`, generated files) and
+   `allowed_provinces.txt` is the only output this step wants. Commit the stamped file, then
+   `.\deploy.ps1 -Force` (game closed) to put the repo's files back over the editor's. `/MIR`
+   deletes the editor's new files, and the gitignored TGAs and mesh files come from the deploying
+   checkout, so run `generate_terrain_masks.py --from-masks` and `generate_dynamic_masks.py
+   --from-masks` there first if it lacks them.
