@@ -318,8 +318,9 @@ wh_bretonnia_feuds.5 = {
 }
 
 # F6: Earl Adalbert of the March asks to hold his lands directly of the King (KotG pp.67-70). Root is the crown holder.
-# Granting sets the global variable wh_march_holds_of_the_king, which the March's break-away (#12202) reads. The March
-# has no tag of its own, so a refusal costs the barons' approval instead of relations.
+# Granting adds wh_march_direct_tenure for ten years; nothing else reads the grant ([#13598]: the variable it once set
+# had no reader and was removed). The March has no tag of its own, so a refusal costs the barons' approval instead
+# of relations.
 wh_bretonnia_feuds.6 = {
 	type = country_event
 	placement = root
@@ -345,7 +346,6 @@ wh_bretonnia_feuds.6 = {
 
 	option = {
 		name = wh_bretonnia_feuds.6.a
-		set_global_variable = wh_march_holds_of_the_king
 		add_modifier = { name = wh_march_direct_tenure days = 3650 }
 		ai_chance = { base = 30 }
 	}

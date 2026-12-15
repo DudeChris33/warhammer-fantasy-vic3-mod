@@ -668,7 +668,6 @@ wh_crown_on_new_ruler = {
 # 3). The duchy becomes a Royal Dukedom and is told (.4).
 wh_fay_crowns_duke = {
 	save_scope_as = wh_crown_country
-	scope:wh_passed_over ?= { set_variable = wh_passed_over }
 	scope:wh_fay_chosen = {
 		set_variable = { name = wh_fay_crowning days = 7 }	# [#13591] on the man, not the country
 		transfer_character = scope:wh_crown_country
