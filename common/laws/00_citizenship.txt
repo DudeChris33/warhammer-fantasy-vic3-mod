@@ -37,6 +37,7 @@ law_subjecthood = {
 		law_theocracy
 		law_chiefdom
 		law_colonial_administration
+		law_wh_errantry  # [#13847] monarchy's variant, as colonial administration
 	}
 
 	is_visible = {

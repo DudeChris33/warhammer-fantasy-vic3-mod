@@ -98,6 +98,7 @@ law_monarchy = {
 	}
 
 	ai_will_do = {
+		NOT = { has_law = law_type:law_wh_errantry }  # [#13847] an errantry realm's AI keeps its charter
 		exists = ruler
 		ruler = {
 			has_monarchist_ideology = yes
@@ -112,6 +113,8 @@ law_monarchy = {
 					NOR = {
 						has_law = law_type:law_theocracy
 						is_enacting_law = law_type:law_theocracy
+						has_law = law_type:law_wh_errantry  # [#13847] the charter keeps Subjecthood
+						is_enacting_law = law_type:law_wh_errantry  # [#13847]
 					}
 				}
 			}
@@ -264,6 +267,58 @@ law_colonial_administration = {
 	}
 }
 
+# [#13847] The Charter of Errantry: the governance law of an errantry realm (#12696), a variant of law_monarchy as vanilla's
+# law_colonial_administration is (it picks gov_wh_errantry, 01_monarchies.txt). Only an errantry realm may hold it
+# (wh_is_errantry_realm, 07_wh_bretonnia_triggers.txt); it is activated right after the realm is founded
+# (wh_errantry_realm_found, 02_wh_bretonnia_effects.txt), never imposed, and the AI never enacts it or leaves it (the
+# [#13847] guards on the other laws' ai_will_do). Modifier: monarchy's, with its +25% to aristocrats swapped for +25% to
+# the Devout and the Armed Forces (Chris, 2026-12-14: "empowers the clergy and armed forces"; the size is the Lead's
+# call, D2). Modifier types: docs/modifiers.log:411, 783, 787, 5109, 5121.
+law_wh_errantry = {
+	group = lawgroup_governance_principles
+	parent = law_monarchy
+
+	icon = "gfx/interface/icons/law_icons/monarchy.dds"
+
+	progressiveness = 0
+
+	disallowing_laws = {
+		law_anarchy
+	}
+
+	is_visible = {
+		wh_is_errantry_realm = yes
+	}
+
+	can_enact = {
+		wh_is_errantry_realm = yes
+	}
+
+	can_impose = {
+		always = no
+	}
+
+	modifier = {
+		country_legitimacy_headofstate_add = 20
+		country_legitimacy_ideological_incoherence_mult = 0.1
+		country_authority_add = 200
+		interest_group_ig_devout_pol_str_mult = 0.25
+		interest_group_ig_armed_forces_pol_str_mult = 0.25
+	}
+
+	ai_will_do = {
+		always = no
+	}
+
+	ai_enact_weight_modifier = {
+		value = 0
+	}
+
+	ai_impose_chance = {
+		value = 0
+	}
+}
+
 law_presidential_republic = {
 	group = lawgroup_governance_principles
 
@@ -326,6 +381,7 @@ law_presidential_republic = {
 	}
 
 	ai_will_do = {
+		NOT = { has_law = law_type:law_wh_errantry }  # [#13847] an errantry realm's AI keeps its charter
 		exists = ruler
 		OR = {
 			ruler = {
@@ -452,6 +508,7 @@ law_parliamentary_republic = {
 	}
 
 	ai_will_do = {
+		NOT = { has_law = law_type:law_wh_errantry }  # [#13847] an errantry realm's AI keeps its charter
 		exists = ruler
 		OR = {
 			ruler = {
@@ -640,6 +697,7 @@ law_theocracy = {
 	}
 
 	ai_will_do = {
+		NOT = { has_law = law_type:law_wh_errantry }  # [#13847] an errantry realm's AI keeps its charter
 		exists = ruler
 		OR = {
 			ruler = {
@@ -765,6 +823,7 @@ law_council_republic = {
 	}
 
 	ai_will_do = {
+		NOT = { has_law = law_type:law_wh_errantry }  # [#13847] an errantry realm's AI keeps its charter
 		exists = ruler
 		ruler = {
 			has_socialist_ideology = yes
@@ -855,6 +914,7 @@ law_corporate_state = {
 	}
 
 	ai_will_do = {
+		NOT = { has_law = law_type:law_wh_errantry }  # [#13847] an errantry realm's AI keeps its charter
 		exists = ruler
 		OR = {
 			ruler = {
@@ -1018,6 +1078,7 @@ law_social_monarchy = {
 	}
 
 	ai_will_do = {
+		NOT = { has_law = law_type:law_wh_errantry }  # [#13847] an errantry realm's AI keeps its charter
 		exists = ruler
 		OR = {
 			ruler = {

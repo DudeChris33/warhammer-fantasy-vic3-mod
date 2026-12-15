@@ -1,0 +1,7 @@
+﻿l_english:
+ # Governance-principle laws added by this mod (common/laws/00_governance_principles.txt). Board item #13847.
+ # Name INVENTED (canon names no such law); Chris asked for "a special law ... that empowers the clergy and armed forces"
+ # (2026-12-14). Desc INVENTED: canon errant knights keep land they conquer (Armies: Bretonnia 5th ed., per the wiki's
+ # Errantry War page) and Grail Chapels are the Lady's temples; the charter itself is the mod's mechanic.
+ law_wh_errantry:0 "Charter of Errantry"
+ law_wh_errantry_desc:0 "The lord of this realm holds it by the King's charter, won by the lance in the Errantry War and kept for the Lady. The knights who took it and the Lady's Grail Chapels stand behind his rule."

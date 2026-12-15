@@ -523,7 +523,8 @@ wh_mousillon_restore = {
 # it, or grant it to the petitioning or the neighbouring duke. Every rule is INVENTED. Triggers: the # #12696 section of
 # 07_wh_bretonnia_triggers.txt. Effects confirmed in docs/effects.log: trigger_event, every_state, every_scope_state,
 # remove_variable, set_variable, save_scope_as, ordered_scope_character, create_dynamic_country, create_diplomatic_pact,
-# transfer_character, set_character_as_ruler, copy_laws, set_state_owner, every_direct_subject, transfer_subject.
+# transfer_character, set_character_as_ruler, copy_laws, set_state_owner, every_direct_subject, transfer_subject,
+# activate_law (12) and unassign_from_formation (5095) [#13847].
 # Event target: command_limit_num_units (docs/event_targets.log).
 
 # Country scope (the King). Called by the Errantry War play (#12196) from on_war_end (through initiator) and
@@ -567,15 +568,17 @@ wh_errantry_pick_knight = {
 	}
 }
 
-# The new realm's scope (create_dynamic_country's on_created). It is an errantry realm, remembers its founder and takes
-# the King's laws (row 5).
+# The new realm's scope, called right after creation (wh_errantry_found_realm), not from on_created. [#13847] It takes its
+# capital's name slot and the King's laws (row 5), then its own charter: copy_laws first, or it would overwrite the charter
+# with law_monarchy. The engine's government pick then reads gov_wh_errantry. wh_errantry_realm is set in on_created.
 wh_errantry_realm_found = {
-	set_variable = wh_errantry_realm
-	if = {
-		limit = { exists = scope:wh_errantry_knight }
-		set_variable = { name = wh_errantry_founder value = scope:wh_errantry_knight }
-	}
+	if = { limit = { scope:wh_errantry_capital = { has_variable = wh_errantry_slot_1 } } set_variable = wh_errantry_slot_1 }
+	if = { limit = { scope:wh_errantry_capital = { has_variable = wh_errantry_slot_2 } } set_variable = wh_errantry_slot_2 }
+	if = { limit = { scope:wh_errantry_capital = { has_variable = wh_errantry_slot_3 } } set_variable = wh_errantry_slot_3 }
+	if = { limit = { scope:wh_errantry_capital = { has_variable = wh_errantry_slot_4 } } set_variable = wh_errantry_slot_4 }
+	if = { limit = { scope:wh_errantry_capital = { has_variable = wh_errantry_slot_5 } } set_variable = wh_errantry_slot_5 }
 	copy_laws = scope:wh_errantry_holder
+	activate_law = law_type:law_wh_errantry	# [#13847]
 }
 
 # Country scope (the King); needs scope:wh_errantry_capital, the most populous spoils state he holds (wh_errantry_war.20
@@ -601,6 +604,37 @@ wh_errantry_found_realm = {
 	if = {
 		limit = { exists = scope:wh_errantry_capital }
 		wh_errantry_pick_knight = yes
+		# [#13588] A country name has no scope, so the name (03_wh_bretonnia_dynamic_names.txt) reads the founder from a
+		# global record, one of five slots: the first free one, marked on the capital until on_created copies it to the realm.
+		# No knight or no free slot: no slot, and the realm keeps its land's name.
+		if = {
+			limit = { exists = scope:wh_errantry_knight }
+			if = {
+				limit = { NOT = { any_country = { has_variable = wh_errantry_slot_1 } } }
+				scope:wh_errantry_capital = { set_variable = wh_errantry_slot_1 }
+				set_global_variable = { name = wh_errantry_founder_1 value = scope:wh_errantry_knight }
+			}
+			else_if = {
+				limit = { NOT = { any_country = { has_variable = wh_errantry_slot_2 } } }
+				scope:wh_errantry_capital = { set_variable = wh_errantry_slot_2 }
+				set_global_variable = { name = wh_errantry_founder_2 value = scope:wh_errantry_knight }
+			}
+			else_if = {
+				limit = { NOT = { any_country = { has_variable = wh_errantry_slot_3 } } }
+				scope:wh_errantry_capital = { set_variable = wh_errantry_slot_3 }
+				set_global_variable = { name = wh_errantry_founder_3 value = scope:wh_errantry_knight }
+			}
+			else_if = {
+				limit = { NOT = { any_country = { has_variable = wh_errantry_slot_4 } } }
+				scope:wh_errantry_capital = { set_variable = wh_errantry_slot_4 }
+				set_global_variable = { name = wh_errantry_founder_4 value = scope:wh_errantry_knight }
+			}
+			else_if = {
+				limit = { NOT = { any_country = { has_variable = wh_errantry_slot_5 } } }
+				scope:wh_errantry_capital = { set_variable = wh_errantry_slot_5 }
+				set_global_variable = { name = wh_errantry_founder_5 value = scope:wh_errantry_knight }
+			}
+		}
 		create_dynamic_country = {
 			origin = root
 			tier = principality
@@ -612,7 +646,10 @@ wh_errantry_found_realm = {
 				has_variable = wh_errantry_spoils
 			}
 			on_created = {
-				wh_errantry_realm_found = yes
+				# [#13847] Own-scope variables only. The rest of the set-up runs after the call through the new realm's scope,
+				# as vanilla does (05_russian_civil_war_scripted_effects.txt:914-929): the capital scope saved in .20's
+				# immediate was undefined here at load 5.
+				set_variable = wh_errantry_realm
 			}
 		}
 		if = {
@@ -620,6 +657,7 @@ wh_errantry_found_realm = {
 				scope:wh_errantry_capital.owner = { wh_is_errantry_realm = yes }
 			}
 			scope:wh_errantry_capital.owner = { save_scope_as = wh_errantry_new_realm }
+			scope:wh_errantry_new_realm = { wh_errantry_realm_found = yes }	# [#13847] before the capital's slot marker comes off
 			create_diplomatic_pact = {
 				country = scope:wh_errantry_new_realm
 				type = wh_errantry_fief
@@ -627,19 +665,22 @@ wh_errantry_found_realm = {
 			if = {
 				limit = { exists = scope:wh_errantry_knight }
 				scope:wh_errantry_knight = {
+					if = {	# [#13847] transfer_character leaves him in the crown's formation (load 5); vanilla's guard,
+						# 00_scripted_effects.txt:723-727
+						limit = { exists = this.commander_military_formation }
+						unassign_from_formation = yes
+					}
 					transfer_character = scope:wh_errantry_new_realm
 					set_character_as_ruler = yes
 				}
 			}
-			else = {	# no knight: the engine's ruler is the founder
-				scope:wh_errantry_new_realm = {
-					ruler ?= { save_scope_as = wh_errantry_engine_ruler }
-					if = {
-						limit = { exists = scope:wh_errantry_engine_ruler }
-						set_variable = { name = wh_errantry_founder value = scope:wh_errantry_engine_ruler }
-					}
-				}
-			}
+		}
+		scope:wh_errantry_capital = {	# [#13588] the realm holds its slot now; no state keeps the marker
+			if = { limit = { has_variable = wh_errantry_slot_1 } remove_variable = wh_errantry_slot_1 }
+			if = { limit = { has_variable = wh_errantry_slot_2 } remove_variable = wh_errantry_slot_2 }
+			if = { limit = { has_variable = wh_errantry_slot_3 } remove_variable = wh_errantry_slot_3 }
+			if = { limit = { has_variable = wh_errantry_slot_4 } remove_variable = wh_errantry_slot_4 }
+			if = { limit = { has_variable = wh_errantry_slot_5 } remove_variable = wh_errantry_slot_5 }
 		}
 	}
 	wh_errantry_spoils_clear = yes
