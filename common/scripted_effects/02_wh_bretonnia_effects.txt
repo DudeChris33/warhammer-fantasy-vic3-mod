@@ -1965,9 +1965,12 @@ wh_mallobaude_elves_ride = {
 # heavenly.6.a), and nobody converts at once. Players are told (.14). If the crown passed during the war (the King left
 # monarchy, wh_bretonnian_left_monarchy), the old King no longer holds it: he is annexed, and the new King's crown is
 # left alone (#7825 review).
+# [#13850] The crown is broken by conquest: wh_bretonnian_crown_conquered (30 days) makes "The Realm Is Broken"
+# (wh_bretonnia_succession.8) read .8.d_conquest. Effect: set_global_variable (docs/effects.log:4623).
 wh_mallobaude_victory = {
 	if = {
 		limit = { scope:target_country = { wh_holds_bretonnian_crown = yes } }
+		set_global_variable = { name = wh_bretonnian_crown_conquered days = 30 }	# [#13850] .8 reads the conquest text
 		scope:target_country = { wh_bretonnian_realm_collapse = yes }
 	}
 	annex = scope:target_country

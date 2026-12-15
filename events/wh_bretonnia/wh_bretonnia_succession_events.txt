@@ -296,12 +296,22 @@ wh_bretonnia_succession.7 = {
 
 # The Realm Is Broken. Root: the old crown holder, when no monarchy is left to take the crown
 # (wh_bretonnian_realm_collapse).
+# [#13850] After Mallobaude's conquest (wh_bretonnian_crown_conquered, set by wh_mallobaude_victory for 30 days) it reads
+# .8.d_conquest; trigger has_global_variable (docs/triggers.log:2548).
 wh_bretonnia_succession.8 = {
 	type = country_event
 	placement = root
 
 	title = wh_bretonnia_succession.8.t
-	desc = wh_bretonnia_succession.8.d
+	desc = {
+		first_valid = {
+			triggered_desc = {	# [#13850] Mallobaude broke the crown (wh_mallobaude_victory)
+				desc = wh_bretonnia_succession.8.d_conquest
+				trigger = { has_global_variable = wh_bretonnian_crown_conquered }
+			}
+			desc = wh_bretonnia_succession.8.d
+		}
+	}
 	flavor = wh_bretonnia_succession.8.f
 
 	event_image = {
