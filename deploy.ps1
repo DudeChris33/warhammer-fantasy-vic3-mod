@@ -13,6 +13,10 @@
   It refuses while Victoria 3 is running (close the game first); -Pull and
   -WhatIf still work, since neither writes the mod folder.
 
+  Before mirroring (also with -WhatIf, not with -Pull) it runs
+  mapgen/validate_references.py on this tree, reference and text checks (#14003),
+  and refuses on any ERROR line; -SkipChecks deploys without it.
+
 .PARAMETER Dest
   Mod folder to deploy into. Default: <Documents>\Paradox Interactive\Victoria 3\mod\warhammer-fantasy
 
@@ -26,7 +30,9 @@ param(
     # Copy files the game/editor wrote into the mod folder back into the repo (no deploy).
     [switch]$Pull,
     # Deploy even if the mod folder holds newer files; they are discarded.
-    [switch]$Force
+    [switch]$Force,
+    # Deploy without running mapgen/validate_references.py first (#14003); says so loudly.
+    [switch]$SkipChecks
 )
 
 $ErrorActionPreference = 'Stop'
@@ -91,6 +97,26 @@ if (Get-ChildItem (Join-Path $terrain 'mask_*.png') -ErrorAction SilentlyContinu
     $missing = @('detail_index.tga', 'detail_intensity.tga') | Where-Object { -not (Test-Path (Join-Path $terrain $_)) }
     if ($missing) {
         throw "gfx/map/terrain is missing $($missing -join ', '). Run 'mapgen/.venv/Scripts/python.exe mapgen/generate_terrain_masks.py --from-masks' first."
+    }
+}
+
+# 0c. Reference and text check (#14003) on the tree being deployed: a broken loc line, a missing BOM or
+#     a diplomatic action without its loc or lens icon stops the deploy before it reaches a load.
+#     The venv is this checkout's, else the main checkout's (a worktree has none).
+if ($SkipChecks) {
+    Write-Warning "SKIPPED: mapgen/validate_references.py (reference and text check, #14003) did not run on this deploy (-SkipChecks)."
+} else {
+    $py = Join-Path $repoFull 'mapgen\.venv\Scripts\python.exe'
+    if (-not (Test-Path $py)) {
+        $common = (& git -C $repoFull rev-parse --path-format=absolute --git-common-dir).Trim()
+        $py = Join-Path (Split-Path $common -Parent) 'mapgen\.venv\Scripts\python.exe'
+    }
+    if (-not (Test-Path $py)) { throw "No mapgen/.venv here or in the main checkout; cannot run validate_references.py (pass -SkipChecks to deploy without it)." }
+    $check = & $py (Join-Path $repoFull 'mapgen\validate_references.py') --root $repoFull
+    $code = $LASTEXITCODE
+    $check | Where-Object { $_ -match '^ERROR' -or $_ -match '^validate_references:' }
+    if ($code -ne 0) {
+        throw "validate_references.py failed (exit $code) on $repoFull; nothing was deployed. Fix the ERROR lines above, allowlist a deliberate exception in mapgen/config/reference_allowlist.json, or pass -SkipChecks."
     }
 }
 

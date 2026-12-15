@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""List every reference in the mod that points at nothing, and every definition nothing uses (#12156).
+"""List every reference in the mod that points at nothing, and every definition nothing uses (#12156),
+and every text-file bug the engine trips on that no reference shows (#14003).
 
 Read-only. Scans ``common/``, ``events/``, ``gui/``, ``localization/``, ``map_data/``
 and ``mapgen/config/`` against the vanilla install (the authority for what a merged
 folder still inherits). The rules, the kind inventory and the classes are in
-``worldgen/references.py``; deliberate exceptions live in the hand-authored
-``mapgen/config/reference_allowlist.json`` (each row with a reason and an item).
+``worldgen/references.py``; the text rules (loc syntax, duplicates and shadows, BOMs,
+diplomatic-action loc and lens icons, unread variables, unguarded ``remove_modifier``)
+and their severities in ``worldgen/text_checks.py``. Deliberate exceptions live in the
+hand-authored ``mapgen/config/reference_allowlist.json`` (each row with a reason and an
+item; a text row's ``class`` is ``error`` or ``warning``).
 
-Output: one ``ERROR`` line per live dangling reference that no allowlist row covers
-(exit 1); non-blocking ``WARNING`` lines for stale comments, config labels, unused
-mod-authored definitions and loc keys, and allowlist rows that match nothing; then
-counts per kind and class. A missing vanilla install is exit 2 (fail closed).
+Output: one ``ERROR`` line per live dangling reference and per text error that no
+allowlist row covers (exit 1); non-blocking ``WARNING`` lines for stale comments, config
+labels, unused mod-authored definitions and loc keys, text warnings, and allowlist rows
+that match nothing; then counts per kind and class. A missing vanilla install is exit 2
+(fail closed). ``deploy.ps1`` runs it on the tree it deploys and refuses on a non-zero exit.
 
 Usage::
 
@@ -18,6 +23,7 @@ Usage::
     python mapgen/validate_references.py --report     # also scratchpad/reference_report.{md,json}
     python mapgen/validate_references.py --selftest   # synthetic in-memory tree, needs no files
     python mapgen/validate_references.py --vanilla <install>/game
+    python mapgen/validate_references.py --root <another checkout or worktree>   # a test-build tree
 """
 from __future__ import annotations
 
