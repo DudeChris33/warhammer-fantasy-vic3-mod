@@ -136,12 +136,14 @@ wh_grail_quest_end = {
 # tournament (wh_bretonnia_feuds.10). Triggers are in 07_wh_bretonnia_triggers.txt (# #12198); modifiers in
 # common/static_modifiers/wh_bretonnia_feuds_modifiers.txt. Canon: trial by combat is the one lawful sword between
 # knights; Louen holds four tournaments a year (as the epic dossier cites them). Every number is INVENTED (Chris,
-# 2026-12-05: "Accept as written"). The feud events save the two dukes as scope:wh_feud_a and scope:wh_feud_b in their
-# immediate, and these effects read those scopes. Section placed before #12199's to keep the item order.
+# 2026-12-05: "Accept as written"). The two dukes are scope:wh_feud_a and scope:wh_feud_b, and these effects read those
+# scopes: F1 and F2 save the two dukes in their immediate; F3 and F4 are saved by wh_feud_raise_* before the event fires
+# [#13633]. Section placed before #12199's to keep the item order.
 # Effects confirmed in docs/effects.log: add_liberty_desire (does nothing unless the scope is a subject), change_relations,
 # set_variable, remove_variable, add_modifier, remove_modifier, random_list, random_country, trigger_event,
-# set_global_variable.
-# Trigger confirmed in docs/triggers.log: has_modifier (2749), the guard before every remove_modifier (#13004).
+# set_global_variable, random_scope_state (3982), save_scope_as (4462).
+# Triggers confirmed in docs/triggers.log: has_modifier (2749), the guard before every remove_modifier (#13004); exists
+# (1925).
 
 # Country scope (the crown holder); WINNER and LOSER are scope:wh_feud_a and scope:wh_feud_b, in either order. The
 # King's judgment: the loser resents it (liberty desire +5) and the two dukes think worse of each other (-10).
@@ -244,6 +246,58 @@ wh_feud_tournament_clear = {
 wh_feud_pulse_start = {
 	set_global_variable = { name = wh_feud_$FEUD$_cooldown value = yes days = 3650 }
 	trigger_event = { id = $EVENT$ popup = yes }
+}
+
+# Country scope (the crown holder, or Lyonesse's caller for F5), from the yearly pulse. [#13633] The feud's second side
+# is picked here, before the event fires, and the event fires only when the pick exists; the event's trigger requires
+# the saved scope, so it never comes up with a blank duke. This is vanilla's shape: seek_royal_marriage saves
+# marriage_country before it fires wedding.1, whose trigger requires it (game/common/diplomatic_actions/
+# 45_seek_royal_marriage.txt:106-113, game/events/royal_wedding.txt:22-26). At load 4 (2026-12-13) F3 picked its second
+# duke inside a random_list entry in its immediate and came up with scope:wh_feud_b unset (870 error.log entries).
+# random_country is engine-seeded, uniform over the valid rivals (50/50 when both F3 pairs hold).
+wh_feud_raise_foothills = {
+	c:MNF ?= { save_scope_as = wh_feud_a }
+	random_country = {
+		limit = { wh_is_foothills_rival = yes }
+		save_scope_as = wh_feud_b
+	}
+	if = {
+		limit = {
+			exists = scope:wh_feud_a
+			exists = scope:wh_feud_b
+		}
+		wh_feud_pulse_start = { FEUD = f3 EVENT = wh_bretonnia_feuds.3 }
+	}
+}
+
+wh_feud_raise_parravon = {
+	c:PAR ?= { save_scope_as = wh_feud_a }
+	random_country = {
+		limit = { wh_is_parravon_toll_neighbour = yes }
+		save_scope_as = wh_feud_b
+	}
+	if = {
+		limit = {
+			exists = scope:wh_feud_a
+			exists = scope:wh_feud_b
+		}
+		wh_feud_pulse_start = { FEUD = f4 EVENT = wh_bretonnia_feuds.4 }
+	}
+}
+
+# F5 is Lyonesse's own event: the state is picked in Lyonesse's scope.
+wh_feud_raise_lyonesse = {
+	c:LYO ?= {
+		random_scope_state = {
+			limit = { state_region = s:STATE_MOUSILLON }
+			save_scope_as = wh_lyonesse_south
+		}
+		if = {
+			limit = { exists = scope:wh_lyonesse_south }
+			set_global_variable = { name = wh_feud_f5_cooldown value = yes days = 3650 }
+			trigger_event = { id = wh_bretonnia_feuds.5 popup = yes }
+		}
+	}
 }
 
 # Country scope (the crown holder), from the yearly pulse. The Orcs come down on one duke who borders the Massif Orcal

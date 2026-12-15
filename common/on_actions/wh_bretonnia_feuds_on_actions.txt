@@ -141,24 +141,21 @@ wh_bretonnia_feuds_on_yearly_pulse_country = {
 					NOT = { has_global_variable = wh_feud_f3_cooldown }
 					wh_feud_foothills_valid = yes
 				}
-				wh_feud_pulse_start = { FEUD = f3 EVENT = wh_bretonnia_feuds.3 }
+				wh_feud_raise_foothills = yes  # [#13633]
 			}
 			10 = {
 				trigger = {
 					NOT = { has_global_variable = wh_feud_f4_cooldown }
 					wh_feud_parravon_valid = yes
 				}
-				wh_feud_pulse_start = { FEUD = f4 EVENT = wh_bretonnia_feuds.4 }
+				wh_feud_raise_parravon = yes  # [#13633]
 			}
 			5 = {
 				trigger = {
 					NOT = { has_global_variable = wh_feud_f5_cooldown }
 					wh_feud_lyonesse_valid = yes
 				}
-				set_global_variable = { name = wh_feud_f5_cooldown value = yes days = 3650 }
-				c:LYO = {
-					trigger_event = { id = wh_bretonnia_feuds.5 popup = yes }
-				}
+				wh_feud_raise_lyonesse = yes  # [#13633]
 			}
 			10 = {
 				trigger = {
