@@ -2,7 +2,8 @@
 # The design is the review panel's mix (Chris, 2026-12-04: "approved"); every rule is INVENTED. Triggers and effects:
 # the # #12201 sections of common/scripted_triggers/07_wh_bretonnia_triggers.txt and
 # common/scripted_effects/02_wh_bretonnia_effects.txt. Effects confirmed in docs/effects.log: add_journal_entry,
-# trigger_event, ordered_subject_or_below, save_scope_as, set_global_variable.
+# trigger_event, ordered_subject_or_below, save_scope_as, set_global_variable. The ?= scope read is vanilla's
+# (ip4_portugal_decisions.txt, scope:temp_golpista ?=).
 
 # Proclaim One Kingdom (rows A3 and B2): opens the road, je_wh_bretonnia_one_kingdom.
 wh_bretonnia_one_kingdom_proclaim = {
@@ -58,11 +59,13 @@ wh_bretonnia_one_kingdom_absorb = {
 		# [#13196] INVENTED 30 days: the duke put to the King is not put again until the event window (.2/.3) and the
 		# next-tick annexation have passed, so one duke is never absorbed or counted twice (vanilla's variable cooldown,
 		# antarctica_expedition_decision.txt). A duke the King declines is not asked again for a month.
-		scope:wh_won_duke = {
+		# [#13586] Both reads are ?=: the decision tooltip renders when_taken before save_scope_as has run, and a bare
+		# read logged an unset scope every frame. Unset is false, so the tooltip shows .2; in play the scope is set.
+		scope:wh_won_duke ?= {
 			set_variable = { name = wh_one_kingdom_put_to_king value = yes days = 30 }
 		}
 		if = {
-			limit = { scope:wh_won_duke = { has_variable = wh_one_kingdom_retaken } }
+			limit = { scope:wh_won_duke ?= { has_variable = wh_one_kingdom_retaken } }
 			trigger_event = { id = wh_bretonnia_one_kingdom.3 popup = yes }
 		}
 		else = {
