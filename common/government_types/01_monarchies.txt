@@ -325,6 +325,31 @@ gov_wh_margraviate = {
 	}
 }
 
+# [#13847] An errantry realm (#12696): the Errant Lordship, ruled by a Lord or Lady Errant (invented; canon names no such
+# government). Keyed on its own law alone, law_wh_errantry (00_governance_principles.txt), which only an errantry realm
+# can hold. No has_gov_regency = no as its neighbours have: the regency types need country_has_monarchy_law
+# (01_regencies.txt:147), so a regent realm would match no type.
+gov_wh_errantry = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_WH_LORD_ERRANT"
+	female_ruler = "RULER_TITLE_WH_LADY_ERRANT"
+
+	male_heir = "" # Empty on purpose
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		has_law = law_type:law_wh_errantry
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
 gov_enlightened_despotate = {
 	transfer_of_power = hereditary
 

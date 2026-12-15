@@ -6,7 +6,8 @@ DEFAULT = {
 	# land's own name when it has none. Total War precedent: "Thegan's Errantry"; pattern ruled by Chris 2026-12-09 [#13191].
 	# [#13588] A country name is drawn with no scope at all, so it reads the founder from the global record
 	# wh_errantry_founder_N, one of five slots set by wh_errantry_found_realm. The name may be read at creation, before
-	# on_created copies the slot to the realm (#13191, inferred), so the capital's slot marker matches too. Only a slot
+	# the slot is copied to the realm right after creation ([#13847]: no longer in on_created) (#13191, inferred), so the
+	# capital's slot marker matches too. Only a slot
 	# marker matches, never wh_errantry_spoils: that one also matched Mousillon restored on a spoils seat (PILOT M5).
 	# No overlord prefix: the knight is.
 	dynamic_country_name = {
