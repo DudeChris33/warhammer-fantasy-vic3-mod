@@ -105,9 +105,17 @@ def startup_check_refusal(cwd: str):
             return "the working directory is not a git checkout"
         if os.path.normcase(os.path.realpath(top.stdout.strip())) != os.path.normcase(os.path.realpath(cwd)):
             return "run it from the repo root, not a subfolder"
-        if git(cwd, "cat-file", "-e", f"main:{STARTUP_CHECK}").returncode != 0:
+        # The branch, never a tag that happens to be called main; and the bytes on disk,
+        # never git's view of them (assume-unchanged and skip-worktree hide edits from diff).
+        blob = subprocess.run(
+            ["git", "-C", cwd, "cat-file", "blob", f"refs/heads/main:{STARTUP_CHECK}"],
+            capture_output=True, timeout=20,
+        )
+        if blob.returncode != 0:
             return f"{STARTUP_CHECK} is not committed on main yet"
-        if git(cwd, "diff", "--quiet", "main", "--", STARTUP_CHECK).returncode != 0:
+        with open(os.path.join(cwd, STARTUP_CHECK), "rb") as handle:
+            on_disk = handle.read()
+        if on_disk.replace(b"\r\n", b"\n") != blob.stdout.replace(b"\r\n", b"\n"):
             return f"this {STARTUP_CHECK} differs from main's copy"
     except (OSError, subprocess.SubprocessError) as exc:
         return f"git check failed: {exc}"

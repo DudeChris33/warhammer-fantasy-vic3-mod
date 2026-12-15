@@ -95,8 +95,20 @@ with tempfile.TemporaryDirectory() as tmp:
     write(script, f"Start-Process -FilePath '{INSTALL}' -PassThru\n# edited\n")
     check("edited copy blocked", shell(r".\startup_check.ps1", repo) == 2)
     check("edited copy refusal says why", "differs from main" in (hook.startup_check_refusal(repo) or ""))
+    git(repo, "update-index", "--assume-unchanged", "startup_check.ps1")
+    check("edit hidden by assume-unchanged blocked", shell(r".\startup_check.ps1", repo) == 2)
+    git(repo, "update-index", "--no-assume-unchanged", "startup_check.ps1")
+    git(repo, "update-index", "--skip-worktree", "startup_check.ps1")
+    check("edit hidden by skip-worktree blocked", shell(r".\startup_check.ps1", repo) == 2)
+    git(repo, "update-index", "--no-skip-worktree", "startup_check.ps1")
     git(repo, "checkout", "-q", "--", "startup_check.ps1")
     check("restored copy allowed", shell(r".\startup_check.ps1", repo) == 0)
+    with open(script, "rb") as handle:
+        lf = handle.read()
+    with open(script, "wb") as handle:
+        handle.write(lf.replace(b"\n", b"\r\n"))
+    check("same copy with CRLF line ends allowed", shell(r".\startup_check.ps1", repo) == 0)
+    git(repo, "checkout", "-q", "--", "startup_check.ps1")
 
     branch_only = os.path.join(tmp, "branch")
     os.makedirs(branch_only)
@@ -110,6 +122,8 @@ with tempfile.TemporaryDirectory() as tmp:
     git(branch_only, "commit", "-q", "-m", "branch only")
     check("branch-only copy blocked", shell(r".\startup_check.ps1", branch_only) == 2)
     check("branch-only refusal says why", "not committed on main" in (hook.startup_check_refusal(branch_only) or ""))
+    git(branch_only, "tag", "main")
+    check("branch-only copy behind a tag named main blocked", shell(r".\startup_check.ps1", branch_only) == 2)
 
     # A script an agent writes and runs is read for launch lines.
     launcher_ps1 = os.path.join(tmp, "launcher.ps1")

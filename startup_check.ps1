@@ -21,7 +21,12 @@
   report.md (also printed).
 
   Exit codes: 0 clean, 1 new lines naming mod files, 2 self-test failed,
-  3 refused to start, 4 no main menu in time, 5 mod not mounted.
+  3 refused to start, 4 no main menu in time, 5 mod not mounted, 6 the script
+  itself failed.
+
+  It closes the PID it launched. Game or launcher processes started during the
+  run are closed only when that PID exited before the menu (a Steam hand-off);
+  otherwise they are listed and left alone, in case Chris opened them.
 
 .PARAMETER SetBaseline
   After the run, save its normalised error lines as baseline.txt (the old one is
@@ -39,6 +44,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# An unexpected error must not look like exit 1 ("new lines").
+trap { Write-Output "Startup check failed: $_"; exit 6 }
 $repo = $PSScriptRoot
 
 $docs     = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Paradox Interactive\Victoria 3'
@@ -273,13 +280,19 @@ while (-not $menuLine -and (Get-Date) -lt $deadline) {
 $seen = Get-Date
 $others = @(Get-GameProcesses $start | Where-Object { $_.Id -ne $game.Id })
 $game.Refresh()
-Say "Launched process: $(if ($game.HasExited) { "exited (code $($game.ExitCode))" } else { 'still running' })"
+$handedOff = $game.HasExited
+Say "Launched process: $(if ($handedOff) { "exited (code $($game.ExitCode))" } else { 'still running' })"
 Say "Other game or launcher processes started since the launch: $(if ($others) { ($others | ForEach-Object { "$($_.ProcessName) ($($_.Id))" }) -join ', ' } else { 'none' })"
+# Close only what this run started: the launched PID, and the processes started since
+# only when the launched PID exited first (Steam handed the start to another process).
+# A copy Chris opens during the run is never touched while our PID still runs.
+$toClose = if ($handedOff) { $others } else { @() }
+if ($others -and -not $handedOff) { Say 'Left running: the other processes above (the launched PID was still running, so they are not this run''s).' }
 
 if (-not $menuLine) {
     Say "No 'Transition Empty->Game' line within $menuTimeout s."
     Say "Closed: launched PID: $(Stop-Started $game)"
-    foreach ($p in $others) { Say "Closed: $($p.ProcessName) ($($p.Id)): $(Stop-Started $p)" }
+    foreach ($p in $toClose) { Say "Closed: $($p.ProcessName) ($($p.Id)): $(Stop-Started $p)" }
     Copy-Logs (Join-Path $folder 'after') $start
     Finish 4 $folder
 }
@@ -290,7 +303,7 @@ Say "Seconds from launch to seeing it: $([int]($seen - $start).TotalSeconds) (po
 # ---------------------------------------------------------------- 5. close
 
 Say "Closed: launched PID $($game.Id): $(Stop-Started $game)"
-foreach ($p in $others) { Say "Closed: $($p.ProcessName) ($($p.Id)): $(Stop-Started $p)" }
+foreach ($p in $toClose) { Say "Closed: $($p.ProcessName) ($($p.Id)): $(Stop-Started $p)" }
 Copy-Logs (Join-Path $folder 'after') $start
 
 # ---------------------------------------------------------------- 6-8. mount check and diff
