@@ -71,9 +71,11 @@
  wh_bretonnia_grail_quest.4.a:0 "He goes to her aid"
  wh_bretonnia_grail_quest.4.b:0 "He rides past"
 
- # invented
+ # invented; [#13891] the text follows the month (events/wh_bretonnia/wh_bretonnia_grail_quest_events.txt .5)
  wh_bretonnia_grail_quest.5.t:0 "Hardship on the Road"
  wh_bretonnia_grail_quest.5.d:0 "Winter came early in the hills. [SCOPE.sCharacter('wh_grail_knight').GetFullName] has gone many days without shelter or proper food, and his wounds are slow to heal."
+ wh_bretonnia_grail_quest.5.d_winter:0 "Deep winter holds the hills. [SCOPE.sCharacter('wh_grail_knight').GetFullName] has gone many days without shelter or proper food, and his wounds are slow to heal."
+ wh_bretonnia_grail_quest.5.d_road:0 "Rain and mire have dogged him through the hills. [SCOPE.sCharacter('wh_grail_knight').GetFullName] has gone many days without shelter or proper food, and his wounds are slow to heal."
  wh_bretonnia_grail_quest.5.f:0 "Never two nights in one place."
  wh_bretonnia_grail_quest.5.a:0 "He rides on, hungry and hurt"
 
