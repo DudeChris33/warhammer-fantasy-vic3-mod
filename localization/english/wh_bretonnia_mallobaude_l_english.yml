@@ -87,6 +87,8 @@
  wh_bretonnia_mallobaude.12.f:0 "\"What is one more curse, to a man who has drunk from the Grail?\""
  wh_bretonnia_mallobaude.12.a:0 "Take the Blood Kiss."
  wh_bretonnia_mallobaude.12.b:0 "We ride with the living."
+ # [#13855] invented wording: the Blood Kiss's culture change (wh_mallobaude_blood_kiss), in vanilla CHANGE_CHARACTER_CULTURE's shape
+ wh_mallobaude_blood_kiss_culture_tt:0 "Mallobaude becomes #v Blood Dragon#!"
 
  # canon: Mallobaude.wiki:67 (Athel Loren joins the King, so that no undead kingdom forms on its western border); invented wording
  wh_bretonnia_mallobaude.13.t:0 "The Forest Is Watching"

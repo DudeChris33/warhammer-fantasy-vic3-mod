@@ -1882,7 +1882,7 @@ wh_mallobaude_grows_old = {
 # Effects confirmed in docs/effects.log: create_diplomatic_play (956), random_diplomatic_play (3543), join_war (1994),
 # every_direct_subject (1434), every_country (1398), make_independent (2103), annex (575), change_character_culture
 # (634), set_character_immortal (4556), add_modifier (330), remove_modifier (4301), set_global_variable (4623),
-# trigger_event (5079), save_scope_as (4462). Triggers: is_subject_type (4950), is_player (4644), has_modifier (2749),
+# trigger_event (5079), save_scope_as (4462), custom_tooltip (1176, #13855). Triggers: is_subject_type (4950), is_player (4644), has_modifier (2749),
 # exists (1925). Event targets (docs/event_targets.log): global_var (693), ruler (1495), war and initiator (from a
 # diplomatic play).
 
@@ -1939,7 +1939,10 @@ wh_mallobaude_duke_sworn = {
 # with Mousillon until the war ends.
 wh_mallobaude_blood_kiss = {
 	ruler ?= {
-		change_character_culture = cu:blood_dragon
+		custom_tooltip = {	# [#13855] vanilla gives change_character_culture only a 'third' description; the Kiss asked for 'global'
+			text = wh_mallobaude_blood_kiss_culture_tt
+			change_character_culture = cu:blood_dragon
+		}
 		set_character_immortal = yes
 	}
 	add_modifier = { name = wh_mallobaude_dead_march }
