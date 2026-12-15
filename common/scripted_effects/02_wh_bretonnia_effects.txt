@@ -1743,7 +1743,9 @@ wh_mallobaude_imposes_his_laws = {
 }
 
 # Country scope (Mousillon). Mousillon will not kneel (.3.b): Mallobaude breaks away with the three Mousillon provinces
-# that are neither its city nor its port as the Black Grail (MBG) and makes war on it at once (dp_wh_mallobaude_rising,
+# that are neither its city nor its port (farm x80E2B1, mine xA513B2, wood x4473BF: the hub lines of STATE_CASTLE_MOUSILLON
+# in map_data/state_regions/03_brettonia.txt; re-check this list after any map regen that moves its city or port, #13883)
+# as the Black Grail (MBG) and makes war on it at once (dp_wh_mallobaude_rising,
 # common/diplomatic_plays/02_wh_bretonnia_plays.txt). If the breakaway cannot be made (a province is no longer
 # Mousillon's), he takes Mousillon as if it had bowed, so he is never left stranded (INVENTED fallback).
 wh_mallobaude_rebels = {
@@ -1756,14 +1758,14 @@ wh_mallobaude_rebels = {
 		limit = {
 			exists = scope:wh_mallobaude
 			NOT = { exists = c:MBG }
-			p:x1F1A2A = { owner ?= root }
+			p:x80E2B1 = { owner ?= root }
 			p:x4473BF = { owner ?= root }
 			p:xA513B2 = { owner ?= root }
 		}
 		create_country = {
 			tag = MBG
 			origin = root
-			province = p:x1F1A2A
+			province = p:x80E2B1
 			province = p:x4473BF
 			province = p:xA513B2
 		}
