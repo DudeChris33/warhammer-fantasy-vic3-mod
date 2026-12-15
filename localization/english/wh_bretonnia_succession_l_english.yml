@@ -10,8 +10,8 @@
  wh_bretonnia_succession.1.f:0 "\"The Lady has looked upon the realm, and she has chosen.\""
  wh_bretonnia_succession.1.a:0 "Long live King [SCOPE.sCharacter('wh_fay_chosen').GetFullName]!"
 
- # Source: the King must be a Grail Knight (dossier); invented wording
- wh_bretonnia_succession.2.t:0 "The Uncrowned King"
+ # Source: the King must be a Grail Knight (dossier); invented wording; [#13631] the title takes King or Queen from the ruler (getQueenKing, common/customizable_localization/00_characters.txt:435)
+ wh_bretonnia_succession.2.t:0 "The Uncrowned [SCOPE.sCharacter('wh_uncrowned').GetCustom('getQueenKing')]"
  wh_bretonnia_succession.2.d:0 "No Grail Knight sits among the peers of the realm, and the Fay Enchantress will crown no man who has not drunk from the Grail. [SCOPE.sCharacter('wh_uncrowned').GetFullName] holds the throne, but the knights know [SCOPE.sCharacter('wh_uncrowned').GetSheHe] rules without the Lady's blessing. Until [SCOPE.sCharacter('wh_uncrowned').GetSheHe] rides out and wins the Grail, [SCOPE.sCharacter('wh_uncrowned').GetHerHis] reign is a regency in all but name."
  wh_bretonnia_succession.2.f:0 "\"A crown is not won by blood alone.\""
  wh_bretonnia_succession.2.a:0 "[SCOPE.sCharacter('wh_uncrowned').GetSheHe|U] must seek the Grail"
@@ -35,6 +35,9 @@
  # Source: the King must be a Grail Knight (dossier); invented wording
  wh_uncrowned_king:0 "The Uncrowned King"
  wh_uncrowned_king_desc:0 "Our King has not drunk from the Grail, and the Fay Enchantress has not crowned our ruler. The knights obey, but they know the throne is held without the Lady's blessing."
+ # [#13631] invented wording: the Queen's form of wh_uncrowned_king, word for word but "Queen"
+ wh_uncrowned_queen:0 "The Uncrowned Queen"
+ wh_uncrowned_queen_desc:0 "Our Queen has not drunk from the Grail, and the Fay Enchantress has not crowned our ruler. The knights obey, but they know the throne is held without the Lady's blessing."
 
  # invented (Chris, 2026-12-05: "Use our own Royal Dukedom"): the crowned duke's own duchy for his reign,
  # subject_type_wh_royal_duchy, its concept and its pact (common/diplomatic_actions/61_subject_wh_royal_duchy.txt), keys

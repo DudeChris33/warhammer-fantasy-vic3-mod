@@ -72,7 +72,7 @@ wh_bretonnia_succession.1 = {
 }
 
 # The Uncrowned King (table line 4): no Grail Knight anywhere. The King reigns uncrowned until he wins the Grail; he may
-# take the Questing Vow (wh_can_ride_grail_quest).
+# take the Questing Vow (wh_can_ride_grail_quest). (A Queen carries wh_uncrowned_queen, #13631.)
 # [#13190] A ruler who can never take the vow (wh_cannot_ride_ever: a woman, or a man with no knight trait) is not told to
 # seek the Grail: the text names the two ways out instead (her heir's Grail, .9; the Fay's choice, wh_fay_may_choose).
 # Triggered desc and option triggers in vanilla's shape (events/1848.txt:372, :743).
@@ -144,7 +144,7 @@ wh_bretonnia_succession.3 = {
 	duration = 3
 
 	trigger = {
-		has_modifier = wh_uncrowned_king
+		wh_has_uncrowned_modifier = yes  # [#13631]
 	}
 
 	immediate = {
@@ -350,7 +350,7 @@ wh_bretonnia_succession.9 = {
 	duration = 3
 
 	trigger = {
-		has_modifier = wh_uncrowned_king
+		wh_has_uncrowned_modifier = yes  # [#13631]
 	}
 
 	immediate = {

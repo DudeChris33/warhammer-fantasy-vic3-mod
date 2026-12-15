@@ -8,3 +8,10 @@ wh_uncrowned_king = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_legitimacy_base_add = -15
 }
+
+# [#13631] The same, for a Queen: added by wh_uncrowned_king_begin when the ruler is a woman. Read both through
+# wh_has_uncrowned_modifier (07_wh_bretonnia_triggers.txt), never one by name.
+wh_uncrowned_queen = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -15
+}

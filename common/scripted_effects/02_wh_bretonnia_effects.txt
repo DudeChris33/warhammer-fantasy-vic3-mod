@@ -735,13 +735,25 @@ wh_royal_duchy_end = {
 	remove_variable = wh_royal_duchy
 }
 
-# Country scope (the crown holder): the King rules uncrowned (table line 4). Removed before added, so nothing stacks.
+# Country scope (the crown holder): the ruler reigns uncrowned (table line 4). [#13631] A Queen carries
+# wh_uncrowned_queen, a King wh_uncrowned_king; both are removed first, so nothing stacks and a new reign takes the right
+# one. Trigger: is_female (docs/triggers.log:4032).
 wh_uncrowned_king_begin = {
 	if = {
 		limit = { has_modifier = wh_uncrowned_king }
 		remove_modifier = wh_uncrowned_king
 	}
-	add_modifier = { name = wh_uncrowned_king }
+	if = {	# [#13631]
+		limit = { has_modifier = wh_uncrowned_queen }
+		remove_modifier = wh_uncrowned_queen
+	}
+	if = {	# [#13631]
+		limit = { ruler ?= { is_female = yes } }
+		add_modifier = { name = wh_uncrowned_queen }
+	}
+	else = {
+		add_modifier = { name = wh_uncrowned_king }
+	}
 }
 
 # Country scope: the uncrowned reign is over (a new King, or the Grail won, .3).
@@ -749,6 +761,10 @@ wh_uncrowned_king_end = {
 	if = {
 		limit = { has_modifier = wh_uncrowned_king }
 		remove_modifier = wh_uncrowned_king
+	}
+	if = {	# [#13631]
+		limit = { has_modifier = wh_uncrowned_queen }
+		remove_modifier = wh_uncrowned_queen
 	}
 }
 
@@ -767,7 +783,7 @@ wh_crown_grail_won = {
 	}
 	else_if = {	# [#13190] B
 		limit = {
-			has_modifier = wh_uncrowned_king
+			wh_has_uncrowned_modifier = yes  # [#13631]
 			ruler ?= { wh_cannot_ride_ever = yes }
 			scope:wh_grail_knight ?= { is_heir_of_own_country = yes }
 		}
@@ -789,7 +805,7 @@ wh_crown_grail_won = {
 wh_fay_may_choose = {
 	if = {
 		limit = {
-			has_modifier = wh_uncrowned_king
+			wh_has_uncrowned_modifier = yes  # [#13631]
 			ruler ?= { wh_cannot_ride_ever = yes }
 			any_subject_or_below = { wh_may_be_crowned_duke = yes }
 			NOT = { var:wh_grail_quester ?= { is_heir_of_own_country = yes } }
