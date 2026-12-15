@@ -167,7 +167,7 @@ canal_blades = {
 	second_sea_endpoint = xAFA636
 }
 
-canal_bordeaux = {
+canal_bordeleaux = {
 	type = natural
 
 	total_block_requires_full_control = no
