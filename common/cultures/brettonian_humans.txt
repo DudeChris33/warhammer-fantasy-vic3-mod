@@ -35,12 +35,155 @@ bretonnian = {
 		Gilles Louen Thierry Renaud Alberic Corentin Armand Guillaume Hugues Jerrod
 		Chilfroy Baudouin Fastred Gaubert Tancred Eudes Bohemond Raoul Anselme Gaspard
 		Floribert Marcus Adalbrand Yvain
+		Adalhard	# [#13600] canon: wiki Adalhard of Lyonesse
+		Agilgar	# [#13600] canon: wiki Agilgar of Parravon
+		Agilulf	# [#13600] canon: wiki Agilulf of Couronne
+		Agravain	# [#13600] canon: wiki Agravain de Beau Quest
+		Alaron	# [#13600] canon: wiki Alaron the Intrepid
+		Aloys	# [#13600] canon: wiki Aloys de Montjoie
+		Alphonse	# [#13600] canon: wiki Alphonse Hercules de Gasgoigne
+		Amalric	# [#13600] canon: wiki Amalric of Gaudaron
+		Anthelme	# [#13600] canon: wiki Anthelme of Austray
+		Balduin	# [#13600] canon: wiki Balduin of Brionne
+		Beren	# [#13600] canon: wiki Beren of Gisoreux
+		Berenger	# [#13600] canon: wiki Berenger Vaillancourt
+		Bertrand	# [#13600] canon: wiki Bertrand le Grande
+		Brocard	# [#13600] canon: wiki Brocard the Bold
+		Bruno	# [#13600] canon: wiki Bruno Malvoisin
+		Calard	# [#13600] canon: wiki Calard of Garamont
+		Carleond	# [#13600] canon: wiki Carleond of Couronne
+		Casimir	# [#13600] INVENTED
+		Cassyon	# [#13600] canon: wiki Cassyon of Parravon
+		Chambray	# [#13600] canon: wiki Chambray D'Axauex
+		Charles	# [#13600] canon: wiki Charles de la Tete d'Or III
+		Corduin	# [#13600] canon: wiki Corduin de L'Anguille
+		Cyricus	# [#13600] canon: wiki Cyricus Carrard
+		Darrepin	# [#13600] canon: wiki Darrepin the Furious
+		Edouard	# [#13600] canon: wiki Edouard Rossereux
+		Estrebert	# [#13600] canon: wiki Estrebert
+		Etienne	# [#13600] INVENTED
+		Eustache	# [#13600] INVENTED
+		Farabus	# [#13600] canon: wiki Farabus of Couronne
+		Fastric	# [#13600] canon: wiki Fastric Ghoulslayer
+		Florian	# [#13600] canon: wiki Florian Lamartine
+		Florin	# [#13600] canon: wiki Florin d'Artaud
+		Folcard	# [#13600] canon: wiki Folcard of Montfort
+		Folgar	# [#13600] canon: wiki Folgar of Artois
+		Francois	# [#13600] canon: wiki Francois le Noir
+		Fredemund	# [#13600] canon: wiki Fredemund of Aquitaine
+		Galand	# [#13600] canon: wiki Galand of Aquitaine
+		Galeron	# [#13600] canon: wiki Galeron and Joinville
+		Galleran	# [#13600] canon: wiki Galleran de Grismerie
+		Gascard	# [#13600] canon: wiki Gascard d'Alembencon
+		Gaston	# [#13600] canon: wiki Gaston de Beau Geste
+		Gefreid	# [#13600] canon: wiki Gefreid the Pure
+		Gerard	# [#13600] canon: wiki Gerard du Lacaren
+		Gilon	# [#13600] canon: wiki Gilon of Aquitaine
+		Gui	# [#13600] INVENTED
+		Gundehar	# [#13600] canon: wiki Gundehar of Raisol
+		Gunthar	# [#13600] canon: wiki Gunthar of Garamont
+		Hagen	# [#13600] canon: wiki Hagen of Gisoreux
+		Henri	# [#13600] canon: wiki Henri of Parravon
+		Huebald	# [#13600] canon: wiki Huebald of Carcassonne
+		Hugo	# [#13600] canon: wiki Hugo the Antique Knight
+		Jaques	# [#13600] canon: wiki Jaques de Beaumarchais
+		Jasperre	# [#13600] canon: wiki Jasperre le Beau
+		Jean	# [#13600] canon: wiki Jean-Luc d'Artois
+		Jervais	# [#13600] canon: wiki Jervais
+		Jhared	# [#13600] canon: wiki Jhared of Couronne
+		Jules	# [#13600] canon: wiki Jules the Just
+		Lambard	# [#13600] canon: wiki Lambard of Carcassonne
+		Lambert	# [#13600] canon: wiki Lambert de Lillaz
+		Landuin	# [#13600] canon: wiki Landuin of Couronne
+		Laudethaire	# [#13600] canon: wiki Laudethaire of Parravon
+		Leodegar	# [#13600] canon: wiki Leodegar of the Golden Hart
+		Leofric	# [#13600] canon: wiki Leofric Carrard
+		Leonhard	# [#13600] canon: wiki Leonhard of Quenelles
+		Liudver	# [#13600] canon: wiki Liudver of Barfleur
+		Louis	# [#13600] canon: wiki Louis the Righteous
+		Lucus	# [#13600] canon: wiki Lucus of Brilloinne
+		Marcel	# [#13600] canon: wiki Marcel of Parravon
+		Mathieu	# [#13600] canon: wiki Mathieu Rossereux
+		Motheric	# [#13600] canon: wiki Motheric of the Broken Lance
+		Odo	# [#13600] canon: wiki Odo d'Outremer and Suliman the Saracen
+		Orfeo	# [#13600] canon: wiki Orfeo the Minstrel
+		Oswain	# [#13600] canon: wiki Oswain Lothar
+		Panteleon	# [#13600] canon: wiki Panteleon the Old
+		Percival	# [#13600] canon: wiki Percival of Gisoreux
+		Philippe	# [#13600] canon: wiki Philippe d'Artaud
+		Pierre	# [#13600] canon: wiki Pierre d'Artaud
+		Rademund	# [#13600] canon: wiki Rademund of Quenelles
+		Reolus	# [#13600] canon: wiki Reolus of Quenelles
+		Reynard	# [#13600] canon: wiki Reynard the Hunter
+		Rhodegang	# [#13600] canon: wiki Rhodegang the Black
+		Richard	# [#13600] canon: wiki Richard of Brionne
+		Richemont	# [#13600] canon: wiki Richemont of Aquitaine
+		Robinet	# [#13600] canon: wiki Robinet Morhier
+		Rodrik	# [#13600] canon: wiki Rodrik de L'Anguille
+		Roland	# [#13600] canon: wiki Roland the Marshal
+		Sarlat	# [#13600] canon: wiki Sarlat d'Armen
+		Savaric	# [#13600] canon: wiki Lord Savaric
+		Taubert	# [#13600] canon: wiki Taubert de L'Anguille
+		Taurin	# [#13600] canon: wiki Taurin the Wanderer
+		Theobald	# [#13600] canon: wiki Theobald II
+		Theodoric	# [#13600] canon: wiki Theodoric of Brionne
+		Theudric	# [#13600] canon: wiki Theudric of Carcassonne
+		Thierulf	# [#13600] canon: wiki Thierulf of Lyonesse
+		Tomas	# [#13600] canon: wiki Tomas the Shieldless
+		Tristan	# [#13600] canon: wiki Tristan de la Tour
+		Tybalt	# [#13600] canon: wiki Tybalt of Quenelles
+		Walden	# [#13600] canon: wiki Walden of Lyonesse
+		Auferic	# [#13600] canon: wiki Sir Auferic
+		Beoveld	# [#13600] canon: wiki Sir Beoveld
+		Borlois	# [#13600] canon: wiki Sir Borlois
+		Dagobert	# [#13600] canon: wiki Sir Dagobert
+		Notker	# [#13600] canon: wiki Sir Notker
+		Thibault	# [#13600] canon: wiki Sir Thibault
+		Thierbalt	# [#13600] canon: wiki Sir Thierbalt
 	}
 
 	female_common_first_names = {
 		Isabeau Repanse Adele Blanchefleur Cerise Elienne Genevieve Heloise Isolde Jehanne
 		Mathilde Odile Perrette Sybille Yvette Alienor Constance Melisende Bertrade Guenievre
 		Clarisse Aveline
+		Adalene	# [#13600] INVENTED
+		Anara	# [#13600] canon: wiki Anara of Garamont
+		Dhuoda	# [#13600] canon: wiki Dhuoda
+		Eleanor	# [#13600] canon: wiki Eleanor de Quenelles
+		Elynesse	# [#13600] canon: wiki Elynesse of Charnorte
+		Elisse	# [#13600] canon: wiki Elisse Duchaard
+		Gertrude	# [#13600] canon: wiki Gertrude
+		Iselda	# [#13600] canon: wiki Iselda of Aquitaine
+		Marianna	# [#13600] INVENTED
+		Morella	# [#13600] canon: wiki Morella d'Arlette
+		Aelis	# [#13600] INVENTED
+		Agnes	# [#13600] INVENTED
+		Alix	# [#13600] INVENTED
+		Amelot	# [#13600] INVENTED
+		Avice	# [#13600] INVENTED
+		Beatrix	# [#13600] INVENTED
+		Berthe	# [#13600] INVENTED
+		Clemence	# [#13600] INVENTED
+		Colette	# [#13600] INVENTED
+		Emeline	# [#13600] INVENTED
+		Ermengarde	# [#13600] INVENTED
+		Esclarmonde	# [#13600] INVENTED
+		Felicie	# [#13600] INVENTED
+		Gisele	# [#13600] INVENTED
+		Guillemette	# [#13600] INVENTED
+		Hersende	# [#13600] INVENTED
+		Hildegarde	# [#13600] INVENTED
+		Juliane	# [#13600] INVENTED
+		Laure	# [#13600] INVENTED
+		Marguerite	# [#13600] INVENTED
+		Oriane	# [#13600] INVENTED
+		Petronille	# [#13600] INVENTED
+		Philippa	# [#13600] INVENTED
+		Richilde	# [#13600] INVENTED
+		Rosamonde	# [#13600] INVENTED
+		Tiphaine	# [#13600] INVENTED
+		Ursule	# [#13600] INVENTED
+		Yolande	# [#13600] INVENTED
 	}
 
 	noble_last_names = {
@@ -48,15 +191,115 @@ bretonnian = {
 		de_Quenelles de_Parravon d_Artois d_Aquitaine de_Brionne de_Languille de_Beaulieu
 		de_Montauban de_Sangreal
 		de_Garamont de_Sangasse de_Beau_Geste de_Desfleuve de_Galliard de_la_Tour	# [#12191] canon houses (KotG, via the wiki)
+		de_Beau_Quest	# [#13600] canon: wiki Agravain de Beau Quest
+		de_Montjoie	# [#13600] canon: wiki Aloys de Montjoie
+		de_Gaudaron	# [#13600] canon: wiki Amalric of Gaudaron
+		d_Austray	# [#13600] canon: wiki Anthelme of Austray
+		de_Chegney	# [#13600] canon: wiki Augustine de Chegney
+		Malvoisin	# [#13600] canon: wiki Bruno Malvoisin
+		Vaillancourt	# [#13600] canon: wiki Berenger Vaillancourt
+		de_la_Tete_d_Or	# [#13600] canon: wiki Charles de la Tete d'Or III
+		Carrard	# [#13600] canon: wiki Leofric Carrard
+		Rossereux	# [#13600] canon: wiki Gaston Rossereux
+		Lamartine	# [#13600] canon: wiki Florian Lamartine
+		d_Artaud	# [#13600] canon: wiki Florin d'Artaud
+		de_Montecannes	# [#13600] canon: wiki Fragonnarde de Montecannes
+		de_Grismerie	# [#13600] canon: wiki Galleran de Grismerie
+		d_Alembencon	# [#13600] canon: wiki Gascard d'Alembencon
+		de_Moreaux	# [#13600] canon: wiki Gilles de Moreaux
+		du_Lacaren	# [#13600] canon: wiki Gerard du Lacaren
+		de_Raisol	# [#13600] canon: wiki Gundehar of Raisol
+		de_Beaumarchais	# [#13600] canon: wiki Jaques de Beaumarchais
+		de_Lillaz	# [#13600] canon: wiki Lambert de Lillaz
+		d_Asareux	# [#13600] canon: wiki Jerrod of Asareux
+		de_Barfleur	# [#13600] canon: wiki Liudver of Barfleur
+		de_Brilloinne	# [#13600] canon: wiki Lucus of Brilloinne
+		de_Mandelot	# [#13600] canon: wiki Markus de Mandelot
+		d_Arlette	# [#13600] canon: wiki Morella d'Arlette
+		de_Blois	# [#13600] canon: wiki Percival de Blois
+		d_Antoch	# [#13600] canon: wiki Pierre d'Antoch
+		d_Armen	# [#13600] canon: wiki Sarlat d'Armen
+		du_Bois_de_Balzac	# [#13600] canon: wiki Tybalt du Bois de Balzac
+		de_Charnorte	# [#13600] canon: wiki Elynesse of Charnorte
+		Duchaard	# [#13600] canon: wiki Elisse Duchaard
+		d_Outremer	# [#13600] canon: wiki Odo d'Outremer and Suliman the Saracen
+		du_Bors	# [#13600] canon: wiki Baron du Bors
+		d_Argent	# [#13600] canon: wiki Duke d'Argent
+		de_Malmont	# [#13600] canon: wiki Hermit Knight of Malmont
+		de_Salles	# [#13600] canon: wiki Seven of Salles
+		Lamorte	# [#13600] canon: wiki Henri Lamorte
+		Rocheteau	# [#13600] canon: wiki Henri-Phillippe Rocheteau
+		de_Chantillon	# [#13600] canon: wiki Chantillon
+		de_Cuileux	# [#13600] canon: wiki Cuileux
+		de_Glanborielle	# [#13600] canon: wiki Glanborielle
+		d_Hendaye	# [#13600] canon: wiki Hendaye
+		d_Oisillon	# [#13600] canon: wiki Oisillon
+		de_Serrac	# [#13600] canon: wiki Serrac
+		de_Lovarre	# [#13600] canon: wiki Chateau Lovarre
+		d_Epee	# [#13600] canon: wiki Chateau D'Epee
+		de_Sanglac	# [#13600] canon: wiki Sanglac Castle
+		de_Larret	# [#13600] canon: wiki Larret
 	}
 
 	common_last_names = {
 		Boulanger Charpentier Bouvier Meunier Chevrier Tonnelier Fauconnier Bergier
 		Vigneron Charretier Poulain Laboureur Faucheur Sabotier Chandelier Marechal
+		Deschamps	# [#13600] canon: wiki Guillaume Deschamps
+		Morhier	# [#13600] canon: wiki Robinet Morhier
+		Tisserand	# [#13600] INVENTED
+		Forgeron	# [#13600] INVENTED
+		Pecheur	# [#13600] INVENTED
+		Charron	# [#13600] INVENTED
+		Couturier	# [#13600] INVENTED
+		Potier	# [#13600] INVENTED
+		Tanneur	# [#13600] INVENTED
+		Cordier	# [#13600] INVENTED
+		Mercier	# [#13600] INVENTED
+		Barbier	# [#13600] INVENTED
+		Boucher	# [#13600] INVENTED
+		Brasseur	# [#13600] INVENTED
+		Cordonnier	# [#13600] INVENTED
+		Drapier	# [#13600] INVENTED
+		Fournier	# [#13600] INVENTED
+		Gantier	# [#13600] INVENTED
+		Lefevre	# [#13600] INVENTED
+		Marchand	# [#13600] INVENTED
+		Masson	# [#13600] INVENTED
+		Pelletier	# [#13600] INVENTED
+		Porcher	# [#13600] INVENTED
+		Sellier	# [#13600] INVENTED
+		Teinturier	# [#13600] INVENTED
+		Tuilier	# [#13600] INVENTED
+		Verrier	# [#13600] INVENTED
+		Vacher	# [#13600] INVENTED
+		Chaudronnier	# [#13600] INVENTED
+		Couvreur	# [#13600] INVENTED
+		Lemoine	# [#13600] INVENTED
+		Leclerc	# [#13600] INVENTED
+		Batelier	# [#13600] INVENTED
+		Bucheron	# [#13600] INVENTED
+		Charbonnier	# [#13600] INVENTED
+		Moulinier	# [#13600] INVENTED
+		Pastoureau	# [#13600] INVENTED
+		Lebrun	# [#13600] INVENTED
+		Leroux	# [#13600] INVENTED
 	}
 
 	male_regal_first_names = {
 		Louen Gilles Tancred Bohemond Guillaume Baudouin Eudes
+		Adalhard	# [#13600] canon: wiki Adalhard of Lyonesse
+		Anthelme	# [#13600] canon: wiki Anthelme of Austray
+		Cassyon	# [#13600] canon: wiki Cassyon of Parravon
+		Folcard	# [#13600] canon: wiki Folcard of Montfort
+		Galand	# [#13600] canon: wiki Galand of Aquitaine
+		Gilon	# [#13600] canon: wiki Gilon of Aquitaine
+		Hagen	# [#13600] canon: wiki Hagen of Gisoreux
+		Huebald	# [#13600] canon: wiki Huebald of Carcassonne
+		Richemont	# [#13600] canon: wiki Richemont of Aquitaine
+		Theodoric	# [#13600] canon: wiki Theodoric of Brionne
+		Taubert	# [#13600] canon: wiki Taubert de L'Anguille
+		Sarlat	# [#13600] canon: wiki Sarlat d'Armen
+		Francois	# [#13600] canon: wiki Francois le Noir
 	}
 
 	female_regal_first_names = {
@@ -95,12 +338,155 @@ bregonnais = {
 		Gilles Louen Thierry Renaud Alberic Corentin Armand Guillaume Hugues Jerrod
 		Chilfroy Baudouin Fastred Gaubert Tancred Eudes Bohemond Raoul Anselme Gaspard
 		Floribert Marcus Adalbrand Yvain
+		Adalhard	# [#13600] canon: wiki Adalhard of Lyonesse
+		Agilgar	# [#13600] canon: wiki Agilgar of Parravon
+		Agilulf	# [#13600] canon: wiki Agilulf of Couronne
+		Agravain	# [#13600] canon: wiki Agravain de Beau Quest
+		Alaron	# [#13600] canon: wiki Alaron the Intrepid
+		Aloys	# [#13600] canon: wiki Aloys de Montjoie
+		Alphonse	# [#13600] canon: wiki Alphonse Hercules de Gasgoigne
+		Amalric	# [#13600] canon: wiki Amalric of Gaudaron
+		Anthelme	# [#13600] canon: wiki Anthelme of Austray
+		Balduin	# [#13600] canon: wiki Balduin of Brionne
+		Beren	# [#13600] canon: wiki Beren of Gisoreux
+		Berenger	# [#13600] canon: wiki Berenger Vaillancourt
+		Bertrand	# [#13600] canon: wiki Bertrand le Grande
+		Brocard	# [#13600] canon: wiki Brocard the Bold
+		Bruno	# [#13600] canon: wiki Bruno Malvoisin
+		Calard	# [#13600] canon: wiki Calard of Garamont
+		Carleond	# [#13600] canon: wiki Carleond of Couronne
+		Casimir	# [#13600] INVENTED
+		Cassyon	# [#13600] canon: wiki Cassyon of Parravon
+		Chambray	# [#13600] canon: wiki Chambray D'Axauex
+		Charles	# [#13600] canon: wiki Charles de la Tete d'Or III
+		Corduin	# [#13600] canon: wiki Corduin de L'Anguille
+		Cyricus	# [#13600] canon: wiki Cyricus Carrard
+		Darrepin	# [#13600] canon: wiki Darrepin the Furious
+		Edouard	# [#13600] canon: wiki Edouard Rossereux
+		Estrebert	# [#13600] canon: wiki Estrebert
+		Etienne	# [#13600] INVENTED
+		Eustache	# [#13600] INVENTED
+		Farabus	# [#13600] canon: wiki Farabus of Couronne
+		Fastric	# [#13600] canon: wiki Fastric Ghoulslayer
+		Florian	# [#13600] canon: wiki Florian Lamartine
+		Florin	# [#13600] canon: wiki Florin d'Artaud
+		Folcard	# [#13600] canon: wiki Folcard of Montfort
+		Folgar	# [#13600] canon: wiki Folgar of Artois
+		Francois	# [#13600] canon: wiki Francois le Noir
+		Fredemund	# [#13600] canon: wiki Fredemund of Aquitaine
+		Galand	# [#13600] canon: wiki Galand of Aquitaine
+		Galeron	# [#13600] canon: wiki Galeron and Joinville
+		Galleran	# [#13600] canon: wiki Galleran de Grismerie
+		Gascard	# [#13600] canon: wiki Gascard d'Alembencon
+		Gaston	# [#13600] canon: wiki Gaston de Beau Geste
+		Gefreid	# [#13600] canon: wiki Gefreid the Pure
+		Gerard	# [#13600] canon: wiki Gerard du Lacaren
+		Gilon	# [#13600] canon: wiki Gilon of Aquitaine
+		Gui	# [#13600] INVENTED
+		Gundehar	# [#13600] canon: wiki Gundehar of Raisol
+		Gunthar	# [#13600] canon: wiki Gunthar of Garamont
+		Hagen	# [#13600] canon: wiki Hagen of Gisoreux
+		Henri	# [#13600] canon: wiki Henri of Parravon
+		Huebald	# [#13600] canon: wiki Huebald of Carcassonne
+		Hugo	# [#13600] canon: wiki Hugo the Antique Knight
+		Jaques	# [#13600] canon: wiki Jaques de Beaumarchais
+		Jasperre	# [#13600] canon: wiki Jasperre le Beau
+		Jean	# [#13600] canon: wiki Jean-Luc d'Artois
+		Jervais	# [#13600] canon: wiki Jervais
+		Jhared	# [#13600] canon: wiki Jhared of Couronne
+		Jules	# [#13600] canon: wiki Jules the Just
+		Lambard	# [#13600] canon: wiki Lambard of Carcassonne
+		Lambert	# [#13600] canon: wiki Lambert de Lillaz
+		Landuin	# [#13600] canon: wiki Landuin of Couronne
+		Laudethaire	# [#13600] canon: wiki Laudethaire of Parravon
+		Leodegar	# [#13600] canon: wiki Leodegar of the Golden Hart
+		Leofric	# [#13600] canon: wiki Leofric Carrard
+		Leonhard	# [#13600] canon: wiki Leonhard of Quenelles
+		Liudver	# [#13600] canon: wiki Liudver of Barfleur
+		Louis	# [#13600] canon: wiki Louis the Righteous
+		Lucus	# [#13600] canon: wiki Lucus of Brilloinne
+		Marcel	# [#13600] canon: wiki Marcel of Parravon
+		Mathieu	# [#13600] canon: wiki Mathieu Rossereux
+		Motheric	# [#13600] canon: wiki Motheric of the Broken Lance
+		Odo	# [#13600] canon: wiki Odo d'Outremer and Suliman the Saracen
+		Orfeo	# [#13600] canon: wiki Orfeo the Minstrel
+		Oswain	# [#13600] canon: wiki Oswain Lothar
+		Panteleon	# [#13600] canon: wiki Panteleon the Old
+		Percival	# [#13600] canon: wiki Percival of Gisoreux
+		Philippe	# [#13600] canon: wiki Philippe d'Artaud
+		Pierre	# [#13600] canon: wiki Pierre d'Artaud
+		Rademund	# [#13600] canon: wiki Rademund of Quenelles
+		Reolus	# [#13600] canon: wiki Reolus of Quenelles
+		Reynard	# [#13600] canon: wiki Reynard the Hunter
+		Rhodegang	# [#13600] canon: wiki Rhodegang the Black
+		Richard	# [#13600] canon: wiki Richard of Brionne
+		Richemont	# [#13600] canon: wiki Richemont of Aquitaine
+		Robinet	# [#13600] canon: wiki Robinet Morhier
+		Rodrik	# [#13600] canon: wiki Rodrik de L'Anguille
+		Roland	# [#13600] canon: wiki Roland the Marshal
+		Sarlat	# [#13600] canon: wiki Sarlat d'Armen
+		Savaric	# [#13600] canon: wiki Lord Savaric
+		Taubert	# [#13600] canon: wiki Taubert de L'Anguille
+		Taurin	# [#13600] canon: wiki Taurin the Wanderer
+		Theobald	# [#13600] canon: wiki Theobald II
+		Theodoric	# [#13600] canon: wiki Theodoric of Brionne
+		Theudric	# [#13600] canon: wiki Theudric of Carcassonne
+		Thierulf	# [#13600] canon: wiki Thierulf of Lyonesse
+		Tomas	# [#13600] canon: wiki Tomas the Shieldless
+		Tristan	# [#13600] canon: wiki Tristan de la Tour
+		Tybalt	# [#13600] canon: wiki Tybalt of Quenelles
+		Walden	# [#13600] canon: wiki Walden of Lyonesse
+		Auferic	# [#13600] canon: wiki Sir Auferic
+		Beoveld	# [#13600] canon: wiki Sir Beoveld
+		Borlois	# [#13600] canon: wiki Sir Borlois
+		Dagobert	# [#13600] canon: wiki Sir Dagobert
+		Notker	# [#13600] canon: wiki Sir Notker
+		Thibault	# [#13600] canon: wiki Sir Thibault
+		Thierbalt	# [#13600] canon: wiki Sir Thierbalt
 	}
 
 	female_common_first_names = {
 		Isabeau Repanse Adele Blanchefleur Cerise Elienne Genevieve Heloise Isolde Jehanne
 		Mathilde Odile Perrette Sybille Yvette Alienor Constance Melisende Bertrade Guenievre
 		Clarisse Aveline
+		Adalene	# [#13600] INVENTED
+		Anara	# [#13600] canon: wiki Anara of Garamont
+		Dhuoda	# [#13600] canon: wiki Dhuoda
+		Eleanor	# [#13600] canon: wiki Eleanor de Quenelles
+		Elynesse	# [#13600] canon: wiki Elynesse of Charnorte
+		Elisse	# [#13600] canon: wiki Elisse Duchaard
+		Gertrude	# [#13600] canon: wiki Gertrude
+		Iselda	# [#13600] canon: wiki Iselda of Aquitaine
+		Marianna	# [#13600] INVENTED
+		Morella	# [#13600] canon: wiki Morella d'Arlette
+		Aelis	# [#13600] INVENTED
+		Agnes	# [#13600] INVENTED
+		Alix	# [#13600] INVENTED
+		Amelot	# [#13600] INVENTED
+		Avice	# [#13600] INVENTED
+		Beatrix	# [#13600] INVENTED
+		Berthe	# [#13600] INVENTED
+		Clemence	# [#13600] INVENTED
+		Colette	# [#13600] INVENTED
+		Emeline	# [#13600] INVENTED
+		Ermengarde	# [#13600] INVENTED
+		Esclarmonde	# [#13600] INVENTED
+		Felicie	# [#13600] INVENTED
+		Gisele	# [#13600] INVENTED
+		Guillemette	# [#13600] INVENTED
+		Hersende	# [#13600] INVENTED
+		Hildegarde	# [#13600] INVENTED
+		Juliane	# [#13600] INVENTED
+		Laure	# [#13600] INVENTED
+		Marguerite	# [#13600] INVENTED
+		Oriane	# [#13600] INVENTED
+		Petronille	# [#13600] INVENTED
+		Philippa	# [#13600] INVENTED
+		Richilde	# [#13600] INVENTED
+		Rosamonde	# [#13600] INVENTED
+		Tiphaine	# [#13600] INVENTED
+		Ursule	# [#13600] INVENTED
+		Yolande	# [#13600] INVENTED
 	}
 
 	noble_last_names = {
@@ -108,15 +494,115 @@ bregonnais = {
 		de_Quenelles de_Parravon d_Artois d_Aquitaine de_Brionne de_Languille de_Beaulieu
 		de_Montauban de_Sangreal
 		de_Garamont de_Sangasse de_Beau_Geste de_Desfleuve de_Galliard de_la_Tour	# [#12191] canon houses (KotG, via the wiki)
+		de_Beau_Quest	# [#13600] canon: wiki Agravain de Beau Quest
+		de_Montjoie	# [#13600] canon: wiki Aloys de Montjoie
+		de_Gaudaron	# [#13600] canon: wiki Amalric of Gaudaron
+		d_Austray	# [#13600] canon: wiki Anthelme of Austray
+		de_Chegney	# [#13600] canon: wiki Augustine de Chegney
+		Malvoisin	# [#13600] canon: wiki Bruno Malvoisin
+		Vaillancourt	# [#13600] canon: wiki Berenger Vaillancourt
+		de_la_Tete_d_Or	# [#13600] canon: wiki Charles de la Tete d'Or III
+		Carrard	# [#13600] canon: wiki Leofric Carrard
+		Rossereux	# [#13600] canon: wiki Gaston Rossereux
+		Lamartine	# [#13600] canon: wiki Florian Lamartine
+		d_Artaud	# [#13600] canon: wiki Florin d'Artaud
+		de_Montecannes	# [#13600] canon: wiki Fragonnarde de Montecannes
+		de_Grismerie	# [#13600] canon: wiki Galleran de Grismerie
+		d_Alembencon	# [#13600] canon: wiki Gascard d'Alembencon
+		de_Moreaux	# [#13600] canon: wiki Gilles de Moreaux
+		du_Lacaren	# [#13600] canon: wiki Gerard du Lacaren
+		de_Raisol	# [#13600] canon: wiki Gundehar of Raisol
+		de_Beaumarchais	# [#13600] canon: wiki Jaques de Beaumarchais
+		de_Lillaz	# [#13600] canon: wiki Lambert de Lillaz
+		d_Asareux	# [#13600] canon: wiki Jerrod of Asareux
+		de_Barfleur	# [#13600] canon: wiki Liudver of Barfleur
+		de_Brilloinne	# [#13600] canon: wiki Lucus of Brilloinne
+		de_Mandelot	# [#13600] canon: wiki Markus de Mandelot
+		d_Arlette	# [#13600] canon: wiki Morella d'Arlette
+		de_Blois	# [#13600] canon: wiki Percival de Blois
+		d_Antoch	# [#13600] canon: wiki Pierre d'Antoch
+		d_Armen	# [#13600] canon: wiki Sarlat d'Armen
+		du_Bois_de_Balzac	# [#13600] canon: wiki Tybalt du Bois de Balzac
+		de_Charnorte	# [#13600] canon: wiki Elynesse of Charnorte
+		Duchaard	# [#13600] canon: wiki Elisse Duchaard
+		d_Outremer	# [#13600] canon: wiki Odo d'Outremer and Suliman the Saracen
+		du_Bors	# [#13600] canon: wiki Baron du Bors
+		d_Argent	# [#13600] canon: wiki Duke d'Argent
+		de_Malmont	# [#13600] canon: wiki Hermit Knight of Malmont
+		de_Salles	# [#13600] canon: wiki Seven of Salles
+		Lamorte	# [#13600] canon: wiki Henri Lamorte
+		Rocheteau	# [#13600] canon: wiki Henri-Phillippe Rocheteau
+		de_Chantillon	# [#13600] canon: wiki Chantillon
+		de_Cuileux	# [#13600] canon: wiki Cuileux
+		de_Glanborielle	# [#13600] canon: wiki Glanborielle
+		d_Hendaye	# [#13600] canon: wiki Hendaye
+		d_Oisillon	# [#13600] canon: wiki Oisillon
+		de_Serrac	# [#13600] canon: wiki Serrac
+		de_Lovarre	# [#13600] canon: wiki Chateau Lovarre
+		d_Epee	# [#13600] canon: wiki Chateau D'Epee
+		de_Sanglac	# [#13600] canon: wiki Sanglac Castle
+		de_Larret	# [#13600] canon: wiki Larret
 	}
 
 	common_last_names = {
 		Boulanger Charpentier Bouvier Meunier Chevrier Tonnelier Fauconnier Bergier
 		Vigneron Charretier Poulain Laboureur Faucheur Sabotier Chandelier Marechal
+		Deschamps	# [#13600] canon: wiki Guillaume Deschamps
+		Morhier	# [#13600] canon: wiki Robinet Morhier
+		Tisserand	# [#13600] INVENTED
+		Forgeron	# [#13600] INVENTED
+		Pecheur	# [#13600] INVENTED
+		Charron	# [#13600] INVENTED
+		Couturier	# [#13600] INVENTED
+		Potier	# [#13600] INVENTED
+		Tanneur	# [#13600] INVENTED
+		Cordier	# [#13600] INVENTED
+		Mercier	# [#13600] INVENTED
+		Barbier	# [#13600] INVENTED
+		Boucher	# [#13600] INVENTED
+		Brasseur	# [#13600] INVENTED
+		Cordonnier	# [#13600] INVENTED
+		Drapier	# [#13600] INVENTED
+		Fournier	# [#13600] INVENTED
+		Gantier	# [#13600] INVENTED
+		Lefevre	# [#13600] INVENTED
+		Marchand	# [#13600] INVENTED
+		Masson	# [#13600] INVENTED
+		Pelletier	# [#13600] INVENTED
+		Porcher	# [#13600] INVENTED
+		Sellier	# [#13600] INVENTED
+		Teinturier	# [#13600] INVENTED
+		Tuilier	# [#13600] INVENTED
+		Verrier	# [#13600] INVENTED
+		Vacher	# [#13600] INVENTED
+		Chaudronnier	# [#13600] INVENTED
+		Couvreur	# [#13600] INVENTED
+		Lemoine	# [#13600] INVENTED
+		Leclerc	# [#13600] INVENTED
+		Batelier	# [#13600] INVENTED
+		Bucheron	# [#13600] INVENTED
+		Charbonnier	# [#13600] INVENTED
+		Moulinier	# [#13600] INVENTED
+		Pastoureau	# [#13600] INVENTED
+		Lebrun	# [#13600] INVENTED
+		Leroux	# [#13600] INVENTED
 	}
 
 	male_regal_first_names = {
 		Louen Gilles Tancred Bohemond Guillaume Baudouin Eudes
+		Adalhard	# [#13600] canon: wiki Adalhard of Lyonesse
+		Anthelme	# [#13600] canon: wiki Anthelme of Austray
+		Cassyon	# [#13600] canon: wiki Cassyon of Parravon
+		Folcard	# [#13600] canon: wiki Folcard of Montfort
+		Galand	# [#13600] canon: wiki Galand of Aquitaine
+		Gilon	# [#13600] canon: wiki Gilon of Aquitaine
+		Hagen	# [#13600] canon: wiki Hagen of Gisoreux
+		Huebald	# [#13600] canon: wiki Huebald of Carcassonne
+		Richemont	# [#13600] canon: wiki Richemont of Aquitaine
+		Theodoric	# [#13600] canon: wiki Theodoric of Brionne
+		Taubert	# [#13600] canon: wiki Taubert de L'Anguille
+		Sarlat	# [#13600] canon: wiki Sarlat d'Armen
+		Francois	# [#13600] canon: wiki Francois le Noir
 	}
 
 	female_regal_first_names = {
