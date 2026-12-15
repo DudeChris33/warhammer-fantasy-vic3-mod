@@ -454,6 +454,7 @@ catalyst_autonomy_level_decreased = {
 	category = cc_autonomy_change
 
 	political_lobby_creation = {
+		trigger = { NOT = { c:MBG ?= root } }	# [#13854] the Black Grail is a civil-war realm: no overlord lobby forms in it (root: the country the catalyst is for, vanilla diplomatic_catalysts.md:10; here the subject, whose liberty_desire is read below)
 		lobby_anti_overlord = {
 			value = 0.25
 
