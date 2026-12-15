@@ -33,6 +33,9 @@
  wh_grail_quest_peril_full_tt:0 "The perils of the road overwhelm the knight"
  wh_grail_quest_called_home_tt:0 "The knight is called home to rule, or no longer serves this realm"
  wh_grail_quest_unworthy_tt:0 "He remains a Questing Knight and may take up the quest again."
+ # [#13597] invented wording
+ wh_grail_quest_wounded_tt:0 "He comes home wounded, and his health suffers until the wound heals: each year there is a one-in-five chance that it does. He is free to lead troops again at once, and remains a Questing Knight who may ride out again when the realm's five-year wait is over."
+ wh_grail_quest_slain_tt:0 "He is dead. The realm may send another knight on the Grail Quest when five years have passed."
  wh_grail_road_progress_bar:0 "The Road to the Grail"
  wh_grail_road_progress_bar_desc:0 "Progress: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/10)"
  wh_grail_road_progress_monthly:0 "The knight rides on"
