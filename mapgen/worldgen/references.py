@@ -83,6 +83,8 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import text_checks
+
 # --------------------------------------------------------------------------- tree
 
 SCRIPT_SUFFIXES = (".txt", ".gui", ".gfx")
@@ -93,7 +95,7 @@ STATE_LOC_FILE_NAME = "states_l_english.yml"
 ALLOWLIST_REL = "mapgen/config/reference_allowlist.json"
 VANILLA_STATE_KEYS_REL = "mapgen/config/vanilla_state_loc_keys.txt"
 #: Files whose own literals would mask findings (the checker and its CLI).
-SELF_FILES = ("mapgen/worldgen/references.py", "mapgen/validate_references.py")
+SELF_FILES = ("mapgen/worldgen/references.py", "mapgen/worldgen/text_checks.py", "mapgen/validate_references.py")
 #: Vanilla text files larger than this are skipped as referrers (map object dumps).
 MAX_VANILLA_BYTES = 3_000_000
 #: Merged vanilla folders that are pure portrait data (no script ids): not read as referrers.
@@ -111,6 +113,10 @@ class Tree:
 
     def exists(self, rel: str) -> bool:
         return self.read(rel) is not None
+
+    def raw(self, rel: str, limit: int | None = None) -> bytes | None:  # pragma: no cover - interface
+        """The file's bytes (BOM kept), or its first ``limit`` bytes."""
+        raise NotImplementedError
 
 
 class DiskTree(Tree):
@@ -150,6 +156,13 @@ class DiskTree(Tree):
     def exists(self, rel: str) -> bool:
         return (self.root / rel).is_file()
 
+    def raw(self, rel: str, limit: int | None = None) -> bytes | None:
+        try:
+            with open(self.root / rel, "rb") as fh:
+                return fh.read() if limit is None else fh.read(limit)
+        except OSError:
+            return None
+
 
 class MemTree(Tree):
     """In-memory tree for the self-test."""
@@ -165,6 +178,13 @@ class MemTree(Tree):
     def read(self, rel: str) -> str | None:
         t = self._files.get(rel)
         return None if t is None else t.lstrip("﻿")
+
+    def raw(self, rel: str, limit: int | None = None) -> bytes | None:
+        t = self._files.get(rel)
+        if t is None:
+            return None
+        b = t.encode("utf-8")
+        return b if limit is None else b[:limit]
 
 
 # --------------------------------------------------------------------------- kinds
@@ -303,13 +323,13 @@ def py_literal_tokens(text: str) -> Counter:
 
 @dataclass
 class Finding:
-    category: str          # "dangling" | "unused"
+    category: str          # "dangling" | "unused" | "text" (text_checks.py, #14003)
     kind: str
     ident: str
     file: str
     line: int
-    cls: str               # final class ("allowlisted" when covered)
-    via: str = ""          # how it was referenced (s:, home_region, token, ...)
+    cls: str               # final class ("allowlisted" when covered; a text finding's is "error" or "warning")
+    via: str = ""          # how it was referenced (s:, home_region, token, ...); a text finding's detail
     orig_cls: str = ""     # class before the allowlist
     reason: str = ""       # allowlist reason, when covered
 
@@ -331,10 +351,12 @@ class Result:
     allowlist_errors: list[str] = field(default_factory=list)
 
     def errors(self) -> list[Finding]:
-        return [f for f in self.findings if f.category == "dangling" and f.cls == "live"]
+        return [f for f in self.findings if (f.category == "dangling" and f.cls == "live")
+                or (f.category == "text" and f.cls == text_checks.ERROR)]
 
     def warnings(self) -> list[Finding]:
-        return [f for f in self.findings if f.cls in ("stale", "label", "unused")]
+        return [f for f in self.findings if f.cls in ("stale", "label", "unused")
+                or (f.category == "text" and f.cls == text_checks.WARNING)]
 
 
 # --------------------------------------------------------------------------- scanner
@@ -801,6 +823,8 @@ def run(mod: Tree, van: Tree) -> Result:
     sc.load_definitions()
     sc.scan_references()
     counts = sc.scan_unused()
+    for t in text_checks.run(mod, van, set(sc.loc_defs), sc.van_loc):
+        sc.findings.append(Finding("text", t.kind, t.ident, t.file, t.line, t.severity, t.detail))
     doc, errs = load_allowlist(mod.read(ALLOWLIST_REL))
     res = Result()
     # one finding per (category, kind, id, file, line, class, via)
@@ -831,6 +855,15 @@ def summary_lines(res: Result) -> list[str]:
         lines.append(f"  {kind}: " + ", ".join(f"{c} {n}" for c, n in sorted(dang[kind].items())))
     if not dang:
         lines.append("  none")
+    text: dict[str, Counter] = defaultdict(Counter)
+    for f in res.findings:
+        if f.category == "text":
+            text[f.kind][f.cls] += 1
+    lines.append("text checks by kind (#14003):")
+    for kind in text_checks.SEVERITY:
+        c = text[kind]
+        lines.append(f"  {kind} ({text_checks.SEVERITY[kind]}): "
+                     + (", ".join(f"{b} {n}" for b, n in sorted(c.items())) if c else "none"))
     lines.append("unused definitions by kind (listed = warned, allowlisted = covered; others counted only):")
     for kind in UNUSED_KINDS:
         c = Counter(res.counts.get(kind, Counter()))
@@ -850,9 +883,14 @@ def render(res: Result) -> tuple[int, str]:
     for e in res.allowlist_errors:
         out.append(f"ERROR: {e}")
     for f in res.errors():
-        out.append(f"ERROR: {f.where()}: {f.kind} {f.ident} is not defined (live, via {f.via})")
+        if f.category == "text":
+            out.append(f"ERROR: {f.where()}: {f.kind} {f.ident}: {f.via}")
+        else:
+            out.append(f"ERROR: {f.where()}: {f.kind} {f.ident} is not defined (live, via {f.via})")
     for f in res.warnings():
-        if f.category == "dangling":
+        if f.category == "text":
+            out.append(f"WARNING: {f.where()}: {f.kind} {f.ident}: {f.via}")
+        elif f.category == "dangling":
             out.append(f"WARNING: {f.where()}: {f.kind} {f.ident} is not defined ({f.cls}, via {f.via})")
         else:
             out.append(f"WARNING: {f.where()}: {f.kind} {f.ident} has no referrer (unused)")
@@ -870,7 +908,9 @@ def report_md(res: Result) -> str:
     lines = ["# Reference report (#12156)", "", "Generated by `mapgen/validate_references.py --report`.", ""]
     lines += ["## Summary", "", "```"] + summary_lines(res) + ["```", ""]
     for title, pred in (("Errors (live dangling)", lambda f: f.category == "dangling" and f.cls == "live"),
-                        ("Warnings", lambda f: f.cls in ("stale", "label", "unused")),
+                        ("Errors (text)", lambda f: f.category == "text" and f.cls == text_checks.ERROR),
+                        ("Warnings", lambda f: f.cls in ("stale", "label", "unused")
+                         or (f.category == "text" and f.cls == text_checks.WARNING)),
                         ("Allowlisted", lambda f: f.cls == "allowlisted"),
                         ("Comment and config findings (informational)",
                          lambda f: f.category == "dangling" and f.cls in ("neutralized", "vanilla-origin",
@@ -973,7 +1013,7 @@ def selftest() -> None:
     has("loc", "orphan_key", "unused")
     has("loc", "STATE_OLD", "unused")
     has("event", "t.1", "unused")
-    idents = {f.ident for f in res.findings}
+    idents = {f.ident for f in res.findings if f.category != "text"}  # its loc has no BOM; text rules: selftest_text
     for absent in ("STATE_RELIGION_LAW", "STATE_ALPHA", "lonely_people", "vanilla_trigger", "used_trigger",
                    "AAA", "AAA_ADJ", "ZZZ", "used_trigger_desc", "HUB_NAME_STATE_ALPHA_city", "D00", "t.2",
                    "alpha_people", "xAA0001", "AAA_hero_template"):
@@ -990,3 +1030,85 @@ def selftest() -> None:
     # a missing allowlist field is an error
     _doc, errs = load_allowlist(json.dumps({"entries": [{"kind": "tag", "id": "X"}]}))
     assert errs and "missing 'class'" in errs[0], errs
+    selftest_text()
+
+
+def selftest_text() -> None:
+    """One failing and one passing case per text rule (#14003); load 6's two-line break is the loc_syntax one."""
+    bom = "﻿"
+    act = "{0} = {{\n\tgroups = {{ general }}\n{1}}}\n"
+    mod = MemTree({
+        ".metadata/metadata.json": "{}",
+        # loc_syntax: the shape of load 6's break (44d91582, wh_government_types_bretonnia_l_english.yml:29-31)
+        "localization/english/bad_l_english.yml": bom + "l_english:\n # comment\n\n good_key:0 \"fine\"  # note\n"
+                                                  " broken_desc:0 \"opens here\n\n$OTHER_DESC$\"\n",
+        "localization/english/ok_l_english.yml": bom + "l_english:\n ok_key:0 \"a \"quoted\" word\"\n"
+                                                 " dup_key:0 \"x\"\n",
+        "localization/english/nobom_l_english.yml": "l_english:\n nobom_key:0 \"x\"\n",
+        "localization/replace/english/r_l_english.yml": bom + "l_english:\n dup_key:0 \"y\"\n"
+                                                        " van_key:0 \"override\"\n",
+        "localization/english/shadow_l_english.yml": bom + "l_english:\n van_shadow:0 \"x\"\n",
+        # BOM on script
+        "common/decisions/nonascii.txt": "d = { desc = \"Ã\" }\n",
+        "common/decisions/nonascii_bom.txt": bom + "d2 = { desc = \"Ã\" }\n",
+        "common/decisions/ascii.txt": "d3 = { }\n",
+        "common/travel_network/net.txt": "nodes = { }\n",
+        # diplomatic actions
+        "common/diplomatic_actions/00.txt": (act.format("needs_loc", "")
+                                             + act.format("has_loc", "")
+                                             + act.format("approval", "\trequires_approval = yes\n\tshow_in_lens = no\n")
+                                             + act.format("hidden", "\tshow_in_lens = no\n")),
+        "localization/english/diplo_l_english.yml": bom + "l_english:\n has_loc_action_notification_name:0 \"x\"\n"
+                                                    " has_loc_action_notification_desc:0 \"x\"\n"
+                                                    " hidden_action_notification_name:0 \"x\"\n"
+                                                    " hidden_action_notification_desc:0 \"x\"\n",
+        "gfx/interface/icons/lens_toolbar_icons/has_loc.dds": "dds",
+        # variables and remove_modifier (mod-authored: no vanilla file at the path)
+        "common/scripted_effects/wh.txt": (
+            "e = {\n\tset_variable = lonely_var\n\tset_variable = { name = read_var value = 1 }\n"
+            "\tchange_variable = { name = read_var add = 1 }\n\tset_variable = dyn_$X$\n\tset_variable = feud_\n"
+            "\tremove_modifier = bare_mod\n"
+            "\tif = { limit = { has_modifier = guarded_mod } remove_modifier = guarded_mod }\n"
+            "\tif = { limit = { has_modifier = sibling_mod } }\n\telse = { remove_modifier = sibling_mod }\n"
+            "}\n"),
+        "common/scripted_triggers/wh.txt": "t = { has_variable = read_var }\n",
+        "events/ev.txt": "namespace = ev\nev.1 = {\n\ttrigger = { has_modifier = event_mod }\n"
+                         "\timmediate = { remove_modifier = event_mod }\n}\n",
+        "common/scripted_effects/00_vanilla_copy.txt": "v = { remove_modifier = copy_mod set_variable = copy_var }\n",
+    })
+    van = MemTree({
+        "localization/english/v_l_english.yml": bom + "l_english:\n van_key:0 \"v\"\n van_shadow:0 \"v\"\n",
+        "common/travel_network/v.txt": bom + "nodes = { }\n",
+        "common/decisions/v1.txt": bom + "x = { }\n",
+        "common/decisions/v2.txt": "y = { }\n",
+        "common/scripted_effects/00_vanilla_copy.txt": "v = { }\n",
+    })
+    res = run(mod, van)
+    got = {(f.kind, f.ident, f.file.rsplit("/", 1)[-1], f.line, f.cls) for f in res.findings if f.category == "text"}
+    want = {
+        ("loc_syntax", "broken_desc", "bad_l_english.yml", 5, "error"),
+        ("loc_syntax", "$OTHER_DESC$\"", "bad_l_english.yml", 7, "error"),
+        ("loc_bom", "nobom_l_english.yml", "nobom_l_english.yml", 0, "error"),
+        ("loc_duplicate", "dup_key", "r_l_english.yml", 2, "error"),
+        ("loc_shadow", "van_shadow", "shadow_l_english.yml", 2, "error"),
+        ("script_bom", "nonascii.txt", "nonascii.txt", 0, "error"),
+        ("script_bom_style", "net.txt", "net.txt", 0, "warning"),
+        ("diplo_notification_loc", "needs_loc", "00.txt", 1, "error"),
+        ("diplo_lens_icon", "needs_loc", "00.txt", 1, "error"),
+        ("unread_variable", "lonely_var", "wh.txt", 2, "warning"),
+        ("unguarded_remove_modifier", "bare_mod", "wh.txt", 7, "warning"),
+        ("unguarded_remove_modifier", "sibling_mod", "wh.txt", 10, "warning"),
+    }
+    assert got == want, ("text findings", sorted(got - want), sorted(want - got))
+    # The passing side of each rule is the same equality: good_key, ok_key (inner quotes), van_key in replace/,
+    # nonascii_bom.txt, ascii.txt (its vanilla folder has a BOM-less file), has_loc, approval, hidden, read_var,
+    # dyn_$X$, feud_, guarded_mod, event_mod and the vanilla-path copy_mod / copy_var raise nothing.
+    code, text = render(res)
+    assert code == 1 and "ERROR: localization/english/bad_l_english.yml:5: loc_syntax broken_desc:" in text, text
+    assert "WARNING: common/scripted_effects/wh.txt:2: unread_variable lonely_var:" in text, text
+    # an allowlist row covers a text finding by kind, id and class
+    allow = {"entries": [{"kind": "diplo_lens_icon", "id": "needs_loc", "class": "error", "reason": "r", "item": "#1"}]}
+    mod._files[ALLOWLIST_REL] = json.dumps(allow)
+    res = run(mod, van)
+    f = next(f for f in res.findings if f.kind == "diplo_lens_icon")
+    assert f.cls == "allowlisted" and f not in res.errors() and not res.unmatched_allowlist, f
