@@ -147,6 +147,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check("plain script allowed", shell("python plain.py", tmp, "Bash") == 0)
     check("script only named (git add) allowed", shell("git add launcher.ps1 go.py", tmp, "Bash") == 0)
     check("script only read (cat) allowed", shell("cat launcher.ps1", tmp, "Bash") == 0)
+    check("launcher passed only as an argument allowed", shell("python plain.py launcher.ps1", tmp, "Bash") == 0)
+    check("launcher run with a script argument blocked", shell("python go.py plain.py", tmp, "Bash") == 2)
     check("missing script allowed", shell("python nothere.py", tmp, "Bash") == 0)
     check("startup check run another way is read and blocked", shell("python -c 0; powershell -File startup_check.ps1", repo) == 2)
 

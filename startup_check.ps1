@@ -45,7 +45,11 @@ param(
 
 $ErrorActionPreference = 'Stop'
 # An unexpected error must not look like exit 1 ("new lines").
-trap { Write-Output "Startup check failed: $_"; exit 6 }
+trap {
+    Write-Output "Startup check failed: $_"
+    if ($game) { Write-Output "Closed: launched PID $($game.Id): $(Stop-Started $game)" }
+    exit 6
+}
 $repo = $PSScriptRoot
 
 $docs     = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Paradox Interactive\Victoria 3'

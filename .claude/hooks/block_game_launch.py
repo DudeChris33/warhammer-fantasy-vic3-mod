@@ -133,7 +133,10 @@ def run_scripts(command: str):
         if SCRIPT_FILE.fullmatch(head) or SCRIPT_FILE.fullmatch(first.group(0)):
             yield from SCRIPT_FILE.finditer(first.group(0))
         elif re.sub(r"\.exe$", "", os.path.basename(head.replace("\\", "/")), flags=re.IGNORECASE).lower() in INTERPRETERS:
-            yield from SCRIPT_FILE.finditer(segment[first.end():])
+            # The first script after the interpreter is the one it runs; later ones are its arguments.
+            match = SCRIPT_FILE.search(segment[first.end():])
+            if match:
+                yield match
 
 
 def script_paths(command: str, cwd: str):
