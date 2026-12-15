@@ -1608,6 +1608,7 @@ wh_mousillon_undead_keep_nagash = {
 # activate_law (12), set_character_as_ruler (4546), kill_character (1999), set_state_religion (4887), remove_ideology
 # (4239), add_ideology (225), add_modifier (330), create_country (925), create_diplomatic_play (956),
 # create_military_formation (1006), transfer_character (5061), annex (575), every_scope_character (1694).
+# [#13854] every_scope_state (1803), remove_building (4129); trigger has_building (docs/triggers.log:2289).
 # Triggers in docs/triggers.log: game_date (2025), has_template (3211), has_ideology (2611), exists (1925). Event targets in
 # docs/event_targets.log: c (615), p (797), rel (840), ig (375), ruler (1495), global_var (693), scope (861), owner (533).
 
@@ -1788,7 +1789,8 @@ wh_mallobaude_rebels = {
 }
 
 # Country scope (MBG), right after it is made; needs scope:wh_mallobaude. The Black Grail under Mallobaude: a monarchy of
-# his faith and laws, with his knights and a host raised in Mousillon. INVENTED: the host's size.
+# his faith and laws, with his knights and a host raised in Mousillon, disbanded when the civil war ends, whoever wins
+# (#13854). INVENTED: the host's size.
 wh_mallobaude_rebel_realm = {
 	wh_mousillon_end_lawlessness = yes
 	scope:wh_mallobaude = {
@@ -1819,6 +1821,10 @@ wh_mallobaude_rebel_realm = {
 # he takes Mousillon as if it had bowed. The player stays Mousillon (no play_as; Mousillon is the survivor tag, so every
 # c:MOU reader keeps working).
 wh_mallobaude_rising_won = {
+	every_scope_state = {	# [#13854] the host is disbanded with the Black Grail: its barracks go before the annex, so no unit passes to Mousillon
+		limit = { has_building = building_barrack }
+		remove_building = building_barrack
+	}
 	ruler ?= {
 		if = {
 			limit = { has_template = MOU_mallobaude_template }
@@ -1840,6 +1846,10 @@ wh_mallobaude_rising_failed = {
 			limit = { has_template = MOU_mallobaude_template }
 			set_character_immortal = no
 			kill_character = yes
+		}
+		every_scope_state = {	# [#13854] the host is disbanded with the Black Grail: its barracks go before the annex, so no unit passes to Mousillon
+			limit = { has_building = building_barrack }
+			remove_building = building_barrack
 		}
 	}
 	if = {	# only once: a second call after the annex does nothing
