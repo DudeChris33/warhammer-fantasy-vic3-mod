@@ -354,7 +354,9 @@ wh_bretonnia_succession.8 = {
 # carries the wh_fay_crowning mark, so the accession hook (wh_crown_on_new_ruler) passes him: the option itself ends any
 # Royal Dukedom and the Uncrowned modifier and gives the dukes' welcome. The new King is read as the country's heir (wh_crown_grail_won fires .9
 # only when the Grail Knight is the heir), not as scope:wh_grail_knight, which is saved in another event; with no heir
-# nothing changes. The one who stepped aside stays at court with no title. INVENTED on the loremaster's verdict of
+# nothing changes. [#13856] The one who stepped aside is kept as heir if still at court (as wh_fay_crowns_duke, table
+# line 3); a replaced ruler with no other role is dropped by the engine. Effect set_heir (docs/effects.log:4642); trigger
+# is_character_alive (docs/triggers.log:3721); event target owner (docs/event_targets.log:533). INVENTED on the loremaster's verdict of
 # 2026-12-09 (a regent may hold the crown in the heir's name). Effects confirmed in docs/effects.log:
 # set_character_as_ruler (4546), save_scope_as (4462). Event target: heir (docs/event_targets.log:1129). Triggers:
 # has_modifier (docs/triggers.log:2752), exists (1925).
@@ -395,6 +397,15 @@ wh_bretonnia_succession.9 = {
 			scope:wh_new_king = {
 				set_variable = { name = wh_fay_crowning days = 7 }
 				set_character_as_ruler = yes
+			}
+			if = {	# [#13856] the one who stepped aside stays as heir, as wh_fay_crowns_duke keeps the passed-over man
+				limit = {
+					scope:wh_stepping_aside ?= {
+						is_character_alive = yes
+						owner ?= root
+					}
+				}
+				set_heir = scope:wh_stepping_aside
 			}
 			wh_royal_duchy_end = yes	# [#13635] what the skipped hook would have done; a no-op with none recorded
 			wh_uncrowned_king_end = yes
