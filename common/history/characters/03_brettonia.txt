@@ -17,7 +17,7 @@
 		}
 	}
 	c:QUE ?= {
-		create_character = { # Tancred II d'Quenelles
+		create_character = { # Tancred II de Quenelles
 			template = QUE_tancred_ii_template
 		}
 	}
@@ -78,7 +78,7 @@
 		create_character = { # the Duke of Parravon, random (Cassyon's father)
 			template = PAR_random_duke_template
 		}
-		create_character = { # Cassyon d'Parravon, heir
+		create_character = { # Cassyon de Parravon, heir
 			template = PAR_cassyon_template
 		}
 	}
