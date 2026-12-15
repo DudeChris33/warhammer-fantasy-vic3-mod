@@ -12,6 +12,8 @@
 # Added, never self-activated (#13193): global history adds it to the crown holder at the start, and every crown move
 # adds it to the new holder (wh_bretonnian_crown_pass, One Kingdom); the old holder's copy closes by its invalid outcome.
 # No is_shown_when_inactive or possible, so no inactive copy can block an add (vanilla journal_entries.md).
+# [#13587] Tooltip wrappers confirmed: custom_tooltip (docs/effects.log:1178, docs/triggers.log:1753), hidden_effect
+# (docs/effects.log:1966).
 
 je_wh_bretonnia_mousillon = {
 	icon = "gfx/interface/icons/event_icons/event_skull.dds"
@@ -60,8 +62,11 @@ je_wh_bretonnia_mousillon = {
 			}
 		}
 		effect = {
-			wh_cordon_lift = yes
-			set_global_variable = wh_mousillon_cordon_ended
+			custom_tooltip = {	# [#13587] one sentence, not wh_cordon_lift's every_country list
+				text = wh_mousillon_cordon_lifted_tt
+				wh_cordon_lift = yes
+				set_global_variable = wh_mousillon_cordon_ended
+			}
 			trigger_event = { id = wh_bretonnia_mousillon.6 popup = yes }
 		}
 	}
@@ -73,18 +78,26 @@ je_wh_bretonnia_mousillon = {
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
+		# [#13587] The game prints a hidden outcome's trigger and effect anyway ("Will become invalid if", "If
+		# invalidated"), so the trigger is one sentence and the silent close prints nothing (vanilla
+		# 00_assassination.txt:169-172).
 		trigger = {
-			wh_mousillon_cordon_stands = no
+			custom_tooltip = {
+				text = wh_mousillon_cordon_fallen_tt
+				wh_mousillon_cordon_stands = no
+			}
 		}
 		effect = {
-			wh_cordon_lift = yes
-			global_var:wh_bretonnian_crown_holder ?= {
-				if = {
-					limit = {
-						has_journal_entry = je_wh_bretonnia_mousillon
-						wh_mousillon_cordon_stands = yes
+			hidden_effect = {
+				wh_cordon_lift = yes
+				global_var:wh_bretonnian_crown_holder ?= {
+					if = {
+						limit = {
+							has_journal_entry = je_wh_bretonnia_mousillon
+							wh_mousillon_cordon_stands = yes
+						}
+						wh_cordon_apply = yes
 					}
-					wh_cordon_apply = yes
 				}
 			}
 		}

@@ -6,6 +6,8 @@
 # road, gated on Bretonnian fervor, with the "One Crown" movement behind it. Canon never centralises Bretonnia; the road
 # and every number are INVENTED. Shape of #12194's je_wh_bretonnia_grail_quest: added only by the decision, so it has no
 # is_shown_when_inactive or possible and can be added again by a new crown holder.
+# [#13587] Tooltip wrappers confirmed: custom_tooltip (docs/effects.log:1178, docs/triggers.log:1753), hidden_effect
+# (docs/effects.log:1966).
 
 je_wh_bretonnia_one_kingdom = {
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
@@ -35,20 +37,29 @@ je_wh_bretonnia_one_kingdom = {
 			}
 		}
 		effect = {
-			set_variable = wh_one_kingdom_ready
+			custom_tooltip = {	# [#13587] a sentence, not a bare variable line
+				text = wh_one_kingdom_ready_tt
+				set_variable = wh_one_kingdom_ready
+			}
 		}
 	}
 
 	# The crown has passed to another (Challenge 4): the journal closes silently, the count stays in the global variable,
-	# and the new holder may proclaim the road again.
+	# and the new holder may proclaim the road again. [#13587] The game prints a hidden outcome's trigger and effect
+	# anyway, so the trigger is one sentence and the close prints nothing (vanilla 00_assassination.txt:169-172).
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
 		trigger = {
-			wh_holds_bretonnian_crown = no
+			custom_tooltip = {
+				text = wh_one_kingdom_crown_lost_tt
+				wh_holds_bretonnian_crown = no
+			}
 		}
 		effect = {
-			remove_variable = wh_one_kingdom_ready
+			hidden_effect = {
+				remove_variable = wh_one_kingdom_ready
+			}
 		}
 	}
 

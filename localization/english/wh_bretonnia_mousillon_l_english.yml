@@ -41,6 +41,9 @@
  wh_mousillon_status_redemption:0 "The Redemption rides: the King's Errantry War is carried into Mousillon."
  wh_mousillon_redemption_exempt_tt:0 "During the ten years after an Errantry War, the King may proclaim one more only to redeem Mousillon"
  wh_mousillon_redeemed_tt:0 "Mousillon is redeemed and held of the crown by a new duke"
+  # invented (#13587: the journal's silent close and its completion effect, one sentence each)
+ wh_mousillon_cordon_fallen_tt:0 "We no longer hold the crown of Bretonnia, or Mousillon no longer stands apart from the realm"
+ wh_mousillon_cordon_lifted_tt:0 "The cordon about Mousillon comes down: neither the crown nor the border dukes pay for its towers any longer"
  wh_errantry_war_20_redeem_mousillon:0 "Redeem Mousillon: name a new duke"
  wh_errantry_war_20_redeem_mousillon_tt:0 "Castle Mousillon becomes a dukedom again, the fourteenth, held of the crown by our most decorated knight. The new duke claims the old lands of Mousillon that Lyonesse holds. Any other land the war won stays with the crown."
  wh_mousillon_redeemed:0 "Mousillon Redeemed"
