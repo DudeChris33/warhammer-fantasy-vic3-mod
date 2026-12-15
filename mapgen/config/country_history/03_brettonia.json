@@ -196,9 +196,10 @@
     },
     "MOU": {
       "confidence": "medium",
-      "note": "No Duke since 2300, by the King's order (KotG p.20): petty lords of the cursed bloodline each rule their own lands (BotD pp.6-9). Lawless (law_wh_lawless, shown as Anarchy) under Chiefdom until wh_mousillon_end_lawlessness makes it a monarchy at Mallobaude's coup (#13361). Chris 2026-12-10, #13372.",
+      "note": "No Duke since 2300, by the King's order (KotG p.20): petty lords of the cursed bloodline each rule their own lands (BotD pp.6-9). Lawless (law_wh_lawless, shown as Anarchy) under Chiefdom until wh_mousillon_end_lawlessness makes it a monarchy at Mallobaude's coup (#13361). Chris 2026-12-10, #13372. Freedom of Conscience from the start, since no lord enforces a faith (Chris 2026-12-13, #13641).",
       "laws": {
         "lawgroup_army_model": "law_peasant_levies",
+        "lawgroup_church_and_state": "law_freedom_of_conscience",
         "lawgroup_distribution_of_power": "law_wh_lawless",
         "lawgroup_governance_principles": "law_chiefdom",
         "lawgroup_migration": "law_closed_borders",
@@ -213,6 +214,10 @@
         "laws.lawgroup_army_model": {
           "source": "canon: WFRP2 Barony of the Damned pp.6-9 (the land is too poor to keep knights; the lords hire brigands and raise their peasants)",
           "why": "Peasant levies; no Grail, so no Knight's Vow (#13341)."
+        },
+        "laws.lawgroup_church_and_state": {
+          "source": "Chris 2026-12-13 (DM 1568, #13641): decentralization makes conversion difficult; WFRP2 Barony of the Damned pp.6-9 (petty lords each their own law)",
+          "why": "No lord enforces a state cult while Mousillon is lawless; Freedom of Conscience slows conversion (load 4 U2: 1.5 points a year toward the Lady). Needs rationalism (starting_tech_extras.json)."
         },
         "laws.lawgroup_distribution_of_power": {
           "source": "canon: Knights of the Grail p.20 (no new Duke of Mousillon after 2300, by the King's order), pp.81-83; WFRP2 Barony of the Damned pp.6-9 (petty lords each their own law); Chris 2026-12-10 (#13372)",
