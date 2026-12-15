@@ -839,6 +839,14 @@
       "class": "error",
       "reason": "shown in the Diplomacy lens with no lens_toolbar_icons/wh_imperial_peace.dds: a latent placeholder icon, never seen because no load has played the Empire (#14003 triage); a fix deletes this row",
       "item": "#13982"
+    },
+    {
+      "kind": "diplo_notification_loc",
+      "id": "wh_elector",
+      "file": "common/diplomatic_actions/58_subject_wh_elector.txt",
+      "class": "error",
+      "reason": "no wh_elector_action_notification_name or _desc loc; the engine logs diplomatic_action_type.cpp:1903 for both since load 3 (#14003 triage); a fix deletes this row",
+      "item": "#13602"
     }
   ],
   "files": [
