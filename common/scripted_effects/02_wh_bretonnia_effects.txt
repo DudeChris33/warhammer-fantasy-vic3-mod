@@ -567,14 +567,15 @@ wh_errantry_pick_knight = {
 	}
 }
 
-# The new realm's scope (create_dynamic_country's on_created). It is an errantry realm, remembers its founder and takes
-# the King's laws (row 5).
+# The new realm's scope (create_dynamic_country's on_created). It is an errantry realm, takes its capital's name slot
+# (wh_errantry_found_realm) and takes the King's laws (row 5).
 wh_errantry_realm_found = {
 	set_variable = wh_errantry_realm
-	if = {
-		limit = { exists = scope:wh_errantry_knight }
-		set_variable = { name = wh_errantry_founder value = scope:wh_errantry_knight }
-	}
+	if = { limit = { scope:wh_errantry_capital = { has_variable = wh_errantry_slot_1 } } set_variable = wh_errantry_slot_1 }
+	if = { limit = { scope:wh_errantry_capital = { has_variable = wh_errantry_slot_2 } } set_variable = wh_errantry_slot_2 }
+	if = { limit = { scope:wh_errantry_capital = { has_variable = wh_errantry_slot_3 } } set_variable = wh_errantry_slot_3 }
+	if = { limit = { scope:wh_errantry_capital = { has_variable = wh_errantry_slot_4 } } set_variable = wh_errantry_slot_4 }
+	if = { limit = { scope:wh_errantry_capital = { has_variable = wh_errantry_slot_5 } } set_variable = wh_errantry_slot_5 }
 	copy_laws = scope:wh_errantry_holder
 }
 
@@ -601,6 +602,37 @@ wh_errantry_found_realm = {
 	if = {
 		limit = { exists = scope:wh_errantry_capital }
 		wh_errantry_pick_knight = yes
+		# [#13588] A country name has no scope, so the name (03_wh_bretonnia_dynamic_names.txt) reads the founder from a
+		# global record, one of five slots: the first free one, marked on the capital until on_created copies it to the realm.
+		# No knight or no free slot: no slot, and the realm keeps its land's name.
+		if = {
+			limit = { exists = scope:wh_errantry_knight }
+			if = {
+				limit = { NOT = { any_country = { has_variable = wh_errantry_slot_1 } } }
+				scope:wh_errantry_capital = { set_variable = wh_errantry_slot_1 }
+				set_global_variable = { name = wh_errantry_founder_1 value = scope:wh_errantry_knight }
+			}
+			else_if = {
+				limit = { NOT = { any_country = { has_variable = wh_errantry_slot_2 } } }
+				scope:wh_errantry_capital = { set_variable = wh_errantry_slot_2 }
+				set_global_variable = { name = wh_errantry_founder_2 value = scope:wh_errantry_knight }
+			}
+			else_if = {
+				limit = { NOT = { any_country = { has_variable = wh_errantry_slot_3 } } }
+				scope:wh_errantry_capital = { set_variable = wh_errantry_slot_3 }
+				set_global_variable = { name = wh_errantry_founder_3 value = scope:wh_errantry_knight }
+			}
+			else_if = {
+				limit = { NOT = { any_country = { has_variable = wh_errantry_slot_4 } } }
+				scope:wh_errantry_capital = { set_variable = wh_errantry_slot_4 }
+				set_global_variable = { name = wh_errantry_founder_4 value = scope:wh_errantry_knight }
+			}
+			else_if = {
+				limit = { NOT = { any_country = { has_variable = wh_errantry_slot_5 } } }
+				scope:wh_errantry_capital = { set_variable = wh_errantry_slot_5 }
+				set_global_variable = { name = wh_errantry_founder_5 value = scope:wh_errantry_knight }
+			}
+		}
 		create_dynamic_country = {
 			origin = root
 			tier = principality
@@ -631,15 +663,13 @@ wh_errantry_found_realm = {
 					set_character_as_ruler = yes
 				}
 			}
-			else = {	# no knight: the engine's ruler is the founder
-				scope:wh_errantry_new_realm = {
-					ruler ?= { save_scope_as = wh_errantry_engine_ruler }
-					if = {
-						limit = { exists = scope:wh_errantry_engine_ruler }
-						set_variable = { name = wh_errantry_founder value = scope:wh_errantry_engine_ruler }
-					}
-				}
-			}
+		}
+		scope:wh_errantry_capital = {	# [#13588] the realm holds its slot now; no state keeps the marker
+			if = { limit = { has_variable = wh_errantry_slot_1 } remove_variable = wh_errantry_slot_1 }
+			if = { limit = { has_variable = wh_errantry_slot_2 } remove_variable = wh_errantry_slot_2 }
+			if = { limit = { has_variable = wh_errantry_slot_3 } remove_variable = wh_errantry_slot_3 }
+			if = { limit = { has_variable = wh_errantry_slot_4 } remove_variable = wh_errantry_slot_4 }
+			if = { limit = { has_variable = wh_errantry_slot_5 } remove_variable = wh_errantry_slot_5 }
 		}
 	}
 	wh_errantry_spoils_clear = yes
