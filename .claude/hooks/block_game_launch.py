@@ -61,9 +61,10 @@ INTERPRETERS = {
 }
 
 STARTUP_CHECK = "startup_check.ps1"
-# The only command shape that may run it: nothing chained before or after.
+# The only command shape that may run it: a fresh -NoProfile PowerShell (a profile could
+# redefine cmdlets with no trace in the repo), nothing chained before or after.
 APPROVED = re.compile(
-    r"^\s*(?:(?:powershell|pwsh)(?:\.exe)?\s+-NoProfile\s+-ExecutionPolicy\s+Bypass\s+-File\s+|&\s*)?"
+    r"^\s*(?:powershell|pwsh)(?:\.exe)?\s+-NoProfile\s+-ExecutionPolicy\s+Bypass\s+-File\s+"
     r"\.[\\/]startup_check\.ps1(?:\s+-(?:SetBaseline|SelfTest))?\s*$",
     re.IGNORECASE,
 )
@@ -71,8 +72,8 @@ APPROVED = re.compile(
 MESSAGE = (
     "Blocked: only humans launch Victoria 3, its launcher or the map editor; no AI "
     "does (Chris, 2026-11-29). "
-    "The one exception is the startup check: run `.\\startup_check.ps1` alone from the "
-    "repo root, on main's copy (#13977). "
+    "The one exception is the startup check: run `powershell -NoProfile -ExecutionPolicy Bypass "
+    "-File .\\startup_check.ps1` alone from the repo root, on main's copy (#13977). "
     "Otherwise deploy if your task allows it, then hand the in-game check to Chris: say what to "
     "load and what to look at, and move the item to review with the check listed.\n"
 )
