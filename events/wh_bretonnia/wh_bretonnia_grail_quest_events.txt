@@ -9,6 +9,7 @@
 # Effects confirmed in docs/effects.log: add_progress (journal_entry), add_trait, kill_character, random_list,
 # set_variable, remove_variable, save_scope_as, ordered_scope_character, custom_tooltip. Event targets: je, heir.
 # [#13594] Trigger any_scope_character with count (docs/triggers.log:503-505).
+# [#13891] Trigger month (docs/triggers.log:5643-5647).
 
 # The Questing Vow: who rides. Up to three knights: the heir, then the two most popular generals (table line 26).
 wh_bretonnia_grail_quest.1 = {
@@ -254,13 +255,26 @@ wh_bretonnia_grail_quest.4 = {
 	}
 }
 
-# Hardship on the Road (table line 30): +2 peril.
+# Hardship on the Road (table line 30): +2 peril. [#13891] Its text follows the month: early winter (Oct-Nov, .5.d), deep
+# winter (Dec-Feb), rain and mire (Mar-Sep).
 wh_bretonnia_grail_quest.5 = {
 	type = country_event
 	placement = root
 
 	title = wh_bretonnia_grail_quest.5.t
-	desc = wh_bretonnia_grail_quest.5.d
+	desc = {	# [#13891] the season's text (month: docs/triggers.log:5643, Jan 0 .. Dec 11)
+		first_valid = {
+			triggered_desc = {
+				desc = wh_bretonnia_grail_quest.5.d_winter
+				trigger = { OR = { month >= 11 month < 2 } }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_grail_quest.5.d_road
+				trigger = { month >= 2 month < 9 }
+			}
+			desc = wh_bretonnia_grail_quest.5.d
+		}
+	}
 	flavor = wh_bretonnia_grail_quest.5.f
 
 	event_image = {
