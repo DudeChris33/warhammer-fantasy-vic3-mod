@@ -793,7 +793,7 @@ Wurtbad, Solland, Middenland Proper.
 
 ## 6. Pages read
 
-**Fandom dump, `sources/wiki/pages/` (primary, 2026-11-20).** Read in full or by section: Averheim, Axe Bite Pass,
+**Fandom dump, `wiki_references/whfb_fandom/pages/` (primary, 2026-11-20).** Read in full or by section: Averheim, Axe Bite Pass,
 Castle Lenkster, Couronne, Delberz, Dotternbach, Dunkelberg, Eicheschatten, Flensburg, Gipfel, Gladbeich, Greenleaf,
 Grenzstadt, Gruyden, Hallt, Hel Fenn, Helmgart, Helmstedt, Helspire, Hochland, Howling Hills, Hägercrybs, Karak Ziflin,
 Kroppenleben, Landrel Barrow, Leicheberg, Loningbruck, Meissen, Midden Moors, Middle Mountains, Montfort, Old World

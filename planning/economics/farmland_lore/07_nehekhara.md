@@ -2,7 +2,7 @@
 
 Board item #3685, child of epic #3675. Run 2026-11-19 / 2026-11-20. Status: **complete: all 11 states have an entry and
 a row.** Built in two passes: Lexicanum online on 2026-11-19 (29 pages, until its fetch endpoint returned HTTP 429 then
-403; not used again after that, per the brief), then the local Fandom dump (`sources/wiki/`, 34 articles) on
+403; not used again after that, per the brief), then the local Fandom dump (`wiki_references/whfb_fandom/`, 34 articles) on
 2026-11-20, which is the primary canon source wherever both speak. Where a claim rests on only one of the two it is
 cited to that one.
 
@@ -160,7 +160,7 @@ infrastructure; `state_trait_sahara_desert` takes 20 percent off agriculture and
 World-block class densities (per 1,000 px): `desert_river` 11.58, `open_desert` 0.99: a factor of 11.7, which is the
 whole size of the decision below.
 
-### 1.5 Fandom dump pass (`sources/wiki/`)
+### 1.5 Fandom dump pass (`wiki_references/whfb_fandom/`)
 
 The dump is now the primary canon source; Lexicanum (1.2) corroborates. Findings so far (more appended below):
 
@@ -649,7 +649,7 @@ signal by design):
 
 ## 6. Pages read
 
-**Fandom dump (`sources/wiki/pages/`, 2026-11-20, 34 articles: 19 in full, 15 by scan):** read in full: Nehekhara; Great Mortis River; Mortis
+**Fandom dump (`wiki_references/whfb_fandom/pages/`, 2026-11-20, 34 articles: 19 in full, 15 by scan):** read in full: Nehekhara; Great Mortis River; Mortis
 Tarn; Swamp of Terror; Charnel Deeps; Pools of Despair; Zandri Trail; Zandri Road; Scythans; Numas; Khemri;
 Tutankhanut; Arabyan Nomads; Khemrian Quicksand; Deserts; Cracked Land; Sahra Desert; Phar of Numas; Pha'a. Read by
 keyword scan plus the relevant sections and source lists: Zandri; Quatar; Bhagar; Ka-Sabar; Rahmohtep; Springs of

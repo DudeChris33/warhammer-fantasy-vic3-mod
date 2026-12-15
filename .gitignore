@@ -76,3 +76,7 @@ scratchpad/
 # Dynamic farm/forestry/mine building placements (#11536, ~20 MB text): rebuilt from the committed
 # gfx/map/masks/mask_dynamic_*.png by `mapgen/.venv/Scripts/python.exe mapgen/generate_dynamic_masks.py --from-masks`.
 /gfx/map/map_object_data/generated/*_dynamic_*_objects_generator_*.txt
+
+# local wiki references (whfb fandom dump, vic3 modding pages); only the README is tracked
+wiki_references/*
+!wiki_references/README.md

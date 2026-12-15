@@ -50,7 +50,7 @@ Sources, in trust order. Cite every claim:
 4. **Secondary sources, as leads only:**
    - **ChaosRobie's IEE mod**, read locally. Loc is in `sources/cr_immortal_empires_expanded/text/db/*.loc.tsv` (`regions_onscreen_*`, `provinces_onscreen_*`, `campaign_areas_of_interest_*`). Regions are in the lookup `campaign_maps/cr_combi_expanded_map_1/cr_combi_expanded_lookup.tga`, decoded with `worldgen.cr_partition.decode_lookup`, with names via `propose_cr_borders.read_cr_names`.
    - Fan maps such as gitzmansgallery.com.
-   - The wikis: **Lexicanum** via the browser pane, with same-origin `fetch('/wiki/…')` and `/mediawiki/api.php?action=query&list=search&srwhat=text`. **Warhammer Fantasy wiki** via `?action=raw` and `/api.php`. A **local scrape** in `sources/wiki/pages/`.
+   - The wikis: **Lexicanum** via the browser pane, with same-origin `fetch('/wiki/…')` and `/mediawiki/api.php?action=query&list=search&srwhat=text`. **Warhammer Fantasy wiki** via `?action=raw` and `/api.php`. A **local scrape** in `wiki_references/whfb_fandom/pages/`.
 
 **What to cover:**
 - geography and named places (oblasts, stanitsas, the Dobryrion, the Lynsk, the Tobol, the Urskoy, the High Pass, Troll Country)

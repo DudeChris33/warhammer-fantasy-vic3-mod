@@ -4,7 +4,7 @@ Board item #3680, epic #3675. Written across two runs (2026-11-19 and 2026-11-20
 Status line (kept current): **COMPLETE** - 36 entries, 36 rows (2026-11-20).
 
 Citation forms: `lex:` = Lexicanum page read in the browser on 2026-11-19 (nine pages, before Cloudflare began
-challenging every request); `fandom:` = article read from the local dump `sources/wiki/pages/`; `rw:` = real-world
+challenging every request); `fandom:` = article read from the local dump `wiki_references/whfb_fandom/pages/`; `rw:` = real-world
 source read on the web; `vanilla:` = the vanilla install's `map_data/state_regions`. Anything marked *lead* was
 not read by me and is not evidence.
 
@@ -920,7 +920,7 @@ never read there: Gisoreux, Montfort, Quenelles and everything after.
   l'agriculture en France (404), Springer s13595-020-00987-5 (login wall). No national 1840 land-use table was
   found; the 1840 Statistique agricole is the primary source and I did not reach it.
 
-**Fandom dump (`sources/wiki/pages/`, read 2026-11-20)**: Gisoreux, Montfort, Pale Sisters, Karak Ziflin,
+**Fandom dump (`wiki_references/whfb_fandom/pages/`, read 2026-11-20)**: Gisoreux, Montfort, Pale Sisters, Karak Ziflin,
 Couronne, L'Anguille, Bastonne, Grey Mountains, Fort Bergbres, River Ois, Gisoreux Gap, Parravon, Massif Orcal,
 Forest of Chalons, Forest of Arden, Karak Azgaraz, Karak Norn, Quenelles, Athel Loren, Anmyr, Argwylon, Talsyn,
 Torgovann, Wydrioth, King's Glade, Vaul's Anvil, Wild Heath, Cavaroc, Modryn, Fyr Darric, Cythral, Arranoc,

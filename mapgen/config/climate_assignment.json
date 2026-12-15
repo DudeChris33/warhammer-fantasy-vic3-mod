@@ -1,5 +1,5 @@
 {
- "_comment": "The climate assignment table (#11869, hand-authored; read by mapgen/generate_climate_zones.py through schema.load_climate_assignment and worldgen/climate_assignment.py). Evidence order (Chris 2026-11-22): canon text > real-world parallel > the Total War climate map > the physical model. Each land pixel takes the zone of a row below, else its Total War ground class through `tww3` (the class's latitude bands tested on the terrain layer's wandered latitude), else the unchanged physical model (worldgen/climate.py). A row is `states` (each resolved by the land region its anchor lies in; generate_land_regions.py checks the key still names that state), `polygon` (canvas px; only land takes the zone) or `ulthuan` (rule / nagarythe / mountains, the masks of worldgen/ulthuan_climate.py; the rule row takes the zone of ulthuan_climate.json). Precedence: a row citing canon beats a parallel-only row on every cell both claim; inside a rank the later row wins. Every source starts canon: or parallel: and ends, after ' | ', with where it was read: a sources/wiki/ page (the local Fandom export) or the URL of the page the Koppen code was read from (every canon quote was checked as a substring of its page and every parallel code against its fetched page, 2026-11-28). No row without a source; land no source covers stays on the class table or the model and is listed in the index (fallback_regions, uncovered_drawn_regions). Placeholder-continent polygons come first so a drawn state wins its own edge; their placement is Claude's against the reprojected globe (placed_by in each note). Rubric (#11869 step 9, one zone per answer): hot all year, rain all year, rainforest = Af; hot all year, a short dry season, monsoon forest = Am; hot all year, a long dry season, grassland with trees = Aw; desert, hot = BWh; desert, cold winters = BWk; dry grassland or scrub, hot = BSh; dry grassland (steppe), cold winters = BSk; mild wet winters, dry summers = Cs; mild winters with little snow, hot humid summers = Cfa; mild winters, mild summers, rain all year = Cfb; snow lies in winter, warm summers, grain is farmed, broadleaf forest = Df; long severe winters, short cool summers, conifer forest, herding more than farming = Dc; no real summer, treeless = ET; permanent ice = EF. A parallel's real Koppen code maps Cwa/Cwb to Cfa/Cfb, Cfc to Cfb, Dfa/Dfb/Dwa/Dwb/Dsa/Dsb to Df, Dfc/Dfd/Dwc/Dwd/Dsc to Dc, Csa/Csb to Cs, As to Aw; the real code stays in the citation.",
+ "_comment": "The climate assignment table (#11869, hand-authored; read by mapgen/generate_climate_zones.py through schema.load_climate_assignment and worldgen/climate_assignment.py). Evidence order (Chris 2026-11-22): canon text > real-world parallel > the Total War climate map > the physical model. Each land pixel takes the zone of a row below, else its Total War ground class through `tww3` (the class's latitude bands tested on the terrain layer's wandered latitude), else the unchanged physical model (worldgen/climate.py). A row is `states` (each resolved by the land region its anchor lies in; generate_land_regions.py checks the key still names that state), `polygon` (canvas px; only land takes the zone) or `ulthuan` (rule / nagarythe / mountains, the masks of worldgen/ulthuan_climate.py; the rule row takes the zone of ulthuan_climate.json). Precedence: a row citing canon beats a parallel-only row on every cell both claim; inside a rank the later row wins. Every source starts canon: or parallel: and ends, after ' | ', with where it was read: a wiki_references/whfb_fandom/ page (the local Fandom export) or the URL of the page the Koppen code was read from (every canon quote was checked as a substring of its page and every parallel code against its fetched page, 2026-11-28). No row without a source; land no source covers stays on the class table or the model and is listed in the index (fallback_regions, uncovered_drawn_regions). Placeholder-continent polygons come first so a drawn state wins its own edge; their placement is Claude's against the reprojected globe (placed_by in each note). Rubric (#11869 step 9, one zone per answer): hot all year, rain all year, rainforest = Af; hot all year, a short dry season, monsoon forest = Am; hot all year, a long dry season, grassland with trees = Aw; desert, hot = BWh; desert, cold winters = BWk; dry grassland or scrub, hot = BSh; dry grassland (steppe), cold winters = BSk; mild wet winters, dry summers = Cs; mild winters with little snow, hot humid summers = Cfa; mild winters, mild summers, rain all year = Cfb; snow lies in winter, warm summers, grain is farmed, broadleaf forest = Df; long severe winters, short cool summers, conifer forest, herding more than farming = Dc; no real summer, treeless = ET; permanent ice = EF. A parallel's real Koppen code maps Cwa/Cwb to Cfa/Cfb, Cfc to Cfb, Dfa/Dfb/Dwa/Dwb/Dsa/Dsb to Df, Dfc/Dfd/Dwc/Dwd/Dsc to Dc, Csa/Csb to Cs, As to Aw; the real code stays in the citation.",
  "tww3": {
   "source": "tww3: sources/originals/tww3_climate.jpg (the Total War: Warhammer III campaign climate map, a ground map, not Koppen), as composed by generate_terrain_masks.compose_biome with the model blanked (the Old World mod settlement classes and climate_overrides.json included). The class-to-zone bands are the #11869 Approach's starting values, a ruling Chris sees applied at Stop 1.",
   "classes": {
@@ -131,9 +131,9 @@
    "name": "ph_north_chaos_wastes",
    "zone": "ET",
    "sources": [
-    "canon: Chaos Wastes: 'a hellish region of barren tundra' | sources/wiki/pages/Chaos Wastes.wiki",
-    "canon: Chaos Wastes: 'is a hellish region of barren tundra that lies far to the north of the' | sources/wiki/pages/Chaos Wastes.wiki",
-    "canon: Chaos Wastes: 'Norsca is a mountainous tundra-covvered peninsula, thus possessing a climate and geography roughly analogous to that of the Chaos Wastes' | sources/wiki/pages/Chaos Wastes.wiki",
+    "canon: Chaos Wastes: 'a hellish region of barren tundra' | wiki_references/whfb_fandom/pages/Chaos Wastes.wiki",
+    "canon: Chaos Wastes: 'is a hellish region of barren tundra that lies far to the north of the' | wiki_references/whfb_fandom/pages/Chaos Wastes.wiki",
+    "canon: Chaos Wastes: 'Norsca is a mountainous tundra-covvered peninsula, thus possessing a climate and geography roughly analogous to that of the Chaos Wastes' | wiki_references/whfb_fandom/pages/Chaos Wastes.wiki",
     "parallel: Longyearbyen, Svalbard, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Longyearbyen"
    ],
    "polygon": [
@@ -188,7 +188,7 @@
    "name": "ph_eastern_steppes",
    "zone": "BSk",
    "sources": [
-    "canon: Eastern Steppes: 'The Eastern Steppes have cold winters, but are still warm enough for trees and grasses to grow.' | sources/wiki/pages/Eastern Steppes.wiki",
+    "canon: Eastern Steppes: 'The Eastern Steppes have cold winters, but are still warm enough for trees and grasses to grow.' | wiki_references/whfb_fandom/pages/Eastern Steppes.wiki",
     "parallel: Hohhot, Koppen BSk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Hohhot"
    ],
    "polygon": [
@@ -275,7 +275,7 @@
    "name": "ph_mountains_of_mourn",
    "zone": "Dc",
    "sources": [
-    "canon: Mountains of Mourn: 'the only trees that grow in the Mountains of Mourn - tall stands of pines' | sources/wiki/pages/Mountains of Mourn.wiki"
+    "canon: Mountains of Mourn: 'the only trees that grow in the Mountains of Mourn - tall stands of pines' | wiki_references/whfb_fandom/pages/Mountains of Mourn.wiki"
    ],
    "polygon": [
     [
@@ -345,7 +345,7 @@
    "name": "ph_warpstone_desert",
    "zone": "BWk",
    "sources": [
-    "canon: Grand Cathay: 'The desert is arid and full of its namesake' | sources/wiki/pages/Grand Cathay.wiki",
+    "canon: Grand Cathay: 'The desert is arid and full of its namesake' | wiki_references/whfb_fandom/pages/Grand Cathay.wiki",
     "parallel: Dunhuang, Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Dunhuang"
    ],
    "polygon": [
@@ -506,7 +506,7 @@
    "name": "ph_jungles_of_chian",
    "zone": "Af",
    "sources": [
-    "canon: Grand Cathay: 'built into the canopy of the great rain forest' | sources/wiki/pages/Grand Cathay.wiki"
+    "canon: Grand Cathay: 'built into the canopy of the great rain forest' | wiki_references/whfb_fandom/pages/Grand Cathay.wiki"
    ],
    "polygon": [
     [
@@ -536,7 +536,7 @@
    "name": "ph_khuresh",
    "zone": "Af",
    "sources": [
-    "canon: Hinterlands of Khuresh: 'fetid jungles and deadly wastes of the far Hinterlands of Khuresh' | sources/wiki/pages/Hinterlands of Khuresh.wiki",
+    "canon: Hinterlands of Khuresh: 'fetid jungles and deadly wastes of the far Hinterlands of Khuresh' | wiki_references/whfb_fandom/pages/Hinterlands of Khuresh.wiki",
     "parallel: Kuala Lumpur, Koppen Af as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Kuala_Lumpur"
    ],
    "polygon": [
@@ -613,7 +613,7 @@
    "name": "ph_ind_plains",
    "zone": "Aw",
    "sources": [
-    "canon: Kingdoms of Ind: 'lure the adventurous to this sweltering realm' | sources/wiki/pages/Kingdoms of Ind.wiki",
+    "canon: Kingdoms of Ind: 'lure the adventurous to this sweltering realm' | wiki_references/whfb_fandom/pages/Kingdoms of Ind.wiki",
     "parallel: Mumbai, Koppen Aw as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Mumbai"
    ],
    "polygon": [
@@ -640,7 +640,7 @@
    "name": "ph_ind_rainforest",
    "zone": "Af",
    "sources": [
-    "canon: Kingdoms of Ind: 'reside in the verdant rainforests of central Ind' | sources/wiki/pages/Kingdoms of Ind.wiki"
+    "canon: Kingdoms of Ind: 'reside in the verdant rainforests of central Ind' | wiki_references/whfb_fandom/pages/Kingdoms of Ind.wiki"
    ],
    "polygon": [
     [
@@ -674,8 +674,8 @@
    "name": "ph_southern_wastes",
    "zone": "ET",
    "sources": [
-    "canon: Southern Wastes of Chaos: 'are the counterpart to the northern' | sources/wiki/pages/Southern Wastes of Chaos.wiki",
-    "canon: Chaos Wastes: 'a hellish region of barren tundra' | sources/wiki/pages/Chaos Wastes.wiki"
+    "canon: Southern Wastes of Chaos: 'are the counterpart to the northern' | wiki_references/whfb_fandom/pages/Southern Wastes of Chaos.wiki",
+    "canon: Chaos Wastes: 'a hellish region of barren tundra' | wiki_references/whfb_fandom/pages/Chaos Wastes.wiki"
    ],
    "polygon": [
     [
@@ -701,7 +701,7 @@
    "name": "ph_abyssal_glacier",
    "zone": "EF",
    "sources": [
-    "canon: Southern Wastes of Chaos: 'The great Abyssal Glacier is located south of' | sources/wiki/pages/Southern Wastes of Chaos.wiki"
+    "canon: Southern Wastes of Chaos: 'The great Abyssal Glacier is located south of' | wiki_references/whfb_fandom/pages/Southern Wastes of Chaos.wiki"
    ],
    "polygon": [
     [
@@ -727,8 +727,8 @@
    "name": "ph_araby_great_desert",
    "zone": "BWh",
    "sources": [
-    "canon: Araby: 'the great desert stretches for hundreds of miles towards the [[Land of the Dead]]' | sources/wiki/pages/Araby.wiki",
-    "canon: Araby: 'Araby is a hot, dry place, where water is never plentiful' | sources/wiki/pages/Araby.wiki"
+    "canon: Araby: 'the great desert stretches for hundreds of miles towards the [[Land of the Dead]]' | wiki_references/whfb_fandom/pages/Araby.wiki",
+    "canon: Araby: 'Araby is a hot, dry place, where water is never plentiful' | wiki_references/whfb_fandom/pages/Araby.wiki"
    ],
    "polygon": [
     [
@@ -762,7 +762,7 @@
    "name": "ph_araby_south",
    "zone": "BSh",
    "sources": [
-    "canon: Araby: 'South of the [[River of Serpents]], the land is not so fertile, and the terrain is much drier.' | sources/wiki/pages/Araby.wiki"
+    "canon: Araby: 'South of the [[River of Serpents]], the land is not so fertile, and the terrain is much drier.' | wiki_references/whfb_fandom/pages/Araby.wiki"
    ],
    "polygon": [
     [
@@ -796,7 +796,7 @@
    "name": "ph_araby_coast",
    "zone": "Cs",
    "sources": [
-    "canon: Araby: 'The coastal zones of Araby are prosperous and fertile' | sources/wiki/pages/Araby.wiki",
+    "canon: Araby: 'The coastal zones of Araby are prosperous and fertile' | wiki_references/whfb_fandom/pages/Araby.wiki",
     "parallel: Algiers, Algeria (Maghreb coast), Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Algiers"
    ],
    "polygon": [
@@ -835,7 +835,7 @@
    "name": "ph_southlands_desert",
    "zone": "BWh",
    "sources": [
-    "canon: Southlands: 'Its northern land mass is a barren wasteland of deserts' | sources/wiki/pages/Southlands.wiki"
+    "canon: Southlands: 'Its northern land mass is a barren wasteland of deserts' | wiki_references/whfb_fandom/pages/Southlands.wiki"
    ],
    "polygon": [
     [
@@ -873,8 +873,8 @@
    "name": "ph_southlands_jungle",
    "zone": "Af",
    "sources": [
-    "canon: Southlands: 'Desert in the north, tropical rain forest in the south' | sources/wiki/pages/Southlands.wiki",
-    "canon: Shifting Mangrove Coastline: 'an immense, extended mangrove swamp for miles on end' | sources/wiki/pages/Shifting Mangrove Coastline.wiki"
+    "canon: Southlands: 'Desert in the north, tropical rain forest in the south' | wiki_references/whfb_fandom/pages/Southlands.wiki",
+    "canon: Shifting Mangrove Coastline: 'an immense, extended mangrove swamp for miles on end' | wiki_references/whfb_fandom/pages/Shifting Mangrove Coastline.wiki"
    ],
    "polygon": [
     [
@@ -932,7 +932,7 @@
    "name": "ph_southlands_savannah",
    "zone": "Aw",
    "sources": [
-    "canon: Southlands: 'a geographical region consisting of both savannah and jungle' | sources/wiki/pages/Southlands.wiki"
+    "canon: Southlands: 'a geographical region consisting of both savannah and jungle' | wiki_references/whfb_fandom/pages/Southlands.wiki"
    ],
    "polygon": [
     [
@@ -966,8 +966,8 @@
    "name": "ph_naggaroth_arctic",
    "zone": "ET",
    "sources": [
-    "canon: Naggaroth: 'The northern plains of Naggaroth are barren and windswept expanses' | sources/wiki/pages/Naggaroth.wiki",
-    "canon: Naggaroth: 'crisscrossing the ice fields, carving elaborate canyons and deep ravines in the frozen ground' | sources/wiki/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'The northern plains of Naggaroth are barren and windswept expanses' | wiki_references/whfb_fandom/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'crisscrossing the ice fields, carving elaborate canyons and deep ravines in the frozen ground' | wiki_references/whfb_fandom/pages/Naggaroth.wiki",
     "parallel: Iqaluit, Nunavut, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Iqaluit"
    ],
    "polygon": [
@@ -1014,8 +1014,8 @@
    "name": "ph_naggaroth_black_forests",
    "zone": "Dc",
    "sources": [
-    "canon: Naggaroth: 'The Black Forests situated in northern Naggaroth cover the landscape with dark, forbidding trees' | sources/wiki/pages/Naggaroth.wiki",
-    "canon: Naggaroth: 'Naggarond, the Tower of Cold or the City of Cold' | sources/wiki/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'The Black Forests situated in northern Naggaroth cover the landscape with dark, forbidding trees' | wiki_references/whfb_fandom/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'Naggarond, the Tower of Cold or the City of Cold' | wiki_references/whfb_fandom/pages/Naggaroth.wiki",
     "parallel: Yellowknife, Canada (boreal Canada), Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Yellowknife"
    ],
    "polygon": [
@@ -1070,8 +1070,8 @@
    "name": "ph_naggaroth_south",
    "zone": "Df",
    "sources": [
-    "canon: Naggaroth: 'the [[Dark Elves]] maintain huge plantations to feed their cities' | sources/wiki/pages/Naggaroth.wiki",
-    "canon: Naggaroth: 'Further south, the thin soil is more fertile, allowing sparse pine forests to grow.' | sources/wiki/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'the [[Dark Elves]] maintain huge plantations to feed their cities' | wiki_references/whfb_fandom/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'Further south, the thin soil is more fertile, allowing sparse pine forests to grow.' | wiki_references/whfb_fandom/pages/Naggaroth.wiki",
     "parallel: Winnipeg, Canada, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Winnipeg"
    ],
    "polygon": [
@@ -1138,8 +1138,8 @@
    "name": "g1_norsca_arctic_north",
    "zone": "ET",
    "sources": [
-    "canon: Norsca: 'immense seas of glacial pack ice stretch down and cover nearly the entirety of the upper half of the country' | sources/wiki/pages/Norsca.wiki",
-    "canon: Norsca: 'Arctic tundra' | sources/wiki/pages/Norsca.wiki",
+    "canon: Norsca: 'immense seas of glacial pack ice stretch down and cover nearly the entirety of the upper half of the country' | wiki_references/whfb_fandom/pages/Norsca.wiki",
+    "canon: Norsca: 'Arctic tundra' | wiki_references/whfb_fandom/pages/Norsca.wiki",
     "parallel: Longyearbyen, Svalbard, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Longyearbyen"
    ],
    "states": [
@@ -1234,8 +1234,8 @@
    "name": "g1_norsca_ice_ranges",
    "zone": "ET",
    "sources": [
-    "canon: Norsca: 'Massive frozen glaciers are a common sight, particularly in the arctic climes of the northernmost parts of the peninsula' | sources/wiki/pages/Norsca.wiki",
-    "canon: Norsca: 'Arctic tundra' | sources/wiki/pages/Norsca.wiki",
+    "canon: Norsca: 'Massive frozen glaciers are a common sight, particularly in the arctic climes of the northernmost parts of the peninsula' | wiki_references/whfb_fandom/pages/Norsca.wiki",
+    "canon: Norsca: 'Arctic tundra' | wiki_references/whfb_fandom/pages/Norsca.wiki",
     "parallel: Longyearbyen, Svalbard, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Longyearbyen"
    ],
    "states": [
@@ -1302,8 +1302,8 @@
    "name": "g1_norsca_vannheim",
    "zone": "ET",
    "sources": [
-    "canon: Vanaheim Mountains: 'capped with snow year round' | sources/wiki/pages/Vanaheim Mountains.wiki",
-    "canon: Norsca: 'Arctic tundra' | sources/wiki/pages/Norsca.wiki",
+    "canon: Vanaheim Mountains: 'capped with snow year round' | wiki_references/whfb_fandom/pages/Vanaheim Mountains.wiki",
+    "canon: Norsca: 'Arctic tundra' | wiki_references/whfb_fandom/pages/Norsca.wiki",
     "parallel: Longyearbyen, Svalbard, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Longyearbyen"
    ],
    "states": [
@@ -1321,8 +1321,8 @@
    "name": "g1_norsca_hell_pit",
    "zone": "ET",
    "sources": [
-    "canon: Hell Pit: 'in a snowy mountainside' | sources/wiki/pages/Hell Pit.wiki",
-    "canon: Norsca: 'Arctic tundra' | sources/wiki/pages/Norsca.wiki",
+    "canon: Hell Pit: 'in a snowy mountainside' | wiki_references/whfb_fandom/pages/Hell Pit.wiki",
+    "canon: Norsca: 'Arctic tundra' | wiki_references/whfb_fandom/pages/Norsca.wiki",
     "parallel: Longyearbyen, Svalbard, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Longyearbyen"
    ],
    "states": [
@@ -1354,8 +1354,8 @@
    "name": "g1_norsca_west_coast_dc",
    "zone": "Dc",
    "sources": [
-    "canon: Norsca: 'plagued by lethal winters for more than half the year' | sources/wiki/pages/Norsca.wiki",
-    "canon: Norsca: 'during the summer months, the air of Norsca warms just enough to enliven the sparse stretches of land suitable for farming' | sources/wiki/pages/Norsca.wiki",
+    "canon: Norsca: 'plagued by lethal winters for more than half the year' | wiki_references/whfb_fandom/pages/Norsca.wiki",
+    "canon: Norsca: 'during the summer months, the air of Norsca warms just enough to enliven the sparse stretches of land suitable for farming' | wiki_references/whfb_fandom/pages/Norsca.wiki",
     "parallel: Tromsø, Norway, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Troms%C3%B8"
    ],
    "states": [
@@ -1429,8 +1429,8 @@
    "name": "g1_norsca_east_coast_dc",
    "zone": "Dc",
    "sources": [
-    "canon: Norsca: 'Massive stretches of forest mark a great deal of the land' | sources/wiki/pages/Norsca.wiki",
-    "canon: Norsca: 'during the summer months, the air of Norsca warms just enough to enliven the sparse stretches of land suitable for farming' | sources/wiki/pages/Norsca.wiki",
+    "canon: Norsca: 'Massive stretches of forest mark a great deal of the land' | wiki_references/whfb_fandom/pages/Norsca.wiki",
+    "canon: Norsca: 'during the summer months, the air of Norsca warms just enough to enliven the sparse stretches of land suitable for farming' | wiki_references/whfb_fandom/pages/Norsca.wiki",
     "parallel: Arkhangelsk, Russia, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Arkhangelsk"
    ],
    "states": [
@@ -1469,8 +1469,8 @@
    "name": "g1_troll_country_dc",
    "zone": "Dc",
    "sources": [
-    "canon: Troll Country: 'no farming is possible' | sources/wiki/pages/Troll Country.wiki",
-    "canon: Troll Country: 'with frosts extending through spring and autumn' | sources/wiki/pages/Troll Country.wiki",
+    "canon: Troll Country: 'no farming is possible' | wiki_references/whfb_fandom/pages/Troll Country.wiki",
+    "canon: Troll Country: 'with frosts extending through spring and autumn' | wiki_references/whfb_fandom/pages/Troll Country.wiki",
     "parallel: Vorkuta, Russia, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Vorkuta"
    ],
    "states": [
@@ -1509,8 +1509,8 @@
    "name": "g1_high_pass",
    "zone": "ET",
    "sources": [
-    "canon: High Pass: 'the snow rarely melts - even in the summer' | sources/wiki/pages/High Pass.wiki",
-    "canon: Norsca: 'Arctic tundra' | sources/wiki/pages/Norsca.wiki",
+    "canon: High Pass: 'the snow rarely melts - even in the summer' | wiki_references/whfb_fandom/pages/High Pass.wiki",
+    "canon: Norsca: 'Arctic tundra' | wiki_references/whfb_fandom/pages/Norsca.wiki",
     "parallel: Longyearbyen, Svalbard, Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Longyearbyen"
    ],
    "states": [
@@ -1528,7 +1528,7 @@
    "name": "g1_kislev_south_df",
    "zone": "Df",
    "sources": [
-    "canon: Southern Oblast: 'the Southern Oblast has the mildest climate in the country, and, as a result, is the main farming region' | sources/wiki/pages/Southern Oblast.wiki",
+    "canon: Southern Oblast: 'the Southern Oblast has the mildest climate in the country, and, as a result, is the main farming region' | wiki_references/whfb_fandom/pages/Southern Oblast.wiki",
     "parallel: Kyiv, Ukraine, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Kyiv"
    ],
    "states": [
@@ -1560,8 +1560,8 @@
    "name": "g1_kislev_west_df",
    "zone": "Df",
    "sources": [
-    "canon: Western Oblast: 'the Western Oblast has the warmest summers in Kislev' | sources/wiki/pages/Western Oblast.wiki",
-    "canon: Western Oblast: 'Most of the region is composed of steppelands' | sources/wiki/pages/Western Oblast.wiki",
+    "canon: Western Oblast: 'the Western Oblast has the warmest summers in Kislev' | wiki_references/whfb_fandom/pages/Western Oblast.wiki",
+    "canon: Western Oblast: 'Most of the region is composed of steppelands' | wiki_references/whfb_fandom/pages/Western Oblast.wiki",
     "parallel: Kharkiv, Ukraine, Koppen Dfa/Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Kharkiv"
    ],
    "states": [
@@ -1586,8 +1586,8 @@
    "name": "g1_erengrad",
    "zone": "Df",
    "sources": [
-    "canon: Erengrad: 'Erengrad is a dreadful place with foul weather' | sources/wiki/pages/Erengrad.wiki",
-    "canon: Western Oblast: 'the Western Oblast has the warmest summers in Kislev' | sources/wiki/pages/Western Oblast.wiki",
+    "canon: Erengrad: 'Erengrad is a dreadful place with foul weather' | wiki_references/whfb_fandom/pages/Erengrad.wiki",
+    "canon: Western Oblast: 'the Western Oblast has the warmest summers in Kislev' | wiki_references/whfb_fandom/pages/Western Oblast.wiki",
     "parallel: Saint Petersburg, Russia, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Saint_Petersburg"
    ],
    "states": [
@@ -1605,8 +1605,8 @@
    "name": "g1_kislev_north_dc",
    "zone": "Dc",
    "sources": [
-    "canon: Northern Oblast: 'has harsher and longer winters than the more southerly regions of Kislev' | sources/wiki/pages/Northern Oblast.wiki",
-    "canon: Northern Oblast: 'There is no agriculture to speak of' | sources/wiki/pages/Northern Oblast.wiki",
+    "canon: Northern Oblast: 'has harsher and longer winters than the more southerly regions of Kislev' | wiki_references/whfb_fandom/pages/Northern Oblast.wiki",
+    "canon: Northern Oblast: 'There is no agriculture to speak of' | wiki_references/whfb_fandom/pages/Northern Oblast.wiki",
     "parallel: Syktyvkar, Russia, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Syktyvkar"
    ],
    "states": [
@@ -1659,8 +1659,8 @@
    "name": "g1_kislev_east_dc",
    "zone": "Dc",
    "sources": [
-    "canon: Eastern Oblast: 'Much of the Eastern Oblast is true steppeland' | sources/wiki/pages/Eastern Oblast.wiki",
-    "canon: Kislev: 'Temperate to taiga as one moves northward across the' | sources/wiki/pages/Kislev.wiki",
+    "canon: Eastern Oblast: 'Much of the Eastern Oblast is true steppeland' | wiki_references/whfb_fandom/pages/Eastern Oblast.wiki",
+    "canon: Kislev: 'Temperate to taiga as one moves northward across the' | wiki_references/whfb_fandom/pages/Kislev.wiki",
     "parallel: Syktyvkar, Russia, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Syktyvkar"
    ],
    "states": [
@@ -1699,8 +1699,8 @@
    "name": "g1_kislev_far_north",
    "zone": "ET",
    "sources": [
-    "canon: Kislev: 'arctic tundra in the far north' | sources/wiki/pages/Kislev.wiki",
-    "canon: High Pass: 'the snow rarely melts - even in the summer' | sources/wiki/pages/High Pass.wiki"
+    "canon: Kislev: 'arctic tundra in the far north' | wiki_references/whfb_fandom/pages/Kislev.wiki",
+    "canon: High Pass: 'the snow rarely melts - even in the summer' | wiki_references/whfb_fandom/pages/High Pass.wiki"
    ],
    "states": [
     {
@@ -1724,8 +1724,8 @@
    "name": "g1_empire_nw_cfb",
    "zone": "Cfb",
    "sources": [
-    "canon: Nordland: 'lashed by storms in fall and winter' | sources/wiki/pages/Nordland.wiki",
-    "canon: The Wasteland: 'The frequent winter rains turn the downs into a morass' | sources/wiki/pages/The Wasteland.wiki",
+    "canon: Nordland: 'lashed by storms in fall and winter' | wiki_references/whfb_fandom/pages/Nordland.wiki",
+    "canon: The Wasteland: 'The frequent winter rains turn the downs into a morass' | wiki_references/whfb_fandom/pages/The Wasteland.wiki",
     "parallel: Hamburg, Germany, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Hamburg"
    ],
    "states": [
@@ -1795,7 +1795,7 @@
    "name": "g1_empire_ostermark_df",
    "zone": "Df",
    "sources": [
-    "canon: Ostermark: 'Deep snowfalls blanket the land in winter' | sources/wiki/pages/Ostermark.wiki",
+    "canon: Ostermark: 'Deep snowfalls blanket the land in winter' | wiki_references/whfb_fandom/pages/Ostermark.wiki",
     "parallel: Lviv, Ukraine, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Lviv"
    ],
    "states": [
@@ -1872,7 +1872,7 @@
    "name": "g2_marienburg",
    "zone": "Cfb",
    "sources": [
-    "canon: Marienburg: 'With the regular rains, sucking mires' | sources/wiki/pages/Marienburg.wiki",
+    "canon: Marienburg: 'With the regular rains, sucking mires' | wiki_references/whfb_fandom/pages/Marienburg.wiki",
     "parallel: Amsterdam, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Amsterdam"
    ],
    "states": [
@@ -1907,7 +1907,7 @@
    "name": "g2_middenland_core",
    "zone": "Df",
    "sources": [
-    "canon: Middenland: 'The frozen forests of Middenland' | sources/wiki/pages/Middenland.wiki",
+    "canon: Middenland: 'The frozen forests of Middenland' | wiki_references/whfb_fandom/pages/Middenland.wiki",
     "parallel: Warsaw, Koppen Cfb or Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Warsaw"
    ],
    "states": [
@@ -1946,8 +1946,8 @@
    "name": "g2_hochland_ostland",
    "zone": "Df",
    "sources": [
-    "canon: Hochland: 'Heavy snows in the winter and rains in the spring make Hochland towns susceptible to flooding' | sources/wiki/pages/Hochland.wiki",
-    "canon: Ostland: 'Ostland is a realm of damp, creeping mists and shifting shadows' | sources/wiki/pages/Ostland.wiki",
+    "canon: Hochland: 'Heavy snows in the winter and rains in the spring make Hochland towns susceptible to flooding' | wiki_references/whfb_fandom/pages/Hochland.wiki",
+    "canon: Ostland: 'Ostland is a realm of damp, creeping mists and shifting shadows' | wiki_references/whfb_fandom/pages/Ostland.wiki",
     "parallel: Krakow, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Krak%C3%B3w"
    ],
    "states": [
@@ -1989,7 +1989,7 @@
    "name": "g2_sylvania",
    "zone": "Df",
    "sources": [
-    "canon: Sylvania: 'It is a land of harsh winters that paint the ground blindingly white.' | sources/wiki/pages/Sylvania.wiki",
+    "canon: Sylvania: 'It is a land of harsh winters that paint the ground blindingly white.' | wiki_references/whfb_fandom/pages/Sylvania.wiki",
     "parallel: Cluj-Napoca (Transylvania), Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cluj-Napoca"
    ],
    "states": [
@@ -2087,7 +2087,7 @@
    "name": "g2_wissenland",
    "zone": "Df",
    "sources": [
-    "canon: Wissenland: 'The brutal winters of Wissenland can easily kill the weak or careless.' | sources/wiki/pages/Wissenland.wiki",
+    "canon: Wissenland: 'The brutal winters of Wissenland can easily kill the weak or careless.' | wiki_references/whfb_fandom/pages/Wissenland.wiki",
     "parallel: Innsbruck, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Innsbruck"
    ],
    "states": [
@@ -2119,7 +2119,7 @@
    "name": "g2_reikland",
    "zone": "Df",
    "sources": [
-    "canon: Reikland: 'Mannfred's armies marched through the snows towards' | sources/wiki/pages/Reikland.wiki",
+    "canon: Reikland: 'Mannfred's armies marched through the snows towards' | wiki_references/whfb_fandom/pages/Reikland.wiki",
     "parallel: Innsbruck, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Innsbruck"
    ],
    "states": [
@@ -2158,7 +2158,7 @@
    "name": "g2_grey_passes",
    "zone": "Dc",
    "sources": [
-    "canon: Reikland: 'The snows of winter close both passages' | sources/wiki/pages/Reikland.wiki",
+    "canon: Reikland: 'The snows of winter close both passages' | wiki_references/whfb_fandom/pages/Reikland.wiki",
     "parallel: Davos, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Davos"
    ],
    "states": [
@@ -2200,7 +2200,7 @@
    "name": "g3_bretonnia_atlantic",
    "zone": "Cfb",
    "sources": [
-    "canon: Bretonnia: 'Unlike the Empire, Bretonnia has a kinder climate and is a more easily cultivated land.' | sources/wiki/pages/Bretonnia.wiki",
+    "canon: Bretonnia: 'Unlike the Empire, Bretonnia has a kinder climate and is a more easily cultivated land.' | wiki_references/whfb_fandom/pages/Bretonnia.wiki",
     "parallel: Nantes, France (Atlantic coast), Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Nantes"
    ],
    "states": [
@@ -2253,7 +2253,7 @@
    "name": "g3_bretonnia_north",
    "zone": "Cfb",
    "sources": [
-    "canon: Bretonnia: 'Unlike the Empire, Bretonnia has a kinder climate and is a more easily cultivated land.' | sources/wiki/pages/Bretonnia.wiki",
+    "canon: Bretonnia: 'Unlike the Empire, Bretonnia has a kinder climate and is a more easily cultivated land.' | wiki_references/whfb_fandom/pages/Bretonnia.wiki",
     "parallel: Paris, France, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Paris"
    ],
    "states": [
@@ -2285,7 +2285,7 @@
    "name": "g3_bretonnia_east_inland",
    "zone": "Cfb",
    "sources": [
-    "canon: Bretonnia: 'Unlike the Empire, Bretonnia has a kinder climate and is a more easily cultivated land.' | sources/wiki/pages/Bretonnia.wiki",
+    "canon: Bretonnia: 'Unlike the Empire, Bretonnia has a kinder climate and is a more easily cultivated land.' | wiki_references/whfb_fandom/pages/Bretonnia.wiki",
     "parallel: Dijon, France (inland east), Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Dijon"
    ],
    "states": [
@@ -2331,7 +2331,7 @@
    "name": "g3_bretonnia_southwest",
    "zone": "Cfb",
    "sources": [
-    "canon: Bretonnia: 'Unlike the Empire, Bretonnia has a kinder climate and is a more easily cultivated land.' | sources/wiki/pages/Bretonnia.wiki",
+    "canon: Bretonnia: 'Unlike the Empire, Bretonnia has a kinder climate and is a more easily cultivated land.' | wiki_references/whfb_fandom/pages/Bretonnia.wiki",
     "parallel: Bordeaux, France, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Bordeaux"
    ],
    "states": [
@@ -2363,8 +2363,8 @@
    "name": "g3_massif_orcal",
    "zone": "Cfb",
    "sources": [
-    "canon: Massif Orcal: 'Massif Orcal is based on the real-life' | sources/wiki/pages/Massif Orcal.wiki",
-    "canon: Massif Orcal: 'Scraggly pines cling to some of the upper heights' | sources/wiki/pages/Massif Orcal.wiki",
+    "canon: Massif Orcal: 'Massif Orcal is based on the real-life' | wiki_references/whfb_fandom/pages/Massif Orcal.wiki",
+    "canon: Massif Orcal: 'Scraggly pines cling to some of the upper heights' | wiki_references/whfb_fandom/pages/Massif Orcal.wiki",
     "parallel: Aurillac, Massif Central, France, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Aurillac"
    ],
    "states": [
@@ -2382,9 +2382,9 @@
    "name": "g3_grey_mountains_df",
    "zone": "Df",
    "sources": [
-    "canon: Bretonnia: 'on clear days, the peaks seem to shine from the snow on them' | sources/wiki/pages/Bretonnia.wiki",
-    "canon: Bretonnia: 'cut off from the rest of Bretonnia for months at a time in winter' | sources/wiki/pages/Bretonnia.wiki",
-    "canon: Karak Azgaraz: 'Travel is impossible for all but the hardiest [[Dwarf Ranger]] in winter' | sources/wiki/pages/Karak Azgaraz.wiki",
+    "canon: Bretonnia: 'on clear days, the peaks seem to shine from the snow on them' | wiki_references/whfb_fandom/pages/Bretonnia.wiki",
+    "canon: Bretonnia: 'cut off from the rest of Bretonnia for months at a time in winter' | wiki_references/whfb_fandom/pages/Bretonnia.wiki",
+    "canon: Karak Azgaraz: 'Travel is impossible for all but the hardiest [[Dwarf Ranger]] in winter' | wiki_references/whfb_fandom/pages/Karak Azgaraz.wiki",
     "parallel: Chamonix, French Alps, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Chamonix"
    ],
    "states": [
@@ -2437,9 +2437,9 @@
    "name": "g3_athel_loren",
    "zone": "Cfb",
    "sources": [
-    "canon: Ariel: 'Winter came early to Athel Loren that year.' | sources/wiki/pages/Ariel.wiki",
-    "canon: Orion: 'reborn into thunderous life on the first day of spring' | sources/wiki/pages/Orion.wiki",
-    "canon: Wood Elves: 'As the first snows of winter began to fall' | sources/wiki/pages/Wood Elves.wiki",
+    "canon: Ariel: 'Winter came early to Athel Loren that year.' | wiki_references/whfb_fandom/pages/Ariel.wiki",
+    "canon: Orion: 'reborn into thunderous life on the first day of spring' | wiki_references/whfb_fandom/pages/Orion.wiki",
+    "canon: Wood Elves: 'As the first snows of winter began to fall' | wiki_references/whfb_fandom/pages/Wood Elves.wiki",
     "parallel: Limoges, western Massif Central foothills, France, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Limoges"
    ],
    "states": [
@@ -2541,7 +2541,7 @@
    "name": "g3_carcassonne",
    "zone": "Cfa",
    "sources": [
-    "canon: Carcassonne: 'The Dukedom of Carcassonne's name is derived from real-life' | sources/wiki/pages/Carcassonne.wiki",
+    "canon: Carcassonne: 'The Dukedom of Carcassonne's name is derived from real-life' | wiki_references/whfb_fandom/pages/Carcassonne.wiki",
     "parallel: Carcassonne, Languedoc, France, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Carcassonne"
    ],
    "states": [
@@ -2573,7 +2573,7 @@
    "name": "g3_irranas",
    "zone": "Df",
    "sources": [
-    "canon: Tilea: 'the Irrana Mountains, being part of the Vaults, are much colder and more treacherous' | sources/wiki/pages/Tilea.wiki",
+    "canon: Tilea: 'the Irrana Mountains, being part of the Vaults, are much colder and more treacherous' | wiki_references/whfb_fandom/pages/Tilea.wiki",
     "parallel: Chamonix, French Alps, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Chamonix"
    ],
    "states": [
@@ -2605,7 +2605,7 @@
    "name": "g3_vaults_pass",
    "zone": "Dc",
    "sources": [
-    "canon: Tilea: 'are much more perilous, especially in winter' | sources/wiki/pages/Tilea.wiki",
+    "canon: Tilea: 'are much more perilous, especially in winter' | wiki_references/whfb_fandom/pages/Tilea.wiki",
     "parallel: Zermatt, Swiss Alps, Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Zermatt"
    ],
    "states": [
@@ -2623,7 +2623,7 @@
    "name": "g3_estalia_cantabrian",
    "zone": "Cfb",
    "sources": [
-    "canon: Bilbali: 'Bilbali is named after [https://en.wikipedia.org/wiki/Bilbao Bilbao]' | sources/wiki/pages/Bilbali.wiki",
+    "canon: Bilbali: 'Bilbali is named after [https://en.wikipedia.org/wiki/Bilbao Bilbao]' | wiki_references/whfb_fandom/pages/Bilbali.wiki",
     "parallel: Oviedo, Cantabrian coast, Spain, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Oviedo"
    ],
    "states": [
@@ -2658,7 +2658,7 @@
    "name": "g3_estalian_highlands",
    "zone": "Cfb",
    "sources": [
-    "canon: Estalia: 'From its dry and arid northern mountain ranges' | sources/wiki/pages/Estalia.wiki",
+    "canon: Estalia: 'From its dry and arid northern mountain ranges' | wiki_references/whfb_fandom/pages/Estalia.wiki",
     "parallel: Soria, northern Iberian highlands, Spain, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Soria"
    ],
    "states": [
@@ -2693,7 +2693,7 @@
    "name": "g3_estalia_meseta",
    "zone": "BSk",
    "sources": [
-    "canon: Tilea: 'the arid plateau of [[Estalia]]' | sources/wiki/pages/Tilea.wiki",
+    "canon: Tilea: 'the arid plateau of [[Estalia]]' | wiki_references/whfb_fandom/pages/Tilea.wiki",
     "parallel: Madrid, Spanish meseta, Koppen BSk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Madrid"
    ],
    "states": [
@@ -2711,7 +2711,7 @@
    "name": "g3_estalia_west_coast",
    "zone": "Cs",
    "sources": [
-    "canon: Estalia: 'The winters are warm down there' | sources/wiki/pages/Estalia.wiki",
+    "canon: Estalia: 'The winters are warm down there' | wiki_references/whfb_fandom/pages/Estalia.wiki",
     "parallel: Porto, Portugal (Atlantic coast), Koppen Csb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Porto"
    ],
    "states": [
@@ -2729,7 +2729,7 @@
    "name": "g3_estalia_nuja",
    "zone": "Cs",
    "sources": [
-    "canon: Estalia: 'The winters are warm down there' | sources/wiki/pages/Estalia.wiki",
+    "canon: Estalia: 'The winters are warm down there' | wiki_references/whfb_fandom/pages/Estalia.wiki",
     "parallel: Lisbon, Portugal (Atlantic coast), Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Lisbon"
    ],
    "states": [
@@ -2747,7 +2747,7 @@
    "name": "g3_estalia_south_coast",
    "zone": "Cs",
    "sources": [
-    "canon: Estalia: 'The winters are warm down there' | sources/wiki/pages/Estalia.wiki",
+    "canon: Estalia: 'The winters are warm down there' | wiki_references/whfb_fandom/pages/Estalia.wiki",
     "parallel: Seville, Andalusia, Spain, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Seville"
    ],
    "states": [
@@ -2772,7 +2772,7 @@
    "name": "g3_estalia_southeast",
    "zone": "BSh",
    "sources": [
-    "canon: Estalian Plain: 'is a scorching plain that stretches across the sunny lands of [[Estalia]]' | sources/wiki/pages/Estalian Plain.wiki",
+    "canon: Estalian Plain: 'is a scorching plain that stretches across the sunny lands of [[Estalia]]' | wiki_references/whfb_fandom/pages/Estalian Plain.wiki",
     "parallel: Murcia, south-east Spain, Koppen BSh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Murcia"
    ],
    "states": [
@@ -2790,7 +2790,7 @@
    "name": "g3_estalia_zaragoz",
    "zone": "BSk",
    "sources": [
-    "canon: Zaragoz: 'its sun-dried land offers poor sustenance' | sources/wiki/pages/Zaragoz.wiki",
+    "canon: Zaragoz: 'its sun-dried land offers poor sustenance' | wiki_references/whfb_fandom/pages/Zaragoz.wiki",
     "parallel: Zaragoza, Ebro basin, Spain, Koppen BSk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Zaragoza"
    ],
    "states": [
@@ -2808,8 +2808,8 @@
    "name": "g3_tobaro",
    "zone": "Cs",
    "sources": [
-    "canon: Tobaro: 'Tobaro could be inspired by the Roman city of' | sources/wiki/pages/Tobaro.wiki",
-    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | sources/wiki/pages/Tilea.wiki",
+    "canon: Tobaro: 'Tobaro could be inspired by the Roman city of' | wiki_references/whfb_fandom/pages/Tobaro.wiki",
+    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | wiki_references/whfb_fandom/pages/Tilea.wiki",
     "parallel: Barcelona, Spain, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Barcelona"
    ],
    "states": [
@@ -2827,7 +2827,7 @@
    "name": "g3_tilea_north",
    "zone": "Cfa",
    "sources": [
-    "canon: Miragliano: 'which are also geographically located in the same position as Miragliano on the map of Italy' | sources/wiki/pages/Miragliano.wiki",
+    "canon: Miragliano: 'which are also geographically located in the same position as Miragliano on the map of Italy' | wiki_references/whfb_fandom/pages/Miragliano.wiki",
     "parallel: Milan, Po plain, Italy, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Milan"
    ],
    "states": [
@@ -2845,7 +2845,7 @@
    "name": "g3_blighted_marshes",
    "zone": "Cfa",
    "sources": [
-    "canon: Blighted Marshes: 'a swampy region that lies in north-western [[Tilea]]' | sources/wiki/pages/Blighted Marshes.wiki",
+    "canon: Blighted Marshes: 'a swampy region that lies in north-western [[Tilea]]' | wiki_references/whfb_fandom/pages/Blighted Marshes.wiki",
     "parallel: Turin, Piedmont, Italy, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Turin"
    ],
    "states": [
@@ -2863,9 +2863,9 @@
    "name": "g3_tilea_centre",
    "zone": "Cs",
    "sources": [
-    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | sources/wiki/pages/Tilea.wiki",
-    "canon: Tilea: 'many lands in the southernmost regions can be quite arid in high summer' | sources/wiki/pages/Tilea.wiki",
-    "canon: Remas: 'analogue of the Roman Empire' | sources/wiki/pages/Remas.wiki",
+    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | wiki_references/whfb_fandom/pages/Tilea.wiki",
+    "canon: Tilea: 'many lands in the southernmost regions can be quite arid in high summer' | wiki_references/whfb_fandom/pages/Tilea.wiki",
+    "canon: Remas: 'analogue of the Roman Empire' | wiki_references/whfb_fandom/pages/Remas.wiki",
     "parallel: Rome, Italy, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Rome"
    ],
    "states": [
@@ -2897,8 +2897,8 @@
    "name": "g3_tilea_verezzi",
    "zone": "Cs",
    "sources": [
-    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | sources/wiki/pages/Tilea.wiki",
-    "canon: Tilea: 'many lands in the southernmost regions can be quite arid in high summer' | sources/wiki/pages/Tilea.wiki",
+    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | wiki_references/whfb_fandom/pages/Tilea.wiki",
+    "canon: Tilea: 'many lands in the southernmost regions can be quite arid in high summer' | wiki_references/whfb_fandom/pages/Tilea.wiki",
     "parallel: Naples, Italy, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Naples"
    ],
    "states": [
@@ -2916,9 +2916,9 @@
    "name": "g3_tilea_south_plains",
    "zone": "Cs",
    "sources": [
-    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | sources/wiki/pages/Tilea.wiki",
-    "canon: Tilea: 'many lands in the southernmost regions can be quite arid in high summer' | sources/wiki/pages/Tilea.wiki",
-    "canon: Luccini: 'a refence about [https://en.wikipedia.org/wiki/Lucania Lucania]' | sources/wiki/pages/Luccini.wiki",
+    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | wiki_references/whfb_fandom/pages/Tilea.wiki",
+    "canon: Tilea: 'many lands in the southernmost regions can be quite arid in high summer' | wiki_references/whfb_fandom/pages/Tilea.wiki",
+    "canon: Luccini: 'a refence about [https://en.wikipedia.org/wiki/Lucania Lucania]' | wiki_references/whfb_fandom/pages/Luccini.wiki",
     "parallel: Bari, Apulia, Italy, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Bari"
    ],
    "states": [
@@ -2943,8 +2943,8 @@
    "name": "g3_monte_castello",
    "zone": "Cs",
    "sources": [
-    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | sources/wiki/pages/Tilea.wiki",
-    "canon: Tilea: 'many lands in the southernmost regions can be quite arid in high summer' | sources/wiki/pages/Tilea.wiki",
+    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | wiki_references/whfb_fandom/pages/Tilea.wiki",
+    "canon: Tilea: 'many lands in the southernmost regions can be quite arid in high summer' | wiki_references/whfb_fandom/pages/Tilea.wiki",
     "parallel: Reggio Calabria, Italy, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Reggio_Calabria"
    ],
    "states": [
@@ -2962,8 +2962,8 @@
    "name": "g3_sartosa_isles",
    "zone": "Cs",
    "sources": [
-    "canon: Sartosa: 'Sartosa is based on' | sources/wiki/pages/Sartosa.wiki",
-    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | sources/wiki/pages/Tilea.wiki",
+    "canon: Sartosa: 'Sartosa is based on' | wiki_references/whfb_fandom/pages/Sartosa.wiki",
+    "canon: Tilea: 'Tilea is a far warmer and sunnier climate than the lands of the Empire or Bretonnia.' | wiki_references/whfb_fandom/pages/Tilea.wiki",
     "parallel: Palermo, Sicily, Italy, Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Palermo"
    ],
    "states": [
@@ -2988,7 +2988,7 @@
    "name": "g3_apuccini",
    "zone": "Cfa",
    "sources": [
-    "canon: Tilea: 'it is still not as cold or snowbound as the higher mountain further north' | sources/wiki/pages/Tilea.wiki",
+    "canon: Tilea: 'it is still not as cold or snowbound as the higher mountain further north' | wiki_references/whfb_fandom/pages/Tilea.wiki",
     "parallel: Campobasso, Apennines, Italy, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Campobasso"
    ],
    "states": [
@@ -3013,8 +3013,8 @@
    "name": "g4a_wem_north_peaks",
    "zone": "ET",
    "sources": [
-    "canon: Hell Pit: 'a snowy mountainside on the northern spur of the [[Worlds Edge Mountains]]' | sources/wiki/pages/Hell Pit.wiki",
-    "canon: Dwarf Mountaineer: 'These regions are covered by snow for most of the year' | sources/wiki/pages/Dwarf Mountaineer.wiki",
+    "canon: Hell Pit: 'a snowy mountainside on the northern spur of the [[Worlds Edge Mountains]]' | wiki_references/whfb_fandom/pages/Hell Pit.wiki",
+    "canon: Dwarf Mountaineer: 'These regions are covered by snow for most of the year' | wiki_references/whfb_fandom/pages/Dwarf Mountaineer.wiki",
     "parallel: Säntis (Alps), Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Säntis"
    ],
    "states": [
@@ -3067,9 +3067,9 @@
    "name": "g4a_wem_central_peaks",
    "zone": "ET",
    "sources": [
-    "canon: Death Pass: 'the only clear route through the snow-capped mountains to the bleak and desolate expanses of the Dark Lands beyond' | sources/wiki/pages/Death Pass.wiki",
-    "canon: Dwarf Mountaineer: 'These regions are covered by snow for most of the year' | sources/wiki/pages/Dwarf Mountaineer.wiki",
-    "canon: Goblin Wars: 'Columns of smoke rose high above snow-covered peaks' | sources/wiki/pages/Goblin Wars.wiki",
+    "canon: Death Pass: 'the only clear route through the snow-capped mountains to the bleak and desolate expanses of the Dark Lands beyond' | wiki_references/whfb_fandom/pages/Death Pass.wiki",
+    "canon: Dwarf Mountaineer: 'These regions are covered by snow for most of the year' | wiki_references/whfb_fandom/pages/Dwarf Mountaineer.wiki",
+    "canon: Goblin Wars: 'Columns of smoke rose high above snow-covered peaks' | wiki_references/whfb_fandom/pages/Goblin Wars.wiki",
     "parallel: Säntis (Alps), Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Säntis"
    ],
    "states": [
@@ -3150,8 +3150,8 @@
    "name": "g4a_wem_valley_holds",
    "zone": "Dc",
    "sources": [
-    "canon: Dwarf Mountaineer: 'These regions are covered by snow for most of the year' | sources/wiki/pages/Dwarf Mountaineer.wiki",
-    "canon: Karak Kadrin: 'It rises from a river valley surrounded on both sides by ranges of higher, grander mountains.' | sources/wiki/pages/Karak Kadrin.wiki",
+    "canon: Dwarf Mountaineer: 'These regions are covered by snow for most of the year' | wiki_references/whfb_fandom/pages/Dwarf Mountaineer.wiki",
+    "canon: Karak Kadrin: 'It rises from a river valley surrounded on both sides by ranges of higher, grander mountains.' | wiki_references/whfb_fandom/pages/Karak Kadrin.wiki",
     "parallel: Davos (Swiss Alps), Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Davos"
    ],
    "states": [
@@ -3197,8 +3197,8 @@
    "name": "g4a_wem_south_peaks",
    "zone": "ET",
    "sources": [
-    "canon: Karak Zorn: 'situated high above the surrounding jungle among the snow-capped peaks' | sources/wiki/pages/Karak Zorn.wiki",
-    "canon: Dwarf Mountaineer: 'These regions are covered by snow for most of the year' | sources/wiki/pages/Dwarf Mountaineer.wiki",
+    "canon: Karak Zorn: 'situated high above the surrounding jungle among the snow-capped peaks' | wiki_references/whfb_fandom/pages/Karak Zorn.wiki",
+    "canon: Dwarf Mountaineer: 'These regions are covered by snow for most of the year' | wiki_references/whfb_fandom/pages/Dwarf Mountaineer.wiki",
     "parallel: Säntis (Alps), Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Säntis"
    ],
    "states": [
@@ -3244,8 +3244,8 @@
    "name": "g4a_nagash_desert",
    "zone": "BWh",
    "sources": [
-    "canon: Nagashizzar: 'the castle rises nearly half a mile over the desert' | sources/wiki/pages/Nagashizzar.wiki",
-    "canon: Desolation of Nagash: 'the region of parched desert surrounding the great fortress of [[Nagashizzar]]' | sources/wiki/pages/Desolation of Nagash.wiki",
+    "canon: Nagashizzar: 'the castle rises nearly half a mile over the desert' | wiki_references/whfb_fandom/pages/Nagashizzar.wiki",
+    "canon: Desolation of Nagash: 'the region of parched desert surrounding the great fortress of [[Nagashizzar]]' | wiki_references/whfb_fandom/pages/Desolation of Nagash.wiki",
     "parallel: Cairo (Egypt), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cairo"
    ],
    "states": [
@@ -3270,7 +3270,7 @@
    "name": "g4a_nehekhara_coast",
    "zone": "BWh",
    "sources": [
-    "canon: Nehekhara: 'it is now a desolate kingdom of barren wasteland and searing desert' | sources/wiki/pages/Nehekhara.wiki",
+    "canon: Nehekhara: 'it is now a desolate kingdom of barren wasteland and searing desert' | wiki_references/whfb_fandom/pages/Nehekhara.wiki",
     "parallel: Cairo (Egypt), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cairo"
    ],
    "states": [
@@ -3309,8 +3309,8 @@
    "name": "g4a_nehekhara_south",
    "zone": "BWh",
    "sources": [
-    "canon: Nehekhara: 'it is now a desolate kingdom of barren wasteland and searing desert' | sources/wiki/pages/Nehekhara.wiki",
-    "canon: Lybaras: 'the [[Cursed Jungle]] to the south' | sources/wiki/pages/Lybaras.wiki",
+    "canon: Nehekhara: 'it is now a desolate kingdom of barren wasteland and searing desert' | wiki_references/whfb_fandom/pages/Nehekhara.wiki",
+    "canon: Lybaras: 'the [[Cursed Jungle]] to the south' | wiki_references/whfb_fandom/pages/Lybaras.wiki",
     "parallel: Cairo (Egypt), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cairo"
    ],
    "states": [
@@ -3342,7 +3342,7 @@
    "name": "g4a_badlands_south",
    "zone": "BWh",
    "sources": [
-    "canon: Badlands: 'a desolate region of barren rock, arid plains and searing desert' | sources/wiki/pages/Badlands.wiki",
+    "canon: Badlands: 'a desolate region of barren rock, arid plains and searing desert' | wiki_references/whfb_fandom/pages/Badlands.wiki",
     "parallel: Sirte (Libya, Gulf of Sidra coast), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Sirte"
    ],
    "states": [
@@ -3437,8 +3437,8 @@
    "name": "g4a_badlands_swamps",
    "zone": "BWh",
    "sources": [
-    "canon: Strygos: 'Originally temperate, now arid and/or swamp conditions' | sources/wiki/pages/Strygos.wiki",
-    "canon: Marshes of Madness: 'a crescent of hills stretching from the [[Dragonback Mountains]] to the desert sands of [[Nehekhara]]' | sources/wiki/pages/Marshes of Madness.wiki",
+    "canon: Strygos: 'Originally temperate, now arid and/or swamp conditions' | wiki_references/whfb_fandom/pages/Strygos.wiki",
+    "canon: Marshes of Madness: 'a crescent of hills stretching from the [[Dragonback Mountains]] to the desert sands of [[Nehekhara]]' | wiki_references/whfb_fandom/pages/Marshes of Madness.wiki",
     "parallel: Sirte (Libya, Gulf of Sidra coast), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Sirte"
    ],
    "states": [
@@ -3477,7 +3477,7 @@
    "name": "g4a_badlands_north_cold",
    "zone": "BWk",
    "sources": [
-    "canon: Badlands: 'a desolate region of barren rock, arid plains and searing desert' | sources/wiki/pages/Badlands.wiki",
+    "canon: Badlands: 'a desolate region of barren rock, arid plains and searing desert' | wiki_references/whfb_fandom/pages/Badlands.wiki",
     "parallel: Isfahan (Iranian plateau), Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Isfahan"
    ],
    "states": [
@@ -3523,7 +3523,7 @@
    "name": "g4a_badlands_north_steppe",
    "zone": "BSk",
    "sources": [
-    "canon: Badlands: 'a desolate region of barren rock, arid plains and searing desert' | sources/wiki/pages/Badlands.wiki",
+    "canon: Badlands: 'a desolate region of barren rock, arid plains and searing desert' | wiki_references/whfb_fandom/pages/Badlands.wiki",
     "parallel: Ankara (Anatolian plateau), Koppen BSk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Ankara"
    ],
    "states": [
@@ -3548,8 +3548,8 @@
    "name": "g4a_blackgulf_coast",
    "zone": "Cs",
    "sources": [
-    "canon: Black Peninsula: 'possessed of a mild climate' | sources/wiki/pages/Black Peninsula.wiki",
-    "canon: Border Princes: 'Temperate, with a good amount of rainfall but limited fertile land.' | sources/wiki/pages/Border Princes.wiki",
+    "canon: Black Peninsula: 'possessed of a mild climate' | wiki_references/whfb_fandom/pages/Black Peninsula.wiki",
+    "canon: Border Princes: 'Temperate, with a good amount of rainfall but limited fertile land.' | wiki_references/whfb_fandom/pages/Border Princes.wiki",
     "parallel: Split (Dalmatian coast), Koppen Csa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Split,_Croatia"
    ],
    "states": [
@@ -3588,9 +3588,9 @@
    "name": "g4a_black_mountains",
    "zone": "Dc",
    "sources": [
-    "canon: Black Mountains: 'prowl the blizzard-swept slopes' | sources/wiki/pages/Black Mountains.wiki",
-    "canon: Black Fire Pass: 'winter snows blanket the Pass' | sources/wiki/pages/Black Fire Pass.wiki",
-    "canon: Khypris: 'whose people can sometimes grow grain, but are generally limited to growing turnips, beets, and cabbages' | sources/wiki/pages/Khypris.wiki",
+    "canon: Black Mountains: 'prowl the blizzard-swept slopes' | wiki_references/whfb_fandom/pages/Black Mountains.wiki",
+    "canon: Black Fire Pass: 'winter snows blanket the Pass' | wiki_references/whfb_fandom/pages/Black Fire Pass.wiki",
+    "canon: Khypris: 'whose people can sometimes grow grain, but are generally limited to growing turnips, beets, and cabbages' | wiki_references/whfb_fandom/pages/Khypris.wiki",
     "parallel: Davos (Swiss Alps), Koppen Dfc as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Davos"
    ],
    "states": [
@@ -3636,8 +3636,8 @@
    "name": "g4a_bp_east_df",
    "zone": "Df",
    "sources": [
-    "canon: Border Princes: 'Temperate, with a good amount of rainfall but limited fertile land.' | sources/wiki/pages/Border Princes.wiki",
-    "canon: Howling River: 'The water is ice-cold and has the metallic tang of minerals' | sources/wiki/pages/Howling River.wiki",
+    "canon: Border Princes: 'Temperate, with a good amount of rainfall but limited fertile land.' | wiki_references/whfb_fandom/pages/Border Princes.wiki",
+    "canon: Howling River: 'The water is ice-cold and has the metallic tang of minerals' | wiki_references/whfb_fandom/pages/Howling River.wiki",
     "parallel: Sofia (Bulgaria), Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Sofia"
    ],
    "states": [
@@ -3683,7 +3683,7 @@
    "name": "g4a_bp_west_cfb",
    "zone": "Cfb",
    "sources": [
-    "canon: Border Princes: 'Temperate, with a good amount of rainfall but limited fertile land.' | sources/wiki/pages/Border Princes.wiki",
+    "canon: Border Princes: 'Temperate, with a good amount of rainfall but limited fertile land.' | wiki_references/whfb_fandom/pages/Border Princes.wiki",
     "parallel: Sarajevo (Bosnia), Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Sarajevo"
    ],
    "states": [
@@ -3708,8 +3708,8 @@
    "name": "g4b_dark_lands_ash_desert",
    "zone": "BWk",
    "sources": [
-    "canon: Dark Lands: 'Almost nothing can grow in the Dark Lands.' | sources/wiki/pages/Dark Lands.wiki",
-    "canon: Eastern Steppes: 'The Eastern Steppes are bounded in the north by the warped [[Chaos Wastes]] and to the south by a vast and inhospitable desert.' | sources/wiki/pages/Eastern Steppes.wiki",
+    "canon: Dark Lands: 'Almost nothing can grow in the Dark Lands.' | wiki_references/whfb_fandom/pages/Dark Lands.wiki",
+    "canon: Eastern Steppes: 'The Eastern Steppes are bounded in the north by the warped [[Chaos Wastes]] and to the south by a vast and inhospitable desert.' | wiki_references/whfb_fandom/pages/Eastern Steppes.wiki",
     "parallel: Aral, Kazakhstan (Aralsk), Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Aralsk"
    ],
    "states": [
@@ -3811,8 +3811,8 @@
    "name": "g4b_plain_of_zharr",
    "zone": "BWk",
    "sources": [
-    "canon: Dark Lands: 'Nothing is able to grow there' | sources/wiki/pages/Dark Lands.wiki",
-    "canon: Plain of Zharrduk: 'Pits of molten tar and rivers of burning oil strew the landscape like open wounds' | sources/wiki/pages/Plain of Zharrduk.wiki",
+    "canon: Dark Lands: 'Nothing is able to grow there' | wiki_references/whfb_fandom/pages/Dark Lands.wiki",
+    "canon: Plain of Zharrduk: 'Pits of molten tar and rivers of burning oil strew the landscape like open wounds' | wiki_references/whfb_fandom/pages/Plain of Zharrduk.wiki",
     "parallel: Aral, Kazakhstan (Aralsk), Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Aralsk"
    ],
    "states": [
@@ -3893,8 +3893,8 @@
    "name": "g4b_howling_wastes",
    "zone": "BWk",
    "sources": [
-    "canon: Howling Wastes: 'These desolate plains are plagued by near-constant gale force winds that shriek and scream across the blasted heath.' | sources/wiki/pages/Howling Wastes.wiki",
-    "canon: Eastern Steppes: 'The Eastern Steppes are bounded in the north by the warped [[Chaos Wastes]] and to the south by a vast and inhospitable desert.' | sources/wiki/pages/Eastern Steppes.wiki",
+    "canon: Howling Wastes: 'These desolate plains are plagued by near-constant gale force winds that shriek and scream across the blasted heath.' | wiki_references/whfb_fandom/pages/Howling Wastes.wiki",
+    "canon: Eastern Steppes: 'The Eastern Steppes are bounded in the north by the warped [[Chaos Wastes]] and to the south by a vast and inhospitable desert.' | wiki_references/whfb_fandom/pages/Eastern Steppes.wiki",
     "parallel: Aral, Kazakhstan (Aralsk), Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Aralsk"
    ],
    "states": [
@@ -3947,7 +3947,7 @@
    "name": "g4b_blasted_wastes",
    "zone": "BWk",
    "sources": [
-    "canon: Dark Lands: 'The parched lands of the Blasted Wastes are a great desert that supports very little life.' | sources/wiki/pages/Dark Lands.wiki",
+    "canon: Dark Lands: 'The parched lands of the Blasted Wastes are a great desert that supports very little life.' | wiki_references/whfb_fandom/pages/Dark Lands.wiki",
     "parallel: Aral, Kazakhstan (Aralsk), Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Aralsk"
    ],
    "states": [
@@ -3965,7 +3965,7 @@
    "name": "g4b_desolation_azgorh",
    "zone": "BWk",
    "sources": [
-    "canon: Dark Lands: 'This carved the landscape into a labyrinth of razor sharp rocks and vents of toxic steam, where no creatures or plants will live.' | sources/wiki/pages/Dark Lands.wiki",
+    "canon: Dark Lands: 'This carved the landscape into a labyrinth of razor sharp rocks and vents of toxic steam, where no creatures or plants will live.' | wiki_references/whfb_fandom/pages/Dark Lands.wiki",
     "parallel: Aral, Kazakhstan (Aralsk), Koppen BWk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Aralsk"
    ],
    "states": [
@@ -3997,7 +3997,7 @@
    "name": "g4b_plain_of_bones",
    "zone": "BWh",
    "sources": [
-    "canon: Plain of Bones: 'is a desert land' | sources/wiki/pages/Plain of Bones.wiki",
+    "canon: Plain of Bones: 'is a desert land' | wiki_references/whfb_fandom/pages/Plain of Bones.wiki",
     "parallel: Bandar Abbas, Iran (Gulf coast), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Bandar_Abbas"
    ],
    "states": [
@@ -4029,7 +4029,7 @@
    "name": "g4b_zorn_uzkul",
    "zone": "ET",
    "sources": [
-    "canon: Zorn Uzkul: 'Zorn Uzkul is a vast and inhospitable plateau in the northern [[Dark Lands]] where the air is frigid and thin' | sources/wiki/pages/Zorn Uzkul.wiki",
+    "canon: Zorn Uzkul: 'Zorn Uzkul is a vast and inhospitable plateau in the northern [[Dark Lands]] where the air is frigid and thin' | wiki_references/whfb_fandom/pages/Zorn Uzkul.wiki",
     "parallel: Murghob, Tajikistan (Pamir plateau), Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Murghab,_Tajikistan"
    ],
    "states": [
@@ -4068,7 +4068,7 @@
    "name": "g4b_skull_steppes",
    "zone": "BSk",
    "sources": [
-    "canon: Eastern Steppes: 'The Eastern Steppes have cold winters, but are still warm enough for trees and grasses to grow.' | sources/wiki/pages/Eastern Steppes.wiki",
+    "canon: Eastern Steppes: 'The Eastern Steppes have cold winters, but are still warm enough for trees and grasses to grow.' | wiki_references/whfb_fandom/pages/Eastern Steppes.wiki",
     "parallel: Atyrau, Kazakhstan, Koppen BSk as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Atyrau"
    ],
    "states": [
@@ -4103,7 +4103,7 @@
    "name": "g4b_mourn_valleys",
    "zone": "Dc",
    "sources": [
-    "canon: Mountains of Mourn: 'Amidst the lowlands and boulder-strewn vales are found the only trees that grow in the Mountains of Mourn - tall stands of pines' | sources/wiki/pages/Mountains of Mourn.wiki"
+    "canon: Mountains of Mourn: 'Amidst the lowlands and boulder-strewn vales are found the only trees that grow in the Mountains of Mourn - tall stands of pines' | wiki_references/whfb_fandom/pages/Mountains of Mourn.wiki"
    ],
    "states": [
     {
@@ -4120,8 +4120,8 @@
    "name": "g4b_scalded_delta",
    "zone": "Cfa",
    "sources": [
-    "canon: Scalded Delta: 'The swamp smells strongly of sulphur and the waters are heated near boiling' | sources/wiki/pages/Scalded Delta.wiki",
-    "canon: Gnoblar Country: 'relatively lush-green hills' | sources/wiki/pages/Gnoblar Country.wiki",
+    "canon: Scalded Delta: 'The swamp smells strongly of sulphur and the waters are heated near boiling' | wiki_references/whfb_fandom/pages/Scalded Delta.wiki",
+    "canon: Gnoblar Country: 'relatively lush-green hills' | wiki_references/whfb_fandom/pages/Gnoblar Country.wiki",
     "parallel: Rasht, Iran (Caspian lowland), Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Rasht"
    ],
    "states": [
@@ -4181,7 +4181,7 @@
    "name": "g5_south_nehekhara_desert",
    "zone": "BWh",
    "sources": [
-    "canon: Nehekhara: 'the searing heat of the desert sun' | sources/wiki/pages/Nehekhara.wiki",
+    "canon: Nehekhara: 'the searing heat of the desert sun' | wiki_references/whfb_fandom/pages/Nehekhara.wiki",
     "parallel: Cairo, Egypt, Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cairo"
    ],
    "states": [
@@ -4262,7 +4262,7 @@
    "name": "g5_south_nehekhara_tarn",
    "zone": "BWh",
    "sources": [
-    "canon: Nehekhara: 'the searing heat of the desert sun' | sources/wiki/pages/Nehekhara.wiki",
+    "canon: Nehekhara: 'the searing heat of the desert sun' | wiki_references/whfb_fandom/pages/Nehekhara.wiki",
     "parallel: Cairo, Egypt, Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cairo"
    ],
    "states": [
@@ -4280,8 +4280,8 @@
    "name": "g6_albion",
    "zone": "Cfb",
    "sources": [
-    "canon: Albion: 'A boggy region, ever plagued by mists and rain.' | sources/wiki/pages/Albion.wiki",
-    "canon: Albion: 'Albion is constantly bombarded by heavy rain and lashing gales which has led to the ground becoming boggy' | sources/wiki/pages/Albion.wiki",
+    "canon: Albion: 'A boggy region, ever plagued by mists and rain.' | wiki_references/whfb_fandom/pages/Albion.wiki",
+    "canon: Albion: 'Albion is constantly bombarded by heavy rain and lashing gales which has led to the ground becoming boggy' | wiki_references/whfb_fandom/pages/Albion.wiki",
     "parallel: Scottish Highlands, Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Scottish_Highlands"
    ],
    "states": [
@@ -4313,7 +4313,7 @@
    "name": "g6_dragon_isles",
    "zone": "Af",
    "sources": [
-    "canon: Dragon Isles: 'The primordial jungle of the Dragon Isles is a cloying, hostile swampland' | sources/wiki/pages/Dragon Isles.wiki"
+    "canon: Dragon Isles: 'The primordial jungle of the Dragon Isles is a cloying, hostile swampland' | wiki_references/whfb_fandom/pages/Dragon Isles.wiki"
    ],
    "states": [
     {
@@ -4330,7 +4330,7 @@
    "name": "g7_great_jungle_af",
    "zone": "Af",
    "sources": [
-    "canon: Lustria: 'The damp rainforest jungles of Lustria.' | sources/wiki/pages/Lustria.wiki",
+    "canon: Lustria: 'The damp rainforest jungles of Lustria.' | wiki_references/whfb_fandom/pages/Lustria.wiki",
     "parallel: Iquitos, Peru (Amazon basin), Koppen Af as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Iquitos"
    ],
    "states": [
@@ -4404,7 +4404,7 @@
    "name": "g7_great_jungle_am",
    "zone": "Am",
    "sources": [
-    "canon: Lustria: 'Tropical Lustria has only two seasons: dry and flooded.' | sources/wiki/pages/Lustria.wiki",
+    "canon: Lustria: 'Tropical Lustria has only two seasons: dry and flooded.' | wiki_references/whfb_fandom/pages/Lustria.wiki",
     "parallel: Manaus, Brazil (Amazon basin), Koppen Am as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Manaus"
    ],
    "states": [
@@ -4464,8 +4464,8 @@
    "name": "g7_jungle_south_aw",
    "zone": "Aw",
    "sources": [
-    "canon: Lustria: 'Tropical Lustria has only two seasons: dry and flooded.' | sources/wiki/pages/Lustria.wiki",
-    "canon: Culchan Plains: 'the jungles give way to a vast and fertile plain' | sources/wiki/pages/Culchan Plains.wiki",
+    "canon: Lustria: 'Tropical Lustria has only two seasons: dry and flooded.' | wiki_references/whfb_fandom/pages/Lustria.wiki",
+    "canon: Culchan Plains: 'the jungles give way to a vast and fertile plain' | wiki_references/whfb_fandom/pages/Culchan Plains.wiki",
     "parallel: Cuiaba, Brazil (southern Amazon fringe), Koppen Aw as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Cuiab%C3%A1"
    ],
    "states": [
@@ -4577,7 +4577,7 @@
    "name": "g7_isthmus_mountain_cfb",
    "zone": "Cfb",
    "sources": [
-    "canon: Spine of Sotek: 'The part of the mountain range in the tropical regions of Lustria has the same enhancements the [[Old Ones]] bequeathed on the surrounding jungles' | sources/wiki/pages/Spine of Sotek.wiki",
+    "canon: Spine of Sotek: 'The part of the mountain range in the tropical regions of Lustria has the same enhancements the [[Old Ones]] bequeathed on the surrounding jungles' | wiki_references/whfb_fandom/pages/Spine of Sotek.wiki",
     "parallel: Quito, Ecuador (tropical Andes), Koppen Cfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Quito"
    ],
    "states": [
@@ -4623,7 +4623,7 @@
    "name": "g7_spine_peaks_et",
    "zone": "ET",
    "sources": [
-    "canon: Spine of Sotek: 'Mighty glaciers are found there too, making their gradual, grinding progress down the valleys almost to the jungles.' | sources/wiki/pages/Spine of Sotek.wiki"
+    "canon: Spine of Sotek: 'Mighty glaciers are found there too, making their gradual, grinding progress down the valleys almost to the jungles.' | wiki_references/whfb_fandom/pages/Spine of Sotek.wiki"
    ],
    "states": [
     {
@@ -4661,8 +4661,8 @@
    "name": "g7_south_pampas_cfa",
    "zone": "Cfa",
    "sources": [
-    "canon: Culchan: 'lives on the pampas grasslands of the [[Culchan Plains]] of southern [[Lustria]]' | sources/wiki/pages/Culchan.wiki",
-    "canon: Spine of Sotek: 'The southern part of the Spine of Sotek bordering the [[Culchan Plains]] has the same climate as those temperate regions.' | sources/wiki/pages/Spine of Sotek.wiki",
+    "canon: Culchan: 'lives on the pampas grasslands of the [[Culchan Plains]] of southern [[Lustria]]' | wiki_references/whfb_fandom/pages/Culchan.wiki",
+    "canon: Spine of Sotek: 'The southern part of the Spine of Sotek bordering the [[Culchan Plains]] has the same climate as those temperate regions.' | wiki_references/whfb_fandom/pages/Spine of Sotek.wiki",
     "parallel: Buenos Aires, Argentina (Pampas), Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Buenos_Aires"
    ],
    "states": [
@@ -4722,7 +4722,7 @@
    "name": "g7_west_coast_desert",
    "zone": "BWh",
    "sources": [
-    "canon: Lustria: 'arid deserts, soaring mountains and a vast and fertile plain' | sources/wiki/pages/Lustria.wiki",
+    "canon: Lustria: 'arid deserts, soaring mountains and a vast and fertile plain' | wiki_references/whfb_fandom/pages/Lustria.wiki",
     "parallel: Copiapo, Chile (Atacama coast), Koppen BWh as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Copiap%C3%B3"
    ],
    "states": [
@@ -4822,8 +4822,8 @@
    "name": "g7_naggaroth_north_et",
    "zone": "ET",
    "sources": [
-    "canon: Naggaroth: 'The northern plains of Naggaroth are barren and windswept expanses' | sources/wiki/pages/Naggaroth.wiki",
-    "canon: Naggaroth: 'crisscrossing the ice fields, carving elaborate canyons and deep ravines in the frozen ground' | sources/wiki/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'The northern plains of Naggaroth are barren and windswept expanses' | wiki_references/whfb_fandom/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'crisscrossing the ice fields, carving elaborate canyons and deep ravines in the frozen ground' | wiki_references/whfb_fandom/pages/Naggaroth.wiki",
     "parallel: Iqaluit, Nunavut (Canadian Arctic), Koppen ET as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Iqaluit"
    ],
    "states": [
@@ -4869,7 +4869,7 @@
    "name": "g7_naggaroth_arctic_ef",
    "zone": "EF",
    "sources": [
-    "canon: Naggaroth: 'crisscrossing the ice fields, carving elaborate canyons and deep ravines in the frozen ground' | sources/wiki/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'crisscrossing the ice fields, carving elaborate canyons and deep ravines in the frozen ground' | wiki_references/whfb_fandom/pages/Naggaroth.wiki",
     "parallel: Greenland ice cap, Koppen EF as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Climate_of_Greenland"
    ],
    "states": [
@@ -4887,7 +4887,7 @@
    "name": "g8_nippon_north",
    "zone": "Df",
    "sources": [
-    "canon: Nippon: 'climate = Temperate' | sources/wiki/pages/Nippon.wiki",
+    "canon: Nippon: 'climate = Temperate' | wiki_references/whfb_fandom/pages/Nippon.wiki",
     "parallel: Sapporo, Koppen Dfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Sapporo"
    ],
    "states": [
@@ -4912,7 +4912,7 @@
    "name": "g8_nippon_sendai",
    "zone": "Cfa",
    "sources": [
-    "canon: Nippon: 'climate = Temperate' | sources/wiki/pages/Nippon.wiki",
+    "canon: Nippon: 'climate = Temperate' | wiki_references/whfb_fandom/pages/Nippon.wiki",
     "parallel: Sendai, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Sendai"
    ],
    "states": [
@@ -4930,7 +4930,7 @@
    "name": "g8_nippon_kanto",
    "zone": "Cfa",
    "sources": [
-    "canon: Nippon: 'climate = Temperate' | sources/wiki/pages/Nippon.wiki",
+    "canon: Nippon: 'climate = Temperate' | wiki_references/whfb_fandom/pages/Nippon.wiki",
     "parallel: Tokyo, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Tokyo"
    ],
    "states": [
@@ -4948,7 +4948,7 @@
    "name": "g8_nippon_kyushu",
    "zone": "Cfa",
    "sources": [
-    "canon: Nippon: 'climate = Temperate' | sources/wiki/pages/Nippon.wiki",
+    "canon: Nippon: 'climate = Temperate' | wiki_references/whfb_fandom/pages/Nippon.wiki",
     "parallel: Kagoshima, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Kagoshima"
    ],
    "states": [
@@ -4987,7 +4987,7 @@
    "name": "g8_nippon_ryukyu",
    "zone": "Cfa",
    "sources": [
-    "canon: Nippon: 'climate = Temperate' | sources/wiki/pages/Nippon.wiki",
+    "canon: Nippon: 'climate = Temperate' | wiki_references/whfb_fandom/pages/Nippon.wiki",
     "parallel: Naha, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Naha"
    ],
    "states": [
@@ -5116,7 +5116,7 @@
    "name": "g8_elithis_isles",
    "zone": "Cfa",
    "sources": [
-    "canon: Lost Isles of Elithis: 'climate = Temperate' | sources/wiki/pages/Lost Isles of Elithis.wiki",
+    "canon: Lost Isles of Elithis: 'climate = Temperate' | wiki_references/whfb_fandom/pages/Lost Isles of Elithis.wiki",
     "parallel: Norfolk Island, Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Norfolk_Island"
    ],
    "states": [
@@ -5155,7 +5155,7 @@
    "name": "g8_gates_of_calith",
    "zone": "Af",
    "sources": [
-    "canon: Hinterlands of Khuresh: 'fetid jungles and deadly wastes of the far Hinterlands of Khuresh' | sources/wiki/pages/Hinterlands of Khuresh.wiki",
+    "canon: Hinterlands of Khuresh: 'fetid jungles and deadly wastes of the far Hinterlands of Khuresh' | wiki_references/whfb_fandom/pages/Hinterlands of Khuresh.wiki",
     "parallel: Singapore, Koppen Af as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Singapore"
    ],
    "states": [
@@ -5180,8 +5180,8 @@
    "name": "g7_naggaroth_far_south",
    "zone": "Df",
    "sources": [
-    "canon: Naggaroth: 'the [[Dark Elves]] maintain huge plantations to feed their cities' | sources/wiki/pages/Naggaroth.wiki",
-    "canon: Naggaroth: 'Further south, the thin soil is more fertile, allowing sparse pine forests to grow.' | sources/wiki/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'the [[Dark Elves]] maintain huge plantations to feed their cities' | wiki_references/whfb_fandom/pages/Naggaroth.wiki",
+    "canon: Naggaroth: 'Further south, the thin soil is more fertile, allowing sparse pine forests to grow.' | wiki_references/whfb_fandom/pages/Naggaroth.wiki",
     "parallel: Winnipeg, Canada, Koppen Dfb as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Winnipeg"
    ],
    "states": [
@@ -5220,8 +5220,8 @@
    "name": "g6_nagarythe",
    "ulthuan": "nagarythe",
    "sources": [
-    "canon: Nagarythe: 'a dark and desolate region located in northwestern [[Ulthuan]]' | sources/wiki/pages/Nagarythe.wiki",
-    "canon: Blighted Isle: 'In the cold grey northern seas, the storm-lashed island's desolate shale' | sources/wiki/pages/Blighted Isle.wiki"
+    "canon: Nagarythe: 'a dark and desolate region located in northwestern [[Ulthuan]]' | wiki_references/whfb_fandom/pages/Nagarythe.wiki",
+    "canon: Blighted Isle: 'In the cold grey northern seas, the storm-lashed island's desolate shale' | wiki_references/whfb_fandom/pages/Blighted Isle.wiki"
    ],
    "note": "Canon says only cold and desolate (wasteland), not a snow regime; Dc is Chris ruling 2026-11-20 and fits cold desolation, treeless shale might argue ET for the Blighted Isle. No parallel sought.",
    "zone": "Dc"
@@ -5230,8 +5230,8 @@
    "name": "g6_annulii",
    "ulthuan": "mountains",
    "sources": [
-    "canon: Annulii Mountains: 'titanic, cloud-piercing peaks' | sources/wiki/pages/Annulii Mountains.wiki",
-    "canon: Tiranoc: 'rising suddenly into snowcapped peaks' | sources/wiki/pages/Tiranoc.wiki"
+    "canon: Annulii Mountains: 'titanic, cloud-piercing peaks' | wiki_references/whfb_fandom/pages/Annulii Mountains.wiki",
+    "canon: Tiranoc: 'rising suddenly into snowcapped peaks' | wiki_references/whfb_fandom/pages/Tiranoc.wiki"
    ],
    "note": "Canon: cloud-piercing peaks, snowcapped in Tiranoc. ET (treeless, no summer) is my reading of permanent snowcaps; canon names no zone. Fallback Dc if tree line wanted. Gate states are mostly pass land.",
    "zone": "ET"
@@ -5240,8 +5240,8 @@
    "name": "g6_ulthuan_rule",
    "ulthuan": "rule",
    "sources": [
-    "canon: Ulthuan: 'Mostly temperate' | sources/wiki/pages/Ulthuan.wiki",
-    "canon: Ellyrion: 'gentle summers and mild winters' | sources/wiki/pages/Ellyrion.wiki"
+    "canon: Ulthuan: 'Mostly temperate' | wiki_references/whfb_fandom/pages/Ulthuan.wiki",
+    "canon: Ellyrion: 'gentle summers and mild winters' | wiki_references/whfb_fandom/pages/Ellyrion.wiki"
    ],
    "note": "Chris 2026-11-20 (#11805, mapgen/config/ulthuan_climate.json): Ulthuan is temperate across its entirety with no winter, except its mountains and Nagarythe; the zone is that file's. Infobox climate and Ellyrion text give mild winters and gentle summers; Cfb fits the rubric. Chris ruling (no winter) already stands. Canon contradicts it at Cothique (Ulthuan.wiki and Cothique.wiki call it a cold realm with chill NE winds) and Eataine lore of the ocean chill; ruling overrides."
   }

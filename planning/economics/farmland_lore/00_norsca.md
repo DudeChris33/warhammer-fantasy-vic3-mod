@@ -17,7 +17,7 @@ Pass states (UZK and one unowned). **No Albion state is in this file** (Albion s
 per `CLAUDE.md`), so Albion is not covered here.
 
 Citation prefixes: `lex:` = Lexicanum page read through the browser pane on 2026-11-19; `fandom:` = Fandom Warhammer
-Wiki, read live on 2026-11-19 and/or in the local dump `sources/wiki/pages/` on 2026-11-20; `rw:` = real-world
+Wiki, read live on 2026-11-19 and/or in the local dump `wiki_references/whfb_fandom/pages/` on 2026-11-20; `rw:` = real-world
 source; `vanilla:` = the vanilla install's `map_data/state_regions`. Everything about lore is paraphrase.
 
 ## 1. Realm picture
@@ -930,7 +930,7 @@ Uzkulak, Frozen Sea, Bay of Blades, Altar of the Crimson Harvest, Forest of Kniv
 Road of Skulls, Skraevold, Ursfjordings (Bearmen of Urslo), Vanaheim Mountains, Vinnskor, Chamon Dharek, Sea of
 Claws, Skjold, Helspire, Egil Styrbjorn, Mermedus, Clan Moulder, Kislev.
 
-**Fandom local dump (`sources/wiki/pages/`), 2026-11-20:** read in full or to the relevant sections: Ormskaro,
+**Fandom local dump (`wiki_references/whfb_fandom/pages/`), 2026-11-20:** read in full or to the relevant sections: Ormskaro,
 Ulfennik, Norscan Freeholder, Norscan Whalers, Iskvard, Suderholm, Fjaergardhold, Black Gulch, Forbidden Citadel
 (Norsca), Doomkeep, Tower of Khrakk, Mount Hellspire, Icehorn Peak, Kraka Drang, Leblya, Zamak Spayenya, Steppes
 Nomad, Troll Country, Svunum, Hastlings, Kvellig. Keyword passes (farm, crop, grain, cattle, herd, fish, whale,

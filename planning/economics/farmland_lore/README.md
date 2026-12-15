@@ -19,7 +19,7 @@ typical land of that class (+1 = ×1.5, +2 = ×2.25, −1 = ×0.67, −2 = ×0.4
 that place's land use), B (canon at province or realm level), R (real-world analogue only) or C (the
 state's identity is itself inferred).
 
-Citations: `fandom:<Title>` is the Fandom Warhammer Wiki (local dump in git-ignored `sources/wiki/`, or
+Citations: `fandom:<Title>` is the Fandom Warhammer Wiki (local dump in git-ignored `wiki_references/whfb_fandom/`, or
 read live), `lex:<Page>` is Lexicanum, each with the Games Workshop publication the wiki footnote names;
 `rw:` is a real-world source; `vanilla:STATE_X` is the unmodded game's own state. Both wikis are fan
 sources: the GW publication is the claim's real authority, and no primary book was opened.

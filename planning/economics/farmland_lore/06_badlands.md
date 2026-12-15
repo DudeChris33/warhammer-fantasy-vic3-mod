@@ -9,7 +9,7 @@ passes held by the Empire and three dwarf holds (Barak Varr, Karak Izor, Karak H
 Desolation of Nagash and the Sour Crags (draft entry KA-03) are **not** in this file; section 4 re-tests KA-03
 only as far as the pages I read reach.
 
-Citation prefixes: `fandom:` local dump `sources/wiki/pages/<Title>.wiki` (primary, read 2026-11-20);
+Citation prefixes: `fandom:` local dump `wiki_references/whfb_fandom/pages/<Title>.wiki` (primary, read 2026-11-20);
 `lex:` Lexicanum page read in the browser pane on 2026-11-19 (corroboration); `rw:` real-world source;
 `vanilla:` the vanilla install's `state_regions`. Bracketed publications are the footnotes those pages carry.
 Everything is paraphrased; four phrases are quoted and each is under 15 words.
@@ -766,7 +766,7 @@ beside the Balkan stand-in, is what canon says.
 
 ## 6. Pages read
 
-**Fandom dump (`sources/wiki/pages/`, 2026-11-20).** Read in full: Badlands; Border Princes (Geography, Notable
+**Fandom dump (`wiki_references/whfb_fandom/pages/`, 2026-11-20).** Read in full: Badlands; Border Princes (Geography, Notable
 Locations and Sources sections; the rest by keyword lines). Read as extracted keyword lines plus the Sources
 block (not every line of the article): Malko, Khypris, Akendorf, Munzig, Aldium, Matorea, Myrmidens, Kasos,
 Thessos, Blood River, Howling River, Tana Dante, River Orco, Skull River, Blind River, Blight Water, Varenka

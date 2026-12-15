@@ -14,7 +14,7 @@ The file `map_data/state_regions/01_kislev.txt` holds **33 states**: 20 Kislevit
 Talabecland, Ostermark). All 33 are covered below.
 
 Citation grammar: `fandom:<Title>#<Section> [GW publication, page]` (Fandom Warhammer Wiki; read live through the
-browser pane on 2026-11-19, and re-checked against the local dump `sources/wiki/` where marked `dump`),
+browser pane on 2026-11-19, and re-checked against the local dump `wiki_references/whfb_fandom/` where marked `dump`),
 `lex:<Page>#<Section> [GW publication, page]` (Lexicanum, read 2026-11-19), `rw:<region> [URL]`,
 `vanilla:STATE_X arable N, subsistence, crops`. Everything is paraphrase unless in quotation marks.
 
@@ -871,7 +871,7 @@ Middenland / Schadensumpf, Kemperbad, the Northern March, Heffengen, Fortenhaf, 
 The two wikis did not contradict each other on any claim used here.
 
 **Fandom Warhammer Wiki** (read live 2026-11-19 through the browser pane; spot-checked against the local dump
-`sources/wiki/pages/` on 2026-11-20 for footnotes and infoboxes): Kislev, Southern Oblast, Western Oblast,
+`wiki_references/whfb_fandom/pages/` on 2026-11-20 for footnotes and infoboxes): Kislev, Southern Oblast, Western Oblast,
 Northern Oblast, Eastern Oblast, Oblast, The Blight, Troll Country, River Lynsk, River Urskoy, River Tobol,
 Zoishenk, Sepukzy, Volksgrad, Vitevo, Resov, Milkavala, Zavstra, Krasicyno, Zvenilev, Castle Alexandronov, Mazhorod,
 Kvas, Koumiss, Zhidovsk, Leblya, Erengrad, Praag, Kislev (City), Ungols, Gospodars, Dolgan, Roppsmenn, Oblast Elk,

@@ -286,7 +286,7 @@ Nothing downstream reads the record yet.
 
 ## `wiki/`: the Fandom Warhammer Wiki, exported (2026-10-03)
 
-`sources/wiki/` is a full export of the Fandom Warhammer Wiki
+`wiki_references/whfb_fandom/` is a full export of the Fandom Warhammer Wiki
 (`warhammerfantasy.fandom.com`, database `warhammerfb`): the site's
 current-revision page dump `warhammerfb_pages_current.xml` (about 76 MB; the
 `.7z` beside it is the downloaded archive), split by the local

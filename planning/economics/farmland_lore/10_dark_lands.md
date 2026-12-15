@@ -6,7 +6,7 @@ at the bottom of this file ("Progress").
 - State file: `map_data/state_regions/10_dark_lands.txt`, **54 states** (counted from the file).
 - `map_data/state_regions/11_ogre_kingdoms.txt` is **empty** (3 bytes, a BOM only): confirmed 2026-11-19.
 - Citation forms: `lex:` = Lexicanum page read in the browser pane on 2026-11-19; `fandom:` = Fandom Warhammer Wiki
-  (read live on 2026-11-19, or from the local dump `sources/wiki/` on 2026-11-20; the per-state text says which);
+  (read live on 2026-11-19, or from the local dump `wiki_references/whfb_fandom/` on 2026-11-20; the per-state text says which);
   `rw:` = real-world source; `vanilla:` = vanilla Victoria 3 state file on disk.
 - Lexicanum returned HTTP 429 and then 403 during the first run. Per the brief's update it was not used again.
   Lexicanum pages read before the block are listed in section 6; nothing after the block is corroborated there.
@@ -144,7 +144,7 @@ open desert 0.99, steppe 4.57, highland 5.31, boreal 2.12, temperate forest-hill
 
 ### 1.5a Local-dump re-search (2026-11-20): Chaos Dwarf food, and other finds
 
-Searched `sources/wiki/pages/` (240 articles mention the Chaos Dwarfs) for any sentence joining Chaos Dwarf / Dawi
+Searched `wiki_references/whfb_fandom/pages/` (240 articles mention the Chaos Dwarfs) for any sentence joining Chaos Dwarf / Dawi
 Zharr / Zharr-Naggrund / Hashut with farm, crop, grain, food, feed, meat, cattle, herd, livestock, fungus, fish,
 ration, provision, tribute, starve, eat. Three results, and only three:
 
@@ -927,7 +927,7 @@ The_Sentinels; Pigbarter; Spice_Route; Old_Silk_Road; Daemon's_Stump; Vale_of_Wo
 Rhinoxen; Gnoblar; Hobgoblins; Hobgoblin_Empire; Black_Fortress; Tower_of_Gorgoth; Uzkulak; Zharr-Naggrund;
 Goblin_Wolf_Riders; Battle_of_Skull_River; Dragon_Isles; Eyebiter_Tribe.
 
-**Fandom, local dump** `sources/wiki/pages/` (2026-11-20): a whole-dump search (240 articles naming the Chaos
+**Fandom, local dump** `wiki_references/whfb_fandom/pages/` (2026-11-20): a whole-dump search (240 articles naming the Chaos
 Dwarfs) for food and farming terms; keyword scans of Chaos Dwarfs, Zharr-Naggrund, Chaos Dwarf Fleet, Zharralid,
 Hobgoblins, Hobgoblin Cutthroats, Hobgoblin Wolf Raiders, Uzkulak, Tower of Gorgoth, Black Fortress, Legion of
 Azgorh, Chaos Dwarf Warriors, Vale of Woe, Daemon's Stump; passages read in Bull Centaur Renders, Kingdoms of Ind,

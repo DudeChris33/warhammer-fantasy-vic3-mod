@@ -117,7 +117,7 @@ yourself.
 memory-only pass got Albion, Kislev and the Chaos Wastes asserted without a check).
 Memory tells you where to look; the lookup is the finding.
 
-1. **Local wiki export, first.** `sources/wiki/` holds a full dump of the Fandom
+1. **Local wiki export, first.** `wiki_references/whfb_fandom/` holds a full dump of the Fandom
    Warhammer Wiki (`warhammerfantasy.fandom.com`): `index.tsv` (title, file,
    revision, chars, categories), `redirects.tsv` (redirect → target), and one raw
    wikitext file per article in `pages/<Title>.wiki`. Grep `pages/` for the term,
@@ -156,7 +156,7 @@ Return exactly this structure:
 - **[NOTE]** ...
 
 ### Evidence
-- <every file or artifact actually read; every wiki page or web source actually consulted (local `sources/wiki/pages/<Title>.wiki` path, or URL)>
+- <every file or artifact actually read; every wiki page or web source actually consulted (local `wiki_references/whfb_fandom/pages/<Title>.wiki` path, or URL)>
 
 ### Not my lane
 - <observation that belongs to a named other panelist>

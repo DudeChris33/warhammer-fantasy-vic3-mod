@@ -9,7 +9,7 @@ all of Tilea, Sartosa, and the mountain strip where the Irranas, the Vaults and 
 Source notes that apply to the whole file:
 
 - `lex:` = Lexicanum page read in this run (33 pages, 2026-11-19, before the Cloudflare block). `fandom:` = the
-  Fandom Warhammer Wiki (read 2026-11-19 through its API, and 2026-11-20 from the local dump `sources/wiki/`).
+  Fandom Warhammer Wiki (read 2026-11-19 through its API, and 2026-11-20 from the local dump `wiki_references/whfb_fandom/`).
   Bracketed text is the GW publication and page the wiki footnotes.
 - **Lexicanum is closed for this task.** Same-origin fetches started returning HTTP 429, then 403, on
   2026-11-19; per the brief I stopped. Claims that rest on Fandom alone are marked "(Fandom only)".
@@ -1004,7 +1004,7 @@ Tilean Sea (HTTP 403), Larhgoz and Wine (no such page).
 Miragliano, Verezzo, Sartosa, Tobaro, Trantio, Pavona, Carcassonne, Quenelles, Brionne, Aquitaine, Bilbali,
 Magritta, Irrana Mountains, Abasko Mountains, Apuccini Mountains, The Vaults, Monte Castello, Vedenza.
 
-**Fandom, local dump `sources/wiki/pages/` (2026-11-20; * = no farm-relevant text found):** Cuileux, Massif
+**Fandom, local dump `wiki_references/whfb_fandom/pages/` (2026-11-20; * = no farm-relevant text found):** Cuileux, Massif
 Orcal, River Brienne, Dragon Falls, Trantine Hills, Sussurrio Wood, Tettoverde Wood, Isles of the Sirens,
 Estalian Plain, Estalian Littoral, Nerja*, Geulata, Larhgoz, Wine, Livestock, Horses, Vedenza, Karak Grom,
 Karak Bhufdar, Karak Eksfilaz, Karak Kaferkammaz, Kazad Frukund, Kazad Sedazund*, Domatburg*, Queekwell*,

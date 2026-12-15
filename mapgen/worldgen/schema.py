@@ -1201,7 +1201,7 @@ def load_arable_lore(path: Path, canvas: tuple[int, int] | None = None) -> list[
 # (``worldgen.ulthuan_climate``); its rank is its best source tag (``canon:`` over
 # ``parallel:``) and inside a rank the later row in the file wins. Every source string
 # starts with its tag and ends, after the last ``" | "``, with where it was read: a
-# ``sources/wiki/`` page path or a URL. The rasterizing core is
+# ``wiki_references/whfb_fandom/`` page path or a URL. The rasterizing core is
 # ``worldgen.climate_assignment``; this loader only refuses malformed rows.
 
 CLIMATE_ASSIGNMENT_TAGS = ("canon:", "parallel:")
@@ -1212,7 +1212,7 @@ _CLIMATE_TOP_KEYS = frozenset({"_comment", "tww3", "rows", "soften"})
 _CLIMATE_SOFTEN_KEYS = frozenset({"amplitude_px", "sigma_px", "min_fragment_px", "close_gaps_px",
                                   "majority_sigma_px", "min_component_px", "note"})
 _CLIMATE_TWW3_KEYS = frozenset({"source", "classes", "note"})
-_CITED_AT = re.compile(r"(sources/wiki/\S.*\.wiki|https?://\S+)$")
+_CITED_AT = re.compile(r"(wiki_references/whfb_fandom/\S.*\.wiki|https?://\S+)$")
 
 
 def _climate_source(value, ctx: str, tags: tuple[str, ...]) -> str:
@@ -1225,7 +1225,7 @@ def _climate_source(value, ctx: str, tags: tuple[str, ...]) -> str:
         raise SchemaError(f"{ctx}: expected '{tag} <claim> | <where it was read>', got {s[:60]!r}")
     where = s.rsplit(" | ", 1)[1].strip()
     if not _CITED_AT.fullmatch(where):
-        raise SchemaError(f"{ctx}: must end with a sources/wiki/ page path or a URL after ' | ', got {where!r}")
+        raise SchemaError(f"{ctx}: must end with a wiki_references/whfb_fandom/ page path or a URL after ' | ', got {where!r}")
     return s
 
 

@@ -5306,7 +5306,7 @@ def _selfcheck_climate() -> None:
     bnames = ["unknown", "temperate", "desert"]
     good_tww3 = {"source": "tww3: test map", "classes": {
         "temperate": [{"max_abs_lat": 30, "zone": "Cfa"}, {"zone": "Df"}], "desert": [{"zone": "BWh"}]}}
-    canon_src = "canon: a cold land | sources/wiki/pages/Test.wiki"
+    canon_src = "canon: a cold land | wiki_references/whfb_fandom/pages/Test.wiki"
     par_src = "parallel: Testville, Koppen Cfb | https://en.wikipedia.org/wiki/Testville"
     rule_row = {"name": "rule", "ulthuan": "rule", "sources": [canon_src]}
 
@@ -5326,10 +5326,10 @@ def _selfcheck_climate() -> None:
     for label, rows, tww3 in (
             ("an unknown key", [{**a_row, "zonee": "Dc"}, rule_row], None),
             ("an unknown zone", [{**a_row, "zone": "Zz"}, rule_row], None),
-            ("an untagged source", [{**a_row, "sources": ["a cold land | sources/wiki/pages/T.wiki"]}, rule_row], None),
+            ("an untagged source", [{**a_row, "sources": ["a cold land | wiki_references/whfb_fandom/pages/T.wiki"]}, rule_row], None),
             ("a tww3: source on a row", [{**a_row, "sources": ["tww3: x | https://example.org/x"]}, rule_row], None),
             ("a source with no page or URL", [{**a_row, "sources": ["canon: a cold land | Warhammer Armies p. 4"]}, rule_row], None),
-            ("a source with no ' | where'", [{**a_row, "sources": ["canon: a cold land sources/wiki/pages/T.wiki"]}, rule_row], None),
+            ("a source with no ' | where'", [{**a_row, "sources": ["canon: a cold land wiki_references/whfb_fandom/pages/T.wiki"]}, rule_row], None),
             ("no source", [{**a_row, "sources": []}, rule_row], None),
             ("no selector", [no_sel, rule_row], None),
             ("two selectors", [{**a_row, "polygon": [[0, 0], [9, 0], [9, 9]]}, rule_row], None),
