@@ -637,9 +637,12 @@ wh_errantry_follow_crown = {
 # reign's Uncrowned King modifier ends; then a Grail Knight rules with nothing more, the Fay Enchantress crowns a Grail
 # Knight duke if there is one (.1), or the new ruler reigns uncrowned (.2). The Fay's own crowning fires the hook again;
 # wh_fay_crowning (seven days, as vanilla's keep_current_ruler_var, 00_code_on_actions.txt:3038) lets it pass.
+# [#13591] The mark is on the crowned man, not the country, so only his own accession is skipped: an heir who succeeds
+# him within the week still gets the crown check. Root is the new ruler (wh_bretonnia_succession_on_actions.txt); root,
+# not ruler, so a late hook for the crowned man still matches him after he is gone.
 wh_crown_on_new_ruler = {
 	if = {
-		limit = { NOT = { has_variable = wh_fay_crowning } }
+		limit = { NOT = { root = { has_variable = wh_fay_crowning } } }
 		wh_royal_duchy_end = yes
 		wh_uncrowned_king_end = yes
 		if = {
@@ -665,9 +668,9 @@ wh_crown_on_new_ruler = {
 # 3). The duchy becomes a Royal Dukedom and is told (.4).
 wh_fay_crowns_duke = {
 	save_scope_as = wh_crown_country
-	set_variable = { name = wh_fay_crowning days = 7 }
 	scope:wh_passed_over ?= { set_variable = wh_passed_over }
 	scope:wh_fay_chosen = {
+		set_variable = { name = wh_fay_crowning days = 7 }	# [#13591] on the man, not the country
 		transfer_character = scope:wh_crown_country
 		set_character_as_ruler = yes
 	}
@@ -685,7 +688,7 @@ wh_fay_crowns_duke = {
 		trigger_event = { id = wh_bretonnia_succession.4 popup = yes }
 	}
 	set_variable = { name = wh_royal_duchy value = scope:wh_fay_duchy }
-	wh_uncrowned_king_end = yes	# [#13190] wh_fay_crowning makes the accession hook skip, so the modifier ends here
+	wh_uncrowned_king_end = yes	# [#13190] the hook skips the crowned man's own accession, so the modifier ends here
 }
 
 # Country scope (the crown country), scope:target_country the duchy: the Royal Dukedom's auto_break_effect
@@ -718,11 +721,15 @@ wh_royal_duchy_break = {
 
 # Country scope (the crown holder): the reign that held a Royal Dukedom is over, and the duchy is a Dukedom of the
 # crown again. A duchy that has left the crown in the meantime (the independence war, a change of government, or annexed
-# when BRE formed) is left alone.
+# when BRE formed) is left alone. [#13591] Whatever type it holds by now: in the third load the engine left it a Personal
+# Union when the crowned King died (cause inferred), so the test is "still the crown's direct subject", not its type.
 wh_royal_duchy_end = {
 	if = {
 		limit = {
-			var:wh_royal_duchy ?= { is_subject_type = subject_type_wh_royal_duchy }
+			var:wh_royal_duchy ?= {
+				is_direct_subject_of = prev
+				NOT = { is_subject_type = subject_type_wh_dukedom }
+			}
 		}
 		var:wh_royal_duchy = { change_subject_type = subject_type_wh_dukedom }
 	}
