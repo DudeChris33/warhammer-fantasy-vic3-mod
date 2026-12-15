@@ -1618,6 +1618,7 @@ lobby_pro_overlord = {
 	texture = "gfx/interface/icons/political_lobby_icons/lobby_pro.dds"
 
 	can_create = {
+		NOT = { c:MBG ?= root }	# [#13854] the Black Grail is a civil-war realm: no foreign lobby forms in it
 		NOT = { is_country_type = decentralized }
 		is_revolutionary = no
 		scope:target_country = { is_revolutionary = no }
@@ -2000,6 +2001,7 @@ lobby_anti_overlord = {
 	texture = "gfx/interface/icons/political_lobby_icons/lobby_anti.dds"
 
 	can_create = {
+		NOT = { c:MBG ?= root }	# [#13854] the Black Grail is a civil-war realm: no foreign lobby forms in it
 		NOT = { is_country_type = decentralized }
 		is_revolutionary = no
 		scope:target_country = { is_revolutionary = no }
