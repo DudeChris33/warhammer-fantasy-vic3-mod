@@ -1882,7 +1882,10 @@ wh_mallobaude_grows_old = {
 
 # Country scope (Mousillon). The war opens: the Cordon holds on the King and every duke, each Dukedom of the crown is
 # asked a day later (.11), Mousillon is offered the Blood Kiss 60 days in (.12) and Athel Loren is asked 90 days in
-# (.13). Each delayed event checks the war still runs.
+# (.13). Each delayed event checks the war still runs. [#13849] So each is queued after the play is made: the engine
+# drops a delayed event whose trigger is false when it is queued, even when it would be true on the day it fires
+# (vanilla common/on_actions/_on_actions.md:60, for on_action delays; inferred for trigger_event). Queued before the
+# play, .11 never reached a duke (load 5, row W2).
 wh_mallobaude_declares = {
 	set_global_variable = wh_mallobaude_war_declared
 	save_scope_as = wh_mallobaude_realm
@@ -1890,10 +1893,6 @@ wh_mallobaude_declares = {
 		save_scope_as = wh_mallobaude_foe
 		wh_cordon_holds = yes
 		trigger_event = { id = wh_bretonnia_mallobaude.10 popup = yes }
-		every_direct_subject = {
-			limit = { is_subject_type = subject_type_wh_dukedom }
-			trigger_event = { id = wh_bretonnia_mallobaude.11 days = 1 popup = yes }
-		}
 	}
 	if = {
 		limit = { exists = scope:wh_mallobaude_foe }
@@ -1901,6 +1900,12 @@ wh_mallobaude_declares = {
 			type = dp_wh_mallobaude_war
 			target_country = scope:wh_mallobaude_foe
 			war = yes
+		}
+		scope:wh_mallobaude_foe = {	# [#13849] after the play: a delayed event must be valid when queued as well as when it fires
+			every_direct_subject = {
+				limit = { is_subject_type = subject_type_wh_dukedom }
+				trigger_event = { id = wh_bretonnia_mallobaude.11 days = 1 popup = yes }
+			}
 		}
 	}
 	trigger_event = { id = wh_bretonnia_mallobaude.10 popup = yes }
