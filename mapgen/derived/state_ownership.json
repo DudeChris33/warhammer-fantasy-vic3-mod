@@ -679,7 +679,7 @@
     2906,
     3035
    ],
-   "owner": "LZD",
+   "owner": "CDU",
    "scope": "drawn"
   },
   "STATE_CITY_OF_KINGS": {
@@ -1313,7 +1313,7 @@
     2239,
     2999
    ],
-   "owner": "unowned",
+   "owner": "LZC",
    "scope": "drawn"
   },
   "STATE_FORT_STRAGHOV": {
@@ -3146,7 +3146,7 @@
     2084,
     2610
    ],
-   "owner": "PST",
+   "owner": "SSD",
    "scope": "drawn"
   },
   "STATE_MONOLITH_OF_INGVAR": {
@@ -3533,31 +3533,7 @@
     3530,
     1122
    ],
-   "owners": [
-    {
-     "owner": "CNT",
-     "provinces": [
-      "x05035F",
-      "x2A5CF4",
-      "x417251",
-      "x5DFAC1",
-      "x83C7D1",
-      "x8C257B",
-      "xA33AD8",
-      "xC8946D",
-      "xCE7AFB",
-      "xEDEE02"
-     ]
-    },
-    {
-     "owner": "MGL",
-     "provinces": [
-      "x4758DF",
-      "xA73688",
-      "xD6D8A5"
-     ]
-    }
-   ],
+   "owner": "CNT",
    "scope": "drawn"
   },
   "STATE_OBSIDIAN_FACE": {
@@ -4367,7 +4343,7 @@
     2182,
     2662
    ],
-   "owner": "ITZ",
+   "owner": "SSD",
    "scope": "drawn"
   },
   "STATE_SUNKEN_KHEMARCH": {
@@ -4511,7 +4487,7 @@
     2131,
     2718
    ],
-   "owner": "SSD",
+   "owner": "LZC",
    "scope": "drawn"
   },
   "STATE_THE_GOLINYI": {
@@ -4574,7 +4550,7 @@
     2517,
     2866
    ],
-   "owner": "LZC",
+   "owner": "SSD",
    "scope": "drawn"
   },
   "STATE_THE_SOUTHERN_SENTINELS": {
@@ -4583,7 +4559,7 @@
     2611,
     2932
    ],
-   "owner": "LZE",
+   "owner": "SSD",
    "scope": "drawn"
   },
   "STATE_THE_TAIGA": {
@@ -4637,7 +4613,7 @@
     2371,
     2782
    ],
-   "owner": "LZC",
+   "owner": "SSD",
    "scope": "drawn"
   },
   "STATE_THUNDER_PEAKS": {
