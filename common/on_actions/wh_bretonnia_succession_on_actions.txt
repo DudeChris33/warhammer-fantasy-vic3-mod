@@ -15,13 +15,15 @@ wh_bretonnia_succession_on_new_ruler = {
 
 # [#13190] Root = Country. Called from on_yearly_pulse_country's on_actions list in 00_code_on_actions.txt, tagged
 # [#13190], as the feud hook is. Only the crown holder: the Fay Enchantress looks again each year for a Grail Knight duke
-# to crown in place of an Uncrowned ruler who can never take the vow (wh_fay_may_choose).
+# to crown in place of an Uncrowned ruler who can never take the vow (wh_fay_may_choose). [#13634] The look runs a week
+# after the pulse (hidden wh_bretonnia_succession.10), so the Fay's event never shares a day with the feud hook's
+# tournament, feuds and Earl (wh_bretonnia_feuds_on_yearly_pulse_country, same pulse).
 wh_bretonnia_succession_on_yearly_pulse_country = {
 	trigger = {
 		wh_holds_bretonnian_crown = yes
 	}
 	effect = {
-		wh_fay_may_choose = yes
+		trigger_event = { id = wh_bretonnia_succession.10 days = 7 }	# [#13634] a week after the pulse, so the crowning has its own day
 	}
 }
 

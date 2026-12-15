@@ -2,7 +2,7 @@
 
 # Bretonnia: the crown and the Grail (#12197). Root is the crown holder in .1-.3 and the chosen duke's country in .4.
 # Fired by wh_crown_on_new_ruler (common/scripted_effects/02_wh_bretonnia_effects.txt) and, for .3, by the Grail
-# Quest's success (wh_bretonnia_grail_quest.10). Canon: every King of Bretonnia must be a Grail Knight; the Fay
+# Quest's success (wh_bretonnia_grail_quest.10); .10 (hidden) by the yearly pulse a week late, #13634. Canon: every King of Bretonnia must be a Grail Knight; the Fay
 # Enchantress crowns him and may choose among the peers when there is no worthy heir; Louen was raised by a vote of his
 # peers with her consent (the epic dossier, wiki footnotes). The procedure and every number are INVENTED on that rule
 # (Chris, 2026-12-04: "B, table as written"; 2026-12-05: the duke's own duchy is a Royal Dukedom while he
@@ -366,5 +366,22 @@ wh_bretonnia_succession.9 = {
 			scope:wh_new_king = { set_character_as_ruler = yes }
 			wh_uncrowned_king_end = yes
 		}
+	}
+}
+
+# [#13634] The Fay's yearly look, a week after the crown holder's yearly pulse (wh_bretonnia_succession_on_yearly_pulse_country),
+# so "The Fay Enchantress Chooses" (.1) does not open on the day of the pulse's tournament, feuds and Earl of the March.
+# Hidden; the whole test (wh_fay_may_choose) runs now, at fire time. Trigger: wh_holds_bretonnian_crown
+# (07_wh_bretonnia_triggers.txt).
+wh_bretonnia_succession.10 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		wh_holds_bretonnian_crown = yes
+	}
+
+	immediate = {
+		wh_fay_may_choose = yes
 	}
 }
