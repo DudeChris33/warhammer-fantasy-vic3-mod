@@ -77,37 +77,38 @@ with tempfile.TemporaryDirectory() as tmp:
     check("other app allowed", run_hook({"tool_name": "mcp__computer-use__open_application", "tool_input": {"app": "Notepad"}}) == 0)
 
     # The approved startup check: main's unedited copy, one command shape.
+    RUN = r"powershell -NoProfile -ExecutionPolicy Bypass -File .\startup_check.ps1"
     for command in (
-        r".\startup_check.ps1",
-        r".\startup_check.ps1 -SetBaseline",
-        r".\startup_check.ps1 -SelfTest",
-        r"& .\startup_check.ps1",
-        r"powershell -NoProfile -ExecutionPolicy Bypass -File .\startup_check.ps1",
+        RUN,
+        RUN + " -SetBaseline",
+        RUN + " -SelfTest",
         "powershell -NoProfile -ExecutionPolicy Bypass -File ./startup_check.ps1 -SetBaseline",
     ):
         check(f"approved shape allowed: {command}", shell(command, repo) == 0)
     check("approved shape, Bash tool", shell("powershell -NoProfile -ExecutionPolicy Bypass -File ./startup_check.ps1", repo, "Bash") == 0)
-    check("chained after it blocked", shell(r".\startup_check.ps1; Start-Process notepad", repo) == 2)
-    check("other flag blocked", shell(r".\startup_check.ps1 -Force", repo) == 2)
+    check("bare .\\ run (loads the profile) blocked", shell(r".\startup_check.ps1", repo) == 2)
+    check("call operator run (loads the profile) blocked", shell(r"& .\startup_check.ps1", repo) == 2)
+    check("chained after it blocked", shell(RUN + "; Start-Process notepad", repo) == 2)
+    check("other flag blocked", shell(RUN + " -Force", repo) == 2)
     check("bare name without .\\ blocked", shell("powershell -File startup_check.ps1", repo) == 2)
-    check("subfolder cwd blocked", shell(r".\startup_check.ps1", os.path.join(repo, "sub")) == 2)
+    check("subfolder cwd blocked", shell(RUN, os.path.join(repo, "sub")) == 2)
 
     write(script, f"Start-Process -FilePath '{INSTALL}' -PassThru\n# edited\n")
-    check("edited copy blocked", shell(r".\startup_check.ps1", repo) == 2)
+    check("edited copy blocked", shell(RUN, repo) == 2)
     check("edited copy refusal says why", "differs from main" in (hook.startup_check_refusal(repo) or ""))
     git(repo, "update-index", "--assume-unchanged", "startup_check.ps1")
-    check("edit hidden by assume-unchanged blocked", shell(r".\startup_check.ps1", repo) == 2)
+    check("edit hidden by assume-unchanged blocked", shell(RUN, repo) == 2)
     git(repo, "update-index", "--no-assume-unchanged", "startup_check.ps1")
     git(repo, "update-index", "--skip-worktree", "startup_check.ps1")
-    check("edit hidden by skip-worktree blocked", shell(r".\startup_check.ps1", repo) == 2)
+    check("edit hidden by skip-worktree blocked", shell(RUN, repo) == 2)
     git(repo, "update-index", "--no-skip-worktree", "startup_check.ps1")
     git(repo, "checkout", "-q", "--", "startup_check.ps1")
-    check("restored copy allowed", shell(r".\startup_check.ps1", repo) == 0)
+    check("restored copy allowed", shell(RUN, repo) == 0)
     with open(script, "rb") as handle:
         lf = handle.read()
     with open(script, "wb") as handle:
         handle.write(lf.replace(b"\n", b"\r\n"))
-    check("same copy with CRLF line ends allowed", shell(r".\startup_check.ps1", repo) == 0)
+    check("same copy with CRLF line ends allowed", shell(RUN, repo) == 0)
     git(repo, "checkout", "-q", "--", "startup_check.ps1")
 
     branch_only = os.path.join(tmp, "branch")
@@ -120,10 +121,10 @@ with tempfile.TemporaryDirectory() as tmp:
     write(os.path.join(branch_only, "startup_check.ps1"), f"& '{INSTALL}'\n")
     git(branch_only, "add", "startup_check.ps1")
     git(branch_only, "commit", "-q", "-m", "branch only")
-    check("branch-only copy blocked", shell(r".\startup_check.ps1", branch_only) == 2)
+    check("branch-only copy blocked", shell(RUN, branch_only) == 2)
     check("branch-only refusal says why", "not committed on main" in (hook.startup_check_refusal(branch_only) or ""))
     git(branch_only, "tag", "main")
-    check("branch-only copy behind a tag named main blocked", shell(r".\startup_check.ps1", branch_only) == 2)
+    check("branch-only copy behind a tag named main blocked", shell(RUN, branch_only) == 2)
 
     # A script an agent writes and runs is read for launch lines.
     launcher_ps1 = os.path.join(tmp, "launcher.ps1")

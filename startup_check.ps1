@@ -6,7 +6,7 @@
 .DESCRIPTION
   The one launch an agent may make (core.md guardrail, Chris 2026-12-15). The
   launch hook allows it only from the repo root, alone, as main's unedited copy:
-      .\startup_check.ps1 [-SetBaseline]
+      powershell -NoProfile -ExecutionPolicy Bypass -File .\startup_check.ps1 [-SetBaseline]
   It never clicks, types or reads the screen. Run it after deploy.ps1 and before
   a load is handed to Chris.
 
