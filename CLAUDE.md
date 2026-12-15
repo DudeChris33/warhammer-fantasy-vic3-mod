@@ -50,7 +50,7 @@ Auto-loading and the routing table below are a starting point, not a limit: read
   - `/maestro-build <item-ids>` — claim, execute the plan with full build discipline, land at review/done
   - `/maestro-auto <item-ids>` — scope + build in one mostly-autonomous run, one approval gate
   - `/maestro-run <plan-id>` — execute an approved Plan in waves with fresh sub-agents
-  - `/maestro-review` — commit-bound verdict for a teammate's ask, or the closing pass of your own build
+  - `/maestro-review` — commit-bound verdict for a teammate's ask, or the closing pass of your own build; code reviews of `common/`/`events/` diffs also answer the review checklist in [scripting.md](.claude/rules/scripting.md)
   - `/maestro-vibe <description>` — small change with build discipline, no board ceremony; in this repo it files no history item (skip the skill's step 9; a step 10 lesson names the commit) — the commit is the record
   - `/maestro-release-note` — draft the next release note from the actual diffs
   - `/sites-verify <url>` — look at a deployed maestro site (real pixels)
