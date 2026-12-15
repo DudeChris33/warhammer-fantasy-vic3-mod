@@ -823,6 +823,22 @@
       "class": "unused",
       "reason": "engine-derived short name of the political movement movement_wh_one_crown (vanilla gives every movement a _short key, e.g. movement_german_national_short); no script names it",
       "item": "#12201"
+    },
+    {
+      "kind": "diplo_lens_icon",
+      "id": "wh_leave_the_empire",
+      "file": "common/diplomatic_actions/58_subject_wh_elector.txt",
+      "class": "error",
+      "reason": "shown in the Diplomacy lens with no lens_toolbar_icons/wh_leave_the_empire.dds: a latent placeholder icon, never seen because no load has played the Empire (#14003 triage); a fix deletes this row",
+      "item": "#13982"
+    },
+    {
+      "kind": "diplo_lens_icon",
+      "id": "wh_imperial_peace",
+      "file": "common/diplomatic_actions/59_wh_imperial_peace.txt",
+      "class": "error",
+      "reason": "shown in the Diplomacy lens with no lens_toolbar_icons/wh_imperial_peace.dds: a latent placeholder icon, never seen because no load has played the Empire (#14003 triage); a fix deletes this row",
+      "item": "#13982"
     }
   ],
   "files": [
