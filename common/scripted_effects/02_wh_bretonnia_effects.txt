@@ -686,6 +686,9 @@ wh_errantry_follow_crown = {
 # Effects confirmed in docs/effects.log: transfer_character, set_character_as_ruler, set_heir, change_subject_type,
 # add_modifier, remove_modifier, set_variable, remove_variable, save_scope_as, trigger_event. Event target: ruler.
 # Trigger confirmed in docs/triggers.log: has_modifier (2749), the guard before every remove_modifier (#13004).
+# [#13635] Also add_liberty_desire (284), set_relations (4832), set_secret_goal (4850), set_strategy (4899),
+# every_direct_subject (1434). Triggers: liberty_desire (docs/triggers.log:5246). Event target: relations
+# (docs/event_targets.log), as wh_bretonnia_succession.1 reads it.
 
 # Country scope (the crown holder): a new ruler. The royal duchy of the last reign goes back to a Dukedom and the last
 # reign's Uncrowned King modifier ends; then a Grail Knight rules with nothing more, the Fay Enchantress crowns a Grail
@@ -711,6 +714,20 @@ wh_crown_on_new_ruler = {
 				NOT = { ruler ?= { wh_is_fit_to_be_king = yes } }
 			}
 			trigger_event = { id = wh_bretonnia_succession.2 popup = yes }
+		}
+		# [#13635] A Grail Knight succeeds. If half the vassals want a better King (wh_dukes_want_better_king), the peers
+		# turn to the Lady and the Fay Enchantress chooses among them (.1, with the peers' text); else the heir reigns and
+		# the dukes welcome him. The test runs before any welcome, so the welcome cannot hide the discontent.
+		else_if = {
+			limit = {
+				wh_dukes_want_better_king = yes
+				any_subject_or_below = { wh_may_be_crowned_duke = yes }
+			}
+			set_variable = { name = wh_fay_peers_call days = 7 }
+			trigger_event = { id = wh_bretonnia_succession.1 popup = yes }
+		}
+		else = {
+			wh_dukes_welcome_new_king = yes
 		}
 	}
 }
@@ -738,10 +755,31 @@ wh_fay_crowns_duke = {
 	}
 	scope:wh_fay_duchy = {
 		change_subject_type = subject_type_wh_royal_duchy
+		# [#13635] The crowned man's own duchy starts its Royal Dukedom on good terms with the crown: relations at least
+		# Amicable (50), liberty desire at most 20, its AI told to comply, as vanilla's loyal subject
+		# (austria_federalism.txt:2404-2410; a compliant subject starts at 20 or less, history/ai/00_strategy.txt:13-15).
+		# Floors only: never made worse. root is the crown holder (.1's root).
+		if = {
+			limit = { relations:root < relations_threshold:amicable }
+			set_relations = { country = scope:wh_crown_country value = 50 }
+		}
+		if = {
+			limit = { liberty_desire > 20 }
+			add_liberty_desire = {
+				value = 20
+				subtract = liberty_desire
+			}
+		}
+		set_secret_goal = {
+			country = scope:wh_crown_country
+			secret_goal = comply
+		}
+		set_strategy = ai_strategy_subject_overlord_compliance
 		trigger_event = { id = wh_bretonnia_succession.4 popup = yes }
 	}
 	set_variable = { name = wh_royal_duchy value = scope:wh_fay_duchy }
 	wh_uncrowned_king_end = yes	# [#13190] the hook skips the crowned man's own accession, so the modifier ends here
+	wh_dukes_welcome_new_king = yes	# [#13635] the Royal Dukedom is no Dukedom now, so it takes the floors only
 }
 
 # Country scope (the crown country), scope:target_country the duchy: the Royal Dukedom's auto_break_effect
@@ -1491,6 +1529,14 @@ wh_bretonnian_crown_pass = {
 			}
 		}
 	}
+	# [#13635] A Grail Knight who takes the crown is welcomed by the Dukedoms he now holds. No succession pressure here:
+	# the crown passed because the old holder left monarchy, and the dukes have their new King.
+	scope:wh_new_king = {
+		if = {
+			limit = { ruler ?= { wh_is_fit_to_be_king = yes } }
+			wh_dukes_welcome_new_king = yes
+		}
+	}
 	trigger_event = { id = wh_bretonnia_succession.5 popup = yes }
 }
 
@@ -2007,5 +2053,19 @@ wh_mallobaude_war_over = {
 	if = {
 		limit = { has_modifier = wh_mallobaude_dead_march }
 		remove_modifier = wh_mallobaude_dead_march
+	}
+}
+
+# #13635 -------------------------------------------------------------------------------------------------------------
+# Country scope (the crown holder): a crowned King begins his reign and every Dukedom of the crown feels it (Chris,
+# 2026-12-14: "a new king should have an impact on all of the dukes"). INVENTED: 25 takes a duke at the break line
+# (50) to the Defiant line (25); the engine keeps liberty desire at 0 or more. Run on every road a Grail Knight takes to
+# the throne: wh_fay_crowns_duke, wh_crown_on_new_ruler (an heir who is a Grail Knight), wh_bretonnia_succession.3 and
+# .9, and wh_bretonnian_crown_pass. An Uncrowned King (.2) gets none. Effects confirmed in docs/effects.log:
+# every_direct_subject (1434), add_liberty_desire (284). Trigger: is_subject_type (docs/triggers.log:4950).
+wh_dukes_welcome_new_king = {
+	every_direct_subject = {
+		limit = { is_subject_type = subject_type_wh_dukedom }
+		add_liberty_desire = -25
 	}
 }
