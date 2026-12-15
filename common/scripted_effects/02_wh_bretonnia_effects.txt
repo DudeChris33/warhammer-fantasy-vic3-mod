@@ -1653,7 +1653,8 @@ wh_mallobaude_takes_mousillon = {
 
 # Country scope. Mallobaude's way of rule (Chris, 2183: "a preset of laws that are imposed alongside the coup that match
 # mallobaude's governing style"): a paid professional army (mercenaries and black powder, BotD pp.31-32) and officers in
-# the offices. Both stay changeable. INVENTED: the mapping.
+# the offices. [#13641] And his Shattered Grail as the state cult (law_state_religion; Chris 2026-12-13, DM 1568, q2262).
+# All three stay changeable. INVENTED: the mapping.
 wh_mallobaude_imposes_his_laws = {
 	activate_law = law_type:law_professional_army
 	activate_law = law_type:law_military_bureaucrats
