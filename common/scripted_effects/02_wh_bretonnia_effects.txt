@@ -1865,6 +1865,9 @@ wh_mallobaude_rebel_realm = {
 			count = 10
 		}
 	}
+	every_political_lobby = {	# [#13854] the Black Grail starts with no lobby, whatever the engine made with it (load 7: a "Mousillon Covenant")
+		disband_political_lobby = yes
+	}
 }
 
 # Country scope (MBG): the rebels won. Mallobaude goes back to Mousillon, Mousillon takes back the Black Grail's land, and
