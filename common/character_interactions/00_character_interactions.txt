@@ -71,6 +71,7 @@ remove_command_from_ruler = {
 	clicksound = "event:/SFX/UI/Military/command_remove"
 
 	potential = {
+		NOT = { has_template = MOU_mallobaude_template }  # [#13848] Chris: "he shouldnt be able to be retired"
 		is_ruler_of_own_country = yes
 		has_role_of_type = general
 		owner ?= scope:actor
