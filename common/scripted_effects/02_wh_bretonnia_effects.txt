@@ -1262,7 +1262,8 @@ wh_one_kingdom_press_on = {
 }
 
 # Country scope (the formed BRE), from wh_bretonnia_one_kingdom_on_country_formed (row A7 and B10). BRE takes the crown
-# and twenty years of founding vigour, every Bretonnian country hears of it (.6), and the road's markers are cleared.
+# and every Bretonnian country hears of it (.6; BRE's own answer gives twenty years of founding vigour, #14126), and
+# the road's markers are cleared.
 # The dukes still out stay its Dukedoms (subject_type_wh_dukedom has annex_on_country_formation = no); a Royal Dukedom
 # is swallowed by the engine (#12197).
 wh_one_kingdom_founded = {
@@ -1274,18 +1275,20 @@ wh_one_kingdom_founded = {
 		}
 		add_journal_entry = { type = je_wh_bretonnia_mousillon }
 	}
-	if = {
-		limit = { has_modifier = wh_one_kingdom_founded }
-		remove_modifier = wh_one_kingdom_founded
-	}
-	add_modifier = { name = wh_one_kingdom_founded days = 7300 }
+	# [#14126] the twenty years' founding vigour is given by BRE's answer to .6, not here (Chris, 2026-12-16 13:34:
+	# "bonuses that are associated with events or journal entries should be given by those events/journal entries")
 	remove_variable = wh_one_kingdom_ready
 	remove_global_variable = wh_one_kingdom_absorbed
 	remove_global_variable = wh_one_kingdom_fay_spoke_4
 	remove_global_variable = wh_one_kingdom_fay_spoke_8
 	remove_global_variable = wh_one_kingdom_pressed_on
 	every_country = {
-		limit = { country_has_primary_culture = cu:bretonnian }
+		limit = {
+			OR = {
+				this = root	# [#14126] BRE always hears it, whatever its primary culture
+				country_has_primary_culture = cu:bretonnian
+			}
+		}
 		trigger_event = { id = wh_bretonnia_one_kingdom.6 popup = yes }
 	}
 }
@@ -1829,8 +1832,8 @@ wh_mallobaude_claim = {
 # Country scope (Mousillon). Mallobaude takes Mousillon: it leaves anarchy (wh_mousillon_end_lawlessness: a monarchy
 # under a Duke), he is made ruler, and the lord he displaces is killed in single combat, never the Red Duke
 # (MOU_red_duke_template, kept for #13366; Chris, 2178). His Shattered Grail becomes the state religion, the Devout drop
-# the Lady's ideology, his laws come in (2183), and the Knights of the Black Grail ride with him. The news goes to
-# Mousillon and the King (.2).
+# the Lady's ideology and his laws come in (2183). The news goes to Mousillon and the King (.2); Mousillon's answer
+# brings the Knights of the Black Grail (#14126).
 wh_mallobaude_takes_mousillon = {
 	ordered_scope_character = {
 		limit = { has_template = MOU_mallobaude_template }
@@ -1864,7 +1867,7 @@ wh_mallobaude_takes_mousillon = {
 			}
 		}
 		wh_mallobaude_imposes_his_laws = yes
-		add_modifier = { name = wh_knights_of_the_black_grail }
+		# [#14126] "Knights of the Black Grail" is given by Mousillon's answer to .2, which every road here sends
 		trigger_event = { id = wh_bretonnia_mallobaude.2 popup = yes }
 		global_var:wh_bretonnian_crown_holder ?= {
 			trigger_event = { id = wh_bretonnia_mallobaude.2 popup = yes }

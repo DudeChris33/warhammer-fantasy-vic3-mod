@@ -200,5 +200,13 @@ wh_bretonnia_one_kingdom.6 = {
 	option = {
 		name = wh_bretonnia_one_kingdom.6.a
 		default_option = yes
+		if = {	# [#14126] the new kingdom's answer gives its founding vigour (Chris, 2026-12-16 13:34: "bonuses that are associated with events or journal entries should be given by those events/journal entries")
+			limit = { c:BRE ?= root }
+			if = {
+				limit = { has_modifier = wh_one_kingdom_founded }
+				remove_modifier = wh_one_kingdom_founded
+			}
+			add_modifier = { name = wh_one_kingdom_founded days = 7300 }
+		}
 	}
 }
