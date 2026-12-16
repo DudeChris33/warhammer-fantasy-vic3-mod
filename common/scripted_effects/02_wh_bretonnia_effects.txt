@@ -812,6 +812,14 @@ wh_fay_crowns_duke = {
 	save_scope_as = wh_crown_country
 	scope:wh_fay_chosen = {
 		set_variable = { name = wh_fay_crowning days = 7 }	# [#13591] on the man, not the country
+		# [#13595] As his duchy's monarch he holds the magnate role; the transfer carries it, and his death notice then
+		# read "(Magnate)" where Louen's read "(Ruler)" (load 7, DN1/DN2). Drop it first, as vanilla's Meiji
+		# restoration does (ep2_meiji_restoration.txt:819-824). has_role (docs/triggers.log:3023),
+		# remove_character_role (docs/effects.log:4143).
+		if = {
+			limit = { has_role = character_role_magnate }
+			remove_character_role = character_role_magnate
+		}
 		transfer_character = scope:wh_crown_country
 		set_character_as_ruler = yes
 	}
