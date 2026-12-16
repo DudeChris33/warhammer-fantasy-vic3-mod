@@ -164,7 +164,7 @@ SSD = {
 	country_type = unrecognized
 	tier = principality
 	cultures = { dawi_sotek }
-	capital = STATE_THE_GOLDEN_COLOSSUS # the Mine of the Bearded Skulls (TW province capital; city hub, #11541)
+	capital = STATE_SUBATUUN # the Mine of the Bearded Skulls (TW province capital); Chris 2026-12-15: its seat is Subatuun, as Golden Colossus went to LZC. The city hub still sits in Golden Colossus until the Lustria hub pass (#11541)
 }
 
 ################ LZA - Skinks of the Northern Coasts; decentralized Lizardmen holding, invented name over canon regions ################
