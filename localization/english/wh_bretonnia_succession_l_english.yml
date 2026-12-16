@@ -85,8 +85,8 @@
  wh_bretonnia_succession.7.a.tt:0 "If the crown wins, we are a monarchy and a Dukedom of the crown again."
  wh_bretonnia_succession.8.t:0 "The Realm Is Broken"
  wh_bretonnia_succession.8.d:0 "We have set aside the throne, and no lord of Bretonnia is left who keeps a king's law. There is no one for the Fay Enchantress to crown. The bond of the dukes is dissolved, and every fief goes its own way."
- # [#13850] invented wording: the crown broken by Mallobaude's conquest (wh_mallobaude_victory); he curses the Lady (.1.d, .10.f; Mallobaude.wiki, WE8 p.33)
- wh_bretonnia_succession.8.d_conquest:0 "Mallobaude has won his war, and the realm we ruled is his. He calls the Lady a lie, and the Fay Enchantress will set no crown on the head of the man who cursed her. The crown of Bretonnia is broken. The bond of the dukes is dissolved, and every fief goes its own way."
+ # [#13850] invented wording: the crown broken by Mallobaude's conquest (wh_mallobaude_victory); he curses the Lady (.1.d, .10.f; Mallobaude.wiki, WE8 p.33). [#14105] the dukes are taken, not freed (Chris, 2026-12-16 11:01)
+ wh_bretonnia_succession.8.d_conquest:0 "Mallobaude has won his war, and the realm we ruled is his. He calls the Lady a lie, and the Fay Enchantress will set no crown on the head of the man who cursed her. The crown of Bretonnia is broken, and every duke who stood with us is taken with our realm. Only the errant knights' realms go their own way."
  wh_bretonnia_succession.8.f:0 "\"Without a king, Bretonnia is only a name.\""
  wh_bretonnia_succession.8.a:0 "The crown lies vacant"
  wh_bretonnia_succession.8.a.tt:0 "No country holds the crown of Bretonnia. Every Dukedom, Royal Dukedom and Errantry Fief is free."

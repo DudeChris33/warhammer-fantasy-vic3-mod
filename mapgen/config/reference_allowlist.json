@@ -679,6 +679,62 @@
     },
     {
       "kind": "loc",
+      "id": "war_goal_wh_redeem_mousillon_type_name",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_redeem_mousillon (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#14105"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_redeem_mousillon_type_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_redeem_mousillon (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#14105"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_redeem_mousillon",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_redeem_mousillon (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#14105"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_redeem_mousillon_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_redeem_mousillon (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#14105"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_elves_reparations_type_name",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_elves_reparations (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#14105"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_elves_reparations_type_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_elves_reparations (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#14105"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_elves_reparations",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_elves_reparations (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#14105"
+    },
+    {
+      "kind": "loc",
+      "id": "war_goal_wh_elves_reparations_desc",
+      "class": "unused",
+      "reason": "engine-derived key of the war goal wh_elves_reparations (the game builds war_goal_<id>* from the war goal id, as vanilla's war_goal_make_protectorate*); no script names it",
+      "item": "#14105"
+    },
+    {
+      "kind": "loc",
       "id": "wh_errantry_fief_action_name",
       "class": "unused",
       "reason": "engine-derived key of the diplomatic action wh_errantry_fief (the game builds it from the action id, as vanilla's protectorate_* keys); no script names it",

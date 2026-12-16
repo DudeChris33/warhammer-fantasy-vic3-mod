@@ -240,8 +240,9 @@ wh_bretonnia_mallobaude.7 = {
 # #7825 --------------------------------------------------------------------------------------------------------------
 # Mallobaude's war on the King, sent by the # #7825 section of common/scripted_effects/02_wh_bretonnia_effects.txt. .10
 # to the crown holder and Mousillon (triggered_desc on c:MOU), .11 to each Dukedom of the crown, .12 to Mousillon 60 days
-# in, .13 to each free Athel Loren realm 90 days in, .14 to every player at his victory. Chris: 2177, 2189, 2026-12-11
-# 09:26. Canon: Mallobaude.wiki (WE8 p.33; End Times: Nagash), as the Fandom export cites it; the wording and every
+# in, .13 to each free Athel Loren realm 90 days in, .14 to every player at his victory. [#14105] The hidden .15 to the
+# King a day after his goal wh_redeem_mousillon, .16 to the King when he restores a duke whose ruler swore to Mallobaude.
+# Chris: 2177, 2189, 2026-12-11 09:26, 2026-12-16 (#14105). Canon: Mallobaude.wiki (WE8 p.33; End Times: Nagash), as the Fandom export cites it; the wording and every
 # chance are INVENTED. AI choices by ai_chance only.
 
 # The Serpent rides: the war opens (wh_mallobaude_declares).
@@ -281,7 +282,7 @@ wh_bretonnia_mallobaude.10 = {
 }
 
 # The Serpent's offer to a duke of the crown. Standing by the King is first and the default, so an unanswered popup
-# never annexes anyone. Canon: Carcassonne, Lyonesse and Artois declared for him (Mallobaude.wiki:65), so they lean his way.
+# never turns a duke traitor. Canon: Carcassonne, Lyonesse and Artois declared for him (Mallobaude.wiki:65), so they lean his way.
 wh_bretonnia_mallobaude.11 = {
 	type = country_event
 	placement = root
@@ -323,7 +324,7 @@ wh_bretonnia_mallobaude.11 = {
 		}
 	}
 
-	option = {	# Ride with the Serpent: freed, then annexed by Mousillon at once (Chris, 2177 Q2)
+	option = {	# Ride with the Serpent: [#14105] freed, a traitor, at war beside Mousillon; annexed only if Mallobaude wins (Chris, question 2444, 2026-12-16 11:10: "1: duke stays, king restores him, and he is annexed by mousillon only on mallobaude victory")
 		name = wh_bretonnia_mallobaude.11.b
 		custom_tooltip = wh_mallobaude_sworn_annexed_tt
 		wh_mallobaude_duke_sworn = yes
@@ -452,5 +453,74 @@ wh_bretonnia_mallobaude.14 = {
 	option = {
 		name = wh_bretonnia_mallobaude.14.a
 		default_option = yes
+	}
+}
+
+# [#14105] Mousillon redeemed by the King's goal (hidden; root the King). Sent a day after wh_mallobaude_redeemed's
+# annexation, so c:MOU is surely gone. No trigger: the engine drops a delayed event whose trigger is false when it is
+# queued (#13849, 02_wh_bretonnia_effects.txt, wh_mallobaude_declares). Castle Mousillon, now the King's, is marked as
+# spoils, as the Errantry War's goal marks it (41_wh_errantry_conquest.txt), and the duchy is restored by the same
+# effect as the Errantry War's spoils option (e); the Cordon journal's ending 4a and wh_bretonnia_mousillon.6 follow.
+wh_bretonnia_mallobaude.15 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		s:STATE_CASTLE_MOUSILLON = {
+			every_scope_state = {
+				limit = { owner = root }
+				set_variable = { name = wh_errantry_spoils days = 3650 }
+			}
+		}
+		if = {
+			limit = { wh_may_redeem_mousillon = yes }
+			wh_mousillon_restore = yes
+		}
+		else = {	# not redeemable (the Cordon already ended, or a Mousillon stands): the mark comes off again
+			s:STATE_CASTLE_MOUSILLON = {
+				every_scope_state = {
+					limit = { owner = root }
+					remove_variable = wh_errantry_spoils
+				}
+			}
+		}
+	}
+}
+
+# [#14105] The traitor's end (root the King; scope:wh_oathbreaker the ruler who swore to Mallobaude at .11.b,
+# scope:wh_oathbreaker_duke his duchy, just restored by wh_restore_dukedom). Chris, 2026-12-16 13:13: "if the king wins
+# and restores the traitor dukedoms, he should get the an event to kill the traitor duke and leave the realm to their
+# heir". One option: his words name the outcome. Killed in the mod's existing shape (wh_mallobaude_takes_mousillon,
+# 02_wh_bretonnia_effects.txt): set_character_immortal = no (docs/effects.log:4556), then kill_character
+# (docs/effects.log:2001, with the death notice); the engine makes the heir ruler, as for any ruler's death.
+wh_bretonnia_mallobaude.16 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mallobaude.16.t
+	desc = wh_bretonnia_mallobaude.16.d
+	flavor = wh_bretonnia_mallobaude.16.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = scope:wh_oathbreaker
+	}
+
+	option = {
+		name = wh_bretonnia_mallobaude.16.a
+		default_option = yes
+		scope:wh_oathbreaker = {
+			set_character_immortal = no
+			kill_character = yes
+		}
 	}
 }

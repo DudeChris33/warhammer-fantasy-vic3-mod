@@ -150,5 +150,6 @@ dp_wh_mallobaude_war = {
 
 	on_war_end = {
 		initiator ?= { wh_mallobaude_war_over = yes }
+		wh_mallobaude_war_released = yes	# [#14105] not through the initiator: Mousillon is gone when the King wins
 	}
 }

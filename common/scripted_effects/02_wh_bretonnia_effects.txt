@@ -476,7 +476,8 @@ wh_mousillon_redemption_begins = {
 	trigger_event = { id = wh_bretonnia_mousillon.5 popup = yes }
 }
 
-# Country scope (the King), wh_errantry_war.20's Redemption option (wh_may_redeem_mousillon). Ending 4a: Castle
+# Country scope (the King), wh_errantry_war.20's Redemption option or [#14105] the hidden wh_bretonnia_mallobaude.15
+# after the King's goal wh_redeem_mousillon (both behind wh_may_redeem_mousillon). Ending 4a: Castle
 # Mousillon is given to a new Mousillon, made with the free tag as vanilla's Portugal decision makes Spain
 # (ip4_portugal_decisions.txt:233), bound to the crown as a Dukedom, ruled by the King's most decorated knight (else a new
 # Bretonnian Knight of the Realm, #13011), of the Lady's faith and Bretonnian beside its own Mousillon culture (#13011), and given #12202's claim on old Mousillon (Lyonesse keeps it). Any other
@@ -536,12 +537,7 @@ wh_mousillon_restore = {
 					set_character_as_ruler = yes
 				}
 			}
-			set_global_variable = wh_mousillon_restored
-			if = {
-				limit = { has_modifier = wh_mousillon_redeemed }
-				remove_modifier = wh_mousillon_redeemed
-			}
-			add_modifier = { name = wh_mousillon_redeemed days = 3650 }
+			set_global_variable = wh_mousillon_restored	# [#14105] the King's "Mousillon Redeemed" is given by .6's answer (Chris, 13:34)
 		}
 	}
 	wh_errantry_spoils_clear = yes
@@ -2044,6 +2040,15 @@ wh_mallobaude_grows_old = {
 # trigger_event (5079), save_scope_as (4462), custom_tooltip (1176, #13855). Triggers: is_subject_type (4950), is_player (4644), has_modifier (2749),
 # exists (1925). Event targets (docs/event_targets.log): global_var (693), ruler (1495), war and initiator (from a
 # diplomatic play).
+# [#14105] The war's other goals (Chris, DM 1568, 2026-12-16 10:44: "the war that mousillon declares should include
+# additional wargoals, specifically for the king to conquer mousillon (and thus do the restoration), for the king to
+# re-subjugate any dukes that side with mousillon, and for the wood elves to seek war reparations (if they join)"):
+# wh_redeem_mousillon (44_), the King's wh_restore_dukedom on a sworn duke, and wh_elves_reparations (45_). A sworn duke
+# is no longer annexed at once (11:10, question 2444: "1: duke stays, king restores him, and he is annexed by mousillon
+# only on mallobaude victory"), and the victory takes every duke (11:01: "mousillon's victory should annex every duke
+# that stood against him, not just couronne"). Effects confirmed in docs/effects.log: add_war_goal (560, diplomatic
+# play scope), remove_variable (4298), set_variable (4933, any scope). Trigger: has_variable (docs/triggers.log:3277,
+# any scope).
 
 # Country scope (Mousillon). The war opens: the Cordon holds on the King and every duke, each Dukedom of the crown is
 # asked a day later (.11), Mousillon is offered the Blood Kiss 60 days in (.12) and Athel Loren is asked 90 days in
@@ -2065,6 +2070,14 @@ wh_mallobaude_declares = {
 			type = dp_wh_mallobaude_war
 			target_country = scope:wh_mallobaude_foe
 			war = yes
+		}
+		random_diplomatic_play = {	# [#14105] the King's goal: conquer Mousillon and restore it (wh_redeem_mousillon)
+			limit = { is_diplomatic_play_type = dp_wh_mallobaude_war }
+			add_war_goal = {
+				holder = scope:wh_mallobaude_foe
+				type = wh_redeem_mousillon
+				target_country = scope:wh_mallobaude_realm
+			}
 		}
 		scope:wh_mallobaude_foe = {	# [#13849] after the play: a delayed event must be valid when queued as well as when it fires
 			every_direct_subject = {
@@ -2090,12 +2103,40 @@ wh_mallobaude_declares = {
 	}
 }
 
-# Country scope (a Dukedom of the crown). He rides with the Serpent (.11.b): freed, then annexed by Mousillon at once
-# (Chris, 2177 Q2). Freed first, so Mousillon never annexes another ruler's subject.
+# Country scope (a Dukedom of the crown). He rides with the Serpent (.11.b). [#14105] Chris, question 2444, 2026-12-16
+# 11:10: "1: duke stays, king restores him, and he is annexed by mousillon only on mallobaude victory" (replaces 2177
+# Q2, annexed at once). He is freed and branded a traitor (wh_mark_ducal_treason), marked sworn for this war (the
+# country variable wh_sworn_to_mallobaude: wh_mallobaude_victory annexes him, wh_mallobaude_war_released clears it) and
+# his ruler marked an oathbreaker (the man, never cleared: wh_restore_dukedom's on_enforced reads it, Chris 13:13). He
+# joins the war on Mousillon's side, and the King the war is on holds the existing wh_restore_dukedom on him.
 wh_mallobaude_duke_sworn = {
 	save_scope_as = wh_mallobaude_sworn_duke
 	make_independent = yes
-	c:MOU ?= { annex = scope:wh_mallobaude_sworn_duke }
+	wh_mark_ducal_treason = yes	# [#14105]
+	set_variable = wh_sworn_to_mallobaude
+	ruler ?= { set_variable = wh_mallobaude_oathbreaker }
+	random_diplomatic_play = {
+		limit = { is_diplomatic_play_type = dp_wh_mallobaude_war }
+		initiator ?= { save_scope_as = wh_mallobaude_serpent }
+		target ?= { save_scope_as = wh_mallobaude_king }
+		if = {
+			limit = {
+				exists = scope:wh_mallobaude_serpent
+				exists = scope:wh_mallobaude_king
+			}
+			war ?= {
+				join_war = {
+					target = scope:wh_mallobaude_sworn_duke
+					side = scope:wh_mallobaude_serpent
+				}
+			}
+			add_war_goal = {
+				holder = scope:wh_mallobaude_king
+				type = wh_restore_dukedom
+				target_country = scope:wh_mallobaude_sworn_duke
+			}
+		}
+	}
 }
 
 # Country scope (Mousillon). The Blood Kiss and Arkhan's pact (.12.a): Mallobaude becomes a vampire of an old Bretonnian
@@ -2143,12 +2184,26 @@ wh_mallobaude_elves_ride = {
 					side = scope:wh_mallobaude_king
 				}
 			}
+			initiator ?= { save_scope_as = wh_mallobaude_serpent }	# [#14105] the forest seeks reparations from Mousillon
+			if = {
+				limit = { exists = scope:wh_mallobaude_serpent }
+				add_war_goal = {
+					holder = scope:wh_mallobaude_elf
+					type = wh_elves_reparations
+					target_country = scope:wh_mallobaude_serpent
+				}
+			}
 		}
 	}
 }
 
 # Country scope (Mousillon); scope:target_country is the crown holder (the goal's on_enforced sets it). He won (2177
-# Q1 A), in this order: the crown is broken and every duke goes free; the King's realm is annexed; Mousillon gets the
+# Q1 A; [#14105] Chris, 2026-12-16 11:01: "mousillon's victory should annex every duke that stood against him, not
+# just couronne", and 11:10: a sworn duke "is annexed by mousillon only on mallobaude victory"), in this order: each
+# Dukedom and the Royal Dukedom of the beaten King is marked wh_stood_against_mallobaude; the crown is broken and every
+# fief freed; the King's realm is annexed; then every marked duke and every duke sworn to him (wh_sworn_to_mallobaude),
+# each free by then, so Mousillon never annexes another ruler's subject; errantry realms carry neither mark and go
+# free. Mousillon gets the
 # Shattered Grail's conversion boost, vanilla's Heavenly Kingdom value and length (content_4_modifiers.txt:350-353,
 # heavenly.6.a), and nobody converts at once. Players are told (.14). If the crown passed during the war (the King left
 # monarchy, wh_bretonnian_left_monarchy), the old King no longer holds it: he is annexed, and the new King's crown is
@@ -2159,9 +2214,35 @@ wh_mallobaude_victory = {
 	if = {
 		limit = { scope:target_country = { wh_holds_bretonnian_crown = yes } }
 		set_global_variable = { name = wh_bretonnian_crown_conquered days = 30 }	# [#13850] .8 reads the conquest text
-		scope:target_country = { wh_bretonnian_realm_collapse = yes }
+		scope:target_country = {
+			every_direct_subject = {	# [#14105] marked before the collapse frees them and ends the Royal Dukedom
+				limit = {
+					OR = {
+						is_subject_type = subject_type_wh_dukedom
+						is_subject_type = subject_type_wh_royal_duchy
+					}
+				}
+				set_variable = wh_stood_against_mallobaude
+			}
+			wh_bretonnian_realm_collapse = yes
+		}
 	}
 	annex = scope:target_country
+	every_country = {	# [#14105] the dukes who stood with the King, and the dukes sworn to Mallobaude
+		limit = {
+			OR = {
+				has_variable = wh_stood_against_mallobaude
+				has_variable = wh_sworn_to_mallobaude
+			}
+			is_subject = no
+		}
+		save_scope_as = wh_mallobaude_taken_duke
+		root = { annex = scope:wh_mallobaude_taken_duke }
+	}
+	every_country = {	# [#14105] a marked duke still held of someone was not taken: the mark never outlives this victory
+		limit = { has_variable = wh_stood_against_mallobaude }
+		remove_variable = wh_stood_against_mallobaude
+	}
 	add_modifier = { name = wh_shattered_grail_spreads days = 3650 }
 	every_country = {
 		limit = { is_player = yes }
@@ -2175,6 +2256,29 @@ wh_mallobaude_war_over = {
 		limit = { has_modifier = wh_mallobaude_dead_march }
 		remove_modifier = wh_mallobaude_dead_march
 	}
+}
+
+# Any scope (dp_wh_mallobaude_war's on_war_end, called directly, not through the initiator: Mousillon is gone when the
+# King wins). [#14105] However the war ends, no duke stays sworn: after a Mallobaude victory the goal's on_enforced has
+# already annexed them (on_enforced runs before on_war_end, as wh_bretonnia_mallobaude.7 relies on), and after the
+# King's win or a white peace a sworn duke is never annexed later by a stale mark (Chris, 11:10: "only on mallobaude
+# victory"). The ruler's oathbreaker mark stays (wh_restore_dukedom reads it).
+wh_mallobaude_war_released = {
+	every_country = {
+		limit = { has_variable = wh_sworn_to_mallobaude }
+		remove_variable = wh_sworn_to_mallobaude
+	}
+}
+
+# Country scope (the King, the holder of wh_redeem_mousillon, 44_wh_redeem_mousillon.txt); scope:target_country is
+# Mousillon. [#14105] Chris, 2026-12-16 10:44: "for the king to conquer mousillon (and thus do the restoration)". He
+# annexes Mousillon (kind = custom, so no engine annexation runs), and a day later the hidden
+# wh_bretonnia_mallobaude.15 marks Castle Mousillon as spoils and restores the duchy through wh_mousillon_restore, as
+# the Errantry War's spoils do (wh_errantry_war.20 (e)): Mousillon is surely gone by then (wh_may_redeem_mousillon).
+# The Cordon journal's ending 4a and wh_bretonnia_mousillon.6 follow.
+wh_mallobaude_redeemed = {
+	annex = scope:target_country
+	trigger_event = { id = wh_bretonnia_mallobaude.15 days = 1 }
 }
 
 # #13635 -------------------------------------------------------------------------------------------------------------

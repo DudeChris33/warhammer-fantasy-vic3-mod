@@ -1,0 +1,85 @@
+﻿# A wood elf realm's goal in Mallobaude's war (#14105; dp_wh_mallobaude_war, common/diplomatic_plays/02_wh_bretonnia_plays.txt):
+# reparations from Mousillon. Chris, DM 1568, 2026-12-16 10:44: "for the wood elves to seek war reparations (if they
+# join)". Added by script when an Athel Loren realm joins the King (wh_mallobaude_elves_ride, .13.a). Vanilla 1.15 has
+# no reparations goal: its reparations are a money_transfer treaty (vanilla war_goal_types.md:307, the reparations
+# mirror), so on_enforced makes one with create_treaty (docs/effects.log:1081-1135; not a draft, as vanilla
+# common/decisions/01_russia_decisions.txt:62-76). Shape of vanilla 08_humiliation.txt (a country target that takes no land),
+# with: kind custom; possible only the five Athel Loren tags, only against Mousillon, only in this play; infamy 0; no
+# mirrored goal. execution_priority 85, above wh_redeem_mousillon's 80 ("Higher value gets executed first", vanilla
+# war_goal_types.md:210), so the treaty is made while Mousillon still stands.
+# INVENTED: every rule above; the 5-year binding period; the fixed 250 a week. create_treaty's quantity input is
+# documented as a number only ("quantity = <positive number>") and no vanilla file passes it a script value, so the sum
+# is fixed rather than vanilla's WAR_GOAL_REPARATIONS_OPEN_MARKET_INCOME_FRACTION (0.10) of the payer's income.
+wh_elves_reparations = {
+	icon = "gfx/interface/icons/war_goals/enforce_treaty_article.dds"
+
+	kind = custom
+
+	settings = {
+		require_target_be_part_of_war
+
+		# Validation
+		validate_conflicts_war_goals_all
+	}
+
+	execution_priority = 85
+
+	contestion_type = control_half_target_country_states
+
+	target_type = country
+
+	possible = {	# only an Athel Loren realm, only against Mousillon, only in Mallobaude's war
+		OR = {
+			c:ANM ?= root
+			c:ARG ?= root
+			c:TLS ?= root
+			c:TRG ?= root
+			c:WYD ?= root
+		}
+		scope:target_country ?= { c:MOU ?= this }
+		OR = {
+			NOT = { exists = scope:diplomatic_play }
+			scope:diplomatic_play ?= { is_diplomatic_play_type = dp_wh_mallobaude_war }
+		}
+	}
+
+	valid = {
+		scope:target_country ?= { c:MOU ?= this }
+	}
+
+	maneuvers = {
+		value = 0
+
+		add = {
+			desc = "MANEUVERS_BASE_VALUE"
+			value = 10
+		}
+	}
+
+	infamy = {
+		value = 0
+	}
+
+	on_enforced = {	# root = the elf realm, scope:target_country = Mousillon: Mousillon pays weekly for five years
+		create_treaty = {
+			first_country = scope:target_country
+			second_country = root
+			is_draft = no
+			binding_period = { years = 5 }
+			articles_to_create = {
+				{
+					article = money_transfer
+					source_country = scope:target_country
+					target_country = root
+					inputs = {
+						{ quantity = 250 }
+					}
+				}
+			}
+		}
+	}
+
+	ai = {
+		is_significant_demand = no
+	}
+}

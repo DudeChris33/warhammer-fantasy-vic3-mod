@@ -77,6 +77,22 @@ wh_restore_dukedom = {
 				set_variable = wh_one_kingdom_retaken
 			}
 		}
+		# [#14105] Chris, 2026-12-16 13:13: "if the king wins and restores the traitor dukedoms, he should get the an event
+		# to kill the traitor duke and leave the realm to their heir". Only the man who swore to Mallobaude (.11.b marks
+		# the ruler wh_mallobaude_oathbreaker), so an heir who has since inherited is never killed. Root is the King: the
+		# event (wh_bretonnia_mallobaude.16) is his, sent at once so the saved scopes reach it.
+		if = {
+			limit = {
+				scope:target_country = {
+					ruler ?= { has_variable = wh_mallobaude_oathbreaker }
+				}
+			}
+			scope:target_country = {
+				save_scope_as = wh_oathbreaker_duke
+				ruler = { save_scope_as = wh_oathbreaker }
+			}
+			trigger_event = { id = wh_bretonnia_mallobaude.16 popup = yes }
+		}
 	}
 
 	mirrored_wargoal = {

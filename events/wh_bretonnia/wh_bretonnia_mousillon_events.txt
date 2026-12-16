@@ -61,6 +61,14 @@ wh_bretonnia_mousillon.6 = {
 	option = {
 		name = wh_bretonnia_mousillon.6.a
 		default_option = yes
+		if = {	# [#14105] Chris, 2026-12-16 13:34: "in general, bonuses that are associated with events or journal entries should be given by those events/journal entries"
+			limit = { has_global_variable = wh_mousillon_restored }
+			if = {
+				limit = { has_modifier = wh_mousillon_redeemed }
+				remove_modifier = wh_mousillon_redeemed
+			}
+			add_modifier = { name = wh_mousillon_redeemed days = 3650 }
+		}
 	}
 }
 
