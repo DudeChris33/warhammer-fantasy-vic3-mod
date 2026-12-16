@@ -1016,47 +1016,61 @@ wh_errantry_war_play_pulse = {
 	}
 }
 
-# Diplomatic play scope (dp_wh_errantry_war's on_war_begins). The King proclaims the war (wh_errantry_war_begin), and
-# every duke of his who fights on his side answers the call (row 6: they join through the ducal bond, join_overlord_wars).
+# Diplomatic play scope (dp_wh_errantry_war's on_war_begins). The King proclaims the war (wh_errantry_war_begin). The
+# dukes' "Answered the King's Call" is given by the proclamation event, .1 (wh_errantry_war_rally, #14125).
 wh_errantry_war_play_begins = {
 	target = { save_scope_as = wh_errantry_war_foe }
 	initiator = {
 		save_scope_as = wh_errantry_king
 		wh_errantry_war_begin = yes
 	}
-	every_scope_play_involved = {
-		limit = {
-			wh_is_bretonnian_duke = yes
-			is_subject_of = scope:wh_errantry_king
-			NOT = { is_diplomatic_play_enemy_of = scope:wh_errantry_king }
-		}
-		if = {
-			limit = { has_modifier = wh_errantry_war_answered }
-			remove_modifier = wh_errantry_war_answered
-		}
-		add_modifier = { name = wh_errantry_war_answered }
-	}
 }
 
 # Country scope (the King), with scope:wh_errantry_war_foe. The war begins (rows 5 and 9): the realm's markers, the
-# war-time modifier, the journal, the proclamation (.1) and, three months on, the knights flocking to the banner (.2).
+# journal, the proclamation (.1, which gives the war-time modifiers, #14125) and, three months on, the knights flocking
+# to the banner (.2).
 wh_errantry_war_begin = {
 	set_global_variable = wh_errantry_war_running
 	set_global_variable = wh_errantry_war_at_war
 	set_global_variable = { name = wh_errantry_war_target value = scope:wh_errantry_war_foe }
 	remove_variable = wh_errantry_war_won
 	remove_variable = wh_errantry_war_over
-	if = {
-		limit = { has_modifier = wh_errantry_war_proclaimed }
-		remove_modifier = wh_errantry_war_proclaimed
-	}
-	add_modifier = { name = wh_errantry_war_proclaimed }
 	add_journal_entry = { type = je_wh_bretonnia_errantry_war target = scope:wh_errantry_war_foe }
 	trigger_event = { id = wh_errantry_war.1 popup = yes }
 	trigger_event = { id = wh_errantry_war.2 days = 90 popup = yes }
 	if = {	# [#12199] an Errantry War on Mousillon is the Redemption (phase 3)
 		limit = { c:MOU ?= scope:wh_errantry_war_foe }
 		wh_mousillon_redemption_begins = yes
+	}
+}
+
+# [#14125] Country scope (the King), with scope:wh_errantry_war_foe: both options of the proclamation, .1. Chris, DM 1568,
+# 13:34 PST 2026-12-16: "the errantry war event is what should give the wartime bonuses. in general, bonuses that are
+# associated with events or journal entries should be given by those events/journal entries". The King's "Errantry War
+# Proclaimed" and, for each of his dukes at war with the foe (they join by the ducal bond, join_overlord_wars; row 6),
+# "Answered the King's Call". Nothing once the war is over (wh_errantry_war_close removes wh_errantry_war_at_war), so a
+# late answer leaves no timeless modifier behind; wh_errantry_war_close still takes both off. Refreshed, not stacked
+# (#13004). Confirmed: add_modifier (docs/effects.log:330), remove_modifier (4301), every_direct_subject (1436);
+# has_global_variable (docs/triggers.log:2548), has_modifier (2752), has_war_with (3314).
+wh_errantry_war_rally = {
+	if = {
+		limit = { has_global_variable = wh_errantry_war_at_war }
+		if = {
+			limit = { has_modifier = wh_errantry_war_proclaimed }
+			remove_modifier = wh_errantry_war_proclaimed
+		}
+		add_modifier = { name = wh_errantry_war_proclaimed }
+		every_direct_subject = {
+			limit = {
+				wh_is_bretonnian_duke = yes
+				has_war_with = scope:wh_errantry_war_foe
+			}
+			if = {
+				limit = { has_modifier = wh_errantry_war_answered }
+				remove_modifier = wh_errantry_war_answered
+			}
+			add_modifier = { name = wh_errantry_war_answered }
+		}
 	}
 }
 
