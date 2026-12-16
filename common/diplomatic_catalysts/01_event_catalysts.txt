@@ -2,6 +2,8 @@
 	category = cc_rivalry
 
 	political_lobby_creation = {
+		trigger = { NOT = { c:MBG ?= root } }	# [#13854] the Black Grail is a civil-war realm: no lobby forms in it (root: the country the catalyst is for, vanilla diplomatic_catalysts.md:10)
+
 		lobby_anti_country = {
 			value = 0.05
 
@@ -46,6 +48,8 @@ catalyst_lobbies_funded = {
 	category = cc_lobby_funding
 
 	political_lobby_creation = {
+		trigger = { NOT = { c:MBG ?= root } }	# [#13854] the Black Grail is a civil-war realm: no lobby forms in it (root: the country the catalyst is for, vanilla diplomatic_catalysts.md:10)
+
 		# Should be low as this is triggered every week
 		lobby_pro_country = {
 			value = 0.005
@@ -75,6 +79,8 @@ catalyst_invited_exile_positive = {
 	category = cc_exiles
 
 	political_lobby_creation = {
+		trigger = { NOT = { c:MBG ?= root } }	# [#13854] the Black Grail is a civil-war realm: no lobby forms in it (root: the country the catalyst is for, vanilla diplomatic_catalysts.md:10)
+
 		lobby_pro_country = {
 			value = 0.05
 
@@ -138,6 +144,8 @@ catalyst_invited_exile_negative = {
 	category = cc_exiles
 
 	political_lobby_creation = {
+		trigger = { NOT = { c:MBG ?= root } }	# [#13854] the Black Grail is a civil-war realm: no lobby forms in it (root: the country the catalyst is for, vanilla diplomatic_catalysts.md:10)
+
 		lobby_anti_country = {
 			value = 0.05
 
@@ -198,6 +206,8 @@ catalyst_exiled_culture_member = {
 	category = cc_exiles
 
 	political_lobby_creation = {
+		trigger = { NOT = { c:MBG ?= root } }	# [#13854] the Black Grail is a civil-war realm: no lobby forms in it (root: the country the catalyst is for, vanilla diplomatic_catalysts.md:10)
+
 		lobby_anti_country = {
 			value = 0.02
 
