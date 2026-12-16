@@ -12,7 +12,8 @@
 # set_variable, remove_variable; docs/triggers.log's has_journal_entry, has_variable.
 
 # The Errantry War Proclaimed (row 9). Root: the King, the day his play becomes a war (wh_errantry_war_begin). Flavour:
-# the two answers are the same war.
+# the two answers are the same war. [#14125] Both answers give the war-time modifiers (wh_errantry_war_rally): "the
+# errantry war event is what should give the wartime bonuses" (Chris, DM 1568, 13:34 PST 2026-12-16).
 wh_errantry_war.1 = {
 	type = country_event
 	placement = root
@@ -38,10 +39,12 @@ wh_errantry_war.1 = {
 	option = {
 		name = wh_errantry_war.1.a
 		default_option = yes
+		wh_errantry_war_rally = yes
 	}
 
 	option = {
 		name = wh_errantry_war.1.b
+		wh_errantry_war_rally = yes
 	}
 }
 
