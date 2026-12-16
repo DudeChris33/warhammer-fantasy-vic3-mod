@@ -75,11 +75,12 @@
 
  # canon: Mallobaude.wiki:65 (Huebald of Carcassonne, Adalhard of Lyonesse and Chilfroy of Artois declare for him); invented wording
  wh_bretonnia_mallobaude.11.t:0 "The Serpent's Offer"
- wh_bretonnia_mallobaude.11.d:0 "A rider under the yellow serpent has come to our court. Mallobaude offers us a place at his side: ride with him against the King, and our lands become his. Our oath binds us to the crown, and the crown is at war with him."
+ wh_bretonnia_mallobaude.11.d:0 "A rider under the yellow serpent has come to our court. Mallobaude offers us a place at his side: ride with him against the King, and if he takes the crown, our lands become his. Our oath binds us to the crown, and the crown is at war with him."
  wh_bretonnia_mallobaude.11.f:0 "\"An oath to a liar binds no one.\""
  wh_bretonnia_mallobaude.11.a:0 "We stand by the King."
  wh_bretonnia_mallobaude.11.b:0 "We ride with the Serpent."
- wh_mallobaude_sworn_annexed_tt:0 "Your realm is annexed by Mousillon now. If you are a player, your game ends here."
+ # [#14105] invented wording (Chris, question 2444, 2026-12-16 11:10: "1: duke stays, king restores him, and he is annexed by mousillon only on mallobaude victory")
+ wh_mallobaude_sworn_annexed_tt:0 "We break with the King and fight beside Mousillon as traitors. The King will seek to make us a [concept_wh_dukedom] again. If Mallobaude wins, our realm is annexed by Mousillon."
 
  # canon-ET: Mallobaude.wiki:65 (End Times: Nagash; Arkhan's pact, the dead swell his ranks, the Blood Kiss from an old, long-established Bretonnian line); invented wording
  wh_bretonnia_mallobaude.12.t:0 "The Liche's Bargain"
@@ -99,17 +100,17 @@
  wh_bretonnia_mallobaude.13.a:0 "Ride with the King."
  wh_bretonnia_mallobaude.13.b:0 "The forest keeps its own counsel."
 
- # invented: the victory (the game decides; Chris, 2177 Q1 A: the crown is broken and its faith gives way)
+ # invented: the victory (the game decides; Chris, 2177 Q1 A: the crown is broken and its faith gives way; [#14105] 2026-12-16 11:01: "mousillon's victory should annex every duke that stood against him, not just couronne")
  wh_bretonnia_mallobaude.14.t:0 "The Crown Is Broken"
- wh_bretonnia_mallobaude.14.d:0 "Mallobaude has won. The King's realm is his, the dukes go each their own way, and no crown sits on any head in Bretonnia. In the King's old lands, the Shattered Grail is preached at every chapel door."
+ wh_bretonnia_mallobaude.14.d:0 "Mallobaude has won. The King's realm is his, and so is every duke who stood with the King or swore to the Serpent. Only the errant knights' realms ride free, and no crown sits on any head in Bretonnia. In the King's old lands, the Shattered Grail is preached at every chapel door."
  wh_bretonnia_mallobaude.14.f:0 "\"There is no Lady, and now there is no King.\""
  wh_bretonnia_mallobaude.14.a:0 "Bretonnia is broken."
 
- # invented: the war's play and goal
+ # invented: the war's play and goal ([#14105] the dukes are taken, not freed)
  dp_wh_mallobaude_war:0 "$war_goal_wh_mallobaude_usurpation_type_name$"
- dp_wh_mallobaude_war_desc:0 "Mallobaude's war for the crown of Bretonnia. If he wins, the crown is broken, the King's realm becomes his and the dukes go free."
+ dp_wh_mallobaude_war_desc:0 "Mallobaude's war for the crown of Bretonnia. If he wins, the crown is broken, and the King's realm and every duke become his."
  war_goal_wh_mallobaude_usurpation_type_name:0 "The Serpent's Crown"
- war_goal_wh_mallobaude_usurpation_type_desc:0 "Break the crown of Bretonnia. The dukes go free, the King's realm is annexed, and the Shattered Grail spreads."
+ war_goal_wh_mallobaude_usurpation_type_desc:0 "Break the crown of Bretonnia. The King's realm and every duke who stood with him or swore to Mallobaude are annexed, and the Shattered Grail spreads."
  war_goal_wh_mallobaude_usurpation:0 "The Serpent's Crown"
  war_goal_wh_mallobaude_usurpation_desc:0 "[WAR_GOAL_DRAFT.GetHolder.GetName] breaks the crown of Bretonnia."
 
@@ -119,3 +120,19 @@
  # invented: vanilla's Heavenly Kingdom boost (Chris, 2177 Q1)
  wh_shattered_grail_spreads:0 "The Shattered Grail Spreads"
  wh_shattered_grail_spreads_desc:0 "The crown is broken, and Mallobaude's preachers carry the Shattered Grail into every village."
+
+ # [#14105] invented wording: the King's and the forest's goals in Mallobaude's war (44_wh_redeem_mousillon.txt, 45_wh_elves_reparations.txt; Chris, DM 1568, 2026-12-16 10:44)
+ war_goal_wh_redeem_mousillon_type_name:0 "Redeem Mousillon"
+ war_goal_wh_redeem_mousillon_type_desc:0 "Conquer Mousillon and restore it as a [concept_wh_dukedom] of the crown under a new duke. Costs no [concept_infamy]."
+ war_goal_wh_redeem_mousillon:0 "Redeem Mousillon"
+ war_goal_wh_redeem_mousillon_desc:0 "[WAR_GOAL_DRAFT.GetHolder.GetName] conquers [WAR_GOAL_DRAFT.GetTarget.GetName] and restores it as a [concept_wh_dukedom] of the crown."
+ war_goal_wh_elves_reparations_type_name:0 "The Forest's Reparations"
+ war_goal_wh_elves_reparations_type_desc:0 "Make Mousillon pay the forest a weekly sum for five years. Costs no [concept_infamy]."
+ war_goal_wh_elves_reparations:0 "The Forest's Reparations"
+ war_goal_wh_elves_reparations_desc:0 "[WAR_GOAL_DRAFT.GetTarget.GetName] pays [WAR_GOAL_DRAFT.GetHolder.GetName] a weekly sum for five years."
+
+ # [#14105] invented wording: the traitor's end (Chris, 2026-12-16 13:13: "an event to kill the traitor duke and leave the realm to their heir")
+ wh_bretonnia_mallobaude.16.t:0 "The Traitor's End"
+ wh_bretonnia_mallobaude.16.d:0 "[SCOPE.sCountry('wh_oathbreaker_duke').GetName] holds its lands of the crown again. [SCOPE.sCharacter('wh_oathbreaker').GetFullName], who rode with the Serpent against the crown, kneels in chains before our court. An oathbreaker cannot keep his seat. His heir will rule in his stead."
+ wh_bretonnia_mallobaude.16.f:0 "\"The oath was to the crown, not to the man who wore it. You broke both.\""
+ wh_bretonnia_mallobaude.16.a:0 "Let the oathbreaker die, and his heir rule."
