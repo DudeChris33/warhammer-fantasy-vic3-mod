@@ -541,11 +541,18 @@ wh_errantry_war_ai_can_win = {
 	}
 }
 
-# Country scope. A realm fighting the Errantry War: the King who proclaimed it, or a duke who answered his call.
+# Country scope. A realm fighting the Errantry War: the King who proclaimed it (his journal), or a Bretonnian duke at war
+# with its enemy. [#14125] moved "Answered the King's Call" onto the King's answer to .1, so [#14135] reads the war
+# itself, not the bonus: a duke counts from the day he is at war, answered or not. has_war_with (docs/triggers.log:3314),
+# has_global_variable (2548); global_var:wh_errantry_war_target is read the same way in wh_is_errantry_war_enemy.
 wh_is_in_errantry_war = {
 	OR = {
 		has_journal_entry = je_wh_bretonnia_errantry_war
-		has_modifier = wh_errantry_war_answered
+		AND = {
+			wh_is_bretonnian_duke = yes
+			has_global_variable = wh_errantry_war_target
+			has_war_with = global_var:wh_errantry_war_target
+		}
 	}
 }
 
