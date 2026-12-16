@@ -89,6 +89,8 @@
  wh_bretonnia_mallobaude.12.b:0 "We ride with the living."
  # [#13855] invented wording: the Blood Kiss's culture change (wh_mallobaude_blood_kiss), in vanilla CHANGE_CHARACTER_CULTURE's shape
  wh_mallobaude_blood_kiss_culture_tt:0 "Mallobaude becomes #v Blood Dragon#!"
+ # [#14121] invented wording: the dead of the barrows rise in Mousillon's capital (wh_mallobaude_blood_kiss)
+ wh_mallobaude_blood_kiss_dead_rise_tt:0 "#v 100,000#! of Mousillon's dead rise in Castle Mousillon"
 
  # canon: Mallobaude.wiki:67 (Athel Loren joins the King, so that no undead kingdom forms on its western border); invented wording
  wh_bretonnia_mallobaude.13.t:0 "The Forest Is Watching"
