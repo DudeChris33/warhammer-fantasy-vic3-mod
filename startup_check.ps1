@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
   Start Victoria 3 on the deployed build, wait for the main menu, close it, and
-  report new error.log lines that name this mod's files (#13977).
+  report new error.log lines that name this mod's files or keys (#13977, #14098).
 
 .DESCRIPTION
   The one launch an agent may make (core.md guardrail, Chris 2026-12-15). The
@@ -20,7 +20,7 @@
   Output: scratchpad/startup_check/<yyyyMMdd-HHmmss>/ with before/, after/ and
   report.md (also printed).
 
-  Exit codes: 0 clean, 1 new lines naming mod files, 2 self-test failed,
+  Exit codes: 0 clean, 1 new lines naming mod files or keys, 2 self-test failed,
   3 refused to start, 4 no main menu in time, 5 mod not mounted, 6 the script
   itself failed.
 
@@ -63,6 +63,8 @@ $pollInterval = 5
 $closeTimeout = 60
 $gameNames    = @('victoria3', 'victoria3_win_console', 'dowser', 'Paradox Launcher')
 $modRoots     = 'common|events|gfx|gui|interface|localization|map_data|music'
+# [#14098] keys only this mod uses: wh_ (with or without a lower-case prefix such as je_) and WHCHAR_; case-sensitive
+$modKeyPattern = '(?<![A-Za-z0-9])(?:(?:[a-z]+_)*wh_|WHCHAR_)[A-Za-z0-9_]+'
 
 # ---------------------------------------------------------------- analysis (pure)
 
@@ -89,13 +91,17 @@ function Test-NamesModFile([string]$Line, [string]$ModFolder) {
     return $false
 }
 
+function Test-NamesModKey([string]$Line) {
+    return [regex]::IsMatch($Line, $modKeyPattern)
+}
+
 function Invoke-Analysis([string[]]$DebugLines, [string[]]$ErrorLines, [string[]]$BaselineLines, [string]$ModFolder) {
     $mount = Get-MountLine $DebugLines
     $known = New-Object 'System.Collections.Generic.HashSet[string]'
     foreach ($b in @($BaselineLines)) { if ($b) { [void]$known.Add($b) } }
     $norm = ConvertTo-NormalLines $ErrorLines
     $new = @($norm | Where-Object { -not $known.Contains($_) })
-    $newMod = @($new | Where-Object { Test-NamesModFile $_ $ModFolder })
+    $newMod = @($new | Where-Object { (Test-NamesModFile $_ $ModFolder) -or (Test-NamesModKey $_) })
     $newOther = @($new | Where-Object { $newMod -notcontains $_ })
     $code = if (-not $mount) { 5 } elseif ($newMod.Count) { 1 } else { 0 }
     return [pscustomobject]@{
@@ -120,8 +126,12 @@ if ($SelfTest) {
         $notMounted = @('[23:28:52][pdx_transition_task.cpp:328]: Transition Empty->Game took: 117.99383 seconds')
         $modLine   = "[23:26:59][localization_reader.cpp:445]: Invalid character '`$' in key name 'X' at line 31 and column 0 in localization/english/wh_test_l_english.yml"
         $otherLine = '[23:27:01][jomini_script_system.cpp:1]: Something in common/not_in_the_mod/file.txt'
-        $errors = @($modLine, $otherLine, 'continuation line of a multi-line error')
-        $baselineHit = ConvertTo-NormalLines @(($modLine -replace '^\[\d\d:\d\d:\d\d\]', '[01:02:03]'), $otherLine)
+        $keyLine     = '[23:27:02][diplomatic_action_type.cpp:1903]: Missing localization key for diplomatic action! Key: wh_test_name'
+        $prefixLine  = '[23:27:03][journal_entry_type.cpp:703]: Journal entry has redundant loc for je_wh_test_goal'
+        $vanillaLine = '[23:27:04][jomini_eventmanager.cpp:376]: Event single_party_state.9 is orphaned'
+        $nearMiss    = '[23:27:05][diplomatic_action_type.cpp:1903]: Missing localization key for diplomatic action! Key: rowh_test'
+        $errors = @($modLine, $otherLine, 'continuation line of a multi-line error', $keyLine, $prefixLine, $vanillaLine, $nearMiss)
+        $baselineHit = ConvertTo-NormalLines @(($modLine -replace '^\[\d\d:\d\d:\d\d\]', '[01:02:03]'), $otherLine, $keyLine, $prefixLine)
 
         $cases = @(
             @{ Name = 'new mod-file line, no baseline -> 1'; Debug = $mounted; Base = @(); Want = 1 },
@@ -137,8 +147,11 @@ if ($SelfTest) {
         $r = Invoke-Analysis $mounted $errors @() $fakeMod
         $checks = @(
             @{ Name = 'timestamp stripped'; Ok = ($r.Normal -contains ($modLine -replace '^\[\d\d:\d\d:\d\d\]', '')) },
-            @{ Name = 'mod-file line found'; Ok = ($r.NewMod.Count -eq 1) },
+            @{ Name = 'three mod lines (one file, two keys)'; Ok = ($r.NewMod.Count -eq 3) },
             @{ Name = 'path not in the mod folder is not a mod line'; Ok = ($r.NewOther -contains ($otherLine -replace '^\[\d\d:\d\d:\d\d\]', '')) },
+            @{ Name = 'wh_ key line is a mod line'; Ok = ($r.NewMod -contains ($keyLine -replace '^\[\d\d:\d\d:\d\d\]', '')) },
+            @{ Name = 'je_wh_ key line is a mod line'; Ok = ($r.NewMod -contains ($prefixLine -replace '^\[\d\d:\d\d:\d\d\]', '')) },
+            @{ Name = 'vanilla line and near-miss rowh_ stay other'; Ok = (($r.NewOther -contains ($vanillaLine -replace '^\[\d\d:\d\d:\d\d\]', '')) -and ($r.NewOther -contains ($nearMiss -replace '^\[\d\d:\d\d:\d\d\]', ''))) },
             @{ Name = 'mount line read'; Ok = [bool]$r.MountLine }
         )
         foreach ($c in $checks) {
@@ -326,7 +339,7 @@ if (-not $result.MountLine) {
 }
 Say "Baseline: $(if ($null -ne $baseLines) { "scratchpad/startup_check/baseline.txt, $($baseLines.Count) lines" } else { 'none, so every line counts as new' })"
 Say ''
-Say "## New lines naming mod files ($($result.NewMod.Count))"
+Say "## New lines naming mod files or keys ($($result.NewMod.Count))"
 foreach ($l in $result.NewMod) { Say "- $l" }
 Say ''
 Say "## Other new lines ($($result.NewOther.Count))"
