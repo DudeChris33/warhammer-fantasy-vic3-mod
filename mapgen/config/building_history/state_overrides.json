@@ -217,19 +217,6 @@
    "why": "Norscan landing in the bogs: a fishing wharf feeds the raiders."
   },
   {
-   "key": "STATE_THE_GOLDEN_COLOSSUS",
-   "anchor": [
-    2131,
-    2718
-   ],
-   "owner": "SSD",
-   "buildings": {
-    "building_gold_mine": 1
-   },
-   "source": "inferred (state name; Total War: Warhammer II region)",
-   "why": "The Dwarf mining colony works gold in the Mine of the Bearded Skulls; low confidence on the metal."
-  },
-  {
    "key": "STATE_SPEKTAZUMA",
    "anchor": [
     1883,

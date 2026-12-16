@@ -52,6 +52,11 @@
       "confidence": "low",
       "note": "Vampire holding; source silent on its ruler."
     },
+    "MGL": {
+      "profile": "wood_elf_realm",
+      "confidence": "low",
+      "note": "Wood-elf glade, Miramar Hills; name provisional."
+    },
     "PON": {
       "profile": "vampire_lord",
       "confidence": "low",

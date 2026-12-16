@@ -772,7 +772,7 @@ convention.
 | PON | `05_southern_realms` | Pontenne | start | `sylvanian_vampire` | — (Pontenne has no hub; owns nothing) | `unrecognized`; undead chalice realm by the Chateau de Morsuil; cross-file culture ref |
 | SRY | `05_southern_realms` | Clan Skryre | start | `skaven` | Blighted Marshes | Skaven clan; Skryre holds Skavenblight in the model (canon-firm presence; sole ownership is the adaptation); C1 capital; `principality`/`unrecognized` (#10199) |
 | XSG | `05_southern_realms` | Skaven Clan E (placeholder) | reserved | `skaven` | — | retired Skaven placeholder, superseded by SRY (#10199); never reuse |
-| MGL | `05_southern_realms` | Miramar Glade | start | `wood_elf` | Nuja (non-canon, MGL slice) | `principality`/`unrecognized`; wood-elf glade, Miramar Hills; name provisional, Chris to redo (#6373) |
+| MGL | `05_southern_realms` | Miramar Glade | start | `wood_elf` | — (owns nothing at start; Nuja slice returned to CNT, Chris 2026-12-15) | `principality`/`unrecognized`; wood-elf glade, Miramar Hills; name provisional, Chris to redo (#6373). Owns nothing at start; entry in `dormant/` |
 
 ### 06 BADLANDS (orc, goblin) — 11 tags; no formable
 
