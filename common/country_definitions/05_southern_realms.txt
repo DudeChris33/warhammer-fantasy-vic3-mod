@@ -387,5 +387,5 @@ MGL = {
 	country_type = unrecognized
 	tier = principality
 	cultures = { wood_elf }
-	capital = STATE_NUJA # non-canon: its only holding (4-province slice of 15; CNT holds the rest and every hub)
+	capital = STATE_NUJA # was C2 (its 4-province slice of 15); since Chris's 2026-12-15 repaint the slice is CNT's and MGL owns nothing (dormant)
 }
