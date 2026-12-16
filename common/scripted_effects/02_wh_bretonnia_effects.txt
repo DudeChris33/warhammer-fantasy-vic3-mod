@@ -2047,8 +2047,9 @@ wh_mallobaude_grows_old = {
 # is no longer annexed at once (11:10, question 2444: "1: duke stays, king restores him, and he is annexed by mousillon
 # only on mallobaude victory"), and the victory takes every duke (11:01: "mousillon's victory should annex every duke
 # that stood against him, not just couronne"). Effects confirmed in docs/effects.log: add_war_goal (560, diplomatic
-# play scope), remove_variable (4298), set_variable (4933, any scope). Trigger: has_variable (docs/triggers.log:3277,
-# any scope).
+# play scope), remove_variable (4298), set_variable (4933, any scope), add_to_global_variable_list (480),
+# clear_global_variable_list (773), every_in_global_list (1458), remove_list_global_variable (4269). Triggers:
+# has_variable (docs/triggers.log:3277, any scope), is_target_in_global_variable_list (4976).
 
 # Country scope (Mousillon). The war opens: the Cordon holds on the King and every duke, each Dukedom of the crown is
 # asked a day later (.11), Mousillon is offered the Blood Kiss 60 days in (.12) and Athel Loren is asked 90 days in
@@ -2058,6 +2059,7 @@ wh_mallobaude_grows_old = {
 # play, .11 never reached a duke (load 5, row W2).
 wh_mallobaude_declares = {
 	set_global_variable = wh_mallobaude_war_declared
+	clear_global_variable_list = wh_elves_reparations_owed	# [#14105] a claim never outlives its war
 	save_scope_as = wh_mallobaude_realm
 	global_var:wh_bretonnian_crown_holder ?= {
 		save_scope_as = wh_mallobaude_foe
@@ -2279,6 +2281,32 @@ wh_mallobaude_war_released = {
 wh_mallobaude_redeemed = {
 	annex = scope:target_country
 	trigger_event = { id = wh_bretonnia_mallobaude.15 days = 1 }
+}
+
+# Country scope (an Athel Loren realm with a claim on the list wh_elves_reparations_owed, 45_wh_elves_reparations.txt);
+# scope:wh_reparations_payer is Mousillon: the restored duchy (from .15) or one that survived the peace (from .17).
+# [#14105] Mousillon pays the elf weekly for five years through a binding money_transfer treaty (Chris, 10:44: "for
+# the wood elves to seek war reparations (if they join)"; Meghana, comment 294550: the restored duchy pays). Not a draft,
+# as vanilla common/decisions/01_russia_decisions.txt:62-76. INVENTED: 5 years, 250 a week. Effects confirmed in
+# docs/effects.log: create_treaty (1081), save_scope_as.
+wh_elves_reparations_treaty = {
+	save_scope_as = wh_reparations_elf
+	create_treaty = {
+		first_country = scope:wh_reparations_payer
+		second_country = scope:wh_reparations_elf
+		is_draft = no
+		binding_period = { years = 5 }
+		articles_to_create = {
+			{
+				article = money_transfer
+				source_country = scope:wh_reparations_payer
+				target_country = scope:wh_reparations_elf
+				inputs = {
+					{ quantity = 250 }
+				}
+			}
+		}
+	}
 }
 
 # #13635 -------------------------------------------------------------------------------------------------------------
