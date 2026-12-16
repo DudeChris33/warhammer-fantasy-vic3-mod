@@ -124,7 +124,7 @@ wh_bretonnia_mousillon.6 = {
 }
 
 # [#13393] Mousillon has started a war on the King or a duke, and the towers take its first blow (wh_cordon_holds). Sent
-# to the crown holder and to every duke a player holds.
+# to the crown holder and every duke [#14100]: a popup for the King and a player's duke, none for an AI duke.
 wh_bretonnia_mousillon.9 = {
 	type = country_event
 	placement = root
@@ -146,5 +146,12 @@ wh_bretonnia_mousillon.9 = {
 	option = {
 		name = wh_bretonnia_mousillon.9.a
 		default_option = yes
+		# [#13393] [#14100] the boost comes from this answer, not from wh_cordon_holds: "The Cordon Holds", fading over
+		# 180 days; a second war refreshes it, removed before added, so it never stacks
+		if = {
+			limit = { has_modifier = wh_cordon_holds }
+			remove_modifier = wh_cordon_holds
+		}
+		add_modifier = { name = wh_cordon_holds days = 180 is_decaying = yes }
 	}
 }
