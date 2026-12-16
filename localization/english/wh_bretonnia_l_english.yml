@@ -151,3 +151,11 @@
 
  # #13847: the pre-#13588 name key, kept for old saves only (an errantry realm founded before keeps it until renamed)
  dyn_c_wh_errantry_realm:0 "Errantry Realm"
+
+ # #13596
+ # invented: the realm-wide one-year wait between Errantry War petitions (wh_errantry_petition_lull; length Chris, 2026-12-13)
+ wh_errantry_petition_lull_tt:0 "No petition has been answered and no Errantry War has ended within the past year"
+
+ # #13640
+ # invented: no Errantry War petition in the game's first year (Chris, 2026-12-13)
+ wh_errantry_petition_first_year_tt:0 "The realm's first year has passed"
