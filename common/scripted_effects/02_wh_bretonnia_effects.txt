@@ -340,13 +340,15 @@ wh_orcs_hold_the_walls = {
 # Effects confirmed in docs/effects.log: every_country (1400), add_modifier (its is_decaying in vanilla's shape,
 # japan_decisions.txt:50), remove_modifier, set_global_variable, trigger_event. Triggers confirmed in
 # docs/triggers.log: has_modifier (2749), the guard before every
-# remove_modifier (#13004); is_player (4646).
+# remove_modifier (#13004); is_player (4646). [#14104] Effects add_journal_entry (270), remove_global_variable (4228),
+# remove_variable (4380); triggers has_journal_entry (2643), has_global_variable (2548), has_variable (3277).
 
-# Country scope (the crown holder). Renews the cordon for a year. If the crown pays this year (global variable
-# wh_cordon_crown_pays, wh_bretonnia_mousillon.1.a) it carries the whole upkeep; otherwise each duke who borders Mousillon
-# pays its share. The price of passing the bill (C11) is charged in wh_bretonnia_mousillon.1.b, once a year, not here:
-# this also runs at the start and at every crown move. Removed before added, so nothing stacks; a duke who no longer
-# borders Mousillon drops out.
+# Country scope (the crown holder), from the King's journal's immediate and its hidden outcome's re-apply. [#14104] The
+# costs and the reward ride on the two journals now (common/journal_entries/wh_bretonnia_mousillon.txt; Chris,
+# 2026-12-16: "the cordon buffs and expenses should be attached to the journal entry"), and who pays is chosen by the
+# King's buttons (common/scripted_buttons/wh_bretonnia_cordon_buttons.txt), not once a year by wh_bretonnia_mousillon.1.
+# This strips the timed copies an older save still carries (they were re-added for 366 days a year), then gives every
+# border duke his share's journal.
 wh_cordon_apply = {
 	every_country = {
 		limit = { wh_is_bretonnian_duke = yes }
@@ -360,26 +362,37 @@ wh_cordon_apply = {
 		remove_modifier = wh_cordon_crown_upkeep
 	}
 	if = {
-		limit = { has_global_variable = wh_cordon_crown_pays }
-		add_modifier = { name = wh_cordon_crown_upkeep days = 366 }
-	}
-	else = {
-		every_country = {
-			limit = {
-				wh_is_bretonnian_duke = yes
-				wh_borders_mousillon = yes
-			}
-			add_modifier = { name = wh_cordon_upkeep days = 366 }
-		}
-	}
-	if = {
 		limit = { has_modifier = wh_cordon_kept }
 		remove_modifier = wh_cordon_kept
 	}
-	add_modifier = { name = wh_cordon_kept days = 366 }
+	wh_cordon_give_duke_journals = yes
 }
 
-# Country scope (the crown holder). The cordon falls or passes to another crown: every cordon modifier comes off.
+# [#14104] Any scope; from wh_cordon_apply and the King's journal's monthly pulse. Every duke on Mousillon's border who
+# lacks it gets the journal je_wh_bretonnia_cordon_duke ("one for the dukes", Chris, 2026-12-16 11:09).
+wh_cordon_give_duke_journals = {
+	every_country = {
+		limit = {
+			wh_borders_mousillon = yes
+			NOT = { has_journal_entry = je_wh_bretonnia_cordon_duke }
+		}
+		add_journal_entry = { type = je_wh_bretonnia_cordon_duke }
+	}
+}
+
+# [#14104] Any scope; from the King's pay and stop buttons and wh_cordon_lift. Every duke's secret cut (wh_cordon_cut) is
+# forgotten: the next time the dukes pay, each pays in full until he cuts again.
+wh_cordon_forget_cuts = {
+	every_country = {
+		limit = { has_variable = wh_cordon_cut }
+		remove_variable = wh_cordon_cut
+	}
+}
+
+# Country scope (the crown holder). The cordon falls or passes to another crown. [#14104] Who pays is forgotten, so the
+# next King starts with the crown paying (Chris: "the king's should initially include a modifier"); so are the lock and
+# every duke's cut. The duke journals close by their own hidden outcome when the Cordon has ended or fallen. Timed
+# copies from an older save come off too.
 wh_cordon_lift = {
 	every_country = {
 		limit = { wh_is_bretonnian_duke = yes }
@@ -396,6 +409,19 @@ wh_cordon_lift = {
 		limit = { has_modifier = wh_cordon_crown_upkeep }
 		remove_modifier = wh_cordon_crown_upkeep
 	}
+	if = {
+		limit = { has_global_variable = wh_cordon_dukes_pay }
+		remove_global_variable = wh_cordon_dukes_pay
+	}
+	if = {
+		limit = { has_global_variable = wh_cordon_unpaid }
+		remove_global_variable = wh_cordon_unpaid
+	}
+	if = {
+		limit = { has_global_variable = wh_cordon_lock }
+		remove_global_variable = wh_cordon_lock
+	}
+	wh_cordon_forget_cuts = yes
 }
 
 # Country scope (the crown holder). [#13393] Mousillon has started a war on the King or a duke while the Cordon stands
@@ -404,25 +430,30 @@ wh_cordon_lift = {
 # decay is vanilla's shape, japan_decisions.txt:50). [#14100] The event wh_bretonnia_mousillon.9 gives it, in its
 # option .9.a, not this effect (Chris, 2026-12-16): every crown or duke country gets the event, as a popup for the King
 # and every duke a player holds, without one for an AI duke (which still answers it, so still gets the boost).
+# [#14104] While nobody pays for the towers (wh_cordon_unpaid, the King's stop button), they hold for no one: no event
+# (Chris, 13:06, question 2445). A duke who cut corners gets the halved boost in .9.a.
 wh_cordon_holds = {
-	every_country = {
-		limit = {
-			OR = {
-				wh_holds_bretonnian_crown = yes
-				wh_is_bretonnian_duke = yes
-			}
-		}
-		if = {
+	if = {
+		limit = { NOT = { has_global_variable = wh_cordon_unpaid } }
+		every_country = {
 			limit = {
 				OR = {
 					wh_holds_bretonnian_crown = yes
-					is_player = yes
+					wh_is_bretonnian_duke = yes
 				}
 			}
-			trigger_event = { id = wh_bretonnia_mousillon.9 popup = yes }
-		}
-		else = {
-			trigger_event = { id = wh_bretonnia_mousillon.9 }
+			if = {
+				limit = {
+					OR = {
+						wh_holds_bretonnian_crown = yes
+						is_player = yes
+					}
+				}
+				trigger_event = { id = wh_bretonnia_mousillon.9 popup = yes }
+			}
+			else = {
+				trigger_event = { id = wh_bretonnia_mousillon.9 }
+			}
 		}
 	}
 }

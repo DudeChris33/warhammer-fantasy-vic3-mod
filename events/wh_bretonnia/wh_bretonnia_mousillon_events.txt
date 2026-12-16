@@ -8,70 +8,11 @@
 # Cordon Sanitaire (BotD pp.19-22). Every number is INVENTED. No randomness. .5 (the Redemption proclaimed) and .6
 # (Mousillon redeemed) are phase 3 and ending 4a, which run through the Errantry War (#12196):
 # wh_mousillon_redemption_begins and the spoils event wh_errantry_war.20. Ids .2, .3, .4, .7 and .8 are retired with the
-# stirring and are not reused.
+# stirring and are not reused. [#14104] .1 (the yearly "Who keeps the towers?") is retired too and not reused: the
+# buttons on the Cordon's two journals choose who pays (common/scripted_buttons/wh_bretonnia_cordon_buttons.txt).
 # Effects confirmed in docs/effects.log: set_global_variable, remove_global_variable, trigger_event, hidden_effect (1966),
 # every_country, change_relations (702), add_liberty_desire (286).
-# Trigger confirmed in docs/triggers.log: has_global_variable.
-
-# The cordon, each year: who keeps the towers? The crown pays the whole cost, or the dukes on Mousillon's border pay
-# their shares (wh_cordon_apply) and resent it: in .1.b, once a year, each likes the King 10 less and wants his freedom 5
-# more (C11; INVENTED amounts, +5 the size of #12181's feud resentment). Each option's work is hidden, so its
-# custom_tooltip is the whole tooltip and never shows a cost drawn before the option sets or clears
-# wh_cordon_crown_pays. The AI leans to passing the bill.
-wh_bretonnia_mousillon.1 = {
-	type = country_event
-	placement = root
-
-	title = wh_bretonnia_mousillon.1.t
-	desc = wh_bretonnia_mousillon.1.d
-	flavor = wh_bretonnia_mousillon.1.f
-
-	event_image = {
-		video = "votp_monarch_holding_court"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/event_skull.dds"
-
-	duration = 3
-
-	trigger = {
-		wh_mousillon_cordon_stands = yes
-	}
-
-	option = {
-		name = wh_bretonnia_mousillon.1.a
-		custom_tooltip = wh_bretonnia_mousillon.1.a.tt
-		hidden_effect = {
-			set_global_variable = { name = wh_cordon_crown_pays value = yes days = 366 }
-			wh_cordon_apply = yes
-		}
-		ai_chance = { base = 40 }
-	}
-
-	option = {
-		name = wh_bretonnia_mousillon.1.b
-		default_option = yes
-		custom_tooltip = wh_bretonnia_mousillon.1.b.tt
-		hidden_effect = {
-			if = {
-				limit = { has_global_variable = wh_cordon_crown_pays }
-				remove_global_variable = wh_cordon_crown_pays
-			}
-			wh_cordon_apply = yes
-			every_country = {
-				limit = {
-					wh_is_bretonnian_duke = yes
-					wh_borders_mousillon = yes
-				}
-				change_relations = { country = root value = -10 }
-				add_liberty_desire = 5
-			}
-		}
-		ai_chance = { base = 60 }
-	}
-}
+# Trigger confirmed in docs/triggers.log: has_global_variable, has_variable (3277, #14104).
 
 # Phase 3: the King's Errantry War rides against Mousillon (wh_mousillon_redemption_begins, when the war begins).
 wh_bretonnia_mousillon.5 = {
@@ -148,10 +89,23 @@ wh_bretonnia_mousillon.9 = {
 		default_option = yes
 		# [#13393] [#14100] the boost comes from this answer, not from wh_cordon_holds: "The Cordon Holds", fading over
 		# 180 days; a second war refreshes it, removed before added, so it never stacks
+		# [#14104] a duke who secretly cut corners on his towers (wh_cordon_cut_button) gets half: "will reduce the defense
+		# bonus they would have gotten at the start of the war" (Chris, 2026-12-16 11:09). Both are removed first, so a
+		# cut or restore between two wars never leaves both.
 		if = {
 			limit = { has_modifier = wh_cordon_holds }
 			remove_modifier = wh_cordon_holds
 		}
-		add_modifier = { name = wh_cordon_holds days = 180 is_decaying = yes }
+		if = {
+			limit = { has_modifier = wh_cordon_holds_neglected }
+			remove_modifier = wh_cordon_holds_neglected
+		}
+		if = {
+			limit = { has_variable = wh_cordon_cut }
+			add_modifier = { name = wh_cordon_holds_neglected days = 180 is_decaying = yes }
+		}
+		else = {
+			add_modifier = { name = wh_cordon_holds days = 180 is_decaying = yes }
+		}
 	}
 }

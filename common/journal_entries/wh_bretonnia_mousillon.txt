@@ -1,7 +1,17 @@
 ﻿# Bretonnia: the Cordon of Mousillon (#12199, redesigned by #13393). The crown holder keeps the Cordon Sanitaire about
-# Mousillon and each year chooses who pays for it (wh_bretonnia_mousillon.1): the crown, or the dukes on Mousillon's
-# border, who resent it (Chris, question 2187, 2026-12-11: "the king should have to pay for it (or pass the payment off
-# to the dules), but there shouldnt be a progress bar"). Any war Mousillon starts on the King or a duke breaks first on
+# Mousillon and chooses who pays for it: the crown, or the dukes on Mousillon's border, who resent it (Chris, question
+# 2187, 2026-12-11: "the king should have to pay for it (or pass the payment off to the dules), but there shouldnt be a
+# progress bar"). [#14104] Two journals carry it, run by buttons (common/scripted_buttons/wh_bretonnia_cordon_buttons.txt;
+# Chris, 2026-12-16 11:09: "two journal entries total, one for the king and one for the dukes. the king's should
+# initially include a modifier that adds treasury expenses and legitimacy or prestige or something that represents him
+# paying for the cordon himself. the kings should also include a button to pass the costs down to the dukes if he is
+# paying, or pay for it himself if they are already paying. it should have another button that stops the payments
+# entirely. the second journal entry will be one for the dukes that initially has no modifiers, but gains a weekly
+# treasury expense (and maybe liberty desire increase) when the king hands down the costs to them. it should have a
+# button for them to secretly cut costs, which will not inform the king but will reduce the defense bonus they would
+# have gotten at the start of the war"). Who pays is two global variables, absent while the crown pays:
+# wh_cordon_dukes_pay and wh_cordon_unpaid; a duke's cut is his country variable wh_cordon_cut. The King's choice is
+# locked for a year after each press (wh_cordon_lock). Any war Mousillon starts on the King or a duke breaks first on
 # the towers (wh_cordon_holds, from common/on_actions/wh_bretonnia_mousillon_on_actions.txt). It ends when Mousillon is
 # redeemed by an Errantry War and restored under a new duke (4a: the King's choice in the war's spoils event,
 # wh_errantry_war.20), or silently on a crown pass. Phase 3, the Redemption, is the Errantry War (#12196) with Mousillon
@@ -41,10 +51,34 @@ je_wh_bretonnia_mousillon = {
 		}
 	}
 
-	# Each year the King chooses again who keeps the towers (wh_bretonnia_mousillon.1, which renews the cordon).
-	on_yearly_pulse = {
+	# [#14104] The crown's share, while the crown pays: +600 expenses and prestige. Zero while the dukes pay or nobody
+	# pays. Value root is the King (vanilla journal_entries.md:313-323, 00_communism.txt:463).
+	scaling_modifiers_while_active = {
+		modifier = wh_cordon_crown_upkeep
+		value = {
+			value = 1
+			if = {
+				limit = {
+					OR = {
+						has_global_variable = wh_cordon_dukes_pay
+						has_global_variable = wh_cordon_unpaid
+					}
+				}
+				value = 0
+			}
+		}
+	}
+
+	# [#14104] Who keeps the towers, chosen by button; the three share the one-year wh_cordon_lock (vanilla
+	# 00_alaska.txt:26). They replace the yearly event wh_bretonnia_mousillon.1.
+	scripted_button = wh_cordon_pass_button
+	scripted_button = wh_cordon_pay_button
+	scripted_button = wh_cordon_stop_button
+
+	# [#14104] A duke can start bordering Mousillon in mid-game: he gets his share's journal within a month.
+	on_monthly_pulse = {
 		effect = {
-			trigger_event = { id = wh_bretonnia_mousillon.1 }
+			wh_cordon_give_duke_journals = yes
 		}
 	}
 
@@ -98,6 +132,86 @@ je_wh_bretonnia_mousillon = {
 						}
 						wh_cordon_apply = yes
 					}
+				}
+			}
+		}
+	}
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# [#14104] The border duke's share of the Cordon: "one for the dukes that initially has no modifiers, but gains a weekly
+# treasury expense (and maybe liberty desire increase) when the king hands down the costs to them" (Chris, 2026-12-16
+# 11:09; liberty desire approved 13:06). Added only by wh_cordon_give_duke_journals (the King's journal: its immediate,
+# through wh_cordon_apply, and its monthly pulse), so, like the King's, it has no is_shown_when_inactive or possible.
+# Its button "Cut corners on the towers" halves his upkeep and tells the King nothing; his next "The Cordon Holds" is
+# the halved one (wh_bretonnia_mousillon.9.a). Root is the duke.
+je_wh_bretonnia_cordon_duke = {
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	# His upkeep, while the King has passed the bill: whole, or half while he cuts corners. Zero otherwise.
+	scaling_modifiers_while_active = {
+		modifier = wh_cordon_upkeep
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_global_variable = wh_cordon_dukes_pay
+					NOT = { has_variable = wh_cordon_cut }
+				}
+				value = 1
+			}
+			else_if = {
+				limit = { has_global_variable = wh_cordon_dukes_pay }
+				value = 0.5
+			}
+		}
+	}
+	# His resentment, while the King has passed the bill.
+	scaling_modifiers_while_active = {
+		modifier = wh_cordon_resentment
+		value = {
+			value = 0
+			if = {
+				limit = { has_global_variable = wh_cordon_dukes_pay }
+				value = 1
+			}
+		}
+	}
+
+	scripted_button = wh_cordon_cut_button
+	scripted_button = wh_cordon_restore_button
+
+	# He no longer borders Mousillon or is no duke of the crown, or the Cordon has ended (4a) or fallen: the journal
+	# closes silently and his cut is forgotten. The King's journal's hidden outcome is the shape (vanilla
+	# 00_assassination.txt:169-172).
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			custom_tooltip = {
+				text = wh_cordon_duke_released_tt
+				OR = {
+					wh_borders_mousillon = no
+					has_global_variable = wh_mousillon_cordon_ended
+					NOT = { global_var:wh_bretonnian_crown_holder ?= { wh_mousillon_cordon_stands = yes } }
+				}
+			}
+		}
+		effect = {
+			hidden_effect = {
+				if = {
+					limit = { has_variable = wh_cordon_cut }
+					remove_variable = wh_cordon_cut
 				}
 			}
 		}
