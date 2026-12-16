@@ -2277,8 +2277,10 @@ wh_mallobaude_war_released = {
 # annexes Mousillon (kind = custom, so no engine annexation runs), and a day later the hidden
 # wh_bretonnia_mallobaude.15 marks Castle Mousillon as spoils and restores the duchy through wh_mousillon_restore, as
 # the Errantry War's spoils do (wh_errantry_war.20 (e)): Mousillon is surely gone by then (wh_may_redeem_mousillon).
-# The Cordon journal's ending 4a and wh_bretonnia_mousillon.6 follow.
+# The Cordon journal's ending 4a and wh_bretonnia_mousillon.6 follow. The thirty-day grace keeps
+# wh_mousillon_cordon_stands true in the day between the annexation and .15, as the Errantry road does (Marco, comment 294561).
 wh_mallobaude_redeemed = {
+	set_global_variable = { name = wh_mousillon_redemption_grace days = 30 }
 	annex = scope:target_country
 	trigger_event = { id = wh_bretonnia_mallobaude.15 days = 1 }
 }
