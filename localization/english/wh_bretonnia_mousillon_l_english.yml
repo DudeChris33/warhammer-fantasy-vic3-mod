@@ -11,22 +11,39 @@
  # Source: BotD pp.19-20 (towers supplied by the neighbouring dukedoms); invented wording
  wh_cordon_upkeep:0 "Keeping the Cordon"
  wh_cordon_upkeep_desc:0 "Our lands march with Mousillon, and the King has left the towers of the cordon on our side to us to garrison and supply."
+ # retired by #14104; kept for older saves
  wh_cordon_kept:0 "The King's Cordon"
  wh_cordon_kept_desc:0 "The cordon about Mousillon is kept by royal order, and every duke who supplies it answers to the crown."
  # invented
  wh_cordon_crown_upkeep:0 "The Crown Keeps the Cordon"
- wh_cordon_crown_upkeep_desc:0 "This year the crown pays for every garrison and every repair along the towers of the cordon, and the dukes pay nothing."
+ wh_cordon_crown_upkeep_desc:0 "The crown pays for every garrison and every repair along the towers of the cordon, the dukes pay nothing, and the realm sees who keeps it safe."
  wh_cordon_holds:0 "The Cordon Holds"
  wh_cordon_holds_desc:0 "The towers on the border take the first blow of Mousillon's war, and our levies stand behind them. The advantage fades as the war goes on."
 
- # invented
- wh_bretonnia_mousillon.1.t:0 "Who Keeps the Towers?"
- wh_bretonnia_mousillon.1.d:0 "The castellans of the cordon send their yearly reckoning: towers in need of repair, garrisons short of men, supplies to buy for another year of watching the swamp. Someone must pay. The crown may carry the whole cost, or pass the bill to the dukes whose lands march with Mousillon, who will pay it and remember it."
- wh_bretonnia_mousillon.1.f:0 "\"What the King does not watch, Mousillon will.\""
- wh_bretonnia_mousillon.1.a:0 "The crown pays"
- wh_bretonnia_mousillon.1.a.tt:0 "For a year the crown carries the whole cost of the cordon, and the dukes on Mousillon's border pay nothing."
- wh_bretonnia_mousillon.1.b:0 "The dukes pay"
- wh_bretonnia_mousillon.1.b.tt:0 "For a year each duke on Mousillon's border pays his share of the cordon. Each likes you #N 10#! less and wants his freedom #N 5#! more."
+ # invented (#14104: the Cordon's buttons and the border dukes' journal; Chris, 2026-12-16 11:09, answers approved 13:06)
+ je_wh_bretonnia_cordon_duke:0 "The Duke's Share of the Cordon"
+ je_wh_bretonnia_cordon_duke_reason:0 "Our lands march with Mousillon, and some of the cordon's towers stand on our side of the border. While the King pays for them we owe nothing. If he passes the bill to his dukes, our treasury keeps those garrisons manned, and what the King does not see, he cannot count."
+ wh_cordon_duke_released_tt:0 "We no longer border Mousillon or hold our land of the crown, or the cordon about Mousillon has come down"
+ wh_cordon_resentment:0 "Resentment of the Cordon"
+ wh_cordon_resentment_desc:0 "The King has left the towers on our border to us to pay for, and every coin we spend on them is a coin we remember."
+ wh_cordon_holds_neglected:0 "The Cordon Barely Holds"
+ wh_cordon_holds_neglected_desc:0 "The towers on our border took Mousillon's first blow, but corners were cut on their garrisons and they held less well than they should have. The advantage fades as the war goes on."
+ wh_cordon_lock_tt:0 "The King settled who keeps the towers less than a year ago"
+ wh_cordon_pass_button:0 "Pass the bill to the dukes"
+ wh_cordon_pass_button_desc:0 "The dukes whose lands march with Mousillon will pay for the towers on their borders. They will pay, and remember it."
+ wh_cordon_pass_button_tt:0 "Each duke on Mousillon's border pays his share of the cordon from now on, and the crown pays nothing. Each likes you #N 10#! less and wants his freedom #N 5#! more. You cannot change who pays for a year."
+ wh_cordon_pay_button:0 "The crown pays"
+ wh_cordon_pay_button_desc:0 "The crown carries the whole cost of the cordon again, and is honoured for it."
+ wh_cordon_pay_button_tt:0 "The crown pays for every tower of the cordon from now on, and the dukes on Mousillon's border pay nothing. You cannot change who pays for a year."
+ wh_cordon_stop_button:0 "Stop paying"
+ wh_cordon_stop_button_desc:0 "No one pays for the towers. The garrisons go home, and the castellans keep what they can."
+ wh_cordon_stop_button_tt:0 "Neither the crown nor the dukes pay for the cordon from now on. While no one pays, the towers will not hold when Mousillon makes war: no one gets #N The Cordon Holds#!. You cannot change who pays for a year."
+ wh_cordon_cut_button:0 "Cut corners on the towers"
+ wh_cordon_cut_button_desc:0 "Fewer men, older walls, cheaper supplies. The King need never know."
+ wh_cordon_cut_button_tt:0 "Our share of the cordon costs half as much. The King is not told. Our towers will hold less well: when Mousillon next makes war, we get #N The Cordon Barely Holds#! instead of #P The Cordon Holds#!."
+ wh_cordon_restore_button:0 "Restore the garrisons"
+ wh_cordon_restore_button_desc:0 "Our towers are manned and supplied in full again."
+ wh_cordon_restore_button_tt:0 "We pay our full share of the cordon again, and when Mousillon next makes war our towers hold as they should: #P The Cordon Holds#!."
 
  # invented
  wh_bretonnia_mousillon.9.t:0 "The Cordon Holds"

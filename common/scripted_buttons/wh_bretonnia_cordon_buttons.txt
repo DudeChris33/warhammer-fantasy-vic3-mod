@@ -1,0 +1,188 @@
+﻿# Bretonnia: the Cordon of Mousillon's buttons (#14104), on the two journals in
+# common/journal_entries/wh_bretonnia_mousillon.txt. Chris, 2026-12-16 11:09: "the kings should also include a button to
+# pass the costs down to the dukes if he is paying, or pay for it himself if they are already paying. it should have
+# another button that stops the payments entirely. [...] it should have a button for them to secretly cut costs, which
+# will not inform the king but will reduce the defense bonus they would have gotten at the start of the war". Shape of
+# vanilla common/scripted_buttons/scripted_buttons.md and 00_scripted_buttons.txt:310 (je_sell_alaska_button); root is
+# the journal's owner. Every number is INVENTED. No randomness: ai_chance is the engine's own choice.
+# Who pays (global variables, absent while the crown pays): wh_cordon_dukes_pay, wh_cordon_unpaid. The King's three
+# buttons share wh_cordon_lock, a 365-day global variable, the rhythm of the yearly event they replace
+# (wh_bretonnia_mousillon.1), so an AI King cannot flip the bill every week. A duke's cut is his own variable
+# wh_cordon_cut; nothing about it reaches the King.
+# Effects confirmed in docs/effects.log: set_global_variable (4623), remove_global_variable (4228), set_variable (4933),
+# remove_variable (4380), every_country (1400), change_relations (702), add_liberty_desire (286), custom_tooltip (1178),
+# hidden_effect (1966). Triggers confirmed in docs/triggers.log: has_global_variable (2548), has_variable (3277),
+# liberty_desire (5248).
+
+# The King: the crown pays -> the dukes pay. The price of passing it, once (moved from wh_bretonnia_mousillon.1.b; Chris,
+# 2026-12-11 11:30: "relations hit and liberty desire increase"): each border duke likes the King 10 less and wants his
+# freedom 5 more. The AI leans to passing, as .1 did.
+wh_cordon_pass_button = {
+	name = "wh_cordon_pass_button"
+	desc = "wh_cordon_pass_button_desc"
+
+	visible = {
+		NOT = { has_global_variable = wh_cordon_dukes_pay }
+		NOT = { has_global_variable = wh_cordon_unpaid }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = wh_cordon_lock_tt
+			NOT = { has_global_variable = wh_cordon_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = wh_cordon_pass_button_tt
+		hidden_effect = {
+			set_global_variable = wh_cordon_dukes_pay
+			set_global_variable = { name = wh_cordon_lock value = yes days = 365 }
+			every_country = {
+				limit = { wh_borders_mousillon = yes }
+				change_relations = { country = root value = -10 }
+				add_liberty_desire = 5
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 15
+	}
+}
+
+# The King: the dukes pay, or nobody does -> the crown pays. Every duke's cut is forgotten.
+wh_cordon_pay_button = {
+	name = "wh_cordon_pay_button"
+	desc = "wh_cordon_pay_button_desc"
+
+	visible = {
+		OR = {
+			has_global_variable = wh_cordon_dukes_pay
+			has_global_variable = wh_cordon_unpaid
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = wh_cordon_lock_tt
+			NOT = { has_global_variable = wh_cordon_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = wh_cordon_pay_button_tt
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = wh_cordon_dukes_pay }
+				remove_global_variable = wh_cordon_dukes_pay
+			}
+			if = {
+				limit = { has_global_variable = wh_cordon_unpaid }
+				remove_global_variable = wh_cordon_unpaid
+			}
+			wh_cordon_forget_cuts = yes
+			set_global_variable = { name = wh_cordon_lock value = yes days = 365 }
+		}
+	}
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = { has_global_variable = wh_cordon_unpaid }
+			add = 20
+		}
+	}
+}
+
+# The King: anyone pays -> nobody pays. While unpaid, no one gets "The Cordon Holds" (Chris, 13:06, question 2445;
+# wh_cordon_holds). The AI never stops paying.
+wh_cordon_stop_button = {
+	name = "wh_cordon_stop_button"
+	desc = "wh_cordon_stop_button_desc"
+
+	visible = {
+		NOT = { has_global_variable = wh_cordon_unpaid }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = wh_cordon_lock_tt
+			NOT = { has_global_variable = wh_cordon_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = wh_cordon_stop_button_tt
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = wh_cordon_dukes_pay }
+				remove_global_variable = wh_cordon_dukes_pay
+			}
+			set_global_variable = wh_cordon_unpaid
+			wh_cordon_forget_cuts = yes
+			set_global_variable = { name = wh_cordon_lock value = yes days = 365 }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+# A border duke, while the dukes pay: he secretly cuts corners. Half his upkeep; his next "The Cordon Holds" is half too
+# (wh_bretonnia_mousillon.9.a). No event, no relations change and no tooltip reach the King. The AI does it rarely, more
+# often the more he resents the crown.
+wh_cordon_cut_button = {
+	name = "wh_cordon_cut_button"
+	desc = "wh_cordon_cut_button_desc"
+
+	visible = {
+		has_global_variable = wh_cordon_dukes_pay
+		NOT = { has_variable = wh_cordon_cut }
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = wh_cordon_cut_button_tt
+		hidden_effect = {
+			set_variable = wh_cordon_cut
+		}
+	}
+
+	ai_chance = {
+		value = 2
+		if = {
+			limit = { liberty_desire >= 50 }
+			add = 8
+		}
+	}
+}
+
+# A border duke who cut corners: the garrisons are restored, at the full upkeep and the full "The Cordon Holds".
+wh_cordon_restore_button = {
+	name = "wh_cordon_restore_button"
+	desc = "wh_cordon_restore_button_desc"
+
+	visible = {
+		has_variable = wh_cordon_cut
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = wh_cordon_restore_button_tt
+		hidden_effect = {
+			remove_variable = wh_cordon_cut
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}

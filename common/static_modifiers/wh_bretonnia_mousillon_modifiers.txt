@@ -1,33 +1,54 @@
 ﻿# Bretonnia: the Cordon of Mousillon (#12199, redesigned by #13393), common/journal_entries/wh_bretonnia_mousillon.txt.
 # Canon frame: the Cordon Sanitaire's two dozen towers under castellans, supplied by the neighbouring dukedoms and
 # strengthened by Louen in 2500 (BotD pp.19-20). Every value is INVENTED. Modifier types confirmed in docs/modifiers.log.
+# [#14104] The costs and the reward ride on the two Cordon journals (scaling_modifiers_while_active), not on timed
+# country modifiers (Chris, 2026-12-16: "the cordon buffs and expenses should be attached to the journal entry").
 
-# Country, a year at a time (wh_cordon_apply): a duke whose land borders Mousillon keeps the towers and their garrisons,
-# in a year the King passes him the bill (wh_bretonnia_mousillon.1.b).
+# Country, on the border duke's journal je_wh_bretonnia_cordon_duke while the King has passed the bill to the dukes
+# (wh_cordon_pass_button); halved while the duke has secretly cut costs (wh_cordon_cut). A duke whose land borders
+# Mousillon keeps the towers and their garrisons.
 wh_cordon_upkeep = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 300
 	country_military_goods_cost_mult = 0.05
 }
 
-# Country, a year at a time: the crown holder keeps the cordon by royal order.
+# [#14104] Retired: nothing adds it any more (the reward now comes only with paying, wh_cordon_crown_upkeep). Kept so
+# wh_cordon_apply can strip a timed copy an older save still carries.
 wh_cordon_kept = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_authority_add = 25
 }
 
-# Country, a year at a time (wh_cordon_apply): [#13393] the crown keeps the towers at its own cost this year
-# (wh_bretonnia_mousillon.1.a). INVENTED: about the border dukes' shares together.
+# Country, on the King's journal je_wh_bretonnia_mousillon while the crown pays (no wh_cordon_dukes_pay, no
+# wh_cordon_unpaid). INVENTED: about the border dukes' shares together. [#14104] Chris (2026-12-16): "a modifier that adds
+# treasury expenses and legitimacy or prestige or something that represents him paying for the cordon himself"; the
+# reward is prestige (his 13:06 answer to question 2445), +20, the size of wh_mousillon_redeemed.
 wh_cordon_crown_upkeep = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 600
+	country_prestige_add = 20
 }
 
-# Country, 180 days, decaying (wh_cordon_holds): [#13393] Mousillon has started a war on the King or a duke, and the
-# towers take its first blow. Home Defense, on the defenders' own soil; INVENTED, fading to 0 by the decay.
+# [#14104] Country, on the border duke's journal while the dukes pay: "maybe liberty desire increase" (Chris, approved
+# 13:06). INVENTED: 0.1 a week, about the +5 a year the old yearly bill (wh_bretonnia_mousillon.1.b) charged.
+wh_cordon_resentment = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_liberty_desire_add = 0.1
+}
+
+# Country, 180 days, decaying (wh_bretonnia_mousillon.9.a): [#13393] Mousillon has started a war on the King or a duke, and
+# the towers take its first blow. Home Defense, on the defenders' own soil; INVENTED, fading to 0 by the decay.
 wh_cordon_holds = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	battle_defense_owned_province_mult = 0.5
+}
+
+# [#14104] Country, 180 days, decaying (wh_bretonnia_mousillon.9.a): "The Cordon Holds" for a duke who secretly cut costs
+# on his towers (wh_cordon_cut_button). Half of wh_cordon_holds; INVENTED.
+wh_cordon_holds_neglected = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	battle_defense_owned_province_mult = 0.25
 }
 
 # Country, ten years: the King who redeemed Mousillon and restored the fourteenth dukedom (ending 4a, wh_mousillon_restore).
