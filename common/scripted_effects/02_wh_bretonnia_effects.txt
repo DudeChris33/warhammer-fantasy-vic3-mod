@@ -2078,7 +2078,12 @@ wh_mallobaude_duke_sworn = {
 
 # Country scope (Mousillon). The Blood Kiss and Arkhan's pact (.12.a): Mallobaude becomes a vampire of an old Bretonnian
 # line (culture blood_dragon, Chris 2189; immortal, the mod's vampire convention), faith unchanged, and the dead march
-# with Mousillon until the war ends.
+# with Mousillon until the war ends. [#14121] The dead of the barrows rise in Castle Mousillon, Mousillon's capital
+# (.12.d: "the dead of every barrow in Bretonnia"): one pop of 100,000 Mousillon Undead of the Cult of Nagash (Chris,
+# 2026-12-16 13:09: "bk2 should add a bunch of mousillon undead pops to the state"; 13:17: "100k"). The Kiss is taken
+# once per war (.12, sent once by the war's declaration), so this runs once. No pop_type, as in vanilla's
+# struggle_for_the_highveld_events.txt:677: the engine picks one. create_pop (docs/effects.log:1048, state scope),
+# capital (docs/event_targets.log:1064).
 wh_mallobaude_blood_kiss = {
 	ruler ?= {
 		custom_tooltip = {	# [#13855] vanilla gives change_character_culture only a 'third' description; the Kiss asked for 'global'
@@ -2088,6 +2093,16 @@ wh_mallobaude_blood_kiss = {
 		set_character_immortal = yes
 	}
 	add_modifier = { name = wh_mallobaude_dead_march }
+	capital ?= {	# [#14121]
+		custom_tooltip = {
+			text = wh_mallobaude_blood_kiss_dead_rise_tt
+			create_pop = {
+				culture = mousillon_undead
+				religion = cult_of_nagash
+				size = 100000
+			}
+		}
+	}
 }
 
 # Country scope (an Athel Loren realm). It rides with the King (.13.a): it joins the war on the side of the play's
