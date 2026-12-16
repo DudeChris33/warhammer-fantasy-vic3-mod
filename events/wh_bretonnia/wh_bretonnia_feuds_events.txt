@@ -339,7 +339,10 @@ wh_bretonnia_feuds.6 = {
 }
 
 # T1: the King's tournament, each year. Root is the crown holder. Holding it costs the treasury, calms every duke
-# (liberty desire -3) and ends one festering feud (wh_feud_tournament_clear).
+# (liberty desire -3) and ends one festering feud (wh_feud_tournament_clear). [#14127] It costs 0.1% of the King's GDP,
+# and skipping it raises every duke's liberty desire by 1 (Chris, 2026-12-16 13:41: "price needs to go up, and liberty
+# desire should increase when no tournament"; 13:57: "0.1% of gdp, liberty desire should increase by +1 not 5"). An AI
+# King proclaims it 75 to 25, and skips it when deep in debt (approved plan, P3).
 wh_bretonnia_feuds.10 = {
 	type = country_event
 	placement = root
@@ -365,7 +368,7 @@ wh_bretonnia_feuds.10 = {
 	option = {
 		name = wh_bretonnia_feuds.10.a
 		add_treasury = {
-			value = money_amount_multiplier_small
+			value = money_amount_multiplier_more_large	# [#14127] 0.1% of GDP, was money_amount_multiplier_small
 			multiply = -1
 		}
 		every_country = {
@@ -373,13 +376,23 @@ wh_bretonnia_feuds.10 = {
 			add_liberty_desire = -3
 		}
 		wh_feud_tournament_clear = yes
-		ai_chance = { base = 60 }
+		ai_chance = {
+			base = 75	# [#14127] was 60
+			modifier = {	# [#14127] deep in debt, the AI King keeps the money (vanilla ip5_russification.txt:263-268)
+				trigger = { scaled_debt > 0.5 }
+				add = -50
+			}
+		}
 	}
 
 	option = {
 		name = wh_bretonnia_feuds.10.b
 		default_option = yes
-		ai_chance = { base = 40 }
+		every_country = {	# [#14127] the same dukes Proclaim would calm
+			limit = { wh_is_bretonnian_duke = yes }
+			add_liberty_desire = 1
+		}
+		ai_chance = { base = 25 }	# [#14127] was 40
 	}
 }
 
