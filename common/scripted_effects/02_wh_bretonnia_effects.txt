@@ -480,7 +480,7 @@ wh_mousillon_redemption_begins = {
 # after the King's goal wh_redeem_mousillon (both behind wh_may_redeem_mousillon). Ending 4a: Castle
 # Mousillon is given to a new Mousillon, made with the free tag as vanilla's Portugal decision makes Spain
 # (ip4_portugal_decisions.txt:233), bound to the crown as a Dukedom, ruled by the King's most decorated knight (else a new
-# Bretonnian Knight of the Realm, #13011), of the Lady's faith and Bretonnian beside its own Mousillon culture (#13011), and given #12202's claim on old Mousillon (Lyonesse keeps it). Any other
+# Bretonnian Knight of the Realm, #13011), of the Lady's faith and Bretonnian beside its own Mousillon culture (#13011), and given #12202's claim on old Mousillon (Lyonesse keeps it unless it grants it back: #14194, 63_wh_mousillon_old_land.txt). Any other
 # land the war won stays with the crown. wh_mousillon_restored closes the journal's 4a outcome.
 wh_mousillon_restore = {
 	save_scope_as = wh_mousillon_restorer
@@ -1395,7 +1395,7 @@ wh_assign_bretonnia_state_names = {
 
 # [#12202] Country scope (MOU, restored). Row 6, the loremaster's verdict (2026-12-04, medium confidence): Lyonesse keeps
 # old Mousillon (annexed after 1814: Barons of the Dead p10; Lyonen-ruled in 2502: Knights of the Grail pp74-76), and a
-# restored Mousillon gains only a claim on it, INVENTED. Called by #12199's ending 4a (wh_mousillon_restore).
+# restored Mousillon gains only a claim on it, INVENTED; [#14194] it may ask the holder for it (63_wh_mousillon_old_land.txt). Called by #12199's ending 4a (wh_mousillon_restore).
 wh_mousillon_restoration_claim = {
 	save_scope_as = wh_restored_mousillon
 	s:STATE_MOUSILLON = {

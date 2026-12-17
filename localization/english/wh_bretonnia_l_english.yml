@@ -159,3 +159,26 @@
  # #13640
  # invented: no Errantry War petition in the game's first year (Chris, 2026-12-13)
  wh_errantry_petition_first_year_tt:0 "The realm's first year has passed"
+ # #14194
+ # invented: a redeemed Mousillon asks for its old land (common/diplomatic_actions/63_wh_mousillon_old_land.txt; Chris, 2026-12-16: "redeeming mousillon should also let them request their old land back from lyonesse")
+ wh_mousillon_reclaim_old_land:0 "Ask for the Old Lands of Mousillon"
+ wh_mousillon_reclaim_old_land_action_name:0 "Ask for the Old Lands of Mousillon"
+ wh_mousillon_reclaim_old_land_action_propose_name:0 "Ask for the Old Lands of Mousillon"
+ wh_mousillon_reclaim_old_land_desc:0 "Ask this lord of the realm to give back the land of old Mousillon he holds. If he refuses, our relations suffer and we must wait five years to ask again."
+ wh_mousillon_reclaim_old_land_proposal_notification_name:0 "Mousillon asks for its old lands"
+ wh_mousillon_reclaim_old_land_proposal_notification_desc:0 "[INITIATOR_COUNTRY.GetName], redeemed by the King, asks us to give back the land of old Mousillon we hold."
+ wh_mousillon_reclaim_old_land_proposal_notification_effects_desc:0 "If we agree, our land in old Mousillon becomes theirs and our relations improve. #b If we refuse,#! our relations worsen and they cannot ask again for five years."
+ wh_mousillon_reclaim_old_land_proposal_accepted_name:0 "The old lands returned"
+ wh_mousillon_reclaim_old_land_proposal_accepted_desc:0 "[TARGET_COUNTRY.GetName] has given back the land of old Mousillon."
+ wh_mousillon_reclaim_old_land_proposal_declined_name:0 "The old lands refused"
+ wh_mousillon_reclaim_old_land_proposal_declined_desc:0 "[TARGET_COUNTRY.GetName] has refused to give back the land of old Mousillon. We may ask again in five years."
+ wh_mousillon_reclaim_old_land_proposal_third_party_accepted_name:0 "[TARGET_COUNTRY.GetName] returns old Mousillon"
+ wh_mousillon_reclaim_old_land_proposal_third_party_accepted_desc:0 "[TARGET_COUNTRY.GetName] has given the land of old Mousillon back to [INITIATOR_COUNTRY.GetName]."
+ wh_mousillon_reclaim_old_land_proposal_third_party_declined_name:0 "[TARGET_COUNTRY.GetName] keeps old Mousillon"
+ wh_mousillon_reclaim_old_land_proposal_third_party_declined_desc:0 "[TARGET_COUNTRY.GetName] has refused to give the land of old Mousillon back to [INITIATOR_COUNTRY.GetName]."
+ wh_mousillon_old_land_cooldown_tt:0 "Mousillon has not been refused its old lands in the last five years"
+ wh_mousillon_old_land_refused_tt:0 "Mousillon may not ask again for #v 5#! years"
+ wh_mousillon_old_land_accept_base:0 "from a lord's unwillingness to give up land"
+ wh_mousillon_old_land_accept_unincorporated:0 "from the land never having been made our own (unincorporated)"
+ wh_mousillon_old_land_accept_friendly:0 "from friendly relations with Mousillon"
+ wh_mousillon_old_land_accept_cold:0 "from cold relations with Mousillon"
