@@ -526,6 +526,18 @@ wh_is_errantry_war_target = {
 	}
 }
 
+# Country scope (the King), with scope:target_country set. [#14128] No Errantry War on a country the crown has a truce
+# with (Chris, 2026-12-16 13:46: "errantry wars should not be declarable or petition-able against someone the king has a
+# truce with"). Read by the play's possible, the petition's possible and wh_errantry_petition_still_valid; it reads the
+# live truce, so the target is eligible again the day the truce ends. has_truce_with: docs/triggers.log:3240; shape of
+# vanilla common/diplomatic_actions/25_colonization_rights.txt:22.
+wh_errantry_war_no_truce = {
+	custom_tooltip = {
+		text = wh_errantry_war_truce_tt
+		NOT = { has_truce_with = scope:target_country }
+	}
+}
+
 # Country scope (the King), with scope:target_country set. Row 11 (Chris: "the ai_will_do should include some sort of
 # 'can we win this' calculation"): an AI King proclaims only when his side, with the allies the engine expects to join
 # both sides, is half again as strong as the enemy's (potential_diplomatic_play_power_ratio, docs/triggers.log; 1.5
@@ -655,6 +667,7 @@ wh_errantry_petition_still_valid = {
 	exists = scope:wh_errantry_petitioner
 	wh_may_proclaim_errantry_war = yes
 	wh_is_errantry_war_target = yes
+	wh_errantry_war_no_truce = yes	# [#14128] a truce made while the petition waited voids it
 	trigger_if = {
 		limit = { has_global_variable = wh_errantry_war_cooldown }
 		c:MOU ?= scope:target_country

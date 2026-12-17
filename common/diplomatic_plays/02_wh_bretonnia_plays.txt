@@ -58,6 +58,7 @@ dp_wh_errantry_war = {
 	possible = {
 		wh_may_proclaim_errantry_war = yes
 		wh_is_errantry_war_target = yes
+		wh_errantry_war_no_truce = yes	# [#14128] not against a country the King has a truce with
 		wh_errantry_war_ai_can_win = yes
 		trigger_if = {	# [#12199] during the ten-year wait, only the one Redemption of Mousillon
 			limit = { has_global_variable = wh_errantry_war_cooldown }

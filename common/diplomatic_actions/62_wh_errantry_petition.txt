@@ -39,6 +39,7 @@ wh_petition_errantry_war = {
 			text = wh_errantry_petition_border_tt
 			is_adjacent_to_country = scope:target_country
 		}
+		overlord ?= { wh_errantry_war_no_truce = yes }	# [#14128] not against a country the King has a truce with
 	}
 
 	accept_effect = {
