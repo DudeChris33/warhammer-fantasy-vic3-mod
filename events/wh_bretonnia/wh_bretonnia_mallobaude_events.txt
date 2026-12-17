@@ -316,9 +316,10 @@ wh_bretonnia_mallobaude.11 = {
 		is_subject_type = subject_type_wh_dukedom
 	}
 
-	option = {	# Stand by the King: he is already on his side (joined at the declaration, wh_mallobaude_declares; #14129)
+	option = {	# Stand by the King: [#14198] he joins the war on the King's side now, not at the declaration, so a duke who swears can join Mallobaude's
 		name = wh_bretonnia_mallobaude.11.a
 		default_option = yes
+		wh_mallobaude_duke_stands = yes
 		ai_chance = {
 			base = 85
 			modifier = {

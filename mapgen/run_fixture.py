@@ -8703,6 +8703,88 @@ def _selfcheck_state_history(ownership_doc: dict) -> None:
     else:
         raise AssertionError("parse_claims_config must refuse bad rows")
 
+    # state types (#14193): state_types.json decides; one line right after country, in the named owner's block only
+    ty = {"STATE_ALPHA": ((10, 10), "REI", "unincorporated"), "STATE_GAMMA": ((30, 30), "MID", "unincorporated")}
+    tp = sh.plan(adoc, by_file, tags, aseed, cl, ty)
+    assert tp.state_types == {("STATE_ALPHA", "REI"): "unincorporated", ("STATE_GAMMA", "MID"): "unincorporated"}, \
+        tp.state_types
+    assert sh.plan(adoc, by_file, tags, aseed, cl).state_types == {} == sh.plan(adoc, by_file, tags, aseed, cl, {}).state_types
+    ttx = {f: sh.render_file(e, tp.homelands, tp.claims, tp.state_types) for f, e in tp.files.items()}
+    assert "\ts:STATE_ALPHA = {\n\t\tcreate_state = {\n\t\t\tcountry = c:REI\n\t\t\tstate_type = unincorporated\n" \
+           "\t\t\towned_provinces = {" in ttx["03_mainland.txt"], "vanilla shape: state_type right after country"
+    # a split state: the type goes in MID's block, REI's block of the same state stays as it was
+    assert "\t\t\tcountry = c:MID\n\t\t\tstate_type = unincorporated\n" in ttx["01_driftland.txt"]
+    assert "\t\t\tcountry = c:REI\n\t\t\towned_provinces = {" in ttx["01_driftland.txt"], "the other owner is untouched"
+    assert ttx["02_isle.txt"] == ctx["02_isle.txt"], "a file with no typed block is unchanged"
+    assert ctx == {f: sh.render_file(e, cp.homelands, cp.claims, {}) for f, e in cp.files.items()}, \
+        "no config: byte-identical output"
+    # every line but the two new ones is the old output
+    for f in ttx:
+        assert ttx[f].replace("\t\t\tstate_type = unincorporated\n", "") == ctx[f], f
+    # parse round trip, BOM and CRLF included; the validator accepts what the generator wrote
+    assert sh.parse_state_types("﻿" + ttx["01_driftland.txt"].replace("\n", "\r\n")) == {
+        ("STATE_GAMMA", "MID"): ["unincorporated"]}
+    assert sh.parse_state_types(ctx["03_mainland.txt"]) == {} and sh.parse_state_types("# state_type = x\n") == {}
+    assert sh.parse_history_text(ttx["03_mainland.txt"]) == sh.parse_history_text(ctx["03_mainland.txt"]), \
+        "the create_state reader ignores the new line"
+    assert sh.check(ttx, adoc, by_file, tags, aseed, ids, cl, ty) == ([], []), "state types validate clean"
+    assert sh.check(ctx, adoc, by_file, tags, aseed, ids, cl, {}) == ([], []), "empty config, no types emitted"
+    assert sh.check_state_types({}, adoc, by_file, tags) == []
+    # the config text parses (BOM, CRLF), an absent file means none
+    ty_text = ('{"_comment": ["x"], "states": {"STATE_ALPHA": {"anchor": [10, 10], "owner": "REI", '
+               '"state_type": "unincorporated"}}}')
+    assert sh.parse_state_types_config("﻿" + ty_text.replace(", ", ",\r\n")) == {
+        "STATE_ALPHA": ((10, 10), "REI", "unincorporated")}
+    assert sh.load_state_types(EXPECTED_DIR / "no_such_state_types.json") == {}
+
+    def types_refused(cfg: dict, frag: str, tags_: set = tags) -> None:
+        e = sh.check_state_types(cfg, adoc, by_file, tags_)
+        assert any(frag in x for x in e), f"expected {frag!r} in {e}"
+
+    types_refused({"STATE_GONE": ((9, 9), "REI", "unincorporated")}, "names no land state")
+    types_refused({"STATE_ALPHA": ((77, 77), "REI", "unincorporated")}, "differs from state_ownership.json naming_anchor")
+    types_refused({"STATE_ALPHA": ((10, 10), "MID", "unincorporated")}, "owner MID has no create_state in the state")
+    types_refused({"STATE_ALPHA": ((10, 10), "REI", "unincorporated")}, "emits no create_state", tags_={"MID", "UNO"})
+    assert len(sh.check_state_types({"STATE_GONE": ((9, 9), "REI", "unincorporated"),
+                                     "STATE_ALPHA": ((77, 77), "REI", "unincorporated")}, adoc, by_file, tags)) == 2, \
+        "every row is reported, not just the first"
+    try:
+        sh.plan(adoc, by_file, tags, aseed, cl, {"STATE_ALPHA": ((10, 10), "MID", "unincorporated")})
+    except so.OwnershipError as exc:
+        assert "STATE_ALPHA" in str(exc) and "no create_state" in str(exc), exc
+    else:
+        raise AssertionError("plan() must refuse a state type on an owner with no create_state there")
+    # the emitted text differs from the config: not regenerated, dropped, moved to another owner, doubled, extra
+    def types_differ(texts_: dict, cfg: dict = ty) -> None:
+        e, _ = sh.check(texts_, adoc, by_file, tags, aseed, ids, cl, cfg)
+        assert any("differs from state_types.json" in x for x in e), e
+
+    types_differ(ctx)
+    types_differ({**ttx, "03_mainland.txt": ctx["03_mainland.txt"]})
+    types_differ({**ttx, "01_driftland.txt": ttx["01_driftland.txt"].replace(
+        "\t\t\tcountry = c:MID\n\t\t\tstate_type = unincorporated\n", "\t\t\tcountry = c:MID\n").replace(
+        "\t\t\tcountry = c:REI\n", "\t\t\tcountry = c:REI\n\t\t\tstate_type = unincorporated\n")})
+    types_differ({**ttx, "03_mainland.txt": ttx["03_mainland.txt"].replace(
+        "\t\t\tstate_type = unincorporated\n", "\t\t\tstate_type = unincorporated\n\t\t\tstate_type = unincorporated\n")})
+    types_differ(ttx, {})
+    # the structural refusals of the loader, each naming its row
+    for frag, text in (
+            ("unknown state_type", '{"states": {"STATE_A": {"anchor": null, "owner": "REI", "state_type": "treaty_port"}}}'),
+            ("'owner' must be a tag", '{"states": {"STATE_A": {"anchor": null, "owner": "", "state_type": "unincorporated"}}}'),
+            ("must be exactly", '{"states": {"STATE_A": {"anchor": null, "state_type": "unincorporated"}}}'),
+            ("anchor must be", '{"states": {"STATE_A": {"anchor": [1], "owner": "REI", "state_type": "unincorporated"}}}'),
+            ("duplicate key", '{"states": {"STATE_A": {"anchor": null, "owner": "REI", "state_type": "unincorporated"}, '
+                              '"STATE_A": {"anchor": null, "owner": "MID", "state_type": "unincorporated"}}}'),
+            ("'states' object", '{"stats": {}}'),
+            ("unknown top-level", '{"states": {}, "extra": 1}')):
+        try:
+            sh.parse_state_types_config(text)
+        except so.OwnershipError as exc:
+            assert frag in str(exc), f"expected {frag!r} in {exc}"
+        else:
+            raise AssertionError(f"parse_state_types_config must refuse {frag!r}")
+
+
 def _selfcheck_country_history(ownership_doc: dict) -> None:
     """Starting country setup (#6375), on the golden assignment of
     :func:`_selfcheck_state_ownership` (owners REI and MID, plus UNO for the
