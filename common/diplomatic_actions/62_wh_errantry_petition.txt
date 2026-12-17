@@ -5,7 +5,8 @@
 # enemy on the map. Shape of vanilla's expel_diplomats (01_expel_diplomats.txt: no approval, accept_effect, ai block;
 # diplomatic_action.md). The petition travels as variables on the King, not saved scopes, so his event reads them
 # however late he answers within the 30 days. Canon frame: Louen's knights press him for an Errantry War on Mousillon
-# (2500-02). INVENTED: every rule and number (rows 1-3, 8 and 9).
+# (2500-02); [#14212] such a war is an ordinary conquest, and the Redemption comes only through Mallobaude's war.
+# INVENTED: every rule and number (rows 1-3, 8 and 9).
 wh_petition_errantry_war = {
 	groups = {
 		general
@@ -21,16 +22,13 @@ wh_petition_errantry_war = {
 		wh_is_bretonnian_duke = yes
 	}
 
-	potential = {	# row 2: a fitting enemy for the King (the play's own rule; during the ten-year wait, only Mousillon)
+	potential = {	# row 2: a fitting enemy for the King (the play's own rule; hidden during the ten-year wait, [#14212] Mousillon too)
 		NOT = { is_subject_type = subject_type_wh_royal_duchy }	# [#12826] the King's own duchy never petitions him
 		overlord ?= { wh_is_errantry_war_target = yes }
 		scope:target_country = {
 			NOT = { is_subject_of = root.overlord }
 		}
-		trigger_if = {
-			limit = { has_global_variable = wh_errantry_war_cooldown }
-			c:MOU ?= scope:target_country
-		}
+		NOT = { has_global_variable = wh_errantry_war_cooldown }
 	}
 
 	possible = {

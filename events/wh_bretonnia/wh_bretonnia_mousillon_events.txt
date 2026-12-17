@@ -5,39 +5,14 @@
 # (2026-12-11): "the king should have to pay for it (or pass the payment off to the dules), but there shouldnt be a
 # progress bar. instead, the king and his dukes should get a decaying defensive bonus at the start of any war declared
 # on them by mousillon"; the price of passing it (11:30): "relations hit and liberty desire increase". Canon frame: the
-# Cordon Sanitaire (BotD pp.19-22). Every number is INVENTED. No randomness. .5 (the Redemption proclaimed) and .6
-# (Mousillon redeemed) are phase 3 and ending 4a, which run through the Errantry War (#12196):
-# wh_mousillon_redemption_begins and the spoils event wh_errantry_war.20. Ids .2, .3, .4, .7 and .8 are retired with the
-# stirring and are not reused. [#14104] .1 (the yearly "Who keeps the towers?") is retired too and not reused: the
+# Cordon Sanitaire (BotD pp.19-22). Every number is INVENTED. No randomness. .6 (Mousillon redeemed) is ending 4a, which
+# [#14212] runs only through Mallobaude's war (the King's goal wh_redeem_mousillon, then wh_bretonnia_mallobaude.15). Ids
+# .2, .3, .4, .7 and .8 are retired with the stirring, and [#14212] .5 (the Errantry War's Redemption proclaimed) with
+# phase 3; none is reused. [#14104] .1 (the yearly "Who keeps the towers?") is retired too and not reused: the
 # buttons on the Cordon's two journals choose who pays (common/scripted_buttons/wh_bretonnia_cordon_buttons.txt).
 # Effects confirmed in docs/effects.log: set_global_variable, remove_global_variable, trigger_event, hidden_effect (1966),
 # every_country, change_relations (702), add_liberty_desire (286).
 # Trigger confirmed in docs/triggers.log: has_global_variable, has_variable (3277, #14104).
-
-# Phase 3: the King's Errantry War rides against Mousillon (wh_mousillon_redemption_begins, when the war begins).
-wh_bretonnia_mousillon.5 = {
-	type = country_event
-	placement = root
-
-	title = wh_bretonnia_mousillon.5.t
-	desc = wh_bretonnia_mousillon.5.d
-	flavor = wh_bretonnia_mousillon.5.f
-
-	event_image = {
-		video = "unspecific_military_parade"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
-
-	duration = 3
-
-	option = {
-		name = wh_bretonnia_mousillon.5.a
-		default_option = yes
-	}
-}
 
 # 4a: Mousillon is redeemed and restored as the fourteenth dukedom (the journal's outcome, after wh_mousillon_restore).
 wh_bretonnia_mousillon.6 = {
