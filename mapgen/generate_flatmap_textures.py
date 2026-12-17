@@ -36,7 +36,13 @@ average in **linear light** re-encoded to sRGB, because the land-mask sampler is
 stripes. An odd dimension drops its last row/column before halving.
 
 Deterministic: the only randomness is ``numpy.random.Generator(PCG64(SEED))``.
-The distance transform does not wrap in x (``should_wrap_x = no``).
+The map wraps in x (``should_wrap_x = yes`` in ``map_data/heightmap.heightmap``), so
+the distance transforms run on the mask padded by ``WRAP_PAD`` px from the opposite
+edge (``edt_wrap_x``) and the coarse mottling is made periodic in x (``periodic_x``),
+leaving no seam where the east edge meets the west (#14013). Away from the edge bands
+the wrap moves only distances above ``WRAP_PAD``, where the halo is under 0.02 levels;
+on our coastline level 0 more than ``WRAP_PAD`` px from both edges came out
+byte-identical (2026-12-17).
 
 Usage::
 
@@ -95,6 +101,7 @@ COAST_LINE_PX = 2.0
 VIGNETTE = 0.07           # edge darkening fraction
 GRAIN_COARSE = 3.0        # +/- levels, ~64 px features
 GRAIN_FINE = 2.0          # +/- levels, per pixel (also the BC1 dither)
+WRAP_PAD = 512            # canvas px: x-wrap margin of the distances and the coarse mottling (#14013)
 
 # DDS container constants (DDS_HEADER, 124 bytes after the 4-byte magic).
 DDSD_CAPS, DDSD_HEIGHT, DDSD_WIDTH = 0x1, 0x2, 0x4
@@ -216,14 +223,49 @@ def mask_rgb(land: np.ndarray, *, flip_v: bool = False) -> np.ndarray:
     return np.ascontiguousarray(np.repeat(v[:, :, None], 3, axis=2))
 
 
+def edt_wrap_x(mask: np.ndarray) -> np.ndarray:
+    """``distance_transform_edt`` with the map wrapped in x (#14013).
+
+    The mask is padded by ``WRAP_PAD`` columns from the opposite edge, so a pixel near
+    one edge sees features across the join; y is not wrapped. A pixel farther than
+    ``WRAP_PAD`` from both edges changes only where its nearest feature is farther than
+    ``WRAP_PAD`` away.
+    """
+    p = min(WRAP_PAD, mask.shape[1])
+    padded = np.pad(mask, ((0, 0), (p, p)), mode="wrap")
+    return ndimage.distance_transform_edt(padded)[:, p:-p]
+
+
+def periodic_x(field: np.ndarray, pad: int) -> np.ndarray:
+    """Make a smooth field periodic in x by changing only its last ``pad`` columns (#14013).
+
+    Those columns are cross-faded (smoothstep) toward the mirror image of columns
+    ``pad .. 1``, so column W-1 holds column 1's value and runs on into column 0. The
+    mix is divided by ``sqrt((1 - t)^2 + t^2)`` so the two independent fields keep the
+    field's spread mid-band. Every other column is returned unchanged.
+    """
+    w = field.shape[1]
+    p = min(pad, w // 2)
+    t = np.arange(1, p + 1, dtype=np.float32) / np.float32(p)
+    t = t * t * (np.float32(3.0) - np.float32(2.0) * t)
+    out = field.copy()
+    mix = (np.float32(1.0) - t) * field[:, w - p:] + t * field[:, p:0:-1]
+    out[:, w - p:] = mix / np.sqrt((np.float32(1.0) - t) ** 2 + t * t)
+    return out
+
+
 def _grain(shape: tuple[int, int], rng: np.random.Generator) -> np.ndarray:
-    """Coarse paper mottling plus fine grain, in sRGB levels (float32, mean ~0)."""
+    """Coarse paper mottling plus fine grain, in sRGB levels (float32, mean ~0).
+
+    The coarse field is made periodic in x (``periodic_x``, #14013); the fine grain is
+    i.i.d. per pixel, so it makes no seam."""
     h, w = shape
     ch, cw = max(2, h // 64 + 2), max(2, w // 64 + 2)
     coarse = rng.standard_normal((ch, cw)).astype(np.float32)
     coarse = ndimage.gaussian_filter(coarse, 1.0, mode="nearest")
     coarse = np.asarray(Image.fromarray(coarse).resize((cw * 64, ch * 64), Image.BICUBIC))[:h, :w]
     coarse = coarse / max(float(coarse.std()), 1e-6)
+    coarse = periodic_x(coarse, WRAP_PAD)
     fine = rng.standard_normal((h, w)).astype(np.float32)
     return coarse * GRAIN_COARSE * 0.5 + fine * GRAIN_FINE * 0.5
 
@@ -231,8 +273,8 @@ def _grain(shape: tuple[int, int], rng: np.random.Generator) -> np.ndarray:
 def flatmap_rgb(land: np.ndarray) -> np.ndarray:
     h, w = land.shape
     rng = np.random.Generator(np.random.PCG64(SEED))
-    d_sea = ndimage.distance_transform_edt(~land).astype(np.float32)   # sea px -> nearest land
-    d_land = ndimage.distance_transform_edt(land).astype(np.float32)   # land px -> nearest sea
+    d_sea = edt_wrap_x(~land).astype(np.float32)   # sea px -> nearest land
+    d_land = edt_wrap_x(land).astype(np.float32)   # land px -> nearest sea
     halo = HALO_STRENGTH * np.exp(-d_sea / HALO_REACH_PX)
     halo[land] = 0.0
     coast = np.clip(1.0 - np.minimum(d_sea, d_land) / COAST_LINE_PX, 0.0, 1.0)
@@ -291,6 +333,27 @@ def write_preview(flat: np.ndarray, land: np.ndarray) -> None:
 # Self-test and main
 # ---------------------------------------------------------------------------
 
+JOIN_TOL = 1.0            # levels: selftest bound on join_excess
+
+
+def join_excess(a: np.ndarray, k: int = 8) -> float:
+    """Worst per-row excess, in levels, of the step across the x join over the steps beside it.
+
+    Rows are smoothed over 9 and columns averaged in blocks of ``k``, so per-texel grain
+    does not count (the #14013 measure): join = |first block - last block|, inner = the
+    larger step from each edge block to its inner neighbour, max over channels and rows.
+    """
+    a = np.asarray(a, dtype=np.float32)
+    if a.ndim == 2:
+        a = a[:, :, None]
+    a = ndimage.uniform_filter1d(a, 9, axis=0)
+    e1, e0 = a[:, -2 * k:-k].mean(1), a[:, -k:].mean(1)
+    w0, w1 = a[:, :k].mean(1), a[:, k:2 * k].mean(1)
+    join = np.abs(w0 - e0)
+    inner = np.maximum(np.abs(e0 - e1), np.abs(w1 - w0))
+    return float((join - inner).max())
+
+
 def selftest() -> int:
     t0 = time.time()
     h, w = 32, 64
@@ -316,6 +379,12 @@ def selftest() -> int:
     assert abs(int(to_srgb8(halve_linear(to_linear(pair)))[0, 0, 0]) - 188) <= 1
     # determinism
     assert flatmap_rgb(land).tobytes() == flatmap_rgb(land).tobytes()
+    # date-line wrap (#14013): an island 30 px from the west edge; the step across the join
+    # must be no larger than the steps beside it
+    jl = np.zeros((128, 2048), dtype=bool)
+    jl[40:88, 30:90] = True
+    excess = join_excess(flatmap_rgb(jl))
+    assert excess <= JOIN_TOL, f"flatmap join steps {excess:.2f} levels above the edge bands"
     log("selftest ok", t0)
     return 0
 

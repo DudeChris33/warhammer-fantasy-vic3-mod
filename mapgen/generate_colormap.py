@@ -16,8 +16,10 @@ tint and ground always agree and neither carries Earth:
 
 1. per pixel, ``tint = sum_k intensity_k / 255 * TINT[index_k]`` over the three slots
    (256-row blocks, float32);
-2. a Gaussian blur of ``TINT_BLUR_PX`` canvas px, ``mode="nearest"`` (no x wrap,
-   ``should_wrap_x = no``);
+2. a Gaussian blur of ``TINT_BLUR_PX`` canvas px, ``mode="nearest"``. The map wraps
+   in x (``should_wrap_x = yes`` in ``map_data/heightmap.heightmap``) but this blur
+   does not: the west/east join measured clean on 2026-12-15 (#14013), so it is left
+   as it is;
 3. a Pillow bicubic stretch from the 8192x3616 canvas to vanilla's 8192x4096 (the
    texture covers the whole map by UV, north at row 0, so the 4096 rows are the 3616
    canvas rows stretched);

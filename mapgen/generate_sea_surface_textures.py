@@ -60,8 +60,11 @@ vanish in it anyway; a second depth-driven texture would add a second variable t
 visual verdict; flow is out of scope by Chris; coast distance is about the coast.
 
 DDS container, mip chains and Pillow's DXT5 encoder come from ``worldgen/dds.py``.
-Distances are in canvas pixels and do not wrap in x (``should_wrap_x = no``, as in
-``generate_flatmap_textures.py``). Deterministic: the only randomness is
+Distances are in canvas pixels. The map wraps in x (``should_wrap_x = yes`` in
+``map_data/heightmap.heightmap``), so the distance transforms, the foam and flow blurs
+and the flow gradient wrap in x, and the water-colour mottling is made periodic in x,
+with ``generate_flatmap_textures.py``'s ``edt_wrap_x`` and ``periodic_x``: no seam where
+the east edge meets the west (#14013). Deterministic: the only randomness is
 ``numpy.random.Generator(PCG64(SEED))``.
 
 Usage::
@@ -96,6 +99,7 @@ from config import canvas_frame  # noqa: E402
 from measure_vanilla_frame import VANILLA_ROOT  # noqa: E402
 from worldgen import dds, raster  # noqa: E402
 from generate_sea_depth import LEVEL_SCALE as DEPTH_LEVEL_SCALE, OUT_PATH as DEPTH_PATH  # noqa: E402
+from generate_flatmap_textures import JOIN_TOL, WRAP_PAD, edt_wrap_x, join_excess, periodic_x  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -177,7 +181,7 @@ def log(msg: str, t0: float | None = None) -> None:
 # ---------------------------------------------------------------------------
 
 def distances(land: np.ndarray, lake: np.ndarray) -> dict[str, np.ndarray]:
-    """Euclidean distance fields at canvas resolution (float32 px, no wrap in x).
+    """Euclidean distance fields at canvas resolution (float32 px, wrapped in x, #14013).
 
     ``d_water``: a water pixel's distance to land (0 on land). ``d_land``: a land
     pixel's distance to the nearest water (0 on water). ``d_sea``: distance to the
@@ -186,9 +190,9 @@ def distances(land: np.ndarray, lake: np.ndarray) -> dict[str, np.ndarray]:
     water = ~land
     sea = water & ~lake
     return {
-        "d_water": ndimage.distance_transform_edt(water).astype(np.float32),
-        "d_land": ndimage.distance_transform_edt(land).astype(np.float32),
-        "d_sea": ndimage.distance_transform_edt(sea).astype(np.float32),
+        "d_water": edt_wrap_x(water).astype(np.float32),
+        "d_land": edt_wrap_x(land).astype(np.float32),
+        "d_sea": edt_wrap_x(sea).astype(np.float32),
     }
 
 
@@ -246,7 +250,7 @@ def watercolor_level0(land: np.ndarray, lake: np.ndarray, d: dict[str, np.ndarra
     land_t = np.clip(d_land / LAND_RAMP_PX, 0.0, 1.0)
 
     rng = np.random.Generator(np.random.PCG64(SEED))
-    noise = fractal_noise(rng, (h2, w2), NOISE_CELLS, NOISE_AMPS)
+    noise = periodic_x(fractal_noise(rng, (h2, w2), NOISE_CELLS, NOISE_AMPS), WRAP_PAD // WATERCOLOR_FACTOR)
     fade = block_mean(np.clip(d_water / NOISE_FADE_PX, 0.0, 1.0), WATERCOLOR_FACTOR)
     x = sea_level_eff(depth, d_water)
 
@@ -273,7 +277,7 @@ def foam_level0(d_sea: np.ndarray) -> np.ndarray:
     is 0 on land and lakes), so land and lake texels are exactly 0 as in vanilla.
     """
     f = np.clip((block_mean(d_sea, FOAM_FACTOR) - FOAM_LO_PX) / (FOAM_HI_PX - FOAM_LO_PX), 0.0, 1.0)
-    f = ndimage.gaussian_filter(f, FOAM_SIGMA, mode=("constant", "nearest"), cval=0.0).astype(np.float32)
+    f = ndimage.gaussian_filter(f, FOAM_SIGMA, mode=("constant", "wrap"), cval=0.0).astype(np.float32)
     sea_frac = block_mean((d_sea > 0).astype(np.float32), FOAM_FACTOR)
     f = f * sea_frac
     out = np.empty(f.shape + (4,), dtype=np.float32)
@@ -293,8 +297,9 @@ def flow_level0(land: np.ndarray, d: dict[str, np.ndarray]) -> np.ndarray:
     k = FLOW_FACTOR
     d_water, d_land = d["d_water"], d["d_land"]
     lf = block_mean(land.astype(np.float32), k)
-    b = ndimage.gaussian_filter(lf, FLOW_BLUR, mode="nearest")
-    gy, gx = np.gradient(b)
+    b = ndimage.gaussian_filter(lf, FLOW_BLUR, mode=("nearest", "wrap"))
+    gy = np.gradient(b, axis=0)
+    gx = (np.roll(b, -1, axis=1) - np.roll(b, 1, axis=1)) / 2.0   # central difference, wrapped in x
     east, north = gx, -gy
     gn = np.hypot(east, north)
     ok = gn > GRAD_EPS
@@ -687,7 +692,10 @@ def selftest() -> int:
     assert (foam[:, :, 0][fblk == 1.0] == 0).all(), "foam R is not exactly 0 on all-land texels"
     assert (foam[:, :, 0][fblk_lake == 1.0] == 0).all(), "foam R is not exactly 0 on lake texels"
     assert (foam[:, :, 0][fblk + fblk_lake == 1.0] == 0).all(), "foam R is not 0 on texels with no sea"
-    assert foam[:, -1, 0].max() > 50, "foam is not high in open sea"
+    # the map wraps in x (#14013), so the east edge borders the west-half land: foam peaks
+    # mid-sea, 64 px from land both ways; open sea far from land is checked in 6
+    mid_sea = foam[h // 8:-h // 8, (128 + 64) // FOAM_FACTOR, 0]
+    assert (mid_sea > foam[h // 8:-h // 8, -1, 0]).all(), "foam does not peak mid-sea"
     assert (foam[:, :, 3] == 255).all()
 
     # 5. Depth (#11807): north half of the sea deep (level 0), south half shelf (level 5).
@@ -710,6 +718,23 @@ def selftest() -> int:
     wo = watercolor_level0(land, lake, d, other)
     no_sea = block_mean((~land & ~lake).astype(np.float32), WATERCOLOR_FACTOR) == 0
     assert no_sea.any() and (wo[no_sea] == wd[no_sea]).all(), "land or lake texels read the depth layer"
+
+    # 6. Date-line wrap (#14013): an island 32 px from the west edge of a 2048x256 mask; the
+    # step across the x join must be no larger than the steps beside it, in every texture.
+    jl = np.zeros((256, 2048), dtype=bool)
+    jl[96:160, 32:96] = True
+    jlake = np.zeros_like(jl)
+    jw = make_levels(jl, jlake, np.full(jl.shape, 2.5, dtype=np.float32))
+    # blocks of 8 texels; 2 for the 1/8-scale flowmap, whose 8-texel block (64 canvas px)
+    # would hold the island's coast itself
+    for name, arr, k in (("watercolor", jw["watercolor"][:, :, :3], 8),
+                         ("foam", jw["foam"][:, :, :1], 8),
+                         ("flowmap", jw["flowmap"][:, :, :3], 2),
+                         ("coast", jw["coast"] * 255.0, 8)):
+        excess = join_excess(arr, k)
+        assert excess <= JOIN_TOL, f"{name} join steps {excess:.2f} levels above the edge bands"
+    open_sea = jw["foam"][64 // FOAM_FACTOR:-64 // FOAM_FACTOR, 1024 // FOAM_FACTOR, 0]
+    assert open_sea.min() > 50, "foam is not high in open sea"
     log("selftest ok", t0)
     return 0
 
