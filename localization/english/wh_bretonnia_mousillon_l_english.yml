@@ -51,19 +51,26 @@
  wh_bretonnia_mousillon.9.f:0 "\"Two dozen towers, and every one of them a shield.\""
  wh_bretonnia_mousillon.9.a:0 "Man the walls"
 
- # Part 2: ending 4a (Mousillon restored; [#14212] through Mallobaude's war only, phase 3's keys are gone). Source: "a wasteland, to be redeemed by Errantry"
+ # Part 2: phase 3 (the Redemption) and ending 4a (Mousillon restored; [#14212] through Mallobaude's war, or an Errantry War once he has failed). Source: "a wasteland, to be redeemed by Errantry"
  # (the King's declaration of 2300, as the epic dossier cites it); no duke since Maldred (2300). The restoration and every
  # rule are INVENTED; invented wording.
  wh_mousillon_status_cordon:0 "The towers stand, and the crown and its dukes pay to keep them manned."
+ wh_mousillon_status_redemption:0 "The Redemption rides: the King's Errantry War is carried into Mousillon."
  wh_mousillon_redeemed_tt:0 "Mousillon is redeemed and held of the crown by a new duke"
   # invented (#13587: the journal's silent close and its completion effect, one sentence each)
  wh_mousillon_cordon_fallen_tt:0 "We no longer hold the crown of Bretonnia, or Mousillon no longer stands apart from the realm"
  wh_mousillon_cordon_lifted_tt:0 "The cordon about Mousillon comes down: neither the crown nor the border dukes pay for its towers any longer"
+ wh_errantry_war_20_redeem_mousillon:0 "Redeem Mousillon: name a new duke"
+ wh_errantry_war_20_redeem_mousillon_tt:0 "Castle Mousillon becomes a dukedom again, the fourteenth, held of the crown by our most decorated knight. The new duke claims the old lands of Mousillon that Lyonesse holds. Any other land the war won stays with the crown."
  wh_mousillon_redeemed:0 "Mousillon Redeemed"
  wh_mousillon_redeemed_desc:0 "The King has done what no king has done since Maldred fell: the cursed dukedom is cleansed and has a duke again."
 
- # [#14212] .6.d reworded, invented wording
+ wh_bretonnia_mousillon.5.t:0 "The Redemption of Mousillon"
+ wh_bretonnia_mousillon.5.d:0 "Two centuries ago a king declared Mousillon a wasteland, to be redeemed by Errantry. Today the heralds cry the Errantry War at every castle gate, and its banner points at the cursed dukedom. The knights have their answer: they ride past the towers of the cordon, into the swamp."
+ wh_bretonnia_mousillon.5.f:0 "\"Let the Lady judge who comes back.\""
+ wh_bretonnia_mousillon.5.a:0 "For the Lady and the King!"
+ # [#14212] .6.d reworded for both roads, invented wording
  wh_bretonnia_mousillon.6.t:0 "Mousillon Redeemed"
- wh_bretonnia_mousillon.6.d:0 "The towers of the cordon are coming down. A knight of the King now holds Castle Mousillon as its duke, the first duke of the crown since Maldred. Bretonnia has fourteen dukedoms again, and the knights who rode against Mallobaude sing of it in every hall."
+ wh_bretonnia_mousillon.6.d:0 "The towers of the cordon are coming down. A knight of the King now holds Castle Mousillon as its duke, the first duke of the crown since Maldred. Bretonnia has fourteen dukedoms again, and the knights who rode to its Redemption sing of it in every hall."
  wh_bretonnia_mousillon.6.f:0 "\"The wasteland is redeemed. Now it must be ruled.\""
  wh_bretonnia_mousillon.6.a:0 "Long live the Duke of Mousillon"

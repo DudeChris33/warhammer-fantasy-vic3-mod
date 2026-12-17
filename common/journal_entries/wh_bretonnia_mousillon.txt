@@ -13,9 +13,9 @@
 # wh_cordon_dukes_pay and wh_cordon_unpaid; a duke's cut is his country variable wh_cordon_cut. The King's choice is
 # locked for a year after each press (wh_cordon_lock). Any war Mousillon starts on the King or a duke breaks first on
 # the towers (wh_cordon_holds, from common/on_actions/wh_bretonnia_mousillon_on_actions.txt). It ends when Mousillon is
-# redeemed and restored under a new duke (4a: [#14212] only when the King wins Mallobaude's war with his goal
-# wh_redeem_mousillon, through wh_bretonnia_mallobaude.15), or silently on a crown pass or when Mousillon falls any other
-# way (a won Errantry War on it is an ordinary conquest; Chris, 2026-12-16 23:47). Canon frame: the Cordon (BotD pp.19-22); "a wasteland, to be redeemed
+# redeemed and restored under a new duke (4a: [#14212] through Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed); the King's goal wh_redeem_mousillon through
+# wh_bretonnia_mallobaude.15, or the Errantry War's spoils event wh_errantry_war.20), or silently on a crown pass or
+# when Mousillon falls any other way (then a won Errantry War on it is an ordinary conquest). Canon frame: the Cordon (BotD pp.19-22); "a wasteland, to be redeemed
 # by Errantry" (2300). Mousillon is lawless (#13372), an opponent only, with no journal of its own. Every rule and number
 # is INVENTED. Effects and triggers: the # #12199 sections of common/scripted_effects/02_wh_bretonnia_effects.txt and
 # common/scripted_triggers/07_wh_bretonnia_triggers.txt.
@@ -38,8 +38,12 @@ je_wh_bretonnia_mousillon = {
 		wh_cordon_apply = yes
 	}
 
-	status_desc = {	# [#14212] the Errantry War's "Redemption rides" status is gone
+	status_desc = {	# phase 3: the Redemption rides while an Errantry War against Mousillon runs ([#14212] once Mallobaude has failed)
 		first_valid = {
+			triggered_desc = {
+				desc = wh_mousillon_status_redemption
+				trigger = { has_global_variable = wh_mousillon_redemption_war }
+			}
 			triggered_desc = {
 				desc = wh_mousillon_status_cordon
 				trigger = { always = yes }
@@ -79,7 +83,7 @@ je_wh_bretonnia_mousillon = {
 	}
 
 	# 4a: Mousillon is redeemed and a new duke holds it of the crown (wh_mousillon_restore, [#14212] from
-	# wh_bretonnia_mallobaude.15 after Mallobaude's war): the cordon comes down for good (wh_bretonnia_mousillon.6).
+	# wh_bretonnia_mallobaude.15 after Mallobaude's war, or the spoils event wh_errantry_war.20 once he has failed): the cordon comes down for good (wh_bretonnia_mousillon.6).
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header

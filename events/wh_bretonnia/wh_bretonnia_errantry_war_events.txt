@@ -261,8 +261,17 @@ wh_errantry_war.20 = {
 		wh_errantry_grant_spoils = yes
 		ai_chance = { base = 20 }
 	}
-	# [#14212] #12199's option (e), "Redeem Mousillon", is gone: a won Errantry War on Mousillon is an ordinary conquest,
-	# and the Redemption comes only through Mallobaude's war (wh_bretonnia_mallobaude.15).
+
+	option = {	# [#12199] (e) Mousillon taken: redeem it as the fourteenth dukedom under a new duke (ending 4a)
+		name = wh_errantry_war_20_redeem_mousillon
+		trigger = {
+			wh_may_redeem_mousillon = yes
+			wh_mallobaude_has_failed = yes	# [#14212] the Errantry road opens only once he has failed to start his war
+		}
+		custom_tooltip = wh_errantry_war_20_redeem_mousillon_tt
+		wh_mousillon_restore = yes
+		ai_chance = { base = 200 }
+	}
 }
 
 # The King's Gift (row C). Root: the duke who was granted the spoils.

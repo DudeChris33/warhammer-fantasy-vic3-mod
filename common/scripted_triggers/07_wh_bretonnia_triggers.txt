@@ -342,15 +342,17 @@ wh_borders_mousillon = {
 # gates the journal's hidden invalid outcome and its re-apply, the duke journals' close (#14104), the war bonus
 # (wh_mousillon_war_on_the_crown). A redeemed Mousillon (a duke of the crown again, #12199 phase 4a) ends it, and so
 # does the 4a ending (wh_mousillon_cordon_ended), so a crown move (#12197) never reopens it.
-# Part 2 (phase 4a) keeps it true in two more cases, so the journal is still open when Mousillon is restored: for
-# thirty days after Mallobaude's war is won by the King (wh_mousillon_redemption_grace, set by wh_mallobaude_redeemed),
+# Part 2 (phase 3 and 4a) keeps it true in three more cases, so the journal is still open when Mousillon is restored:
+# while a Redemption war runs (wh_mousillon_redemption_war; Mousillon may fall at the peace, days before the war is
+# closed), for thirty days after it ends or after Mallobaude's war is won by the King (wh_mousillon_redemption_grace),
 # and once Mousillon is redeemed (wh_mousillon_restored), until the journal's 4a outcome closes it. [#14212] The
-# Redemption is the King's goal in Mallobaude's war only; the Errantry War's Redemption marker is gone.
+# Redemption comes through Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed).
 wh_mousillon_cordon_stands = {
 	wh_holds_bretonnian_crown = yes
 	NOT = { has_global_variable = wh_mousillon_cordon_ended }
 	OR = {
 		c:MOU ?= { wh_is_bretonnian_duke = no }
+		has_global_variable = wh_mousillon_redemption_war
 		has_global_variable = wh_mousillon_redemption_grace
 		has_global_variable = wh_mousillon_restored
 	}
@@ -372,9 +374,10 @@ wh_mousillon_war_on_the_crown = {
 	global_var:wh_bretonnian_crown_holder ?= { wh_mousillon_cordon_stands = yes }
 }
 
-# Country scope (the King, in wh_bretonnia_mallobaude.15). Ending 4a may be chosen: the King's goal in Mallobaude's war
-# took Castle Mousillon, Mousillon fell with it (its tag is free for the new duke), and the King still holds the state.
-# [#14212] Mallobaude's war is the only road; no Errantry War option reads it.
+# Country scope (the King, in wh_bretonnia_mallobaude.15 or wh_errantry_war.20). Ending 4a may be chosen: the King's goal
+# in Mallobaude's war, or an Errantry War, took Castle Mousillon, Mousillon fell with it (its tag is free for the new
+# duke), and the King still holds the state. [#14212] The Errantry option (e) adds wh_mallobaude_has_failed itself;
+# the gate is not here, since .15 reads this trigger too.
 wh_may_redeem_mousillon = {
 	NOT = { exists = c:MOU }
 	NOT = { has_global_variable = wh_mousillon_cordon_ended }
@@ -488,7 +491,7 @@ wh_may_proclaim_errantry_war = {
 # his dukes, or be reachable by sea: both coastal (Chris, row 2: "can be invaded via the sea (such as araby)"). Araby
 # joins by its culture's heritage group when its realms exist (row 13, #12203). [#14212] Mousillon stays a target
 # (Chris, 2026-12-17 09:03); the start truce (#14179, read through #14128's wh_errantry_war_no_truce) holds it off until
-# 2522, and a won war gives only the ordinary spoils: no option restores it.
+# 2522. A won war on it is the Redemption only through Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed); otherwise it gives the ordinary spoils.
 wh_is_errantry_war_target = {
 	scope:target_country = {
 		wh_is_bretonnian_duke = no
@@ -818,4 +821,18 @@ wh_duke_leans_to_mallobaude = {
 		c:ART ?= this
 		liberty_desire >= 75
 	}
+}
+
+# #14212 Any scope. Mallobaude has failed to start his war (Chris, 2026-12-17 14:14: "by \"fails to take over\", I
+# should have said \"fails to start his war\""): he arrived, never declared (wh_mallobaude_war_declared is never
+# cleared), the Black Grail's civil war is not running, and no living Mallobaude serves Mousillon. That covers his death
+# before his claim (wh_mousillon_lordship_settles), a lost civil war (wh_mallobaude_rising_failed) and his death ruling
+# Mousillon before he declares. Read live, so no variable is set where he fails: his death of age has no effect of ours
+# to hook. Read by wh_errantry_war_begin (the Redemption marker) and wh_errantry_war.20 option (e). Triggers confirmed
+# in docs/triggers.log: has_global_variable (2548), exists (1925); event target c (docs/event_targets.log:615).
+wh_mallobaude_has_failed = {
+	has_global_variable = wh_mallobaude_arrived
+	NOT = { has_global_variable = wh_mallobaude_war_declared }
+	NOT = { exists = c:MBG }
+	NOT = { c:MOU ?= { wh_mallobaude_serves_mousillon = yes } }
 }

@@ -5,7 +5,8 @@
 # enemy on the map. Shape of vanilla's expel_diplomats (01_expel_diplomats.txt: no approval, accept_effect, ai block;
 # diplomatic_action.md). The petition travels as variables on the King, not saved scopes, so his event reads them
 # however late he answers within the 30 days. Canon frame: Louen's knights press him for an Errantry War on Mousillon
-# (2500-02); [#14212] such a war is an ordinary conquest, and the Redemption comes only through Mallobaude's war.
+# (2500-02); [#14212] such a war is the Redemption only once Mallobaude has failed to start his war
+# (wh_mallobaude_has_failed), else an ordinary conquest.
 # INVENTED: every rule and number (rows 1-3, 8 and 9).
 wh_petition_errantry_war = {
 	groups = {

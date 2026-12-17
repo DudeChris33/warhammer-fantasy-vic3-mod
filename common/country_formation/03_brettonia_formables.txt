@@ -20,7 +20,7 @@
 # Lyonesse's Mousillon; not the Massif Orcal, Castle Mousillon or the Forgotten Isles. The formation counts only states
 # the former owns, and the dukes' land is the road's own count, so the fraction is set to what nine absorptions are sure
 # to reach: the crown's 2 plus the nine smallest duchies' 12 is 14 of 24 (0.58); 0.55 asks for 14 (Challenge 1).
-# A Mousillon redeemed by #12199's ending 4a ([#14212] restored by Mallobaude's war only) is not on the list yet.
+# A Mousillon redeemed by #12199's ending 4a ([#14212] restored through Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed)) is not on the list yet.
 BRE = {
 	states = {
 		STATE_AQUITAINE
