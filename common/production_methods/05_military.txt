@@ -158,7 +158,32 @@ pm_samurai_training = {
 	}
 	unlocking_laws = {
 		law_warrior_caste
-		law_knights_vow  # [#13341]
+	}
+	building_modifiers = {
+		unscaled = {
+			building_training_rate_add = 25
+		}
+
+		level_scaled = {
+			building_training_rate_add = 5
+		}
+	}
+}
+
+# [#14182] Knightly Retinues: Bretonnia's own copy of pm_samurai_training (above), unlocked only by the Knight's Vow
+# (common/laws/00_army_model.txt, #13341), which disallows every other method of pmg_training. Same ratios and rates as
+# samurai; the icon is vanilla's horseman, which the vow leaves unused by disallowing pm_general_training.
+pm_wh_knightly_training = {
+	texture = "gfx/interface/icons/production_method_icons/cavalry.dds"
+
+	is_hidden_when_unavailable = yes
+
+	profession_ratio = {
+		soldiers = 75
+		officers = 25
+	}
+	unlocking_laws = {
+		law_knights_vow
 	}
 	building_modifiers = {
 		unscaled = {

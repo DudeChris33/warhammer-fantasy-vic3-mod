@@ -5,6 +5,7 @@
 	production_methods = {
 		pm_no_organization
 		pm_samurai_training
+		pm_wh_knightly_training  # [#14182]
 		pm_general_training
 		pm_advanced_tactics_training
 		pm_training_streamlining
