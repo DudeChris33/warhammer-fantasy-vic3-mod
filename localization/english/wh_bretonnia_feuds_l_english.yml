@@ -66,7 +66,7 @@
  wh_tournament_status_war:0 "The realm is at war: the tournaments are paused, and this New Year brings neither cost nor grievance."
  wh_tournament_cancel_button:0 "Cancel the tournaments"
  wh_tournament_cancel_button_desc:0 "Keep the crown's purse closed. The dukes will notice the empty lists."
- wh_tournament_cancel_button_tt:0 "From now on, each New Year: no tournament, so we no longer pay #N 0.1%#! of our GDP, every duke's liberty desire no longer falls by #P 3#! but rises by #N 1#!, and no feud is laid to rest. Nothing happens in a year we are at war."
+ wh_tournament_cancel_button_tt:0 "From now on, each New Year: no tournament, so we no longer pay #P 0.1%#! of our GDP, every duke's liberty desire no longer falls by #N 3#! but rises by #N 1#!, and no feud is laid to rest. Nothing happens in a year we are at war."
  wh_tournament_hold_button:0 "Hold the tournaments"
  wh_tournament_hold_button_desc:0 "Call the dukes and their knights to the lists again."
  wh_tournament_hold_button_tt:0 "From now on, each New Year: the tournament is held. It costs #N 0.1%#! of our GDP, every duke's liberty desire falls by #P 3#!, and one festering feud ends. Nothing happens in a year we are at war."
