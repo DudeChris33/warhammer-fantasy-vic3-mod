@@ -1708,7 +1708,7 @@ wh_bretonnian_call_to_arms = {
 				add_initiator_backers = { scope:wh_realm_backer }
 			}
 		}
-		random_diplomatic_play = {	# [#14129] the crown's own loyal Dukedoms join, as in wh_mallobaude_declares
+		random_diplomatic_play = {	# [#14129] the crown's own loyal Dukedoms join, as a duke who stands by the King joins Mallobaude's war (wh_mallobaude_duke_stands)
 			limit = {
 				initiator_is = scope:wh_realm_crown
 				target_is = scope:wh_traitor
@@ -2093,8 +2093,12 @@ wh_mallobaude_grows_old = {
 # play scope), remove_variable (4298), set_variable (4933, any scope), add_to_global_variable_list (480),
 # clear_global_variable_list (773), every_in_global_list (1458), remove_list_global_variable (4269). Triggers:
 # has_variable (docs/triggers.log:3277, any scope), is_target_in_global_variable_list (4976).
-# [#14129] With join_overlord_wars = no the dukes are joined to the war by script, at its opening (join_war, 1994;
-# has_war_with, docs/triggers.log:3314). The play is a war from its first day, so the play-start hook leaves it alone.
+# [#14129] With join_overlord_wars = no the dukes are joined to the war by script (join_war, 1994; has_war_with,
+# docs/triggers.log:3314). The play is a war from its first day, so the play-start hook leaves it alone.
+# [#14198] Each duke joins when he answers the Serpent's offer (.11), not at the opening (Chris, DM 1568, 2026-12-16
+# 21:48: "dukes that side with mallobaude don't actually join his side of the war"): join_war cannot move a country
+# already in the war, so a duke joined to the King's side at the declaration stayed there when he swore. .11.a stands
+# with the King (wh_mallobaude_duke_stands), .11.b rides with Mallobaude (wh_mallobaude_duke_sworn).
 
 # Country scope (Mousillon). The war opens: the Cordon holds on the King and every duke, each Dukedom of the crown is
 # asked a day later (.11), Mousillon is offered the Blood Kiss 60 days in (.12) and Athel Loren is asked 90 days in
@@ -2124,26 +2128,6 @@ wh_mallobaude_declares = {
 				holder = scope:wh_mallobaude_foe
 				type = wh_redeem_mousillon
 				target_country = scope:wh_mallobaude_realm
-			}
-			war ?= {	# [#14129] the dukes no longer join by the engine (join_overlord_wars = no): every loyal one defends the King
-				save_scope_as = wh_mallobaude_war_scope
-			}
-		}
-		scope:wh_mallobaude_foe = {	# [#14129] before .11, so a duke who then rides with the Serpent changes sides, as before
-			every_direct_subject = {
-				limit = {
-					exists = scope:wh_mallobaude_war_scope
-					is_subject_type = subject_type_wh_dukedom
-					wh_is_bretonnian_duke = yes
-					NOT = { has_war_with = scope:wh_mallobaude_realm }
-				}
-				save_scope_as = wh_mallobaude_loyal_duke
-				scope:wh_mallobaude_war_scope = {
-					join_war = {
-						target = scope:wh_mallobaude_loyal_duke
-						side = scope:wh_mallobaude_foe
-					}
-				}
 			}
 		}
 		scope:wh_mallobaude_foe = {	# [#13849] after the play: a delayed event must be valid when queued as well as when it fires
@@ -2201,6 +2185,39 @@ wh_mallobaude_duke_sworn = {
 				holder = scope:wh_mallobaude_king
 				type = wh_restore_dukedom
 				target_country = scope:wh_mallobaude_sworn_duke
+			}
+		}
+	}
+}
+
+# Country scope (a Dukedom of the crown). [#14198] He stands by the King (.11.a): he joins the war on the side of the
+# play's target, the King Mallobaude declared on, even if the crown has since passed, as wh_mallobaude_elves_ride does.
+# Not before he answers: join_war cannot move a country already in the war, so a duke joined at the declaration could
+# not ride with the Serpent. Guarded as vanilla's 44_enforce_military_access.txt:19-26 (not yet a participant) and as
+# #14129's loop was (a Bretonnian duke, not at war with Mousillon). is_war_participant: docs/triggers.log:5139.
+wh_mallobaude_duke_stands = {
+	save_scope_as = wh_mallobaude_loyal_duke
+	random_diplomatic_play = {
+		limit = { is_diplomatic_play_type = dp_wh_mallobaude_war }
+		initiator ?= { save_scope_as = wh_mallobaude_serpent }
+		target ?= { save_scope_as = wh_mallobaude_king }
+		if = {
+			limit = {
+				exists = scope:wh_mallobaude_serpent
+				exists = scope:wh_mallobaude_king
+				scope:wh_mallobaude_loyal_duke = {
+					wh_is_bretonnian_duke = yes
+					NOT = { has_war_with = scope:wh_mallobaude_serpent }
+				}
+			}
+			war ?= {
+				if = {
+					limit = { NOT = { is_war_participant = scope:wh_mallobaude_loyal_duke } }
+					join_war = {
+						target = scope:wh_mallobaude_loyal_duke
+						side = scope:wh_mallobaude_king
+					}
+				}
 			}
 		}
 	}
@@ -2418,8 +2435,9 @@ wh_dukes_welcome_new_king = {
 # unconditionally. disloyal dules, dukes with certain other personality traits, and poor dukes should send sway
 # requests"; 15:03: "reverse sway with a modification to ai chance values for errantry war". subject_type_wh_dukedom
 # has join_overlord_wars = no, so script brings a duke in where he must come: to the King's defence (here), into
-# Mallobaude's war (wh_mallobaude_declares) and, if willing, into an Errantry War (here). Any other play the King starts,
-# he sways a duke in or forces him by vanilla's Enforce Military Access. The Royal Dukedom keeps join_overlord_wars.
+# Mallobaude's war (when he answers the Serpent's offer, .11; #14198) and, if willing, into an Errantry War (here).
+# Any other play the King starts, he sways a duke in or forces him by vanilla's Enforce Military Access. The Royal
+# Dukedom keeps join_overlord_wars.
 # Effects confirmed in docs/effects.log: add_target_backers (458), add_initiator_backers (246), every_direct_subject
 # (1436), save_scope_as (4462), set_variable (4935), change_variable (736). Triggers (docs/triggers.log): is_subject_type
 # (4952), is_diplomatic_play_type (3924), is_diplomatic_play_participant_with (3909), is_ai (3600), liberty_desire
@@ -2427,10 +2445,11 @@ wh_dukes_welcome_new_king = {
 
 # Diplomatic play scope, from on_diplomatic_play_started (wh_bretonnia_dukes_on_play_started), with scope:initiator and
 # scope:target. (a) A play against the crown holder: every loyal Dukedom of his that is not the attacker and not already
-# in the play backs him. Mallobaude's war is left to wh_mallobaude_declares, which joins them to the war it opens
-# (the play is a war from its first day). (b) An Errantry War: every AI Dukedom of the King not already in it weighs the
-# summons (wh_errantry_duke_weigh_summons); the willing back him at once, the rest stay undecided and may ask his price
-# by reverse sway (common/ai_strategies/00_default_strategy.txt, [#14129]). Player dukes decide in the play.
+# in the play backs him. Mallobaude's war is left to .11: each duke joins it when he answers the Serpent's offer
+# (wh_mallobaude_duke_stands or wh_mallobaude_duke_sworn; #14198; the play is a war from its first day). (b) An
+# Errantry War: every AI Dukedom of the King not already in it weighs the summons (wh_errantry_duke_weigh_summons);
+# the willing back him at once, the rest stay undecided and may ask his price by reverse sway
+# (common/ai_strategies/00_default_strategy.txt, [#14129]). Player dukes decide in the play.
 wh_dukes_answer_play = {
 	save_scope_as = wh_dukes_summoning_play
 	if = {

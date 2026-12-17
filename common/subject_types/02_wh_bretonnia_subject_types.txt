@@ -17,8 +17,9 @@
 #     events (#12198), not plays;
 #   - answer the King's feudal summons: there is no standing army, the King calls his vassals to war. Since #14129 the
 #     engine does not add a duke to the King's wars (join_overlord_wars = no); script does: every loyal duke defends the
-#     King (wh_bretonnia_dukes_on_play_started, Mallobaude's war in wh_mallobaude_declares), and in an Errantry War the
-#     willing ride at once and the rest ask the King's price. Any other war the King starts, he sways or forces them in.
+#     King (wh_bretonnia_dukes_on_play_started; Mallobaude's war when he answers the Serpent's offer, .11, #14198), and in
+#     an Errantry War the willing ride at once and the rest ask the King's price. Any other war the King starts, he sways
+#     or forces them in.
 # What a duke may not do:
 #   - make open war on a fellow duke: no knight draws his sword on a fellow Bretonnian knight outside trial by combat or
 #     tourney (Rules of Honour, AB5 p37). Every hostile play in common/diplomatic_plays/00_diplomatic_plays.txt refuses a
