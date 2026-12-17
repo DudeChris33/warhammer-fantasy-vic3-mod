@@ -115,3 +115,5 @@
  wh_formation_mou_host:0 "Retinues of the Cursed Lords"
  # [#13361] INVENTED name: Mallobaude's rebel host (wh_mallobaude_rebel_realm; the Knights of the Black Grail, WE8 p.33)
  wh_formation_mbg_host:0 "Host of the Black Grail"
+ # [#14197] INVENTED name: the dead the Blood Kiss raises (wh_mallobaude_blood_kiss); canon has Arkhan's dead march with Mallobaude (Mallobaude.wiki:65, WE8 p.33; not re-checked)
+ wh_formation_mou_risen_dead:0 "The Risen Dead of Mousillon"

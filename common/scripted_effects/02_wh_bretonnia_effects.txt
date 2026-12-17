@@ -2214,6 +2214,14 @@ wh_mallobaude_duke_sworn = {
 # once per war (.12, sent once by the war's declaration), so this runs once. No pop_type, as in vanilla's
 # struggle_for_the_highveld_events.txt:677: the engine picks one. create_pop (docs/effects.log:1048, state scope),
 # capital (docs/event_targets.log:1064).
+# [#14197] The dead also rise as a host (Chris, DM 1568, 2026-12-16 21:48: "mallobaude's 100k undead is only enough for
+# 8 conscript battalions. most of the undead became laborers"; question 2504, 23:04: "50; stays"): "The Risen Dead of
+# Mousillon", 50 irregular-infantry battalions homed in Castle Mousillon, as wh_mallobaude_rebel_realm raises the Black
+# Grail's host (#13361). Their 50 new barracks levels hire from the state's pops, the jobless dead first in practice; a
+# quarter of the 100,000 can work, so about half the battalions stay short of men. 2 + 50 levels sit under
+# law_professional_army's cap of 100 (common/laws/00_army_model.txt:201). The host outlives the war. Vanilla has no
+# effect localization for create_military_formation, so a custom_tooltip names it (docs/effects.log:1006, country scope;
+# custom_tooltip, 1176).
 wh_mallobaude_blood_kiss = {
 	ruler ?= {
 		custom_tooltip = {	# [#13855] vanilla gives change_character_culture only a 'third' description; the Kiss asked for 'global'
@@ -2230,6 +2238,19 @@ wh_mallobaude_blood_kiss = {
 				culture = mousillon_undead
 				religion = cult_of_nagash
 				size = 100000
+			}
+		}
+	}
+	custom_tooltip = {	# [#14197]
+		text = wh_mallobaude_blood_kiss_host_tt
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_brettonia
+			name = wh_formation_mou_risen_dead
+			combat_unit = {
+				type = unit_type:combat_unit_type_irregular_infantry
+				state_region = s:STATE_CASTLE_MOUSILLON
+				count = 50
 			}
 		}
 	}
