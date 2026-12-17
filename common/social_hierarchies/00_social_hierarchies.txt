@@ -20,7 +20,7 @@ lizardmen_caste_system = {
 # heritage, not a culture id, so a later Bretonnian culture joins by taking that heritage; mousillon
 # (heritage_mousillon) joins too since #12191 (ruling 24 B2: its commoners are cursed humans, KotG pp81-83).
 # Any other pop there falls back to the default hierarchy. Classes:
-# common/social_classes/02_bretonnian_estates.txt, keyed on profession; law group: lawgroup_bretonnian_estates.
+# common/social_classes/02_bretonnian_estates.txt, keyed on profession; no law group since #14182; the land-reform variant law_wh_peasants_duty carries the estates' effects.
 # Shape: lizardmen_caste_system above.
 bretonnian_estates = {
 	pop_criteria = {
