@@ -37,6 +37,9 @@ sphere_queekish = { type = language  trait_group = sphere_group_queekish }
 # Beastspeech. Board item #8467.
 sphere_beastspeech = { type = language  trait_group = sphere_group_beastspeech }
 
+# Groanspeech, the grunts and groans of Mousillon's dead (name invented, Chris 2026-12-16). Board item #14133.
+sphere_groanspeech = { type = language  trait_group = sphere_group_groanspeech }
+
 # Cathayan. Board item #8469.
 sphere_cathayan = { type = language  trait_group = sphere_group_cathayan }
 
