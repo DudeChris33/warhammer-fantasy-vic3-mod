@@ -6,7 +6,7 @@
 
  # Source: AB6 p.48; KotG pp.29, 98 (the Knight Errant); invented wording
  wh_knight_errant:0 "Knight Errant"
- wh_knight_errant_desc:0 "A young knight, newly dubbed and sent out to win his spurs. He seeks glory before all else, and rides at the enemy sooner than he should."
+ wh_knight_errant_desc:0 "A young knight, newly dubbed and sent out to win his spurs. He seeks glory before all else, and rides at the enemy sooner than he should. He becomes a Knight of the Realm by serving in a won Errantry War, by taking a domain of his own, after ten years in command without a lost battle, or on rising to General."
  # Source: AB6 p.49; KotG pp.21, 29 (the Knight of the Realm); invented wording
  wh_knight_of_the_realm:0 "Knight of the Realm"
  wh_knight_of_the_realm_desc:0 "A knight who has proven himself and holds a domain of his own, which he rules and for which he owes his lord service in war."

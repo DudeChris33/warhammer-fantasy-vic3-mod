@@ -4,7 +4,9 @@
 # Never given at random: empty possible and weight 0, vanilla's shape for traits added by script
 # (special_skill_traits.txt:3-37). Given by the scripted effects in 02_wh_bretonnia_effects.txt (# #12194), the start
 # sweep in common/history/global/01_wh_bretonnia_global.txt and the Grail Quest
-# (common/journal_entries/wh_bretonnia_grail_quest.txt).
+# (common/journal_entries/wh_bretonnia_grail_quest.txt). A Knight Errant becomes a Knight of the Realm by a won
+# Errantry War, a domain, ten years' command without a lost battle or promotion to General: the hooks in
+# common/on_actions/wh_bretonnia_grail_quest_on_actions.txt (#14216).
 # Health: base 1.0, capped at 2.0 (vanilla defines NCharacters), about +15 years per point above base, so the Grail
 # Knight's +1.00 is the most any trait can give.
 # Modifiers confirmed in docs/modifiers.log: character_health_add :279, character_popularity_add :307,
