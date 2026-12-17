@@ -1,7 +1,8 @@
 """PreToolUse hook: refuse a maestro create_board_item that carries no Horizon.
 
-The board's Horizon column has slug `moscow` (purpose "horizon"). Items filed
-without it land in the board's "No Horizon" group (2026-11-29: 37 items).
+The board's Horizon column has slug `moscow` (purpose "horizon"); the standing
+Operations board's has slug `horizon`. Items filed without one land in the
+board's "No Horizon" group (2026-11-29: 37 items).
 Covers direct calls and calls routed through invoke_tool. Exit 2 blocks the
 call and hands stderr back to the agent.
 
@@ -13,7 +14,7 @@ import json
 import os
 import sys
 
-COLUMN = "moscow"
+COLUMNS = ("moscow", "horizon")
 ALLOWED = {"now", "next", "later", "wont"}
 
 
@@ -61,15 +62,15 @@ def main():
     values = as_dict(args.get("values"))
     if values is None:
         return 0  # unparseable values: let the server report it
-    horizon = values.get(COLUMN)
-    if horizon in ALLOWED:
+    if any(values.get(column) in ALLOWED for column in COLUMNS):
         return 0
 
     sys.stderr.write(
-        "Blocked: every board item needs a Horizon. Add \"moscow\" to values: "
-        "\"next\" by default; \"now\" only when Chris says pick it up "
-        "immediately; \"later\" only when he defers it. A sub-item takes its "
-        "parent's horizon.\n"
+        "Blocked: every board item needs a Horizon. Add \"moscow\" to values "
+        "(\"horizon\" on the Operations board): \"next\" (standard work) by "
+        "default; \"now\" only when Chris says pick it up immediately; "
+        "\"later\" for an idea he wants written down but not built yet. A "
+        "sub-item takes its parent's horizon.\n"
     )
     return 2
 
