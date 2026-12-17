@@ -1676,7 +1676,8 @@ wh_bretonnian_realm_collapse = {
 
 # Country scope (the crown holder), scope:wh_traitor. The realm takes up arms (Q2): the crown opens the infamy-free war
 # to take the traitor back (dp_wh_restore_dukedom, whose goal also restores monarchy), with every loyal duke not held of
-# anyone as a backer (the crown's own dukes join through the bond, join_overlord_wars). Nothing if he is already at war
+# anyone as a backer and the crown's own loyal Dukedoms joined to the war (#14129: no longer by join_overlord_wars;
+# Meghana's ruling on #14129, option 1, from Chris's rule "the realm wars it back"). Nothing if he is already at war
 # with the traitor. The traitor is told (.7). Opened in the Kislev journals' create_diplomatic_play shape
 # (wh_kislev_erengrad_events.txt). [#13393]
 wh_bretonnian_call_to_arms = {
@@ -1705,6 +1706,30 @@ wh_bretonnian_call_to_arms = {
 					target_is = scope:wh_traitor
 				}
 				add_initiator_backers = { scope:wh_realm_backer }
+			}
+		}
+		random_diplomatic_play = {	# [#14129] the crown's own loyal Dukedoms join, as in wh_mallobaude_declares
+			limit = {
+				initiator_is = scope:wh_realm_crown
+				target_is = scope:wh_traitor
+			}
+			war ?= { save_scope_as = wh_realm_war }
+		}
+		every_direct_subject = {
+			limit = {
+				exists = scope:wh_realm_war
+				is_subject_type = subject_type_wh_dukedom
+				wh_is_bretonnian_duke = yes
+				NOT = { this = scope:wh_traitor }
+				NOT = { has_war_with = scope:wh_traitor }
+				NOT = { has_variable = wh_sworn_to_mallobaude }
+			}
+			save_scope_as = wh_realm_loyal_duke
+			scope:wh_realm_war = {
+				join_war = {
+					target = scope:wh_realm_loyal_duke
+					side = scope:wh_realm_crown
+				}
 			}
 		}
 		scope:wh_traitor = {	# [#13008] a day later, so the crown's news (.5, .6) shows first
