@@ -1,0 +1,14 @@
+{
+  "_comment": [
+    "HAND-AUTHORED (#14193). The only source of state_type in common/history/states: edit the rows, then",
+    "run generate_state_history.py and load the game. Sparse: only a create_state that carries a type has a row.",
+    "Row: STATE_<NAME>: {\"anchor\": [x, y], \"owner\": TAG, \"state_type\": \"unincorporated\"} -- anchor = the state's",
+    "naming anchor in state_ownership.json (null only for an unnamed state); owner = the create_state the type goes",
+    "in (a split state has one per owner); emitted as state_type = <type> right after country = c:TAG, as vanilla",
+    "00_states.txt does. Errors: the key is not a land state, the anchor moved, a type other than unincorporated,",
+    "a row on a state that emits no create_state, an owner that is not one of its create_state tags. No file = none."
+  ],
+  "states": {
+    "STATE_MOUSILLON": {"anchor": [3773, 846], "owner": "LYO", "state_type": "unincorporated"}
+  }
+}
