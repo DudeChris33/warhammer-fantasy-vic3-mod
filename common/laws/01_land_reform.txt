@@ -55,6 +55,81 @@
 	}
 }
 
+# [#14182] The Peasant's Duty: Bretonnia's own serfdom, in place of #12183's estates law group
+# (deleted). Chris, 2026-12-17: "we should really just kill the bretonnian caste system law and give bretonnia a unique
+# variant of serfdom that includes the peasant education access malus".
+# Name: TW (Total War: Warhammer edict wh_main_edict_brt_the_peasants_duty). Shape: vanilla law_manorialism, a variant of
+# law_serfdom (game/common/laws/01_land_reform.txt); it inherits serfdom's ideological stances through `parent`, and
+# has_law_or_variant = law_type:law_serfdom counts it. Visible under the Bretonnian estates hierarchy only; plain
+# serfdom stays visible beside it. Its body is law_serfdom's (above) plus the Peasantry's education-access malus.
+# Under it the peasant-born estates gain no qualification for aristocrats or officers (wh_pop_estates_bar_aristocrats /
+# wh_pop_estates_bar_officers, common/scripted_triggers/07_wh_bretonnia_triggers.txt).
+law_wh_peasants_duty = {
+	group = lawgroup_land_reform
+	parent = law_serfdom # Inherits ideological stances from parent
+
+	icon = "gfx/interface/icons/law_icons/serfdom.dds"
+
+	progressiveness = -50
+
+	is_visible = {
+		has_social_hierarchy = bretonnian_estates
+	}
+
+	disallowing_laws = {
+		law_interventionism
+		law_laissez_faire
+		law_command_economy
+	}
+
+	on_enact = {
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_commercialized_agriculture
+					has_law_or_variant = law_type:law_peasant_proprietorship
+				}
+			}
+			custom_tooltip = farmers_pb_ig_shift_effect_negative_tt
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_commercialized_agriculture
+					has_law_or_variant = law_type:law_collectivized_agriculture
+				}
+			}
+			custom_tooltip = rural_laborers_tu_ig_shift_effect_negative_tt
+		}
+	}
+
+	modifier = {
+		interest_group_ig_landowners_pol_str_mult = 0.25
+		state_peasants_internal_migration_disallowed_bool = yes
+		state_peasants_mass_migration_disallowed_bool = yes
+		state_minimum_incorporated_subsistence_arable_land_add = 0.75
+		building_minimum_incorporated_subsistence_employment_add = 0.5
+		# canon: a peasant is illiterate by law. The magnitude is INVENTED (#12183).
+		country_bretonnian_peasantry_education_access_mult = -0.5
+		# The gold ban and the sumptuary laws (no lance, sword or plate, no stone house, no gold) get no effect beyond
+		# this line (decision 6 of #12183, first option); they live in the law's description.
+	}
+
+	# AI should never try to bring back serfdom
+	ai_will_do = {
+		always = no
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+}
+
 law_tenant_farmers = {
 	group = lawgroup_land_reform
 

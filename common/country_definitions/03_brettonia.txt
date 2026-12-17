@@ -20,10 +20,10 @@
 # right land: after a state rename or regeneration, remap capitals by seat hub (peoples.md).
 # Country display names/adjectives live in localization/english/countries_brettonia_l_english.yml.
 # The BRE formation rule lives in common/country_formation/03_brettonia_formables.txt.
-# [#12183] social_hierarchy = bretonnian_estates (the estates of Bretonnia; its law group is
-# lawgroup_bretonnian_estates, start law law_peasants_duty_enforced) sits after tier, as in 19_lustria.txt, on BRE,
+# [#12183] social_hierarchy = bretonnian_estates (the estates of Bretonnia; no law group since
+# #14182, start land law law_wh_peasants_duty) sits after tier, as in 19_lustria.txt, on BRE,
 # the thirteen dukedoms and MOU; MOR, SKZ and the wood-elf realms do not take it. A releasable Bretonnian tag takes
-# it too, or it loses the law group on release. Two lines are decisions of #12183, open with Chris, built on their
+# it too, or its pops lose the estates on release. Two lines are decisions of #12183, open with Chris, built on their
 # first option: MOU keeps the estates (decision 3; inert until its commoners carry heritage_bretonnian_human, #12191;
 # to drop it, delete MOU's line here and give the 13 other tags their own laws row in
 # mapgen/config/country_history/03_brettonia.json instead of the baseline row), and a formed BRE keeps them

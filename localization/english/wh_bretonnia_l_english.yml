@@ -182,3 +182,6 @@
  wh_mousillon_old_land_accept_unincorporated:0 "from the land never having been made our own (unincorporated)"
  wh_mousillon_old_land_accept_friendly:0 "from friendly relations with Mousillon"
  wh_mousillon_old_land_accept_cold:0 "from cold relations with Mousillon"
+
+ # #14182
+ pm_wh_knightly_training:0 "Knightly Retinues"  # invented
