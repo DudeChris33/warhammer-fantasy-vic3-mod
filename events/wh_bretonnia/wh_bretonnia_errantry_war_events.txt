@@ -96,6 +96,11 @@ wh_errantry_war.5 = {
 
 # The Knights Flock to the Banner. Root: the King, three months into the war, while it still runs. Flavour: one of two
 # tellings, drawn by random_list (seeded) and read by triggered_desc.
+# [#14180] Its option gives the King "Rash for Glory" for the war (Chris, 2026-12-16 21:20: "knights flock to the banner
+# event doesnt do anything"; 2026-12-17 14:17: the knights' rashness, "redo the modifier to fit"), guarded as in
+# wh_errantry_war_rally so a late answer gives nothing once the war is over (#14125); refreshed, not stacked (#13004).
+# Removed by wh_errantry_war_close. Confirmed: add_modifier (docs/effects.log:330), remove_modifier (4301),
+# custom_tooltip (1176); has_global_variable (docs/triggers.log:2548), has_modifier (2749).
 wh_errantry_war.2 = {
 	type = country_event
 	placement = root
@@ -140,6 +145,15 @@ wh_errantry_war.2 = {
 	option = {
 		name = wh_errantry_war.2.a
 		default_option = yes
+		if = {
+			limit = { has_global_variable = wh_errantry_war_at_war }
+			if = {
+				limit = { has_modifier = wh_errantry_knights_flock }
+				remove_modifier = wh_errantry_knights_flock
+			}
+			add_modifier = { name = wh_errantry_knights_flock }
+			custom_tooltip = wh_errantry_war_until_end_tt
+		}
 		remove_variable = wh_errantry_flock_young
 	}
 }

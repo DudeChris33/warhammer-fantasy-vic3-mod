@@ -28,6 +28,9 @@
  wh_errantry_war_answered:0 "Answered the King's Call"
  wh_errantry_war_answered_desc:0 "Our duke rides with the King in the Errantry War, and our knights ride with him. It lasts until the Errantry War ends."
  wh_errantry_war_until_end_tt:0 "Lasts until the Errantry War ends."
+ # invented; after the Fandom Errantry War page (Chris's quote, #14180 A7)
+ wh_errantry_knights_flock:0 "Rash for Glory"
+ wh_errantry_knights_flock_desc:0 "The Knights Errant are eager at the best of times. In an Errantry War they charge for honour and distinction, heedless of the cost. It lasts until the Errantry War ends."
  wh_errantry_war_triumph:0 "Triumph of Errantry"
  wh_errantry_war_triumph_desc:0 "The Errantry War was won. The King's knights came home with new lands and new honours, and the realm remembers who led them."
  wh_errantry_war_host_lost:0 "The Host Is Lost"
