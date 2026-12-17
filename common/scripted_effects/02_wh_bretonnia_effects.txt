@@ -1025,6 +1025,9 @@ wh_errantry_war_play_begins = {
 # Country scope (the King), with scope:wh_errantry_war_foe. The war begins (rows 5 and 9): the realm's markers, the
 # journal, the proclamation (.1, which gives the war-time modifiers, #14125) and, three months on, the knights flocking
 # to the banner (.2).
+# [#14129] It also records who rode: the country variable wh_errantry_rode on each duke at war with the foe, cleared from
+# every country first. It outlives wh_errantry_war_close and .20; #14136's duke pool reads it. Confirmed: every_country
+# (docs/effects.log:1398), has_variable (docs/triggers.log:3277), has_war_with (3314).
 wh_errantry_war_begin = {
 	set_global_variable = wh_errantry_war_running
 	set_global_variable = wh_errantry_war_at_war
@@ -1032,6 +1035,17 @@ wh_errantry_war_begin = {
 	remove_variable = wh_errantry_war_won
 	remove_variable = wh_errantry_war_over
 	add_journal_entry = { type = je_wh_bretonnia_errantry_war target = scope:wh_errantry_war_foe }
+	every_country = {	# [#14129] who rode: only the dukes at war with the foe today (the willing, and those whose price the King paid)
+		limit = { has_variable = wh_errantry_rode }
+		remove_variable = wh_errantry_rode
+	}
+	every_direct_subject = {
+		limit = {
+			wh_is_bretonnian_duke = yes
+			has_war_with = scope:wh_errantry_war_foe
+		}
+		set_variable = wh_errantry_rode
+	}
 	trigger_event = { id = wh_errantry_war.1 popup = yes }
 	trigger_event = { id = wh_errantry_war.2 days = 90 popup = yes }
 	if = {	# [#12199] an Errantry War on Mousillon is the Redemption (phase 3)
@@ -1043,7 +1057,8 @@ wh_errantry_war_begin = {
 # [#14125] Country scope (the King), with scope:wh_errantry_war_foe: both options of the proclamation, .1. Chris, DM 1568,
 # 13:34 PST 2026-12-16: "the errantry war event is what should give the wartime bonuses. in general, bonuses that are
 # associated with events or journal entries should be given by those events/journal entries". The King's "Errantry War
-# Proclaimed" and, for each of his dukes at war with the foe (they join by the ducal bond, join_overlord_wars; row 6),
+# Proclaimed" and, for each of his dukes at war with the foe (since #14129 only those who answered: the willing,
+# those whose price he paid and any he swayed; row 6),
 # "Answered the King's Call". Nothing once the war is over (wh_errantry_war_close removes wh_errantry_war_at_war), so a
 # late answer leaves no timeless modifier behind; wh_errantry_war_close still takes both off. Refreshed, not stacked
 # (#13004). Confirmed: add_modifier (docs/effects.log:330), remove_modifier (4301), every_direct_subject (1436);
@@ -2053,6 +2068,8 @@ wh_mallobaude_grows_old = {
 # play scope), remove_variable (4298), set_variable (4933, any scope), add_to_global_variable_list (480),
 # clear_global_variable_list (773), every_in_global_list (1458), remove_list_global_variable (4269). Triggers:
 # has_variable (docs/triggers.log:3277, any scope), is_target_in_global_variable_list (4976).
+# [#14129] With join_overlord_wars = no the dukes are joined to the war by script, at its opening (join_war, 1994;
+# has_war_with, docs/triggers.log:3314). The play is a war from its first day, so the play-start hook leaves it alone.
 
 # Country scope (Mousillon). The war opens: the Cordon holds on the King and every duke, each Dukedom of the crown is
 # asked a day later (.11), Mousillon is offered the Blood Kiss 60 days in (.12) and Athel Loren is asked 90 days in
@@ -2082,6 +2099,26 @@ wh_mallobaude_declares = {
 				holder = scope:wh_mallobaude_foe
 				type = wh_redeem_mousillon
 				target_country = scope:wh_mallobaude_realm
+			}
+			war ?= {	# [#14129] the dukes no longer join by the engine (join_overlord_wars = no): every loyal one defends the King
+				save_scope_as = wh_mallobaude_war_scope
+			}
+		}
+		scope:wh_mallobaude_foe = {	# [#14129] before .11, so a duke who then rides with the Serpent changes sides, as before
+			every_direct_subject = {
+				limit = {
+					exists = scope:wh_mallobaude_war_scope
+					is_subject_type = subject_type_wh_dukedom
+					wh_is_bretonnian_duke = yes
+					NOT = { has_war_with = scope:wh_mallobaude_realm }
+				}
+				save_scope_as = wh_mallobaude_loyal_duke
+				scope:wh_mallobaude_war_scope = {
+					join_war = {
+						target = scope:wh_mallobaude_loyal_duke
+						side = scope:wh_mallobaude_foe
+					}
+				}
 			}
 		}
 		scope:wh_mallobaude_foe = {	# [#13849] after the play: a delayed event must be valid when queued as well as when it fires
@@ -2325,5 +2362,128 @@ wh_dukes_welcome_new_king = {
 	every_direct_subject = {
 		limit = { is_subject_type = subject_type_wh_dukedom }
 		add_liberty_desire = -25
+	}
+}
+
+# #14129 -------------------------------------------------------------------------------------------------------------
+# The dukes are summoned, not dragged. Chris, DM 1568, 2026-12-16 13:46: "dukes should not automatically join the
+# king's offensive wars"; DM 2004, 14:35: "can be swayed in or forced in at the cost of liberty desire as normal";
+# 14:58: "loyal dukes, dukes with certain personality traits, and dukes with treasury to spare should join
+# unconditionally. disloyal dules, dukes with certain other personality traits, and poor dukes should send sway
+# requests"; 15:03: "reverse sway with a modification to ai chance values for errantry war". subject_type_wh_dukedom
+# has join_overlord_wars = no, so script brings a duke in where he must come: to the King's defence (here), into
+# Mallobaude's war (wh_mallobaude_declares) and, if willing, into an Errantry War (here). Any other play the King starts,
+# he sways a duke in or forces him by vanilla's Enforce Military Access. The Royal Dukedom keeps join_overlord_wars.
+# Effects confirmed in docs/effects.log: add_target_backers (458), add_initiator_backers (246), every_direct_subject
+# (1436), save_scope_as (4462), set_variable (4935), change_variable (736). Triggers (docs/triggers.log): is_subject_type
+# (4952), is_diplomatic_play_type (3924), is_diplomatic_play_participant_with (3909), is_ai (3600), liberty_desire
+# (5248), scaled_gold_reserves (6657), in_default (3407), has_trait (3227). Event target: ruler (docs/event_targets.log).
+
+# Diplomatic play scope, from on_diplomatic_play_started (wh_bretonnia_dukes_on_play_started), with scope:initiator and
+# scope:target. (a) A play against the crown holder: every loyal Dukedom of his that is not the attacker and not already
+# in the play backs him. Mallobaude's war is left to wh_mallobaude_declares, which joins them to the war it opens
+# (the play is a war from its first day). (b) An Errantry War: every AI Dukedom of the King not already in it weighs the
+# summons (wh_errantry_duke_weigh_summons); the willing back him at once, the rest stay undecided and may ask his price
+# by reverse sway (common/ai_strategies/00_default_strategy.txt, [#14129]). Player dukes decide in the play.
+wh_dukes_answer_play = {
+	save_scope_as = wh_dukes_summoning_play
+	if = {
+		limit = {
+			NOT = { is_diplomatic_play_type = dp_wh_mallobaude_war }
+			scope:target ?= { wh_holds_bretonnian_crown = yes }
+		}
+		scope:target = {
+			every_direct_subject = {
+				limit = {
+					is_subject_type = subject_type_wh_dukedom
+					wh_is_bretonnian_duke = yes
+					NOT = { this = scope:initiator }
+					NOT = { is_diplomatic_play_participant_with = scope:target }
+				}
+				save_scope_as = wh_dukes_summoned_duke
+				scope:wh_dukes_summoning_play = {
+					add_target_backers = { scope:wh_dukes_summoned_duke }
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { is_diplomatic_play_type = dp_wh_errantry_war }
+		scope:initiator = {
+			every_direct_subject = {
+				limit = {
+					is_subject_type = subject_type_wh_dukedom
+					wh_is_bretonnian_duke = yes
+					is_ai = yes
+					NOT = { is_diplomatic_play_participant_with = scope:initiator }
+				}
+				wh_errantry_duke_weigh_summons = yes
+				if = {
+					limit = { var:wh_errantry_willingness > 0 }
+					save_scope_as = wh_dukes_summoned_duke
+					scope:wh_dukes_summoning_play = {
+						add_initiator_backers = { scope:wh_dukes_summoned_duke }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Country scope (an AI Dukedom summoned to an Errantry War). Its willingness, kept in the variable
+# wh_errantry_willingness until the next summons (the pilot board reads it): +1 for each of low liberty desire (under 25,
+# vanilla's low-LD line, 00_defines.txt WAR_GOAL_INFAMY_LOW_LIBERTY_DESIRE_THRESHOLD), a bold or dutiful ruler and a
+# full treasury; -1 for each of high liberty desire (50 or more, where every pact starts), a wary or self-serving ruler
+# and an empty or defaulted treasury. Above 0 he rides at once. INVENTED: every line and trait list (my calls on the
+# approved plan; the nine traits are in common/character_traits/).
+wh_errantry_duke_weigh_summons = {
+	set_variable = { name = wh_errantry_willingness value = 0 }
+	if = {
+		limit = { liberty_desire < 25 }
+		change_variable = { name = wh_errantry_willingness add = 1 }
+	}
+	if = {
+		limit = {
+			ruler ?= {
+				OR = {
+					has_trait = brave
+					has_trait = honorable
+					has_trait = pious
+					has_trait = reckless
+				}
+			}
+		}
+		change_variable = { name = wh_errantry_willingness add = 1 }
+	}
+	if = {
+		limit = { scaled_gold_reserves >= 0.5 }
+		change_variable = { name = wh_errantry_willingness add = 1 }
+	}
+	if = {
+		limit = { liberty_desire >= 50 }
+		change_variable = { name = wh_errantry_willingness subtract = 1 }
+	}
+	if = {
+		limit = {
+			ruler ?= {
+				OR = {
+					has_trait = cautious
+					has_trait = hedonist
+					has_trait = expensive_tastes
+					has_trait = imperious
+					has_trait = grifter
+				}
+			}
+		}
+		change_variable = { name = wh_errantry_willingness subtract = 1 }
+	}
+	if = {
+		limit = {
+			OR = {
+				scaled_gold_reserves < 0.1
+				in_default = yes
+			}
+		}
+		change_variable = { name = wh_errantry_willingness subtract = 1 }
 	}
 }

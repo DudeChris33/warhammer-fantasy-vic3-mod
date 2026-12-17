@@ -455,9 +455,10 @@ on_spreading_technology = {
 # scope:initiator = Initiator of the play
 # scope:target = Target of the play
 on_diplomatic_play_started = {
-	# [#12826] common/on_actions/wh_bretonnia_errantry_war_on_actions.txt
+	# [#12826] [#14129] common/on_actions/wh_bretonnia_errantry_war_on_actions.txt
 	on_actions = {
 		wh_bretonnia_errantry_war_on_play_started
+		wh_bretonnia_dukes_on_play_started	# [#14129] the dukes answer the King's summons
 	}
 	effect = {
 		# [#10328] 1.15: a subject whose own overlord turns on it starts looking for the exit
