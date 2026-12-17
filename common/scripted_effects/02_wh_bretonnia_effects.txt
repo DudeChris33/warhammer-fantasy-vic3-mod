@@ -612,7 +612,9 @@ wh_mousillon_restore = {
 # Knights Return" (wh_errantry_war.3's option, #13590), so victory reads before spoils. Every won war fires .3 (the journal's won outcome, or
 # on_demand_accepted), and only a won war's goal (41_wh_errantry_conquest.txt on_enforced) sets wh_errantry_spoils.
 wh_errantry_war_spoils = {
-	trigger_event = { id = wh_errantry_war.13 days = 2 }	# [#12697] a petitioned war that took nothing forgets its petitioner
+	hidden_effect = {	# [#14178] .13 is hidden: shown, its empty name read "Triggers the Event  in 2 days"
+		trigger_event = { id = wh_errantry_war.13 days = 2 }	# [#12697] a petitioned war that took nothing forgets its petitioner
+	}
 }
 
 # Country scope (the King). The spoils are settled: every marker in the world comes off, not only the King's, so a state
@@ -1118,8 +1120,12 @@ wh_errantry_war_begin = {
 # those whose price he paid and any he swayed; row 6),
 # "Answered the King's Call". Nothing once the war is over (wh_errantry_war_close removes wh_errantry_war_at_war), so a
 # late answer leaves no timeless modifier behind; wh_errantry_war_close still takes both off. Refreshed, not stacked
-# (#13004). Confirmed: add_modifier (docs/effects.log:330), remove_modifier (4301), every_direct_subject (1436);
-# has_global_variable (docs/triggers.log:2548), has_modifier (2752), has_war_with (3314).
+# (#13004). Confirmed: add_modifier (docs/effects.log:330), remove_modifier (4301), every_direct_subject (1434);
+# has_global_variable (docs/triggers.log:2548), has_modifier (2749), has_war_with (3312).
+# [#14178] Chris, 2026-12-16 21:20: the proclamation "should only show the buff given to the country that is getting the
+# event". The King's tooltip shows his own modifier and how long it lasts; each duke's "Answered the King's Call" comes
+# from his own event, wh_errantry_war.5, fired out of sight. Confirmed: custom_tooltip (docs/effects.log:1176),
+# hidden_effect (1964), trigger_event (5079).
 wh_errantry_war_rally = {
 	if = {
 		limit = { has_global_variable = wh_errantry_war_at_war }
@@ -1128,16 +1134,15 @@ wh_errantry_war_rally = {
 			remove_modifier = wh_errantry_war_proclaimed
 		}
 		add_modifier = { name = wh_errantry_war_proclaimed }
-		every_direct_subject = {
-			limit = {
-				wh_is_bretonnian_duke = yes
-				has_war_with = scope:wh_errantry_war_foe
+		custom_tooltip = wh_errantry_war_until_end_tt	# [#14178]
+		hidden_effect = {	# [#14178]
+			every_direct_subject = {
+				limit = {
+					wh_is_bretonnian_duke = yes
+					has_war_with = scope:wh_errantry_war_foe
+				}
+				trigger_event = { id = wh_errantry_war.5 popup = yes }
 			}
-			if = {
-				limit = { has_modifier = wh_errantry_war_answered }
-				remove_modifier = wh_errantry_war_answered
-			}
-			add_modifier = { name = wh_errantry_war_answered }
 		}
 	}
 }

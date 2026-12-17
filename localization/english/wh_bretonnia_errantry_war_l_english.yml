@@ -23,9 +23,11 @@
 
  # invented
  wh_errantry_war_proclaimed:0 "Errantry War Proclaimed"
- wh_errantry_war_proclaimed_desc:0 "The King has proclaimed an Errantry War. Knights flock to the banner, eager for glory and for land of their own."
+ # [#14178] the duration added to both descriptions, and the tooltip line under each modifier
+ wh_errantry_war_proclaimed_desc:0 "The King has proclaimed an Errantry War. Knights flock to the banner, eager for glory and for land of their own. It lasts until the Errantry War ends."
  wh_errantry_war_answered:0 "Answered the King's Call"
- wh_errantry_war_answered_desc:0 "Our duke rides with the King in the Errantry War, and our knights ride with him."
+ wh_errantry_war_answered_desc:0 "Our duke rides with the King in the Errantry War, and our knights ride with him. It lasts until the Errantry War ends."
+ wh_errantry_war_until_end_tt:0 "Lasts until the Errantry War ends."
  wh_errantry_war_triumph:0 "Triumph of Errantry"
  wh_errantry_war_triumph_desc:0 "The Errantry War was won. The King's knights came home with new lands and new honours, and the realm remembers who led them."
  wh_errantry_war_host_lost:0 "The Host Is Lost"
@@ -37,6 +39,12 @@
  wh_errantry_war.1.f:0 "\"For the Lady and the King!\""
  wh_errantry_war.1.a:0 "For the Lady and the King!"
  wh_errantry_war.1.b:0 "Let every knight win his spurs"
+
+ # invented: [#14178] the duke's own event when the King's proclamation reaches him
+ wh_errantry_war.5.t:0 "The King's Summons"
+ wh_errantry_war.5.d:0 "The King's heralds ride into our court with his proclamation: an Errantry War against [SCOPE.sCountry('wh_errantry_war_foe').GetName]. Our banners are already in the field, and our knights ride beside the King's."
+ wh_errantry_war.5.f:0 "\"Where the King rides, the dukes ride with him.\""
+ wh_errantry_war.5.a:0 "We answer the King's call"
 
  # Source: young knights flock to an Errantry War (dossier); invented wording
  wh_errantry_war.2.t:0 "The Knights Flock to the Banner"
