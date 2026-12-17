@@ -69,7 +69,9 @@ wh_elves_reparations = {
 			name = wh_elves_reparations_owed
 			target = root
 		}
-		trigger_event = { id = wh_bretonnia_mallobaude.17 days = 2 }
+		hidden_effect = {	# [#14178] .17 is hidden: shown, its empty name read "Triggers the Event  in 2 days"
+			trigger_event = { id = wh_bretonnia_mallobaude.17 days = 2 }
+		}
 	}
 
 	ai = {

@@ -48,6 +48,52 @@ wh_errantry_war.1 = {
 	}
 }
 
+# [#14178] The King's Summons. Root: a duke at war with the foe, the day the King answers the proclamation (.1, through
+# wh_errantry_war_rally, which fires this out of sight). Chris, 2026-12-16 21:20: each country sees "only the buff given
+# to the country that is getting the event". His "Answered the King's Call" comes from this option, guarded as in
+# wh_errantry_war_rally so a late answer gives nothing once the war is over (#14125); refreshed, not stacked (#13004).
+# Confirmed: add_modifier (docs/effects.log:330), remove_modifier (4301), custom_tooltip (1176), save_scope_as (4462);
+# has_global_variable (docs/triggers.log:2548), has_war_with (3312), has_modifier (2749).
+wh_errantry_war.5 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.5.t
+	desc = wh_errantry_war.5.d
+	flavor = wh_errantry_war.5.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	immediate = {
+		global_var:wh_errantry_war_target ?= { save_scope_as = wh_errantry_war_foe }
+	}
+
+	option = {
+		name = wh_errantry_war.5.a
+		default_option = yes
+		if = {
+			limit = {
+				has_global_variable = wh_errantry_war_at_war
+				has_war_with = scope:wh_errantry_war_foe
+			}
+			if = {
+				limit = { has_modifier = wh_errantry_war_answered }
+				remove_modifier = wh_errantry_war_answered
+			}
+			add_modifier = { name = wh_errantry_war_answered }
+			custom_tooltip = wh_errantry_war_until_end_tt
+		}
+	}
+}
+
 # The Knights Flock to the Banner. Root: the King, three months into the war, while it still runs. Flavour: one of two
 # tellings, drawn by random_list (seeded) and read by triggered_desc.
 wh_errantry_war.2 = {
