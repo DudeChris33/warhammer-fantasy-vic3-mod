@@ -594,7 +594,10 @@ wh_is_errantry_war_enemy = {
 wh_may_proclaim_one_kingdom = {
 	wh_holds_bretonnian_crown = yes
 	NOT = { has_journal_entry = je_wh_bretonnia_one_kingdom }
-	NOT = { has_variable = wh_one_kingdom_ready }
+	custom_tooltip = {	# [#14181] the bare variable printed "does not have the variable in question"
+		text = wh_one_kingdom_not_ready_tt
+		NOT = { has_variable = wh_one_kingdom_ready }
+	}
 	ruler ?= { wh_is_grail_knight = yes }
 	government_legitimacy >= 60
 	cu:bretonnian = { culture_current_fervor >= 40 }
