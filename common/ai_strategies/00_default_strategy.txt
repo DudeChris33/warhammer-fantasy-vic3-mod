@@ -222,6 +222,22 @@ ai_strategy_default = {
 	diplomatic_play_neutrality = {
 		value = 50
 
+		# [#14129] A duke summoned to the King's Errantry War does not sit it out: he rides, or names his price
+		# (reverse sway). Chris, DM 2004, 2026-12-16 15:03: "reverse sway with a modification to ai chance values for
+		# errantry war". INVENTED: -25, to be tuned on the pilot.
+		if = {
+			limit = {
+				is_subject_type = subject_type_wh_dukedom
+				scope:diplomatic_play ?= {
+					is_diplomatic_play_type = dp_wh_errantry_war
+					initiator ?= {
+						any_direct_subject = { this = root }
+					}
+				}
+			}
+			add = -25
+		}
+
 		# Ottomans should avoid unnecessary entanglements while trying to pursue the Tanzimat reforms
 	}
 
@@ -229,6 +245,22 @@ ai_strategy_default = {
 	# Using this value in other strategies will function additively
 	diplomatic_play_boldness = {
 		value = 50
+
+		# [#14129] The same duke is bold enough to ask the King's price: vanilla's daily reverse-sway chance is scaled by
+		# boldness (defines 00_ai.txt DIPLO_PLAY_REVERSE_SWAY_COUNTRIES_CHANCE_SCALED, left as it is: it is global).
+		# INVENTED: +100, to be tuned on the pilot. Unproven: that boldness drives a subject's reverse sway to its own overlord.
+		if = {
+			limit = {
+				is_subject_type = subject_type_wh_dukedom
+				scope:diplomatic_play ?= {
+					is_diplomatic_play_type = dp_wh_errantry_war
+					initiator ?= {
+						any_direct_subject = { this = root }
+					}
+				}
+			}
+			add = 100
+		}
 
 		# Great Powers with the appropriate flags should get involved in Egypt vs Ottomans
 

@@ -39,3 +39,20 @@ wh_bretonnia_errantry_war_on_play_started = {
 		wh_errantry_war_play_pulse = yes
 	}
 }
+
+# [#14129] Called from on_diplomatic_play_started's on_actions list in 00_code_on_actions.txt, beside [#12826]'s entry.
+# Root = the play, scope:initiator and scope:target its two leaders (vanilla's comment on the hook). The dukes no longer
+# join the King's wars by the engine (subject_type_wh_dukedom join_overlord_wars = no): they come to his defence, and in
+# an Errantry War the willing ride at once (wh_dukes_answer_play, 02_wh_bretonnia_effects.txt). A separate on_action
+# from #12826's: each fires once per play and neither touches the other's state.
+wh_bretonnia_dukes_on_play_started = {
+	trigger = {
+		OR = {
+			scope:target ?= { wh_holds_bretonnian_crown = yes }
+			is_diplomatic_play_type = dp_wh_errantry_war
+		}
+	}
+	effect = {
+		wh_dukes_answer_play = yes
+	}
+}

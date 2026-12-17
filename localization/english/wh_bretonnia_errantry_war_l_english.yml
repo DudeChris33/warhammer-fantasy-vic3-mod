@@ -7,7 +7,8 @@
  # invented: the play, modelled on vanilla's conquer_state keys (diplomatic_plays_l_english.yml), as dp_wh_restore_dukedom
  dp_wh_errantry_war:0 "Errantry War"
  dp_wh_errantry_war_tooltip:0 "#header Proclaim an $dp_wh_errantry_war$ [concept_diplomatic_play]#!\n$TOOLTIP_DELIMITER$\n$dp_wh_errantry_war_desc$"
- dp_wh_errantry_war_desc:0 "Call the knights of Bretonnia to an Errantry War against an enemy of the realm, to take its land as $war_goal_wh_errantry_conquest_type_name$. Costs no [concept_infamy]. The dukes ride with their King, and every knight who wins a battle rises on the knightly ladder when the war is won."
+ # [#14129] "The dukes ride with their King" became the summons: the willing dukes ride at once, the rest name their price
+ dp_wh_errantry_war_desc:0 "Call the knights of Bretonnia to an Errantry War against an enemy of the realm, to take its land as $war_goal_wh_errantry_conquest_type_name$. Costs no [concept_infamy]. The King summons his dukes: the willing ride at once, and the rest name their price. Every knight who wins a battle rises on the knightly ladder when the war is won."
  wh_errantry_war_none_running_tt:0 "No Errantry War is under way"
  wh_errantry_war_cooldown_tt:0 "Ten years have passed since the last Errantry War ended, or the one Redemption of Mousillon is still to be ridden"
  # invented: [#14128] Chris, 2026-12-16 13:46: "errantry wars should not be declarable or petition-able against someone the king has a truce with"

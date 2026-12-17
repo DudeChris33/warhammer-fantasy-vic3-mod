@@ -316,7 +316,7 @@ wh_bretonnia_mallobaude.11 = {
 		is_subject_type = subject_type_wh_dukedom
 	}
 
-	option = {	# Stand by the King: he fights through the bond (join_overlord_wars)
+	option = {	# Stand by the King: he is already on his side (joined at the declaration, wh_mallobaude_declares; #14129)
 		name = wh_bretonnia_mallobaude.11.a
 		default_option = yes
 		ai_chance = {

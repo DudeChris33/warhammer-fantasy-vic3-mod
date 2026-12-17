@@ -7,14 +7,18 @@
 # from minor_power up sets enforce_subject_rank_check (vanilla common/country_ranks/00_country_ranks.txt), so no duke could
 # rank at or above the King (Bordeleaux and Couronne are of a size); protectorate also caps the subject at minor_power and
 # keeps it out of the overlord's wars. This type takes the personal union's missing rank rule (vanilla :374) and the
-# dominion's war flags (join_overlord_wars = yes and can_start_own_diplomatic_plays = yes, vanilla :249-250).
+# dominion's own-plays flag (can_start_own_diplomatic_plays = yes, vanilla :249). It does not take the dominion's
+# join_overlord_wars (#14129): a duke is summoned, not dragged into the King's wars.
 #
 # What a duke may do (canon, as the epic dossier's section 3a cites it: wiki footnotes, not first-hand reads):
 #   - rule his duchy in his own right, with his own diplomacy, fleet and vassals (royal power inside the duchy; barons and
 #     marquises hold from the King or the duke): can_start_own_diplomatic_plays, can_have_subjects;
 #   - feud with a fellow duke (the WFRP2 2522 hooks: Bordeleaux against L'Anguille, Gisoreux against Bastonne): feuds are
 #     events (#12198), not plays;
-#   - answer the King's feudal summons: there is no standing army, the King calls his vassals to war (join_overlord_wars).
+#   - answer the King's feudal summons: there is no standing army, the King calls his vassals to war. Since #14129 the
+#     engine does not add a duke to the King's wars (join_overlord_wars = no); script does: every loyal duke defends the
+#     King (wh_bretonnia_dukes_on_play_started, Mallobaude's war in wh_mallobaude_declares), and in an Errantry War the
+#     willing ride at once and the rest ask the King's price. Any other war the King starts, he sways or forces them in.
 # What a duke may not do:
 #   - make open war on a fellow duke: no knight draws his sword on a fellow Bretonnian knight outside trial by combat or
 #     tourney (Rules of Honour, AB5 p37). Every hostile play in common/diplomatic_plays/00_diplomatic_plays.txt refuses a
@@ -31,7 +35,9 @@ subject_type_wh_dukedom = {
 	use_overlord_ruler = no	# each duke is his own lord
 	annex_on_country_formation = no	# forming BRE swallows no duke; #12201 decides by script
 	can_start_own_diplomatic_plays = yes	# dukes keep their own diplomacy (vanilla dominion :249)
-	join_overlord_wars = yes	# the feudal summons (vanilla dominion :250)
+	join_overlord_wars = no	# [#14129] Chris, DM 1568, 2026-12-16 13:46: "dukes should not automatically join the king's offensive wars";
+		# DM 2004, 14:35: "can be swayed in or forced in at the cost of liberty desire as normal". Defence is scripted
+		# (wh_bretonnia_dukes_on_play_started); the Royal Dukedom below keeps yes
 	can_have_subjects = yes	# a duke may hold vassals of his own
 	overlord_must_be_higher_rank = no	# no rank rule: a duke may outrank the King (vanilla personal union :374)
 	overlord_must_be_same_country_type = no	# as every vanilla type
