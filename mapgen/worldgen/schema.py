@@ -1740,7 +1740,8 @@ class Economics:
     """Per-state economics. ``subsistence_building``, ``arable_land`` and
     ``arable_resources`` come per state from the hand-authored worksheet through
     ``worldgen.land_economics`` (#3678), falling back per column to its defaults;
-    ``capped_resources`` remains the placeholder constant pending #3688.
+    ``capped_resources`` and ``resources`` are the real-world stand-ins unless the row sets
+    them (#3696).
     ``traits`` are the state's ``state_trait_*`` ids in emission order, from the
     hand-authored ``mapgen/config/state_traits.json`` (``worldgen.state_traits``,
     #10270); empty emits no ``traits`` line. Validated as present-and-parse-valid,

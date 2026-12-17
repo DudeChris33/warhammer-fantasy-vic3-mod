@@ -76,8 +76,10 @@ a verified naming anchor) then acts on its own state only: ``arable_class`` repl
 ``arable_factor`` multiplies, and a ``subsistence_building`` / ``arable_resources`` /
 ``arable_land`` cell overrides that column (rules in ``land_economics.check_economics``, errors
 collected and reported once, board #3678). No state is emitted below
-``climate_economics.ARABLE_FLOOR``. Capped resources and resource blocks still come from the
-real-world stand-ins (``worldgen.real_world_economics``, until #3684). The run writes
+``climate_economics.ARABLE_FLOOR``. Capped resources and resource blocks come from the
+real-world stand-ins (``worldgen.real_world_economics``) unless the state's row sets its
+``capped_resources`` / ``resources`` cells (#3696); the run logs a budget line for those rows
+(their totals against the stand-ins they replaced). The run writes
 ``mapgen/derived/land_economics_stamp.json`` (what the farmland was computed from), which
 ``validate_map.py`` re-checks. ``--rekey-economics`` repairs stale key cells and re-anchors a row
 whose old anchor still lies inside its state. A worksheet edit, a new biome grid or a new wind
@@ -1096,6 +1098,10 @@ def main(argv: list[str] | None = None) -> int:
     n_econ_sheet = n_econ_default = n_econ_placeholder = 0
     subsistence_counts: dict[str, int] = {}
     arable_emitted = 0
+    # #3696: rows that set resource cells (emitted vs the stand-in they replace), and stand-in
+    # fishing/whaling caps on states with no port (counted, not listed: the stand-ins do it world-wide)
+    budget_rows: list[tuple[schema.Economics, schema.Economics]] = []
+    n_standin_sea_caps = 0
 
     # --- per-region emission -------------------------------------------------
     blocks_by_file: dict[str, list[str]] = {stem: [] for stem in STATE_FILE_STEMS}
@@ -1219,6 +1225,13 @@ def main(argv: list[str] | None = None) -> int:
         errs, warns = land_economics.check_economics(key, econ, coastal, catalog)
         econ_errors.extend(errs)
         econ_warnings.extend(warns)
+        unusable = land_economics.unusable_sea_caps(econ, coastal)
+        if row is not None and row.capped_resources is not None:
+            budget_rows.append((econ, state_default))
+            if unusable:
+                econ_errors.append(f"{key}: worksheet row {row.line} caps {unusable} but the state has no port")
+        elif unusable:
+            n_standin_sea_caps += 1
         if not is_drawn:
             n_econ_placeholder += 1
         elif row is not None and row.has_values():
@@ -1343,6 +1356,23 @@ def main(argv: list[str] | None = None) -> int:
 
     for w in econ_warnings:
         log(f"WARNING: {w}", t0)
+    if budget_rows:
+        # #3696: a log line, not a gate. Per building id, the rows' emitted total against the
+        # stand-in total they replaced; a move of more than 10 % or 5 levels is flagged.
+        after = land_economics.resource_totals([e for e, _ in budget_rows])
+        before = land_economics.resource_totals([d for _, d in budget_rows])
+        parts, moved = [], []
+        for bid in sorted(set(after) | set(before)):
+            a, b = after.get(bid, 0), before.get(bid, 0)
+            parts.append(f"{bid[len('building_'):]} {a} (stand-in {b})")
+            if abs(a - b) > max(5, b // 10):
+                moved.append(f"{bid} {a - b:+d}")
+        log(f"resource budget (#3696): {len(budget_rows)} row(s) set capped resources; " + ", ".join(parts), t0)
+        if moved:
+            log(f"WARNING: resource budget moved past 10 % or 5 levels: {', '.join(moved)}", t0)
+    if n_standin_sea_caps:
+        log(f"{n_standin_sea_caps} state(s) without a port keep stand-in fishing/whaling caps they cannot use "
+            f"(real_world_economics; a worksheet row clears them)", t0)
     log(f"farmland (#3677): climate-only world total {farm_stats['climate_only_total']:,}; lore delta "
         f"{farm_stats['lore_delta']:+,} from {farm_stats['swaps']} class row(s) and {farm_stats['factors']} "
         f"factor row(s); the floor of {climate_economics.ARABLE_FLOOR} lifted {farm_stats['floor_lifted_states']} "

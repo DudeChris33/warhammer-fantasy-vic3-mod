@@ -4216,7 +4216,8 @@ def _selfcheck_economics() -> None:
         # (a2) the climate-model columns (#3677): arable_class and arable_factor
         lore_cols = ["state_key", "anchor_x", "anchor_y", "arable_land", "subsistence_building",
                      "arable_resources", "arable_class", "arable_factor", "arable_note", "arable_source"]
-        assert le.FARMLAND_COLUMNS[-2:] == ("arable_class", "arable_factor") and set(lore_cols) == set(le.KNOWN_COLUMNS)
+        assert le.FARMLAND_COLUMNS[-2:] == ("arable_class", "arable_factor")
+        assert set(lore_cols) | set(le.RESOURCE_COLUMNS) | set(le.RESOURCE_NOTE_COLUMNS) == set(le.KNOWN_COLUMNS)
         lp = tmp / "lore.csv"
         lore = {"state_key": "STATE_LORE", "anchor_x": "1", "anchor_y": "2", "arable_class": "steppe",
                 "arable_factor": "0.67", "arable_note": "[A] dry, grazed", "arable_source": "canon: x"}
@@ -4420,6 +4421,141 @@ def _selfcheck_economics() -> None:
         c = le.load_building_catalog(tmp / "b", tmp / "g")
         assert set(c.groups) == {"building_a", "building_b", "building_c"}, c.groups
         assert c.rural == {"building_a", "building_b"} and c.subsistence == {"building_b"}, c
+
+
+def _selfcheck_resource_columns() -> None:
+    """The worksheet's resource columns (#3696): ``capped_resources`` / ``resources`` parse
+    (``building_id:N``, ``type:undiscovered[:discovered]``, the ``-`` sentinel), their rejections
+    and note rule, the per-column fallback (an empty cell keeps the stand-in, a gold field gets
+    vanilla's depleted type), the port rule, the budget totals, and the validator: emitted caps and
+    blocks parse back, a row cap on a port-less state and a stale emitted cap are errors, stand-in
+    sea caps on port-less states are one counted warning."""
+    import csv as _csv
+    import tempfile
+    import validate_map as vm
+    from worldgen import land_economics as le, schema
+    from worldgen.statefile import render_land_state
+
+    cols = ["state_key", "anchor_x", "anchor_y", "capped_resources", "resources", "resource_note", "resource_source"]
+
+    def write(path: Path, rows: list[dict]) -> None:
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            w = _csv.DictWriter(f, fieldnames=cols)
+            w.writeheader()
+            for r in rows:
+                w.writerow(r)
+
+    note = {"resource_note": "n", "resource_source": "s"}
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        p = tmp / "res.csv"
+        write(p, [
+            {"state_key": "STATE_OVR", "anchor_x": "1", "anchor_y": "2",
+             "capped_resources": "building_iron_mine:30 building_fishing_wharf:5",
+             "resources": "building_gold_field:4:1 building_oil_rig:20", **note},
+            {"state_key": "STATE_NONE", "anchor_x": "3", "anchor_y": "4", "capped_resources": "-",
+             "resources": "-", **note},
+            {"state_key": "STATE_KEEP", "anchor_x": "5", "anchor_y": "6"},
+        ])
+        rows = le.load_economics_worksheet(p).rows
+        ovr, none, keep = rows["STATE_OVR"], rows["STATE_NONE"], rows["STATE_KEEP"]
+        assert ovr.capped_resources == {"building_iron_mine": 30, "building_fishing_wharf": 5}, ovr
+        assert ovr.resources == (("building_gold_field", "building_gold_mine", 1, 4),
+                                 ("building_oil_rig", "", 0, 20)), ovr.resources
+        assert ovr.has_resource_values() and not ovr.has_values()
+        assert none.capped_resources == {} and none.resources == () and none.has_resource_values()
+        assert keep.capped_resources is None and keep.resources is None and not keep.has_resource_values()
+
+        def rejects(row: dict, what: str) -> None:
+            bad = tmp / "bad.csv"
+            write(bad, [{"state_key": "STATE_X", "anchor_x": "1", "anchor_y": "2", **row}])
+            try:
+                le.load_economics_worksheet(bad)
+            except schema.SchemaError as exc:
+                assert "bad.csv" in str(exc), exc
+                return
+            raise AssertionError(f"loader accepted {what}")
+
+        rejects({"capped_resources": "building_iron_mine:0", **note}, "a zero cap")
+        rejects({"capped_resources": "building_iron_mine=3", **note}, "a malformed cap")
+        rejects({"capped_resources": "building_iron_mine:3 building_iron_mine:4", **note}, "a cap twice")
+        rejects({"capped_resources": "building_iron_mine:3,building_coal_mine:4", **note}, "a comma list")
+        rejects({"resources": "building_iron_mine:3", **note}, "a non-discoverable block type")
+        rejects({"resources": "building_oil_rig:0", **note}, "an empty block")
+        rejects({"resources": "building_oil_rig:3 building_oil_rig:4", **note}, "a block type twice")
+        rejects({"capped_resources": "building_iron_mine:3", "resource_note": "n"}, "a value with no source")
+        rejects({"resources": "-", "resource_source": "s"}, "a value with no note")
+
+    # per-column fallback: the row replaces the stand-in, an empty cell keeps it
+    stand_in = schema.Economics("building_subsistence_farm", 10, ["building_wheat_farm"],
+                                {"building_coal_mine": 7, "building_fishing_wharf": 2},
+                                (("building_oil_rig", "", 0, 3),))
+    e = le.resolve_economics(ovr, stand_in)
+    assert e.capped_resources == ovr.capped_resources and e.resources == ovr.resources
+    assert e.capped_resources is not ovr.capped_resources, "resolve must copy the row's dict"
+    assert le.resolve_economics(none, stand_in).capped_resources == {}
+    assert le.resolve_economics(none, stand_in).resources == ()
+    k = le.resolve_economics(keep, stand_in)
+    assert k.capped_resources == stand_in.capped_resources and k.resources == stand_in.resources
+    assert le.resolve_economics(None, stand_in) == stand_in
+
+    # the port rule and the budget totals
+    assert le.unusable_sea_caps(e, coastal=True) == []
+    assert le.unusable_sea_caps(e, coastal=False) == ["building_fishing_wharf"]
+    assert le.unusable_sea_caps(le.resolve_economics(none, stand_in), coastal=False) == []
+    assert le.resource_totals([e, stand_in]) == {
+        "building_iron_mine": 30, "building_fishing_wharf": 7, "building_coal_mine": 7,
+        "building_gold_field": 5, "building_oil_rig": 23}
+
+    # the validator: emitted caps and blocks parse back exactly
+    state = schema.State(key="STATE_SYNTH", kind="land", macro="x",
+                         geometry=schema.StateGeometry(kind="seeds", polygon=None, holes=[], seeds=[(0.0, 0.0)]),
+                         coastal=True, naval_exit=None, economics=e, impassable=None)
+    hubs = {h: (1, 2, 3) for h in ("city", "farm", "mine", "wood", "port")}
+    text = render_land_state(state, 400, [(1, 2, 3)], hubs, [], 7)
+    assert 'depleted_type = "building_gold_mine"' in text, text
+    parsed = vm._parse_block("STATE_SYNTH", text[len("STATE_SYNTH = {"):], "t.txt")
+    assert parsed.capped_resources == e.capped_resources, parsed.capped_resources
+    assert sorted(parsed.resource_blocks) == sorted(e.resources), parsed.resource_blocks
+
+    def pst(key: str, port: bool, caps: dict, blocks=()) -> "vm.ParsedState":
+        s = vm.ParsedState(key, "t.txt")
+        s.provinces, s.port_declared = [(1, 1, 1)], port
+        s.subsistence_building, s.arable_land, s.arable_resources = (
+            "building_subsistence_farm", 10, ["building_wheat_farm"])
+        s.capped_resources, s.resource_blocks = dict(caps), list(blocks)
+        return s
+
+    own = {"STATE_A": {"naming_anchor": [10, 20], "scope": "drawn"},
+           "STATE_B": {"naming_anchor": [30, 40], "scope": "drawn"}}
+
+    def run(states, *rows):
+        warns: list[str] = []
+        sheet = le.EconomicsWorksheet({r.state_key: r for r in rows}, le.KNOWN_COLUMNS)
+        return vm._check_state_economics(states, [], None, set(), sheet, own, warns), warns
+
+    def row(key, x, y, caps=None, blocks=None) -> "le.EconomicsRow":
+        return le.EconomicsRow(key, (x, y), None, None, None, "", "", 2,
+                               capped_resources=caps, resources=blocks, resource_note="n", resource_source="s")
+
+    good = {"building_iron_mine": 30}
+    errs, warns = run([pst("STATE_A", True, good), pst("STATE_B", True, {})],
+                      row("STATE_A", 10, 20, good, ()))
+    assert errs == [], errs
+    errs, _ = run([pst("STATE_A", False, {"building_fishing_wharf": 5})],
+                  row("STATE_A", 10, 20, {"building_fishing_wharf": 5}))
+    assert len(errs) == 1 and "no port" in errs[0], errs
+    errs, warns = run([pst("STATE_A", False, {"building_fishing_wharf": 5}),
+                       pst("STATE_B", False, {"building_whaling_station": 1})])
+    assert errs == [] and any(w.startswith("2 state(s) without a port") for w in warns), (errs, warns)
+    errs, _ = run([pst("STATE_A", True, {"building_iron_mine": 25})], row("STATE_A", 10, 20, good))
+    assert len(errs) == 1 and "capped_resources" in errs[0] and "regenerate" in errs[0], errs
+    errs, _ = run([pst("STATE_A", True, good, [("building_oil_rig", "", 0, 3)])],
+                  row("STATE_A", 10, 20, None, ()))
+    assert len(errs) == 1 and "resources" in errs[0], errs
+    print("land_economics: resource columns (#3696: caps/blocks parse, '-' sentinel, rejections, notes, "
+          "fallback, gold field depleted type, port rule, budget totals, validator round trip and "
+          "stale/port errors) self-check passed.")
 
 
 def _selfcheck_economics_validator() -> None:
@@ -9500,6 +9636,7 @@ def run_check() -> int:
           "<10 warning) + byte-identical emission + identity/rekey + re-anchor by containment "
           "+ catalog loader + determinism self-check passed.")
     _selfcheck_economics_validator()
+    _selfcheck_resource_columns()
     print("validate_map economics: fishing-village-needs-port, placeholders on the climate model, missing "
           "field, <10 warning (non-blocking), worksheet disagreement/anchor/dead-row/placeholder-row "
           "errors + block parser + farmland stamp (CRLF worksheet matches, each hash stale, stamp "
