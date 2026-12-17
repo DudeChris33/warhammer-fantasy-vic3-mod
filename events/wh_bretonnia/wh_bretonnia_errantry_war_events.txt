@@ -267,6 +267,12 @@ wh_errantry_war.20 = {
 		trigger = {
 			wh_may_redeem_mousillon = yes
 			wh_mallobaude_has_failed = yes	# [#14212] the Errantry road opens only once he has failed to start his war
+			OR = {	# [#14212] and the war was marked the Redemption when it began, while Mousillon still stood: once
+				# Mousillon has fallen, the has_failed line no longer sees a Mallobaude ruling it. The marker is
+				# the war's while .20 runs before wh_errantry_war_close, the grace's after it.
+				has_global_variable = wh_mousillon_redemption_war
+				has_global_variable = wh_mousillon_redemption_grace
+			}
 		}
 		custom_tooltip = wh_errantry_war_20_redeem_mousillon_tt
 		wh_mousillon_restore = yes

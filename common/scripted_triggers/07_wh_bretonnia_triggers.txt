@@ -828,7 +828,10 @@ wh_duke_leans_to_mallobaude = {
 # cleared), the Black Grail's civil war is not running, and no living Mallobaude serves Mousillon. That covers his death
 # before his claim (wh_mousillon_lordship_settles), a lost civil war (wh_mallobaude_rising_failed) and his death ruling
 # Mousillon before he declares. Read live, so no variable is set where he fails: his death of age has no effect of ours
-# to hook. Read by wh_errantry_war_begin (the Redemption marker) and wh_errantry_war.20 option (e). Triggers confirmed
+# to hook. The last line reads Mousillon, so the trigger holds only while c:MOU exists: once Mousillon has fallen it
+# is true even with Mallobaude alive and undeclared. So wh_errantry_war_begin reads it while Mousillon stands (and
+# marks the war the Redemption), and wh_errantry_war.20 option (e), which runs after the fall, also needs that marker
+# (wh_mousillon_redemption_war or its grace). Triggers confirmed
 # in docs/triggers.log: has_global_variable (2548), exists (1925); event target c (docs/event_targets.log:615).
 wh_mallobaude_has_failed = {
 	has_global_variable = wh_mallobaude_arrived
