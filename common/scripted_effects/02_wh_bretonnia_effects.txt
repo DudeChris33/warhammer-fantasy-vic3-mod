@@ -133,7 +133,8 @@ wh_grail_quest_end = {
 
 # #12198 -------------------------------------------------------------------------------------------------------------
 # Feuds and incidents: how the King settles a feud between two dukes (wh_bretonnia_feuds.1-.4) and the yearly
-# tournament (wh_bretonnia_feuds.10). Triggers are in 07_wh_bretonnia_triggers.txt (# #12198); modifiers in
+# tournament (the journal je_wh_bretonnia_tournament since #14177, which retired wh_bretonnia_feuds.10; # #14177 below
+# this section). Triggers are in 07_wh_bretonnia_triggers.txt (# #12198); modifiers in
 # common/static_modifiers/wh_bretonnia_feuds_modifiers.txt. Canon: trial by combat is the one lawful sword between
 # knights; Louen holds four tournaments a year (as the epic dossier cites them). Every number is INVENTED (Chris,
 # 2026-12-05: "Accept as written"). The two dukes are scope:wh_feud_a and scope:wh_feud_b, and these effects read those
@@ -325,6 +326,57 @@ wh_orcs_hold_the_walls = {
 			remove_modifier = wh_orcs_held_the_walls
 		}
 		add_modifier = { name = wh_orcs_held_the_walls days = normal_modifier_time }
+	}
+}
+
+# #14177 -------------------------------------------------------------------------------------------------------------
+# The King's Tournament as a journal (common/journal_entries/wh_bretonnia_feuds.txt; buttons in
+# common/scripted_buttons/wh_bretonnia_feuds_buttons.txt). These effects are the bodies of the retired event
+# wh_bretonnia_feuds.10, moved as they were: held (.10.a) costs 0.1% of GDP, every duke -3 liberty desire and one
+# festering feud ends; skipped (.10.b) every duke +1 (#14127; Chris, 2026-12-16 13:57: "0.1% of gdp, liberty desire
+# should increase by +1 not 5"). Off is the skip. A year at war does nothing (Chris, 21:20: "tournament should not happen
+# while at war"; 23:31: a war year is not a skip). Section placed after #12198's, whose tournament it replaces.
+# Effects confirmed in docs/effects.log: add_treasury (557), add_liberty_desire (286), every_country (1400). Triggers
+# confirmed in docs/triggers.log: is_at_war (3620), has_variable (3279), any_country (169).
+
+# Country scope (the King), from the journal's on_yearly_pulse each 1 January. Nothing with no duke to invite, nothing at
+# war, and nothing from an old crown holder's copy that has not closed yet (wh_holds_bretonnian_crown), so the realm
+# gets one tournament a year.
+wh_tournament_yearly = {
+	if = {
+		limit = {
+			wh_holds_bretonnian_crown = yes
+			any_country = { wh_is_bretonnian_duke = yes }
+			is_at_war = no
+		}
+		if = {
+			limit = { has_variable = wh_tournament_off }
+			wh_tournament_skipped = yes
+		}
+		else = {
+			wh_tournament_held = yes
+		}
+	}
+}
+
+# Country scope (the King). The tournament is held (was wh_bretonnia_feuds.10.a).
+wh_tournament_held = {
+	add_treasury = {
+		value = money_amount_multiplier_more_large	# [#14127] 0.1% of GDP
+		multiply = -1
+	}
+	every_country = {
+		limit = { wh_is_bretonnian_duke = yes }
+		add_liberty_desire = -3
+	}
+	wh_feud_tournament_clear = yes
+}
+
+# Country scope (the King). No tournament this year (was wh_bretonnia_feuds.10.b).
+wh_tournament_skipped = {
+	every_country = {	# [#14127] the same dukes a tournament would calm
+		limit = { wh_is_bretonnian_duke = yes }
+		add_liberty_desire = 1
 	}
 }
 
