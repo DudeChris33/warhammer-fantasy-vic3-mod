@@ -83,13 +83,14 @@ wh_mousillon_reclaim_old_land = {
 			value = 50
 		}
 
-		# root = the AI holder asked to give the land back; scope:actor = Mousillon.
+		# root = the AI holder asked to give the land back; scope:actor = Mousillon. Accepts only above 0 (diplomatic_action.md):
+		# friendly +20, neutral and unincorporated +10, neutral and incorporated -30, cold -40 or less.
 		accept_score = {
 			value = 0
 
 			add = {
 				desc = "wh_mousillon_old_land_accept_base"
-				value = -50
+				value = -30
 			}
 
 			if = {
