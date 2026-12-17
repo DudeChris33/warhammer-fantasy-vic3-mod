@@ -1,7 +1,7 @@
 ﻿namespace = wh_bretonnia_feuds
 
-# Bretonnia: feuds and incidents (#12198): the feuds between the dukes, the Earl of the March, the King's tournament
-# and the duke's side of a ruling. The border incidents and the Orcs are in wh_bretonnia_border_events.txt. Fired by
+# Bretonnia: feuds and incidents (#12198): the feuds between the dukes, the Earl of the March and the duke's side of a
+# ruling (the King's tournament, .10, is a journal since #14177: common/journal_entries/wh_bretonnia_feuds.txt). The border incidents and the Orcs are in wh_bretonnia_border_events.txt. Fired by
 # common/on_actions/wh_bretonnia_feuds_on_actions.txt. Canon hooks (as the epic dossier cites them, wiki footnotes):
 # the WFRP2 2522 standing feuds (KotG), Earl Adalbert of the March (KotG pp.67-70), trial by combat as the one lawful
 # sword between knights, Louen's four tournaments a year. Every rule and number is INVENTED (Chris, 2026-12-05: "Accept
@@ -338,63 +338,8 @@ wh_bretonnia_feuds.6 = {
 	}
 }
 
-# T1: the King's tournament, each year. Root is the crown holder. Holding it costs the treasury, calms every duke
-# (liberty desire -3) and ends one festering feud (wh_feud_tournament_clear). [#14127] It costs 0.1% of the King's GDP,
-# and skipping it raises every duke's liberty desire by 1 (Chris, 2026-12-16 13:41: "price needs to go up, and liberty
-# desire should increase when no tournament"; 13:57: "0.1% of gdp, liberty desire should increase by +1 not 5"). An AI
-# King proclaims it 75 to 25, and skips it when deep in debt (approved plan, P3).
-wh_bretonnia_feuds.10 = {
-	type = country_event
-	placement = root
-
-	title = wh_bretonnia_feuds.10.t
-	desc = wh_bretonnia_feuds.10.d
-	flavor = wh_bretonnia_feuds.10.f
-
-	event_image = {
-		video = "unspecific_military_parade"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
-
-	duration = 3
-
-	trigger = {
-		wh_holds_bretonnian_crown = yes
-	}
-
-	option = {
-		name = wh_bretonnia_feuds.10.a
-		add_treasury = {
-			value = money_amount_multiplier_more_large	# [#14127] 0.1% of GDP, was money_amount_multiplier_small
-			multiply = -1
-		}
-		every_country = {
-			limit = { wh_is_bretonnian_duke = yes }
-			add_liberty_desire = -3
-		}
-		wh_feud_tournament_clear = yes
-		ai_chance = {
-			base = 75	# [#14127] was 60
-			modifier = {	# [#14127] deep in debt, the AI King keeps the money (vanilla ip5_russification.txt:263-268)
-				trigger = { scaled_debt > 0.5 }
-				add = -50
-			}
-		}
-	}
-
-	option = {
-		name = wh_bretonnia_feuds.10.b
-		default_option = yes
-		every_country = {	# [#14127] the same dukes Proclaim would calm
-			limit = { wh_is_bretonnian_duke = yes }
-			add_liberty_desire = 1
-		}
-		ai_chance = { base = 25 }	# [#14127] was 40
-	}
-}
+# .10 retired by #14177: the King's tournament is the journal je_wh_bretonnia_tournament
+# (common/journal_entries/wh_bretonnia_feuds.txt), its options the effects wh_tournament_held and wh_tournament_skipped.
 
 # The duke's side of a ruling (F1-F4). Root is one of the two dukes. The loser of a judgment or a trial (variable
 # wh_feud_lost_ruling, set for 60 days by the settlement) may appeal: liberty desire +5 and relations with the King -10.

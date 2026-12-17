@@ -415,7 +415,8 @@ wh_bretonnia_succession.9 = {
 }
 
 # [#13634] The Fay's yearly look, a week after the crown holder's yearly pulse (wh_bretonnia_succession_on_yearly_pulse_country),
-# so "The Fay Enchantress Chooses" (.1) does not open on the day of the pulse's tournament, feuds and Earl of the March.
+# so "The Fay Enchantress Chooses" (.1) does not open on the day of the pulse's feuds and Earl of the March (the
+# tournament has no event since #14177).
 # Hidden; the whole test (wh_fay_may_choose) runs now, at fire time. Trigger: wh_holds_bretonnian_crown
 # (07_wh_bretonnia_triggers.txt).
 wh_bretonnia_succession.10 = {
