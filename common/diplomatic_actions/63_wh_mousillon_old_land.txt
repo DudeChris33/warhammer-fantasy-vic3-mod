@@ -1,0 +1,126 @@
+﻿# A redeemed Mousillon asks for its old land. Board item #14194 (epic Bretonnia). Chris, DM 1568, 2026-12-16 21:48:
+# "redeeming mousillon should also let them request their old land back from lyonesse"; question 2501, 23:14: "-20
+# relations, retry in 5 years". The redeemed duke of Mousillon (wh_mousillon_restore: MOU recreated, a duke,
+# wh_mousillon_restored set) asks whichever lord of the realm, duke or King, holds land in STATE_MOUSILLON. Dukes cannot
+# war on each other (wh_not_a_war_between_dukes), so this request is the only road back; vanilla demand_state is
+# subject-to-overlord and refuses a homeland of the owner's culture (43_subjects_handle_states.txt), and STATE_MOUSILLON
+# is a Bretonnian homeland. Shape of wh_imperial_peace (59_wh_imperial_peace.txt: requires_approval, accept_effect,
+# decline_effect, ai accept_score with root = the AI answering) and wh_petition_errantry_war (62_: the lens icon).
+#   - Accepted: every province of old Mousillon the holder had becomes Mousillon's, and they like each other 20 more.
+#   - Refused: they like each other 20 less, and Mousillon may ask again in 5 years (A3). No appeal to the King.
+# INVENTED: every number, and the AI rule in accept_score (a lord does not give up land; an unincorporated march he never
+# made his own, A2 from #14193, or a friendly Mousillon moves him). Effects confirmed in docs/effects.log: set_state_owner
+# (4881, state scope), change_relations (700), set_variable (4933, days only), custom_tooltip (1176), every_scope_state (1803).
+# Triggers confirmed in docs/triggers.log: has_global_variable (2548), has_variable (3277), any_scope_state (631), is_incorporated
+# (4329), is_diplomatic_play_committed_participant (3877); relations compared as vanilla 43_subjects_handle_states.txt does
+# ("relations(scope:actor)", relations_threshold:*).
+wh_mousillon_reclaim_old_land = {
+	groups = {
+		general
+	}
+
+	texture = "gfx/interface/icons/diplomatic_action_icons/take_state.dds"	# vanilla. The Diplomacy lens ignores this key and reads lens_toolbar_icons/wh_mousillon_reclaim_old_land.dds, a byte copy of vanilla lens_toolbar_icons/demand_state.dds (#13589): change both together
+
+	requires_approval = yes
+	should_notify_third_parties = yes
+	show_effect_in_tooltip = yes
+
+	selectable = {	# only a redeemed Mousillon: the starting, lawless Mousillon is never a duke
+		c:MOU ?= root
+		wh_is_bretonnian_duke = yes
+		has_global_variable = wh_mousillon_restored
+	}
+
+	potential = {	# a fellow lord of the realm who holds land in old Mousillon: the right goes with the land, not the tag
+		NOT = { scope:target_country = root }
+		s:STATE_MOUSILLON = {
+			any_scope_state = { owner = scope:target_country }
+		}
+		scope:target_country = {
+			OR = {
+				wh_is_bretonnian_duke = yes
+				wh_holds_bretonnian_crown = yes
+			}
+		}
+	}
+
+	possible = {
+		is_diplomatic_play_committed_participant = no
+		scope:target_country = { is_diplomatic_play_committed_participant = no }
+		custom_tooltip = {
+			text = wh_mousillon_old_land_cooldown_tt
+			NOT = { has_variable = wh_mousillon_old_land_cooldown }
+		}
+	}
+
+	accept_effect = {	# root = Mousillon, scope:target_country = the holder
+		s:STATE_MOUSILLON = {
+			every_scope_state = {
+				limit = { owner = scope:target_country }
+				set_state_owner = root
+			}
+		}
+		change_relations = { country = scope:target_country value = 20 }	# INVENTED
+	}
+
+	decline_effect = {	# A3: -20 relations, ask again in 5 years
+		set_variable = { name = wh_mousillon_old_land_cooldown days = 1825 }
+		change_relations = { country = scope:target_country value = -20 }
+		custom_tooltip = wh_mousillon_old_land_refused_tt
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.1
+		}
+
+		# root = the AI Mousillon. With requires_approval it proposes only when the holder would accept (diplomatic_action.md).
+		will_propose = {
+			always = yes
+		}
+
+		propose_score = {
+			value = 50
+		}
+
+		# root = the AI holder asked to give the land back; scope:actor = Mousillon.
+		accept_score = {
+			value = 0
+
+			add = {
+				desc = "wh_mousillon_old_land_accept_base"
+				value = -50
+			}
+
+			if = {
+				limit = {
+					s:STATE_MOUSILLON = {
+						any_scope_state = {
+							owner = root
+							is_incorporated = no
+						}
+					}
+				}
+				add = {
+					desc = "wh_mousillon_old_land_accept_unincorporated"
+					value = 40
+				}
+			}
+
+			if = {
+				limit = { "relations(scope:actor)" >= relations_threshold:friendly }
+				add = {
+					desc = "wh_mousillon_old_land_accept_friendly"
+					value = 50
+				}
+			}
+			else_if = {
+				limit = { "relations(scope:actor)" <= relations_threshold:cold }
+				add = {
+					desc = "wh_mousillon_old_land_accept_cold"
+					value = -50
+				}
+			}
+		}
+	}
+}
