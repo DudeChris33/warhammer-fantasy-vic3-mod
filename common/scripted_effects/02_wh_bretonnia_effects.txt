@@ -85,6 +85,7 @@ wh_promote_knight_of_the_realm = {
 	if = {
 		limit = { has_trait = wh_knight_errant }
 		add_trait = wh_knight_of_the_realm
+		remove_variable = wh_knight_service_years  # [#14216] every road clears the service count
 	}
 }
 
@@ -2625,4 +2626,31 @@ wh_errantry_duke_weigh_summons = {
 		}
 		change_variable = { name = wh_errantry_willingness subtract = 1 }
 	}
+}
+
+# #14216 The service road to Knight of the Realm. A Knight Errant general counts his years of command in the
+# character variable wh_knight_service_years; ten without a lost battle make him a Knight of the Realm (10 INVENTED:
+# the Errantry War's ten-year wait, Chris's #14246 ruling 4). A lost battle wipes the count; leaving command keeps it.
+# Called from common/on_actions/wh_bretonnia_grail_quest_on_actions.txt. Keys confirmed in docs/: effects.log
+# change_variable :649, set_variable :4625, remove_variable :4230; triggers.log has_variable :2550, has_trait,
+# has_role_of_type :3030, commander_rank :1265; event target owner.
+
+# Character scope. One more year of service; at ten he is promoted (wh_promote_knight_of_the_realm clears the count).
+wh_knight_serves_a_year = {
+	if = {
+		limit = { has_variable = wh_knight_service_years }
+		change_variable = { name = wh_knight_service_years add = 1 }
+	}
+	else = {
+		set_variable = { name = wh_knight_service_years value = 1 }
+	}
+	if = {
+		limit = { var:wh_knight_service_years >= 10 }
+		wh_promote_knight_of_the_realm = yes
+	}
+}
+
+# Character scope. He lost a battle in command: his service starts again from nothing.
+wh_knight_service_broken = {
+	remove_variable = wh_knight_service_years
 }

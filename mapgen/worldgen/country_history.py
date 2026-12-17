@@ -152,7 +152,7 @@ TAG_TECH: dict[str, str | None] = {
     # Mousillon (#9034): a cursed, decayed duchy, behind Bretonnia (the culture's preset)
     "MOU": _MOUSILLON,
     # Vampire exceptions (#9035): VMP and STR use the sylvanian_vampire stand-in culture, now mapped to the Empire
-    "VMP": "effect_starting_technology_brettonia_tech",   # Kemmler's host: Bretonnia's knowledge (Chris, 2026-10-25)
+    "VMP": _VAMPIRE,   # Kemmler's host: the vampire list (Chris, 2026-12-17, #14174)
     "STR": _VAMPIRE,   # Strigoi keep the vampire preset (Chris, 2026-10-25)
 }
 POLITICS_EFFECT = "effect_starting_politics_traditional"
