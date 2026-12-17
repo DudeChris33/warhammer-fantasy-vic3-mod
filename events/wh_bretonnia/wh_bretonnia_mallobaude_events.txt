@@ -460,7 +460,7 @@ wh_bretonnia_mallobaude.14 = {
 # annexation, so c:MOU is surely gone. No trigger: the engine drops a delayed event whose trigger is false when it is
 # queued (#13849, 02_wh_bretonnia_effects.txt, wh_mallobaude_declares). Castle Mousillon, now the King's, is marked as
 # spoils, as the Errantry War's goal marks it (41_wh_errantry_conquest.txt), and the duchy is restored by the same
-# effect as the Errantry War's spoils option (e); the Cordon journal's ending 4a and wh_bretonnia_mousillon.6 follow.
+# effect as #12199's Errantry spoils option (e); [#14212] the Redemption comes through Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed). The Cordon journal's ending 4a and wh_bretonnia_mousillon.6 follow.
 wh_bretonnia_mallobaude.15 = {
 	type = country_event
 	hidden = yes

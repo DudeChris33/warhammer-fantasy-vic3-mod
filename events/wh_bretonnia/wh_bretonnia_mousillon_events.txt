@@ -6,15 +6,16 @@
 # progress bar. instead, the king and his dukes should get a decaying defensive bonus at the start of any war declared
 # on them by mousillon"; the price of passing it (11:30): "relations hit and liberty desire increase". Canon frame: the
 # Cordon Sanitaire (BotD pp.19-22). Every number is INVENTED. No randomness. .5 (the Redemption proclaimed) and .6
-# (Mousillon redeemed) are phase 3 and ending 4a, which run through the Errantry War (#12196):
-# wh_mousillon_redemption_begins and the spoils event wh_errantry_war.20. Ids .2, .3, .4, .7 and .8 are retired with the
-# stirring and are not reused. [#14104] .1 (the yearly "Who keeps the towers?") is retired too and not reused: the
+# (Mousillon redeemed) are phase 3 and ending 4a. [#14212] They run through Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed): the King's goal wh_redeem_mousillon
+# then wh_bretonnia_mallobaude.15, or wh_mousillon_redemption_begins and the spoils event wh_errantry_war.20. Ids .2,
+# .3, .4, .7 and .8 are retired with the stirring and are not reused. [#14104] .1 (the yearly "Who keeps the towers?") is retired too and not reused: the
 # buttons on the Cordon's two journals choose who pays (common/scripted_buttons/wh_bretonnia_cordon_buttons.txt).
 # Effects confirmed in docs/effects.log: set_global_variable, remove_global_variable, trigger_event, hidden_effect (1966),
 # every_country, change_relations (702), add_liberty_desire (286).
 # Trigger confirmed in docs/triggers.log: has_global_variable, has_variable (3277, #14104).
 
-# Phase 3: the King's Errantry War rides against Mousillon (wh_mousillon_redemption_begins, when the war begins).
+# Phase 3: the King's Errantry War rides against Mousillon (wh_mousillon_redemption_begins, when the war begins;
+# [#14212] only once Mallobaude has failed to start his war).
 wh_bretonnia_mousillon.5 = {
 	type = country_event
 	placement = root

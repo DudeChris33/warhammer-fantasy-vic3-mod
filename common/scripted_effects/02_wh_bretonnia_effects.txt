@@ -389,7 +389,8 @@ wh_tournament_skipped = {
 # question 2187 (2026-12-11): "the king should have to pay for it (or pass the payment off to the dules), but there
 # shouldnt be a progress bar. instead, the king and his dukes should get a decaying defensive bonus at the start of any
 # war declared on them by mousillon". The price of passing it (Chris, 2026-12-11 11:30): "relations hit and liberty
-# desire increase". Mousillon is lawless (#13372); there is no stirring and no breakout. Every number is INVENTED.
+# desire increase". Mousillon is lawless (#13372); there is no stirring and no breakout. [#14212] The Redemption itself comes
+# through Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed). Every number is INVENTED.
 # Effects confirmed in docs/effects.log: every_country (1400), add_modifier (its is_decaying in vanilla's shape,
 # japan_decisions.txt:50), remove_modifier, set_global_variable, trigger_event. Triggers confirmed in
 # docs/triggers.log: has_modifier (2749), the guard before every
@@ -511,26 +512,26 @@ wh_cordon_holds = {
 	}
 }
 
-# Part 2 (phase 3 and ending 4a). Chris, 2026-12-05 ("Build as recommended"): an Errantry War on Mousillon is the
-# Redemption, once exempt from the ten-year wait; won, the King may restore Mousillon as the fourteenth dukedom under a
-# new duke on MOU (not land handed to a neighbour). Effects confirmed in docs/effects.log: create_country,
+# Part 2 (ending 4a). Chris, 2026-12-05 ("Build as recommended"): the King may restore Mousillon as the fourteenth
+# dukedom under a new duke on MOU (not land handed to a neighbour). [#14212] The Redemption comes through
+# Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed): then an Errantry War on Mousillon
+# is marked the Redemption (event .5) and its spoils may restore the duchy (wh_errantry_war.20 (e)). The waiver of the
+# ten-year wait is gone (Chris, 2026-12-17 09:54); otherwise a won Errantry War on Mousillon is an ordinary conquest. Effects confirmed in docs/effects.log: create_country,
 # set_state_religion (4887, #13011), add_primary_culture (370, #13011),
 # create_character (892, #13011; its on_created runs add_trait, 549), create_diplomatic_pact, random_scope_state, transfer_character, set_character_as_ruler,
 # set_global_variable, remove_modifier, add_modifier, trigger_event, set_variable.
 
-# Country scope (the King), from wh_errantry_war_begin when the foe is Mousillon. Phase 3: the exemption is spent if it
-# was needed, and the war is marked as the Redemption (the journal's status, the grace in wh_errantry_war_close).
+# Country scope (the King), from wh_errantry_war_begin when the foe is Mousillon and [#14212] Mallobaude has failed to
+# start his war (wh_mallobaude_has_failed). Phase 3: the war is marked as the Redemption (the journal's status, the
+# grace in wh_errantry_war_close). [#14212] The waiver-spent branch is gone with the waiver.
 wh_mousillon_redemption_begins = {
-	if = {
-		limit = { has_global_variable = wh_errantry_war_cooldown }
-		set_global_variable = wh_mousillon_exemption_used
-	}
 	set_global_variable = wh_mousillon_redemption_war
 	trigger_event = { id = wh_bretonnia_mousillon.5 popup = yes }
 }
 
-# Country scope (the King), wh_errantry_war.20's Redemption option or [#14105] the hidden wh_bretonnia_mallobaude.15
-# after the King's goal wh_redeem_mousillon (both behind wh_may_redeem_mousillon). Ending 4a: Castle
+# Country scope (the King), wh_errantry_war.20's Redemption option ([#14212] once Mallobaude has failed) or [#14105] the
+# hidden wh_bretonnia_mallobaude.15 after the King's goal wh_redeem_mousillon (both behind wh_may_redeem_mousillon).
+# Ending 4a: Castle
 # Mousillon is given to a new Mousillon, made with the free tag as vanilla's Portugal decision makes Spain
 # (ip4_portugal_decisions.txt:233), bound to the crown as a Dukedom, ruled by the King's most decorated knight (else a new
 # Bretonnian Knight of the Realm, #13011), of the Lady's faith and Bretonnian beside its own Mousillon culture (#13011), and given #12202's claim on old Mousillon (Lyonesse keeps it unless it grants it back: #14194, 63_wh_mousillon_old_land.txt). Any other
@@ -1101,8 +1102,11 @@ wh_errantry_war_begin = {
 	}
 	trigger_event = { id = wh_errantry_war.1 popup = yes }
 	trigger_event = { id = wh_errantry_war.2 days = 90 popup = yes }
-	if = {	# [#12199] an Errantry War on Mousillon is the Redemption (phase 3)
-		limit = { c:MOU ?= scope:wh_errantry_war_foe }
+	if = {	# [#12199] an Errantry War on Mousillon is the Redemption (phase 3), [#14212] once Mallobaude has failed
+		limit = {
+			c:MOU ?= scope:wh_errantry_war_foe
+			wh_mallobaude_has_failed = yes
+		}
 		wh_mousillon_redemption_begins = yes
 	}
 }
@@ -2443,10 +2447,11 @@ wh_mallobaude_war_released = {
 # Country scope (the King, the holder of wh_redeem_mousillon, 44_wh_redeem_mousillon.txt); scope:target_country is
 # Mousillon. [#14105] Chris, 2026-12-16 10:44: "for the king to conquer mousillon (and thus do the restoration)". He
 # annexes Mousillon (kind = custom, so no engine annexation runs), and a day later the hidden
-# wh_bretonnia_mallobaude.15 marks Castle Mousillon as spoils and restores the duchy through wh_mousillon_restore, as
-# the Errantry War's spoils do (wh_errantry_war.20 (e)): Mousillon is surely gone by then (wh_may_redeem_mousillon).
-# The Cordon journal's ending 4a and wh_bretonnia_mousillon.6 follow. The thirty-day grace keeps
-# wh_mousillon_cordon_stands true in the day between the annexation and .15, as the Errantry road does (Marco, comment 294561).
+# wh_bretonnia_mallobaude.15 marks Castle Mousillon as spoils and restores the duchy through wh_mousillon_restore:
+# Mousillon is surely gone by then (wh_may_redeem_mousillon). [#14212] The Redemption comes through
+# Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed); the Errantry War's spoils option
+# (e) restores it the same way. The Cordon journal's ending 4a and wh_bretonnia_mousillon.6 follow. The thirty-day
+# grace keeps wh_mousillon_cordon_stands true in the day between the annexation and .15 (Marco, comment 294561).
 wh_mallobaude_redeemed = {
 	set_global_variable = { name = wh_mousillon_redemption_grace days = 30 }
 	annex = scope:target_country
