@@ -1,0 +1,76 @@
+﻿# Bretonnia's script values. Root is named per value.
+
+# #14196 -------------------------------------------------------------------------------------------------------------
+# Root: a border Dukedom while the dukes pay for the Cordon. His AI chance to secretly cut corners on the towers
+# (wh_cordon_cut_button's ai_chance). Chris, DM 1568, 2026-12-16 21:48: "bretonnian lords should abandon paying for the
+# cordons based on the dukes personality traits, their treasury, and their liberty desire, and especially if they would
+# side with mallobaude"; question 2503, 23:04: "Secret cut; plus LD 75+". Every number and trait list is INVENTED (the six
+# traits are in common/character_traits/; cautious is dutiful here, unlike #14129's summons: a cautious lord keeps his
+# walls). Liberty desire bands, since no event target reads it as a value: 25 -> 3, 50 -> 7, 75 -> 12. The lean
+# (wh_duke_leans_to_mallobaude) adds 30 on top, once. Triggers confirmed in docs/triggers.log: liberty_desire (5246),
+# scaled_gold_reserves (6655), scaled_debt (6648), in_default (3407), has_trait (3225). Event target: ruler
+# (docs/event_targets.log:1495).
+wh_cordon_duke_neglect = {
+	value = 0
+	if = {
+		limit = { liberty_desire >= 25 }
+		add = 3
+	}
+	if = {
+		limit = { liberty_desire >= 50 }
+		add = 4
+	}
+	if = {
+		limit = { liberty_desire >= 75 }
+		add = 5
+	}
+	if = {
+		limit = { in_default = yes }
+		add = 10
+	}
+	else_if = {
+		limit = { scaled_gold_reserves < 0.1 }
+		add = 5
+	}
+	if = {
+		limit = { scaled_debt >= 0.5 }
+		add = 5
+	}
+	if = {
+		limit = { scaled_gold_reserves >= 0.5 }
+		add = -3
+	}
+	if = {
+		limit = {
+			ruler ?= {
+				OR = {
+					has_trait = grifter
+					has_trait = expensive_tastes
+					has_trait = hedonist
+				}
+			}
+		}
+		add = 5
+	}
+	if = {
+		limit = {
+			ruler ?= {
+				OR = {
+					has_trait = honorable
+					has_trait = pious
+					has_trait = cautious
+				}
+			}
+		}
+		add = -5
+	}
+	if = {
+		limit = { ruler ?= { wh_is_grail_knight = yes } }	# sworn against the undead
+		add = -10
+	}
+	if = {
+		limit = { wh_duke_leans_to_mallobaude = yes }	# Chris's "especially"
+		add = 30
+	}
+	min = 0
+}

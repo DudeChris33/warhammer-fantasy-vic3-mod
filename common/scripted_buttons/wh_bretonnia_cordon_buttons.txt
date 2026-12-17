@@ -5,6 +5,12 @@
 # will not inform the king but will reduce the defense bonus they would have gotten at the start of the war". Shape of
 # vanilla common/scripted_buttons/scripted_buttons.md and 00_scripted_buttons.txt:310 (je_sell_alaska_button); root is
 # the journal's owner. Every number is INVENTED. No randomness: ai_chance is the engine's own choice.
+# [#14196] An AI border duke weighs the secret cut by wh_cordon_duke_neglect (common/script_values/wh_bretonnia_values.txt;
+# Chris, DM 1568, 2026-12-16 21:48: "bretonnian lords should abandon paying for the cordons based on the dukes
+# personality traits, their treasury, and their liberty desire, and especially if they would side with mallobaude";
+# question 2503, 23:04: "Secret cut; plus LD 75+"): liberty desire, treasury and debt, his ruler's traits, and +30 once he
+# leans to Mallobaude (wh_duke_leans_to_mallobaude). He restores when that score falls to 0. A script value as
+# ai_chance and compared in a trigger: vanilla 00_scripted_buttons.txt:80-88, 05_russian_civil_war_triggers.txt:547.
 # Who pays (global variables, absent while the crown pays): wh_cordon_dukes_pay, wh_cordon_unpaid. The King's three
 # buttons share wh_cordon_lock, a 365-day global variable, the rhythm of the yearly event they replace
 # (wh_bretonnia_mousillon.1), so an AI King cannot flip the bill every week. A duke's cut is his own variable
@@ -131,8 +137,8 @@ wh_cordon_stop_button = {
 }
 
 # A border duke, while the dukes pay: he secretly cuts corners. Half his upkeep; his next "The Cordon Holds" is half too
-# (wh_bretonnia_mousillon.9.a). No event, no relations change and no tooltip reach the King. The AI does it rarely, more
-# often the more he resents the crown.
+# (wh_bretonnia_mousillon.9.a). No event, no relations change and no tooltip reach the King. The AI weighs it by
+# wh_cordon_duke_neglect (#14196).
 wh_cordon_cut_button = {
 	name = "wh_cordon_cut_button"
 	desc = "wh_cordon_cut_button_desc"
@@ -154,11 +160,7 @@ wh_cordon_cut_button = {
 	}
 
 	ai_chance = {
-		value = 2
-		if = {
-			limit = { liberty_desire >= 50 }
-			add = 8
-		}
+		value = wh_cordon_duke_neglect	# [#14196] liberty desire, treasury, ruler traits, and +30 for a duke who leans to Mallobaude
 	}
 }
 
@@ -184,5 +186,9 @@ wh_cordon_restore_button = {
 
 	ai_chance = {
 		value = 0
+		if = {	# [#14196] a duke with no reason left to skimp (a Grail Knight ruler, a full treasury) restores
+			limit = { wh_cordon_duke_neglect <= 0 }
+			add = 5
+		}
 	}
 }
