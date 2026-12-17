@@ -4,3 +4,15 @@
  # Empire state traits, common/state_traits/02_empire_traits.txt (#12141).
  state_trait_wh_port_of_marienburg:0 "Port of Marienburg"
  state_trait_wh_elftown:0 "Elftown (Treaty of 2150)"
+ # Bretonnia state traits, common/state_traits/03_brettonia_traits.txt (#3696). Canon place names; "Horse Country" invented.
+ state_trait_wh_river_grismerie:0 "Grismerie River"
+ state_trait_wh_river_brienne:0 "Brienne River"
+ state_trait_wh_river_sannez:0 "Sannez River"
+ state_trait_wh_grey_mountains:0 "Grey Mountains"
+ state_trait_wh_massif_orcal:0 "Massif Orcal"
+ state_trait_wh_montfort_ore_veins:0 "Montfort Ore Veins"
+ state_trait_wh_forest_of_arden:0 "Forest of Arden"
+ state_trait_wh_morceaux_vineyards:0 "Morceaux Vineyards"
+ state_trait_wh_floridan_vineyards:0 "Floridan Vineyards"
+ state_trait_wh_mousillon_marshes:0 "Mousillon Marshes"
+ state_trait_wh_couronne_horse_country:0 "Couronne Horse Country"
