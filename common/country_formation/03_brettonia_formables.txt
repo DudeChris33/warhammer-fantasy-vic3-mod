@@ -58,7 +58,10 @@ BRE = {
 	possible = {
 		is_country_type = recognized
 		country_has_primary_culture = cu:bretonnian
-		has_variable = wh_one_kingdom_ready
+		custom_tooltip = {	# [#14181] the bare variable printed "the country has the variable in question"
+			text = wh_one_kingdom_formable_tt
+			has_variable = wh_one_kingdom_ready
+		}
 	}
 
 	ai_will_do = {

@@ -8,7 +8,9 @@
  subject_type_wh_dukedom:0 "@protectorate! $subject_type_wh_dukedom_no_icon$"
  subject_type_wh_dukedom_no_icon:0 "$concept_wh_dukedom$"
  concept_wh_dukedom:0 "Dukedom"
- concept_wh_dukedom_desc:0 "A $concept_wh_dukedom$ ([concept_subject]) is a great fief held of the crown of Bretonnia or of one of its dukes. Its lord rules it in his own right and may start [Concept('concept_diplomatic_play','$concept_diplomatic_plays|q$')] of his own, but he must answer his overlord's summons to every war. A Dukedom held of the crown makes its lord one of the King's dukes: he may never start one against a fellow duke, and a duke who wins his freedom by war is a traitor whom the King may take back."
+ # [#14181] reworded for #14129: the dukes no longer join every war of the King's (join_overlord_wars = no); forced in by
+ # Enforce Military Access they gain 20 liberty desire (common/diplomatic_actions/44_enforce_military_access.txt)
+ concept_wh_dukedom_desc:0 "A $concept_wh_dukedom$ ([concept_subject]) is a great fief held of the crown of Bretonnia or of one of its dukes. Its lord rules it in his own right and may start [Concept('concept_diplomatic_play','$concept_diplomatic_plays|q$')] of his own. He is not bound to follow his overlord to war: a duke of the crown rides to the King's defence when the crown is attacked, answers an Errantry War if he is willing or the King meets his price, and joins any other war of the King's only if swayed, or forced in at a cost in [concept_liberty_desire]. A Dukedom held of the crown makes its lord one of the King's dukes: he may never start a war against a fellow duke, and a duke who wins his freedom by war is a traitor whom the King may take back."
 
  # invented: the pact's action texts, modelled on vanilla's protectorate keys (diplomacy_l_english.yml:1449-1490); the pact cannot be broken by either side, so the break texts show only if a script ends it
  wh_dukedom:0 "Dukedom"
