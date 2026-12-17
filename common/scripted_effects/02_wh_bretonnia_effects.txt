@@ -2410,12 +2410,17 @@ wh_dukes_answer_play = {
 	else_if = {
 		limit = { is_diplomatic_play_type = dp_wh_errantry_war }
 		scope:initiator = {
+			if = {	# a petitioner is added by wh_errantry_petition_proclaim's create_diplomatic_play; never twice
+				limit = { has_variable = wh_errantry_petitioner }
+				var:wh_errantry_petitioner = { save_scope_as = wh_dukes_petitioner }
+			}
 			every_direct_subject = {
 				limit = {
 					is_subject_type = subject_type_wh_dukedom
 					wh_is_bretonnian_duke = yes
 					is_ai = yes
 					NOT = { is_diplomatic_play_participant_with = scope:initiator }
+					NOT = { scope:wh_dukes_petitioner ?= this }
 				}
 				wh_errantry_duke_weigh_summons = yes
 				if = {

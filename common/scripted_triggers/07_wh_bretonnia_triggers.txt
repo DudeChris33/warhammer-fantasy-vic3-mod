@@ -358,7 +358,7 @@ wh_mousillon_cordon_stands = {
 
 # Diplomatic-play scope. [#13393] A war Mousillon starts on the King or a duke of the crown while the Cordon stands:
 # the trigger of wh_mousillon_cordon_on_war_start (common/on_actions/wh_bretonnia_mousillon_on_actions.txt). A play on a
-# duke may move onto his overlord (join_overlord_wars), so the target may be either. A war the King starts on Mousillon,
+# duke may move onto his overlord, so the target may be either. A war the King starts on Mousillon,
 # or Mallobaude's civil war in Mousillon (#13361), is not one. Links confirmed in docs/event_targets.log: initiator
 # (129) and target (1880), diplomatic_play to country.
 wh_mousillon_war_on_the_crown = {
