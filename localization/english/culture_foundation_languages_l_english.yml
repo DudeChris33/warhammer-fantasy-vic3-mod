@@ -27,6 +27,9 @@
  sphere_queekish:0 "Queekish"
  sphere_group_beastspeech:0 "Beastspeech"
  sphere_beastspeech:0 "Beastspeech"
+ # [#14133] invented, Chris 2026-12-16 (question 2450)
+ sphere_group_groanspeech:0 "Groanspeech"
+ sphere_groanspeech:0 "Groanspeech"
  sphere_group_cathayan:0 "Cathayan"
  sphere_cathayan:0 "Cathayan"
  sphere_group_indish:0 "Indish"
