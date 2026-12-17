@@ -9,8 +9,9 @@
 # House Agnew), the Rooster and Kettle and the Inequitable Life (one line each in canon).
 # Rule (Chris, 2026-12-16, #14176: "all unique companies have to be at least as good as their generic counterpart"): each
 # company is equal or better than the generic company of 99_basic_companies.txt that shares its main building, on
-# category, building types, extensions, prestige goods, where it can be formed and prosperity. Its comment names that
-# counterpart. Where the generic's extra building is one Bretonnia cannot use (cotton, bananas), one of Bretonnia's own
+# category, building types, extensions, prestige goods and prosperity. Where it can be founded is not compared: a
+# flavoured company is founded only in its home region (Meghana's ruling on #14176, comment 297773). Its comment names
+# that counterpart. Where the generic's extra building is one Bretonnia cannot use (cotton, bananas), one of Bretonnia's own
 # stands in for it.
 
 # Source: KotG pp.44-45 (the merchant cabal of L'Anguille; Godemar Fitzgodric, "the wealthiest merchant in Bretonnia");
@@ -117,7 +118,8 @@ company_wh_house_agnew = {
 
 # Source: KotG pp.78-81 (Montfort's iron veins, its steel arms and armour). The name is INVENTED.
 # Counterpart (#14176): company_basic_weapons (99_basic_companies.txt). The iron mine moves up from the extension in
-# place of the artillery foundry ("rich veins of iron ore", KotG pp.78-79); the steel mill is the generic's extension.
+# place of the artillery foundry ("rich veins of iron ore", KotG pp.78-79). The two extensions are the generic's, in its
+# order; the automotive industry is gated by Combustion Engine (common/buildings/01_industry.txt).
 company_wh_montfort_armourers = {
 	icon = "gfx/interface/icons/company_icons/basic_weapons.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
@@ -132,6 +134,7 @@ company_wh_montfort_armourers = {
 	}
 
 	extension_building_types = {
+		building_automotive_industry
 		building_steel_mill
 	}
 
