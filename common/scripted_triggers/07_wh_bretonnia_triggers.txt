@@ -811,3 +811,20 @@ wh_dukes_want_better_king = {
 		liberty_desire >= 60
 	}
 }
+
+# #14196 -------------------------------------------------------------------------------------------------------------
+# Country scope (a Dukedom of the crown). He would side with Mallobaude (Chris, DM 1568, 2026-12-16 21:48: "especially
+# if they would side with mallobaude"; question 2503, 23:04: "plus LD 75+"): Mallobaude rules Mousillon, and the duke is
+# one of the canon three who declared for him (Carcassonne, Lyonesse, Artois; Mallobaude.wiki:65, as
+# wh_bretonnia_mallobaude.11 cites it) or wants his freedom at 75 or more. Before Mallobaude rules there is no one to side
+# with. The one test: .11's AI weights and the Cordon's wh_cordon_duke_neglect read it. liberty_desire:
+# docs/triggers.log:5246 (country scope).
+wh_duke_leans_to_mallobaude = {
+	wh_mallobaude_rules_mousillon = yes
+	OR = {
+		c:CAR ?= this
+		c:LYO ?= this
+		c:ART ?= this
+		liberty_desire >= 75
+	}
+}

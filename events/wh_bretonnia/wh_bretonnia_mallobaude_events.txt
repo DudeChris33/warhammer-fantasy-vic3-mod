@@ -292,7 +292,8 @@ wh_bretonnia_mallobaude.10 = {
 }
 
 # The Serpent's offer to a duke of the crown. Standing by the King is first and the default, so an unanswered popup
-# never turns a duke traitor. Canon: Carcassonne, Lyonesse and Artois declared for him (Mallobaude.wiki:65), so they lean his way.
+# never turns a duke traitor. Canon: Carcassonne, Lyonesse and Artois declared for him (Mallobaude.wiki:65), so they lean his way;
+# [#14196] so does any duke at liberty desire 75 or more (wh_duke_leans_to_mallobaude).
 wh_bretonnia_mallobaude.11 = {
 	type = country_event
 	placement = root
@@ -316,19 +317,14 @@ wh_bretonnia_mallobaude.11 = {
 		is_subject_type = subject_type_wh_dukedom
 	}
 
-	option = {	# Stand by the King: he is already on his side (joined at the declaration, wh_mallobaude_declares; #14129)
+	option = {	# Stand by the King: [#14198] he joins the war on the King's side now, not at the declaration, so a duke who swears can join Mallobaude's
 		name = wh_bretonnia_mallobaude.11.a
 		default_option = yes
+		wh_mallobaude_duke_stands = yes
 		ai_chance = {
 			base = 85
 			modifier = {
-				trigger = {
-					OR = {
-						c:CAR ?= this
-						c:LYO ?= this
-						c:ART ?= this
-					}
-				}
+				trigger = { wh_duke_leans_to_mallobaude = yes }	# [#14196] the canon three or liberty desire 75+ ("plus LD 75+")
 				add = -45
 			}
 		}
@@ -341,13 +337,7 @@ wh_bretonnia_mallobaude.11 = {
 		ai_chance = {
 			base = 15
 			modifier = {
-				trigger = {
-					OR = {
-						c:CAR ?= this
-						c:LYO ?= this
-						c:ART ?= this
-					}
-				}
+				trigger = { wh_duke_leans_to_mallobaude = yes }	# [#14196] the canon three or liberty desire 75+ ("plus LD 75+")
 				add = 45
 			}
 		}

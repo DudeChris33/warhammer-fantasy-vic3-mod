@@ -328,9 +328,14 @@ vampire_coast = {
 # its keeps for centuries (KotG p82; BotD pp6-9). Mousillon's living folk are the human mousillon culture
 # (common/cultures/brettonian_humans.txt, Taal and Rhya); Nagash belongs to the undead alone (Chris 2026-12-10).
 # heritage_vampire is a DISCLOSED stand-in for the wights and mummies too (all of Nagash's undead line): one shared
-# heritage keeps the culture in the undead bloc family and heritage_group_undead. Language sphere_bretonnian, as the
-# vampire lines keep the tongue of the mortals they rose from (header above). Homeland of Castle Mousillon only
-# (mapgen/config/state_homelands.json). Names: canon first (Aucassin, vampire of Chateau Hane, BotD pp32-34, 59;
+# heritage keeps the culture in the undead bloc family and heritage_group_undead.
+# [#14133] (Chris, 2026-12-16: "mousillon undead should just be called zombie"): shown as "Zombie"; the key stays
+# mousillon_undead. Its own tongue, Groanspeech (sphere_groanspeech in its own group, sphere_group_groanspeech; the name
+# is INVENTED, Chris's pick), not the sphere_bretonnian of the vampire lines above. No homeland anywhere: the
+# STATE_CASTLE_MOUSILLON row of mapgen/config/state_homelands.json no longer lists it. With no homeland, zombies may
+# assimilate into the living (vanilla ALLOW_ASSIMILATION_IN_HOMELANDS = no guards homelands only); Chris: "let them
+# assimilate until 12210 is done", so that rule is #12210's.
+# Names: canon first (Aucassin, vampire of Chateau Hane, BotD pp32-34, 59;
 # Merovech, Reynolds; Mordac, wight champion, WD198; Corbinian, raised as a wight, Werner "The Red Duke"; Corbus, a
 # Blood Dragon in a Mousillon lord's service; Lenore, NDM pp52-55; Berenice, BotD p59), the rest reused from
 # mousillon's funerary register. noble_last_names are canon Mousillon seats (Hane BotD p59, Biaucaire BotD pp36-37,
@@ -341,7 +346,7 @@ mousillon_undead = {
 	color= rgb{ 62 36 52 }
 	religion = cult_of_nagash
 	heritage = heritage_vampire
-	language = sphere_bretonnian
+	language = sphere_groanspeech  # [#14133] was: sphere_bretonnian
 
 	obsessions = { }
 
