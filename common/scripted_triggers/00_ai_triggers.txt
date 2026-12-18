@@ -81,8 +81,15 @@ harsh_ai_behavior_trigger = {
 # them has been dropped per the port-vs-stub decision rule in .claude/rules/scripting.md.
 # This is a disclosed gap: it strips the AI's ability to reason about active law-imposition
 # and petition-negotiation journal entries via these three triggers specifically.
+# [#12327] The petition and negotiation branches are restored verbatim from vanilla 1.15.3
+# 00_ai_triggers.txt (je_government_petition and je_government_petition_negotiation_version(_b)
+# are defined again); the je_law_imposition, je_british_dictate_law, je_tenpo_crisis and other
+# real-world branches stay dropped.
 has_enactment_je_or_law_commitment = {
 	OR = {
+		has_journal_entry = je_government_petition # [#12327] vanilla 00_ai_triggers.txt:115
+		has_journal_entry = je_government_petition_negotiation_version # [#12327] vanilla :118
+		has_journal_entry = je_government_petition_negotiation_version_b # [#12327] vanilla :119
 		has_any_law_commitment = yes
 		# [#10327] removed (Russian JE agendas not in this mod): je_tsarpoints_has_law_agenda = yes
 		# [#10327] removed (Russian JE agendas not in this mod): congress_poland_ai_has_law_agenda = yes
@@ -108,12 +115,33 @@ ai_has_reasons_to_not_oppose_law = {
 				}
 			}
 		}
+		# [#12327] vanilla 00_ai_triggers.txt:146-159
+		AND = {
+			has_journal_entry = je_government_petition
+			var:desired_law_var ?= scope:law
+		}
+		AND = {
+			OR = {
+				has_journal_entry = je_government_petition_negotiation_version
+				has_journal_entry = je_government_petition_negotiation_version_b
+			}
+			any_interest_group = {
+				has_variable = desired_law_var
+				var:desired_law_var	?= scope:law
+			}
+		}
 	}
 }
 
 ai_has_enact_weight_modifier_journal_entries = {
 	OR = {
 		has_law_commitment = scope:law.type
+		# [#12327] vanilla 00_ai_triggers.txt:175-179
+		AND = {
+			has_journal_entry = je_government_petition
+			has_variable = desired_law_var
+			scope:law = var:desired_law_var
+		}
 	}
 }
 
