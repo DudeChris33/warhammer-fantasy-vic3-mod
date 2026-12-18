@@ -78,3 +78,6 @@
  # invented: the reasons the action is unavailable
  wh_imperial_peace_needs_feud_tt:0 "Has opened a [concept_diplomatic_play] against a fellow Elector that the Emperor takes no part in"
  wh_imperial_peace_on_cooldown_tt:0 "The Emperor has not commanded a peace in the last year"
+ # [#14191] invented: an Elector's army term reads against the whole Empire; shaped on vanilla LIBERTY_DESIRE_WEEKLY_CHANGE_ARMY_POWER_PROJECTION_DIFFERENCE_5_0_* (liberty_desire_levels_l_english.yml:73-74)
+ LIBERTY_DESIRE_WEEKLY_CHANGE_WH_EMPIRE_ARMY_POWER_PROJECTION_NEGATIVE:0 "The rest of the Empire's [concept_army_power_projection] over #v 5.0x#! that of this [concept_wh_elector] (Currently #v [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.MakeScope.ScriptValue('wh_empire_army_projection_comparison')|v1]x#!)"
+ LIBERTY_DESIRE_WEEKLY_CHANGE_WH_EMPIRE_ARMY_POWER_PROJECTION_POSITIVE:0 "The rest of the Empire's [concept_army_power_projection] under #v 5.0x#! that of this [concept_wh_elector] (Currently #v [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.MakeScope.ScriptValue('wh_empire_army_projection_comparison')|v1]x#!)"

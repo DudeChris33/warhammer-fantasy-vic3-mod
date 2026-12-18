@@ -162,6 +162,17 @@
 		set_relations = { country = c:KIS value = 50 }
 		# Brass Keep lost to Chaos 2302 IC and contained by the Picket (registry note; WFB Empire)
 		set_relations = { country = c:BRK value = -60 }
+		# [#14191] the ten Electors start on warm terms with the crown (Chris, 2026-12-17, A+C); value INVENTED
+		set_relations = { country = c:MID value = 50 }	# [#14191]
+		set_relations = { country = c:NLD value = 50 }	# [#14191]
+		set_relations = { country = c:HOC value = 50 }	# [#14191]
+		set_relations = { country = c:OST value = 50 }	# [#14191]
+		set_relations = { country = c:OSM value = 50 }	# [#14191]
+		set_relations = { country = c:TAL value = 50 }	# [#14191]
+		set_relations = { country = c:STI value = 50 }	# [#14191]
+		set_relations = { country = c:AVE value = 50 }	# [#14191]
+		set_relations = { country = c:WIS value = 50 }	# [#14191]
+		set_relations = { country = c:MOO value = 50 }	# [#14191]
 	}
 	c:TLS ?= {
 		# Realms of Athel Loren share the Wild Hunt and Ariel's rule (Total War: Warhammer wood elf factions)
