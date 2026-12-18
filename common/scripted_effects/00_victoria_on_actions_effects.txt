@@ -1,7 +1,7 @@
 ﻿# Restored/ported from vanilla common/scripted_effects/00_victoria_on_actions_effects.txt
 # Board item #9039: common/scripted_effects/ is listed in .metadata/metadata.json's
-# replace_paths, so vanilla's file for this folder is not loaded at all. Only the entry below
-# is restored; it is called from on_game_started_after_lobby in
+# replace_paths, so vanilla's file for this folder is not loaded at all. Only the entries below
+# are restored; they are called from on_game_started_after_lobby and (#12327) on_yearly_pulse_country in
 # common/on_actions/00_code_on_actions.txt.
 #
 # Each entry is labelled CLEAN PORT (vanilla body verbatim), PARTIAL PORT (vanilla body
@@ -64,6 +64,58 @@ on_game_started_after_lobby_electoral_confidence_effect = {
 		}
 		else = {
 			initialize_electoral_confidence = yes
+		}
+	}
+}
+
+# CLEAN PORT (#12327) - vanilla: 00_victoria_on_actions_effects.txt:663-710. The yearly government
+# petition roll, called from on_yearly_pulse_country; fires government_petition_events.1
+# (events/agitators_events/government_petition_events.txt). Randomness is the seeded random_list.
+on_yearly_pulse_country_government_petition_effect = {
+	if = {
+		limit = {
+			has_variable = gov_petition_coin_toss
+		}
+		random_list = {
+			1 = {
+				trigger = {
+					any_interest_group = {
+						is_in_government = yes
+						ig_counts_as_marginal = no
+						any_preferred_law = {
+							law_is_valid_for_ig_petition = yes
+						}
+					}
+				}
+				set_variable = { name = gov_petition_cooldown years = 10 }
+				set_variable = { name = gov_petition_fired months = 3 }
+				trigger_event = { id = government_petition_events.1 }
+			}
+			1 = {
+
+			}
+		}
+		remove_variable = gov_petition_coin_toss
+	}
+	else = {
+		random_list = {
+			1 = {
+				trigger = {
+					any_interest_group = {
+						is_in_government = yes
+						ig_counts_as_marginal = no
+						any_preferred_law = {
+							law_is_valid_for_ig_petition = yes
+						}
+					}
+				}
+				set_variable = { name = gov_petition_cooldown years = 10 }
+				set_variable = { name = gov_petition_fired months = 3 }
+				trigger_event = { id = government_petition_events.1 }
+			}
+			9 = {
+
+			}
 		}
 	}
 }

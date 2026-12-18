@@ -4,6 +4,13 @@
 # context = none/country
 # }
 
+# [#12327] Clean port of vanilla 1.15.3 00_journal_entries.txt:175-178, in vanilla's place before
+# objectives: the group of the government petition and negotiation journals.
+je_group_internal_affairs = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_internal_affairs.dds"
+}
+
 je_group_objectives = {
 	context = country
 	updates_strategic_region_stances = yes

@@ -119,13 +119,6 @@
     },
     {
       "kind": "event",
-      "id": "generic_laws.2",
-      "class": "unused",
-      "reason": "restored vanilla law event, unwired: vanilla fires it only from events/iberia_events/negotiation_events.txt, a blanked folder",
-      "item": "#11809"
-    },
-    {
-      "kind": "event",
       "id": "technocracy.4",
       "class": "unused",
       "reason": "restored vanilla law event, unwired: vanilla fires it only from common/journal_entries/05_technocracy.txt, a blanked folder",
