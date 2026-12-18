@@ -53,17 +53,35 @@ wh_petition_errantry_war = {
 		}
 	}
 
-	ai = {	# row 9: rarely, and only when the King could win it (#12196's row-11 test, from the King's side)
+	# row 9: rarely, and only when the King could win it (#12196's row-11 test, from the King's side).
+	# [#14195] And only when it is worth it to the duke (Chris, 2026-12-16 21:48: dukes "should factor personal gain
+	# in"; 23:53: "the chance should go up regardless of value for dukes of the clergy interest group or with certain
+	# interest traits"). Weights, all INVENTED (common/script_values/wh_bretonnia_values.txt): worth +1 when the enemy's
+	# GDP per battalion is half his own or more, -1 under a quarter, -1 when his treasury cannot pay (in default or
+	# scaled gold reserves under 0.1); will = worth +2 when zealous (wh_errantry_duke_zealous: Devout IG, pious, bigoted,
+	# honorable, Grail Knight). He proposes at will 1 or more; each point of will adds 25 to the score; a zealous duke
+	# considers it twice as often (0.05 -> 0.1). A conditional evaluation_chance is vanilla's shape
+	# (03_violate_sovereignty.txt).
+	ai = {
 		evaluation_chance = {
 			value = 0.05
+			if = {
+				limit = { wh_errantry_duke_zealous = yes }
+				multiply = 2
+			}
 		}
 
 		propose_score = {
 			value = 50
+			add = {
+				value = wh_errantry_petition_will
+				multiply = 25
+			}
 		}
 
 		will_propose = {
 			overlord ?= { wh_errantry_war_ai_can_win = yes }
+			wh_errantry_petition_worth_it = yes
 		}
 	}
 }

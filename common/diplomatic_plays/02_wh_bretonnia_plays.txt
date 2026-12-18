@@ -60,6 +60,7 @@ dp_wh_errantry_war = {
 		wh_is_errantry_war_target = yes
 		wh_errantry_war_no_truce = yes	# [#14128] not against a country the King has a truce with
 		wh_errantry_war_ai_can_win = yes
+		wh_errantry_war_ai_worth_it = yes	# [#14195] an AI King only when it is worth it to him: "Yes, the King too"
 	}
 
 	on_weekly_pulse = {

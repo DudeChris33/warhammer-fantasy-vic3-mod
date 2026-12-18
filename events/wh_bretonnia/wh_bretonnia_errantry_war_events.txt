@@ -409,6 +409,10 @@ wh_errantry_war.10 = {
 				trigger = { wh_errantry_war_ai_can_win = yes }
 				add = 70
 			}
+			modifier = {	# [#14195] an AI King grants only a war worth it to him, as he would proclaim one ("Yes, the King too")
+				trigger = { wh_errantry_war_worth_it = no }
+				factor = 0
+			}
 		}
 	}
 
@@ -424,6 +428,10 @@ wh_errantry_war.10 = {
 			modifier = {
 				trigger = { wh_errantry_war_ai_can_win = yes }
 				add = -70
+			}
+			modifier = {	# [#14195] the weight (a) loses
+				trigger = { wh_errantry_war_worth_it = no }
+				add = 70
 			}
 		}
 	}
