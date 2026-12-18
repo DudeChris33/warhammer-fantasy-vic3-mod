@@ -8,7 +8,7 @@
 # Cordon Sanitaire (BotD pp.19-22). Every number is INVENTED. No randomness. .5 (the Redemption proclaimed) and .6
 # (Mousillon redeemed) are phase 3 and ending 4a. [#14212] They run through Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed): the King's goal wh_redeem_mousillon
 # then wh_bretonnia_mallobaude.15, or wh_mousillon_redemption_begins and the spoils event wh_errantry_war.20. Ids .2,
-# .3, .4, .7 and .8 are retired with the stirring and are not reused. [#14104] .1 (the yearly "Who keeps the towers?") is retired too and not reused: the
+# .3, .4, .7 and .8 are retired with the stirring and are not reused. [#14254] .10 hands old Mousillon to the redeemed duke. [#14104] .1 (the yearly "Who keeps the towers?") is retired too and not reused: the
 # buttons on the Cordon's two journals choose who pays (common/scripted_buttons/wh_bretonnia_cordon_buttons.txt).
 # Effects confirmed in docs/effects.log: set_global_variable, remove_global_variable, trigger_event, hidden_effect (1966),
 # every_country, change_relations (702), add_liberty_desire (286).
@@ -115,6 +115,125 @@ wh_bretonnia_mousillon.9 = {
 		}
 		else = {
 			add_modifier = { name = wh_cordon_holds days = 180 is_decaying = yes }
+		}
+	}
+}
+
+# [#14254] The Old Lands of Mousillon. Root: the restorer (the crown holder, or a formed BRE on the Errantry road), sent
+# once ever by wh_mousillon_restore (guard wh_mousillon_old_land_given), so it comes on both Redemption roads: Mallobaude's
+# war (wh_bretonnia_mallobaude.15) and an Errantry War once he has failed (wh_errantry_war.20). Chris, DM 1568,
+# 2026-12-17 09:54: "on that victory the king should be given a one-time event to transfer lyonesse's mousillon state to
+# the newly redeemed dukedom (+20 liberty desire for lyonesse, -10 for mousillon). this will replace the mousillon-based
+# request to do the same thing." One option, no refusal. It goes by holder, not by naming LYO: every split state of
+# STATE_MOUSILLON held by root or by a duke who is root's direct subject moves to Mousillon, and each giving duke takes
+# +20 liberty desire (the King none); Mousillon takes -10 once. Land outside the realm stays, and Mousillon keeps its
+# claim. The holder test appears three times below (trigger, immediate, option): change all three together.
+# Vanilla precedent: events/alaska_events.txt:59-73 (random_scope_state on s:STATE_ALASKA, owner test, set_state_owner).
+# Confirmed in docs/effects.log: set_state_owner (4883, state scope, country target), add_liberty_desire (286, does
+# nothing on a non-subject), every_scope_state (1805), random_scope_state (3984), save_scope_as (810); in
+# docs/triggers.log: any_scope_state (633), is_direct_subject_of (3938), exists (1925).
+wh_bretonnia_mousillon.10 = {
+	type = country_event
+	placement = root
+
+	title = wh_bretonnia_mousillon.10.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_bretonnia_mousillon.10.d
+				trigger = { exists = scope:wh_old_land_lord }
+			}
+			triggered_desc = {
+				desc = wh_bretonnia_mousillon.10.d_crown
+			}
+		}
+	}
+	flavor = wh_bretonnia_mousillon.10.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = {
+		c:MOU ?= { is_direct_subject_of = root }
+		s:STATE_MOUSILLON = {
+			any_scope_state = {
+				NOT = { owner = c:MOU }
+				OR = {
+					owner = root
+					owner = {
+						wh_is_bretonnian_duke = yes
+						is_direct_subject_of = root
+					}
+				}
+			}
+		}
+	}
+
+	immediate = {
+		c:MOU = { save_scope_as = wh_old_land_mousillon }
+		s:STATE_MOUSILLON = {
+			random_scope_state = {
+				limit = {
+					NOT = { owner = c:MOU }
+					owner = {
+						wh_is_bretonnian_duke = yes
+						is_direct_subject_of = root
+					}
+				}
+				owner = { save_scope_as = wh_old_land_lord }
+			}
+		}
+	}
+
+	option = {
+		name = wh_bretonnia_mousillon.10.a
+		default_option = yes
+		if = {	# still Mousillon's overlord, and the realm still holds some of the land, when the King answers
+			limit = {
+				exists = scope:wh_old_land_mousillon
+				scope:wh_old_land_mousillon = { is_direct_subject_of = root }
+				s:STATE_MOUSILLON = {
+					any_scope_state = {
+						NOT = { owner = scope:wh_old_land_mousillon }
+						OR = {
+							owner = root
+							owner = {
+								wh_is_bretonnian_duke = yes
+								is_direct_subject_of = root
+							}
+						}
+					}
+				}
+			}
+			s:STATE_MOUSILLON = {
+				every_scope_state = {
+					limit = {
+						NOT = { owner = scope:wh_old_land_mousillon }
+						OR = {
+							owner = root
+							owner = {
+								wh_is_bretonnian_duke = yes
+								is_direct_subject_of = root
+							}
+						}
+					}
+					owner = {
+						if = {
+							limit = { NOT = { this = root } }
+							add_liberty_desire = 20
+						}
+					}
+					set_state_owner = scope:wh_old_land_mousillon
+				}
+			}
+			scope:wh_old_land_mousillon = { add_liberty_desire = -10 }
 		}
 	}
 }
