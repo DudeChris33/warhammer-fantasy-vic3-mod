@@ -266,20 +266,8 @@ wh_errantry_war.20 = {
 				}
 			}
 		}
-		if = {	# the richest duke whose land borders the capital, if he is not the petitioner (row A, option d)
-			limit = { exists = scope:wh_errantry_capital }
-			ordered_direct_subject = {
-				limit = {
-					wh_is_bretonnian_duke = yes
-					is_adjacent_to_state = scope:wh_errantry_capital
-					NOT = { scope:wh_errantry_petitioner ?= this }
-				}
-				order_by = gdp
-				position = 0
-				check_range_bounds = no
-				save_scope_as = wh_errantry_neighbour
-			}
-		}
+		# [#14136] option (d), the bordering duke, is gone (Chris, 2026-12-16 13:41: "the option to give it to a
+		# bordering duke should not be in the event. players can hand it out using the grant land subject action.")
 	}
 
 	option = {	# (a) keep it as crown land
@@ -309,17 +297,6 @@ wh_errantry_war.20 = {
 		custom_tooltip = wh_errantry_war.20.c.tt
 		wh_errantry_grant_spoils = yes
 		ai_chance = { base = 50 }
-	}
-
-	option = {	# (d) grant it to the duke whose land borders it
-		name = wh_errantry_war.20.d_option
-		trigger = {
-			exists = scope:wh_errantry_neighbour
-		}
-		scope:wh_errantry_neighbour = { save_scope_as = wh_errantry_grantee }
-		custom_tooltip = wh_errantry_war.20.d.tt
-		wh_errantry_grant_spoils = yes
-		ai_chance = { base = 20 }
 	}
 
 	option = {	# [#12199] (e) Mousillon taken: redeem it as the fourteenth dukedom under a new duke (ending 4a)
