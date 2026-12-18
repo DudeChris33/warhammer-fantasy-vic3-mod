@@ -534,7 +534,7 @@ wh_mousillon_redemption_begins = {
 # Ending 4a: Castle
 # Mousillon is given to a new Mousillon, made with the free tag as vanilla's Portugal decision makes Spain
 # (ip4_portugal_decisions.txt:233), bound to the crown as a Dukedom, ruled by the King's most decorated knight (else a new
-# Bretonnian Knight of the Realm, #13011), of the Lady's faith and Bretonnian beside its own Mousillon culture (#13011), and given #12202's claim on old Mousillon (Lyonesse keeps it unless it grants it back: #14194, 63_wh_mousillon_old_land.txt). Any other
+# Bretonnian Knight of the Realm, #13011), of the Lady's faith and Bretonnian beside its own Mousillon culture (#13011), and given #12202's claim on old Mousillon; [#14254] the restorer then hands over the realm's part of it, once ever (wh_bretonnia_mousillon.10). Any other
 # land the war won stays with the crown. wh_mousillon_restored closes the journal's 4a outcome.
 wh_mousillon_restore = {
 	save_scope_as = wh_mousillon_restorer
@@ -592,6 +592,11 @@ wh_mousillon_restore = {
 				}
 			}
 			set_global_variable = wh_mousillon_restored	# [#14105] the King's "Mousillon Redeemed" is given by .6's answer (Chris, 13:34)
+			if = {	# [#14254] the restorer hands old Mousillon to the new duke, once ever: wh_bretonnia_mousillon.10
+				limit = { NOT = { has_global_variable = wh_mousillon_old_land_given } }
+				set_global_variable = wh_mousillon_old_land_given
+				trigger_event = { id = wh_bretonnia_mousillon.10 popup = yes }
+			}
 		}
 	}
 	wh_errantry_spoils_clear = yes
@@ -1461,7 +1466,7 @@ wh_assign_bretonnia_state_names = {
 
 # [#12202] Country scope (MOU, restored). Row 6, the loremaster's verdict (2026-12-04, medium confidence): Lyonesse keeps
 # old Mousillon (annexed after 1814: Barons of the Dead p10; Lyonen-ruled in 2502: Knights of the Grail pp74-76), and a
-# restored Mousillon gains only a claim on it, INVENTED; [#14194] it may ask the holder for it (63_wh_mousillon_old_land.txt). Called by #12199's ending 4a (wh_mousillon_restore).
+# restored Mousillon gains a claim on it, INVENTED; [#14254] the land the realm holds there is handed over once, by the restorer's wh_bretonnia_mousillon.10. Called by #12199's ending 4a (wh_mousillon_restore).
 wh_mousillon_restoration_claim = {
 	save_scope_as = wh_restored_mousillon
 	s:STATE_MOUSILLON = {

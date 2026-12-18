@@ -74,3 +74,9 @@
  wh_bretonnia_mousillon.6.d:0 "The towers of the cordon are coming down. A knight of the King now holds Castle Mousillon as its duke, the first duke of the crown since Maldred. Bretonnia has fourteen dukedoms again, and the knights who rode to its Redemption sing of it in every hall."
  wh_bretonnia_mousillon.6.f:0 "\"The wasteland is redeemed. Now it must be ruled.\""
  wh_bretonnia_mousillon.6.a:0 "Long live the Duke of Mousillon"
+ # [#14254] The Old Lands of Mousillon (events/wh_bretonnia/wh_bretonnia_mousillon_events.txt .10); invented wording
+ wh_bretonnia_mousillon.10.t:0 "The Old Lands of Mousillon"
+ wh_bretonnia_mousillon.10.d:0 "Mousillon has a duke again, but the old lands of the dukedom beyond the castle are not his. [SCOPE.sCountry('wh_old_land_lord').GetName] holds them. The new duke asks for them, and the realm's honour asks it too: a redeemed land should be whole. The lords of [SCOPE.sCountry('wh_old_land_lord').GetName] will not thank the crown for it."
+ wh_bretonnia_mousillon.10.d_crown:0 "Mousillon has a duke again, but the old lands of the dukedom beyond the castle are not his. The crown holds them. The new duke asks for them, and the realm's honour asks it too: a redeemed land should be whole."
+ wh_bretonnia_mousillon.10.f:0 "\"What the Lady has redeemed, let no lord keep from her knight.\""
+ wh_bretonnia_mousillon.10.a:0 "Give the old lands back to Mousillon"
