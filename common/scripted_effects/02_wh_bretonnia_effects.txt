@@ -2399,7 +2399,10 @@ wh_mallobaude_elves_ride = {
 # left alone (#7825 review).
 # [#13850] The crown is broken by conquest: wh_bretonnian_crown_conquered (30 days) makes "The Realm Is Broken"
 # (wh_bretonnia_succession.8) read .8.d_conquest. Effect: set_global_variable (docs/effects.log:4623).
+# [#14105] The dukes are annexed by scope:wh_mallobaude_victor, not root: PILOT R-K calls this from the player's decision,
+# where root is the player (load 10, L5), as #14179 reads scope:wh_mallobaude_realm.
 wh_mallobaude_victory = {
+	save_scope_as = wh_mallobaude_victor
 	if = {
 		limit = { scope:target_country = { wh_holds_bretonnian_crown = yes } }
 		set_global_variable = { name = wh_bretonnian_crown_conquered days = 30 }	# [#13850] .8 reads the conquest text
@@ -2426,7 +2429,7 @@ wh_mallobaude_victory = {
 			is_subject = no
 		}
 		save_scope_as = wh_mallobaude_taken_duke
-		root = { annex = scope:wh_mallobaude_taken_duke }
+		scope:wh_mallobaude_victor = { annex = scope:wh_mallobaude_taken_duke }
 	}
 	every_country = {	# [#14105] a marked duke still held of someone was not taken: the mark never outlives this victory
 		limit = { has_variable = wh_stood_against_mallobaude }
