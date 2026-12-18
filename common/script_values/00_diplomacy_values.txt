@@ -30,6 +30,29 @@ overlords_overlord_army_projection_comparison = {
 	}
 }
 
+# [#14191] the Empire's army: the crown holder plus every Elector under it (country scope = the overlord).
+# Reads the pact, not the wh_imperial_elector variable, which can outlive it (#12813).
+# Vanilla precedent for overlord inside every_direct_subject: ip5_je_values.txt forest_of_bayonets_country_subjects.
+wh_empire_army_power_projection = {
+	value = army_power_projection
+	every_direct_subject = {
+		limit = { has_diplomatic_pact = { who = overlord type = wh_elector } }
+		add = army_power_projection
+	}
+}
+
+# [#14191] the tooltip's ratio, in an Elector's scope: the rest of the Empire's army over his own (as army_projection_comparison)
+wh_empire_army_projection_comparison = {
+	add = overlord.wh_empire_army_power_projection
+	subtract = army_power_projection
+	if = {
+		limit = {
+			army_power_projection > 0
+		}
+		divide = army_power_projection
+	}
+}
+
 num_primary_cultures = {
 	every_primary_culture = {
 		add = 1
@@ -448,11 +471,45 @@ liberty_desire_weekly_change = { #AKA liberty_desire_weekly_progress
 			desc = "LIBERTY_DESIRE_WEEKLY_CHANGE_NO_ARMY_POWER_PROJECTION_NEGATIVE"
 		}
 	}
+	# [#14191] an Elector weighs his army against the whole Empire (the crown holder and every other Elector), not the crown holder's alone; ratio, floor and cap as the protectorate branch below
+	else_if = {
+		limit = { is_diplomatic_action_type = wh_elector }
+		if = {
+			limit = {
+				root.first_country.wh_empire_army_power_projection > {
+					add = root.second_country.army_power_projection
+					multiply = 6	# the rest of the Empire over 5x this Elector, plus his own share of the total
+				}
+			}
+			add = {
+				add = root.first_country.wh_empire_army_power_projection
+				subtract = root.second_country.army_power_projection
+				divide = root.second_country.army_power_projection
+				divide = 100
+				min = 0.01
+				max = 0.10
+				multiply = -1
+				desc = "LIBERTY_DESIRE_WEEKLY_CHANGE_WH_EMPIRE_ARMY_POWER_PROJECTION_NEGATIVE"
+			}
+		}
+		else = {
+			add = {
+				add = root.second_country.army_power_projection
+				multiply = 5
+				divide = {
+					add = root.first_country.wh_empire_army_power_projection
+					subtract = root.second_country.army_power_projection
+				}
+				divide = army_projection_to_libery_desire_factor
+				max = 0.5
+				desc = "LIBERTY_DESIRE_WEEKLY_CHANGE_WH_EMPIRE_ARMY_POWER_PROJECTION_POSITIVE"
+			}
+		}
+	}
 	else_if = {
 		limit = {
 			OR = {
 				is_diplomatic_action_type = protectorate
-				is_diplomatic_action_type = wh_elector	# [#12134] Electors' liberty desire moves as protectorates' did
 				is_diplomatic_action_type = wh_dukedom	# [#12181] dukes' liberty desire moves as protectorates' did
 				is_diplomatic_action_type = wh_royal_duchy	# [#12197] and a crowned duke's own duchy as a Dukedom's
 				is_diplomatic_action_type = tributary
