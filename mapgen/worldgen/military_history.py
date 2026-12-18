@@ -33,7 +33,9 @@ formations in chunk order), ``fleets`` (loc keys in fleet order) and ``detachmen
 battalions}``: a named formation of one group at one owned state, such as a knightly order at its seat). Detachments
 are carved out of the tag's own share before the rest is placed: their battalions are reserved from the seat's cap
 (pops and barracks room), so the tag's total and the barracks rule are unchanged; each is its own army, emitted after
-the region armies. Hard errors: a bad or duplicate key, a key with no entry in ``localization/{english,replace/english}``,
+the region armies. Detachments count toward the army cap (``army_cap``, #14187: 1 + the land strategic regions the tag
+holds states in); the excess, the last in config order first, folds into the first army of its seat's region with room
+(warned), and region armies alone over the cap are a hard error. Hard errors: a bad or duplicate key, a key with no entry in ``localization/{english,replace/english}``,
 a seat the tag does not own, a group the tag has no unit type for, a seat whose room is smaller than its detachments,
 detachments that leave the tag nothing else. Warnings: a name row for a region with no army, unused names, an
 unnamed chunk or fleet of a named tag, a row for a tag that fields nothing. ``check_texts`` re-reads every emitted
@@ -446,7 +448,10 @@ def load_config(d: Path) -> Config:
     tot, lim = doc["totals"], doc["limits"]
     _need(tot, ("target_battalions", "target_ships", "source", "why"), "totals")
     _need(lim, ("min_battalions", "max_formation_battalions", "min_region_battalions", "max_fleet_ships",
-                "pops_per_battalion", "source", "why"), "limits")
+                "pops_per_battalion", "max_armies", "source", "why"), "limits")
+    if lim["max_armies"] != "one_plus_regions":
+        raise MilitaryHistoryError(f"limits: max_armies must be \"one_plus_regions\" (the one rule, #14187), "
+                                   f"got {lim['max_armies']!r}")
     for n, f in doc["factions"].items():
         _need(f, ("weight", "mix", "source", "why"), f"factions {n}")
         _weight(f["weight"], f"factions {n}")
@@ -712,6 +717,45 @@ def _homes(tag: str, n: int, states: list[str], cfg: Config, world: World,
     return apportion(n, w, caps)
 
 
+def army_cap(tag: str, world: World) -> int:
+    """The most army formations a tag may start with (#14187): 1 plus the land strategic regions it holds states in."""
+    return 1 + len({world.region_of[s] for s in world.states_of.get(tag, []) if s in world.region_of})
+
+
+def _fold_detachments(tag: str, armies: list[Army], dets: list[Army], cap: int, cfg: Config,
+                      warnings: list[str]) -> list[Army]:
+    """Keep the tag at ``cap`` armies (#14187, Chris: "Count them, fold the excess"). Region armies alone over the cap
+    stop the run. Otherwise detachments past the cap, the last in config order first, join the first army of their
+    seat's region with room below ``max_formation_battalions``: the battalion keeps its state and unit type, so the
+    total, the barracks room and the HQ-region rule hold. A detachment with no such army stays; if the tag is still
+    over the cap, the run stops. ``armies`` (the region armies) is changed in place; the detachments kept are returned."""
+    if len(armies) > cap:
+        raise MilitaryHistoryError(f"c:{tag}: its region armies alone are {len(armies)}, over its cap of {cap} (1 + the "
+                                   f"strategic regions it holds states in, #14187): Chris rules, never a silent merge")
+    kept = list(dets)
+    for d in reversed(dets):
+        if len(armies) + len(kept) <= cap:
+            break
+        (s, t, k), = d.units
+        host = next((a for a in armies if a.region == d.region
+                     and sum(n for _, _, n in a.units) + k <= cfg.max_formation), None)
+        if host is None:
+            continue
+        i = next((j for j, u in enumerate(host.units) if u[:2] == (s, t)), None)
+        if i is None:
+            host.units.append((s, t, k))
+        else:
+            host.units[i] = (s, t, host.units[i][2] + k)
+        kept.remove(d)
+        warnings.append(f"names {tag}: detachment {d.name} folded into {host.name or 'the ' + d.region + ' army'} "
+                        f"(over the cap of {cap} armies, #14187)")
+    if len(armies) + len(kept) > cap:
+        raise MilitaryHistoryError(f"c:{tag}: {len(armies) + len(kept)} armies, over its cap of {cap} (#14187), and no "
+                                   f"army of a detachment's seat region has room to take it: reorder or move its "
+                                   f"detachments in formations.json names")
+    return kept
+
+
 def _plan_army(tag: str, n: int, mix: dict[str, int], cfg: Config, world: World,
                warnings: list[str] | None = None) -> TagPlan:
     states = world.states_of[tag]
@@ -803,7 +847,7 @@ def _plan_army(tag: str, n: int, mix: dict[str, int], cfg: Config, world: World,
     for region in sorted(set(region_names) - set(by_region)):
         warnings.append(f"names {tag}: {region} has names but no army of the tag "
                         f"(unused: {', '.join(region_names[region])})")
-    armies += det_armies
+    armies += _fold_detachments(tag, armies, det_armies, army_cap(tag, world), cfg, warnings)
     for gr in GROUPS:
         by_group[gr] += det_groups[gr]
     used = {gr: types[gr] for gr in GROUPS if by_group[gr]}
@@ -1210,6 +1254,10 @@ def check_texts(texts: dict[str, str], cfg: Config, world: World) -> list[str]:
             errs.append(f"{s}/c:{tag}: {n} battalions exceed its barracks room {world.room(s, tag)} (army-law cap "
                         f"{world.barracks_cap.get(tag, 0)} less {world.barracks_built.get((s, tag), 0)} history barracks "
                         f"levels; the engine cuts the excess at load, building_manager.cpp:1579, #12114)")
+    for tag, n in sorted(armies.items()):
+        if n > army_cap(tag, world):
+            errs.append(f"c:{tag}: {n} armies exceed its cap of {army_cap(tag, world)} (1 + the strategic regions it "
+                        f"holds states in, #14187)")
     errs += _check_commanders(texts, cfg, world, form_scopes, set(seen_tags))
     dup = sorted({t for t in seen_tags if seen_tags.count(t) > 1})
     if dup:
@@ -1285,6 +1333,8 @@ def invariants(p: Plan, cfg: Config, world: World) -> list[str]:
     for t, tp in p.tags.items():
         if sum(k for a in tp.armies for _, _, k in a.units) != tp.battalions:
             errs.append(f"c:{t}: units do not add up to its {tp.battalions} battalions")
+        if len(tp.armies) > army_cap(t, world):
+            errs.append(f"c:{t}: {len(tp.armies)} armies exceed its cap of {army_cap(t, world)} (#14187)")
     if sum(tp.battalions for tp in p.tags.values()) != cfg.target_battalions:
         errs.append("battalions do not add up to target_battalions")
     return errs
