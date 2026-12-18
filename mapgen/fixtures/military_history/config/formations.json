@@ -1,7 +1,7 @@
 {
  "totals": {"target_battalions": 20, "target_ships": 8, "source": "fixture", "why": "small numbers the asserts can follow"},
  "limits": {"min_battalions": 1, "max_formation_battalions": 8, "min_region_battalions": 3, "max_fleet_ships": 50,
-            "pops_per_battalion": 20000, "source": "fixture", "why": "max_formation 8 splits AAA's 12 into two armies"},
+            "pops_per_battalion": 20000, "max_armies": "one_plus_regions", "source": "fixture", "why": "max_formation 8 splits AAA's 12 into two armies"},
  "factions": {
   "strong": {"weight": 2, "mix": {"infantry": 50, "cavalry": 30, "artillery": 20}, "source": "fixture", "why": "AAA's preset; weight 2"},
   "plain": {"weight": 1, "mix": {"infantry": 50, "cavalry": 30, "artillery": 20}, "source": "fixture", "why": "BBB's and CCC's preset"}

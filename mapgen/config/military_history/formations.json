@@ -16,8 +16,9 @@
   "min_region_battalions": 3,
   "max_fleet_ships": 50,
   "pops_per_battalion": 20000,
-  "source": "invented (#12074), on vanilla's scale: vanilla's largest 1836 armies hold 30-45 battalions, its largest fleets 40-50 ships",
-  "why": "Every armed tag gets at least one battalion; an army formation holds at most 40, a fleet at most 50 (larger groups split into near-equal formations). A strategic region where a tag would field fewer than 3 hands them to its main region, so no token garrisons. A (state, tag) slice recruits at most one battalion per 20,000 pops (a vanilla battalion is 1,000 men)."
+  "max_armies": "one_plus_regions",
+  "source": "invented (#12074), on vanilla's scale: vanilla's largest 1836 armies hold 30-45 battalions, its largest fleets 40-50 ships. max_armies: Chris, 2026-12-16 (#14187): \"I think max 1 + 1 per strategic region that country is in is reasonable\"; detachments count, \"Count them, fold the excess\" (2026-12-17)",
+  "why": "Every armed tag gets at least one battalion; an army formation holds at most 40, a fleet at most 50 (larger groups split into near-equal formations). A strategic region where a tag would field fewer than 3 hands them to its main region, so no token garrisons. A (state, tag) slice recruits at most one battalion per 20,000 pops (a vanilla battalion is 1,000 men). A tag starts with at most 1 + one army per land strategic region it holds states in, named detachments included: the extra detachments, the last in names order first, join their seat region's army (same state and unit type, so totals and barracks room hold); their names rows stay, so a cap change brings them back. Region armies alone over the cap stop the run."
  },
  "factions": {
   "empire": {"weight": 1.0, "mix": {"infantry": 70, "cavalry": 15, "artillery": 15}, "source": "army-book character, unverified (WFB Empire: state troops, knightly orders, the Imperial Gunnery School)", "why": "The baseline: a drilled human state army with guns. Weight 1.0 is the reference every other faction is measured against."},
