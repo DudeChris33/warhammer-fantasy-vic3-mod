@@ -290,10 +290,11 @@
    ],
    "owner": "MAR",
    "buildings": {
-    "building_fishing_wharf": 2
+    "building_fishing_wharf": 2,
+    "building_naval_fortification": 2
    },
-   "source": "canon: Warhammer Fantasy Roleplay 4e, Marienburg",
-   "why": "The Wasteland's fisheries."
+   "source": "canon: Warhammer Fantasy Roleplay 4e, Marienburg. Naval fortification: Chris, 2026-12-16 (#14202): \"sartosa, black peninsula, marienburg (state), and both gates of calith should start with ports and naval fortifications\"; level 2 accepted 2026-12-17 (\"Yes to both\")",
+   "why": "The Wasteland's fisheries. The fort holds the Marienburg strait from the start (pm_naval_fortification_basic grants strait control)."
   },
   {
    "key": "STATE_GLOOMWRACK_COAST",
@@ -813,6 +814,58 @@
    },
    "source": "canon-adjacent: Lexicanum *Khemri* (Tomb Kings 6th ed. pp. 19-21): Settra's restored warfleets, for the shipyard; the furniture manufactory, glassworks, paper mill and textile mill inferred",
    "why": "Khemri's canon names no other industry; the shipyard and the inferred light industry bring the city to half idle (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\")."
+  },
+  {
+   "key": "STATE_SARTOSA",
+   "anchor": [
+    3832,
+    1332
+   ],
+   "owner": "SRT",
+   "buildings": {
+    "building_naval_fortification": 2
+   },
+   "source": "Chris, 2026-12-16 (#14202): \"sartosa, black peninsula, marienburg (state), and both gates of calith should start with ports and naval fortifications\"; level 2 accepted 2026-12-17 (\"Yes to both\")",
+   "why": "The pirate city's sea fort holds the Sartosa strait from the start (pm_naval_fortification_basic grants strait control). The port is already placed by the profile."
+  },
+  {
+   "key": "STATE_BLACK_PENINSULA",
+   "anchor": [
+    4102,
+    1218
+   ],
+   "owner": "MON",
+   "buildings": {
+    "building_naval_fortification": 1
+   },
+   "source": "Chris, 2026-12-16 (#14202): \"sartosa, black peninsula, marienburg (state), and both gates of calith should start with ports and naval fortifications\"; level 1 accepted 2026-12-17 (\"Yes to both\")",
+   "why": "A smaller fort on the Black Peninsula's coast. The port is already placed."
+  },
+  {
+   "key": "STATE_NORTHERN_GATE_OF_CALITH",
+   "anchor": [
+    6478,
+    2883
+   ],
+   "owner": "GCL",
+   "buildings": {
+    "building_naval_fortification": 2
+   },
+   "source": "Chris, 2026-12-16 (#14202): \"sartosa, black peninsula, marienburg (state), and both gates of calith should start with ports and naval fortifications\"; level 2 accepted 2026-12-17 (\"Yes to both\", which also accepts GCL's strait control from day one)",
+   "why": "The northern Gate's fort; with the southern one, GCL controls the Gates of Calith strait from the start. The port is already placed."
+  },
+  {
+   "key": "STATE_SOUTHERN_GATE_OF_CALITH",
+   "anchor": [
+    6505,
+    2976
+   ],
+   "owner": "GCL",
+   "buildings": {
+    "building_naval_fortification": 2
+   },
+   "source": "Chris, 2026-12-16 (#14202): \"sartosa, black peninsula, marienburg (state), and both gates of calith should start with ports and naval fortifications\"; level 2 accepted 2026-12-17 (\"Yes to both\", which also accepts GCL's strait control from day one)",
+   "why": "The southern Gate's fort; with the northern one, GCL controls the Gates of Calith strait from the start. The port is already placed."
   }
  ]
 }
