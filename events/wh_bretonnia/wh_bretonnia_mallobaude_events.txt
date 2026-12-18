@@ -556,7 +556,7 @@ wh_bretonnia_mallobaude.16 = {
 		name = wh_bretonnia_mallobaude.16.a
 		default_option = yes
 		scope:wh_oathbreaker = {
-			set_character_immortal = no
+			hidden_effect = { set_character_immortal = no }	# [#14105] load 10, row MW7: the tooltip promised he "will be able to die of natural causes"
 			kill_character = yes
 		}
 	}
