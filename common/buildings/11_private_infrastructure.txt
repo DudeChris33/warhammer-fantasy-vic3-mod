@@ -23,6 +23,14 @@ building_port = {
 	}
 
 	ai_value = {
+		if = { # [#14204] the owner's first port; off once it has one
+			limit = {
+				owner ?= {
+					NOT = { has_building = building_port }
+				}
+			}
+			add = 2000
+		}
 	}
 
 	should_auto_expand = {
