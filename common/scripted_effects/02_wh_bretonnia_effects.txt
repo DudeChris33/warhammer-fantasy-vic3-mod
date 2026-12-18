@@ -1167,6 +1167,10 @@ wh_errantry_war_close = {
 		limit = { has_modifier = wh_errantry_war_proclaimed }
 		remove_modifier = wh_errantry_war_proclaimed
 	}
+	if = {	# [#14180] the knights' Rash for Glory (wh_errantry_war.2) ends with the war
+		limit = { has_modifier = wh_errantry_knights_flock }
+		remove_modifier = wh_errantry_knights_flock
+	}
 	every_country = {
 		limit = { has_modifier = wh_errantry_war_answered }
 		remove_modifier = wh_errantry_war_answered

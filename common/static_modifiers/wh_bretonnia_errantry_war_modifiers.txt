@@ -16,6 +16,19 @@ wh_errantry_war_answered = {
 	unit_morale_recovery_mult = 0.1
 }
 
+# [#14180] Country, for the war (wh_errantry_war.2's option to wh_errantry_war_close): the knights flock to the banner,
+# "Rash for Glory". Chris, 2026-12-17 14:17, after the Fandom Errantry War page: the knights take "their rashness to a
+# whole new level in their attempt to earn themselves honour and distinction"; "redo the modifier to fit". They charge
+# harder, guard themselves worse and win distinction fast. Army only: the knights ride, not sail. Values INVENTED.
+# Confirmed: unit_army_offense_mult (docs/modifiers.log:2315), unit_army_defense_mult (2299),
+# unit_army_experience_gain_mult (2307).
+wh_errantry_knights_flock = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	unit_army_offense_mult = 0.1
+	unit_army_defense_mult = -0.1
+	unit_army_experience_gain_mult = 0.25
+}
+
 # Country, ten years: the Errantry War was won (row 9).
 wh_errantry_war_triumph = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
