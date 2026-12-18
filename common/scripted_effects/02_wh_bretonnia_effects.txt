@@ -2187,16 +2187,17 @@ wh_mallobaude_declares = {
 		trigger_event = { id = wh_bretonnia_mallobaude.10 popup = yes }
 	}
 	# [#14179] The start truce with the crown and the dukes (common/history/diplomacy/00_truces.txt) ends the day he
-	# declares (Chris's "yes", #14179 comment 296266). has_truce_with, docs/triggers.log:3242; end_truce, docs/effects.log:1311.
+	# declares (Chris's "yes", #14179 comment 296266). Read from scope:wh_mallobaude_realm, not root: PILOT R-H calls this from
+	# Couronne's decision, where root is Couronne (load 10, row DJ2). has_truce_with, docs/triggers.log:3242; end_truce, docs/effects.log:1311.
 	every_country = {
 		limit = {
 			OR = {
 				wh_holds_bretonnian_crown = yes
 				wh_is_bretonnian_duke = yes
 			}
-			has_truce_with = root
+			has_truce_with = scope:wh_mallobaude_realm
 		}
-		end_truce = root
+		end_truce = scope:wh_mallobaude_realm
 	}
 	if = {
 		limit = { exists = scope:wh_mallobaude_foe }
