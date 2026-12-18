@@ -114,8 +114,6 @@
  wh_errantry_war.20.b.tt:0 "All the land the war won becomes one new realm, an [concept_wh_errantry_fief] of the crown, ruled by our most decorated knight and bound by our laws."
  wh_errantry_war.20.c:0 "Grant it to the duke who asked for this war"
  wh_errantry_war.20.c.tt:0 "All the land the war won passes to [SCOPE.sCountry('wh_errantry_petitioner').GetName], who petitioned for the war."
- wh_errantry_war.20.d_option:0 "Grant it to the duke whose lands border it"
- wh_errantry_war.20.d.tt:0 "All the land the war won passes to [SCOPE.sCountry('wh_errantry_neighbour').GetName], whose lands border it."
  wh_errantry_war.21.t:0 "The King's Gift"
  wh_errantry_war.21.d:0 "A herald rides in under the royal fleur-de-lis. The land the King's knights won in the Errantry War is ours now, granted of the crown, to hold and to guard."
  wh_errantry_war.21.f:0 "\"What is won by the lance is held by the King's word.\""

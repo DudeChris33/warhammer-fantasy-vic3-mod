@@ -768,7 +768,7 @@ wh_errantry_found_realm = {
 	wh_errantry_spoils_clear = yes
 }
 
-# Country scope (the King); needs scope:wh_errantry_grantee. Options (c) and (d): every spoils state he holds goes to the
+# Country scope (the King); needs scope:wh_errantry_grantee. Option (c) ([#14136]: (d) is gone): every spoils state goes to the
 # duke, who is told (wh_errantry_war.21, row C).
 wh_errantry_grant_spoils = {
 	every_scope_state = {
