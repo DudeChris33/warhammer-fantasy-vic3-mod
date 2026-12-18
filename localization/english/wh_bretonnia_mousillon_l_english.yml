@@ -28,7 +28,7 @@
  wh_cordon_resentment_desc:0 "The King has left the towers on our border to us to pay for, and every coin we spend on them is a coin we remember."
  wh_cordon_holds_neglected:0 "The Cordon Barely Holds"
  wh_cordon_holds_neglected_desc:0 "The towers on our border took Mousillon's first blow, but corners were cut on their garrisons and they held less well than they should have. The advantage fades as the war goes on."
- wh_cordon_lock_tt:0 "The King settled who keeps the towers less than a year ago"
+ wh_cordon_lock_tt:0 "The King has not settled who keeps the towers in the past year"
  wh_cordon_pass_button:0 "Pass the bill to the dukes"
  wh_cordon_pass_button_desc:0 "The dukes whose lands march with Mousillon will pay for the towers on their borders. They will pay, and remember it."
  wh_cordon_pass_button_tt:0 "Each duke on Mousillon's border pays his share of the cordon from now on, and the crown pays nothing. Each likes you #N 10#! less and wants his freedom #N 5#! more. You cannot change who pays for a year."
