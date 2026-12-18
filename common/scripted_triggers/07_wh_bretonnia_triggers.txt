@@ -11,7 +11,10 @@
 # (common/scripted_effects/02_wh_bretonnia_effects.txt). If the holder country is destroyed, ?= fails closed: nobody
 # holds the crown until it is set again.
 wh_holds_bretonnian_crown = {
-	global_var:wh_bretonnian_crown_holder ?= this
+	custom_tooltip = {	# [#14181] the bare comparison printed the raw key country_global_var_equal
+		text = wh_holds_bretonnian_crown_tt
+		global_var:wh_bretonnian_crown_holder ?= this
+	}
 }
 
 # Country scope. True for the twelve dukes who hold a great fief of the crown. The country variable wh_bretonnian_duke

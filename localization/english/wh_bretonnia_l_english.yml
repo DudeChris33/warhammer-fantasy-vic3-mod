@@ -42,6 +42,8 @@
 
  # invented: why a hostile play between two dukes is refused (wh_not_a_war_between_dukes); canon: Rules of Honour, AB5 p37, as the epic dossier cites it
  wh_no_war_between_dukes_tt:0 "Not a war between two dukes of Bretonnia: no knight draws his sword on a fellow knight of the realm"
+ # [#14181] invented: tooltip of wh_holds_bretonnian_crown (the bare global-variable check printed a raw key)
+ wh_holds_bretonnian_crown_tt:0 "Holds the crown of Bretonnia"
 
  # #12193 -------------------------------------------------------------------------------------------------------------
  # Interest-group names for Bretonnian countries, set in each group's on_enable (common/interest_groups/00_*.txt). Approved by Chris 2026-12-05; three shortened 2026-12-13 (#13620).
