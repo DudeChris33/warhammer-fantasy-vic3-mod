@@ -8,8 +8,6 @@
  "archetypes": {
   "basic": {
    "admin": 1,
-   "barracks_levels": 2,
-   "barracks_states": 1,
    "construction": 0,
    "port_level": 1,
    "port_states": 1,
@@ -26,8 +24,6 @@
   },
   "miner": {
    "admin": 0,
-   "barracks_levels": 0,
-   "barracks_states": 0,
    "construction": 0,
    "port_level": 0,
    "port_states": 0,

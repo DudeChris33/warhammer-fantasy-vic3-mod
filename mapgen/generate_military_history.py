@@ -111,7 +111,14 @@ def run_fixture_check(fixture: Path) -> None:
         golden = sh.normalize_text((fixture / "expected" / name).read_text(encoding="utf-8"))
         assert golden == text, f"military_history fixture: {name} differs from expected/ (run --update-fixture)"
     assert not mh.invariants(p, cfg, world), mh.invariants(p, cfg, world)
-    assert not mh.check_texts(texts, cfg, world), mh.check_texts(texts, cfg, world)
+    # the fixture keeps history barracks (README) to exercise the barracks room, so check_texts reports exactly them as
+    # engine-made armies (#14322) and nothing else
+    def beyond_barracks(errs):
+        return [e for e in errs if "(#14322)" not in e]
+    errs0 = mh.check_texts(texts, cfg, world)
+    assert sorted(e.split(":")[0] for e in errs0 if "(#14322)" in e) == ["STATE_ALPHA/c", "STATE_DELTA/c"], errs0
+    assert any(e.startswith("STATE_DELTA/c:AAA: 16 history barracks levels for an armed tag") for e in errs0), errs0
+    assert not beyond_barracks(errs0), errs0
     assert build(game, cfgdir)[3] == texts, "military_history output must be deterministic"
     t = p.tags
     # who is armed: UNO and the decentralized DDD field nothing; every other owner does
@@ -299,7 +306,7 @@ def run_fixture_check(fixture: Path) -> None:
         assert ("STATE_DELTA", "combat_unit_type_cuirassiers") in {u[:2] for u in a3.armies[0].units}, a3.armies[0].units
         assert any("detachment fx_formation_spare folded into fx_formation_aaa_first" in w for w in p3.warnings), p3.warnings
         assert not mh.invariants(p3, cfg3, world), mh.invariants(p3, cfg3, world)
-        assert not mh.check_texts(mh.render_all(p3), cfg3, world), mh.check_texts(mh.render_all(p3), cfg3, world)
+        assert not beyond_barracks(mh.check_texts(mh.render_all(p3), cfg3, world)), mh.check_texts(mh.render_all(p3), cfg3, world)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     # region armies alone over the cap stop the run (A3): at 2 battalions a formation, AAA's 12 region battalions

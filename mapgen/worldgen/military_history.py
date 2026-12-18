@@ -85,8 +85,10 @@ The engine adds one barracks level per starting battalion on top of any ``buildi
 (``building_manager.cpp:1579``). That max is the owner's army-model law: the sum of
 ``state_building_barrack_max_level_add`` over the tag's laws in ``common/laws`` (militia 5, levies 25, warrior caste
 50, professional 100). So a (state, tag) holds at most ``min(pops // pops_per_battalion, law cap - history barracks
-levels)`` battalions, and a tag at most the sum over its states. A tag whose laws are unresolved or set no cap takes
-the smallest cap any law sets (fail closed, warned). Any other file under ``common/`` that sets the modifier is a hard
+levels)`` battalions, and a tag at most the sum over its states. Building history emits no barracks since #14322 (the
+engine mans every history barracks level with a battalion in an army of its own, beside the formations), so the
+history term is 0 and ``check_texts`` fails any level it meets for an armed tag; the term stays, harmless at 0. A tag
+whose laws are unresolved or set no cap takes the smallest cap any law sets (fail closed, warned). Any other file under ``common/`` that sets the modifier is a hard
 error, since the cap would then be one this module does not model. The world share is apportioned under the tag
 capacities, so a capped tag's overflow goes to tags with room and the total stays ``target_battalions``; a world
 capacity below the target is a hard error (a ruling for Chris, not a silent cut).
@@ -1254,6 +1256,10 @@ def check_texts(texts: dict[str, str], cfg: Config, world: World) -> list[str]:
             errs.append(f"{s}/c:{tag}: {n} battalions exceed its barracks room {world.room(s, tag)} (army-law cap "
                         f"{world.barracks_cap.get(tag, 0)} less {world.barracks_built.get((s, tag), 0)} history barracks "
                         f"levels; the engine cuts the excess at load, building_manager.cpp:1579, #12114)")
+    for (s, tag), lv in sorted(world.barracks_built.items()):
+        if lv > 0 and tag in armies:
+            errs.append(f"{s}/c:{tag}: {lv} history barracks levels for an armed tag: the engine mans each with a "
+                        f"battalion in an engine-made army outside the formations (#14322); building history emits none")
     for tag, n in sorted(armies.items()):
         if n > army_cap(tag, world):
             errs.append(f"c:{tag}: {n} armies exceed its cap of {army_cap(tag, world)} (1 + the strategic regions it "
