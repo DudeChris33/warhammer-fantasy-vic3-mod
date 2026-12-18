@@ -8,9 +8,9 @@
  "min_pop_size": 100,
  "unclaimed_pop": {
   "culture": "goblin",
-  "size": 1000,
-  "source": "invented: placeholder (Chris, 2026-10-02, #6395); goblin is UNO's disclosed stand-in culture (common/country_definitions/98_unclaimed.txt)",
-  "why": "Every (state, c:UNO) pair gets exactly one pop of this culture and size (default faith, default pop type), so no state the game creates starts empty (the 'There are no pops' load class). Kept small and outside the calibrated tag totals: it is not a population estimate for the wilds or the out-of-scope lands."
+  "size": 10000,
+  "source": "invented: placeholder (Chris, 2026-10-02, #6395); goblin is UNO's disclosed stand-in culture (common/country_definitions/98_unclaimed.txt); size 10,000: Chris, 2026-12-17, #14203 (question 2566)",
+  "why": "Every (state, c:UNO) pair gets exactly one pop of this culture and size (default faith, default pop type), so no state the game creates starts empty (the 'There are no pops' load class). Sized to feed itself: in the base game, decentralized states under ~6k people starve (food security 0.09-0.37) and 10k+ hold 0.54-0.69; at 1,000 every UNO state sat at 0.00 (#14203). Kept outside the calibrated tag totals: it is not a population estimate for the wilds or the out-of-scope lands."
  },
  "tags": {
   "AES": {
