@@ -34,11 +34,6 @@
  HUB_NAME_STATE_LAND_025_farm:0 "Land 025 (farm)" # AUTOGEN
  HUB_NAME_STATE_LAND_025_mine:0 "Land 025 (mine)" # AUTOGEN
  HUB_NAME_STATE_LAND_025_wood:0 "Land 025 (wood)" # AUTOGEN
- HUB_NAME_STATE_LAND_026_city:0 "Land 026" # AUTOGEN
- HUB_NAME_STATE_LAND_026_port:0 "Land 026 (port)" # AUTOGEN
- HUB_NAME_STATE_LAND_026_farm:0 "Land 026 (farm)" # AUTOGEN
- HUB_NAME_STATE_LAND_026_mine:0 "Land 026 (mine)" # AUTOGEN
- HUB_NAME_STATE_LAND_026_wood:0 "Land 026 (wood)" # AUTOGEN
  HUB_NAME_STATE_LAND_027_city:0 "Land 027 (city)" # AUTOGEN
  HUB_NAME_STATE_LAND_027_port:0 "Land 027 (port)" # AUTOGEN
  HUB_NAME_STATE_LAND_027_farm:0 "Land 027 (farm)" # AUTOGEN
@@ -766,11 +761,7 @@
  HUB_NAME_STATE_BROKEN_TEETH_farm:0 "Fractured Fang"
  HUB_NAME_STATE_BROKEN_TEETH_mine:0 "Chipped Tooth"
  HUB_NAME_STATE_BROKEN_TEETH_wood:0 "Cracked Molar"
- HUB_NAME_STATE_SOUTH_DARKLANDS_city:0 "Skullsplittaz Hold"
- HUB_NAME_STATE_SOUTH_DARKLANDS_mine:0 "Mangy Marauders Hold"
- HUB_NAME_STATE_SOUTH_DARKLANDS_farm:0 "Splitskull Grazins"
- HUB_NAME_STATE_SOUTH_DARKLANDS_wood:0 "Mangewood"
- HUB_NAME_STATE_PLAIN_OF_BONES_city:0 "Bonegrinda Kamp"
+ HUB_NAME_STATE_PLAIN_OF_BONES_city:0 "Skullsplittaz Hold"
  HUB_NAME_STATE_PLAIN_OF_BONES_mine:0 "Graves of the Dragons"
  HUB_NAME_STATE_PLAIN_OF_BONES_farm:0 "Marrowgrass Patch"
  HUB_NAME_STATE_PLAIN_OF_BONES_wood:0 "Ribcage Scrub"
@@ -797,10 +788,11 @@
  HUB_NAME_STATE_TOWER_OF_THE_BLOODYTOOTH_port:0 "Bitter Bay"
  HUB_NAME_STATE_TOWER_OF_THE_BLOODYTOOTH_mine:0 "Bazherak's Last Stand"
  HUB_NAME_STATE_TOWER_OF_THE_BLOODYTOOTH_wood:0 "Thundergut Timber"
- HUB_NAME_STATE_ALD_GRUNGAZ_city:0 "Zhorrim's Delve"
- HUB_NAME_STATE_ALD_GRUNGAZ_farm:0 "Grungaz Terraces"
- HUB_NAME_STATE_ALD_GRUNGAZ_mine:0 "Old Grungaz Shaft"
- HUB_NAME_STATE_ALD_GRUNGAZ_wood:0 "Grungaz Scrub"
+ HUB_NAME_STATE_ALD_GRUNGAZ_city:0 "Ruin's End"
+ HUB_NAME_STATE_ALD_GRUNGAZ_port:0 "Ruinwater Jetty"
+ HUB_NAME_STATE_ALD_GRUNGAZ_farm:0 "Tidal Flats"
+ HUB_NAME_STATE_ALD_GRUNGAZ_mine:0 "Ruinrock Diggins"
+ HUB_NAME_STATE_ALD_GRUNGAZ_wood:0 "Bitter Grove"
  HUB_NAME_STATE_BURY_BONE_HILLS_city:0 "Slavelords Hold"
  HUB_NAME_STATE_BURY_BONE_HILLS_farm:0 "Blasted Heath"
  HUB_NAME_STATE_BURY_BONE_HILLS_mine:0 "Bury Bone Hills"
@@ -1297,11 +1289,6 @@
  HUB_NAME_STATE_LAND_427_farm:0 "Land 427 (farm)" # AUTOGEN
  HUB_NAME_STATE_LAND_427_mine:0 "Land 427 (mine)" # AUTOGEN
  HUB_NAME_STATE_LAND_427_wood:0 "Land 427 (wood)" # AUTOGEN
- HUB_NAME_STATE_LAND_430_city:0 "Land 430" # AUTOGEN
- HUB_NAME_STATE_LAND_430_port:0 "Land 430 (port)" # AUTOGEN
- HUB_NAME_STATE_LAND_430_farm:0 "Land 430 (farm)" # AUTOGEN
- HUB_NAME_STATE_LAND_430_mine:0 "Land 430 (mine)" # AUTOGEN
- HUB_NAME_STATE_LAND_430_wood:0 "Land 430 (wood)" # AUTOGEN
  HUB_NAME_STATE_DRAKE_ISLES_city:0 "Drake Isles" # AUTOGEN
  HUB_NAME_STATE_DRAKE_ISLES_port:0 "Drake Isles (port)" # AUTOGEN
  HUB_NAME_STATE_DRAKE_ISLES_farm:0 "Drake Isles (farm)" # AUTOGEN
@@ -1592,11 +1579,6 @@
  HUB_NAME_STATE_KHARNOS_FOREST_farm:0 "Khypris"
  HUB_NAME_STATE_KHARNOS_FOREST_mine:0 "Mentreda"
  HUB_NAME_STATE_KHARNOS_FOREST_wood:0 "Kharnos Deepwood"
- HUB_NAME_STATE_RUIN_S_END_city:0 "Ruin's End"
- HUB_NAME_STATE_RUIN_S_END_port:0 "Ruinwater Jetty"
- HUB_NAME_STATE_RUIN_S_END_farm:0 "Tidal Flats"
- HUB_NAME_STATE_RUIN_S_END_mine:0 "Ruinrock Diggins"
- HUB_NAME_STATE_RUIN_S_END_wood:0 "Bitter Grove"
  HUB_NAME_STATE_HOCHLAND_city:0 "Hergig"
  HUB_NAME_STATE_HOCHLAND_port:0 "Talabec Ferry"
  HUB_NAME_STATE_HOCHLAND_farm:0 "Fort Korver"

@@ -38,7 +38,7 @@ Reik,STATE_THE_WASTELAND,48,A,"lex:The_Wasteland#Locations (zone) [Marienburg: S
 Reik,STATE_WISSENLAND,580,A,lex:Reik (zone via hub Nuln) [WFRP 1e p. 283; WFRP Companion p. 20; Empire 8e pp. 24-26],the Reik between Nuln and Altdorf
 Ruin,STATE_GNOBLAR_HILLS,257,A,lex:Dark_Lands#Features Pigbarter (zone via hub Pigbarter) [Ogre Kingdoms 6e p. 14],Pigbarter stands where the Spice Route meets the Ruin
 Ruin,STATE_HEART_OF_ZHARRDUK,278,A,lex:Dark_Lands#Features River Ruin (zone via hub Zharr-Naggrund) [Warhammer Armies: Orcs & Goblins],the Ruin runs through Zharr-Naggrund and leaves as waste
-Ruin,STATE_RUIN_S_END,576,A,name (river mouth); lex:Dark_Lands#Features River Ruin (zone) [Warhammer Armies: Orcs & Goblins],the Ruin empties through the Scalded Delta into the Sea of Dread
+Ruin,STATE_ALD_GRUNGAZ,262,A,name (river mouth); lex:Dark_Lands#Features River Ruin (zone) [Warhammer Armies: Orcs & Goblins],the Ruin empties through the Scalded Delta into the Sea of Dread
 Sannez,STATE_GISOREUX,52,A,lex:Gisoreux#Geography (zone) [Knights of the Grail pp. 71-73],arable land along the Sannez
 Skull River,STATE_SKULL_CLIFFS,281,C,[unverified] no extract places this river in this state,no extract names a Skull River
 Sol,STATE_SOLLAND,319,A,lex:Wissenland#Trade (zone) [Sigmar's Heirs pp. 96-97],former Solland lies east of the Sol

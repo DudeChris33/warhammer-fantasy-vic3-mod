@@ -81,8 +81,8 @@
         165,
         0
       ],
-      "land_px": 261709,
-      "land_share": 0.02341
+      "land_px": 261143,
+      "land_share": 0.02335
     },
     {
       "id": 6,
@@ -117,8 +117,8 @@
         255,
         80
       ],
-      "land_px": 803901,
-      "land_share": 0.07189
+      "land_px": 804467,
+      "land_share": 0.07195
     },
     {
       "id": 9,
@@ -153,8 +153,8 @@
         125,
         125
       ],
-      "land_px": 1334624,
-      "land_share": 0.11936
+      "land_px": 1327128,
+      "land_share": 0.11869
     },
     {
       "id": 12,
@@ -165,8 +165,8 @@
         178,
         178
       ],
-      "land_px": 1896003,
-      "land_share": 0.16956
+      "land_px": 1903499,
+      "land_share": 0.17023
     },
     {
       "id": 13,
@@ -186,10 +186,10 @@
     "heightmap.png": "8f8c5845fa4abcec8eb8dae1a4595088f236d86260cfacebaa17a9fce52f7bfc",
     "winds_and_currents.png": "a19d25fd52da4ccde9a6126d4d81f1d2d70e22fa02d7a20b16b2c7589f2ea9bf",
     "climate_settings.json": "ac4e66705207cfe625cf14aee18085bd624e94aaa8b03f1c3191b81aa8d18796",
-    "climate_assignment.json": "434987869d3f259eb9d689bf350759c4dd44ac24371293a0d35a4756679c42e7",
+    "climate_assignment.json": "cb09762d7c7a946dbbcc0db62fa8a6750d28495d1e97cee888a97c8aaf1d745e",
     "ulthuan_climate.json": "6e73d73b7bf429b0afbde07277d600a355386f247dfc2f4f0d19f24e3dee0187",
-    "assignment_sha256": "a587edcf1d23b08fae7ef6f352d7e6d84f4feee6ffe7b663f0fffc20f262fd76",
-    "tww3_grid_sha256": "64851bafd1f475bc1d97d47d2f10f08c18c9889d23f32027605bcb611ab897e8"
+    "assignment_sha256": "710b5d5a3e9d7656beff7588f65550e042917b66a3b5c840ddc47941498d60e1",
+    "tww3_grid_sha256": "806ca156802bb01d7383e28036ab8889d2f97bb1c0b17ddf0dbad00092458ca3"
   },
   "tww3": {
     "source": "tww3: sources/originals/tww3_climate.jpg (the Total War: Warhammer III campaign climate map, a ground map, not Koppen), as composed by generate_terrain_masks.compose_biome with the model blanked (the Old World mod settlement classes and climate_overrides.json included). The class-to-zone bands are the #11869 Approach's starting values, a ruling Chris sees applied at Stop 1.",
@@ -321,9 +321,9 @@
     "majority_sigma_px": 3.0,
     "min_component_px": 1200,
     "applies_to": "the lower tiers (majority); every land pixel no states or ulthuan row selects (specks)",
-    "small_before": 317,
+    "small_before": 315,
     "small_after": 0,
-    "merged_px": 33990,
+    "merged_px": 33975,
     "passes": 2
   },
   "kinds": {
@@ -530,7 +530,7 @@
       "selector": "polygon",
       "zone": "Dc",
       "selected_px": 380838,
-      "won_px": 366058,
+      "won_px": 358562,
       "lost_to": "ph_naggaroth_south"
     },
     {
@@ -1295,7 +1295,7 @@
       "selector": "states",
       "zone": "Cfa",
       "selected_px": 23798,
-      "won_px": 23930,
+      "won_px": 23927,
       "lost_to": null
     },
     {
@@ -1447,8 +1447,8 @@
       "rank": "canon",
       "selector": "states",
       "zone": "ET",
-      "selected_px": 66970,
-      "won_px": 66970,
+      "selected_px": 74466,
+      "won_px": 74466,
       "lost_to": null
     },
     {
@@ -2466,8 +2466,8 @@
         1435
       ],
       "land_px": 3720,
-      "no_row_px": 3717,
-      "tww3_px": 3717,
+      "no_row_px": 3720,
+      "tww3_px": 3720,
       "physics_px": 0
     },
     {
@@ -2670,5 +2670,5 @@
     }
   ],
   "grid_sha256": "60b1c3b36ce5044ccaca1ed370f901d44cd5cd170e6c138589b69c0f755a3b18",
-  "layer_sha256": "678a2638c9d0184f991133b43a5c5d46605d87eb41dc0cdd6e7285aad991a6cd"
+  "layer_sha256": "e97240bae7c5cbe8f943819a0e90e99c2f93b7c1e06b28893bf0d98a0755d04d"
 }

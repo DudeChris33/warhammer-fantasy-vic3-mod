@@ -534,6 +534,10 @@ region_sea_of_chill_05 = {
 	states = { STATE_SEA_OF_CHILL_05 }
 }
 
+region_sea_of_chill_06 = {
+	states = { STATE_SEA_OF_CHILL_06 }
+}
+
 region_sea_of_claws_01 = {
 	states = { STATE_SEA_OF_CLAWS_01 }
 }
@@ -674,8 +678,8 @@ region_serpent_coast = {
 	states = { STATE_SERPENT_COAST }
 }
 
-region_shard_coast = {
-	states = { STATE_SHARD_COAST }
+region_shard_coast_02 = {
+	states = { STATE_SHARD_COAST_02 }
 }
 
 region_sorcerers_islands_waters = {

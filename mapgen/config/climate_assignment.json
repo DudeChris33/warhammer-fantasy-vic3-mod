@@ -4014,13 +4014,6 @@
       4642,
       1384
      ]
-    },
-    {
-     "state": "STATE_SOUTH_DARKLANDS",
-     "anchor": [
-      4693,
-      1460
-     ]
     }
    ],
    "note": "Canon desert reaching the Sea of Dread shore at lat 29-32; hot via coastal Bandar Abbas. Dragon Barrows identification moderate, South Darklands by adjacency (weak). BWk is the alternative if Chris wants the Plain cold."
@@ -4125,13 +4118,6 @@
     "parallel: Rasht, Iran (Caspian lowland), Koppen Cfa as read on the page 2026-11-28 | https://en.wikipedia.org/wiki/Rasht"
    ],
    "states": [
-    {
-     "state": "STATE_RUIN_S_END",
-     "anchor": [
-      4940,
-      1444
-     ]
-    },
     {
      "state": "STATE_SWAMP_EATER_HOLD",
      "anchor": [
@@ -4842,17 +4828,10 @@
      ]
     },
     {
-     "state": "STATE_LAND_026",
+     "state": "STATE_LAND_025",
      "anchor": [
       2309,
       576
-     ]
-    },
-    {
-     "state": "STATE_LAND_430",
-     "anchor": [
-      2434,
-      469
      ]
     },
     {
