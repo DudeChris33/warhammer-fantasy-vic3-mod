@@ -839,3 +839,42 @@ wh_mallobaude_has_failed = {
 	NOT = { exists = c:MBG }
 	NOT = { c:MOU ?= { wh_mallobaude_serves_mousillon = yes } }
 }
+
+# #14195 -------------------------------------------------------------------------------------------------------------
+# Is an Errantry War worth it to root (wh_errantry_war_worth, common/script_values/wh_bretonnia_values.txt), with
+# scope:target_country the enemy. Chris, 2026-12-16 21:48: dukes "should factor personal gain in"; 23:05: "Yes, the King
+# too". A script value compared in a trigger is vanilla's shape (russian_culture_fraction).
+wh_errantry_war_worth_it = {
+	wh_errantry_war_worth >= 1
+}
+
+# The same, for the AI only, in the shape of wh_errantry_war_ai_can_win: a player is never held back.
+wh_errantry_war_ai_worth_it = {
+	OR = {
+		is_ai = no
+		wh_errantry_war_worth_it = yes
+	}
+}
+
+# Country scope (a duke). Zealous: his ruler is of the clergy (ig_devout) or pious, bigoted, honorable or a Grail
+# Knight. Chris, 2026-12-16 23:53: "the chance should go up regardless of value for dukes of the clergy interest group
+# or with certain interest traits". The four traits are INVENTED (faith in the Lady, zeal against the realm's foes, the
+# vow to answer the call, the Grail Knight's service to the Lady); brave and reckless are #14129's appetite for war, not
+# faith. Confirmed: is_interest_group_type on a character (docs/triggers.log:4370), has_trait (3225); event target
+# ruler (docs/event_targets.log:1495).
+wh_errantry_duke_zealous = {
+	ruler ?= {
+		OR = {
+			is_interest_group_type = ig_devout
+			has_trait = pious
+			has_trait = bigoted
+			has_trait = honorable
+			wh_is_grail_knight = yes
+		}
+	}
+}
+
+# Is a petition worth it to the duke: his will (worth plus zeal) is 1 or more.
+wh_errantry_petition_worth_it = {
+	wh_errantry_petition_will >= 1
+}

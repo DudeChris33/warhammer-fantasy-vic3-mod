@@ -74,3 +74,63 @@ wh_cordon_duke_neglect = {
 	}
 	min = 0
 }
+
+# #14195 -------------------------------------------------------------------------------------------------------------
+# Root: whoever weighs an Errantry War: a duke weighing a petition, or the King weighing a proclamation or a petition.
+# scope:target_country: the enemy. Chris, DM 1568, 2026-12-16 21:48: "when deciding to request an errantry war, dukes
+# should factor personal gain in. a big reason bretonnia doesnt go conquer mousillon in the lore is because its way too
+# expensive for such a poor territory"; question 2502, 23:05: "Yes, the King too"; send-back 296383, 23:53: "the chance
+# should go up regardless of value for dukes of the clergy interest group or with certain interest traits". Every number
+# is INVENTED. Event targets confirmed in docs/event_targets.log: gdp (414), army_size (998); divide with min = 1 is
+# vanilla's shape (common/script_values/00_infamy_values.txt). Triggers confirmed in docs/triggers.log:
+# scaled_gold_reserves (6655), in_default (3407).
+
+# How much each enemy battalion guards, against what each of root's own battalions guards at home.
+wh_errantry_prize_ratio = {
+	value = scope:target_country.gdp
+	divide = {
+		value = scope:target_country.army_size
+		min = 1
+	}
+	divide = {
+		value = gdp
+		divide = {
+			value = army_size
+			min = 1
+		}
+		min = 1
+	}
+}
+
+# Points: +1 land worth the blood (ratio 0.5 or more), -1 too poor for what it costs (under 0.25), -1 the treasury
+# cannot pay for a war (the same line as #14129's summons, wh_errantry_duke_weigh_summons). 1 or more is worth it.
+wh_errantry_war_worth = {
+	value = 0
+	if = {
+		limit = { wh_errantry_prize_ratio >= 0.5 }
+		add = 1
+	}
+	else_if = {
+		limit = { wh_errantry_prize_ratio < 0.25 }
+		add = -1
+	}
+	if = {
+		limit = {
+			OR = {
+				in_default = yes
+				scaled_gold_reserves < 0.1
+			}
+		}
+		add = -1
+	}
+}
+
+# A duke's will to petition: the worth, plus 2 when he is zealous (wh_errantry_duke_zealous), whatever the prize. Flat:
+# the clergy and any one trait give the same 2. Only an empty treasury against a poor prize still holds him back.
+wh_errantry_petition_will = {
+	value = wh_errantry_war_worth
+	if = {
+		limit = { wh_errantry_duke_zealous = yes }
+		add = 2
+	}
+}
