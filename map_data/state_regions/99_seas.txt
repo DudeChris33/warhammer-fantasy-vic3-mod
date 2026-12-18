@@ -1,4 +1,4 @@
-﻿STATE_SHARD_COAST = {
+﻿STATE_SEA_OF_CHILL_06 = {
 	id = 3001
 	provinces = { x6A661F }
 }
@@ -27,6 +27,11 @@ STATE_FROZEN_SEA_01 = {
 STATE_KRAKEN_SEA = {
 	id = 3005
 	provinces = { xE34403 }
+}
+
+STATE_SHARD_COAST_02 = {
+	id = 3335
+	provinces = { x0B33E9 }
 }
 
 STATE_EASTERN_SEA_OF_OBLIVION = {
@@ -560,14 +565,14 @@ STATE_SEA_OF_FEAR_11 = {
 	provinces = { x663C1D }
 }
 
-STATE_FAR_OCEAN_04 = {
-	id = 3112
-	provinces = { x047396 }
-}
-
 STATE_JADE_SEA_01 = {
 	id = 3113
 	provinces = { xA2AB0F }
+}
+
+STATE_FAR_OCEAN_04 = {
+	id = 3112
+	provinces = { x047396 }
 }
 
 STATE_JADE_SEA_02 = {

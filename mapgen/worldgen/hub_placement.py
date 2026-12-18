@@ -54,8 +54,10 @@ RELEASE_ORDER = ("city", "farm", "mine", "wood", "port")
 #: ``validate_map.py`` does not count them against :func:`allowed_stacks`, and warns when one no
 #: longer names a stacked slot row.
 STACK_EXCEPTIONS = {
-    ("STATE_RUIN_S_END", "port"): "Chris, 2026-11-27: the free province is inland and the only "
-                                  "hub-free dot is 13 px from the city, under MIN_ANCHOR_SEP",
+    # Ruin's End's port (Chris, 2026-11-27); the #12844 .ora merged Ruin's End into Ald Grungaz,
+    # whose added provinces are inland, so the ruling's facts still hold.
+    ("STATE_ALD_GRUNGAZ", "port"): "Chris, 2026-11-27: the free province is inland and the only "
+                                   "hub-free dot is 13 px from the city, under MIN_ANCHOR_SEP",
 }
 #: The rule text a released row's note carries (``anchor: <rule> (#9786)``).
 RULES = {

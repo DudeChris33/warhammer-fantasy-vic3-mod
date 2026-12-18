@@ -1177,11 +1177,6 @@
    "confidence": "inferred",
    "note": "low confidence: registry capital Rasetra has no hub"
   },
-  "STATE_RUIN_S_END": {
-   "owner": "unowned",
-   "confidence": "inferred",
-   "note": "wilderness; no roster tag"
-  },
   "STATE_SARTOSA": {
    "owner": "SRT",
    "confidence": "canon",
@@ -1275,11 +1270,6 @@
   "STATE_SOUTH_BILBALI": {
    "owner": "BIL",
    "confidence": "inferred"
-  },
-  "STATE_SOUTH_DARKLANDS": {
-   "owner": "unowned",
-   "confidence": "inferred",
-   "note": "wilderness; no roster tag"
   },
   "STATE_SOUTH_GREY_MOUNTAINS": {
    "owner": "KNO",

@@ -45,21 +45,22 @@ STATE_LAND_020 = {
         type = "building_oil_rig"
         undiscovered_amount = 5
     }
-    naval_exit_id = 3001
+    naval_exit_id = 3335
 }
 STATE_LAND_021 = {
     id = 21
     subsistence_building = "building_subsistence_farm"
-    provinces = { x122805 x245A18 x3A2664 x422B99 x544202 x74F474 x8837A0 xDD791F }
+    provinces = { x122805 x125FFD x245A18 x3A2664 x422B99 x544202 x74F474 x8837A0 xDD791F }
     city = x8837A0
-    farm = x245A18
-    mine = x544202
+    farm = x125FFD
+    mine = x422B99
     wood = xDD791F
     port = x122805
     arable_land = 2
     arable_resources = { "building_livestock_ranch" "building_wheat_farm" "building_vineyard" }
     capped_resources = {
         building_coal_mine = 1
+        building_iron_mine = 1
         building_logging_camp = 1
     }
     resource = {
@@ -71,39 +72,24 @@ STATE_LAND_021 = {
 STATE_LAND_025 = {
     id = 25
     subsistence_building = "building_subsistence_farm"
-    provinces = { x0BACDB x19F113 x1F6426 x265C71 x39D795 x3DA9C6 x3F4AA8 x4D8EE0 x50ECF2 x59BE17 x59FA3E x5F312A xAF5767 xCF3DE9 xF6A37D xF7F590 xFD68A3 }
-    city = xCF3DE9
+    provinces = { x0BACDB x19F113 x1F6426 x265C71 x39D795 x3DA9C6 x3F4AA8 x4D8EE0 x50ECF2 x59BE17 x59FA3E x5F312A xABF053 xAF5767 xCF3DE9 xF6A37D xF7F590 xFD68A3 }
+    city = x59FA3E
     farm = x0BACDB
-    mine = x50ECF2
+    mine = x59BE17
     wood = xFD68A3
     port = x1F6426
-    arable_land = 14
+    arable_land = 18
     arable_resources = { "building_livestock_ranch" "building_rye_farm" }
     capped_resources = {
         building_coal_mine = 3
         building_iron_mine = 1
         building_lead_mine = 1
-        building_logging_camp = 3
+        building_logging_camp = 4
         building_sulfur_mine = 1
     }
     resource = {
         type = "building_oil_rig"
         undiscovered_amount = 3
-    }
-    naval_exit_id = 3013
-}
-STATE_LAND_026 = {
-    id = 26
-    subsistence_building = "building_subsistence_farm"
-    provinces = { xABF053 }
-    city = xABF053
-    farm = xABF053
-    mine = xABF053
-    wood = xABF053
-    port = xABF053
-    arable_land = 3
-    arable_resources = { "building_vineyard" "building_livestock_ranch" "building_wheat_farm" "building_cotton_plantation" }
-    capped_resources = {
     }
     naval_exit_id = 3334
 }
@@ -210,21 +196,6 @@ STATE_SORCERERS_ISLANDS = {
         undiscovered_amount = 1
     }
     naval_exit_id = 3109
-}
-STATE_LAND_430 = {
-    id = 430
-    subsistence_building = "building_subsistence_farm"
-    provinces = { x125FFD }
-    city = x125FFD
-    farm = x125FFD
-    mine = x125FFD
-    wood = x125FFD
-    port = x125FFD
-    arable_land = 2
-    arable_resources = { "building_livestock_ranch" "building_wheat_farm" "building_vineyard" }
-    capped_resources = {
-    }
-    naval_exit_id = 3013
 }
 STATE_LAND_679 = {
     id = 679

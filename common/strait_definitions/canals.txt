@@ -121,8 +121,8 @@ canal_aver_t = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x519D38
-	second_land_endpoint = xEBCB2C
+	first_land_endpoint = xEBCB2C
+	second_land_endpoint = xF8160D
 
 	first_sea_endpoint = xD9DA13
 	second_sea_endpoint = xE12F02
@@ -206,19 +206,6 @@ canal_chill_feuds = {
 	second_sea_endpoint = x733744
 }
 
-canal_chill_forbidding = {
-	type = natural
-
-	total_block_requires_full_control = no
-	military_block_requires_full_control = no
-
-	first_land_endpoint = x1F6426
-	second_land_endpoint = x5350C2
-
-	first_sea_endpoint = x196A4C
-	second_sea_endpoint = xD4FFCB
-}
-
 canal_chill_s = {
 	type = natural
 
@@ -277,7 +264,7 @@ canal_dragon_isles_n = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = xC663C2
+	first_land_endpoint = x617950
 	second_land_endpoint = xF7209E
 
 	first_sea_endpoint = x23B378
@@ -316,8 +303,8 @@ canal_dragon_isles_w = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x511B44
-	second_land_endpoint = xFBD0C3
+	first_land_endpoint = xFBD0C3
+	second_land_endpoint = xFC64BB
 
 	first_sea_endpoint = x23B378
 	second_sea_endpoint = x381163
@@ -479,19 +466,6 @@ canal_gulf_of_lustria = {
 	second_sea_endpoint = xED5E39
 }
 
-canal_gulf_of_medes = {
-	type = natural
-
-	total_block_requires_full_control = no
-	military_block_requires_full_control = no
-
-	first_land_endpoint = x2A2EA2
-	second_land_endpoint = x5251AD
-
-	first_sea_endpoint = xB44D59
-	second_sea_endpoint = xCB62B6
-}
-
 canal_gulf_of_naggarond = {
 	type = natural
 
@@ -524,7 +498,7 @@ canal_isles_of_doom = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = xB32998
+	first_land_endpoint = x554546
 	second_land_endpoint = xD1813C
 
 	first_sea_endpoint = x0B2FBA
@@ -555,19 +529,6 @@ canal_kraka_ravnsnake = {
 
 	first_sea_endpoint = x116EBD
 	second_sea_endpoint = x4DDDAF
-}
-
-canal_lanka_s = {
-	type = natural
-
-	total_block_requires_full_control = no
-	military_block_requires_full_control = no
-
-	first_land_endpoint = x6DE981
-	second_land_endpoint = xACCA18
-
-	first_sea_endpoint = x3ECD87
-	second_sea_endpoint = xAEDA46
 }
 
 canal_limnala = {
@@ -615,8 +576,8 @@ canal_maelstrom_se = {
 	total_block_requires_full_control = no
 	military_block_requires_full_control = no
 
-	first_land_endpoint = x30CE78
-	second_land_endpoint = xAF4DC1
+	first_land_endpoint = x5CE431
+	second_land_endpoint = xE81978
 
 	first_sea_endpoint = x047396
 	second_sea_endpoint = x5D6AF8
@@ -748,7 +709,7 @@ canal_naggaroth_n2 = {
 	first_land_endpoint = x3AF254
 	second_land_endpoint = x7CD459
 
-	first_sea_endpoint = x6A661F
+	first_sea_endpoint = x0B33E9
 	second_sea_endpoint = xA6D511
 }
 
@@ -802,19 +763,6 @@ canal_plain_of_spiders = {
 
 	first_sea_endpoint = x0F59BC
 	second_sea_endpoint = xEF733A
-}
-
-canal_rage_s = {
-	type = natural
-
-	total_block_requires_full_control = no
-	military_block_requires_full_control = no
-
-	first_land_endpoint = xB7861B
-	second_land_endpoint = xC51AB1
-
-	first_sea_endpoint = x42F789
-	second_sea_endpoint = x9108C5
 }
 
 canal_rage_se = {
@@ -958,19 +906,6 @@ canal_sea_of_wrath_s = {
 
 	first_sea_endpoint = x62DE0B
 	second_sea_endpoint = x6F0D42
-}
-
-canal_stars_sun = {
-	type = natural
-
-	total_block_requires_full_control = no
-	military_block_requires_full_control = no
-
-	first_land_endpoint = xE2CB11
-	second_land_endpoint = xE4EE8B
-
-	first_sea_endpoint = xAEDA46
-	second_sea_endpoint = xE27813
 }
 
 canal_straits_of_lothern = {

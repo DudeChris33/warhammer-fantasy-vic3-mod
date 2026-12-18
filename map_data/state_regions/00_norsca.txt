@@ -865,7 +865,7 @@ STATE_DEATH_S_SIDE = {
     }
     resource = {
         type = "building_oil_rig"
-        undiscovered_amount = 14
+        undiscovered_amount = 13
     }
 }
 STATE_NORTH_CAPE = {
