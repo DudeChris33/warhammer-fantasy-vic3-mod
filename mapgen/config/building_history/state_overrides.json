@@ -10,25 +10,11 @@
    "owner": "REI",
    "buildings": {
     "building_government_administration": 2,
-    "building_barrack": 4,
     "building_trade_center": 2,
     "building_construction_sector": 2
    },
    "source": "canon: Warhammer Fantasy Roleplay 4e, Altdorf",
    "why": "Altdorf is the Emperor's seat: the Imperial chancery, the Reiksguard and the Empire's largest market and building works."
-  },
-  {
-   "key": "STATE_WISSENLAND",
-   "anchor": [
-    4125,
-    968
-   ],
-   "owner": "WIS",
-   "buildings": {
-    "building_barrack": 5
-   },
-   "source": "canon: Warhammer Armies: Empire (Imperial Gunnery School)",
-   "why": "Nuln hosts the Imperial Gunnery School and the Engineers' school; the best-drilled garrison in the Empire (barracks stand in for it)."
   },
   {
    "key": "STATE_CENTRAL_MAGRITTA",
@@ -58,32 +44,6 @@
    "why": "Bilbali is the northern Estalian harbour kingdom; a shipyard on its road to the coast."
   },
   {
-   "key": "STATE_PEAK_PASS",
-   "anchor": [
-    4450,
-    885
-   ],
-   "owner": "KAD",
-   "buildings": {
-    "building_barrack": 6
-   },
-   "source": "canon: Warhammer Armies: Dwarfs (Karak Kadrin, the Slayer Keep)",
-   "why": "The Slayer Keep is a fortress of oath-sworn warriors; the largest dwarf garrison per head."
-  },
-  {
-   "key": "STATE_CITY_OF_KINGS",
-   "anchor": [
-    4057,
-    1682
-   ],
-   "owner": "KHM",
-   "buildings": {
-    "building_barrack": 6
-   },
-   "source": "canon: Warhammer Armies: Tomb Kings (Khemri)",
-   "why": "Khemri's legions are the greatest of the Land of the Dead."
-  },
-  {
    "key": "STATE_HEART_OF_ZHARRDUK",
    "anchor": [
     4914,
@@ -91,7 +51,6 @@
    ],
    "owner": "MZN",
    "buildings": {
-    "building_barrack": 6,
     "building_construction_sector": 3
    },
    "source": "canon: Warhammer Armies: Dwarfs (Chaos Dwarfs, Zharr-Naggrund)",
@@ -110,19 +69,6 @@
    },
    "source": "canon: Warhammer Armies: Dwarfs (Karaz-a-Karak)",
    "why": "The High King's court and the Everpeak's market halls."
-  },
-  {
-   "key": "STATE_PLAINS_OF_LUCCINI",
-   "anchor": [
-    3897,
-    1313
-   ],
-   "owner": "LUC",
-   "buildings": {
-    "building_barrack": 4
-   },
-   "source": "canon: Warhammer Fantasy Roleplay 4e, Luccini",
-   "why": "Luccini's Prince is a mercenary-captain; the city's arena trains the fighters of Tilea."
   },
   {
    "key": "STATE_REMAS",
@@ -390,45 +336,6 @@
    },
    "source": "canon: Praag is Kislev's second city and a crafts town (WFRP Realm of the Ice Queen p.72, via the wiki); levels INVENTED",
    "why": "Praag's crafts: textile, furniture and tooling, with a second administration."
-  },
-  {
-   "key": "STATE_NORTHERN_OBLAST",
-   "anchor": [
-    4363,
-    594
-   ],
-   "owner": "KIS",
-   "buildings": {
-    "building_barrack": 2
-   },
-   "source": "canon: the Kossars and Ungol levies muster in the northern marches (Warhammer Armies: Kislev); levels INVENTED",
-   "why": "Northern garrison, outside the five most populous states the profile covers."
-  },
-  {
-   "key": "STATE_CASTLE_ALEXANDRONOV",
-   "anchor": [
-    4266,
-    599
-   ],
-   "owner": "KIS",
-   "buildings": {
-    "building_barrack": 2
-   },
-   "source": "canon: Castle Alexandronov is a frontier fortress (WFRP Realm of the Ice Queen, via the wiki); levels INVENTED",
-   "why": "Border fortress garrison."
-  },
-  {
-   "key": "STATE_FORT_STRAGHOV",
-   "anchor": [
-    4384,
-    525
-   ],
-   "owner": "KIS",
-   "buildings": {
-    "building_barrack": 1
-   },
-   "source": "canon: Fort Straghov is a frontier fortress (WFRP Realm of the Ice Queen, via the wiki); level INVENTED",
-   "why": "Border fortress garrison; one level because the state is thin."
   },
   {
    "key": "STATE_HEART_OF_ZHARRDUK",

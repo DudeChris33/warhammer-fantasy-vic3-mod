@@ -118,7 +118,7 @@ def run_fixture_check(fixture: Path) -> None:
     assert any("pm_basic_farming" in x.pms for t, _, x in allp if t == "BBB")
     assert any("pm_advanced_farming" in x.pms for t, _, x in allp if t == "AAA"), "a tag with the tech takes the default method"
     # unlocking_laws is any-of (#13404): BBB holds only the second of two army-model laws and gets the method
-    assert [x.pms for t, _, x in allp if t == "BBB" and x.building == "building_barrack"] == [["pm_training_caste"]]
+    assert bh.pm_gate(world.pms["pm_training_caste"], world.tags["BBB"], set()) is None
     assert "unresolved" in bh.pm_gate(world.pms["pm_training_caste"], world.tags["CCC"], set())
     # an unresolvable tech set gets tech-free buildings only
     assert not world.tags["CCC"].resolved and not world.tags["CCC"].techs
@@ -335,36 +335,41 @@ def run_fixture_check(fixture: Path) -> None:
     assert not any(x.building == "building_iron_mine" for u in p7.units for x in u.placed) and not v7, v7
     assert any("building_iron_mine" in u.topup_short and "(holding cap)" in u.topup_short for u in p7.units), "the cap is the reason"
     # the exception path: an override over the holding cap needs Chris's recorded acceptance on a canon row
-    accept = {"building_barrack": {"levels": 1, "accepted": "2026-11-28", "words": "fixture: accepted"}}
+    accept = {"building_fix_mill": {"levels": 1, "accepted": "2026-11-28", "words": "fixture: accepted"}}
     canon = lambda d: d["states"][0].update(source="canon: fixture", cap_exceptions=json.loads(json.dumps(accept)))  # noqa: E731
-    no_barracks = lambda d: parity(d, building_barrack=(1000, 0))  # noqa: E731
-    refuses(lambda d: no_barracks(d), "STATE_DELTA", "building_barrack 1 levels exceed vanilla's largest holding", "cap_exceptions")
+    no_mills = lambda d: parity(d, building_fix_mill=(1000, 0))  # noqa: E731
+    refuses(lambda d: no_mills(d), "STATE_DELTA", "building_fix_mill 1 levels exceed vanilla's largest holding", "cap_exceptions")
     refuses(edit("state_overrides.json", lambda d: d["states"][0].__setitem__("cap_exceptions", json.loads(json.dumps(accept)))),
             "cites canon")
-    refuses(edit("state_overrides.json", lambda d: (canon(d), d["states"][0]["cap_exceptions"]["building_barrack"].__setitem__("levels", 2))),
+    refuses(edit("state_overrides.json", lambda d: (canon(d), d["states"][0]["cap_exceptions"]["building_fix_mill"].__setitem__("levels", 2))),
             "must record the row's levels")
-    refuses(edit("state_overrides.json", lambda d: (canon(d), d["states"][0]["cap_exceptions"]["building_barrack"].__setitem__("accepted", "soon"))),
+    refuses(edit("state_overrides.json", lambda d: (canon(d), d["states"][0]["cap_exceptions"]["building_fix_mill"].__setitem__("accepted", "soon"))),
             "YYYY-MM-DD")
-    refuses(edit("state_overrides.json", lambda d: (canon(d), d["states"][0]["cap_exceptions"]["building_barrack"].pop("words"))),
+    refuses(edit("state_overrides.json", lambda d: (canon(d), d["states"][0]["cap_exceptions"]["building_fix_mill"].pop("words"))),
             "words")
-    p8, by8, v8, _ = planned(no_barracks, edit("state_overrides.json", canon))
-    assert [(u.key, x.levels) for u in p8.units for x in u.placed if x.building == "building_barrack"] == [("STATE_DELTA", 1)]
+    p8, by8, v8, _ = planned(no_mills, edit("state_overrides.json", canon))
+    assert [(u.key, x.levels) for u in p8.units for x in u.placed if x.building == "building_fix_mill"] == [("STATE_DELTA", 1)]
     assert not v8, v8
     tmp = Path(tempfile.mkdtemp())
     try:                                         # the verifier reads the exception from the config: without it, an error
         shutil.copytree(cfgdir, tmp / "config")
-        no_barracks(tmp / "config")
+        no_mills(tmp / "config")
         errs = vbh.verify_texts(bh.render_all(p8), game, tmp / "config")
         assert any("STATE_DELTA" in e and "no accepted cap_exceptions" in e for e in errs), errs
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     p9, _, _, _ = planned(edit("state_overrides.json", canon))
-    assert any("cap_exceptions building_barrack is no longer needed" in w for w in p9.warnings), p9.warnings
+    assert any("cap_exceptions building_fix_mill is no longer needed" in w for w in p9.warnings), p9.warnings
     # the world cap has no exception: the overrides alone may not exceed it (GAMMA's two owners make 3 levels of 2)
-    gamma = {"key": "STATE_GAMMA", "anchor": [25, 25], "buildings": {"building_barrack": 1}, "source": "inferred", "why": "test"}
-    refuses(lambda d: (parity(d, building_barrack=(2, 2)),
+    gamma = {"key": "STATE_GAMMA", "anchor": [25, 25], "buildings": {"building_fix_mill": 1}, "source": "inferred", "why": "test"}
+    refuses(lambda d: (parity(d, building_fix_mill=(2, 2)),
                        edit("state_overrides.json", lambda o: o["states"].append(json.loads(json.dumps(gamma))))(d)),
-            "the overrides place 3 levels of building_barrack", "world total")
+            "the overrides place 3 levels of building_fix_mill", "world total")
+    # no history barracks (#14322): the engine would man each level with a battalion outside the military formations
+    refuses(edit("profiles.json", lambda d: d["archetypes"]["basic"].__setitem__("barracks_levels", 2)),
+            "archetype basic", "barracks come from the military formations")
+    refuses(edit("state_overrides.json", lambda d: d["states"][0]["buildings"].__setitem__("building_barrack", 1)),
+            "STATE_DELTA", "barracks come from the military formations")
     # the table: required, well-formed, and the retired mine budget refused
     refuses(lambda d: (d / "vanilla_buildings.json").unlink(), "vanilla_buildings.json is missing")
     refuses(lambda d: parity(d, building_port=(1, 2)), "total >= largest")
