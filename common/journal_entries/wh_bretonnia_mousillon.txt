@@ -22,6 +22,7 @@
 # Added, never self-activated (#13193): global history adds it to the crown holder at the start, and every crown move
 # adds it to the new holder (wh_bretonnian_crown_pass, One Kingdom); the old holder's copy closes by its invalid outcome.
 # No is_shown_when_inactive or possible, so no inactive copy can block an add (vanilla journal_entries.md).
+# [#14255] The third journal, je_wh_bretonnia_rebuilding_mousillon ("Rebuilding Mousillon"), follows the Redemption (4a).
 # [#13587] Tooltip wrappers confirmed: custom_tooltip (docs/effects.log:1178, docs/triggers.log:1753), hidden_effect
 # (docs/effects.log:1966).
 
@@ -216,6 +217,166 @@ je_wh_bretonnia_cordon_duke = {
 			}
 		}
 	}
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# [#14255] "Rebuilding Mousillon": Chris, DM 1568, 2026-12-17 09:54 ("the king and the newly redeemed dukedom should get
+# a journal entry called "rebuilding mousillon" that seeks to cleanse the land of lingering taints (including the large
+# numbers of undead mallobaude may have spawned) and get the dukedom to no longer be the poorest"); approved with the
+# defaults 2026-12-18 12:19 (standard of living as the measure; Mallobaude's Risen Dead host left alone). Added only by
+# wh_mousillon_restore (common/scripted_effects/02_wh_bretonnia_effects.txt), once ever, to the restorer (the crown
+# holder, or a formed BRE) and to the redeemed Mousillon, so it comes on both Redemption roads (#14212). Root is the
+# owner. Goals: no Mousillon Undead in any state of old Mousillon (STATE_CASTLE_MOUSILLON, STATE_MOUSILLON), the
+# Shattered Grail and the cult of Nagash each under 5% there, and Mousillon's average standard of living above another
+# Dukedom's of its overlord. Canon frame: "the smallest, poorest, and most cursed of the dukedoms" (KotG pp.81-83, as
+# Fandom's Mousillon article cites it); the dead "continue to obey their last order until destroyed" (same article).
+# Canon has no Redemption: every rule and number is INVENTED. Its button is wh_rebuilding_purge_button
+# (common/scripted_buttons/wh_bretonnia_mousillon_buttons.txt). A new King gets no copy: Mousillon's carries on.
+# Triggers confirmed in docs/triggers.log: any_scope_state (633), any_scope_pop (605), has_pop_culture (2868),
+# religion_percent_state (6597), any_direct_subject (206), is_direct_subject_of (3938), has_variable (3277), exists
+# (1925); average_sol and overlord are event targets (docs/event_targets.log:1689, 2147), compared across scopes as
+# vanilla 26_join_power_bloc.txt:25 does (prestige < scope:target_country.prestige). Effects: add_liberty_desire
+# (docs/effects.log:286), add_modifier, custom_tooltip (1178).
+je_wh_bretonnia_rebuilding_mousillon = {
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_rebuilding_status_dead
+				trigger = {
+					OR = {
+						s:STATE_CASTLE_MOUSILLON = { any_scope_state = { any_scope_pop = { has_pop_culture = mousillon_undead } } }
+						s:STATE_MOUSILLON = { any_scope_state = { any_scope_pop = { has_pop_culture = mousillon_undead } } }
+					}
+				}
+			}
+			triggered_desc = {
+				desc = wh_rebuilding_status_poverty
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# The crown's aid to the rebuilding, on Mousillon's copy only (the Cordon journal's shape, above).
+	scaling_modifiers_while_active = {
+		modifier = wh_rebuilding_mousillon_aid
+		value = {
+			value = 0
+			if = {
+				limit = { c:MOU ?= { this = root } }
+				value = 1
+			}
+		}
+	}
+
+	scripted_button = wh_rebuilding_purge_button
+
+	# Both goals met: each copy pays its own owner.
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_rebuilding_goal_no_dead_tt
+				NOT = {
+					OR = {
+						s:STATE_CASTLE_MOUSILLON = { any_scope_state = { any_scope_pop = { has_pop_culture = mousillon_undead } } }
+						s:STATE_MOUSILLON = { any_scope_state = { any_scope_pop = { has_pop_culture = mousillon_undead } } }
+					}
+				}
+			}
+			custom_tooltip = {
+				text = wh_rebuilding_goal_no_grail_tt
+				s:STATE_CASTLE_MOUSILLON = {
+					NOT = {
+						any_scope_state = {
+							OR = {
+								religion_percent_state = { target = rel:the_shattered_grail value >= 0.05 }
+								religion_percent_state = { target = rel:cult_of_nagash value >= 0.05 }
+							}
+						}
+					}
+				}
+				s:STATE_MOUSILLON = {
+					NOT = {
+						any_scope_state = {
+							OR = {
+								religion_percent_state = { target = rel:the_shattered_grail value >= 0.05 }
+								religion_percent_state = { target = rel:cult_of_nagash value >= 0.05 }
+							}
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+				text = wh_rebuilding_goal_not_poorest_tt
+				c:MOU ?= {
+					overlord ?= {
+						any_direct_subject = {
+							wh_is_bretonnian_duke = yes
+							NOT = { this = c:MOU }
+							average_sol < c:MOU.average_sol
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = { c:MOU ?= { this = root } }
+				add_liberty_desire = -10
+			}
+			else = {
+				add_modifier = { name = wh_mousillon_rebuilt years = 10 }
+			}
+		}
+	}
+
+	# Twenty years: the curse outlasts the crown's patience. No penalty.
+	outcome = {
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+		flags = { timeout }
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC	# vanilla 00_negotiation_quests_je.txt:108-112
+		effect = {
+			custom_tooltip = wh_rebuilding_timeout_tt
+		}
+	}
+
+	# Mousillon is gone or no duke of the crown, or (the King's copy) no longer this King's direct subject: the journal
+	# closes silently. [#13587] One sentence (vanilla 00_assassination.txt:169-172).
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			custom_tooltip = {
+				text = wh_rebuilding_invalid_tt
+				OR = {
+					NOT = { exists = c:MOU }
+					NOT = { c:MOU ?= { wh_is_bretonnian_duke = yes } }
+					AND = {
+						NOT = { c:MOU ?= { this = root } }
+						NOT = { c:MOU ?= { is_direct_subject_of = root } }
+					}
+				}
+			}
+		}
+	}
+
+	timeout = 7300
 
 	weight = 100
 

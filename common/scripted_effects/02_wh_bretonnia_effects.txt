@@ -534,7 +534,7 @@ wh_mousillon_redemption_begins = {
 # Ending 4a: Castle
 # Mousillon is given to a new Mousillon, made with the free tag as vanilla's Portugal decision makes Spain
 # (ip4_portugal_decisions.txt:233), bound to the crown as a Dukedom, ruled by the King's most decorated knight (else a new
-# Bretonnian Knight of the Realm, #13011), of the Lady's faith and Bretonnian beside its own Mousillon culture (#13011), and given #12202's claim on old Mousillon; [#14254] the restorer then hands over the realm's part of it, once ever (wh_bretonnia_mousillon.10). Any other
+# Bretonnian Knight of the Realm, #13011), of the Lady's faith and Bretonnian beside its own Mousillon culture (#13011), and given #12202's claim on old Mousillon; [#14254] the restorer then hands over the realm's part of it, once ever (wh_bretonnia_mousillon.10); [#14255] the restorer and the new duke each get the journal "Rebuilding Mousillon" (je_wh_bretonnia_rebuilding_mousillon, add_journal_entry: docs/effects.log:270), once ever. Any other
 # land the war won stays with the crown. wh_mousillon_restored closes the journal's 4a outcome.
 wh_mousillon_restore = {
 	save_scope_as = wh_mousillon_restorer
@@ -596,6 +596,14 @@ wh_mousillon_restore = {
 				limit = { NOT = { has_global_variable = wh_mousillon_old_land_given } }
 				set_global_variable = wh_mousillon_old_land_given
 				trigger_event = { id = wh_bretonnia_mousillon.10 popup = yes }
+			}
+			if = {	# [#14255] the restorer and the new duke each get "Rebuilding Mousillon", once ever
+				limit = { NOT = { has_global_variable = wh_mousillon_rebuilding_begun } }
+				set_global_variable = wh_mousillon_rebuilding_begun
+				add_journal_entry = { type = je_wh_bretonnia_rebuilding_mousillon }
+				scope:wh_mousillon_redeemed = {
+					add_journal_entry = { type = je_wh_bretonnia_rebuilding_mousillon }
+				}
 			}
 		}
 	}
