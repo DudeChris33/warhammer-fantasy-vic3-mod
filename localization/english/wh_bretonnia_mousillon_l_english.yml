@@ -99,3 +99,7 @@
  wh_rebuilding_mousillon_aid_desc:0 "The King has sent masons, timber and coin to raise Mousillon from its ruin."
  wh_mousillon_rebuilt:0 "Mousillon Rebuilt"
  wh_mousillon_rebuilt_desc:0 "The cursed dukedom is cleansed of its dead and its people no longer the poorest of the realm, and the realm knows whose reign did it."
+
+ # Source: BotD pp.6-9, 24 (smuggling the biggest industry; the docks in good repair, the dock gangs' toll cheaper than a lawful port's); invented wording (#13396)
+ wh_mousillon_smugglers_port:0 "Smugglers' Docks"
+ wh_mousillon_smugglers_port_desc:0 "Unflagged ships unload at Mousillon's docks, and the dock gangs' toll is still cheaper than a lawful port's."

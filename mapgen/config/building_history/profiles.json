@@ -139,15 +139,15 @@
   "bretonnian_cursed": {
    "admin": 1,
    "construction": 0,
-   "port_level": 0,
-   "port_states": 0,
+   "port_level": 1,
+   "port_states": 1,
    "trade_level": 0,
    "trade_states": 0,
    "farm_share": 0.3,
    "logging_share": 0.4,
    "workforce_share": 0.25,
-   "source": "canon: Warhammer Armies: Bretonnia (Mousillon)",
-   "why": "Cursed Mousillon: blighted fields and a ruined port. Construction stays 0 although the tags may have urbanization: a cursed duchy with no organised building (#6637).",
+   "source": "canon: Warhammer Armies: Bretonnia (Mousillon); WFRP2 Barony of the Damned p.24 (the docks in relatively good repair, the Lance of Light lighthouse ruined)",
+   "why": "Cursed Mousillon: blighted fields; working docks, ruined lighthouse (BotD p24), so one port level for the smugglers (#13396). Construction stays 0 although the tags may have urbanization: a cursed duchy with no organised building (#6637).",
    "industry": {}
   },
   "wood_elf_realm": {

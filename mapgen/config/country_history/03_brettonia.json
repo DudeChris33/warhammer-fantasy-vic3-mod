@@ -195,15 +195,14 @@
     },
     "MOU": {
       "confidence": "medium",
-      "note": "No Duke since 2300, by the King's order (KotG p.20): petty lords of the cursed bloodline each rule their own lands (BotD pp.6-9). Lawless (law_wh_lawless, shown as Anarchy) under Chiefdom until wh_mousillon_end_lawlessness makes it a monarchy at Mallobaude's coup (#13361). Chris 2026-12-10, #13372. Freedom of Conscience from the start, since no lord enforces a faith (Chris 2026-12-13, #13641).",
+      "note": "No Duke since 2300, by the King's order (KotG p.20): petty lords of the cursed bloodline each rule their own lands (BotD pp.6-9). Lawless (law_wh_lawless, shown as Anarchy) under Chiefdom until wh_mousillon_end_lawlessness makes it a monarchy at Mallobaude's coup (#13361). Chris 2026-12-10, #13372. Freedom of Conscience from the start, since no lord enforces a faith (Chris 2026-12-13, #13641). Trade policy is the realm's Mercantilism, so the smuggling port can trade: smuggling is its biggest industry and goods leave legally through Grenouille Gate (BotD pp.6-9, 20-21, 24; Chris 2026-12-18, #13396, Q1; was Isolationism, a canon-alone call).",
       "laws": {
         "lawgroup_army_model": "law_peasant_levies",
         "lawgroup_church_and_state": "law_freedom_of_conscience",
         "lawgroup_distribution_of_power": "law_wh_lawless",
         "lawgroup_governance_principles": "law_chiefdom",
         "lawgroup_migration": "law_closed_borders",
-        "lawgroup_rights_of_women": "law_women_own_property",
-        "lawgroup_trade_policy": "law_isolationism"
+        "lawgroup_rights_of_women": "law_women_own_property"
       },
       "ruling_igs": [
         "ig_armed_forces",
@@ -233,10 +232,6 @@
         "laws.lawgroup_rights_of_women": {
           "source": "canon: WFRP2 Barony of the Damned pp.6-9 (noble heiresses hold property and bear arms in Mousillon)",
           "why": "Mousillon is laxer than the rest of Bretonnia and keeps women's property (#12192)."
-        },
-        "laws.lawgroup_trade_policy": {
-          "source": "canon: WFRP2 Barony of the Damned pp.19-22 (the Cordon Sanitaire; the only legal traffic is taxed at Grenouille Gate)",
-          "why": "Canon alone: the shunned duchy is cut off. The Mousillon preset keeps international_trade, so Mercantilism would be legal."
         },
         "ruling_igs": {
           "source": "canon: WFRP2 Barony of the Damned pp.6-9 (petty lords answering to none, undead among them)",

@@ -70,3 +70,15 @@ wh_mousillon_rebuilt = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_prestige_add = 15
 }
+
+# [#13396] State, on Castle Mousillon from the start (common/history/global/01_wh_bretonnia_global.txt), permanent, and it
+# stays with the state whoever holds it (Chris approved Q2, 2026-12-18). Canon: smuggling is Mousillon's biggest
+# industry, and the dock gangs' toll is still cheaper than a lawful port's (BotD pp.6-9, 24). About half of vanilla's
+# pyrenean_smuggling (00_ip4_04_modifiers.txt), no infrastructure; INVENTED. Modifier types confirmed in
+# docs/modifiers.log: state_blockade_resistance_add (1887), state_trade_capacity_add (2211), state_weekly_trades_add (2255).
+wh_mousillon_smugglers_port = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_blockade_resistance_add = 100
+	state_trade_capacity_add = 10
+	state_weekly_trades_add = 1
+}
