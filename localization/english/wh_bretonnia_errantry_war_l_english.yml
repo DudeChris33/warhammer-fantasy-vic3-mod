@@ -10,7 +10,8 @@
  # [#14129] "The dukes ride with their King" became the summons: the willing dukes ride at once, the rest name their price
  dp_wh_errantry_war_desc:0 "Call the knights of Bretonnia to an Errantry War against an enemy of the realm, to take its land as $war_goal_wh_errantry_conquest_type_name$. Costs no [concept_infamy]. The King summons his dukes: the willing ride at once, and the rest name their price. Every knight who wins a battle rises on the knightly ladder when the war is won."
  wh_errantry_war_none_running_tt:0 "No Errantry War is under way"
- wh_errantry_war_cooldown_tt:0 "Ten years have passed since the last Errantry War ended, or the one Redemption of Mousillon is still to be ridden"
+ # [#14212] the Mousillon waiver is gone
+ wh_errantry_war_cooldown_tt:0 "Ten years have passed since the last Errantry War ended"
  # invented: [#14128] Chris, 2026-12-16 13:46: "errantry wars should not be declarable or petition-able against someone the king has a truce with"
  wh_errantry_war_truce_tt:0 "The crown has no truce with [SCOPE.sCountry('target_country').GetName]"
 
@@ -22,9 +23,14 @@
 
  # invented
  wh_errantry_war_proclaimed:0 "Errantry War Proclaimed"
- wh_errantry_war_proclaimed_desc:0 "The King has proclaimed an Errantry War. Knights flock to the banner, eager for glory and for land of their own."
+ # [#14178] the duration added to both descriptions, and the tooltip line under each modifier
+ wh_errantry_war_proclaimed_desc:0 "The King has proclaimed an Errantry War. Knights flock to the banner, eager for glory and for land of their own. It lasts until the Errantry War ends."
  wh_errantry_war_answered:0 "Answered the King's Call"
- wh_errantry_war_answered_desc:0 "Our duke rides with the King in the Errantry War, and our knights ride with him."
+ wh_errantry_war_answered_desc:0 "Our duke rides with the King in the Errantry War, and our knights ride with him. It lasts until the Errantry War ends."
+ wh_errantry_war_until_end_tt:0 "Lasts until the Errantry War ends."
+ # invented; after the Fandom Errantry War page (Chris's quote, #14180 A7)
+ wh_errantry_knights_flock:0 "Rash for Glory"
+ wh_errantry_knights_flock_desc:0 "The Knights Errant are eager at the best of times. In an Errantry War they charge for honour and distinction, heedless of the cost. It lasts until the Errantry War ends."
  wh_errantry_war_triumph:0 "Triumph of Errantry"
  wh_errantry_war_triumph_desc:0 "The Errantry War was won. The King's knights came home with new lands and new honours, and the realm remembers who led them."
  wh_errantry_war_host_lost:0 "The Host Is Lost"
@@ -36,6 +42,12 @@
  wh_errantry_war.1.f:0 "\"For the Lady and the King!\""
  wh_errantry_war.1.a:0 "For the Lady and the King!"
  wh_errantry_war.1.b:0 "Let every knight win his spurs"
+
+ # invented: [#14178] the duke's own event when the King's proclamation reaches him
+ wh_errantry_war.5.t:0 "The King's Summons"
+ wh_errantry_war.5.d:0 "The King's heralds ride into our court with his proclamation: an Errantry War against [SCOPE.sCountry('wh_errantry_war_foe').GetName]. Our banners are already in the field, and our knights ride beside the King's."
+ wh_errantry_war.5.f:0 "\"Where the King rides, the dukes ride with him.\""
+ wh_errantry_war.5.a:0 "We answer the King's call"
 
  # Source: young knights flock to an Errantry War (dossier); invented wording
  wh_errantry_war.2.t:0 "The Knights Flock to the Banner"

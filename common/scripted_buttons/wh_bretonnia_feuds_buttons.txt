@@ -1,0 +1,68 @@
+﻿# Bretonnia: the King's Tournament's buttons (#14177), on je_wh_bretonnia_tournament
+# (common/journal_entries/wh_bretonnia_feuds.txt). Chris, DM 1568, 2026-12-16 21:20: "a journal entry with a button to
+# turn it on/off". The state is the King's country variable wh_tournament_off: absent means tournaments are held, so a
+# new game starts on (#14177 answer, 23:31: "on"). Only one button shows at a time. No lock: the state is read only on
+# 1 January, so flipping it earns nothing. Shape of wh_bretonnia_cordon_buttons.txt and vanilla
+# common/scripted_buttons/scripted_buttons.md; root is the journal's owner. The AI cancels deep in debt (#14127's rule
+# for the old event: scaled_debt > 0.5) and holds again once the debt is small (0.25, INVENTED); the gap stops it
+# flipping back and forth. Effects confirmed in docs/effects.log: set_variable (4935), remove_variable (4382),
+# custom_tooltip (1178), hidden_effect (1966). Triggers confirmed in docs/triggers.log: has_variable (3279),
+# scaled_debt (6650).
+
+# Tournaments on -> off.
+wh_tournament_cancel_button = {
+	name = "wh_tournament_cancel_button"
+	desc = "wh_tournament_cancel_button_desc"
+
+	visible = {
+		NOT = { has_variable = wh_tournament_off }
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = wh_tournament_cancel_button_tt
+		hidden_effect = {
+			set_variable = wh_tournament_off
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { scaled_debt > 0.5 }
+			add = 50
+		}
+	}
+}
+
+# Tournaments off -> on.
+wh_tournament_hold_button = {
+	name = "wh_tournament_hold_button"
+	desc = "wh_tournament_hold_button_desc"
+
+	visible = {
+		has_variable = wh_tournament_off
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = wh_tournament_hold_button_tt
+		hidden_effect = {
+			remove_variable = wh_tournament_off
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { scaled_debt <= 0.25 }
+			add = 50
+		}
+	}
+}

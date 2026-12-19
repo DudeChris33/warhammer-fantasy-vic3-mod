@@ -1,6 +1,6 @@
 ﻿# Ported from vanilla 1.15 common/scripted_effects/00_victoria_cleanup_scripted_effects.txt (356 effects there).
 # Only the journal-entry cleanup effects the Hegemon / Economic Dominance / Egalitarian Society objectives and the tutorial call are carried
-# (#10330), plus je_autocracy_cleanup for Kislev's je_wh_kislev_autocracy (#12090); the rest belong to real-world journal entries. 1.15 JE outcomes call <je>_cleanup = yes.
+# (#10330), plus je_autocracy_cleanup for Kislev's je_wh_kislev_autocracy (#12090) and the eight petition and negotiation journals' (#12327); the rest belong to real-world journal entries. 1.15 JE outcomes call <je>_cleanup = yes.
 # je_new_world_colonies_cleanup is this mod's rename of vanilla je_african_colonies_cleanup.
 
 # [#12090] Clean port of vanilla 00_victoria_cleanup_scripted_effects.txt:116-120, for je_wh_kislev_autocracy.
@@ -146,6 +146,58 @@ je_women_and_children_cleanup = {
 }
 
 je_new_world_colonies_cleanup = {
+	hidden_effect = {
+	}
+}
+
+# [#12327] Clean ports of vanilla 00_victoria_cleanup_scripted_effects.txt (lines in each comment), for the
+# petition journal (common/journal_entries/00_ig_agendas.txt) and the seven negotiation journals
+# (common/journal_entries/00_negotiation_quests_je.txt). All empty in vanilla too.
+
+# vanilla :433
+je_government_petition_negotiation_version_cleanup = {
+	hidden_effect = {
+	}
+}
+
+# vanilla :437
+je_government_petition_negotiation_version_b_cleanup = {
+	hidden_effect = {
+	}
+}
+
+# vanilla :637
+je_negotiate_building_group_cleanup = {
+	hidden_effect = {
+	}
+}
+
+# vanilla :641
+je_negotiate_buildings_cleanup = {
+	hidden_effect = {
+	}
+}
+
+# vanilla :645
+je_negotiate_sol_cleanup = {
+	hidden_effect = {
+	}
+}
+
+# vanilla :649
+je_negotiate_taxes_cleanup = {
+	hidden_effect = {
+	}
+}
+
+# vanilla :1356
+je_government_petition_cleanup = {
+	hidden_effect = {
+	}
+}
+
+# vanilla :1503
+je_negotiate_army_quest_cleanup = {
 	hidden_effect = {
 	}
 }

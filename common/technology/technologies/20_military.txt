@@ -21,6 +21,14 @@ navigation = {
 
 	ai_weight = {
 		value = 2 # Important tech in general
+
+		if = { # [#14204] a coastal country with no port needs this tech to build one
+			limit = {
+				is_coastal = yes
+				NOT = { has_building = building_port }
+			}
+			add = 10
+		}
 	}
 }
 

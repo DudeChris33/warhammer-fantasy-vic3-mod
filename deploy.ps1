@@ -15,7 +15,10 @@
 
   Before mirroring (also with -WhatIf, not with -Pull) it runs
   mapgen/validate_references.py on this tree, reference and text checks (#14003),
-  and refuses on any ERROR line; -SkipChecks deploys without it.
+  and refuses on any ERROR line. It then runs the --check of the six owners of
+  the gitignored history and locator files (#13581) with this tree's own mapgen/
+  scripts, and refuses if any is out of date, naming the files and the rebuild.
+  -SkipChecks deploys without either.
 
 .PARAMETER Dest
   Mod folder to deploy into. Default: <Documents>\Paradox Interactive\Victoria 3\mod\warhammer-fantasy
@@ -31,7 +34,7 @@ param(
     [switch]$Pull,
     # Deploy even if the mod folder holds newer files; they are discarded.
     [switch]$Force,
-    # Deploy without running mapgen/validate_references.py first (#14003); says so loudly.
+    # Deploy without running validate_references.py (#14003) or the generated-file checks (#13581); says so loudly.
     [switch]$SkipChecks
 )
 
@@ -105,6 +108,7 @@ if (Get-ChildItem (Join-Path $terrain 'mask_*.png') -ErrorAction SilentlyContinu
 #     The venv is this checkout's, else the main checkout's (a worktree has none).
 if ($SkipChecks) {
     Write-Warning "SKIPPED: mapgen/validate_references.py (reference and text check, #14003) did not run on this deploy (-SkipChecks)."
+    Write-Warning "SKIPPED: the stale-file checks on the gitignored history and locators (guard 0d, #13581) did not run on this deploy (-SkipChecks)."
 } else {
     $py = Join-Path $repoFull 'mapgen\.venv\Scripts\python.exe'
     if (-not (Test-Path $py)) {
@@ -117,6 +121,35 @@ if ($SkipChecks) {
     $check | Where-Object { $_ -match '^ERROR' -or $_ -match '^validate_references:' }
     if ($code -ne 0) {
         throw "validate_references.py failed (exit $code) on $repoFull; nothing was deployed. Fix the ERROR lines above, allowlist a deliberate exception in mapgen/config/reference_allowlist.json, or pass -SkipChecks."
+    }
+
+    # 0d. Stale-file guard (#13581). common/history/* and the map-object locators are gitignored, so a
+    #     checkout keeps whatever copies it last generated; on 2026-12-12 a test build shipped Dec 7 state
+    #     files beside a new province map. Each owner's --check regenerates in memory from this tree's
+    #     tracked inputs (paths from __file__, so it checks this checkout, main included) and compares.
+    #     It refuses rather than rebuilds, so a wrong input is seen, not silently baked in.
+    $owners = @('generate_state_history.py', 'generate_country_history.py', 'generate_pop_history.py',
+                'generate_building_history.py', 'generate_military_history.py', 'generate_map_locators.py')
+    $failed = @()
+    foreach ($o in $owners) {
+        # The owners print stale lines on stderr; PowerShell 5.1 turns those into errors under 'Stop'.
+        $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        $out = & $py (Join-Path $repoFull "mapgen\$o") --check 2>&1 | ForEach-Object { "$_" }
+        $code = $LASTEXITCODE
+        $ErrorActionPreference = $eap
+        if ($code -ne 0) {
+            $failed += $o
+            $hits = @($out | Where-Object { $_ -match 'stale|STALE|ERROR' })
+            if (-not $hits) { $hits = @($out | Where-Object { $_ -match '\S' } | Select-Object -Last 5) }
+            $hits | Select-Object -First 25 | ForEach-Object { "  stale ($o): $_" }
+            if ($hits.Count -gt 25) { "  stale ($o): ... $($hits.Count - 25) more; run mapgen/$o --check for the full list" }
+        }
+    }
+    if ($failed) {
+        throw ("Gitignored generated files are out of date for this checkout ($($failed -join ', ') failed --check); nothing was deployed. " +
+               "Rebuild them with mapgen/.venv/Scripts/python.exe, in this order: mapgen/generate_state_history.py, generate_country_history.py, " +
+               "generate_pop_history.py, generate_building_history.py, generate_military_history.py, generate_pop_history.py (again), " +
+               "generate_map_locators.py. Or pass -SkipChecks.")
     }
 }
 

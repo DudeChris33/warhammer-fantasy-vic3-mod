@@ -196,12 +196,27 @@ wanted_army_size_script_value = {
 		subtract = diplomatic_pact_expense_ratio
 	}
 
-	# #3540: dropped an `if` whose limit checked for the presence of the je_negotiate_army_quest
-	# journal entry — that entry can never exist (common/journal_entries is blanked via
-	# replace_paths), so the limit was permanently false and the block never contributed to this
-	# min = { }.
+	# [#12327] vanilla ai_script_values.txt:321-335 restored (dropped under #3540): the negotiation army
+	# quest branch. Vanilla's three real-world journal branches before it (je_sick_man_army,
+	# je_montenegrin_raiding, je_prussia_of_the_balkans) stay out.
 	min = {
 		value = 1
+
+		if = { #If accepted Negotiation quest, build barracks until JE ends
+			limit = {
+				has_journal_entry = je_negotiate_army_quest
+			}
+			add = {
+				every_interest_group = { #first get the desired app from the IG
+					limit = {
+						has_variable = desired_army_size
+					}
+					add = var:desired_army_size
+				}
+				divide = average_barracks_power_projection #divide by the amount of barracks this will need based on average barracks power projection
+				multiply = 1.10 #safety margin
+			}
+		}
 	}
 
 	if = { #Grow the army until the Build Army agenda concludes

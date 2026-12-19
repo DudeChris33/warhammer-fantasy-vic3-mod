@@ -14,7 +14,7 @@
       "lawgroup_economic_system": "law_traditionalism",
       "lawgroup_trade_policy": "law_mercantilism",
       "lawgroup_taxation": "law_land_based_taxation",
-      "lawgroup_land_reform": "law_serfdom",
+      "lawgroup_land_reform": "law_wh_peasants_duty",
       "lawgroup_policing": "law_no_police",
       "lawgroup_education_system": "law_no_schools",
       "lawgroup_health_system": "law_no_health_system",
@@ -25,8 +25,7 @@
       "lawgroup_welfare": "law_no_social_security",
       "lawgroup_migration": "law_migration_controls",
       "lawgroup_slavery": "law_slavery_banned",
-      "lawgroup_labour_associations": "law_guild_system",
-      "lawgroup_bretonnian_estates": "law_peasants_duty_enforced"
+      "lawgroup_labour_associations": "law_guild_system"
     },
     "ruling_igs": [
       "ig_landowners",
@@ -45,7 +44,7 @@
       "ig_rural_folk": "Peasantry"
     },
     "source": "canon: Warhammer Armies: Bretonnia 6th ed (2003) pp.12-15, 42 (the dukes; Vows of Bretonnia, nine tenths of the crop to the lord); canon: WFRP2 Knights of the Grail pp.11-13, 103 (women may not own property; Damsels and Prophetesses are the exception), pp.25-26 (commoners, freemen), pp.36-37 (the Lady's cult); canon: WFRP2 Old World Armoury p.58 (Bretonnian brandy); canon: Lexicanum, Bretonnia (knights refuse ranged weaponry in war; crossbows and gunpowder all but unknown)",
-    "why": "Hereditary knightly warrior caste over bound peasants, hereditary feudal offices, the Lady as state cult, land tax, guilds only in the port cities, no property for women, and knights' disdain for gunpowder, held by the Knight's Vow (law_knights_vow, #13341: the warrior caste's rules with stronger knightly horse and weaker cannon and later firearm infantry; Mousillon and the wood-elf and orc tags, which take their own profile or override, keep their army law). Taxed goods are liquor (canon brandy, made everywhere by subsistence home workshops); a dukedom whose own market makes wine taxes wine instead (#12192; validate_taxed_goods.py checks each). The Peasant's Duty (TW name) is enforced in every dukedom: the peasant-born may not rise into the nobility or the knighthood, and the peasantry is unlettered by law (#12183; the 14 tags whose definition names bretonnian_estates take it from this baseline row, decision 3 of #12183, open with Chris)."
+    "why": "Hereditary knightly warrior caste over bound peasants, hereditary feudal offices, the Lady as state cult, land tax, guilds only in the port cities, no property for women, and knights' disdain for gunpowder, held by the Knight's Vow (law_knights_vow, #13341: the warrior caste's rules with stronger knightly horse and weaker cannon and later firearm infantry; Mousillon and the wood-elf and orc tags, which take their own profile or override, keep their army law). Taxed goods are liquor (canon brandy, made everywhere by subsistence home workshops); a dukedom whose own market makes wine taxes wine instead (#12192; validate_taxed_goods.py checks each). The land law is the Peasant's Duty (TW name; law_wh_peasants_duty, Bretonnia's variant of serfdom since #14182, which replaced #12183's separate estates law): the peasants are bound to the land, the peasant-born may not rise into the nobility or the knighthood, and the peasantry is unlettered by law."
   },
   "tags": {
     "ANM": {
@@ -196,15 +195,14 @@
     },
     "MOU": {
       "confidence": "medium",
-      "note": "No Duke since 2300, by the King's order (KotG p.20): petty lords of the cursed bloodline each rule their own lands (BotD pp.6-9). Lawless (law_wh_lawless, shown as Anarchy) under Chiefdom until wh_mousillon_end_lawlessness makes it a monarchy at Mallobaude's coup (#13361). Chris 2026-12-10, #13372. Freedom of Conscience from the start, since no lord enforces a faith (Chris 2026-12-13, #13641).",
+      "note": "No Duke since 2300, by the King's order (KotG p.20): petty lords of the cursed bloodline each rule their own lands (BotD pp.6-9). Lawless (law_wh_lawless, shown as Anarchy) under Chiefdom until wh_mousillon_end_lawlessness makes it a monarchy at Mallobaude's coup (#13361). Chris 2026-12-10, #13372. Freedom of Conscience from the start, since no lord enforces a faith (Chris 2026-12-13, #13641). Trade policy is the realm's Mercantilism, so the smuggling port can trade: smuggling is its biggest industry and goods leave legally through Grenouille Gate (BotD pp.6-9, 20-21, 24; Chris 2026-12-18, #13396, Q1; was Isolationism, a canon-alone call).",
       "laws": {
         "lawgroup_army_model": "law_peasant_levies",
         "lawgroup_church_and_state": "law_freedom_of_conscience",
         "lawgroup_distribution_of_power": "law_wh_lawless",
         "lawgroup_governance_principles": "law_chiefdom",
         "lawgroup_migration": "law_closed_borders",
-        "lawgroup_rights_of_women": "law_women_own_property",
-        "lawgroup_trade_policy": "law_isolationism"
+        "lawgroup_rights_of_women": "law_women_own_property"
       },
       "ruling_igs": [
         "ig_armed_forces",
@@ -234,10 +232,6 @@
         "laws.lawgroup_rights_of_women": {
           "source": "canon: WFRP2 Barony of the Damned pp.6-9 (noble heiresses hold property and bear arms in Mousillon)",
           "why": "Mousillon is laxer than the rest of Bretonnia and keeps women's property (#12192)."
-        },
-        "laws.lawgroup_trade_policy": {
-          "source": "canon: WFRP2 Barony of the Damned pp.19-22 (the Cordon Sanitaire; the only legal traffic is taxed at Grenouille Gate)",
-          "why": "Canon alone: the shunned duchy is cut off. The Mousillon preset keeps international_trade, so Mercantilism would be legal."
         },
         "ruling_igs": {
           "source": "canon: WFRP2 Barony of the Damned pp.6-9 (petty lords answering to none, undead among them)",

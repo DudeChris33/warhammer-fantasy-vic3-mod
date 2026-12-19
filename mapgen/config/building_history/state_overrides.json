@@ -10,25 +10,11 @@
    "owner": "REI",
    "buildings": {
     "building_government_administration": 2,
-    "building_barrack": 4,
     "building_trade_center": 2,
     "building_construction_sector": 2
    },
    "source": "canon: Warhammer Fantasy Roleplay 4e, Altdorf",
    "why": "Altdorf is the Emperor's seat: the Imperial chancery, the Reiksguard and the Empire's largest market and building works."
-  },
-  {
-   "key": "STATE_WISSENLAND",
-   "anchor": [
-    4125,
-    968
-   ],
-   "owner": "WIS",
-   "buildings": {
-    "building_barrack": 5
-   },
-   "source": "canon: Warhammer Armies: Empire (Imperial Gunnery School)",
-   "why": "Nuln hosts the Imperial Gunnery School and the Engineers' school; the best-drilled garrison in the Empire (barracks stand in for it)."
   },
   {
    "key": "STATE_CENTRAL_MAGRITTA",
@@ -58,32 +44,6 @@
    "why": "Bilbali is the northern Estalian harbour kingdom; a shipyard on its road to the coast."
   },
   {
-   "key": "STATE_PEAK_PASS",
-   "anchor": [
-    4450,
-    885
-   ],
-   "owner": "KAD",
-   "buildings": {
-    "building_barrack": 6
-   },
-   "source": "canon: Warhammer Armies: Dwarfs (Karak Kadrin, the Slayer Keep)",
-   "why": "The Slayer Keep is a fortress of oath-sworn warriors; the largest dwarf garrison per head."
-  },
-  {
-   "key": "STATE_CITY_OF_KINGS",
-   "anchor": [
-    4057,
-    1682
-   ],
-   "owner": "KHM",
-   "buildings": {
-    "building_barrack": 6
-   },
-   "source": "canon: Warhammer Armies: Tomb Kings (Khemri)",
-   "why": "Khemri's legions are the greatest of the Land of the Dead."
-  },
-  {
    "key": "STATE_HEART_OF_ZHARRDUK",
    "anchor": [
     4914,
@@ -91,7 +51,6 @@
    ],
    "owner": "MZN",
    "buildings": {
-    "building_barrack": 6,
     "building_construction_sector": 3
    },
    "source": "canon: Warhammer Armies: Dwarfs (Chaos Dwarfs, Zharr-Naggrund)",
@@ -110,19 +69,6 @@
    },
    "source": "canon: Warhammer Armies: Dwarfs (Karaz-a-Karak)",
    "why": "The High King's court and the Everpeak's market halls."
-  },
-  {
-   "key": "STATE_PLAINS_OF_LUCCINI",
-   "anchor": [
-    3897,
-    1313
-   ],
-   "owner": "LUC",
-   "buildings": {
-    "building_barrack": 4
-   },
-   "source": "canon: Warhammer Fantasy Roleplay 4e, Luccini",
-   "why": "Luccini's Prince is a mercenary-captain; the city's arena trains the fighters of Tilea."
   },
   {
    "key": "STATE_REMAS",
@@ -290,10 +236,11 @@
    ],
    "owner": "MAR",
    "buildings": {
-    "building_fishing_wharf": 2
+    "building_fishing_wharf": 2,
+    "building_naval_fortification": 2
    },
-   "source": "canon: Warhammer Fantasy Roleplay 4e, Marienburg",
-   "why": "The Wasteland's fisheries."
+   "source": "canon: Warhammer Fantasy Roleplay 4e, Marienburg. Naval fortification: Chris, 2026-12-16 (#14202): \"sartosa, black peninsula, marienburg (state), and both gates of calith should start with ports and naval fortifications\"; level 2 accepted 2026-12-17 (\"Yes to both\")",
+   "why": "The Wasteland's fisheries. The fort holds the Marienburg strait from the start (pm_naval_fortification_basic grants strait control)."
   },
   {
    "key": "STATE_GLOOMWRACK_COAST",
@@ -389,45 +336,6 @@
    },
    "source": "canon: Praag is Kislev's second city and a crafts town (WFRP Realm of the Ice Queen p.72, via the wiki); levels INVENTED",
    "why": "Praag's crafts: textile, furniture and tooling, with a second administration."
-  },
-  {
-   "key": "STATE_NORTHERN_OBLAST",
-   "anchor": [
-    4363,
-    594
-   ],
-   "owner": "KIS",
-   "buildings": {
-    "building_barrack": 2
-   },
-   "source": "canon: the Kossars and Ungol levies muster in the northern marches (Warhammer Armies: Kislev); levels INVENTED",
-   "why": "Northern garrison, outside the five most populous states the profile covers."
-  },
-  {
-   "key": "STATE_CASTLE_ALEXANDRONOV",
-   "anchor": [
-    4266,
-    599
-   ],
-   "owner": "KIS",
-   "buildings": {
-    "building_barrack": 2
-   },
-   "source": "canon: Castle Alexandronov is a frontier fortress (WFRP Realm of the Ice Queen, via the wiki); levels INVENTED",
-   "why": "Border fortress garrison."
-  },
-  {
-   "key": "STATE_FORT_STRAGHOV",
-   "anchor": [
-    4384,
-    525
-   ],
-   "owner": "KIS",
-   "buildings": {
-    "building_barrack": 1
-   },
-   "source": "canon: Fort Straghov is a frontier fortress (WFRP Realm of the Ice Queen, via the wiki); level INVENTED",
-   "why": "Border fortress garrison; one level because the state is thin."
   },
   {
    "key": "STATE_HEART_OF_ZHARRDUK",
@@ -813,6 +721,58 @@
    },
    "source": "canon-adjacent: Lexicanum *Khemri* (Tomb Kings 6th ed. pp. 19-21): Settra's restored warfleets, for the shipyard; the furniture manufactory, glassworks, paper mill and textile mill inferred",
    "why": "Khemri's canon names no other industry; the shipyard and the inferred light industry bring the city to half idle (vanilla parity: Chris 2026-11-29, \"general rule is to keep parity with vanilla\")."
+  },
+  {
+   "key": "STATE_SARTOSA",
+   "anchor": [
+    3832,
+    1332
+   ],
+   "owner": "SRT",
+   "buildings": {
+    "building_naval_fortification": 2
+   },
+   "source": "Chris, 2026-12-16 (#14202): \"sartosa, black peninsula, marienburg (state), and both gates of calith should start with ports and naval fortifications\"; level 2 accepted 2026-12-17 (\"Yes to both\")",
+   "why": "The pirate city's sea fort holds the Sartosa strait from the start (pm_naval_fortification_basic grants strait control). The port is already placed by the profile."
+  },
+  {
+   "key": "STATE_BLACK_PENINSULA",
+   "anchor": [
+    4102,
+    1218
+   ],
+   "owner": "MON",
+   "buildings": {
+    "building_naval_fortification": 1
+   },
+   "source": "Chris, 2026-12-16 (#14202): \"sartosa, black peninsula, marienburg (state), and both gates of calith should start with ports and naval fortifications\"; level 1 accepted 2026-12-17 (\"Yes to both\")",
+   "why": "A smaller fort on the Black Peninsula's coast. The port is already placed."
+  },
+  {
+   "key": "STATE_NORTHERN_GATE_OF_CALITH",
+   "anchor": [
+    6478,
+    2883
+   ],
+   "owner": "GCL",
+   "buildings": {
+    "building_naval_fortification": 2
+   },
+   "source": "Chris, 2026-12-16 (#14202): \"sartosa, black peninsula, marienburg (state), and both gates of calith should start with ports and naval fortifications\"; level 2 accepted 2026-12-17 (\"Yes to both\", which also accepts GCL's strait control from day one)",
+   "why": "The northern Gate's fort; with the southern one, GCL controls the Gates of Calith strait from the start. The port is already placed."
+  },
+  {
+   "key": "STATE_SOUTHERN_GATE_OF_CALITH",
+   "anchor": [
+    6505,
+    2976
+   ],
+   "owner": "GCL",
+   "buildings": {
+    "building_naval_fortification": 2
+   },
+   "source": "Chris, 2026-12-16 (#14202): \"sartosa, black peninsula, marienburg (state), and both gates of calith should start with ports and naval fortifications\"; level 2 accepted 2026-12-17 (\"Yes to both\", which also accepts GCL's strait control from day one)",
+   "why": "The southern Gate's fort; with the northern one, GCL controls the Gates of Calith strait from the start. The port is already placed."
   }
  ]
 }

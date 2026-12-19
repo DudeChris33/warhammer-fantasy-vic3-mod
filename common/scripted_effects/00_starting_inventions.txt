@@ -38,16 +38,16 @@
 }
 
 effect_starting_technology_brettonia_tech = {
-	# Brettonian baseline: feudal levies and chivalry, a wine-and-manor economy. Coastal navies and the great universities are per-country.
-	# Tier 4 (settled realm). Standard (#12642): each preset sits on one vanilla tier (game/common/scripted_effects/00_starting_inventions.txt); tiers 3-4 grant international_relations unless a lore removal is named here.
+	# Brettonian baseline: feudal levies and chivalry, a wine-and-manor economy. Drydocks are per-country.
+	# Tier 3 (#14174, Chris 2026-12-16) without drydocks, army_reserves, line_infantry, democracy and medical_degrees; lathe removed on lore (#14174). Standard (#12642): each preset sits on one vanilla tier (game/common/scripted_effects/00_starting_inventions.txt); tiers 3-4 grant international_relations unless a lore removal is named here.
 
 	# Production
 	add_technology_researched = manufacturies
 	add_technology_researched = cotton_gin
 	add_technology_researched = distillation
 	add_technology_researched = enclosure
-	add_technology_researched = lathe
 	add_technology_researched = shaft_mining
+	add_technology_researched = prospecting
 	add_technology_researched = steelworking
 
 	# Military
@@ -55,6 +55,9 @@ effect_starting_technology_brettonia_tech = {
 	add_technology_researched = mandatory_service
 	add_technology_researched = military_drill
 	add_technology_researched = navigation
+	add_technology_researched = admiralty
+	add_technology_researched = gunsmithing
+	add_technology_researched = artillery
 
 	# Society
 	add_technology_researched = urbanization
@@ -65,10 +68,14 @@ effect_starting_technology_brettonia_tech = {
 	add_technology_researched = international_relations
 	add_technology_researched = urban_planning
 	add_technology_researched = law_enforcement
+	add_technology_researched = rationalism
+	add_technology_researched = academia
+	add_technology_researched = romanticism
+	add_technology_researched = colonization
 }
 
 effect_starting_technology_mousillon_tech = {
-	# Mousillon (#9034): the Bretonnia preset minus cotton_gin, distillation, lathe, urban_planning and law_enforcement: a cursed, decayed duchy. Keeps international_trade (Mercantilism needs it) and the techs that gate its buildings.
+	# Mousillon (#9034): a cursed, decayed duchy: no cotton_gin, distillation, lathe, urban_planning or law_enforcement, and none of the techs the Bretonnia preset gained in #14174. Keeps international_trade (Mercantilism needs it) and the techs that gate its buildings.
 	# Tier 5 (backward or closed realm): no international_relations, as vanilla tier 5. Standard (#12642): each preset sits on one vanilla tier (game/common/scripted_effects/00_starting_inventions.txt); tiers 3-4 grant international_relations unless a lore removal is named here.
 
 	# Production
@@ -307,8 +314,8 @@ effect_starting_technology_khuresh_tech = {
 }
 
 effect_starting_technology_vampire_tech = {
-	# Vampire Counts. Since #9035 only STR (and the strigoi/blood_dragon/necrarch culture keys) use this preset; Sylvanian vampires take the
-	# Empire's, Lahmians the Tomb Kings', Kemmler's host Bretonnia's.
+	# Vampire Counts. Since #9035 STR (and the strigoi/blood_dragon/necrarch culture keys) use this preset, and since #14174 Kemmler's host (VMP) too;
+	# Sylvanian vampires take the Empire's, Lahmians the Tomb Kings'.
 	# Tier 5 (backward or closed realm): no international_relations, as vanilla tier 5. Standard (#12642): each preset sits on one vanilla tier (game/common/scripted_effects/00_starting_inventions.txt); tiers 3-4 grant international_relations unless a lore removal is named here.
 
 	# Production

@@ -46,4 +46,18 @@ GLOBAL = {
 	s:STATE_SCORPION_COAST = {
 		every_scope_state = { wh_assign_bretonnia_state_names = yes }
 	}
+
+	# #14177 ---------------------------------------------------------------------------------------------------------
+	# The King's Tournament journal (common/journal_entries/wh_bretonnia_feuds.txt) is added to the crown holder. It
+	# starts switched on (Chris, #14177, 2026-12-16 23:31: "on"): wh_tournament_off is not set.
+	global_var:wh_bretonnian_crown_holder ?= { add_journal_entry = { type = je_wh_bretonnia_tournament } }
+
+	# #13396 ---------------------------------------------------------------------------------------------------------
+	# Castle Mousillon's smugglers' docks: the state modifier wh_mousillon_smugglers_port
+	# (common/static_modifiers/wh_bretonnia_mousillon_modifiers.txt), on Mousillon's part of the state, permanent. Vanilla
+	# puts pyrenean_smuggling on a state from global history the same way (00_global.txt:257-260). region_state:
+	# docs/event_targets.log:1841; add_modifier: docs/effects.log:330.
+	s:STATE_CASTLE_MOUSILLON.region_state:MOU ?= {
+		add_modifier = { name = wh_mousillon_smugglers_port }
+	}
 }

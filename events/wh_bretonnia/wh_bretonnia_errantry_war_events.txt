@@ -48,8 +48,59 @@ wh_errantry_war.1 = {
 	}
 }
 
+# [#14178] The King's Summons. Root: a duke at war with the foe, the day the King answers the proclamation (.1, through
+# wh_errantry_war_rally, which fires this out of sight). Chris, 2026-12-16 21:20: each country sees "only the buff given
+# to the country that is getting the event". His "Answered the King's Call" comes from this option, guarded as in
+# wh_errantry_war_rally so a late answer gives nothing once the war is over (#14125); refreshed, not stacked (#13004).
+# Confirmed: add_modifier (docs/effects.log:330), remove_modifier (4301), custom_tooltip (1176), save_scope_as (4462);
+# has_global_variable (docs/triggers.log:2548), has_war_with (3312), has_modifier (2749).
+wh_errantry_war.5 = {
+	type = country_event
+	placement = root
+
+	title = wh_errantry_war.5.t
+	desc = wh_errantry_war.5.d
+	flavor = wh_errantry_war.5.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	immediate = {
+		global_var:wh_errantry_war_target ?= { save_scope_as = wh_errantry_war_foe }
+	}
+
+	option = {
+		name = wh_errantry_war.5.a
+		default_option = yes
+		if = {
+			limit = {
+				has_global_variable = wh_errantry_war_at_war
+				has_war_with = scope:wh_errantry_war_foe
+			}
+			if = {
+				limit = { has_modifier = wh_errantry_war_answered }
+				remove_modifier = wh_errantry_war_answered
+			}
+			add_modifier = { name = wh_errantry_war_answered }
+			custom_tooltip = wh_errantry_war_until_end_tt
+		}
+	}
+}
+
 # The Knights Flock to the Banner. Root: the King, three months into the war, while it still runs. Flavour: one of two
 # tellings, drawn by random_list (seeded) and read by triggered_desc.
+# [#14180] Its option gives the King "Rash for Glory" for the war (Chris, 2026-12-16 21:20: "knights flock to the banner
+# event doesnt do anything"; 2026-12-17 14:17: the knights' rashness, "redo the modifier to fit"), guarded as in
+# wh_errantry_war_rally so a late answer gives nothing once the war is over (#14125); refreshed, not stacked (#13004).
+# Removed by wh_errantry_war_close. Confirmed: add_modifier (docs/effects.log:330), remove_modifier (4301),
+# custom_tooltip (1176); has_global_variable (docs/triggers.log:2548), has_modifier (2749).
 wh_errantry_war.2 = {
 	type = country_event
 	placement = root
@@ -94,6 +145,15 @@ wh_errantry_war.2 = {
 	option = {
 		name = wh_errantry_war.2.a
 		default_option = yes
+		if = {
+			limit = { has_global_variable = wh_errantry_war_at_war }
+			if = {
+				limit = { has_modifier = wh_errantry_knights_flock }
+				remove_modifier = wh_errantry_knights_flock
+			}
+			add_modifier = { name = wh_errantry_knights_flock }
+			custom_tooltip = wh_errantry_war_until_end_tt
+		}
 		remove_variable = wh_errantry_flock_young
 	}
 }
@@ -206,20 +266,8 @@ wh_errantry_war.20 = {
 				}
 			}
 		}
-		if = {	# the richest duke whose land borders the capital, if he is not the petitioner (row A, option d)
-			limit = { exists = scope:wh_errantry_capital }
-			ordered_direct_subject = {
-				limit = {
-					wh_is_bretonnian_duke = yes
-					is_adjacent_to_state = scope:wh_errantry_capital
-					NOT = { scope:wh_errantry_petitioner ?= this }
-				}
-				order_by = gdp
-				position = 0
-				check_range_bounds = no
-				save_scope_as = wh_errantry_neighbour
-			}
-		}
+		# [#14136] option (d), the bordering duke, is gone (Chris, 2026-12-16 13:41: "the option to give it to a
+		# bordering duke should not be in the event. players can hand it out using the grant land subject action.")
 	}
 
 	option = {	# (a) keep it as crown land
@@ -251,21 +299,17 @@ wh_errantry_war.20 = {
 		ai_chance = { base = 50 }
 	}
 
-	option = {	# (d) grant it to the duke whose land borders it
-		name = wh_errantry_war.20.d_option
-		trigger = {
-			exists = scope:wh_errantry_neighbour
-		}
-		scope:wh_errantry_neighbour = { save_scope_as = wh_errantry_grantee }
-		custom_tooltip = wh_errantry_war.20.d.tt
-		wh_errantry_grant_spoils = yes
-		ai_chance = { base = 20 }
-	}
-
 	option = {	# [#12199] (e) Mousillon taken: redeem it as the fourteenth dukedom under a new duke (ending 4a)
 		name = wh_errantry_war_20_redeem_mousillon
 		trigger = {
 			wh_may_redeem_mousillon = yes
+			wh_mallobaude_has_failed = yes	# [#14212] the Errantry road opens only once he has failed to start his war
+			OR = {	# [#14212] and the war was marked the Redemption when it began, while Mousillon still stood: once
+				# Mousillon has fallen, the has_failed line no longer sees a Mallobaude ruling it. The marker is
+				# the war's while .20 runs before wh_errantry_war_close, the grace's after it.
+				has_global_variable = wh_mousillon_redemption_war
+				has_global_variable = wh_mousillon_redemption_grace
+			}
 		}
 		custom_tooltip = wh_errantry_war_20_redeem_mousillon_tt
 		wh_mousillon_restore = yes
@@ -342,6 +386,10 @@ wh_errantry_war.10 = {
 				trigger = { wh_errantry_war_ai_can_win = yes }
 				add = 70
 			}
+			modifier = {	# [#14195] an AI King grants only a war worth it to him, as he would proclaim one ("Yes, the King too")
+				trigger = { wh_errantry_war_worth_it = no }
+				factor = 0
+			}
 		}
 	}
 
@@ -357,6 +405,10 @@ wh_errantry_war.10 = {
 			modifier = {
 				trigger = { wh_errantry_war_ai_can_win = yes }
 				add = -70
+			}
+			modifier = {	# [#14195] the weight (a) loses
+				trigger = { wh_errantry_war_worth_it = no }
+				add = 70
 			}
 		}
 	}

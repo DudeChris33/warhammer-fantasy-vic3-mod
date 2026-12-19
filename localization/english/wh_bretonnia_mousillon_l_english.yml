@@ -28,7 +28,7 @@
  wh_cordon_resentment_desc:0 "The King has left the towers on our border to us to pay for, and every coin we spend on them is a coin we remember."
  wh_cordon_holds_neglected:0 "The Cordon Barely Holds"
  wh_cordon_holds_neglected_desc:0 "The towers on our border took Mousillon's first blow, but corners were cut on their garrisons and they held less well than they should have. The advantage fades as the war goes on."
- wh_cordon_lock_tt:0 "The King settled who keeps the towers less than a year ago"
+ wh_cordon_lock_tt:0 "The King has not settled who keeps the towers in the past year"
  wh_cordon_pass_button:0 "Pass the bill to the dukes"
  wh_cordon_pass_button_desc:0 "The dukes whose lands march with Mousillon will pay for the towers on their borders. They will pay, and remember it."
  wh_cordon_pass_button_tt:0 "Each duke on Mousillon's border pays his share of the cordon from now on, and the crown pays nothing. Each likes you #N 10#! less and wants his freedom #N 5#! more. You cannot change who pays for a year."
@@ -51,12 +51,11 @@
  wh_bretonnia_mousillon.9.f:0 "\"Two dozen towers, and every one of them a shield.\""
  wh_bretonnia_mousillon.9.a:0 "Man the walls"
 
- # Part 2: phase 3 (the Redemption) and ending 4a (Mousillon restored). Source: "a wasteland, to be redeemed by Errantry"
+ # Part 2: phase 3 (the Redemption) and ending 4a (Mousillon restored; [#14212] through Mallobaude's war, or an Errantry War once he has failed). Source: "a wasteland, to be redeemed by Errantry"
  # (the King's declaration of 2300, as the epic dossier cites it); no duke since Maldred (2300). The restoration and every
  # rule are INVENTED; invented wording.
  wh_mousillon_status_cordon:0 "The towers stand, and the crown and its dukes pay to keep them manned."
  wh_mousillon_status_redemption:0 "The Redemption rides: the King's Errantry War is carried into Mousillon."
- wh_mousillon_redemption_exempt_tt:0 "During the ten years after an Errantry War, the King may proclaim one more only to redeem Mousillon"
  wh_mousillon_redeemed_tt:0 "Mousillon is redeemed and held of the crown by a new duke"
   # invented (#13587: the journal's silent close and its completion effect, one sentence each)
  wh_mousillon_cordon_fallen_tt:0 "We no longer hold the crown of Bretonnia, or Mousillon no longer stands apart from the realm"
@@ -70,7 +69,37 @@
  wh_bretonnia_mousillon.5.d:0 "Two centuries ago a king declared Mousillon a wasteland, to be redeemed by Errantry. Today the heralds cry the Errantry War at every castle gate, and its banner points at the cursed dukedom. The knights have their answer: they ride past the towers of the cordon, into the swamp."
  wh_bretonnia_mousillon.5.f:0 "\"Let the Lady judge who comes back.\""
  wh_bretonnia_mousillon.5.a:0 "For the Lady and the King!"
+ # [#14212] .6.d reworded for both roads, invented wording
  wh_bretonnia_mousillon.6.t:0 "Mousillon Redeemed"
- wh_bretonnia_mousillon.6.d:0 "The towers of the cordon are coming down. A knight of the King now holds Castle Mousillon as its duke, the first duke of the crown since Maldred. Bretonnia has fourteen dukedoms again, and the knights who rode the Errantry War sing of it in every hall."
+ wh_bretonnia_mousillon.6.d:0 "The towers of the cordon are coming down. A knight of the King now holds Castle Mousillon as its duke, the first duke of the crown since Maldred. Bretonnia has fourteen dukedoms again, and the knights who rode to its Redemption sing of it in every hall."
  wh_bretonnia_mousillon.6.f:0 "\"The wasteland is redeemed. Now it must be ruled.\""
  wh_bretonnia_mousillon.6.a:0 "Long live the Duke of Mousillon"
+ # [#14254] The Old Lands of Mousillon (events/wh_bretonnia/wh_bretonnia_mousillon_events.txt .10); invented wording
+ wh_bretonnia_mousillon.10.t:0 "The Old Lands of Mousillon"
+ wh_bretonnia_mousillon.10.d:0 "Mousillon has a duke again, but the old lands of the dukedom beyond the castle are not his. [SCOPE.sCountry('wh_old_land_lord').GetName] holds them. The new duke asks for them, and the realm's honour asks it too: a redeemed land should be whole. The lords of [SCOPE.sCountry('wh_old_land_lord').GetName] will not thank the crown for it."
+ wh_bretonnia_mousillon.10.d_crown:0 "Mousillon has a duke again, but the old lands of the dukedom beyond the castle are not his. The crown holds them. The new duke asks for them, and the realm's honour asks it too: a redeemed land should be whole."
+ wh_bretonnia_mousillon.10.f:0 "\"What the Lady has redeemed, let no lord keep from her knight.\""
+ wh_bretonnia_mousillon.10.a:0 "Give the old lands back to Mousillon"
+
+ # invented (#14255; Chris, DM 1568, 2026-12-17 09:54). Canon frame: "the smallest, poorest, and most cursed of the dukedoms" (KotG pp.81-83); the dead "continue to obey their last order until destroyed" (Fandom, Mousillon)
+ je_wh_bretonnia_rebuilding_mousillon:0 "Rebuilding Mousillon"
+ je_wh_bretonnia_rebuilding_mousillon_reason:0 "Mousillon has a duke again, but the curse has not lifted with the banners. The dead still walk the swamp where they were raised, the shrines of the Black Grail and of Nagash still draw the desperate, and the dukedom is the poorest in the realm. Lay the dead to rest, root out the dark faiths, and give its people a life no worse than the meanest of their neighbours'."
+ wh_rebuilding_status_dead:0 "The dead still walk in old Mousillon."
+ wh_rebuilding_status_poverty:0 "The dead are laid to rest. Now Mousillon must stop being the poorest dukedom of the realm."
+ wh_rebuilding_goal_no_dead_tt:0 "No #N Mousillon Undead#! remain anywhere in old Mousillon (Castle Mousillon and Mousillon)"
+ wh_rebuilding_goal_no_grail_tt:0 "In every state of old Mousillon, fewer than #N 5%#! of the people follow the Shattered Grail, and fewer than #N 5%#! the cult of Nagash"
+ wh_rebuilding_goal_not_poorest_tt:0 "Mousillon's people live better on average than those of at least one other Dukedom of its overlord"
+ wh_rebuilding_timeout_tt:0 "The curse outlasts the crown's patience. Nothing is lost, but nothing is won."
+ wh_rebuilding_invalid_tt:0 "Mousillon no longer stands as a Dukedom of the crown, or no longer of ours"
+ wh_rebuilding_purge_button:0 "Put the Dead to Rest"
+ wh_rebuilding_purge_button_desc:0 "Knights, priests of the Lady and peasants with torches sweep the swamp for the dead that still obey a dead lord's last order."
+ wh_rebuilding_purge_button_tt:0 "Up to #N 25,000#! Mousillon Undead are destroyed in each state of old Mousillon. The living are not touched. Neither the King nor Mousillon can do this again for #N 180#! days."
+ wh_rebuilding_purge_lock_tt:0 "The dead of Mousillon have not been swept in the past 180 days"
+ wh_rebuilding_mousillon_aid:0 "The Crown's Masons"
+ wh_rebuilding_mousillon_aid_desc:0 "The King has sent masons, timber and coin to raise Mousillon from its ruin."
+ wh_mousillon_rebuilt:0 "Mousillon Rebuilt"
+ wh_mousillon_rebuilt_desc:0 "The cursed dukedom is cleansed of its dead and its people no longer the poorest of the realm, and the realm knows whose reign did it."
+
+ # Source: BotD pp.6-9, 24 (smuggling the biggest industry; the docks in good repair, the dock gangs' toll cheaper than a lawful port's); invented wording (#13396)
+ wh_mousillon_smugglers_port:0 "Smugglers' Docks"
+ wh_mousillon_smugglers_port_desc:0 "Unflagged ships unload at Mousillon's docks, and the dock gangs' toll is still cheaper than a lawful port's."

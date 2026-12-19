@@ -13,15 +13,16 @@
 # wh_cordon_dukes_pay and wh_cordon_unpaid; a duke's cut is his country variable wh_cordon_cut. The King's choice is
 # locked for a year after each press (wh_cordon_lock). Any war Mousillon starts on the King or a duke breaks first on
 # the towers (wh_cordon_holds, from common/on_actions/wh_bretonnia_mousillon_on_actions.txt). It ends when Mousillon is
-# redeemed by an Errantry War and restored under a new duke (4a: the King's choice in the war's spoils event,
-# wh_errantry_war.20), or silently on a crown pass. Phase 3, the Redemption, is the Errantry War (#12196) with Mousillon
-# as its foe, once exempt from the ten-year wait. Canon frame: the Cordon (BotD pp.19-22); "a wasteland, to be redeemed
+# redeemed and restored under a new duke (4a: [#14212] through Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed); the King's goal wh_redeem_mousillon through
+# wh_bretonnia_mallobaude.15, or the Errantry War's spoils event wh_errantry_war.20), or silently on a crown pass or
+# when Mousillon falls any other way (then a won Errantry War on it is an ordinary conquest). Canon frame: the Cordon (BotD pp.19-22); "a wasteland, to be redeemed
 # by Errantry" (2300). Mousillon is lawless (#13372), an opponent only, with no journal of its own. Every rule and number
 # is INVENTED. Effects and triggers: the # #12199 sections of common/scripted_effects/02_wh_bretonnia_effects.txt and
 # common/scripted_triggers/07_wh_bretonnia_triggers.txt.
 # Added, never self-activated (#13193): global history adds it to the crown holder at the start, and every crown move
 # adds it to the new holder (wh_bretonnian_crown_pass, One Kingdom); the old holder's copy closes by its invalid outcome.
 # No is_shown_when_inactive or possible, so no inactive copy can block an add (vanilla journal_entries.md).
+# [#14255] The third journal, je_wh_bretonnia_rebuilding_mousillon ("Rebuilding Mousillon"), follows the Redemption (4a).
 # [#13587] Tooltip wrappers confirmed: custom_tooltip (docs/effects.log:1178, docs/triggers.log:1753), hidden_effect
 # (docs/effects.log:1966).
 
@@ -38,7 +39,7 @@ je_wh_bretonnia_mousillon = {
 		wh_cordon_apply = yes
 	}
 
-	status_desc = {	# phase 3: the Redemption rides while an Errantry War against Mousillon runs
+	status_desc = {	# phase 3: the Redemption rides while an Errantry War against Mousillon runs ([#14212] once Mallobaude has failed)
 		first_valid = {
 			triggered_desc = {
 				desc = wh_mousillon_status_redemption
@@ -82,8 +83,8 @@ je_wh_bretonnia_mousillon = {
 		}
 	}
 
-	# 4a: Mousillon is redeemed and a new duke holds it of the crown (wh_mousillon_restore, from the spoils event
-	# wh_errantry_war.20): the cordon comes down for good (wh_bretonnia_mousillon.6).
+	# 4a: Mousillon is redeemed and a new duke holds it of the crown (wh_mousillon_restore, [#14212] from
+	# wh_bretonnia_mallobaude.15 after Mallobaude's war, or the spoils event wh_errantry_war.20 once he has failed): the cordon comes down for good (wh_bretonnia_mousillon.6).
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -216,6 +217,166 @@ je_wh_bretonnia_cordon_duke = {
 			}
 		}
 	}
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# [#14255] "Rebuilding Mousillon": Chris, DM 1568, 2026-12-17 09:54 ("the king and the newly redeemed dukedom should get
+# a journal entry called "rebuilding mousillon" that seeks to cleanse the land of lingering taints (including the large
+# numbers of undead mallobaude may have spawned) and get the dukedom to no longer be the poorest"); approved with the
+# defaults 2026-12-18 12:19 (standard of living as the measure; Mallobaude's Risen Dead host left alone). Added only by
+# wh_mousillon_restore (common/scripted_effects/02_wh_bretonnia_effects.txt), once ever, to the restorer (the crown
+# holder, or a formed BRE) and to the redeemed Mousillon, so it comes on both Redemption roads (#14212). Root is the
+# owner. Goals: no Mousillon Undead in any state of old Mousillon (STATE_CASTLE_MOUSILLON, STATE_MOUSILLON), the
+# Shattered Grail and the cult of Nagash each under 5% there, and Mousillon's average standard of living above another
+# Dukedom's of its overlord. Canon frame: "the smallest, poorest, and most cursed of the dukedoms" (KotG pp.81-83, as
+# Fandom's Mousillon article cites it); the dead "continue to obey their last order until destroyed" (same article).
+# Canon has no Redemption: every rule and number is INVENTED. Its button is wh_rebuilding_purge_button
+# (common/scripted_buttons/wh_bretonnia_mousillon_buttons.txt). A new King gets no copy: Mousillon's carries on.
+# Triggers confirmed in docs/triggers.log: any_scope_state (633), any_scope_pop (605), has_pop_culture (2868),
+# religion_percent_state (6597), any_direct_subject (206), is_direct_subject_of (3938), has_variable (3277), exists
+# (1925); average_sol and overlord are event targets (docs/event_targets.log:1689, 2147), compared across scopes as
+# vanilla 26_join_power_bloc.txt:25 does (prestige < scope:target_country.prestige). Effects: add_liberty_desire
+# (docs/effects.log:286), add_modifier, custom_tooltip (1178).
+je_wh_bretonnia_rebuilding_mousillon = {
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_rebuilding_status_dead
+				trigger = {
+					OR = {
+						s:STATE_CASTLE_MOUSILLON = { any_scope_state = { any_scope_pop = { has_pop_culture = mousillon_undead } } }
+						s:STATE_MOUSILLON = { any_scope_state = { any_scope_pop = { has_pop_culture = mousillon_undead } } }
+					}
+				}
+			}
+			triggered_desc = {
+				desc = wh_rebuilding_status_poverty
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# The crown's aid to the rebuilding, on Mousillon's copy only (the Cordon journal's shape, above).
+	scaling_modifiers_while_active = {
+		modifier = wh_rebuilding_mousillon_aid
+		value = {
+			value = 0
+			if = {
+				limit = { c:MOU ?= { this = root } }
+				value = 1
+			}
+		}
+	}
+
+	scripted_button = wh_rebuilding_purge_button
+
+	# Both goals met: each copy pays its own owner.
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = wh_rebuilding_goal_no_dead_tt
+				NOT = {
+					OR = {
+						s:STATE_CASTLE_MOUSILLON = { any_scope_state = { any_scope_pop = { has_pop_culture = mousillon_undead } } }
+						s:STATE_MOUSILLON = { any_scope_state = { any_scope_pop = { has_pop_culture = mousillon_undead } } }
+					}
+				}
+			}
+			custom_tooltip = {
+				text = wh_rebuilding_goal_no_grail_tt
+				s:STATE_CASTLE_MOUSILLON = {
+					NOT = {
+						any_scope_state = {
+							OR = {
+								religion_percent_state = { target = rel:the_shattered_grail value >= 0.05 }
+								religion_percent_state = { target = rel:cult_of_nagash value >= 0.05 }
+							}
+						}
+					}
+				}
+				s:STATE_MOUSILLON = {
+					NOT = {
+						any_scope_state = {
+							OR = {
+								religion_percent_state = { target = rel:the_shattered_grail value >= 0.05 }
+								religion_percent_state = { target = rel:cult_of_nagash value >= 0.05 }
+							}
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+				text = wh_rebuilding_goal_not_poorest_tt
+				c:MOU ?= {
+					overlord ?= {
+						any_direct_subject = {
+							wh_is_bretonnian_duke = yes
+							NOT = { this = c:MOU }
+							average_sol < c:MOU.average_sol
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = { c:MOU ?= { this = root } }
+				add_liberty_desire = -10
+			}
+			else = {
+				add_modifier = { name = wh_mousillon_rebuilt years = 10 }
+			}
+		}
+	}
+
+	# Twenty years: the curse outlasts the crown's patience. No penalty.
+	outcome = {
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+		flags = { timeout }
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC	# vanilla 00_negotiation_quests_je.txt:108-112
+		effect = {
+			custom_tooltip = wh_rebuilding_timeout_tt
+		}
+	}
+
+	# Mousillon is gone or no duke of the crown, or (the King's copy) no longer this King's direct subject: the journal
+	# closes silently. [#13587] One sentence (vanilla 00_assassination.txt:169-172).
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			custom_tooltip = {
+				text = wh_rebuilding_invalid_tt
+				OR = {
+					NOT = { exists = c:MOU }
+					NOT = { c:MOU ?= { wh_is_bretonnian_duke = yes } }
+					AND = {
+						NOT = { c:MOU ?= { this = root } }
+						NOT = { c:MOU ?= { is_direct_subject_of = root } }
+					}
+				}
+			}
+		}
+	}
+
+	timeout = 7300
 
 	weight = 100
 

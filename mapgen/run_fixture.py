@@ -5106,20 +5106,20 @@ def _selfcheck_climate_economics() -> None:
     S = sum(int(px[r, c]) * D[c] for r in range(5) for c in range(11))
 
     def value(weight) -> int:
-        return (Fraction(ce.WORLD_ARABLE) * weight / S + Fraction(1, 2)).__floor__()
+        return (Fraction(ce.world_total()) * weight / S + Fraction(1, 2)).__floor__()
 
     base, base_cls, stats = ce.allocate(px, px, numbers, {}, {})
-    assert stats["climate_only_total"] == sum(stats["climate_only"]) == ce.WORLD_ARABLE
+    assert stats["climate_only_total"] == sum(stats["climate_only"]) == ce.world_total() == 80_424, "world total is not vanilla x 1.5 (Chris 2026-12-13)"
     assert stats["climate_only"][4] == 0 and base[4] == ce.ARABLE_FLOOR == 2, "a zero share is floored to 2"
     assert stats["floor_lifted_states"] == 1 and stats["floor_added"] == 2 and stats["lore_delta"] == 0
-    assert stats["final_total"] == sum(base) == ce.WORLD_ARABLE + 2 and stats["swaps"] == stats["factors"] == 0
+    assert stats["final_total"] == sum(base) == ce.world_total() + 2 and stats["swaps"] == stats["factors"] == 0
     assert base[0] == 0 and base_cls[0] is None
     assert base_cls[1:] == ["temperate_forest_hill", "steppe", "steppe", "arctic_boreal_coast"], base_cls
     # a swap replaces the mix of its own state and touches no other
     got, got_cls, st = ce.allocate(px, px, numbers, {2: "mediterranean"}, {})
     assert got[2] == value(1000 * ce.CLASS_DENSITY_X100["mediterranean"]) != base[2] and got_cls[2] == "mediterranean"
     assert [got[r] for r in (1, 3, 4)] == [base[r] for r in (1, 3, 4)] and st["swaps"] == 1
-    assert st["lore_delta"] == got[2] - base[2] and st["climate_only_total"] == ce.WORLD_ARABLE
+    assert st["lore_delta"] == got[2] - base[2] and st["climate_only_total"] == ce.world_total()
     # a factor of 3/2 scales its own state's climate weight
     got, _c, st = ce.allocate(px, px, numbers, {}, {1: Fraction(3, 2)})
     assert got[1] == value(Fraction(1000 * ce.CLASS_DENSITY_X100["temperate_forest_hill"] * 3, 2)) and st["factors"] == 1
@@ -5127,8 +5127,8 @@ def _selfcheck_climate_economics() -> None:
     got, _c, st = ce.allocate(px, px, numbers, {3: "steppe"}, {3: Fraction("0.45")})
     assert got[3] == value(Fraction(1000 * ce.CLASS_DENSITY_X100["steppe"]) * Fraction(45, 100)), got
     # the floor applies after lore: a row valued below 2 is lifted to 2
-    got, _c, st = ce.allocate(px, px, numbers, {4: "steppe"}, {4: Fraction(1, 10)})
-    assert value(Fraction(457, 10)) == 1 and got[4] == 2 and st["floor_lifted_states"] == 1 and st["lore_delta"] == 1
+    got, _c, st = ce.allocate(px, px, numbers, {4: "steppe"}, {4: Fraction(1, 20)})
+    assert value(Fraction(457, 20)) == 1 and got[4] == 2 and st["floor_lifted_states"] == 1 and st["lore_delta"] == 1
     # the class is where the farmland is: passable pixels x density; impassable farmland does not count,
     # a state with no passable pixel is judged on all of them
     only_arctic = px.copy()
@@ -6985,6 +6985,27 @@ def _selfcheck_sea_naming() -> None:
     dup, _, dup_merged = sn.apply_naming_overrides(dup, sea, cfg_dup)
     dup = sn.rekey_by_display_name(dup, sea, dup_merged)
     assert dup[3].key == "STATE_TWIN_STRAIT_01" and dup[4].key == "STATE_TWIN_STRAIT_02", dup
+
+    # Two zone_names seeds on ONE zone (#10765) are a hard error, never a silent
+    # later-seed-wins; one message names both seeds. Same name on both still errs.
+    for second in ("Second Name", "Twin Strait"):
+        two_on_one = (
+            _schema.SeaZoneDisplayName((25, 4), "Twin Strait", ""),
+            _schema.SeaZoneDisplayName((27, 6), second, ""),  # also zone 3
+        )
+        cfg_two = _schema.SeaZoneConfig(canon_seas=(west, east, ghost), overrides=(),
+                                        zone_names=two_on_one)
+        conflicts = sn.zone_name_conflicts(sea, cfg_two)
+        assert len(conflicts) == 1 and "(25, 4)" in conflicts[0] and "(27, 6)" in conflicts[0], \
+            conflicts
+        two = sn.assign(sea, land, cfg_two, wrap_x=False, log=None)
+        try:
+            sn.apply_zone_names(two, sea, cfg_two)
+        except _cells.CellError as exc:
+            assert "(25, 4)" in str(exc) and "(27, 6)" in str(exc), exc
+        else:  # pragma: no cover
+            raise AssertionError("two zone_names seeds on one zone must raise CellError")
+    assert sn.zone_name_conflicts(sea, cfg_dup) == [], "one seed per zone is not a conflict"
 
     # A merge's zones keep their shared key (the STATE grouping mechanism) rather
     # than being rekeyed individually from their own display name.

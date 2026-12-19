@@ -1,0 +1,73 @@
+﻿# Bretonnia: the King's Tournament (#14177), a journal on the crown holder in place of the yearly event
+# wh_bretonnia_feuds.10 (#12198). Chris, DM 1568, 2026-12-16 21:20: "the king's tournament should be changed to a journal
+# entry with a button to turn it on/off instead of a yearly event", and "tournament should not happen while at war".
+# Answers on #14177 (question 296173, 23:31): "No; on": a year at war is not a skipped tournament, and tournaments start
+# switched on. The state is one country variable on the King, wh_tournament_off (absent = on), set and cleared by the two
+# buttons in common/scripted_buttons/wh_bretonnia_feuds_buttons.txt. Each 1 January the journal's own on_yearly_pulse
+# runs wh_tournament_yearly (common/scripted_effects/02_wh_bretonnia_effects.txt, # #14177): on, the King pays 0.1% of
+# GDP, every duke -3 liberty desire and one festering feud ends; off, every duke +1 liberty desire (#14127's skip);
+# at war, nothing. Added, never self-activated (#13193): global history adds it to the crown holder at the start, and
+# the feuds' yearly pulse adds it to a crown holder who lacks it (common/on_actions/wh_bretonnia_feuds_on_actions.txt);
+# the old holder's copy closes by its invalid outcome. No is_shown_when_inactive or possible, so no inactive copy can
+# block an add (vanilla journal_entries.md). Shape of je_wh_bretonnia_mousillon (wh_bretonnia_mousillon.txt) and vanilla
+# journal_entries.md (scripted_button, status_desc, on_yearly_pulse, outcome). Trigger confirmed: is_at_war
+# (docs/triggers.log:3620), has_variable (3279), custom_tooltip (1753).
+
+je_wh_bretonnia_tournament = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	group = je_group_wh_regions
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = wh_tournament_status_war
+				trigger = { is_at_war = yes }
+			}
+			triggered_desc = {
+				desc = wh_tournament_status_off
+				trigger = { has_variable = wh_tournament_off }
+			}
+			triggered_desc = {
+				desc = wh_tournament_status_on
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# On or off, one button at a time (vanilla journal_entries.md: scripted_button).
+	scripted_button = wh_tournament_cancel_button
+	scripted_button = wh_tournament_hold_button
+
+	# Every 1 January (root = the owning country): held, skipped or paused (wh_tournament_yearly).
+	on_yearly_pulse = {
+		effect = {
+			wh_tournament_yearly = yes
+		}
+	}
+
+	# The crown has passed to another: the journal closes silently; the new King's copy is added by the feuds' yearly
+	# pulse.
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			custom_tooltip = {
+				text = wh_tournament_crown_lost_tt
+				wh_holds_bretonnian_crown = no
+			}
+		}
+		effect = {
+			hidden_effect = { }
+		}
+	}
+
+	weight = 100
+
+	transferable = no
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

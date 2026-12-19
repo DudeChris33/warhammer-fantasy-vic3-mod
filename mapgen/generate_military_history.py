@@ -111,7 +111,14 @@ def run_fixture_check(fixture: Path) -> None:
         golden = sh.normalize_text((fixture / "expected" / name).read_text(encoding="utf-8"))
         assert golden == text, f"military_history fixture: {name} differs from expected/ (run --update-fixture)"
     assert not mh.invariants(p, cfg, world), mh.invariants(p, cfg, world)
-    assert not mh.check_texts(texts, cfg, world), mh.check_texts(texts, cfg, world)
+    # the fixture keeps history barracks (README) to exercise the barracks room, so check_texts reports exactly them as
+    # engine-made armies (#14322) and nothing else
+    def beyond_barracks(errs):
+        return [e for e in errs if "(#14322)" not in e]
+    errs0 = mh.check_texts(texts, cfg, world)
+    assert sorted(e.split(":")[0] for e in errs0 if "(#14322)" in e) == ["STATE_ALPHA/c", "STATE_DELTA/c"], errs0
+    assert any(e.startswith("STATE_DELTA/c:AAA: 16 history barracks levels for an armed tag") for e in errs0), errs0
+    assert not beyond_barracks(errs0), errs0
     assert build(game, cfgdir)[3] == texts, "military_history output must be deterministic"
     t = p.tags
     # who is armed: UNO and the decentralized DDD field nothing; every other owner does
@@ -269,16 +276,50 @@ def run_fixture_check(fixture: Path) -> None:
     refuses(None, "the barracks cap is unknown",
             game_mutate=lambda g: (g / "common" / "laws" / "00_army_model.txt").unlink())
     # a small region the main region's barracks cannot absorb keeps its own formation (DELTA room 8, BETA 4 less
-    # the reserved detachment: west holds 11 of the 12 left after the detachment; the detachment stays last)
+    # the reserved detachment: west holds 11 of the 12 left after the detachment); that makes 4 armies against
+    # AAA's cap of 3 (#14187), so the detachment joins the first region_west army (6 -> 7)
     tmp = Path(tempfile.mkdtemp())
     try:
         shutil.copytree(game, tmp / "game")
         _replace(tmp / "game" / "common" / "history" / "buildings" / "01_west.txt", "levels = 16", "levels = 17")
         a2 = mh.plan(cfg, mh.load_world(tmp / "game")).tags["AAA"]
         got = (a2.battalions, a2.merged, [(a.region, sum(k for _, _, k in a.units)) for a in a2.armies])
-        assert got == (13, [], [("region_west", 6), ("region_west", 5), ("region_east", 1), ("region_west", 1)]), got
+        assert got == (13, [], [("region_west", 7), ("region_west", 5), ("region_east", 1)]), got
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    # the army cap (#14187): AAA holds states in two regions, so at most 3 armies; a second detachment (at DELTA)
+    # makes 4, and the last in names order joins the first region_west army with room (6 -> 7 of 8): its state and
+    # type are kept, so the total, DELTA's barracks room (9, now full) and the HQ region hold; the guard stays
+    assert mh.army_cap("AAA", world) == 3 and len(t["AAA"].armies) == 3
+    tmp = Path(tempfile.mkdtemp())
+    try:
+        shutil.copytree(cfgdir, tmp / "config")
+        edit(lambda d: d["names"]["AAA"]["detachments"].append(
+            {"name": "fx_formation_spare", "state": "STATE_DELTA", "group": "cavalry", "battalions": 1,
+             "source": "fixture", "why": "a fourth army: over the cap"}))(tmp / "config")
+        cfg3 = mh.load_config(tmp / "config")
+        p3 = mh.plan(cfg3, world)
+        a3 = p3.tags["AAA"]
+        got = (a3.battalions, [(a.name, a.detachment, sum(k for _, _, k in a.units)) for a in a3.armies])
+        assert got == (13, [("fx_formation_aaa_first", False, 7), ("fx_formation_aaa_second", False, 5),
+                            ("fx_formation_aaa_guard", True, 1)]), got
+        assert ("STATE_DELTA", "combat_unit_type_cuirassiers") in {u[:2] for u in a3.armies[0].units}, a3.armies[0].units
+        assert any("detachment fx_formation_spare folded into fx_formation_aaa_first" in w for w in p3.warnings), p3.warnings
+        assert not mh.invariants(p3, cfg3, world), mh.invariants(p3, cfg3, world)
+        assert not beyond_barracks(mh.check_texts(mh.render_all(p3), cfg3, world)), mh.check_texts(mh.render_all(p3), cfg3, world)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    # region armies alone over the cap stop the run (A3): at 2 battalions a formation, AAA's 12 region battalions
+    # make 6 armies against its cap of 3
+    refuses(edit(lambda d: d["limits"].__setitem__("max_formation_battalions", 2)), "its region armies alone are")
+    refuses(edit(lambda d: d["limits"].__setitem__("max_armies", "two")), "max_armies must be")
+    # the cap is re-read from the emitted text too
+    over = texts["01_west.txt"].replace("\t\tcreate_military_formation = {\n\t\t\ttype = army",
+                                        "\t\tcreate_military_formation = {\n\t\t\ttype = army\n\t\t\thq_region = sr:region_west\n"
+                                        "\t\t\tcombat_unit = { type = unit_type:combat_unit_type_line_infantry "
+                                        "state_region = s:STATE_DELTA count = 0 }\n\t\t}\n"
+                                        "\t\tcreate_military_formation = {\n\t\t\ttype = army", 1)
+    assert any("armies exceed its cap of 3" in e for e in mh.check_texts({**texts, "01_west.txt": over}, cfg, world))
     # a config error in the ship roles
     refuses(edit(lambda d: d["ship_types"]["ship_type_frigate"].__setitem__("techs", ["drydocks"])), "screen type")
     # names (#12143): the config's hard errors

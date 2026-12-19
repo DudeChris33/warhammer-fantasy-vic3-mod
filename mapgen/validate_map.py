@@ -2790,8 +2790,15 @@ def validate_sea(
     strategic_regions_dir: Path,
     loc_dir: Path,
     adjacencies_path: Path | None = None,
+    sea_labels_path: Path | None = None,
+    sea_zones_config_path: Path | None = None,
 ) -> list[str]:
-    """Sea-only subset check (board #2929) — the sea colour chain + cross-file invariants."""
+    """Sea-only subset check (board #2929) — the sea colour chain + cross-file invariants.
+
+    With ``sea_labels_path`` and ``sea_zones_config_path`` both present it also
+    fails any sea zone that two ``zone_names`` seeds land on (#10765), through the
+    generator's own ``sea_naming.zone_name_conflicts``.
+    """
     import json
 
     errors: list[str] = []
@@ -2880,6 +2887,16 @@ def validate_sea(
     # 6. adjacencies.csv parses cleanly (board #3542).
     if adjacencies_path is not None:
         errors.extend(_check_adjacencies(adjacencies_path))
+
+    # 7. No sea zone carries two zone_names seeds (#10765).
+    if (sea_labels_path is not None and sea_zones_config_path is not None
+            and sea_labels_path.is_file() and sea_zones_config_path.is_file()):
+        from worldgen import cells, schema, sea_naming
+
+        sea_lab = cells.read_labels(sea_labels_path)
+        cfg = schema.load_sea_zones(sea_zones_config_path,
+                                    canvas=(sea_lab.shape[1], sea_lab.shape[0]))
+        errors.extend(sea_naming.zone_name_conflicts(sea_lab, cfg))
 
     return errors
 
@@ -3009,6 +3026,8 @@ def main(argv: list[str] | None = None) -> int:
             strategic_regions_dir=REPO_ROOT / "common" / "strategic_regions",
             loc_dir=args.loc_dir or REPO_ROOT / "localization" / "english" / "map",
             adjacencies_path=REPO_ROOT / "map_data" / "adjacencies.csv",
+            sea_labels_path=args.sea_labels_path or derived / "sea_zones.png",
+            sea_zones_config_path=TOOLS_DIR / "config" / "sea_zones.json",
         )
         if errors:
             print(f"validate_map --sea: {len(errors)} error(s):", file=sys.stderr)

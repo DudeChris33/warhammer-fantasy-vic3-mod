@@ -672,8 +672,7 @@ def _need(d: dict, keys, where: str) -> None:
             raise BuildingHistoryError(f"{where}: missing {k!r}")
 
 
-ARCH_FIELDS = ("admin", "barracks_levels", "barracks_states", "construction", "port_level", "port_states",
-               "trade_level", "trade_states", "farm_share", "logging_share", "workforce_share", "industry")
+ARCH_FIELDS = ("admin", "construction", "port_level", "port_states", "trade_level", "trade_states", "farm_share", "logging_share", "workforce_share", "industry")
 INDUSTRY_FILE = "01_industry.txt"
 MINE_FILE = "03_mines.txt"                    # a run of these in a top-up order is one round-robin tier (#11821)
 
@@ -690,6 +689,17 @@ def _check_topup_list(value, where: str) -> None:
         raise BuildingHistoryError(f"{where}: topup must be a non-empty list of distinct building ids")
 
 
+BARRACKS_RULE = "barracks come from the military formations at load (#14322)"
+
+
+def _no_barracks(fields: dict, where: str) -> None:
+    """History barracks are never emitted: the engine mans every level with a battalion in an army of its own, on top of
+    the military formations, and adds one barracks level per formation battalion anyway (#14322, #12114)."""
+    for f in ("barracks_levels", "barracks_states"):
+        if f in fields:
+            raise BuildingHistoryError(f"{where}: {f} -- {BARRACKS_RULE}")
+
+
 def load_config(d: Path) -> Config:
     prof = json.loads((d / "profiles.json").read_text(encoding="utf-8"))
     ov = json.loads((d / "state_overrides.json").read_text(encoding="utf-8"))
@@ -702,6 +712,7 @@ def load_config(d: Path) -> Config:
         raise BuildingHistoryError(f"profiles.json: idle_target must be a number with 0 < idle_target <= 1 (got {target!r})")
     _check_topup_list(prof.get("topup_default"), "profiles.json topup_default")
     for n, a in prof["archetypes"].items():
+        _no_barracks(a, f"profiles.json archetype {n}")
         _need(a, ARCH_FIELDS + ("source", "why"), f"profiles.json archetype {n}")
         if a["workforce_share"] > cap:
             raise BuildingHistoryError(f"profiles.json archetype {n}: workforce_share {a['workforce_share']} exceeds job_share_cap {cap}")
@@ -711,6 +722,7 @@ def load_config(d: Path) -> Config:
             if not {"source", "why"} <= set(a.get("justify", {}).get("topup", {})):
                 raise BuildingHistoryError(f"profiles.json archetype {n}: topup needs a justify entry with source and why")
     for t, e in prof["tags"].items():
+        _no_barracks(e.get("set", {}), f"profiles.json tag {t}")
         _need(e, ("archetype",), f"profiles.json tag {t}")
         if e["archetype"] not in prof["archetypes"]:
             raise BuildingHistoryError(f"profiles.json tag {t}: unknown archetype {e['archetype']!r}")
@@ -723,6 +735,8 @@ def load_config(d: Path) -> Config:
                 _check_industry(val, f"profiles.json tag {t}")
     for n, o in enumerate(ov["states"]):
         _need(o, ("key", "anchor", "buildings", "source", "why"), f"state_overrides.json state {n}")
+        if "building_barrack" in o["buildings"]:
+            raise BuildingHistoryError(f"state_overrides.json state {n} ({o['key']}): building_barrack -- {BARRACKS_RULE}")
         if "companies" in o:
             c = o["companies"]
             if not isinstance(c, dict) or not c or not all(isinstance(b, str) and isinstance(i, str) and i
@@ -1386,9 +1400,6 @@ def _plan_tag(tag, units, ts, prof, cfg, world, quotas=None) -> list[PortPiece]:
     if units:
         if prof["admin"]:
             auto(units[0], "building_government_administration", prof["admin"], "profile admin")
-        n = max(prof["barracks_states"], 0)
-        for u, lv in zip(units[:n], _split(prof["barracks_levels"], n)):
-            auto(u, "building_barrack", lv, "profile barracks")
         if prof["construction"]:
             auto(units[0], "building_construction_sector", prof["construction"], "profile construction")
         # industry goes to the capital before ports, trade and farms, so the capital's workforce share feeds it first;

@@ -5,7 +5,9 @@
 # enemy on the map. Shape of vanilla's expel_diplomats (01_expel_diplomats.txt: no approval, accept_effect, ai block;
 # diplomatic_action.md). The petition travels as variables on the King, not saved scopes, so his event reads them
 # however late he answers within the 30 days. Canon frame: Louen's knights press him for an Errantry War on Mousillon
-# (2500-02). INVENTED: every rule and number (rows 1-3, 8 and 9).
+# (2500-02); [#14212] such a war is the Redemption only once Mallobaude has failed to start his war
+# (wh_mallobaude_has_failed), else an ordinary conquest.
+# INVENTED: every rule and number (rows 1-3, 8 and 9).
 wh_petition_errantry_war = {
 	groups = {
 		general
@@ -21,16 +23,13 @@ wh_petition_errantry_war = {
 		wh_is_bretonnian_duke = yes
 	}
 
-	potential = {	# row 2: a fitting enemy for the King (the play's own rule; during the ten-year wait, only Mousillon)
+	potential = {	# row 2: a fitting enemy for the King (the play's own rule; hidden during the ten-year wait, [#14212] Mousillon too)
 		NOT = { is_subject_type = subject_type_wh_royal_duchy }	# [#12826] the King's own duchy never petitions him
 		overlord ?= { wh_is_errantry_war_target = yes }
 		scope:target_country = {
 			NOT = { is_subject_of = root.overlord }
 		}
-		trigger_if = {
-			limit = { has_global_variable = wh_errantry_war_cooldown }
-			c:MOU ?= scope:target_country
-		}
+		NOT = { has_global_variable = wh_errantry_war_cooldown }
 	}
 
 	possible = {
@@ -54,17 +53,35 @@ wh_petition_errantry_war = {
 		}
 	}
 
-	ai = {	# row 9: rarely, and only when the King could win it (#12196's row-11 test, from the King's side)
+	# row 9: rarely, and only when the King could win it (#12196's row-11 test, from the King's side).
+	# [#14195] And only when it is worth it to the duke (Chris, 2026-12-16 21:48: dukes "should factor personal gain
+	# in"; 23:53: "the chance should go up regardless of value for dukes of the clergy interest group or with certain
+	# interest traits"). Weights, all INVENTED (common/script_values/wh_bretonnia_values.txt): worth +1 when the enemy's
+	# GDP per battalion is half his own or more, -1 under a quarter, -1 when his treasury cannot pay (in default or
+	# scaled gold reserves under 0.1); will = worth +2 when zealous (wh_errantry_duke_zealous: Devout IG, pious, bigoted,
+	# honorable, Grail Knight). He proposes at will 1 or more; each point of will adds 25 to the score; a zealous duke
+	# considers it twice as often (0.05 -> 0.1). A conditional evaluation_chance is vanilla's shape
+	# (03_violate_sovereignty.txt).
+	ai = {
 		evaluation_chance = {
 			value = 0.05
+			if = {
+				limit = { wh_errantry_duke_zealous = yes }
+				multiply = 2
+			}
 		}
 
 		propose_score = {
 			value = 50
+			add = {
+				value = wh_errantry_petition_will
+				multiply = 25
+			}
 		}
 
 		will_propose = {
 			overlord ?= { wh_errantry_war_ai_can_win = yes }
+			wh_errantry_petition_worth_it = yes
 		}
 	}
 }

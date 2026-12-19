@@ -1,0 +1,62 @@
+﻿# [#14179] Start truces. Chris, DM 1568, 2026-12-16 21:20 PST: "couronne and all other bretonnian lords should start with
+# a 20 year truce with mousillon"; his "no" to Bregonne (#14179 comment 296266): BRG gets none. The crown COU and the
+# twelve dukes of common/history/global/01_wh_bretonnia_global.txt, 240 months from 2502.1.1, so to 2522.1.1.
+# Mallobaude's declaration ends them first (wh_mallobaude_declares, common/scripted_effects/02_wh_bretonnia_effects.txt).
+# Shape: vanilla game/common/history/diplomacy/00_truces.txt (country =, as every vanilla use writes it);
+# create_bidirectional_truce, docs/effects.log:858. Bidirectional, so Mousillon cannot declare on the lords either.
+DIPLOMACY = {
+	c:MOU ?= {
+		create_bidirectional_truce = {
+			country = c:COU
+			months = 240
+		}
+		create_bidirectional_truce = {
+			country = c:LYO
+			months = 240
+		}
+		create_bidirectional_truce = {
+			country = c:ART
+			months = 240
+		}
+		create_bidirectional_truce = {
+			country = c:GIS
+			months = 240
+		}
+		create_bidirectional_truce = {
+			country = c:MNF
+			months = 240
+		}
+		create_bidirectional_truce = {
+			country = c:BAS
+			months = 240
+		}
+		create_bidirectional_truce = {
+			country = c:AQU
+			months = 240
+		}
+		create_bidirectional_truce = {
+			country = c:QUE
+			months = 240
+		}
+		create_bidirectional_truce = {
+			country = c:CAR
+			months = 240
+		}
+		create_bidirectional_truce = {
+			country = c:BRI
+			months = 240
+		}
+		create_bidirectional_truce = {
+			country = c:BOR
+			months = 240
+		}
+		create_bidirectional_truce = {
+			country = c:LAN
+			months = 240
+		}
+		create_bidirectional_truce = {
+			country = c:PAR
+			months = 240
+		}
+	}
+}

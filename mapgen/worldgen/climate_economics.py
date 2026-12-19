@@ -14,11 +14,12 @@ The model
 * **Weight** (:func:`class_pixels`, :func:`allocate`). A state's weight is the sum over its
   pixels, impassable included, of the vanilla world-block density of the pixel's class
   (:data:`CLASS_DENSITY_X100`, #3676 table 4.4, arable per 1,000 px x 100).
-  :data:`WORLD_ARABLE` (vanilla's world total, table 4.0) is apportioned over all land states,
+  :func:`world_total` (vanilla's world total, table 4.0, times the stop-gap
+  :data:`ARABLE_SCALE_PCT`) is apportioned over all land states,
   placeholders included, by exact integer largest remainder (:func:`apportion_exact`).
 * **Lore rows** are local. A row's class (``swap``) replaces the state's mix: its weight becomes
   ``pixels x density of that class``. A row's factor multiplies the weight. Either is valued on
-  the climate-only scale (``WORLD_ARABLE x w / sum of climate-only weights``, rounded half up),
+  the climate-only scale (``world_total() x w / sum of climate-only weights``, rounded half up),
   so a row touches only its own state and the world total moves by the lore delta.
 * **Floor**: no state is emitted below :data:`ARABLE_FLOOR`.
 * **Class of a state** for subsistence and crops: the row's class, else the class carrying the
@@ -69,12 +70,22 @@ CLASS_DENSITY_X100 = {
     "tropical_savanna": 581,
     "tropical_forest": 578,
 }
-#: Vanilla's world arable total (table 4.0 of the same note): the whole map sums to it before lore.
+#: Vanilla's world arable total (table 4.0 of the same note).
 WORLD_ARABLE = 53_616
+#: Stop-gap multiplier on the apportioned total, in percent (Chris, 2026-12-13, DM: "lets just add a
+#: band-aid fix for now by increasing arable land by 50%"). Vanilla's 53,616 includes rice farms that
+#: employ 10,000 per level; ours all employ 5,000, so the dense states started in famine (#12208).
+#: The whole map sums to ``WORLD_ARABLE x ARABLE_SCALE_PCT / 100`` before lore; lore rows scale with it.
+ARABLE_SCALE_PCT = 150
 #: No state is emitted below this (vanilla's own minimum, table 4.0).
 ARABLE_FLOOR = 2
 #: Bump by hand whenever a rule (R1-R5, the class pick, the rounding) or :func:`subsistence` changes.
-MODEL_VERSION = 1
+MODEL_VERSION = 2
+
+
+def world_total() -> int:
+    """The arable total apportioned over all land states: vanilla's, times :data:`ARABLE_SCALE_PCT`."""
+    return WORLD_ARABLE * ARABLE_SCALE_PCT // 100
 
 #: ``frozen`` biome: boreal forest below this absolute latitude, arctic coast at or above it.
 FROZEN_SPLIT_LAT = 60.0
@@ -385,7 +396,7 @@ def allocate(all_px: np.ndarray, passable_px: np.ndarray, state_number, swap: di
     ``all_px`` / ``passable_px`` are :func:`class_pixels`' arrays, ``state_number[r]`` breaks
     apportionment ties, ``swap[r]`` is a lore row's class for region ``r`` and ``factor[r]`` its
     multiplier (a ``Fraction``). A region with a swap or a factor is valued
-    ``floor(WORLD_ARABLE x w / sum(w0) + 1/2)``; every other region keeps its apportioned
+    ``floor(world_total() x w / sum(w0) + 1/2)``; every other region keeps its apportioned
     climate-only value. Then :data:`ARABLE_FLOOR`.
 
     ``keep_confirmed_mix=True`` is the prototype's rule, kept for a comparison panel only: the
@@ -400,7 +411,8 @@ def allocate(all_px: np.ndarray, passable_px: np.ndarray, state_number, swap: di
     w0[0] = 0
     s = sum(w0)
     order = [int(state_number[r]) for r in range(1, n + 1)]
-    base = [0] + apportion_exact(WORLD_ARABLE, w0[1:], order)
+    total = world_total()
+    base = [0] + apportion_exact(total, w0[1:], order)
     lore = list(base)
     n_swap = n_factor = 0
     for r in range(1, n + 1):
@@ -416,7 +428,7 @@ def allocate(all_px: np.ndarray, passable_px: np.ndarray, state_number, swap: di
             w *= f
             n_factor += 1
         n_swap += int(swapped)
-        lore[r] = int((Fraction(WORLD_ARABLE) * w / s + Fraction(1, 2)).__floor__())
+        lore[r] = int((Fraction(total) * w / s + Fraction(1, 2)).__floor__())
     arable = [0] + [max(ARABLE_FLOOR, v) for v in lore[1:]]
     cls: list[str | None] = [None] + [
         swap[r] if r in swap else state_class(all_px[r], passable_px[r]) for r in range(1, n + 1)]
@@ -457,6 +469,7 @@ def model_sha256() -> str:
         "class_ids": list(CLASS_IDS),
         "class_density_x100": {c: CLASS_DENSITY_X100[c] for c in CLASS_IDS},
         "world_arable": WORLD_ARABLE,
+        "arable_scale_pct": ARABLE_SCALE_PCT,
         "arable_floor": ARABLE_FLOOR,
         "frozen_split_lat": FROZEN_SPLIT_LAT,
         "alpine_tundra_lat": ALPINE_TUNDRA_LAT,

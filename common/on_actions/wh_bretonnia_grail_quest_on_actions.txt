@@ -35,14 +35,56 @@ wh_bretonnia_grail_quest_on_new_ruler = {
 	}
 }
 
-# Root = Character (the promoted commander). A Knight Errant who reaches rank 3 is judged proven (table line 2: canon,
-# "when judged proven"; rank 3 INVENTED). commander_rank is in docs/triggers.log.
+# Root = Character (the promoted commander). A Knight Errant who reaches General (rank 4) is judged proven (table line
+# 2: canon, "when judged proven"; rank 4 INVENTED (#14216; was 3): the third promotion, so the road is slower, not
+# closed). commander_rank is in docs/triggers.log:1265.
 wh_bretonnia_grail_quest_on_commander_promoted = {
 	trigger = {
 		has_trait = wh_knight_errant
-		commander_rank >= 3
+		commander_rank >= 4	# [#14216]
 	}
 	effect = {
 		wh_promote_knight_of_the_realm = yes
+	}
+}
+
+# [#14216] Root = Character. The service road (canon: "through faithful service to their Lords", B6 p.48 via Fandom):
+# a Knight Errant who holds a general's role (has_role_of_type, docs/triggers.log:3030) serves one more year; ten
+# years without a lost battle make him a Knight of the Realm (wh_knight_serves_a_year). Called from
+# on_yearly_pulse_character's on_actions list.
+wh_bretonnia_grail_quest_on_yearly_pulse_character = {
+	trigger = {
+		has_trait = wh_knight_errant
+		has_role_of_type = general
+	}
+	effect = {
+		wh_knight_serves_a_year = yes
+	}
+}
+
+# [#14216] Root = the losing country; scope:attacker and scope:defender are the two commanders (vanilla's comment on
+# on_battle_lost, 00_code_on_actions.txt). A Knight Errant who lost the battle as the loser's commander starts his
+# service count again; an ally's general is never touched (the owner test of
+# wh_bretonnia_errantry_war_on_battle_won).
+wh_bretonnia_grail_quest_on_battle_lost = {
+	effect = {
+		scope:attacker ?= {
+			if = {
+				limit = {
+					owner ?= root
+					has_trait = wh_knight_errant
+				}
+				wh_knight_service_broken = yes
+			}
+		}
+		scope:defender ?= {
+			if = {
+				limit = {
+					owner ?= root
+					has_trait = wh_knight_errant
+				}
+				wh_knight_service_broken = yes
+			}
+		}
 	}
 }

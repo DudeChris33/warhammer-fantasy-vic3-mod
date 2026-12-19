@@ -70,3 +70,6 @@
  wh_bretonnia_one_kingdom.6.d:0 "The great fiefs are one. At Couronne the King has been proclaimed sovereign of a single Kingdom of Bretonnia, and the dukes who remain hold their lands of him alone."
  wh_bretonnia_one_kingdom.6.f:0 "\"One land, one crown, one Lady.\""
  wh_bretonnia_one_kingdom.6.a:0 "Long live the King."
+ # [#14181] tooltips for the bare wh_one_kingdom_ready checks (BRE formation, wh_may_proclaim_one_kingdom). # invented
+ wh_one_kingdom_formable_tt:0 "The road to One Kingdom is walked: nine dukes have been absorbed into the crown"
+ wh_one_kingdom_not_ready_tt:0 "The road to One Kingdom has not yet been walked"

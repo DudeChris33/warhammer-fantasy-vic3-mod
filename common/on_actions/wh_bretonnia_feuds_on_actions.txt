@@ -6,7 +6,9 @@
 # every client rolls the same. Triggers are in common/scripted_triggers/07_wh_bretonnia_triggers.txt (# #12198).
 
 # Root = Country (the crown holder). Each year:
-# - the King's tournament (wh_bretonnia_feuds.10), every year;
+# - the King's tournament: [#14177] no longer an event but the journal je_wh_bretonnia_tournament, which runs it itself
+#   each 1 January (common/journal_entries/wh_bretonnia_feuds.txt); this pulse only adds the journal to a crown holder
+#   who lacks it (a new King, or a save from before #14177), at most a year late;
 # - the Earl of the March (wh_bretonnia_feuds.6), once, by chance, 2502-2522, while Earl Adalbert serves the crown;
 # - the Orcs come down (wh_bretonnia_border.10): once in 2507-2509 (always by the window's last pulse), then by chance
 #   with a ten-year cooldown while the Massif Orcal stands;
@@ -18,12 +20,14 @@ wh_bretonnia_feuds_on_yearly_pulse_country = {
 		wh_holds_bretonnian_crown = yes
 	}
 	effect = {
-		# T1: the King's tournament.
+		# T1: the King's tournament. [#14177] The journal runs it; here it is only added (add_journal_entry:
+		# docs/effects.log:270; has_journal_entry: docs/triggers.log:2643).
 		if = {
 			limit = {
 				any_country = { wh_is_bretonnian_duke = yes }
+				NOT = { has_journal_entry = je_wh_bretonnia_tournament }
 			}
-			trigger_event = { id = wh_bretonnia_feuds.10 popup = yes }
+			add_journal_entry = { type = je_wh_bretonnia_tournament }
 		}
 
 		# F6: the Earl of the March asks to hold directly from the King.

@@ -16,8 +16,8 @@
    "canon_cities": []
   },
   "STATE_ALD_GRUNGAZ": {
-   "area_px": 1403,
-   "arable_milli": 147124,
+   "area_px": 2804,
+   "arable_milli": 368121,
    "cities": 1,
    "canon_cities": []
   },
@@ -865,7 +865,7 @@
   },
   "STATE_GNOBLAR_HILLS": {
    "area_px": 2536,
-   "arable_milli": 450432,
+   "arable_milli": 450431,
    "cities": 1,
    "canon_cities": []
   },
@@ -1198,20 +1198,14 @@
    "canon_cities": []
   },
   "STATE_LAND_021": {
-   "area_px": 2936,
-   "arable_milli": 1612583,
+   "area_px": 3190,
+   "arable_milli": 1754481,
    "cities": 0,
    "canon_cities": []
   },
   "STATE_LAND_025": {
-   "area_px": 7496,
-   "arable_milli": 5311208,
-   "cities": 0,
-   "canon_cities": []
-  },
-  "STATE_LAND_026": {
-   "area_px": 739,
-   "arable_milli": 526847,
+   "area_px": 8235,
+   "arable_milli": 5838055,
    "cities": 0,
    "canon_cities": []
   },
@@ -1314,12 +1308,6 @@
   "STATE_LAND_427": {
    "area_px": 7145,
    "arable_milli": 7003866,
-   "cities": 0,
-   "canon_cities": []
-  },
-  "STATE_LAND_430": {
-   "area_px": 254,
-   "arable_milli": 141898,
    "cities": 0,
    "canon_cities": []
   },
@@ -2581,7 +2569,7 @@
   },
   "STATE_PIGBARTER_ROAD": {
    "area_px": 7100,
-   "arable_milli": 1287101,
+   "arable_milli": 1287100,
    "cities": 1,
    "canon_cities": []
   },
@@ -2628,8 +2616,8 @@
    "canon_cities": []
   },
   "STATE_PLAIN_OF_BONES": {
-   "area_px": 19647,
-   "arable_milli": 2049682,
+   "area_px": 21311,
+   "arable_milli": 2219216,
    "cities": 1,
    "canon_cities": []
   },
@@ -2696,12 +2684,6 @@
   "STATE_ROAD_OF_KINGS": {
    "area_px": 1579,
    "arable_milli": 26227,
-   "cities": 1,
-   "canon_cities": []
-  },
-  "STATE_RUIN_S_END": {
-   "area_px": 1401,
-   "arable_milli": 220999,
    "cities": 1,
    "canon_cities": []
   },
@@ -2858,12 +2840,6 @@
   "STATE_SOUTH_BADLAND_HILLS": {
    "area_px": 5524,
    "arable_milli": 133136,
-   "cities": 1,
-   "canon_cities": []
-  },
-  "STATE_SOUTH_DARKLANDS": {
-   "area_px": 1664,
-   "arable_milli": 169530,
    "cities": 1,
    "canon_cities": []
   },

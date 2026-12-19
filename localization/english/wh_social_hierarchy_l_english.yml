@@ -40,9 +40,9 @@
  country_lizardmen_casteless_qualification_growth_other_class_mult:0 "Qualification Growth outside the $lizardmen_casteless$ [concept_social_class] for $lizardmen_casteless$"
  country_lizardmen_casteless_qualification_growth_other_class_mult_desc:0 "A percentage increase or decrease to Qualification Growth for the $lizardmen_casteless$ towards professions in any other [concept_social_class]"
 
- # The estates of Bretonnia, their classes, the Peasant's Duty and its class modifier. Board item #12183.
+ # The estates of Bretonnia, their classes, the Peasant's Duty and its class modifier. Board items #12183, #14182.
  # Script: common/social_hierarchies/00_social_hierarchies.txt, common/social_classes/02_bretonnian_estates.txt,
- # common/law_groups/00_laws.txt, common/laws/00_bretonnian_estates.txt, common/modifier_type_definitions/09_social_class_modifier_types.txt.
+ # common/laws/01_land_reform.txt (law_wh_peasants_duty), common/modifier_type_definitions/09_social_class_modifier_types.txt.
  # The names are decision 7 of #12183, open with Chris, built on its first option: a rename is this file only.
  # Canon (WFB 8e Bretonnia, as the epic's lore dossier cites it) unless marked TW or INVENTED.
 
@@ -60,18 +60,11 @@
  bretonnian_yeomen_desc:0 "Free farmers who hold their own fields: the highest estate a peasant-born Bretonnian may reach."
  bretonnian_peasantry:0 "Peasantry"
  bretonnian_peasantry_desc:0 "The field peasants, labourers and men-at-arms, bound to their lord's land. They keep a tenth of what they grow."
- bretonnian_without_estate:0 "Without Estate"
- bretonnian_without_estate_desc:0 "Bretonnians in work that belongs to no estate."
 
- #law group and laws
- lawgroup_bretonnian_estates:0 "The Estates"
- lawgroup_bretonnian_estates_desc:0 "Whether the peasant-born are held to their estate."
+ #law: law_wh_peasants_duty, the Bretonnian variant of serfdom (#14182)
  # TW: Total War: Warhammer edict wh_main_edict_brt_the_peasants_duty
- law_peasants_duty_enforced:0 "The Peasant's Duty"
- law_peasants_duty_enforced_desc:0 "The peasant's duty is to work his lord's land and keep a tenth of what he grows. By law he may not learn his letters, bear lance, sword or plate, build in stone or hold gold, and none of the peasant-born, yeomen included, may rise into the nobility or the knighthood."
- # INVENTED: the relaxed law has no canon or TW name
- law_peasants_duty_relaxed:0 "The Duty Relaxed"
- law_peasants_duty_relaxed_desc:0 "The old bars on the peasant-born are no longer enforced: a yeoman or a man-at-arms of merit may be raised to the nobility."
+ law_wh_peasants_duty:0 "The Peasant's Duty"
+ law_wh_peasants_duty_desc:0 "The peasant is bound to his lord's land and may not leave it; his duty is to work it and keep a tenth of what he grows. By law he may not learn his letters, bear lance, sword or plate, build in stone or hold gold, and none of the peasant-born, yeomen included, may rise into the nobility or the knighthood."
 
  #modifiers: bretonnian_peasantry
  country_bretonnian_peasantry_education_access_mult:0 "[concept_education_access] for the $bretonnian_peasantry$ [concept_social_class]"

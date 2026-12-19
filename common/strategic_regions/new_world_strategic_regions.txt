@@ -13,7 +13,7 @@ region_isthmus_of_pahuax = {
 region_naggaroth = {
 	capital_province = x1025AC
 	map_color = { 159 193 28 }
-	states = { STATE_LAND_020 STATE_LAND_021 STATE_LAND_026 STATE_LAND_031 STATE_LAND_034 STATE_LAND_430 STATE_LAND_760 STATE_LAND_762 STATE_LAND_864 }
+	states = { STATE_LAND_020 STATE_LAND_021 STATE_LAND_031 STATE_LAND_034 STATE_LAND_760 STATE_LAND_762 STATE_LAND_864 }
 }
 
 region_southeastern_lustria = {

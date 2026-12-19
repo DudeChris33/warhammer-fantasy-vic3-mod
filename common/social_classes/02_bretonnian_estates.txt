@@ -2,11 +2,9 @@
 # Shape: vanilla social_classes/01_edo_system.txt, whose classes key on profession alone. A Bretonnian noble and peasant
 # share one culture, so no class has pop_criteria: a class is its professions, it is not stored, and a pop's estate
 # follows its current work (it changes estate when it changes profession).
-# The first four classes partition the 15 professions, so every pop the hierarchy covers falls into exactly one of
-# them (vanilla social_classes/readme.md). bretonnian_without_estate, the catch-all with every profession, must stay
-# LAST: it is reached only by a profession none of the four lists (a pop type added later). It overlaps the four as
-# lizardmen_casteless overlaps the species classes, and like it relies on the first matching class winning.
-# Who may rise into the noble professions is barred by the pop types' qualifications under law_peasants_duty_enforced
+# The four classes partition the 15 professions; there is no catch-all, since vanilla's readme says an overlap leaves
+# the class unspecified [#14182]. A new pop type must be added to one of them.
+# Who may rise into the noble professions is barred by the pop types' qualifications under law_wh_peasants_duty
 # (common/scripted_triggers/07_wh_bretonnia_triggers.txt, section #12183); these classes only sort the pops into strata.
 # Which work belongs to which estate is decision 1 of #12183, open with Chris, built on its first option:
 #   (b) the Lady's priesthood joins the nobility: move clergymen from bretonnian_freemen to bretonnian_nobility;
@@ -61,30 +59,6 @@ bretonnian_peasantry = {
 	allowed_professions = {
 		laborers
 		peasants
-		slaves
-		soldiers
-	}
-}
-
-# Catch-all, last: a Bretonnian pop in a profession none of the four estates lists.
-bretonnian_without_estate = {
-	social_hierarchy = bretonnian_estates
-	strata = lower
-
-	allowed_professions = {
-		academics
-		aristocrats
-		bureaucrats
-		capitalists
-		clergymen
-		clerks
-		engineers
-		farmers
-		laborers
-		machinists
-		officers
-		peasants
-		shopkeepers
 		slaves
 		soldiers
 	}

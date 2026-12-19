@@ -2,11 +2,11 @@
   "adjacencies": [
     {
       "a": [
-        2308,
+        2307,
         108
       ],
       "b": [
-        2282,
+        2285,
         108
       ],
       "type": "sea",
@@ -86,36 +86,36 @@
     },
     {
       "a": [
-        1170,
-        1637
+        1168,
+        1640
       ],
       "b": [
-        1158,
-        1657
+        1162,
+        1651
       ],
       "type": "canal_maelstrom_sw",
       "comment": "Maelstrom"
     },
     {
       "a": [
-        1300,
-        1586
+        1270,
+        1595
       ],
       "b": [
-        1319,
-        1575
+        1278,
+        1588
       ],
       "type": "canal_maelstrom_se",
       "comment": "Maelstrom"
     },
     {
       "a": [
-        5153,
-        1647
+        5152,
+        1649
       ],
       "b": [
-        5140,
-        1665
+        5141,
+        1663
       ],
       "type": "sea",
       "comment": "Dragon Isles"
@@ -384,8 +384,20 @@
       "type": "canal_isles_of_doom",
       "comment": "Isles of Doom",
       "strait_type": "natural",
-      "land_a_color": "xB32998",
+      "land_a_color": "x554546",
       "land_b_color": "xD1813C"
+    },
+    {
+      "a": [
+        2396,
+        271
+      ],
+      "b": [
+        2422,
+        250
+      ],
+      "type": "canal_naggaroth_n2",
+      "comment": "Naggaroth"
     },
     {
       "a": [
@@ -584,12 +596,12 @@
     },
     {
       "a": [
-        2486,
-        475
+        2487,
+        476
       ],
       "b": [
-        2515,
-        490
+        2514,
+        489
       ],
       "type": "sea",
       "comment": "Naggaroth"
@@ -612,8 +624,8 @@
         469
       ],
       "b": [
-        2455,
-        483
+        2453,
+        482
       ],
       "type": "sea",
       "comment": "Naggaroth"
@@ -624,20 +636,20 @@
         467
       ],
       "b": [
-        2410,
-        459
+        2414,
+        461
       ],
       "type": "sea",
       "comment": "Naggaroth"
     },
     {
       "a": [
-        5285,
-        2408
+        5281,
+        2409
       ],
       "b": [
-        5261,
-        2415
+        5264,
+        2414
       ],
       "type": "sea",
       "comment": "Stars Archipelago"
@@ -788,15 +800,15 @@
     },
     {
       "a": [
-        2351,
-        511
+        2459,
+        528
       ],
       "b": [
-        2393,
-        506
+        2484,
+        529
       ],
-      "type": "canal_chill_forbidding",
-      "comment": "Sea of Chill"
+      "type": "",
+      "comment": ""
     },
     {
       "a": [
@@ -860,11 +872,11 @@
     },
     {
       "a": [
-        3826,
-        2106
+        3813,
+        2110
       ],
       "b": [
-        3779,
+        3789,
         2118
       ],
       "type": "canal_araby_coast",
@@ -1016,18 +1028,16 @@
     },
     {
       "a": [
-        5159,
+        5154,
         1536
       ],
       "b": [
-        5134,
-        1534
+        5143,
+        1535
       ],
       "type": "canal_dragon_isles_w",
       "comment": "Dragon Isles",
-      "strait_type": "natural",
-      "land_a_color": "x511B44",
-      "land_b_color": "xFBD0C3"
+      "strait_type": "natural"
     },
     {
       "a": [
@@ -1045,17 +1055,15 @@
     {
       "a": [
         5195,
-        1460
+        1444
       ],
       "b": [
-        5199,
-        1423
+        5198,
+        1433
       ],
       "type": "canal_dragon_isles_n",
       "comment": "Dragon Isles",
-      "strait_type": "natural",
-      "land_a_color": "xC663C2",
-      "land_b_color": "xF7209E"
+      "strait_type": "natural"
     },
     {
       "a": [
@@ -1251,7 +1259,7 @@
     },
     {
       "a": [
-        2385,
+        2383,
         119
       ],
       "b": [
@@ -1335,12 +1343,12 @@
     },
     {
       "a": [
-        2100,
-        349
+        2101,
+        352
       ],
       "b": [
-        2129,
-        375
+        2117,
+        369
       ],
       "type": "sea",
       "comment": "Naggaroth"
@@ -1746,12 +1754,12 @@
     },
     {
       "a": [
-        2473,
-        446
+        2471,
+        444
       ],
       "b": [
-        2448,
-        435
+        2455,
+        431
       ],
       "type": "sea",
       "comment": "Naggaroth"
@@ -1902,30 +1910,15 @@
     },
     {
       "a": [
-        2425,
-        719
+        2428,
+        718
       ],
       "b": [
-        2443,
-        710
+        2438,
+        713
       ],
       "type": "sea",
       "comment": "Naggaroth"
-    },
-    {
-      "a": [
-        5258,
-        2478
-      ],
-      "b": [
-        5308,
-        2493
-      ],
-      "type": "canal_lanka_s",
-      "comment": "Sun Island Southern Coast",
-      "strait_type": "natural",
-      "land_a_color": "x6DE981",
-      "land_b_color": "xACCA18"
     },
     {
       "a": [
@@ -2051,18 +2044,6 @@
     },
     {
       "a": [
-        7247,
-        1230
-      ],
-      "b": [
-        7231,
-        1260
-      ],
-      "type": "canal_rage_s",
-      "comment": "Nippon"
-    },
-    {
-      "a": [
         5239,
         2295
       ],
@@ -2159,17 +2140,15 @@
     },
     {
       "a": [
-        4144,
-        2542
+        4140,
+        2544
       ],
       "b": [
-        4113,
-        2556
+        4114,
+        2551
       ],
       "type": "canal_churning_gulf",
-      "comment": "Churning Gulf",
-      "land_a_color": "x4AA4ED",
-      "land_b_color": "x89D882"
+      "comment": "Churning Gulf"
     },
     {
       "a": [
@@ -2649,11 +2628,11 @@
     },
     {
       "a": [
-        1200,
+        1191,
         1410
       ],
       "b": [
-        1175,
+        1180,
         1410
       ],
       "type": "canal_maelstrom_e",
@@ -2757,12 +2736,12 @@
     },
     {
       "a": [
-        968,
-        1269
+        969,
+        1270
       ],
       "b": [
-        977,
-        1285
+        976,
+        1283
       ],
       "type": "sea",
       "comment": "Maelstrom"
@@ -2781,11 +2760,11 @@
     },
     {
       "a": [
-        994,
+        997,
         1246
       ],
       "b": [
-        1015,
+        1011,
         1248
       ],
       "type": "sea",
@@ -2889,12 +2868,12 @@
     },
     {
       "a": [
-        1072,
-        1435
+        1075,
+        1436
       ],
       "b": [
-        1093,
-        1439
+        1090,
+        1438
       ],
       "type": "sea",
       "comment": "Maelstrom"
@@ -2902,11 +2881,11 @@
     {
       "a": [
         1066,
-        1475
+        1477
       ],
       "b": [
         1068,
-        1493
+        1491
       ],
       "type": "sea",
       "comment": "Maelstrom"
@@ -3046,11 +3025,11 @@
     {
       "a": [
         1003,
-        1292
+        1290
       ],
       "b": [
         1005,
-        1268
+        1270
       ],
       "type": "sea",
       "comment": "Maelstrom"
@@ -3066,6 +3045,18 @@
       ],
       "type": "sea",
       "comment": "Maelstrom"
+    },
+    {
+      "a": [
+        5289,
+        2469
+      ],
+      "b": [
+        5275,
+        2504
+      ],
+      "type": "",
+      "comment": ""
     },
     {
       "a": [
@@ -3129,18 +3120,6 @@
     },
     {
       "a": [
-        2396,
-        271
-      ],
-      "b": [
-        2422,
-        250
-      ],
-      "type": "canal_naggaroth_n2",
-      "comment": "Naggaroth"
-    },
-    {
-      "a": [
         3796,
         3
       ],
@@ -3166,11 +3145,11 @@
     },
     {
       "a": [
-        1027,
+        1040,
         1414
       ],
       "b": [
-        1064,
+        1049,
         1415
       ],
       "type": "canal_maelstrom_w",
@@ -3226,11 +3205,11 @@
     },
     {
       "a": [
-        1128,
+        1126,
         1443
       ],
       "b": [
-        1106,
+        1108,
         1440
       ],
       "type": "sea",
@@ -3238,12 +3217,12 @@
     },
     {
       "a": [
-        1099,
-        1439
+        1100,
+        1436
       ],
       "b": [
-        1104,
-        1421
+        1103,
+        1423
       ],
       "type": "sea",
       "comment": "Maelstrom"
@@ -3278,8 +3257,8 @@
         35
       ],
       "b": [
-        2407,
-        71
+        2409,
+        69
       ],
       "type": "sea",
       "comment": "Land 867"
@@ -3430,12 +3409,12 @@
     },
     {
       "a": [
-        2004,
-        240
+        2000,
+        236
       ],
       "b": [
-        1969,
-        207
+        1972,
+        215
       ],
       "type": "sea",
       "comment": "Naggaroth"
@@ -4014,8 +3993,8 @@
     },
     {
       "a": [
-        2269,
-        549
+        2270,
+        550
       ],
       "b": [
         2293,
@@ -4026,12 +4005,12 @@
     },
     {
       "a": [
-        2332,
-        591
+        2318,
+        612
       ],
       "b": [
-        2315,
-        617
+        2330,
+        594
       ],
       "type": "sea",
       "comment": "Naggaroth"
@@ -4170,11 +4149,11 @@
     },
     {
       "a": [
-        2336,
+        2340,
         588
       ],
       "b": [
-        2362,
+        2358,
         588
       ],
       "type": "sea",
@@ -4194,12 +4173,12 @@
     },
     {
       "a": [
-        1013,
-        1270
+        1019,
+        1273
       ],
       "b": [
-        1045,
-        1286
+        1041,
+        1284
       ],
       "type": "sea",
       "comment": "Maelstrom"
@@ -4237,8 +4216,8 @@
         2412
       ],
       "b": [
-        5244,
-        2394
+        5245,
+        2395
       ],
       "type": "sea",
       "comment": "Stars Archipelago"
@@ -4254,18 +4233,6 @@
       ],
       "type": "sea",
       "comment": "Naggaroth"
-    },
-    {
-      "a": [
-        5274,
-        2350
-      ],
-      "b": [
-        5285,
-        2320
-      ],
-      "type": "canal_stars_sun",
-      "comment": "Meeting of Sun and Stars"
     },
     {
       "a": [
@@ -4338,18 +4305,6 @@
       ],
       "type": "sea",
       "comment": "Maelstrom"
-    },
-    {
-      "a": [
-        3754,
-        2027
-      ],
-      "b": [
-        3737,
-        2067
-      ],
-      "type": "canal_gulf_of_medes",
-      "comment": "Gulf of Medes"
     },
     {
       "a": [
@@ -4474,12 +4429,12 @@
     },
     {
       "a": [
-        3966,
-        718
+        3958,
+        698
       ],
       "b": [
-        3957,
-        695
+        3962,
+        710
       ],
       "type": "canal_manaanspoort",
       "comment": "Manaanspoort"
@@ -4619,11 +4574,11 @@
     {
       "a": [
         4136,
-        954
+        955
       ],
       "b": [
-        4139,
-        961
+        4140,
+        962
       ],
       "type": "canal_aver_t",
       "comment": "River Aver"
@@ -4639,6 +4594,18 @@
       ],
       "type": "sea",
       "comment": "Pfieldorf"
+    },
+    {
+      "a": [
+        5302,
+        2340
+      ],
+      "b": [
+        5264,
+        2330
+      ],
+      "type": "",
+      "comment": ""
     },
     {
       "a": [
@@ -5782,6 +5749,257 @@
       ],
       "type": "sea",
       "comment": "Land 786"
+    },
+    {
+      "a": [
+        1170,
+        1637
+      ],
+      "b": [
+        1158,
+        1657
+      ],
+      "type": "canal_maelstrom_sw",
+      "comment": "Maelstrom"
+    },
+    {
+      "a": [
+        1300,
+        1586
+      ],
+      "b": [
+        1319,
+        1575
+      ],
+      "type": "canal_maelstrom_se",
+      "comment": "Maelstrom"
+    },
+    {
+      "a": [
+        2351,
+        511
+      ],
+      "b": [
+        2393,
+        506
+      ],
+      "type": "canal_chill_forbidding",
+      "comment": "Sea of Chill"
+    },
+    {
+      "a": [
+        3826,
+        2106
+      ],
+      "b": [
+        3779,
+        2118
+      ],
+      "type": "canal_araby_coast",
+      "comment": "Araby Coast"
+    },
+    {
+      "a": [
+        5159,
+        1536
+      ],
+      "b": [
+        5134,
+        1534
+      ],
+      "type": "canal_dragon_isles_w",
+      "comment": "Dragon Isles",
+      "strait_type": "natural",
+      "land_a_color": "xFBD0C3",
+      "land_b_color": "xFC64BB"
+    },
+    {
+      "a": [
+        5195,
+        1460
+      ],
+      "b": [
+        5199,
+        1423
+      ],
+      "type": "canal_dragon_isles_n",
+      "comment": "Dragon Isles",
+      "strait_type": "natural",
+      "land_a_color": "x617950",
+      "land_b_color": "xF7209E"
+    },
+    {
+      "a": [
+        2100,
+        349
+      ],
+      "b": [
+        2129,
+        375
+      ],
+      "type": "sea",
+      "comment": "Naggaroth"
+    },
+    {
+      "a": [
+        2473,
+        446
+      ],
+      "b": [
+        2448,
+        435
+      ],
+      "type": "sea",
+      "comment": "Naggaroth"
+    },
+    {
+      "a": [
+        2425,
+        719
+      ],
+      "b": [
+        2443,
+        710
+      ],
+      "type": "sea",
+      "comment": "Naggaroth"
+    },
+    {
+      "a": [
+        5258,
+        2478
+      ],
+      "b": [
+        5308,
+        2493
+      ],
+      "type": "canal_lanka_s",
+      "comment": "Sun Island Southern Coast",
+      "strait_type": "natural",
+      "land_a_color": "x689B1A",
+      "land_b_color": "xACCA18"
+    },
+    {
+      "a": [
+        7247,
+        1230
+      ],
+      "b": [
+        7231,
+        1260
+      ],
+      "type": "canal_rage_s",
+      "comment": "Nippon"
+    },
+    {
+      "a": [
+        4144,
+        2542
+      ],
+      "b": [
+        4113,
+        2556
+      ],
+      "type": "canal_churning_gulf",
+      "comment": "Churning Gulf",
+      "land_a_color": "x4AA4ED",
+      "land_b_color": "x81CE7A"
+    },
+    {
+      "a": [
+        1200,
+        1410
+      ],
+      "b": [
+        1175,
+        1410
+      ],
+      "type": "canal_maelstrom_e",
+      "comment": "Maelstrom"
+    },
+    {
+      "a": [
+        1027,
+        1414
+      ],
+      "b": [
+        1064,
+        1415
+      ],
+      "type": "canal_maelstrom_w",
+      "comment": "Maelstrom"
+    },
+    {
+      "a": [
+        2004,
+        240
+      ],
+      "b": [
+        1969,
+        207
+      ],
+      "type": "sea",
+      "comment": "Naggaroth"
+    },
+    {
+      "a": [
+        2332,
+        591
+      ],
+      "b": [
+        2315,
+        617
+      ],
+      "type": "sea",
+      "comment": "Naggaroth"
+    },
+    {
+      "a": [
+        1013,
+        1270
+      ],
+      "b": [
+        1045,
+        1286
+      ],
+      "type": "sea",
+      "comment": "Maelstrom"
+    },
+    {
+      "a": [
+        5274,
+        2350
+      ],
+      "b": [
+        5285,
+        2320
+      ],
+      "type": "canal_stars_sun",
+      "comment": "Meeting of Sun and Stars"
+    },
+    {
+      "a": [
+        3754,
+        2027
+      ],
+      "b": [
+        3737,
+        2067
+      ],
+      "type": "canal_gulf_of_medes",
+      "comment": "Gulf of Medes"
+    },
+    {
+      "a": [
+        3966,
+        718
+      ],
+      "b": [
+        3957,
+        695
+      ],
+      "type": "canal_manaanspoort",
+      "comment": "Manaanspoort"
     }
   ]
 }

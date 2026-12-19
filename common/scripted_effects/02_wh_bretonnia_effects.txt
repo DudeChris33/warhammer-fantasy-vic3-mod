@@ -85,6 +85,7 @@ wh_promote_knight_of_the_realm = {
 	if = {
 		limit = { has_trait = wh_knight_errant }
 		add_trait = wh_knight_of_the_realm
+		remove_variable = wh_knight_service_years  # [#14216] every road clears the service count
 	}
 }
 
@@ -133,7 +134,8 @@ wh_grail_quest_end = {
 
 # #12198 -------------------------------------------------------------------------------------------------------------
 # Feuds and incidents: how the King settles a feud between two dukes (wh_bretonnia_feuds.1-.4) and the yearly
-# tournament (wh_bretonnia_feuds.10). Triggers are in 07_wh_bretonnia_triggers.txt (# #12198); modifiers in
+# tournament (the journal je_wh_bretonnia_tournament since #14177, which retired wh_bretonnia_feuds.10; # #14177 below
+# this section). Triggers are in 07_wh_bretonnia_triggers.txt (# #12198); modifiers in
 # common/static_modifiers/wh_bretonnia_feuds_modifiers.txt. Canon: trial by combat is the one lawful sword between
 # knights; Louen holds four tournaments a year (as the epic dossier cites them). Every number is INVENTED (Chris,
 # 2026-12-05: "Accept as written"). The two dukes are scope:wh_feud_a and scope:wh_feud_b, and these effects read those
@@ -328,6 +330,57 @@ wh_orcs_hold_the_walls = {
 	}
 }
 
+# #14177 -------------------------------------------------------------------------------------------------------------
+# The King's Tournament as a journal (common/journal_entries/wh_bretonnia_feuds.txt; buttons in
+# common/scripted_buttons/wh_bretonnia_feuds_buttons.txt). These effects are the bodies of the retired event
+# wh_bretonnia_feuds.10, moved as they were: held (.10.a) costs 0.1% of GDP, every duke -3 liberty desire and one
+# festering feud ends; skipped (.10.b) every duke +1 (#14127; Chris, 2026-12-16 13:57: "0.1% of gdp, liberty desire
+# should increase by +1 not 5"). Off is the skip. A year at war does nothing (Chris, 21:20: "tournament should not happen
+# while at war"; 23:31: a war year is not a skip). Section placed after #12198's, whose tournament it replaces.
+# Effects confirmed in docs/effects.log: add_treasury (557), add_liberty_desire (286), every_country (1400). Triggers
+# confirmed in docs/triggers.log: is_at_war (3620), has_variable (3279), any_country (169).
+
+# Country scope (the King), from the journal's on_yearly_pulse each 1 January. Nothing with no duke to invite, nothing at
+# war, and nothing from an old crown holder's copy that has not closed yet (wh_holds_bretonnian_crown), so the realm
+# gets one tournament a year.
+wh_tournament_yearly = {
+	if = {
+		limit = {
+			wh_holds_bretonnian_crown = yes
+			any_country = { wh_is_bretonnian_duke = yes }
+			is_at_war = no
+		}
+		if = {
+			limit = { has_variable = wh_tournament_off }
+			wh_tournament_skipped = yes
+		}
+		else = {
+			wh_tournament_held = yes
+		}
+	}
+}
+
+# Country scope (the King). The tournament is held (was wh_bretonnia_feuds.10.a).
+wh_tournament_held = {
+	add_treasury = {
+		value = money_amount_multiplier_more_large	# [#14127] 0.1% of GDP
+		multiply = -1
+	}
+	every_country = {
+		limit = { wh_is_bretonnian_duke = yes }
+		add_liberty_desire = -3
+	}
+	wh_feud_tournament_clear = yes
+}
+
+# Country scope (the King). No tournament this year (was wh_bretonnia_feuds.10.b).
+wh_tournament_skipped = {
+	every_country = {	# [#14127] the same dukes a tournament would calm
+		limit = { wh_is_bretonnian_duke = yes }
+		add_liberty_desire = 1
+	}
+}
+
 # #12199 -------------------------------------------------------------------------------------------------------------
 # The Redemption of Mousillon: the King's Cordon (common/journal_entries/wh_bretonnia_mousillon.txt,
 # events/wh_bretonnia/wh_bretonnia_mousillon_events.txt, modifiers in
@@ -336,7 +389,8 @@ wh_orcs_hold_the_walls = {
 # question 2187 (2026-12-11): "the king should have to pay for it (or pass the payment off to the dules), but there
 # shouldnt be a progress bar. instead, the king and his dukes should get a decaying defensive bonus at the start of any
 # war declared on them by mousillon". The price of passing it (Chris, 2026-12-11 11:30): "relations hit and liberty
-# desire increase". Mousillon is lawless (#13372); there is no stirring and no breakout. Every number is INVENTED.
+# desire increase". Mousillon is lawless (#13372); there is no stirring and no breakout. [#14212] The Redemption itself comes
+# through Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed). Every number is INVENTED.
 # Effects confirmed in docs/effects.log: every_country (1400), add_modifier (its is_decaying in vanilla's shape,
 # japan_decisions.txt:50), remove_modifier, set_global_variable, trigger_event. Triggers confirmed in
 # docs/triggers.log: has_modifier (2749), the guard before every
@@ -425,7 +479,7 @@ wh_cordon_lift = {
 }
 
 # Country scope (the crown holder). [#13393] Mousillon has started a war on the King or a duke while the Cordon stands
-# (wh_mousillon_cordon_on_war_start, common/on_actions/wh_bretonnia_mousillon_on_actions.txt; #7825 calls it directly):
+# (wh_mousillon_cordon_on_war_start, common/on_actions/wh_bretonnia_mousillon_on_actions.txt; for #7825's war too, #14277):
 # the King and every duke get "The Cordon Holds", fading to nothing over 180 days (INVENTED magnitude and length; the
 # decay is vanilla's shape, japan_decisions.txt:50). [#14100] The event wh_bretonnia_mousillon.9 gives it, in its
 # option .9.a, not this effect (Chris, 2026-12-16): every crown or duke country gets the event, as a popup for the King
@@ -458,29 +512,29 @@ wh_cordon_holds = {
 	}
 }
 
-# Part 2 (phase 3 and ending 4a). Chris, 2026-12-05 ("Build as recommended"): an Errantry War on Mousillon is the
-# Redemption, once exempt from the ten-year wait; won, the King may restore Mousillon as the fourteenth dukedom under a
-# new duke on MOU (not land handed to a neighbour). Effects confirmed in docs/effects.log: create_country,
+# Part 2 (ending 4a). Chris, 2026-12-05 ("Build as recommended"): the King may restore Mousillon as the fourteenth
+# dukedom under a new duke on MOU (not land handed to a neighbour). [#14212] The Redemption comes through
+# Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed): then an Errantry War on Mousillon
+# is marked the Redemption (event .5) and its spoils may restore the duchy (wh_errantry_war.20 (e)). The waiver of the
+# ten-year wait is gone (Chris, 2026-12-17 09:54); otherwise a won Errantry War on Mousillon is an ordinary conquest. Effects confirmed in docs/effects.log: create_country,
 # set_state_religion (4887, #13011), add_primary_culture (370, #13011),
 # create_character (892, #13011; its on_created runs add_trait, 549), create_diplomatic_pact, random_scope_state, transfer_character, set_character_as_ruler,
 # set_global_variable, remove_modifier, add_modifier, trigger_event, set_variable.
 
-# Country scope (the King), from wh_errantry_war_begin when the foe is Mousillon. Phase 3: the exemption is spent if it
-# was needed, and the war is marked as the Redemption (the journal's status, the grace in wh_errantry_war_close).
+# Country scope (the King), from wh_errantry_war_begin when the foe is Mousillon and [#14212] Mallobaude has failed to
+# start his war (wh_mallobaude_has_failed). Phase 3: the war is marked as the Redemption (the journal's status, the
+# grace in wh_errantry_war_close). [#14212] The waiver-spent branch is gone with the waiver.
 wh_mousillon_redemption_begins = {
-	if = {
-		limit = { has_global_variable = wh_errantry_war_cooldown }
-		set_global_variable = wh_mousillon_exemption_used
-	}
 	set_global_variable = wh_mousillon_redemption_war
 	trigger_event = { id = wh_bretonnia_mousillon.5 popup = yes }
 }
 
-# Country scope (the King), wh_errantry_war.20's Redemption option or [#14105] the hidden wh_bretonnia_mallobaude.15
-# after the King's goal wh_redeem_mousillon (both behind wh_may_redeem_mousillon). Ending 4a: Castle
+# Country scope (the King), wh_errantry_war.20's Redemption option ([#14212] once Mallobaude has failed) or [#14105] the
+# hidden wh_bretonnia_mallobaude.15 after the King's goal wh_redeem_mousillon (both behind wh_may_redeem_mousillon).
+# Ending 4a: Castle
 # Mousillon is given to a new Mousillon, made with the free tag as vanilla's Portugal decision makes Spain
 # (ip4_portugal_decisions.txt:233), bound to the crown as a Dukedom, ruled by the King's most decorated knight (else a new
-# Bretonnian Knight of the Realm, #13011), of the Lady's faith and Bretonnian beside its own Mousillon culture (#13011), and given #12202's claim on old Mousillon (Lyonesse keeps it unless it grants it back: #14194, 63_wh_mousillon_old_land.txt). Any other
+# Bretonnian Knight of the Realm, #13011), of the Lady's faith and Bretonnian beside its own Mousillon culture (#13011), and given #12202's claim on old Mousillon; [#14254] the restorer then hands over the realm's part of it, once ever (wh_bretonnia_mousillon.10); [#14255] the restorer and the new duke each get the journal "Rebuilding Mousillon" (je_wh_bretonnia_rebuilding_mousillon, add_journal_entry: docs/effects.log:270), once ever. Any other
 # land the war won stays with the crown. wh_mousillon_restored closes the journal's 4a outcome.
 wh_mousillon_restore = {
 	save_scope_as = wh_mousillon_restorer
@@ -538,6 +592,19 @@ wh_mousillon_restore = {
 				}
 			}
 			set_global_variable = wh_mousillon_restored	# [#14105] the King's "Mousillon Redeemed" is given by .6's answer (Chris, 13:34)
+			if = {	# [#14254] the restorer hands old Mousillon to the new duke, once ever: wh_bretonnia_mousillon.10
+				limit = { NOT = { has_global_variable = wh_mousillon_old_land_given } }
+				set_global_variable = wh_mousillon_old_land_given
+				trigger_event = { id = wh_bretonnia_mousillon.10 popup = yes }
+			}
+			if = {	# [#14255] the restorer and the new duke each get "Rebuilding Mousillon", once ever
+				limit = { NOT = { has_global_variable = wh_mousillon_rebuilding_begun } }
+				set_global_variable = wh_mousillon_rebuilding_begun
+				add_journal_entry = { type = je_wh_bretonnia_rebuilding_mousillon }
+				scope:wh_mousillon_redeemed = {
+					add_journal_entry = { type = je_wh_bretonnia_rebuilding_mousillon }
+				}
+			}
 		}
 	}
 	wh_errantry_spoils_clear = yes
@@ -558,7 +625,9 @@ wh_mousillon_restore = {
 # Knights Return" (wh_errantry_war.3's option, #13590), so victory reads before spoils. Every won war fires .3 (the journal's won outcome, or
 # on_demand_accepted), and only a won war's goal (41_wh_errantry_conquest.txt on_enforced) sets wh_errantry_spoils.
 wh_errantry_war_spoils = {
-	trigger_event = { id = wh_errantry_war.13 days = 2 }	# [#12697] a petitioned war that took nothing forgets its petitioner
+	hidden_effect = {	# [#14178] .13 is hidden: shown, its empty name read "Triggers the Event  in 2 days"
+		trigger_event = { id = wh_errantry_war.13 days = 2 }	# [#12697] a petitioned war that took nothing forgets its petitioner
+	}
 }
 
 # Country scope (the King). The spoils are settled: every marker in the world comes off, not only the King's, so a state
@@ -712,7 +781,7 @@ wh_errantry_found_realm = {
 	wh_errantry_spoils_clear = yes
 }
 
-# Country scope (the King); needs scope:wh_errantry_grantee. Options (c) and (d): every spoils state he holds goes to the
+# Country scope (the King); needs scope:wh_errantry_grantee. Option (c) ([#14136]: (d) is gone): every spoils state goes to the
 # duke, who is told (wh_errantry_war.21, row C).
 wh_errantry_grant_spoils = {
 	every_scope_state = {
@@ -1048,8 +1117,11 @@ wh_errantry_war_begin = {
 	}
 	trigger_event = { id = wh_errantry_war.1 popup = yes }
 	trigger_event = { id = wh_errantry_war.2 days = 90 popup = yes }
-	if = {	# [#12199] an Errantry War on Mousillon is the Redemption (phase 3)
-		limit = { c:MOU ?= scope:wh_errantry_war_foe }
+	if = {	# [#12199] an Errantry War on Mousillon is the Redemption (phase 3), [#14212] once Mallobaude has failed
+		limit = {
+			c:MOU ?= scope:wh_errantry_war_foe
+			wh_mallobaude_has_failed = yes
+		}
 		wh_mousillon_redemption_begins = yes
 	}
 }
@@ -1061,8 +1133,12 @@ wh_errantry_war_begin = {
 # those whose price he paid and any he swayed; row 6),
 # "Answered the King's Call". Nothing once the war is over (wh_errantry_war_close removes wh_errantry_war_at_war), so a
 # late answer leaves no timeless modifier behind; wh_errantry_war_close still takes both off. Refreshed, not stacked
-# (#13004). Confirmed: add_modifier (docs/effects.log:330), remove_modifier (4301), every_direct_subject (1436);
-# has_global_variable (docs/triggers.log:2548), has_modifier (2752), has_war_with (3314).
+# (#13004). Confirmed: add_modifier (docs/effects.log:330), remove_modifier (4301), every_direct_subject (1434);
+# has_global_variable (docs/triggers.log:2548), has_modifier (2749), has_war_with (3312).
+# [#14178] Chris, 2026-12-16 21:20: the proclamation "should only show the buff given to the country that is getting the
+# event". The King's tooltip shows his own modifier and how long it lasts; each duke's "Answered the King's Call" comes
+# from his own event, wh_errantry_war.5, fired out of sight. Confirmed: custom_tooltip (docs/effects.log:1176),
+# hidden_effect (1964), trigger_event (5079).
 wh_errantry_war_rally = {
 	if = {
 		limit = { has_global_variable = wh_errantry_war_at_war }
@@ -1071,16 +1147,15 @@ wh_errantry_war_rally = {
 			remove_modifier = wh_errantry_war_proclaimed
 		}
 		add_modifier = { name = wh_errantry_war_proclaimed }
-		every_direct_subject = {
-			limit = {
-				wh_is_bretonnian_duke = yes
-				has_war_with = scope:wh_errantry_war_foe
+		custom_tooltip = wh_errantry_war_until_end_tt	# [#14178]
+		hidden_effect = {	# [#14178]
+			every_direct_subject = {
+				limit = {
+					wh_is_bretonnian_duke = yes
+					has_war_with = scope:wh_errantry_war_foe
+				}
+				trigger_event = { id = wh_errantry_war.5 popup = yes }
 			}
-			if = {
-				limit = { has_modifier = wh_errantry_war_answered }
-				remove_modifier = wh_errantry_war_answered
-			}
-			add_modifier = { name = wh_errantry_war_answered }
 		}
 	}
 }
@@ -1104,6 +1179,10 @@ wh_errantry_war_close = {
 	if = {
 		limit = { has_modifier = wh_errantry_war_proclaimed }
 		remove_modifier = wh_errantry_war_proclaimed
+	}
+	if = {	# [#14180] the knights' Rash for Glory (wh_errantry_war.2) ends with the war
+		limit = { has_modifier = wh_errantry_knights_flock }
+		remove_modifier = wh_errantry_knights_flock
 	}
 	every_country = {
 		limit = { has_modifier = wh_errantry_war_answered }
@@ -1395,7 +1474,7 @@ wh_assign_bretonnia_state_names = {
 
 # [#12202] Country scope (MOU, restored). Row 6, the loremaster's verdict (2026-12-04, medium confidence): Lyonesse keeps
 # old Mousillon (annexed after 1814: Barons of the Dead p10; Lyonen-ruled in 2502: Knights of the Grail pp74-76), and a
-# restored Mousillon gains only a claim on it, INVENTED; [#14194] it may ask the holder for it (63_wh_mousillon_old_land.txt). Called by #12199's ending 4a (wh_mousillon_restore).
+# restored Mousillon gains a claim on it, INVENTED; [#14254] the land the realm holds there is handed over once, by the restorer's wh_bretonnia_mousillon.10. Called by #12199's ending 4a (wh_mousillon_restore).
 wh_mousillon_restoration_claim = {
 	save_scope_as = wh_restored_mousillon
 	s:STATE_MOUSILLON = {
@@ -2094,33 +2173,53 @@ wh_mallobaude_grows_old = {
 # clear_global_variable_list (773), every_in_global_list (1458), remove_list_global_variable (4269). Triggers:
 # has_variable (docs/triggers.log:3277, any scope), is_target_in_global_variable_list (4976).
 # [#14129] With join_overlord_wars = no the dukes are joined to the war by script (join_war, 1994; has_war_with,
-# docs/triggers.log:3314). The play is a war from its first day, so the play-start hook leaves it alone.
+# docs/triggers.log:3314). The play-start hook leaves this play alone: .11 joins each duke.
 # [#14198] Each duke joins when he answers the Serpent's offer (.11), not at the opening (Chris, DM 1568, 2026-12-16
 # 21:48: "dukes that side with mallobaude don't actually join his side of the war"): join_war cannot move a country
 # already in the war, so a duke joined to the King's side at the declaration stayed there when he swore. .11.a stands
 # with the King (wh_mallobaude_duke_stands), .11.b rides with Mallobaude (wh_mallobaude_duke_sworn).
+# [#14277] The war opens as a play (escalation 50): a duke who answers while it is a play backs his side of it
+# (add_target_backers, docs/effects.log:456; add_initiator_backers, :244), one who answers once it is a war joins by
+# join_war as before. Trigger is_war (docs/triggers.log:5132, diplomatic play scope).
 
-# Country scope (Mousillon). The war opens: the Cordon holds on the King and every duke, each Dukedom of the crown is
-# asked a day later (.11), Mousillon is offered the Blood Kiss 60 days in (.12) and Athel Loren is asked 90 days in
-# (.13). Each delayed event checks the war still runs. [#13849] So each is queued after the play is made: the engine
-# drops a delayed event whose trigger is false when it is queued, even when it would be true on the day it fires
-# (vanilla common/on_actions/_on_actions.md:60, for on_action delays; inferred for trigger_event). Queued before the
-# play, .11 never reached a duke (load 5, row W2).
+# Country scope (Mousillon). He declares: [#14277] the war opens as a diplomatic play at escalation 50, not a war (Chris,
+# DM 1568, 2026-12-17 14:20: "mallobaudes war should not be a war immediately, but a standard diplomatic play so that
+# the dukes have time to pick a side. if you want it faster you can make it start at a certain escalation level, but it
+# should remain a play before going to a war for at least as long as it takes for the dukes to pick sides"; INVENTED:
+# 50, about 50 days at vanilla's +1 a day, 00_defines.txt, as vanilla's sepoy mutiny opens at 80 with no war,
+# 00_sepoy_mutiny_scripted_effects.txt:474-479). Each Dukedom of the crown is asked a day later (.11) and joins a side
+# of the play. The play becomes a war by escalation; the war's start gives the Cordon (wh_mousillon_cordon_on_war_start)
+# and queues the Blood Kiss and the Forest (wh_mallobaude_war_begins). Each delayed event checks the play still runs.
+# [#13849] So each is queued after the play is made: the engine drops a delayed event whose trigger is false when it is
+# queued, even when it would be true on the day it fires (vanilla common/on_actions/_on_actions.md:60, for on_action
+# delays; inferred for trigger_event). Queued before the play, .11 never reached a duke (load 5, row W2).
 wh_mallobaude_declares = {
 	set_global_variable = wh_mallobaude_war_declared
 	clear_global_variable_list = wh_elves_reparations_owed	# [#14105] a claim never outlives its war
 	save_scope_as = wh_mallobaude_realm
 	global_var:wh_bretonnian_crown_holder ?= {
 		save_scope_as = wh_mallobaude_foe
-		wh_cordon_holds = yes
 		trigger_event = { id = wh_bretonnia_mallobaude.10 popup = yes }
+	}
+	# [#14179] The start truce with the crown and the dukes (common/history/diplomacy/00_truces.txt) ends the day he
+	# declares (Chris's "yes", #14179 comment 296266). Read from scope:wh_mallobaude_realm, not root: PILOT R-H calls this from
+	# Couronne's decision, where root is Couronne (load 10, row DJ2). has_truce_with, docs/triggers.log:3242; end_truce, docs/effects.log:1311.
+	every_country = {
+		limit = {
+			OR = {
+				wh_holds_bretonnian_crown = yes
+				wh_is_bretonnian_duke = yes
+			}
+			has_truce_with = scope:wh_mallobaude_realm
+		}
+		end_truce = scope:wh_mallobaude_realm
 	}
 	if = {
 		limit = { exists = scope:wh_mallobaude_foe }
 		create_diplomatic_play = {
 			type = dp_wh_mallobaude_war
 			target_country = scope:wh_mallobaude_foe
-			war = yes
+			escalation = 50	# [#14277] a play, not a war (was: war = yes)
 		}
 		random_diplomatic_play = {	# [#14105] the King's goal: conquer Mousillon and restore it (wh_redeem_mousillon)
 			limit = { is_diplomatic_play_type = dp_wh_mallobaude_war }
@@ -2138,6 +2237,13 @@ wh_mallobaude_declares = {
 		}
 	}
 	trigger_event = { id = wh_bretonnia_mallobaude.10 popup = yes }
+}
+
+# Country scope (Mousillon), from dp_wh_mallobaude_war's on_war_begins (02_wh_bretonnia_plays.txt). [#14277] The war's
+# clock counts from its first day, not the play's opening (Chris, as quoted at wh_bretonnia_mallobaude_events.txt .12 and
+# .13: the Blood Kiss "60 days into the war", the Forest "90 days into the war"): Mousillon is offered the Blood Kiss 60
+# days in (.12) and Athel Loren is asked 90 days in (.13). The play exists here, so #13849's queue rule holds.
+wh_mallobaude_war_begins = {
 	trigger_event = { id = wh_bretonnia_mallobaude.12 days = 60 popup = yes }
 	every_country = {
 		limit = {
@@ -2159,7 +2265,8 @@ wh_mallobaude_declares = {
 # Q2, annexed at once). He is freed and branded a traitor (wh_mark_ducal_treason), marked sworn for this war (the
 # country variable wh_sworn_to_mallobaude: wh_mallobaude_victory annexes him, wh_mallobaude_war_released clears it) and
 # his ruler marked an oathbreaker (the man, never cleared: wh_restore_dukedom's on_enforced reads it, Chris 13:13). He
-# joins the war on Mousillon's side, and the King the war is on holds the existing wh_restore_dukedom on him.
+# joins Mousillon's side (a backer while it is still a play, by join_war once it is a war; #14277), and the King the
+# war is on holds the existing wh_restore_dukedom on him.
 wh_mallobaude_duke_sworn = {
 	save_scope_as = wh_mallobaude_sworn_duke
 	make_independent = yes
@@ -2175,10 +2282,21 @@ wh_mallobaude_duke_sworn = {
 				exists = scope:wh_mallobaude_serpent
 				exists = scope:wh_mallobaude_king
 			}
-			war ?= {
-				join_war = {
-					target = scope:wh_mallobaude_sworn_duke
-					side = scope:wh_mallobaude_serpent
+			if = {	# [#14277] still a play: he backs Mousillon in it
+				limit = {
+					is_war = no
+					scope:wh_mallobaude_sworn_duke = {
+						NOT = { is_diplomatic_play_participant_with = scope:wh_mallobaude_serpent }
+					}
+				}
+				add_initiator_backers = { scope:wh_mallobaude_sworn_duke }
+			}
+			else = {
+				war ?= {
+					join_war = {
+						target = scope:wh_mallobaude_sworn_duke
+						side = scope:wh_mallobaude_serpent
+					}
 				}
 			}
 			add_war_goal = {
@@ -2190,8 +2308,9 @@ wh_mallobaude_duke_sworn = {
 	}
 }
 
-# Country scope (a Dukedom of the crown). [#14198] He stands by the King (.11.a): he joins the war on the side of the
-# play's target, the King Mallobaude declared on, even if the crown has since passed, as wh_mallobaude_elves_ride does.
+# Country scope (a Dukedom of the crown). [#14198] He stands by the King (.11.a): he joins the side of the play's
+# target, the King Mallobaude declared on, even if the crown has since passed, as wh_mallobaude_elves_ride does; a
+# backer while it is still a play, by join_war once it is a war (#14277).
 # Not before he answers: join_war cannot move a country already in the war, so a duke joined at the declaration could
 # not ride with the Serpent. Guarded as vanilla's 44_enforce_military_access.txt:19-26 (not yet a participant) and as
 # #14129's loop was (a Bretonnian duke, not at war with Mousillon). is_war_participant: docs/triggers.log:5139.
@@ -2210,12 +2329,23 @@ wh_mallobaude_duke_stands = {
 					NOT = { has_war_with = scope:wh_mallobaude_serpent }
 				}
 			}
-			war ?= {
-				if = {
-					limit = { NOT = { is_war_participant = scope:wh_mallobaude_loyal_duke } }
-					join_war = {
-						target = scope:wh_mallobaude_loyal_duke
-						side = scope:wh_mallobaude_king
+			if = {	# [#14277] still a play: he backs the King in it
+				limit = {
+					is_war = no
+					scope:wh_mallobaude_loyal_duke = {
+						NOT = { is_diplomatic_play_participant_with = scope:wh_mallobaude_king }
+					}
+				}
+				add_target_backers = { scope:wh_mallobaude_loyal_duke }
+			}
+			else = {
+				war ?= {
+					if = {
+						limit = { NOT = { is_war_participant = scope:wh_mallobaude_loyal_duke } }
+						join_war = {
+							target = scope:wh_mallobaude_loyal_duke
+							side = scope:wh_mallobaude_king
+						}
 					}
 				}
 			}
@@ -2315,7 +2445,10 @@ wh_mallobaude_elves_ride = {
 # left alone (#7825 review).
 # [#13850] The crown is broken by conquest: wh_bretonnian_crown_conquered (30 days) makes "The Realm Is Broken"
 # (wh_bretonnia_succession.8) read .8.d_conquest. Effect: set_global_variable (docs/effects.log:4623).
+# [#14105] The dukes are annexed by scope:wh_mallobaude_victor, not root: PILOT R-K calls this from the player's decision,
+# where root is the player (load 10, L5), as #14179 reads scope:wh_mallobaude_realm.
 wh_mallobaude_victory = {
+	save_scope_as = wh_mallobaude_victor
 	if = {
 		limit = { scope:target_country = { wh_holds_bretonnian_crown = yes } }
 		set_global_variable = { name = wh_bretonnian_crown_conquered days = 30 }	# [#13850] .8 reads the conquest text
@@ -2342,7 +2475,7 @@ wh_mallobaude_victory = {
 			is_subject = no
 		}
 		save_scope_as = wh_mallobaude_taken_duke
-		root = { annex = scope:wh_mallobaude_taken_duke }
+		scope:wh_mallobaude_victor = { annex = scope:wh_mallobaude_taken_duke }
 	}
 	every_country = {	# [#14105] a marked duke still held of someone was not taken: the mark never outlives this victory
 		limit = { has_variable = wh_stood_against_mallobaude }
@@ -2378,10 +2511,11 @@ wh_mallobaude_war_released = {
 # Country scope (the King, the holder of wh_redeem_mousillon, 44_wh_redeem_mousillon.txt); scope:target_country is
 # Mousillon. [#14105] Chris, 2026-12-16 10:44: "for the king to conquer mousillon (and thus do the restoration)". He
 # annexes Mousillon (kind = custom, so no engine annexation runs), and a day later the hidden
-# wh_bretonnia_mallobaude.15 marks Castle Mousillon as spoils and restores the duchy through wh_mousillon_restore, as
-# the Errantry War's spoils do (wh_errantry_war.20 (e)): Mousillon is surely gone by then (wh_may_redeem_mousillon).
-# The Cordon journal's ending 4a and wh_bretonnia_mousillon.6 follow. The thirty-day grace keeps
-# wh_mousillon_cordon_stands true in the day between the annexation and .15, as the Errantry road does (Marco, comment 294561).
+# wh_bretonnia_mallobaude.15 marks Castle Mousillon as spoils and restores the duchy through wh_mousillon_restore:
+# Mousillon is surely gone by then (wh_may_redeem_mousillon). [#14212] The Redemption comes through
+# Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed); the Errantry War's spoils option
+# (e) restores it the same way. The Cordon journal's ending 4a and wh_bretonnia_mousillon.6 follow. The thirty-day
+# grace keeps wh_mousillon_cordon_stands true in the day between the annexation and .15 (Marco, comment 294561).
 wh_mallobaude_redeemed = {
 	set_global_variable = { name = wh_mousillon_redemption_grace days = 30 }
 	annex = scope:target_country
@@ -2446,7 +2580,8 @@ wh_dukes_welcome_new_king = {
 # Diplomatic play scope, from on_diplomatic_play_started (wh_bretonnia_dukes_on_play_started), with scope:initiator and
 # scope:target. (a) A play against the crown holder: every loyal Dukedom of his that is not the attacker and not already
 # in the play backs him. Mallobaude's war is left to .11: each duke joins it when he answers the Serpent's offer
-# (wh_mallobaude_duke_stands or wh_mallobaude_duke_sworn; #14198; the play is a war from its first day). (b) An
+# (wh_mallobaude_duke_stands or wh_mallobaude_duke_sworn; #14198), as a backer in the play, or by join_war once it is
+# a war (#14277). (b) An
 # Errantry War: every AI Dukedom of the King not already in it weighs the summons (wh_errantry_duke_weigh_summons);
 # the willing back him at once, the rest stay undecided and may ask his price by reverse sway
 # (common/ai_strategies/00_default_strategy.txt, [#14129]). Player dukes decide in the play.
@@ -2556,4 +2691,31 @@ wh_errantry_duke_weigh_summons = {
 		}
 		change_variable = { name = wh_errantry_willingness subtract = 1 }
 	}
+}
+
+# #14216 The service road to Knight of the Realm. A Knight Errant general counts his years of command in the
+# character variable wh_knight_service_years; ten without a lost battle make him a Knight of the Realm (10 INVENTED:
+# the Errantry War's ten-year wait, Chris's #14246 ruling 4). A lost battle wipes the count; leaving command keeps it.
+# Called from common/on_actions/wh_bretonnia_grail_quest_on_actions.txt. Keys confirmed in docs/: effects.log
+# change_variable :649, set_variable :4625, remove_variable :4230; triggers.log has_variable :2550, has_trait,
+# has_role_of_type :3030, commander_rank :1265; event target owner.
+
+# Character scope. One more year of service; at ten he is promoted (wh_promote_knight_of_the_realm clears the count).
+wh_knight_serves_a_year = {
+	if = {
+		limit = { has_variable = wh_knight_service_years }
+		change_variable = { name = wh_knight_service_years add = 1 }
+	}
+	else = {
+		set_variable = { name = wh_knight_service_years value = 1 }
+	}
+	if = {
+		limit = { var:wh_knight_service_years >= 10 }
+		wh_promote_knight_of_the_realm = yes
+	}
+}
+
+# Character scope. He lost a battle in command: his service starts again from nothing.
+wh_knight_service_broken = {
+	remove_variable = wh_knight_service_years
 }

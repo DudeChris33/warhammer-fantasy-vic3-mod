@@ -1982,15 +1982,6 @@
    "owner": "placeholder",
    "scope": "placeholder"
   },
-  "STATE_LAND_026": {
-   "id": 26,
-   "naming_anchor": [
-    2309,
-    576
-   ],
-   "owner": "unowned",
-   "scope": "drawn"
-  },
   "STATE_LAND_027": {
    "id": 27,
    "naming_anchor": [
@@ -2140,15 +2131,6 @@
    "naming_anchor": [
     1072,
     893
-   ],
-   "owner": "unowned",
-   "scope": "drawn"
-  },
-  "STATE_LAND_430": {
-   "id": 430,
-   "naming_anchor": [
-    2434,
-    469
    ],
    "owner": "unowned",
    "scope": "drawn"
@@ -3824,15 +3806,6 @@
    "owner": "RAS",
    "scope": "drawn"
   },
-  "STATE_RUIN_S_END": {
-   "id": 576,
-   "naming_anchor": [
-    4940,
-    1444
-   ],
-   "owner": "unowned",
-   "scope": "drawn"
-  },
   "STATE_SARTOSA": {
    "id": 111,
    "naming_anchor": [
@@ -4189,15 +4162,6 @@
    "naming_anchor": [
     4060,
     1496
-   ],
-   "owner": "unowned",
-   "scope": "drawn"
-  },
-  "STATE_SOUTH_DARKLANDS": {
-   "id": 253,
-   "naming_anchor": [
-    4693,
-    1460
    ],
    "owner": "unowned",
    "scope": "drawn"

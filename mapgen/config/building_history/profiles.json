@@ -14,8 +14,6 @@
  "archetypes": {
   "imperial_rich": {
    "admin": 1,
-   "barracks_levels": 4,
-   "barracks_states": 2,
    "construction": 1,
    "port_level": 1,
    "port_states": 2,
@@ -34,8 +32,6 @@
   },
   "imperial_frontier": {
    "admin": 1,
-   "barracks_levels": 4,
-   "barracks_states": 2,
    "construction": 1,
    "port_level": 1,
    "port_states": 1,
@@ -54,8 +50,6 @@
   },
   "merchant_city_state": {
    "admin": 1,
-   "barracks_levels": 2,
-   "barracks_states": 1,
    "construction": 1,
    "port_level": 2,
    "port_states": 2,
@@ -74,8 +68,6 @@
   },
   "halfling_shire": {
    "admin": 0,
-   "barracks_levels": 1,
-   "barracks_states": 1,
    "construction": 1,
    "port_level": 0,
    "port_states": 0,
@@ -92,8 +84,6 @@
   },
   "vampire_realm": {
    "admin": 1,
-   "barracks_levels": 3,
-   "barracks_states": 2,
    "construction": 1,
    "port_level": 1,
    "port_states": 1,
@@ -112,8 +102,6 @@
   },
   "bretonnian_duchy": {
    "admin": 1,
-   "barracks_levels": 3,
-   "barracks_states": 2,
    "construction": 1,
    "port_level": 1,
    "port_states": 1,
@@ -132,8 +120,6 @@
   },
   "bretonnian_port_duchy": {
    "admin": 1,
-   "barracks_levels": 3,
-   "barracks_states": 2,
    "construction": 1,
    "port_level": 2,
    "port_states": 2,
@@ -152,24 +138,20 @@
   },
   "bretonnian_cursed": {
    "admin": 1,
-   "barracks_levels": 2,
-   "barracks_states": 1,
    "construction": 0,
-   "port_level": 0,
-   "port_states": 0,
+   "port_level": 1,
+   "port_states": 1,
    "trade_level": 0,
    "trade_states": 0,
    "farm_share": 0.3,
    "logging_share": 0.4,
    "workforce_share": 0.25,
-   "source": "canon: Warhammer Armies: Bretonnia (Mousillon)",
-   "why": "Cursed Mousillon: blighted fields and a ruined port. Construction stays 0 although the tags may have urbanization: a cursed duchy with no organised building (#6637).",
+   "source": "canon: Warhammer Armies: Bretonnia (Mousillon); WFRP2 Barony of the Damned p.24 (the docks in relatively good repair, the Lance of Light lighthouse ruined)",
+   "why": "Cursed Mousillon: blighted fields; working docks, ruined lighthouse (BotD p24), so one port level for the smugglers (#13396). Construction stays 0 although the tags may have urbanization: a cursed duchy with no organised building (#6637).",
    "industry": {}
   },
   "wood_elf_realm": {
    "admin": 0,
-   "barracks_levels": 1,
-   "barracks_states": 1,
    "construction": 0,
    "port_level": 0,
    "port_states": 0,
@@ -184,8 +166,6 @@
   },
   "greenskin_horde": {
    "admin": 0,
-   "barracks_levels": 2,
-   "barracks_states": 1,
    "construction": 0,
    "port_level": 0,
    "port_states": 0,
@@ -200,8 +180,6 @@
   },
   "skaven_clan": {
    "admin": 0,
-   "barracks_levels": 2,
-   "barracks_states": 1,
    "construction": 0,
    "port_level": 0,
    "port_states": 0,
@@ -216,8 +194,6 @@
   },
   "dwarf_hold": {
    "admin": 1,
-   "barracks_levels": 4,
-   "barracks_states": 1,
    "construction": 1,
    "port_level": 1,
    "port_states": 1,
@@ -250,8 +226,6 @@
   },
   "dwarf_hold_besieged": {
    "admin": 0,
-   "barracks_levels": 2,
-   "barracks_states": 1,
    "construction": 0,
    "port_level": 0,
    "port_states": 0,
@@ -281,8 +255,6 @@
   },
   "dwarf_hold_ruined": {
    "admin": 0,
-   "barracks_levels": 0,
-   "barracks_states": 0,
    "construction": 0,
    "port_level": 0,
    "port_states": 0,
@@ -312,8 +284,6 @@
   },
   "norse_dwarf_hold": {
    "admin": 0,
-   "barracks_levels": 3,
-   "barracks_states": 1,
    "construction": 1,
    "port_level": 0,
    "port_states": 0,
@@ -343,8 +313,6 @@
   },
   "kislev_oblast": {
    "admin": 1,
-   "barracks_levels": 3,
-   "barracks_states": 1,
    "construction": 1,
    "port_level": 1,
    "port_states": 1,
@@ -363,8 +331,6 @@
   },
   "kislev_tzardom": {
    "admin": 3,
-   "barracks_levels": 10,
-   "barracks_states": 5,
    "construction": 3,
    "port_level": 0,
    "port_states": 0,
@@ -383,8 +349,6 @@
   },
   "kislev_tribe": {
    "admin": 0,
-   "barracks_levels": 1,
-   "barracks_states": 1,
    "construction": 0,
    "port_level": 0,
    "port_states": 0,
@@ -399,8 +363,6 @@
   },
   "norse_tribe": {
    "admin": 0,
-   "barracks_levels": 2,
-   "barracks_states": 1,
    "construction": 0,
    "port_level": 0,
    "port_states": 0,
@@ -415,8 +377,6 @@
   },
   "border_prince": {
    "admin": 0,
-   "barracks_levels": 2,
-   "barracks_states": 1,
    "construction": 1,
    "port_level": 1,
    "port_states": 1,
@@ -431,8 +391,6 @@
   },
   "estalian_kingdom": {
    "admin": 1,
-   "barracks_levels": 4,
-   "barracks_states": 2,
    "construction": 1,
    "port_level": 2,
    "port_states": 2,
@@ -451,8 +409,6 @@
   },
   "nehekharan_city": {
    "admin": 1,
-   "barracks_levels": 4,
-   "barracks_states": 1,
    "construction": 1,
    "port_level": 1,
    "port_states": 1,
@@ -471,8 +427,6 @@
   },
   "chaos_dwarf": {
    "admin": 1,
-   "barracks_levels": 6,
-   "barracks_states": 3,
    "construction": 2,
    "port_level": 1,
    "port_states": 1,
@@ -505,8 +459,6 @@
   },
   "ogre_tribe": {
    "admin": 0,
-   "barracks_levels": 2,
-   "barracks_states": 1,
    "construction": 0,
    "port_level": 0,
    "port_states": 0,
@@ -521,8 +473,6 @@
   },
   "warband_host": {
    "admin": 0,
-   "barracks_levels": 3,
-   "barracks_states": 1,
    "construction": 0,
    "port_level": 0,
    "port_states": 0,
@@ -537,8 +487,6 @@
   },
   "asur_kingdom": {
    "admin": 1,
-   "barracks_levels": 3,
-   "barracks_states": 2,
    "construction": 1,
    "port_level": 1,
    "port_states": 2,
@@ -557,8 +505,6 @@
   },
   "asur_colony": {
    "admin": 0,
-   "barracks_levels": 1,
-   "barracks_states": 1,
    "construction": 1,
    "port_level": 1,
    "port_states": 1,
@@ -573,8 +519,6 @@
   },
   "lizardmen_temple_city": {
    "admin": 2,
-   "barracks_levels": 6,
-   "barracks_states": 2,
    "construction": 1,
    "port_level": 1,
    "port_states": 1,
@@ -592,8 +536,6 @@
   },
   "pirate_coast": {
    "admin": 1,
-   "barracks_levels": 3,
-   "barracks_states": 2,
    "construction": 0,
    "port_level": 2,
    "port_states": 2,
@@ -610,8 +552,6 @@
   },
   "norse_colony": {
    "admin": 0,
-   "barracks_levels": 2,
-   "barracks_states": 1,
    "construction": 0,
    "port_level": 1,
    "port_states": 1,
@@ -626,8 +566,6 @@
   },
   "lustrian_colony": {
    "admin": 0,
-   "barracks_levels": 1,
-   "barracks_states": 1,
    "construction": 0,
    "port_level": 1,
    "port_states": 1,
@@ -1048,22 +986,12 @@
    "archetype": "lizardmen_temple_city",
    "set": {
     "admin": 1,
-    "barracks_levels": 2,
-    "barracks_states": 1,
     "industry": {}
    },
    "justify": {
     "admin": {
      "source": "inferred",
      "why": "Pahuax is a lesser temple-city (Total War Lizardmen minor settlement): one administrative level, not the two of a great city."
-    },
-    "barracks_levels": {
-     "source": "inferred",
-     "why": "A single-state realm with a minor garrison, not the 6 levels of the great temple-cities."
-    },
-    "barracks_states": {
-     "source": "inferred",
-     "why": "One state, so the garrison sits there."
     },
     "industry": {
      "source": "inferred",

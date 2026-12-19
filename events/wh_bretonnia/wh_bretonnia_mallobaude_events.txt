@@ -250,7 +250,8 @@ wh_bretonnia_mallobaude.7 = {
 # #7825 --------------------------------------------------------------------------------------------------------------
 # Mallobaude's war on the King, sent by the # #7825 section of common/scripted_effects/02_wh_bretonnia_effects.txt. .10
 # to the crown holder and Mousillon (triggered_desc on c:MOU), .11 to each Dukedom of the crown, .12 to Mousillon 60 days
-# in, .13 to each free Athel Loren realm 90 days in, .14 to every player at his victory. [#14105] The hidden .15 to the
+# into the war, .13 to each free Athel Loren realm 90 days into the war ([#14277] counted from the war's first day, not
+# the play's opening: wh_mallobaude_war_begins), .14 to every player at his victory. [#14105] The hidden .15 to the
 # King a day after his goal wh_redeem_mousillon, .16 to the King when he restores a duke whose ruler swore to Mallobaude, the hidden .17 to an Athel Loren realm two days after its reparations goal.
 # Chris: 2177, 2189, 2026-12-11 09:26, 2026-12-16 (#14105). Canon: Mallobaude.wiki (WE8 p.33; End Times: Nagash), as the Fandom export cites it; the wording and every
 # chance are INVENTED. AI choices by ai_chance only.
@@ -312,12 +313,12 @@ wh_bretonnia_mallobaude.11 = {
 
 	duration = 3
 
-	trigger = {	# a day late: only while the war runs and he is still a duke of the crown (#7825 review)
+	trigger = {	# a day late: only while the play or war runs and he is still a duke of the crown (#7825 review; a play first, #14277)
 		wh_mallobaude_war_runs = yes
 		is_subject_type = subject_type_wh_dukedom
 	}
 
-	option = {	# Stand by the King: [#14198] he joins the war on the King's side now, not at the declaration, so a duke who swears can join Mallobaude's
+	option = {	# Stand by the King: [#14198] he joins the King's side now, not at the declaration, so a duke who swears can join Mallobaude's; [#14277] a backer while it is still a play
 		name = wh_bretonnia_mallobaude.11.a
 		default_option = yes
 		wh_mallobaude_duke_stands = yes
@@ -330,7 +331,7 @@ wh_bretonnia_mallobaude.11 = {
 		}
 	}
 
-	option = {	# Ride with the Serpent: [#14105] freed, a traitor, at war beside Mousillon; annexed only if Mallobaude wins (Chris, question 2444, 2026-12-16 11:10: "1: duke stays, king restores him, and he is annexed by mousillon only on mallobaude victory")
+	option = {	# Ride with the Serpent: [#14105] freed, a traitor, beside Mousillon (a backer in the play, at war once it is one, #14277); annexed only if Mallobaude wins (Chris, question 2444, 2026-12-16 11:10: "1: duke stays, king restores him, and he is annexed by mousillon only on mallobaude victory")
 		name = wh_bretonnia_mallobaude.11.b
 		custom_tooltip = wh_mallobaude_sworn_annexed_tt
 		wh_mallobaude_duke_sworn = yes
@@ -460,7 +461,7 @@ wh_bretonnia_mallobaude.14 = {
 # annexation, so c:MOU is surely gone. No trigger: the engine drops a delayed event whose trigger is false when it is
 # queued (#13849, 02_wh_bretonnia_effects.txt, wh_mallobaude_declares). Castle Mousillon, now the King's, is marked as
 # spoils, as the Errantry War's goal marks it (41_wh_errantry_conquest.txt), and the duchy is restored by the same
-# effect as the Errantry War's spoils option (e); the Cordon journal's ending 4a and wh_bretonnia_mousillon.6 follow.
+# effect as #12199's Errantry spoils option (e); [#14212] the Redemption comes through Mallobaude's war, or an Errantry War once he has failed to start it (wh_mallobaude_has_failed). The Cordon journal's ending 4a and wh_bretonnia_mousillon.6 follow.
 wh_bretonnia_mallobaude.15 = {
 	type = country_event
 	hidden = yes
@@ -556,7 +557,7 @@ wh_bretonnia_mallobaude.16 = {
 		name = wh_bretonnia_mallobaude.16.a
 		default_option = yes
 		scope:wh_oathbreaker = {
-			set_character_immortal = no
+			hidden_effect = { set_character_immortal = no }	# [#14105] load 10, row MW7: the tooltip promised he "will be able to die of natural causes"
 			kill_character = yes
 		}
 	}

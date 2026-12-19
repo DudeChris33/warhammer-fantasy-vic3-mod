@@ -1,4 +1,4 @@
-﻿STATE_SHARD_COAST = {
+﻿STATE_SEA_OF_CHILL_06 = {
 	id = 3001
 	provinces = { x6A661F }
 }
@@ -27,6 +27,11 @@ STATE_FROZEN_SEA_01 = {
 STATE_KRAKEN_SEA = {
 	id = 3005
 	provinces = { xE34403 }
+}
+
+STATE_SHARD_COAST_02 = {
+	id = 3335
+	provinces = { x0B33E9 }
 }
 
 STATE_EASTERN_SEA_OF_OBLIVION = {
@@ -64,7 +69,7 @@ STATE_GULF_OF_NAGGAROND = {
 	provinces = { x9890D9 }
 }
 
-STATE_NORTHERN_FAR_OCEAN_01 = {
+STATE_WESTERN_SEA_OF_OBLIVION_02 = {
 	id = 3012
 	provinces = { x36C852 }
 	impassable = { x36C852 }
@@ -125,7 +130,7 @@ STATE_FAR_IRON_COAST_PLACEHOLDER = {
 	provinces = { xA161FE }
 }
 
-STATE_UPPER_RIVER_LYNSK_02 = {
+STATE_RIVER_LYNSK_02 = {
 	id = 3025
 	provinces = { x3F9977 }
 }
@@ -141,7 +146,7 @@ STATE_COAST_OF_LYONESSE = {
 	provinces = { x1A3FE2 }
 }
 
-STATE_SEA_OF_FEUDS_03 = {
+STATE_KAROND_KAR_BYPASS_02 = {
 	id = 3014
 	provinces = { x733744 }
 }
@@ -560,14 +565,14 @@ STATE_SEA_OF_FEAR_11 = {
 	provinces = { x663C1D }
 }
 
-STATE_FAR_OCEAN_04 = {
-	id = 3112
-	provinces = { x047396 }
-}
-
 STATE_JADE_SEA_01 = {
 	id = 3113
 	provinces = { xA2AB0F }
+}
+
+STATE_FAR_OCEAN_04 = {
+	id = 3112
+	provinces = { x047396 }
 }
 
 STATE_JADE_SEA_02 = {
@@ -864,7 +869,7 @@ STATE_OCEAN_OF_DREAD_07 = {
 	impassable = { x7B3C79 }
 }
 
-STATE_GUANO_ROCKS_BYPASS_03 = {
+STATE_SOUTHERN_FAR_OCEAN_02 = {
 	id = 3173
 	provinces = { x1973F2 }
 	impassable = { x1973F2 }
@@ -941,7 +946,7 @@ STATE_OCEAN_OF_DREAD_08 = {
 	provinces = { x5EB409 }
 }
 
-STATE_GREAT_OCEAN_21 = {
+STATE_CENTRAL_GREAT_OCEAN_PASSAGE_06 = {
 	id = 3188
 	provinces = { xC07C90 }
 }
