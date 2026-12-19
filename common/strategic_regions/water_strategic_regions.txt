@@ -82,6 +82,10 @@ region_central_great_ocean_passage_05 = {
 	states = { STATE_CENTRAL_GREAT_OCEAN_PASSAGE_05 }
 }
 
+region_central_great_ocean_passage_06 = {
+	states = { STATE_CENTRAL_GREAT_OCEAN_PASSAGE_06 }
+}
+
 region_charnel_deeps = {
 	states = { STATE_CHARNEL_DEEPS }
 }
@@ -250,10 +254,6 @@ region_great_ocean_20 = {
 	states = { STATE_GREAT_OCEAN_20 }
 }
 
-region_great_ocean_21 = {
-	states = { STATE_GREAT_OCEAN_21 }
-}
-
 region_great_ocean_22 = {
 	states = { STATE_GREAT_OCEAN_22 }
 }
@@ -264,10 +264,6 @@ region_great_ocean_23 = {
 
 region_great_ocean_24 = {
 	states = { STATE_GREAT_OCEAN_24 }
-}
-
-region_guano_rocks_bypass_03 = {
-	states = { STATE_GUANO_ROCKS_BYPASS_03 }
 }
 
 region_gulf_of_bidouze = {
@@ -348,6 +344,10 @@ region_jade_sea_23 = {
 
 region_jade_sea_24 = {
 	states = { STATE_JADE_SEA_24 }
+}
+
+region_karond_kar_bypass_02 = {
+	states = { STATE_KAROND_KAR_BYPASS_02 }
 }
 
 region_kraken_sea = {
@@ -446,10 +446,6 @@ region_northern_boiling_sea = {
 	states = { STATE_NORTHERN_BOILING_SEA }
 }
 
-region_northern_far_ocean_01 = {
-	states = { STATE_NORTHERN_FAR_OCEAN_01 }
-}
-
 region_northern_far_ocean_02 = {
 	states = { STATE_NORTHERN_FAR_OCEAN_02 }
 }
@@ -508,6 +504,10 @@ region_river_brienne = {
 
 region_river_limnalla = {
 	states = { STATE_RIVER_LIMNALLA }
+}
+
+region_river_lynsk_02 = {
+	states = { STATE_RIVER_LYNSK_02 }
 }
 
 region_river_of_echoes = {
@@ -584,10 +584,6 @@ region_sea_of_fear_14 = {
 
 region_sea_of_feuds = {
 	states = { STATE_SEA_OF_FEUDS }
-}
-
-region_sea_of_feuds_03 = {
-	states = { STATE_SEA_OF_FEUDS_03 }
 }
 
 region_sea_of_malice_01 = {
@@ -692,6 +688,10 @@ region_sour_sea = {
 
 region_southern_boiling_sea = {
 	states = { STATE_SOUTHERN_BOILING_SEA }
+}
+
+region_southern_far_ocean_02 = {
+	states = { STATE_SOUTHERN_FAR_OCEAN_02 }
 }
 
 region_southern_great_ocean_02 = {
@@ -814,10 +814,6 @@ region_upper_river_grismerie = {
 	states = { STATE_UPPER_RIVER_GRISMERIE }
 }
 
-region_upper_river_lynsk_02 = {
-	states = { STATE_UPPER_RIVER_LYNSK_02 }
-}
-
 region_upper_river_ruin = {
 	states = { STATE_UPPER_RIVER_RUIN }
 }
@@ -844,6 +840,10 @@ region_western_bitter_sea_02 = {
 
 region_western_gates_of_calith_02 = {
 	states = { STATE_WESTERN_GATES_OF_CALITH_02 }
+}
+
+region_western_sea_of_oblivion_02 = {
+	states = { STATE_WESTERN_SEA_OF_OBLIVION_02 }
 }
 
 region_western_sea_of_weird_waves_02 = {
