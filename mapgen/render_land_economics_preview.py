@@ -26,6 +26,12 @@ Usage::
 
     python mapgen/render_land_economics_preview.py
     python mapgen/render_land_economics_preview.py --realm 02_empire    # or --realm empire
+    python mapgen/render_land_economics_preview.py --realm 03_brettonia --field iron_mine
+
+``--field`` also draws one capped resource (``coal_mine``, ``iron_mine``, ``lead_mine``,
+``sulfur_mine``, ``gold_mine``, ``logging_camp``, ``fishing_wharf``, ``whaling_station``), the
+undiscovered ``oil_rig`` amount or the state's ``traits`` count (#3696), in one hue by bin, with the
+same outlines; the output name then ends ``_<field>``.
 """
 from __future__ import annotations
 
@@ -105,12 +111,14 @@ def crop_code(building: str) -> str:
 
 
 class Field(NamedTuple):
-    """One drawable per-state quantity (#3688 adds per-resource modes here)."""
+    """One drawable per-state quantity."""
 
     title: str
     edges: tuple[int, ...]            # lower bound of every bin after the first
     labels: tuple[str, ...]           # one per bin
     value: Callable[["validate_map.ParsedState"], int | None]
+    #: ``None``: hue = subsistence building; else one hue for every state (resource fields, #3696)
+    hue: float | None = None
 
 
 #: Bin 0 is drawn hatched; the 0-9 split is the mass-migration floor.
@@ -122,6 +130,20 @@ FIELDS = {
         value=lambda st: st.arable_land,
     ),
 }
+#: Capped-resource fields (#3696): one hue each, bins fixed across realms like the arable ones.
+_CAP_EDGES = (1, 5, 10, 20, 40, 80, 120)
+_CAP_LABELS = ("0", "1-4", "5-9", "10-19", "20-39", "40-79", "80-119", "120+")
+for _bid, _hue in (("coal_mine", 0.0), ("iron_mine", 15.0), ("lead_mine", 260.0), ("sulfur_mine", 55.0),
+                   ("gold_mine", 45.0), ("logging_camp", 110.0), ("fishing_wharf", 205.0),
+                   ("whaling_station", 230.0)):
+    FIELDS[_bid] = Field(title=_bid, edges=_CAP_EDGES, labels=_CAP_LABELS, hue=_hue,
+                         value=lambda st, b=_bid: st.capped_resources.get(f"building_{b}", 0))
+FIELDS["oil_rig"] = Field(
+    title="oil_rig (undiscovered)", edges=_CAP_EDGES, labels=_CAP_LABELS, hue=300.0,
+    value=lambda st: sum(u + d for t, _dep, d, u in st.resource_blocks if t == "building_oil_rig"))
+FIELDS["traits"] = Field(
+    title="traits (count)", edges=(1, 2, 3), labels=("0", "1", "2", "3"), hue=170.0,
+    value=lambda st: len(st.traits))
 
 
 def log(msg: str, t0: float) -> None:
@@ -179,7 +201,8 @@ def resolve_realm(arg: str, stem_of: dict[str, str]) -> str:
 def legend_height(field: Field, used_codes: dict[str, str], unit: int) -> int:
     """Height of the box ``draw_legend`` draws (so the caller can keep it inside the image)."""
     swatch = unit * 3
-    return (unit * 3 + len(SUBSISTENCE_HUES) * (swatch + unit // 3) + unit * 4
+    n_hues = len(SUBSISTENCE_HUES) if field.hue is None else 1
+    return (unit * 3 + n_hues * (swatch + unit // 3) + unit * 4
             + (len(used_codes) // 4 + 1) * unit * 2)
 
 
@@ -189,13 +212,14 @@ def draw_legend(draw: ImageDraw.ImageDraw, field: Field, used_codes: dict[str, s
     small = _load_font(max(9, unit * 4 // 5))
     swatch = unit * 3
     x0, y0 = origin
-    hues = list(SUBSISTENCE_HUES.values())
+    hues = list(SUBSISTENCE_HUES.values()) if field.hue is None else [(field.title, field.hue)]
     codes = sorted(used_codes.items(), key=lambda kv: kv[1])
     width = unit * 4 + swatch * (len(field.labels) + 1) + unit * 14
     height = legend_height(field, used_codes, unit)
     draw.rectangle((x0, y0, x0 + width, y0 + height), fill=(18, 22, 28), outline=(220, 220, 220))
     draw.text((x0 + unit, y0 + unit // 2),
-              f"{field.title}: hue = subsistence building, lightness = bin", fill=(255, 255, 255), font=font)
+              f"{field.title}: hue = subsistence building, lightness = bin" if field.hue is None
+              else f"{field.title}: lightness = bin", fill=(255, 255, 255), font=font)
     y = y0 + unit * 2
     for j, lab in enumerate(field.labels):
         # centre each bin label over its swatch so adjacent labels ("120-179", "180+") never touch
@@ -214,7 +238,8 @@ def draw_legend(draw: ImageDraw.ImageDraw, field: Field, used_codes: dict[str, s
                     draw.line((x + k, y, x, y + k), fill=(60, 60, 60))
         y += swatch + unit // 3
     y += unit // 2
-    draw.text((x0 + unit, y), "hatched = below the mass-migration floor (arable 0-9); "
+    draw.text((x0 + unit, y), ("hatched = below the mass-migration floor (arable 0-9); " if field.hue is None
+                               else "hatched = bin 0; ") +
               "grey outline = still on defaults; black = worksheet values", fill=(220, 220, 220), font=small)
     y += unit * 2
     draw.text((x0 + unit, y), "crops: " + "  ".join(f"{c}={n.removeprefix('building_')}" for n, c in codes),
@@ -241,7 +266,9 @@ def main(argv: list[str] | None = None) -> int:
     placeholder_colors = {tuple(int(v) for v in c["color"]) for c in prov_index["cells"] if c.get("placeholder")}
     is_placeholder = [bool(st.provinces) and all(c in placeholder_colors for c in st.provinces) for st in states]
     sheet = (land_economics.load_economics_worksheet(WORKSHEET_PATH) if WORKSHEET_PATH.is_file() else None)
-    has_values = [(not ph) and sheet is not None and st.key in sheet.rows and sheet.rows[st.key].has_values()
+    has_values = [(not ph) and sheet is not None and st.key in sheet.rows
+                  and (sheet.rows[st.key].has_values() if field.hue is None
+                       else sheet.rows[st.key].has_resource_values())
                   for st, ph in zip(states, is_placeholder)]
 
     realm_stem = resolve_realm(args.realm, stem_of) if args.realm else None
@@ -266,6 +293,8 @@ def main(argv: list[str] | None = None) -> int:
         if is_placeholder[i - 1]:
             continue
         _, hue = SUBSISTENCE_HUES.get(st.subsistence_building or "", UNKNOWN_HUE)
+        if field.hue is not None:
+            hue = field.hue
         b = bin_of(field, field.value(st))
         lut[i] = tint_rgb(hue, b, len(field.labels))
         tinted[i] = True
@@ -359,15 +388,18 @@ def main(argv: list[str] | None = None) -> int:
         draw_legend(ImageDraw.Draw(pil), field, used_codes, (unit, pil.height - lh - unit), unit)
 
     SCRATCH_DIR.mkdir(parents=True, exist_ok=True)
+    suffix = "" if args.field == "arable_land" else f"_{args.field}"
     if realm_stem is None:
         out, half = OUT_PATH, OUT_HALF_PATH
+        if suffix:
+            out, half = (q.with_name(q.stem + suffix + q.suffix) for q in (OUT_PATH, OUT_HALF_PATH))
         raster.write_rgb_png(out, np.asarray(pil, dtype=np.uint8))
         pil.resize((CANVAS_W // 2, CANVAS_H // 2), resample=Image.LANCZOS).save(
             half, format="PNG", optimize=False, compress_level=6)
         print(f"wrote {out}")
         print(f"wrote {half}  ({CANVAS_W // 2}x{CANVAS_H // 2})")
     else:
-        out = SCRATCH_DIR / f"land_economics_preview_{realm_stem}.png"
+        out = SCRATCH_DIR / f"land_economics_preview_{realm_stem}{suffix}.png"
         raster.write_rgb_png(out, np.asarray(pil, dtype=np.uint8))
         print(f"wrote {out}  ({pil.width}x{pil.height})")
     n_default = sum(1 for ph, hv in zip(is_placeholder, has_values) if not ph and not hv)

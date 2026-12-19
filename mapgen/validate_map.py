@@ -84,6 +84,10 @@ class ParsedState:
         self.arable_resources: list[str] = []
         # ``traits = { ... }`` ids as emitted (#10270); [] when the block has none.
         self.traits: list[str] = []
+        # ``capped_resources`` and ``resource = { ... }`` blocks as emitted (#3696); the blocks as
+        # ``(type, depleted_type or "", discovered, undiscovered)``, like ``schema.Economics``.
+        self.capped_resources: dict[str, int] = {}
+        self.resource_blocks: list[tuple[str, str, int, int]] = []
 
     # Classified against the sea colours from default.map.
     def is_sea(self, sea_colors: set[Color]) -> bool:
@@ -170,6 +174,17 @@ def _parse_block(key: str, body: str, filename: str) -> ParsedState:
     tr_block = _extract_block(body, "traits")
     if tr_block is not None:
         st.traits = [t.strip('"') for t in tr_block.split()]
+    cap_block = _extract_block(body, "capped_resources")
+    if cap_block is not None:
+        st.capped_resources = {k: int(v) for k, v in re.findall(r"(\w+)\s*=\s*(\d+)", cap_block)}
+    for rm in re.finditer(r"\bresource\s*=\s*\{", body):
+        rb = body[rm.end():_match_braces(body, rm.end() - 1)]
+        tm = re.search(r'\btype\s*=\s*"?(\w+)"?', rb)
+        dm = re.search(r'\bdepleted_type\s*=\s*"?(\w+)"?', rb)
+        dis = re.search(r"\bdiscovered_amount\s*=\s*(\d+)", rb)
+        und = re.search(r"\bundiscovered_amount\s*=\s*(\d+)", rb)
+        st.resource_blocks.append((tm.group(1) if tm else "", dm.group(1) if dm else "",
+                                   int(dis.group(1)) if dis else 0, int(und.group(1)) if und else 0))
 
     return st
 
@@ -1612,11 +1627,13 @@ def _check_state_economics(land_states: list[ParsedState], sea_states: list[Pars
     model's farmland like any other state (#3677), so it has no rule of its own beyond never
     having a worksheet row. With a ``worksheet``: every row names a drawn land state, its anchor
     equals the state's ``naming_anchor`` (needs ``state_ownership``), and every non-empty
-    ``arable_land`` / ``subsistence_building`` / ``arable_resources`` cell equals the emitted value
-    (a stale state file after such an edit fails here; a stale ``arable_class`` / ``arable_factor``
-    cell, wind layer, biome grid or model fails ``_check_economics_stamp``). Warnings
-    (``arable_land`` below the mass-migration floor, how many drawn states carry no lore row) go to
-    ``warnings``, never the errors."""
+    ``arable_land`` / ``subsistence_building`` / ``arable_resources`` / ``capped_resources`` /
+    ``resources`` cell equals the emitted value (a stale state file after such an edit fails here;
+    a stale ``arable_class`` / ``arable_factor`` cell, wind layer, biome grid or model fails
+    ``_check_economics_stamp``). A row's fishing wharf or whaling station cap on a state with no
+    port is an error (#3696); the stand-ins' are counted in one warning. Warnings (``arable_land``
+    below the mass-migration floor, how many drawn states carry no lore row) go to ``warnings``,
+    never the errors."""
     from worldgen import schema
 
     errors: list[str] = []
@@ -1628,16 +1645,25 @@ def _check_state_economics(land_states: list[ParsedState], sea_states: list[Pars
         return bool(st.provinces) and all(c in placeholder_colors for c in st.provinces)
 
     placeholder_keys = {st.key for st in land_states if is_placeholder(st)}
+    n_standin_sea_caps = 0
     for st in sorted(land_states, key=lambda s: s.key):
         if st.subsistence_building is None or st.arable_land is None or not st.arable_resources:
             errors.append(f"{st.filename}: {st.key}: missing subsistence_building / arable_land / "
                           f"arable_resources")
             continue
-        econ = schema.Economics(st.subsistence_building, st.arable_land, list(st.arable_resources), {})
+        econ = schema.Economics(st.subsistence_building, st.arable_land, list(st.arable_resources),
+                                dict(st.capped_resources))
         e, w = land_economics.check_economics(st.key, econ, st.port_declared, catalog)
         errors += [f"{st.filename}: {m}" for m in e]
         if st.key not in placeholder_keys:
             warns += w
+        unusable = land_economics.unusable_sea_caps(econ, st.port_declared)
+        row = worksheet.rows.get(st.key) if worksheet is not None else None
+        if unusable and row is not None and row.capped_resources is not None:
+            errors.append(f"{st.filename}: {st.key}: worksheet row {row.line} caps {unusable} but the state "
+                          f"has no port")
+        elif unusable:
+            n_standin_sea_caps += 1
     if worksheet is not None:
         by_key = {st.key: st for st in land_states}
         if state_ownership is not None:
@@ -1656,7 +1682,10 @@ def _check_state_economics(land_states: list[ParsedState], sea_states: list[Pars
             for field, cell, emitted in (
                     ("arable_land", row.arable_land, st.arable_land),
                     ("subsistence_building", row.subsistence_building, st.subsistence_building),
-                    ("arable_resources", row.arable_resources, st.arable_resources)):
+                    ("arable_resources", row.arable_resources, st.arable_resources),
+                    ("capped_resources", row.capped_resources, st.capped_resources),
+                    ("resources", None if row.resources is None else sorted(row.resources),
+                     sorted(st.resource_blocks))):
                 if cell is not None and cell != emitted:
                     errors.append(f"{_ECONOMICS_SHEET_NAME}: row {row.line} {key}: the state file's {field} is "
                                   f"{emitted!r} but the worksheet says {cell!r} - state file disagrees "
@@ -1665,6 +1694,9 @@ def _check_state_economics(land_states: list[ParsedState], sea_states: list[Pars
                            and not (k in worksheet.rows and worksheet.rows[k].has_values()))
         if n_on_default:
             warns.append(f"{n_on_default} drawn state(s) carry no worksheet lore row (climate model only)")
+    if n_standin_sea_caps:
+        warns.append(f"{n_standin_sea_caps} state(s) without a port keep stand-in fishing/whaling caps they "
+                     f"cannot use (#3696; a worksheet row clears them)")
     if warnings is not None:
         warnings.extend(warns)
     return errors

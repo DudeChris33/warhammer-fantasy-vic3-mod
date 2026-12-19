@@ -1,0 +1,126 @@
+﻿# Bretonnia state traits (#3696). Assigned per state by mapgen/config/state_traits.json, which generate_land_regions.py
+# emits into map_data/state_regions (#10270). Vanilla traits carry a name key only, no description. Each trait copies
+# the shape and magnitudes of the vanilla trait named above it; lore from the Fandom mirror in
+# wiki_references/whfb_fandom/, which cites Knights of the Grail (WFRP 2e) per dukedom. The vineyard and ranching
+# traits are output per level and stack with #3680's arable bands, as vanilla's Burgundy carries great_terroir beside
+# its arable land; no trait stands in for a band.
+
+# The Grismerie, the river of Bastonne, Gisoreux and Montfort, rising near Parravon; navigable as a river sea
+# (99_seas.txt). Magnitude copied from vanilla state_trait_loire_river.
+state_trait_wh_river_grismerie = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+
+	modifier = {
+		state_infrastructure_add = 15
+	}
+}
+
+# The Brienne and its three great tributaries, through Quenelles and Carcassonne to Brionne's port. Magnitude copied
+# from vanilla state_trait_loire_river.
+state_trait_wh_river_brienne = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+
+	modifier = {
+		state_infrastructure_add = 15
+	}
+}
+
+# The Sannez, from Couronne to its mouth at L'Anguille. Magnitude copied from vanilla state_trait_loire_river.
+state_trait_wh_river_sannez = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+
+	modifier = {
+		state_infrastructure_add = 15
+	}
+}
+
+# The Grey Mountains on the kingdom's eastern edge. Copied from vanilla state_trait_alps_mountains.
+state_trait_wh_grey_mountains = {
+	icon = "gfx/interface/icons/state_trait_icons/mountain.dds"
+
+	modifier = {
+		state_construction_mult = -0.15
+		state_infrastructure_mult = -0.15
+	}
+
+	technology_modifier = {
+		technologies = { dynamite }
+		modifier = {
+			state_construction_mult = 0.05
+		}
+	}
+}
+
+# The Massif Orcal: low, rounded mountains eroded into caves, a greenskin holdout. The first two lines of vanilla
+# state_trait_scottish_highlands; its farming lines are left out so the trait does not touch #3680's farmland.
+state_trait_wh_massif_orcal = {
+	icon = "gfx/interface/icons/state_trait_icons/mountain.dds"
+
+	modifier = {
+		state_infrastructure_mult = -0.1
+		state_construction_mult = -0.1
+	}
+}
+
+# Montfort's mines: "a number of rich veins of iron ore, as well as other metals" (Montfort; Knights of the Grail
+# pp. 78-79). Copied from vanilla state_trait_bergslagen.
+state_trait_wh_montfort_ore_veins = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_ore.dds"
+
+	modifier = {
+		building_iron_mine_throughput_add = 0.15
+		building_lead_mine_throughput_add = 0.1
+	}
+}
+
+# The Forest of Arden: Artois's timber, its woodsmen and charcoal burners (Artois). Copied from vanilla
+# state_trait_black_forest.
+state_trait_wh_forest_of_arden = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_lumber.dds"
+
+	modifier = {
+		building_group_bg_logging_throughput_add = 0.1
+	}
+}
+
+# The Morceaux Valley, whence Bordeleaux's wine (Bordeleaux). Copied from vanilla state_trait_great_terroir.
+state_trait_wh_morceaux_vineyards = {
+	icon = "gfx/interface/icons/state_trait_icons/vineyard.dds"
+
+	modifier = {
+		building_vineyard_throughput_add = 0.1
+		goods_output_wine_mult = 0.1
+	}
+}
+
+# The Floridan valley of Gisoreux, where "the vineyards ... flourish" (Gisoreux). Copied from vanilla
+# state_trait_great_terroir.
+state_trait_wh_floridan_vineyards = {
+	icon = "gfx/interface/icons/state_trait_icons/vineyard.dds"
+
+	modifier = {
+		building_vineyard_throughput_add = 0.1
+		goods_output_wine_mult = 0.1
+	}
+}
+
+# Mousillon, "a backwater region filled with marshes, bogs and swamps" (Mousillon). Copied from vanilla
+# state_trait_floridian_wetlands.
+state_trait_wh_mousillon_marshes = {
+	icon = "gfx/interface/icons/state_trait_icons/swamp.dds"
+
+	modifier = {
+		state_construction_mult = -0.15
+		state_infrastructure_mult = -0.15
+	}
+}
+
+# Couronne's horse country: "Major Exports = Horses", and the Marches' dry plains "the best horse-breeding country"
+# (Couronne). Copied from vanilla state_trait_camaguey_plains.
+state_trait_wh_couronne_horse_country = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_grazing.dds"
+
+	modifier = {
+		building_group_bg_ranching_throughput_add = 0.1
+	}
+}
