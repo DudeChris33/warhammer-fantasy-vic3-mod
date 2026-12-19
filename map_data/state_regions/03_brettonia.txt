@@ -2,6 +2,7 @@
     id = 43
     subsistence_building = "building_subsistence_farm"
     provinces = { x0DC6AF x24DC0C x5E3BBB x86A493 x94E8CB x9742F5 x9DB9F0 xABFE28 xE1F61F xFA018F xFB45CD }
+    traits = { "state_trait_wh_river_sannez" "state_trait_natural_harbors" }
     city = xFB45CD
     farm = x94E8CB
     mine = x24DC0C
@@ -10,17 +11,10 @@
     arable_land = 159
     arable_resources = { "building_wheat_farm" "building_livestock_ranch" }
     capped_resources = {
-        building_coal_mine = 56
-        building_fishing_wharf = 12
-        building_iron_mine = 38
-        building_lead_mine = 20
-        building_logging_camp = 18
-        building_sulfur_mine = 11
-        building_whaling_station = 1
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 3
+        building_fishing_wharf = 18
+        building_iron_mine = 20
+        building_logging_camp = 8
+        building_whaling_station = 3
     }
     naval_exit_id = 3028
 }
@@ -28,6 +22,7 @@ STATE_COURONNE = {
     id = 50
     subsistence_building = "building_subsistence_farm"
     provinces = { x0CDA42 x395F47 x57479F x63AECE x75CE39 x9256A9 xA01DC0 xA96C06 xC08163 xC1C5A1 xC1E14B xDE69BB xF1306A xF41F30 }
+    traits = { "state_trait_wh_river_sannez" "state_trait_wh_couronne_horse_country" }
     city = xC1C5A1
     farm = xA96C06
     mine = x395F47
@@ -36,17 +31,10 @@ STATE_COURONNE = {
     arable_land = 195
     arable_resources = { "building_wheat_farm" "building_livestock_ranch" }
     capped_resources = {
-        building_coal_mine = 66
-        building_fishing_wharf = 14
-        building_iron_mine = 44
-        building_lead_mine = 23
-        building_logging_camp = 22
-        building_sulfur_mine = 12
-        building_whaling_station = 1
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 3
+        building_fishing_wharf = 12
+        building_iron_mine = 30
+        building_logging_camp = 6
+        building_whaling_station = 2
     }
     naval_exit_id = 3028
 }
@@ -62,16 +50,9 @@ STATE_PALE_SISTERS = {
     arable_land = 16
     arable_resources = { "building_livestock_ranch" }
     capped_resources = {
-        building_coal_mine = 21
-        building_fishing_wharf = 5
-        building_iron_mine = 15
-        building_lead_mine = 6
-        building_logging_camp = 12
-        building_sulfur_mine = 3
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 2
+        building_coal_mine = 40
+        building_iron_mine = 30
+        building_logging_camp = 6
     }
 }
 STATE_GISOREUX = {
@@ -79,6 +60,7 @@ STATE_GISOREUX = {
     subsistence_building = "building_subsistence_farm"
     provinces = { x02D2B4 x0AE5BE x29C858 x4754B0 x83C3A2 xA91D37 xD66E2C xD6AA53 xDF152E xFCA186 }
     impassable = { x0AE5BE }
+    traits = { "state_trait_wh_river_grismerie" "state_trait_wh_floridan_vineyards" }
     city = xA91D37
     farm = xFCA186
     mine = x02D2B4
@@ -87,17 +69,11 @@ STATE_GISOREUX = {
     arable_land = 79
     arable_resources = { "building_livestock_ranch" "building_wheat_farm" "building_vineyard" }
     capped_resources = {
-        building_coal_mine = 45
-        building_fishing_wharf = 9
+        building_coal_mine = 40
+        building_fishing_wharf = 6
         building_iron_mine = 30
-        building_lead_mine = 16
-        building_logging_camp = 15
-        building_sulfur_mine = 8
-        building_whaling_station = 1
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 2
+        building_lead_mine = 20
+        building_logging_camp = 25
     }
     naval_exit_id = 3043
 }
@@ -105,6 +81,7 @@ STATE_BASTONNE = {
     id = 53
     subsistence_building = "building_subsistence_farm"
     provinces = { x21AC4C x4AA91C x4FD706 x5E1B3E x7002B1 xB19F8D xD6F922 xE53D5A }
+    traits = { "state_trait_wh_river_grismerie" }
     city = x5E1B3E
     farm = x21AC4C
     mine = xB19F8D
@@ -113,16 +90,10 @@ STATE_BASTONNE = {
     arable_land = 70
     arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_vineyard" }
     capped_resources = {
-        building_coal_mine = 32
-        building_fishing_wharf = 7
-        building_iron_mine = 21
-        building_lead_mine = 11
-        building_logging_camp = 10
-        building_sulfur_mine = 6
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 2
+        building_coal_mine = 60
+        building_fishing_wharf = 6
+        building_iron_mine = 20
+        building_logging_camp = 30
     }
     naval_exit_id = 3043
 }
@@ -130,6 +101,7 @@ STATE_MONTFORT = {
     id = 54
     subsistence_building = "building_subsistence_farm"
     provinces = { x38C1A9 x9B971A x9DD59A xE26A3E }
+    traits = { "state_trait_wh_river_grismerie" "state_trait_wh_grey_mountains" "state_trait_wh_montfort_ore_veins" }
     city = x9DD59A
     farm = x38C1A9
     mine = x9B971A
@@ -138,16 +110,12 @@ STATE_MONTFORT = {
     arable_land = 9
     arable_resources = { "building_livestock_ranch" "building_wheat_farm" }
     capped_resources = {
-        building_coal_mine = 15
+        building_coal_mine = 20
         building_fishing_wharf = 3
-        building_iron_mine = 10
-        building_lead_mine = 5
-        building_logging_camp = 5
-        building_sulfur_mine = 3
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 1
+        building_gold_mine = 2
+        building_iron_mine = 100
+        building_lead_mine = 60
+        building_logging_camp = 8
     }
     naval_exit_id = 3044
 }
@@ -179,6 +147,7 @@ STATE_OIS_GAP = {
     id = 56
     subsistence_building = "building_subsistence_farm"
     provinces = { xCF34E7 }
+    traits = { "state_trait_wh_grey_mountains" }
     city = xCF34E7
     farm = xCF34E7
     mine = xCF34E7
@@ -186,8 +155,7 @@ STATE_OIS_GAP = {
     arable_land = 4
     arable_resources = { "building_livestock_ranch" "building_rye_farm" }
     capped_resources = {
-        building_coal_mine = 1
-        building_iron_mine = 1
+        building_iron_mine = 10
         building_logging_camp = 2
     }
 }
@@ -196,6 +164,7 @@ STATE_PARRAVON = {
     subsistence_building = "building_subsistence_farm"
     provinces = { x28E591 x345B80 x4049BD x785286 xCBC42D }
     impassable = { x345B80 }
+    traits = { "state_trait_wh_river_grismerie" "state_trait_wh_grey_mountains" }
     city = x785286
     farm = x4049BD
     mine = x28E591
@@ -204,12 +173,11 @@ STATE_PARRAVON = {
     arable_land = 14
     arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_vineyard" }
     capped_resources = {
-        building_coal_mine = 6
-        building_fishing_wharf = 1
-        building_iron_mine = 4
-        building_lead_mine = 2
-        building_logging_camp = 5
-        building_sulfur_mine = 1
+        building_coal_mine = 15
+        building_fishing_wharf = 4
+        building_iron_mine = 30
+        building_lead_mine = 20
+        building_logging_camp = 6
     }
     naval_exit_id = 3044
 }
@@ -260,6 +228,7 @@ STATE_MASSIF_ORCAL = {
     subsistence_building = "building_subsistence_pasture"
     provinces = { x002DEA x3F6FF8 x404017 x4AE114 x61F671 x6599AC x703AA9 xF0E19B }
     impassable = { x703AA9 }
+    traits = { "state_trait_wh_massif_orcal" }
     city = x61F671
     farm = xF0E19B
     mine = x4AE114
@@ -267,23 +236,18 @@ STATE_MASSIF_ORCAL = {
     arable_land = 26
     arable_resources = { "building_livestock_ranch" }
     capped_resources = {
-        building_coal_mine = 39
-        building_fishing_wharf = 8
-        building_iron_mine = 26
-        building_lead_mine = 14
-        building_logging_camp = 13
-        building_sulfur_mine = 7
-        building_whaling_station = 1
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 2
+        building_coal_mine = 140
+        building_iron_mine = 40
+        building_lead_mine = 40
+        building_logging_camp = 6
+        building_sulfur_mine = 60
     }
 }
 STATE_BORDELEAUX = {
     id = 72
     subsistence_building = "building_subsistence_farm"
     provinces = { x36ACA8 x3AA858 x53F762 x5CC887 x64D762 x74EFA1 x8A30F7 xA77BB1 xD4E421 xEDFBD7 }
+    traits = { "state_trait_natural_harbors" "state_trait_wh_morceaux_vineyards" }
     city = x64D762
     farm = x8A30F7
     mine = x3AA858
@@ -292,17 +256,9 @@ STATE_BORDELEAUX = {
     arable_land = 123
     arable_resources = { "building_vineyard" "building_wheat_farm" "building_livestock_ranch" }
     capped_resources = {
-        building_coal_mine = 43
-        building_fishing_wharf = 9
-        building_iron_mine = 29
-        building_lead_mine = 15
-        building_logging_camp = 14
-        building_sulfur_mine = 8
-        building_whaling_station = 1
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 2
+        building_fishing_wharf = 15
+        building_logging_camp = 10
+        building_whaling_station = 2
     }
     naval_exit_id = 3048
 }
@@ -318,17 +274,8 @@ STATE_MOUSILLON = {
     arable_land = 122
     arable_resources = { "building_wheat_farm" "building_livestock_ranch" }
     capped_resources = {
-        building_coal_mine = 43
-        building_fishing_wharf = 9
-        building_iron_mine = 29
-        building_lead_mine = 15
-        building_logging_camp = 14
-        building_sulfur_mine = 8
-        building_whaling_station = 1
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 2
+        building_fishing_wharf = 8
+        building_logging_camp = 5
     }
     naval_exit_id = 3048
 }
@@ -337,6 +284,7 @@ STATE_ARTOIS = {
     subsistence_building = "building_subsistence_farm"
     provinces = { x238955 x5383E7 x6A9944 x78DD7C x7BB098 x8EF897 xA70836 xB37C96 xB54C6E xCC61CB }
     impassable = { x6A9944 }
+    traits = { "state_trait_wh_forest_of_arden" }
     city = xB54C6E
     farm = x5383E7
     mine = x78DD7C
@@ -344,17 +292,11 @@ STATE_ARTOIS = {
     arable_land = 50
     arable_resources = { "building_livestock_ranch" "building_wheat_farm" }
     capped_resources = {
-        building_coal_mine = 45
-        building_fishing_wharf = 10
-        building_iron_mine = 30
-        building_lead_mine = 16
-        building_logging_camp = 14
-        building_sulfur_mine = 8
-        building_whaling_station = 1
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 2
+        building_coal_mine = 120
+        building_iron_mine = 40
+        building_lead_mine = 25
+        building_logging_camp = 60
+        building_sulfur_mine = 34
     }
 }
 STATE_LYONESSE = {
@@ -369,17 +311,9 @@ STATE_LYONESSE = {
     arable_land = 102
     arable_resources = { "building_wheat_farm" "building_livestock_ranch" }
     capped_resources = {
-        building_coal_mine = 41
-        building_fishing_wharf = 9
-        building_iron_mine = 27
-        building_lead_mine = 14
-        building_logging_camp = 13
-        building_sulfur_mine = 8
-        building_whaling_station = 1
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 2
+        building_fishing_wharf = 15
+        building_logging_camp = 10
+        building_whaling_station = 4
     }
     naval_exit_id = 3028
 }
@@ -530,16 +464,9 @@ STATE_LYONESSE_HILLS = {
     arable_land = 74
     arable_resources = { "building_wheat_farm" "building_livestock_ranch" }
     capped_resources = {
-        building_coal_mine = 29
-        building_fishing_wharf = 6
-        building_iron_mine = 20
-        building_lead_mine = 10
-        building_logging_camp = 9
-        building_sulfur_mine = 6
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 1
+        building_fishing_wharf = 10
+        building_lead_mine = 30
+        building_logging_camp = 5
     }
     naval_exit_id = 3028
 }
@@ -547,6 +474,7 @@ STATE_CASTLE_SANGASSE = {
     id = 482
     subsistence_building = "building_subsistence_farm"
     provinces = { x0A96EF x4705E1 x8374D3 x9A8A30 xDEC230 }
+    traits = { "state_trait_wh_river_grismerie" }
     city = x9A8A30
     farm = x4705E1
     mine = x8374D3
@@ -555,16 +483,9 @@ STATE_CASTLE_SANGASSE = {
     arable_land = 31
     arable_resources = { "building_livestock_ranch" "building_wheat_farm" }
     capped_resources = {
-        building_coal_mine = 18
-        building_fishing_wharf = 4
-        building_iron_mine = 12
-        building_lead_mine = 7
-        building_logging_camp = 6
-        building_sulfur_mine = 3
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 1
+        building_coal_mine = 20
+        building_fishing_wharf = 5
+        building_logging_camp = 8
     }
     naval_exit_id = 3044
 }
@@ -625,6 +546,7 @@ STATE_CASTLE_MOUSILLON = {
     id = 492
     subsistence_building = "building_subsistence_farm"
     provinces = { x1F1A2A x4473BF x80E2B1 xA513B2 xF9C095 }
+    traits = { "state_trait_wh_river_grismerie" "state_trait_wh_mousillon_marshes" }
     city = xF9C095
     farm = x80E2B1
     mine = xA513B2
@@ -633,16 +555,12 @@ STATE_CASTLE_MOUSILLON = {
     arable_land = 17
     arable_resources = { "building_rye_farm" "building_livestock_ranch" }
     capped_resources = {
-        building_coal_mine = 22
-        building_fishing_wharf = 5
-        building_iron_mine = 15
-        building_lead_mine = 8
-        building_logging_camp = 7
-        building_sulfur_mine = 4
+        building_fishing_wharf = 8
+        building_logging_camp = 4
     }
     resource = {
         type = "building_oil_rig"
-        undiscovered_amount = 1
+        undiscovered_amount = 20
     }
     naval_exit_id = 3043
 }
@@ -736,6 +654,7 @@ STATE_NORTH_QUENELLES = {
     id = 735
     subsistence_building = "building_subsistence_farm"
     provinces = { x195848 x51BDB5 x644C6C xDCE956 }
+    traits = { "state_trait_wh_river_grismerie" }
     city = xDCE956
     farm = x195848
     mine = x51BDB5
@@ -746,14 +665,8 @@ STATE_NORTH_QUENELLES = {
     capped_resources = {
         building_coal_mine = 20
         building_fishing_wharf = 4
-        building_iron_mine = 13
-        building_lead_mine = 7
+        building_iron_mine = 7
         building_logging_camp = 6
-        building_sulfur_mine = 4
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 1
     }
     naval_exit_id = 3044
 }

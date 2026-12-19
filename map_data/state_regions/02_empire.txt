@@ -51,6 +51,7 @@ STATE_MARCHES_OF_COURONNE = {
     id = 49
     subsistence_building = "building_subsistence_pasture"
     provinces = { x276059 x401B6B x657500 x73FE61 x771277 xABA184 xC65EEF xCAA96E xD5C6E8 xE40B20 }
+    traits = { "state_trait_wh_couronne_horse_country" }
     city = xC65EEF
     farm = x276059
     mine = x401B6B
@@ -59,16 +60,12 @@ STATE_MARCHES_OF_COURONNE = {
     arable_land = 23
     arable_resources = { "building_livestock_ranch" "building_wheat_farm" }
     capped_resources = {
-        building_coal_mine = 36
-        building_fishing_wharf = 7
-        building_iron_mine = 25
-        building_lead_mine = 12
-        building_logging_camp = 14
-        building_sulfur_mine = 7
-    }
-    resource = {
-        type = "building_oil_rig"
-        undiscovered_amount = 2
+        building_coal_mine = 80
+        building_fishing_wharf = 8
+        building_iron_mine = 60
+        building_lead_mine = 45
+        building_logging_camp = 8
+        building_sulfur_mine = 40
     }
     naval_exit_id = 3021
 }
@@ -484,6 +481,7 @@ STATE_GREY_LADY_PASS = {
     id = 488
     subsistence_building = "building_subsistence_pasture"
     provinces = { xC71D0A }
+    traits = { "state_trait_wh_grey_mountains" }
     city = xC71D0A
     farm = xC71D0A
     mine = xC71D0A
@@ -491,6 +489,7 @@ STATE_GREY_LADY_PASS = {
     arable_land = 2
     arable_resources = { "building_livestock_ranch" }
     capped_resources = {
+        building_iron_mine = 5
         building_logging_camp = 1
     }
 }
