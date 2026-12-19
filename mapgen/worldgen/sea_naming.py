@@ -45,6 +45,33 @@ class SeaZoneName(NamedTuple):
     display_name: str  # the shared localized display text
 
 
+def zone_name_conflicts(zones: np.ndarray, config: schema.SeaZoneConfig) -> list[str]:
+    """One message per sea zone that two or more ``zone_names`` seeds land on.
+
+    ``schema.load_sea_zones`` only rejects two entries on the same seed pixel; it
+    has no labels, so two different pixels in one zone pass it, and
+    :func:`apply_zone_names` used to let the later seed win silently (#10765).
+    Two seeds on one zone are a conflict even when their names match: a redundant
+    seed is how the bug hides. Seeds on land are skipped here (the caller reports
+    them). Shared by ``generate_sea_zones.py`` (through :func:`apply_zone_names`)
+    and the offline gate (``validate_map.py --sea``), so the two cannot drift.
+    """
+    by_label: dict[int, list[schema.SeaZoneDisplayName]] = {}
+    for zn in config.zone_names:
+        sx, sy = zn.seed
+        lab = int(zones[sy, sx])
+        if lab:
+            by_label.setdefault(lab, []).append(zn)
+    msgs: list[str] = []
+    for lab in sorted(by_label):
+        seeds = by_label[lab]
+        if len(seeds) > 1:
+            listed = "; ".join(f"({zn.seed[0]}, {zn.seed[1]}) {zn.display_name!r}" for zn in seeds)
+            msgs.append(f"sea zone label {lab} carries {len(seeds)} zone_names seeds: {listed} "
+                        f"— keep one, delete the others or move them to the zone they name")
+    return msgs
+
+
 def apply_zone_names(naming: dict[int, "SeaZoneName"], zones: np.ndarray,
                      config: schema.SeaZoneConfig) -> dict[int, "SeaZoneName"]:
     """Overlay the per-zone naming worksheet's individual display names.
@@ -53,9 +80,21 @@ def apply_zone_names(naming: dict[int, "SeaZoneName"], zones: np.ndarray,
     its ordinary ``STATE_<group>_NN`` key, only ``display_name`` changes. Applied
     before :func:`apply_naming_overrides` so a merge (which does replace the key)
     still wins for any zone that is both individually named and merged. Raises
-    :class:`cells.CellError` if a ``zone_names`` seed is not on a sea zone.
+    :class:`cells.CellError` if a ``zone_names`` seed is not on a sea zone, or
+    (#10765) if two seeds land on one zone (:func:`zone_name_conflicts`, every
+    conflict in one message).
     """
     naming = dict(naming)
+    for zn in config.zone_names:
+        sx, sy = zn.seed
+        if int(zones[sy, sx]) == 0:
+            raise cells.CellError(
+                f"zone_names seed ({sx}, {sy}) is not on a sea zone (it is on land) — "
+                f"the seed is wrong or stale"
+            )
+    conflicts = zone_name_conflicts(zones, config)
+    if conflicts:
+        raise cells.CellError("zone_names: " + "\n  ".join(conflicts))
     for zn in config.zone_names:
         sx, sy = zn.seed
         lab = int(zones[sy, sx])

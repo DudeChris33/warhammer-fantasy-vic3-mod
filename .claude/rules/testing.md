@@ -54,7 +54,7 @@ python mapgen/validate_taxed_goods.py              # every taxed good is produce
 python mapgen/generate_military_history.py --check # common/history/military_formations is current, at the `totals` targets, tech-gated and every unit in its HQ region (#12074)
 python mapgen/worldgen/sources.py --verify        # source manifest SHA-256 + registration cross-checks
 python mapgen/validate_map.py --province-bitmap    # bitmap tiles the mask, agrees with its index and the sea layer
-python mapgen/validate_map.py --sea                # sea engine files (colours, sea_starts, grouping, loc)
+python mapgen/validate_map.py --sea                # sea engine files (colours, sea_starts, grouping, loc); no zone with two `zone_names` seeds (#10765, the generator's own check)
 python mapgen/run_fixture.py --check               # regression-checks the toolchain against synthetic fixtures
 python mapgen/generate_climate_zones.py --check    # the climate layer + index are current: assignment rows > TWW3 class table > the wind model (#11869; farmland and the biome grid read it, #3677)
 python mapgen/generate_terrain_masks.py --biome-grid --check  # mapgen/derived/biome_grid.png + index are current with their inputs (#3677; farmland reads the grid)
