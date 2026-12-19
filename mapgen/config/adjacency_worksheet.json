@@ -807,8 +807,8 @@
         2484,
         529
       ],
-      "type": "",
-      "comment": ""
+      "type": "canal_chill_forbidding",
+      "comment": "Sea of Chill"
     },
     {
       "a": [
@@ -3055,8 +3055,8 @@
         5275,
         2504
       ],
-      "type": "",
-      "comment": ""
+      "type": "sea",
+      "comment": "Sun Island Southern Coast"
     },
     {
       "a": [
@@ -4604,8 +4604,8 @@
         5264,
         2330
       ],
-      "type": "",
-      "comment": ""
+      "type": "sea",
+      "comment": "Meeting of Sun and Stars"
     },
     {
       "a": [

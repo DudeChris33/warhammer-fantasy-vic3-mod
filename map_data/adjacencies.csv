@@ -65,6 +65,7 @@ x192523;x6E17D3;sea;-1;1018;2458;1026;2474;;Maelstrom
 x195848;xCBC42D;sea;-1;4013;2676;4020;2681;;River Grismerie
 x196A4C;x733744;canal_chill_feuds;-1;2363;2931;2389;2905;;Sea of Chill
 x196A4C;xA6D511;canal_chill_s;-1;2361;3194;2363;3213;;Naggaroth
+x196A4C;xD4FFCB;canal_chill_forbidding;-1;2459;3087;2484;3086;;Sea of Chill
 x19F113;xAD4266;sea;-1;2421;3009;2461;3008;;Naggaroth
 x1BB745;xC622C8;sea;-1;1104;2008;1088;1994;;Maelstrom
 x1DCC46;x516EE6;sea;-1;1184;2088;1151;2088;;Maelstrom
@@ -250,6 +251,7 @@ x66616D;xDFBC72;sea;-1;970;2591;952;2585;;Maelstrom
 x668AEC;xD755C6;sea;-1;3982;2527;3937;2529;;Under Novalone Pass
 x6855F1;xAD18E7;sea;-1;1003;2325;1005;2345;;Maelstrom
 x6855F1;xEAF167;sea;-1;1052;2302;1071;2288;;Maelstrom
+x689B1A;xACCA18;sea;-1;5289;1146;5275;1111;;Sun Island Southern Coast
 x699A2F;xC29191;canal_scorpion_coast;-1;2375;1641;2370;1669;;Scorpion Coast
 x699A2F;xD9A6EE;canal_tarantula;-1;2430;1619;2460;1626;;Tarantula Coast
 x6A0E4E;xCBF27F;sea;-1;7222;1383;7236;1367;;Devourer
@@ -377,6 +379,7 @@ xD7686E;xDFBC72;sea;-1;877;2579;888;2597;;Maelstrom
 xD95CF2;xE0E506;sea;-1;4691;3130;4676;3122;;Land 732
 xD9DA13;xE12F02;canal_aver_t;-1;4136;2660;4140;2653;;River Aver
 xE19079;xF8160D;sea;-1;4153;2623;4143;2627;;Pfieldorf
+xE2CB11;xE4EE8B;sea;-1;5302;1275;5264;1285;;Meeting of Sun and Stars
 xE37255;xF167BE;sea;-1;2287;616;2256;615;;Lustria
 xE3E674;xF9B2C0;sea;-1;1073;2687;1069;2710;;Maelstrom
 xE81076;xF9B2C0;sea;-1;1013;2725;1040;2728;;Maelstrom

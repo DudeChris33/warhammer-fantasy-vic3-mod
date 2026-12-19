@@ -206,6 +206,19 @@ canal_chill_feuds = {
 	second_sea_endpoint = x733744
 }
 
+canal_chill_forbidding = {
+	type = natural
+
+	total_block_requires_full_control = no
+	military_block_requires_full_control = no
+
+	first_land_endpoint = x422B99
+	second_land_endpoint = x85CACE
+
+	first_sea_endpoint = x196A4C
+	second_sea_endpoint = xD4FFCB
+}
+
 canal_chill_s = {
 	type = natural
 
