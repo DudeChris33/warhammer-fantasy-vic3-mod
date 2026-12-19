@@ -56,12 +56,19 @@ je_wh_bretonnia_errantry_war = {
 
 	# The war ended without the play's hook (the crown passed mid-war, or the hook did not reach the King): the entry
 	# closes silently and the realm is freed for the next one.
+	# [#14380] Read the play, not whether the King is at war: the entry is added inside on_war_begins, and on the day
+	# the engine escalates the play the King does not yet read as at war (load 10, L9).
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
 		trigger = {
-			is_at_war = no
 			NOT = { has_variable = wh_errantry_war_over }
+			NOT = {
+				any_diplomatic_play = {
+					is_diplomatic_play_type = dp_wh_errantry_war
+					initiator_is = root
+				}
+			}
 		}
 		effect = {
 			wh_errantry_war_close = yes
