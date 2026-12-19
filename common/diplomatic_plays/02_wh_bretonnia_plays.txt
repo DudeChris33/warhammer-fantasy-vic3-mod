@@ -121,15 +121,17 @@ dp_wh_mallobaude_rising = {
 # (wh_mallobaude_usurpation, kind custom) does the victory in its on_enforced; on_war_end lifts the Dead March however
 # the war ends. Shape of dp_wh_restore_dukedom above; root in possible is the initiator (vanilla diplomatic_plays.md).
 # INVENTED. [#14277] It opens as a play at escalation 50 and becomes a war by escalation; on_war_begins starts the
-# war's clock (wh_mallobaude_war_begins). An AI King never backs down (ai_acceptance_max, vanilla diplomatic_plays.md;
-# INVENTED 0, vanilla's plays use 75-100); a player King may.
+# war's clock (wh_mallobaude_war_begins). Neither AI leader backs down in the play: a boldness bonus for both sides in
+# common/ai_strategies/00_default_strategy.txt (INVENTED +500, unproven in game); a player King may. ai_acceptance_max
+# (vanilla diplomatic_plays.md:10, INVENTED 0) most likely caps only the answer to a demand made before a play, which a
+# script-made play skips; kept, harmless.
 dp_wh_mallobaude_war = {
 	war_goal = wh_mallobaude_usurpation
 
 	requires_interest_marker = no
 	initiator_can_add_war_goals = no
 	add_infamy_for_starting_initiator_wargoals = no
-	ai_acceptance_max = 0	# [#14277] an AI King never yields the crown
+	ai_acceptance_max = 0	# [#14277] an AI King never gives in to a demand; the back-down guard is the boldness bonus
 
 	texture = "gfx/interface/icons/war_goals/annex_country.dds"
 

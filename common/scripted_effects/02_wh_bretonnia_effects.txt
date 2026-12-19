@@ -479,7 +479,7 @@ wh_cordon_lift = {
 }
 
 # Country scope (the crown holder). [#13393] Mousillon has started a war on the King or a duke while the Cordon stands
-# (wh_mousillon_cordon_on_war_start, common/on_actions/wh_bretonnia_mousillon_on_actions.txt; #7825 calls it directly):
+# (wh_mousillon_cordon_on_war_start, common/on_actions/wh_bretonnia_mousillon_on_actions.txt; for #7825's war too, #14277):
 # the King and every duke get "The Cordon Holds", fading to nothing over 180 days (INVENTED magnitude and length; the
 # decay is vanilla's shape, japan_decisions.txt:50). [#14100] The event wh_bretonnia_mousillon.9 gives it, in its
 # option .9.a, not this effect (Chris, 2026-12-16): every crown or duke country gets the event, as a popup for the King
