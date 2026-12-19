@@ -6850,6 +6850,27 @@ def _selfcheck_sea_naming() -> None:
     dup = sn.rekey_by_display_name(dup, sea, dup_merged)
     assert dup[3].key == "STATE_TWIN_STRAIT_01" and dup[4].key == "STATE_TWIN_STRAIT_02", dup
 
+    # Two zone_names seeds on ONE zone (#10765) are a hard error, never a silent
+    # later-seed-wins; one message names both seeds. Same name on both still errs.
+    for second in ("Second Name", "Twin Strait"):
+        two_on_one = (
+            _schema.SeaZoneDisplayName((25, 4), "Twin Strait", ""),
+            _schema.SeaZoneDisplayName((27, 6), second, ""),  # also zone 3
+        )
+        cfg_two = _schema.SeaZoneConfig(canon_seas=(west, east, ghost), overrides=(),
+                                        zone_names=two_on_one)
+        conflicts = sn.zone_name_conflicts(sea, cfg_two)
+        assert len(conflicts) == 1 and "(25, 4)" in conflicts[0] and "(27, 6)" in conflicts[0], \
+            conflicts
+        two = sn.assign(sea, land, cfg_two, wrap_x=False, log=None)
+        try:
+            sn.apply_zone_names(two, sea, cfg_two)
+        except _cells.CellError as exc:
+            assert "(25, 4)" in str(exc) and "(27, 6)" in str(exc), exc
+        else:  # pragma: no cover
+            raise AssertionError("two zone_names seeds on one zone must raise CellError")
+    assert sn.zone_name_conflicts(sea, cfg_dup) == [], "one seed per zone is not a conflict"
+
     # A merge's zones keep their shared key (the STATE grouping mechanism) rather
     # than being rekeyed individually from their own display name.
     merge_cfg = _schema.SeaZoneConfig(
