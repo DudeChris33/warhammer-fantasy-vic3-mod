@@ -1,0 +1,52 @@
+﻿# Bretonnia: "Rebuilding Mousillon"'s button (#14255), on je_wh_bretonnia_rebuilding_mousillon in
+# common/journal_entries/wh_bretonnia_mousillon.txt (both copies, the King's and Mousillon's). Chris, DM 1568, 2026-12-17
+# 09:54: "cleanse the land of lingering taints (including the large numbers of undead mallobaude may have spawned)". Shape
+# of vanilla common/scripted_buttons/00_scripted_buttons.txt:310 (je_sell_alaska_button) and the Cordon's buttons
+# (wh_bretonnia_cordon_buttons.txt); root is the journal's owner. The dead "continue to obey their last order until
+# destroyed" (Fandom's Mousillon article): laying them is the canon cure. Every number is INVENTED: 25,000 Mousillon
+# Undead in each state of old Mousillon per press, then a 180-day lock shared by both copies (wh_rebuilding_purge_lock),
+# so the Blood Kiss's 100,000 (#14121) take four presses. Only the mousillon_undead culture dies; the living are never
+# touched. Free; the AI always presses it.
+# Effects confirmed in docs/effects.log: kill_population_in_state (2031, state scope; vanilla
+# events/iberia_events/ip4_anarchism_events.txt:488), every_scope_state (1803), set_global_variable (4623), custom_tooltip (1178),
+# hidden_effect (1966). Triggers confirmed in docs/triggers.log: any_scope_state (633), any_scope_pop (605),
+# has_pop_culture (2868), has_global_variable (2548).
+wh_rebuilding_purge_button = {
+	name = "wh_rebuilding_purge_button"
+	desc = "wh_rebuilding_purge_button_desc"
+
+	visible = {
+		OR = {
+			s:STATE_CASTLE_MOUSILLON = { any_scope_state = { any_scope_pop = { has_pop_culture = mousillon_undead } } }
+			s:STATE_MOUSILLON = { any_scope_state = { any_scope_pop = { has_pop_culture = mousillon_undead } } }
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = wh_rebuilding_purge_lock_tt
+			NOT = { has_global_variable = wh_rebuilding_purge_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = wh_rebuilding_purge_button_tt
+		hidden_effect = {
+			s:STATE_CASTLE_MOUSILLON = {
+				every_scope_state = {
+					kill_population_in_state = { value = 25000 culture = cu:mousillon_undead }
+				}
+			}
+			s:STATE_MOUSILLON = {
+				every_scope_state = {
+					kill_population_in_state = { value = 25000 culture = cu:mousillon_undead }
+				}
+			}
+			set_global_variable = { name = wh_rebuilding_purge_lock value = yes days = 180 }
+		}
+	}
+
+	ai_chance = {
+		value = 100
+	}
+}

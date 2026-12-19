@@ -56,3 +56,17 @@ wh_mousillon_redeemed = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_prestige_add = 20
 }
+
+# [#14255] Country, on Mousillon's copy of "Rebuilding Mousillon" (je_wh_bretonnia_rebuilding_mousillon) while it runs,
+# through its scaling_modifiers_while_active; zero on the King's copy. The crown's masons and coin. INVENTED.
+wh_rebuilding_mousillon_aid = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_construction_add = 5
+}
+
+# [#14255] Country, ten years: the King whose copy of "Rebuilding Mousillon" completed, given by the journal's outcome.
+# INVENTED.
+wh_mousillon_rebuilt = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 15
+}
