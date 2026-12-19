@@ -5,6 +5,13 @@
   "building_logging_camp",
   "building_iron_mine"
  ],
+ "pm_mix_exempt": {
+  "pmg_log": {
+   "archetypes": ["miner"],
+   "source": "inferred",
+   "why": "fixture: an exempt archetype keeps today's pick and passes its slot on (#14384)"
+  }
+ },
  "archetypes": {
   "basic": {
    "admin": 1,

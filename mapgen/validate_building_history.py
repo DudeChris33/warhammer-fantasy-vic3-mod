@@ -24,6 +24,12 @@ and fails on:
   ``unlocking_principles`` / ``unlocking_identity`` / ``unlocking_company_categories`` /
   ``unlocking_geographic_regions`` entry;
 * a building without exactly one method per production method group;
+* the method mix (#14384): a group the mix leaves alone (a method with ``unlocking_laws`` or ``disallowing_laws``, an
+  ``ownership`` / ``automation`` / ``home_workshops`` group, a ``pmg_training*`` group or any group of a
+  ``05_military.txt`` building) whose method is not the default-first one the owner may use, given the building's
+  earlier methods; and a building whose methods employ fewer people per level than its default-first set (the
+  ``is_default`` method, else the first permitted, group by group). A group in ``best_permitted_groups``
+  (``profiles.json``) is exempt from the first check;
 * a ``region_state`` the state history does not create, a ``c:UNO`` block, an owner that is
   not a defined country, an unknown building / method id;
 * the vanilla parity caps (#12166), read from ``vanilla_buildings.json`` and the ``cap_exceptions`` of
@@ -143,7 +149,8 @@ def load_defs(root: Path):
     for p in sorted((c / "buildings").glob("*.txt")):
         for k, v in _blocks(p).items():
             buildings[k] = {"techs": _field_words(v, "unlocking_technologies"),
-                            "groups": _field_words(v, "production_method_groups"), "possible": _has(v, "possible")}
+                            "groups": _field_words(v, "production_method_groups"), "possible": _has(v, "possible"),
+                            "file": p.name}
     for p in sorted((c / "production_method_groups").glob("*.txt")):
         for k, v in _blocks(p).items():
             groups[k] = _field_words(v, "production_methods")
@@ -151,7 +158,9 @@ def load_defs(root: Path):
         for k, v in _blocks(p).items():
             pms[k] = {"techs": _field_words(v, "unlocking_technologies"), "laws_in": _field_words(v, "unlocking_laws"),
                       "laws_out": _field_words(v, "disallowing_laws"), "pms_in": _field_words(v, "unlocking_production_methods"),
-                      "bad": [f for f in GATE_FIELDS_BLOCK if _has(v, f)]}
+                      "bad": [f for f in GATE_FIELDS_BLOCK if _has(v, f)],
+                      "default": any(a == "is_default" and d == "=" and x == "yes" for a, d, x in _statements(v)),
+                      "jobs": _employment(v)}
     for p in sorted((c / "laws").glob("*.txt")):
         for k, v in _blocks(p).items():
             g = [x for kk, kind, x in _statements(v) if kk == "group" and kind == "="]
@@ -165,6 +174,17 @@ def load_defs(root: Path):
     for p in sorted((c / "scripted_effects").glob("*.txt")):
         effects.update(_blocks(p))
     return buildings, groups, pms, law_group, ctypes, effects
+
+
+def _employment(body: str) -> int:
+    """People employed per level: the ``building_employment_*_add`` lines of ``building_modifiers.level_scaled``."""
+    for k, kd, v in _statements(body):
+        if k == "building_modifiers" and kd == "{":
+            for k2, kd2, v2 in _statements(v):
+                if k2 == "level_scaled" and kd2 == "{":
+                    return sum(int(float(x)) for a, ad, x in _statements(v2)
+                               if a.startswith("building_employment_") and a.endswith("_add") and ad == "=")
+    return 0
 
 
 # --- tech / law resolution (from the emitted country history only) ---------------------------
@@ -307,7 +327,11 @@ def verify_texts(texts: dict[str, str], root: Path, config_dir: Path | None = No
     sets = tag_sets(root, ctypes, effects, law_group)
     firms = tag_companies(root)
     owners = _owners(root)
-    caps, accepted, errs = _parity(config_dir or root / "mapgen" / "config" / "building_history", owners)
+    cdir = config_dir or root / "mapgen" / "config" / "building_history"
+    caps, accepted, errs = _parity(cdir, owners)
+    prof = cdir / "profiles.json"
+    best = frozenset(json.loads(prof.read_text(encoding="utf-8-sig")).get("best_permitted_groups", [])
+                     if prof.exists() else [])
     held: dict[tuple[str, str, str], list[int]] = {}
     for name, text in sorted(texts.items()):
         try:
@@ -348,7 +372,7 @@ def verify_texts(texts: dict[str, str], root: Path, config_dir: Path | None = No
                             errs.append(f"{where}: unexpected entry {bk!r}")
                             continue
                         errs += _check_building(where, tag, s is not None, techs, laws, bv, buildings, groups, pms,
-                                                firms.get(tag, set()))
+                                                firms.get(tag, set()), best)
                         bid = next((x for kk, kdd, x in _statements(bv) if kk == "building" and kdd == "="), None)
                         if bid:
                             held.setdefault((state, tag, bid), []).append(_block_level(bv))
@@ -370,7 +394,62 @@ def verify_texts(texts: dict[str, str], root: Path, config_dir: Path | None = No
     return errs
 
 
-def _check_building(where, tag, resolved, techs, laws, body, buildings, groups, pms, companies=frozenset()) -> list[str]:
+def _allowed(p: dict, resolved: bool, techs, laws, chosen) -> bool:
+    """The strict gate on one method, as the checks below apply it."""
+    if p["bad"] or any(t not in techs for t in p["techs"]) or any(x not in chosen for x in p["pms_in"]):
+        return False
+    if p["laws_in"] or p["laws_out"]:
+        if not resolved or (p["laws_in"] and not any(l in laws for l in p["laws_in"])):
+            return False
+        if any(l in laws for l in p["laws_out"]):
+            return False
+    return True
+
+
+def _default_first(g: str, groups, pms, resolved, techs, laws, chosen) -> str | None:
+    cands = [m for m in groups.get(g, []) if m in pms]
+    ordered = [m for m in cands if pms[m]["default"]] + [m for m in cands if not pms[m]["default"]]
+    return next((m for m in ordered if _allowed(pms[m], resolved, techs, laws, chosen)), None)
+
+
+def _kept_group(g: str, b: dict, groups, pms) -> bool:
+    """A group the method mix (#14384) never re-picks."""
+    return (b["file"] == "05_military.txt" or g.startswith("pmg_training")
+            or any(w in g for w in ("ownership", "automation", "home_workshops"))
+            or any(pms[m]["laws_in"] or pms[m]["laws_out"] for m in groups.get(g, []) if m in pms))
+
+
+def _check_mix(where, bid, b, chosen, groups, pms, resolved, techs, laws, best) -> list[str]:
+    """The method mix's two promises (#14384): kept groups stay default-first, and no building employs fewer people per
+    level than its default-first set."""
+    errs: list[str] = []
+    picks: list[str] = []
+    for g in b["groups"]:
+        pick = next((m for m in chosen if m in groups.get(g, [])), None)
+        if pick is None:
+            return errs                          # reported above
+        if g not in best and _kept_group(g, b, groups, pms):
+            want = _default_first(g, groups, pms, resolved, techs, laws, picks)
+            if want is not None and pick != want:
+                errs.append(f"{where}: {bid}: group {g} is not mixed (#14384) but carries {pick}, not its "
+                            f"default-first {want}")
+        picks.append(pick)
+    base: list[str] = []
+    for g in b["groups"]:
+        m = _default_first(g, groups, pms, resolved, techs, laws, base)
+        if m is None:
+            return errs
+        base.append(m)
+    have = sum(pms[m]["jobs"] for m in picks if m in pms)
+    floor = sum(pms[m]["jobs"] for m in base)
+    if have < floor:
+        errs.append(f"{where}: {bid}: its methods employ {have} per level, fewer than its default-first set's {floor} "
+                    f"(#14384: the mix never cuts jobs)")
+    return errs
+
+
+def _check_building(where, tag, resolved, techs, laws, body, buildings, groups, pms, companies=frozenset(),
+                    best=frozenset()) -> list[str]:
     errs: list[str] = []
     st = _statements(body)
     bid = next((v for k, kd, v in st if k == "building" and kd == "="), None)
@@ -443,6 +522,8 @@ def _check_building(where, tag, resolved, techs, laws, body, buildings, groups, 
         for x in p["pms_in"]:
             if x not in chosen:
                 errs.append(f"{where}: {bid}: {m} needs method {x} among the building's methods")
+    if not errs:
+        errs += _check_mix(where, bid, b, chosen, groups, pms, resolved, techs, laws, best)
     return errs
 
 

@@ -2,7 +2,8 @@
 """Write starting buildings into ``common/history/buildings/NN_*.txt``.
 
 Reads the hand-authored ``mapgen/config/building_history/*.json`` (see its README) with the generated
-``vanilla_buildings.json`` there (the vanilla parity caps, #12166, from ``measure_vanilla_buildings.py``), the
+``vanilla_buildings.json`` there (the vanilla parity caps, #12166) and ``vanilla_pm_mix.json`` (vanilla's start
+production methods per group, which the method mix copies, #14384), both from ``measure_vanilla_buildings.py``, the
 state resources in ``map_data/state_regions``, the emitted ``common/history/{states,pops,
 countries}``, and the building / production-method / law / technology definitions in
 ``common/``; writes one file per land ``map_data/state_regions/NN_*.txt`` (the existing stub
@@ -172,6 +173,35 @@ def run_fixture_check(fixture: Path) -> None:
     om = by[("STATE_OMICRON", "FFF")]
     assert om.topup == [("building_iron_mine", 4), ("building_coal_mine", 4)] and om.idle_after == 12500, (om.topup, om.idle_after)
     assert [(x.building, x.levels) for x in om.placed if x.why == bh.TOPUP_WHY] == om.topup, om.placed
+
+    # method mix (#14384), against the fixture's vanilla_pm_mix.json. pmg_log is 50/50 over 11 logging camps: 6 saw
+    # mills (the half quota's tie goes to the later method), taken largest first; FFF's miner archetype is exempt, so
+    # XI keeps simple logging and its slot passes to the next camp in the order
+    rows = {r.group: r for r in p.mix}
+    log = rows["pmg_log"]
+    assert (log.entries, log.expected, log.placed, log.exempt) == (
+        11, {"pm_logging_simple": 5, "pm_saw_mill": 6}, {"pm_logging_simple": 5, "pm_saw_mill": 6}, 1), log
+    camps = sorted(((x.levels, u.key, u.tag, x.pms) for u in p.units for x in u.placed
+                    if x.building == "building_logging_camp"), key=lambda t: (-t[0], t[1], t[2]))
+    assert [(k, t) for _, k, t, ms in camps if ms == ["pm_saw_mill"]] == [
+        ("STATE_DELTA", "AAA"), ("STATE_IOTA", "EEE"), ("STATE_KAPPA", "EEE"), ("STATE_THETA", "EEE"),
+        ("STATE_ALPHA", "BBB"), ("STATE_BETA", "CCC")], camps
+    assert [ms for _, k, t, ms in camps if (k, t) == ("STATE_XI", "FFF")] == [["pm_logging_simple"]], "exempt"
+    # a method that cuts jobs is refused (vanilla's 100 % tool farming over 800-job tools): every farm keeps its pick
+    farm = rows["pmg_farm"]
+    assert farm.refused == {"cuts jobs": 14} and "pm_tool_farming" not in farm.placed, farm
+    assert not any("pm_tool_farming" in x.pms for u in p.units for x in u.placed)
+    # the supply guard: the tool mines input tools nobody makes, so all four picks step back
+    mine = rows["pmg_mine"]
+    assert p.guard == {"tools": 4} and mine.stepped_back == {"pm_mining_tools": 4} and mine.placed == {"pm_mining": 4}
+    assert not any("pm_mining_tools" in x.pms for u in p.units for x in u.placed)
+    # a law group is never mixed: AAA may use the law-gated admin method vanilla always picks, and keeps simple
+    assert "pmg_admin" not in rows and [x.pms for u in p.units for x in u.placed
+                                        if x.building == "building_government_administration"] == [["pm_admin_simple"]]
+    assert not p.mix_unmatched and p.mix_changed == 6
+    assert "method mix (#14384): 29 choice slots" in bh.summary(p, world)
+    md = bh.markdown_report(cfg, world, p)
+    assert "## Production-method mix (#14384)" in md and "| tools | 0 | 0 | 0 | 0 | 4 |" in md, md[-1500:]
 
     # port coverage (#10453): a piece the profile port missed gets a level-1 port in its best host; a piece with no port
     # site is reported; a tag without the port's tech is reported, not an error; a split state's other owner holds the hub
@@ -375,6 +405,26 @@ def run_fixture_check(fixture: Path) -> None:
     refuses(lambda d: parity(d, building_port=(1, 2)), "total >= largest")
     refuses(edit("profiles.json", lambda d: d.__setitem__("topup_mine_budget", {"levels": {"building_iron_mine": 1}})),
             "retired by #12166")
+    # the method mix's inputs (#14384) fail closed
+    refuses(lambda d: (d / "vanilla_pm_mix.json").unlink(), "vanilla_pm_mix.json is missing")
+    refuses(edit("vanilla_pm_mix.json", lambda d: d["groups"]["pmg_log"]["strata"][0].__setitem__("permitted", ["pm_saw_mill"])),
+            "pmg_log", "malformed")
+    refuses(edit("profiles.json", lambda d: d.__setitem__("best_permitted_groups", ["pmg_nope"])),
+            "best_permitted_groups", "pmg_nope")
+    refuses(edit("profiles.json", lambda d: d.__setitem__("best_permitted_groups", "pmg_log")), "best_permitted_groups")
+    refuses(edit("profiles.json", lambda d: d["pm_mix_exempt"]["pmg_log"].__setitem__("archetypes", ["nope"])),
+            "pm_mix_exempt pmg_log", "unknown archetype")
+    refuses(edit("profiles.json", lambda d: d["pm_mix_exempt"]["pmg_log"].pop("source")), "pm_mix_exempt pmg_log", "source")
+    refuses(edit("profiles.json", lambda d: d["pm_mix_exempt"].__setitem__(
+        "pmg_nope", {"archetypes": [], "source": "inferred", "why": "test"})), "pm_mix_exempt", "pmg_nope")
+    refuses(edit("profiles.json", lambda d: d.__setitem__("best_permitted_groups", ["pmg_log"])),
+            "pm_mix_exempt pmg_log", "best_permitted_groups")
+    # best_permitted_groups (#14188's key): the group takes its last permitted method and stays out of the mix
+    pb, _, vb, _ = planned(edit("profiles.json", lambda d: (d.pop("pm_mix_exempt"),
+                                                            d.__setitem__("best_permitted_groups", ["pmg_log"]))))
+    assert all(x.pms == ["pm_saw_mill"] for u in pb.units for x in u.placed if x.building == "building_logging_camp")
+    assert [(r.stratum, r.entries, r.expected) for r in pb.mix if r.group == "pmg_log"] == [
+        ((), 11, {"pm_saw_mill": 11})] and not vb, (pb.mix, vb)
     assert bh.share_budget({("A", "X"): 4, ("B", "X"): 3}, 2) == {("A", "X"): 1, ("B", "X"): 1}
     assert bh.share_budget({("A", "X"): 4}, 9) == {("A", "X"): 4}, "nobody gets more than its need"
     assert bh.share_budget({("A", "X"): 1, ("B", "X"): 1}, 1, {("B", "X"): 5}) == {("A", "X"): 0, ("B", "X"): 1}, "ties by pops"
@@ -397,6 +447,12 @@ def run_fixture_check(fixture: Path) -> None:
     owner_file = next(f for f, t in texts.items() if "type = company_fixture_mill" in t)
     broken({owner_file: texts[owner_file].replace("type = company_fixture_mill", "type = company_fixture_unadded", 1)},
            "ownership company 'company_fixture_unadded' is not added by c:AAA")
+    # the method mix's two promises (#14384): a law group off its default-first method (AAA may use pm_admin_serf, so
+    # only this check fires), and a building under its default-first jobs (BBB's 800-job tool farming)
+    admin_file = next(f for f, t in texts.items() if '"pm_admin_simple"' in t)
+    broken({admin_file: texts[admin_file].replace('"pm_admin_simple"', '"pm_admin_serf"', 1)},
+           "group pmg_admin is not mixed (#14384) but carries pm_admin_serf")
+    broken({first: base.replace('"pm_basic_farming"', '"pm_tool_farming"', 1)}, "fewer than its default-first set's")
     # the parity caps (#12166): two blocks of one type in one holding, and levels over a (tightened) table
     at = base.index("\t\t\tcreate_building = {")
     blk = base[at:base.index("\n\t\t\t}\n", at) + 6]

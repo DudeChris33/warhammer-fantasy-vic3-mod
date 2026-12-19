@@ -1,0 +1,11 @@
+{
+ "_comment": "Fixture stand-in for the generated mapgen/config/building_history/vanilla_pm_mix.json (#14384): pmg_log 50/50 (the larger holdings take the saw mill; the miner archetype is exempt and passes its slots on), pmg_farm all on a method that cuts jobs (refused), pmg_mine all on a method whose tools nobody makes (the supply guard steps every pick back), pmg_admin all on a law-gated method (a law group, never mixed).",
+ "game_version": "fixture",
+ "rule": "fixture",
+ "groups": {
+  "pmg_admin": {"named_locked": 0, "strata": [{"permitted": ["pm_admin_simple", "pm_admin_serf"], "picks": {"pm_admin_serf": [4, 4]}}]},
+  "pmg_farm": {"named_locked": 0, "strata": [{"permitted": ["pm_basic_farming", "pm_tool_farming"], "picks": {"pm_tool_farming": [3, 9]}}]},
+  "pmg_log": {"named_locked": 0, "strata": [{"permitted": ["pm_logging_simple", "pm_saw_mill"], "picks": {"pm_logging_simple": [2, 2], "pm_saw_mill": [2, 6]}}]},
+  "pmg_mine": {"named_locked": 0, "strata": [{"permitted": ["pm_mining", "pm_mining_tools"], "picks": {"pm_mining_tools": [5, 5]}}]}
+ }
+}
