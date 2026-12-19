@@ -120,13 +120,16 @@ dp_wh_mallobaude_rising = {
 # Mousillon against the crown holder, opened only by script (never in the lens); infamy-free, nothing added. The goal
 # (wh_mallobaude_usurpation, kind custom) does the victory in its on_enforced; on_war_end lifts the Dead March however
 # the war ends. Shape of dp_wh_restore_dukedom above; root in possible is the initiator (vanilla diplomatic_plays.md).
-# INVENTED.
+# INVENTED. [#14277] It opens as a play at escalation 50 and becomes a war by escalation; on_war_begins starts the
+# war's clock (wh_mallobaude_war_begins). An AI King never backs down (ai_acceptance_max, vanilla diplomatic_plays.md;
+# INVENTED 0, vanilla's plays use 75-100); a player King may.
 dp_wh_mallobaude_war = {
 	war_goal = wh_mallobaude_usurpation
 
 	requires_interest_marker = no
 	initiator_can_add_war_goals = no
 	add_infamy_for_starting_initiator_wargoals = no
+	ai_acceptance_max = 0	# [#14277] an AI King never yields the crown
 
 	texture = "gfx/interface/icons/war_goals/annex_country.dds"
 
@@ -141,7 +144,9 @@ dp_wh_mallobaude_war = {
 
 	on_weekly_pulse = {}
 
-	on_war_begins = {}
+	on_war_begins = {
+		initiator ?= { wh_mallobaude_war_begins = yes }	# [#14277] the Blood Kiss and the Forest count from the war's first day
+	}
 
 	on_war_end = {
 		initiator ?= { wh_mallobaude_war_over = yes }
