@@ -1,14 +1,18 @@
 ﻿# Bretonnia: the Cordon of Mousillon (#13393). Chris, question 2187 (2026-12-11): "the king and his dukes should get a
 # decaying defensive bonus at the start of any war declared on them by mousillon". Called from on_diplo_play_war_start
-# (common/on_actions/00_code_on_actions.txt; docs/on_actions.log), whose root is the diplomatic play. #7825's war calls
-# wh_cordon_holds itself before the play exists, so this hook skips dp_wh_mallobaude_war; firing both gave the King
-# "The Cordon Holds" twice (load 5, rows W1, W5a; #13857). Trigger in
+# (common/on_actions/00_code_on_actions.txt; docs/on_actions.log), whose root is the diplomatic play. [#14277] This hook
+# alone gives the Cordon for #7825's war too, on its first day: the declaration opens a play and no longer calls
+# wh_cordon_holds itself (that call beside this hook gave the King "The Cordon Holds" twice, load 5, rows W1, W5a;
+# #13857). Mallobaude's war takes it whether or not the Cordon stands, as the declaration's own call did, so it is let
+# past wh_mousillon_war_on_the_crown's wh_mousillon_cordon_stands gate. Trigger in
 # common/scripted_triggers/07_wh_bretonnia_triggers.txt, effect in common/scripted_effects/02_wh_bretonnia_effects.txt.
 
 wh_mousillon_cordon_on_war_start = {
 	trigger = {
-		wh_mousillon_war_on_the_crown = yes
-		NOT = { is_diplomatic_play_type = dp_wh_mallobaude_war }	# [#13857] wh_mallobaude_declares calls wh_cordon_holds itself
+		OR = {
+			is_diplomatic_play_type = dp_wh_mallobaude_war	# [#14277] was: NOT = { is_diplomatic_play_type = dp_wh_mallobaude_war } (#13857)
+			wh_mousillon_war_on_the_crown = yes
+		}
 	}
 	effect = {
 		global_var:wh_bretonnian_crown_holder ?= { wh_cordon_holds = yes }

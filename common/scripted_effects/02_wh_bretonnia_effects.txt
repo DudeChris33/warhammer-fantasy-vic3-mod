@@ -479,7 +479,7 @@ wh_cordon_lift = {
 }
 
 # Country scope (the crown holder). [#13393] Mousillon has started a war on the King or a duke while the Cordon stands
-# (wh_mousillon_cordon_on_war_start, common/on_actions/wh_bretonnia_mousillon_on_actions.txt; #7825 calls it directly):
+# (wh_mousillon_cordon_on_war_start, common/on_actions/wh_bretonnia_mousillon_on_actions.txt; for #7825's war too, #14277):
 # the King and every duke get "The Cordon Holds", fading to nothing over 180 days (INVENTED magnitude and length; the
 # decay is vanilla's shape, japan_decisions.txt:50). [#14100] The event wh_bretonnia_mousillon.9 gives it, in its
 # option .9.a, not this effect (Chris, 2026-12-16): every crown or duke country gets the event, as a popup for the King
@@ -2173,25 +2173,32 @@ wh_mallobaude_grows_old = {
 # clear_global_variable_list (773), every_in_global_list (1458), remove_list_global_variable (4269). Triggers:
 # has_variable (docs/triggers.log:3277, any scope), is_target_in_global_variable_list (4976).
 # [#14129] With join_overlord_wars = no the dukes are joined to the war by script (join_war, 1994; has_war_with,
-# docs/triggers.log:3314). The play is a war from its first day, so the play-start hook leaves it alone.
+# docs/triggers.log:3314). The play-start hook leaves this play alone: .11 joins each duke.
 # [#14198] Each duke joins when he answers the Serpent's offer (.11), not at the opening (Chris, DM 1568, 2026-12-16
 # 21:48: "dukes that side with mallobaude don't actually join his side of the war"): join_war cannot move a country
 # already in the war, so a duke joined to the King's side at the declaration stayed there when he swore. .11.a stands
 # with the King (wh_mallobaude_duke_stands), .11.b rides with Mallobaude (wh_mallobaude_duke_sworn).
+# [#14277] The war opens as a play (escalation 50): a duke who answers while it is a play backs his side of it
+# (add_target_backers, docs/effects.log:456; add_initiator_backers, :244), one who answers once it is a war joins by
+# join_war as before. Trigger is_war (docs/triggers.log:5132, diplomatic play scope).
 
-# Country scope (Mousillon). The war opens: the Cordon holds on the King and every duke, each Dukedom of the crown is
-# asked a day later (.11), Mousillon is offered the Blood Kiss 60 days in (.12) and Athel Loren is asked 90 days in
-# (.13). Each delayed event checks the war still runs. [#13849] So each is queued after the play is made: the engine
-# drops a delayed event whose trigger is false when it is queued, even when it would be true on the day it fires
-# (vanilla common/on_actions/_on_actions.md:60, for on_action delays; inferred for trigger_event). Queued before the
-# play, .11 never reached a duke (load 5, row W2).
+# Country scope (Mousillon). He declares: [#14277] the war opens as a diplomatic play at escalation 50, not a war (Chris,
+# DM 1568, 2026-12-17 14:20: "mallobaudes war should not be a war immediately, but a standard diplomatic play so that
+# the dukes have time to pick a side. if you want it faster you can make it start at a certain escalation level, but it
+# should remain a play before going to a war for at least as long as it takes for the dukes to pick sides"; INVENTED:
+# 50, about 50 days at vanilla's +1 a day, 00_defines.txt, as vanilla's sepoy mutiny opens at 80 with no war,
+# 00_sepoy_mutiny_scripted_effects.txt:474-479). Each Dukedom of the crown is asked a day later (.11) and joins a side
+# of the play. The play becomes a war by escalation; the war's start gives the Cordon (wh_mousillon_cordon_on_war_start)
+# and queues the Blood Kiss and the Forest (wh_mallobaude_war_begins). Each delayed event checks the play still runs.
+# [#13849] So each is queued after the play is made: the engine drops a delayed event whose trigger is false when it is
+# queued, even when it would be true on the day it fires (vanilla common/on_actions/_on_actions.md:60, for on_action
+# delays; inferred for trigger_event). Queued before the play, .11 never reached a duke (load 5, row W2).
 wh_mallobaude_declares = {
 	set_global_variable = wh_mallobaude_war_declared
 	clear_global_variable_list = wh_elves_reparations_owed	# [#14105] a claim never outlives its war
 	save_scope_as = wh_mallobaude_realm
 	global_var:wh_bretonnian_crown_holder ?= {
 		save_scope_as = wh_mallobaude_foe
-		wh_cordon_holds = yes
 		trigger_event = { id = wh_bretonnia_mallobaude.10 popup = yes }
 	}
 	# [#14179] The start truce with the crown and the dukes (common/history/diplomacy/00_truces.txt) ends the day he
@@ -2212,7 +2219,7 @@ wh_mallobaude_declares = {
 		create_diplomatic_play = {
 			type = dp_wh_mallobaude_war
 			target_country = scope:wh_mallobaude_foe
-			war = yes
+			escalation = 50	# [#14277] a play, not a war (was: war = yes)
 		}
 		random_diplomatic_play = {	# [#14105] the King's goal: conquer Mousillon and restore it (wh_redeem_mousillon)
 			limit = { is_diplomatic_play_type = dp_wh_mallobaude_war }
@@ -2230,6 +2237,13 @@ wh_mallobaude_declares = {
 		}
 	}
 	trigger_event = { id = wh_bretonnia_mallobaude.10 popup = yes }
+}
+
+# Country scope (Mousillon), from dp_wh_mallobaude_war's on_war_begins (02_wh_bretonnia_plays.txt). [#14277] The war's
+# clock counts from its first day, not the play's opening (Chris, as quoted at wh_bretonnia_mallobaude_events.txt .12 and
+# .13: the Blood Kiss "60 days into the war", the Forest "90 days into the war"): Mousillon is offered the Blood Kiss 60
+# days in (.12) and Athel Loren is asked 90 days in (.13). The play exists here, so #13849's queue rule holds.
+wh_mallobaude_war_begins = {
 	trigger_event = { id = wh_bretonnia_mallobaude.12 days = 60 popup = yes }
 	every_country = {
 		limit = {
@@ -2251,7 +2265,8 @@ wh_mallobaude_declares = {
 # Q2, annexed at once). He is freed and branded a traitor (wh_mark_ducal_treason), marked sworn for this war (the
 # country variable wh_sworn_to_mallobaude: wh_mallobaude_victory annexes him, wh_mallobaude_war_released clears it) and
 # his ruler marked an oathbreaker (the man, never cleared: wh_restore_dukedom's on_enforced reads it, Chris 13:13). He
-# joins the war on Mousillon's side, and the King the war is on holds the existing wh_restore_dukedom on him.
+# joins Mousillon's side (a backer while it is still a play, by join_war once it is a war; #14277), and the King the
+# war is on holds the existing wh_restore_dukedom on him.
 wh_mallobaude_duke_sworn = {
 	save_scope_as = wh_mallobaude_sworn_duke
 	make_independent = yes
@@ -2267,10 +2282,21 @@ wh_mallobaude_duke_sworn = {
 				exists = scope:wh_mallobaude_serpent
 				exists = scope:wh_mallobaude_king
 			}
-			war ?= {
-				join_war = {
-					target = scope:wh_mallobaude_sworn_duke
-					side = scope:wh_mallobaude_serpent
+			if = {	# [#14277] still a play: he backs Mousillon in it
+				limit = {
+					is_war = no
+					scope:wh_mallobaude_sworn_duke = {
+						NOT = { is_diplomatic_play_participant_with = scope:wh_mallobaude_serpent }
+					}
+				}
+				add_initiator_backers = { scope:wh_mallobaude_sworn_duke }
+			}
+			else = {
+				war ?= {
+					join_war = {
+						target = scope:wh_mallobaude_sworn_duke
+						side = scope:wh_mallobaude_serpent
+					}
 				}
 			}
 			add_war_goal = {
@@ -2282,8 +2308,9 @@ wh_mallobaude_duke_sworn = {
 	}
 }
 
-# Country scope (a Dukedom of the crown). [#14198] He stands by the King (.11.a): he joins the war on the side of the
-# play's target, the King Mallobaude declared on, even if the crown has since passed, as wh_mallobaude_elves_ride does.
+# Country scope (a Dukedom of the crown). [#14198] He stands by the King (.11.a): he joins the side of the play's
+# target, the King Mallobaude declared on, even if the crown has since passed, as wh_mallobaude_elves_ride does; a
+# backer while it is still a play, by join_war once it is a war (#14277).
 # Not before he answers: join_war cannot move a country already in the war, so a duke joined at the declaration could
 # not ride with the Serpent. Guarded as vanilla's 44_enforce_military_access.txt:19-26 (not yet a participant) and as
 # #14129's loop was (a Bretonnian duke, not at war with Mousillon). is_war_participant: docs/triggers.log:5139.
@@ -2302,12 +2329,23 @@ wh_mallobaude_duke_stands = {
 					NOT = { has_war_with = scope:wh_mallobaude_serpent }
 				}
 			}
-			war ?= {
-				if = {
-					limit = { NOT = { is_war_participant = scope:wh_mallobaude_loyal_duke } }
-					join_war = {
-						target = scope:wh_mallobaude_loyal_duke
-						side = scope:wh_mallobaude_king
+			if = {	# [#14277] still a play: he backs the King in it
+				limit = {
+					is_war = no
+					scope:wh_mallobaude_loyal_duke = {
+						NOT = { is_diplomatic_play_participant_with = scope:wh_mallobaude_king }
+					}
+				}
+				add_target_backers = { scope:wh_mallobaude_loyal_duke }
+			}
+			else = {
+				war ?= {
+					if = {
+						limit = { NOT = { is_war_participant = scope:wh_mallobaude_loyal_duke } }
+						join_war = {
+							target = scope:wh_mallobaude_loyal_duke
+							side = scope:wh_mallobaude_king
+						}
 					}
 				}
 			}
@@ -2542,7 +2580,8 @@ wh_dukes_welcome_new_king = {
 # Diplomatic play scope, from on_diplomatic_play_started (wh_bretonnia_dukes_on_play_started), with scope:initiator and
 # scope:target. (a) A play against the crown holder: every loyal Dukedom of his that is not the attacker and not already
 # in the play backs him. Mallobaude's war is left to .11: each duke joins it when he answers the Serpent's offer
-# (wh_mallobaude_duke_stands or wh_mallobaude_duke_sworn; #14198; the play is a war from its first day). (b) An
+# (wh_mallobaude_duke_stands or wh_mallobaude_duke_sworn; #14198), as a backer in the play, or by join_war once it is
+# a war (#14277). (b) An
 # Errantry War: every AI Dukedom of the King not already in it weighs the summons (wh_errantry_duke_weigh_summons);
 # the willing back him at once, the rest stay undecided and may ask his price by reverse sway
 # (common/ai_strategies/00_default_strategy.txt, [#14129]). Player dukes decide in the play.

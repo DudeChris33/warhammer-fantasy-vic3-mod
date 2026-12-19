@@ -262,6 +262,26 @@ ai_strategy_default = {
 			add = 100
 		}
 
+		# [#14277] Neither leader of Mallobaude's war backs down while it is still a play: it opens at escalation 50, and an
+		# AI considers backing down when confidence + boldness is below 0 above escalation 30 (vanilla defines 00_ai.txt
+		# DIPLO_PLAY_BACK_DOWN_*). A back-down would leave wh_mallobaude_war_declared set with no war, ending his story
+		# (Chris, DM 1568, 2026-12-17 14:20: "it should remain a play before going to a war"). Tested from root, as
+		# vanilla's Ottoman back-down block does (00_default_strategy.txt:1424-1435). INVENTED: +500, to clear any
+		# confidence; it also makes either leader bolder in any other play while this one runs.
+		if = {
+			limit = {
+				any_diplomatic_play = {
+					is_diplomatic_play_type = dp_wh_mallobaude_war
+					is_war = no
+					OR = {
+						initiator ?= { this = root }
+						target ?= { this = root }
+					}
+				}
+			}
+			add = 500
+		}
+
 		# Great Powers with the appropriate flags should get involved in Egypt vs Ottomans
 
         # Paraguay should be bold while they have the war JE.
