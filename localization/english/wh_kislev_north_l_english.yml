@@ -6,13 +6,11 @@
 
  # Source: wiki "Boris Bokha" (RotIQ pp.16-21: purges in Troll Country, the Northern Oblast and the eastern woodlands, 2491-2517)
  je_wh_kislev_reclaim_north:0 "Reclaim the North"
- je_wh_kislev_reclaim_north_reason:0 "Beyond the Lynsk the Tzardom's writ runs thin. Trolls haunt the hills, Kurgan war-bands ride down from the Northern Wastes, and the passes to the Worlds Edge Mountains belong to whoever holds them this season. The Tzars have sworn to purge the wild north, oblast by oblast, and make it Kislev's again."
- je_wh_kislev_reclaim_north_goal:0 "Hold Troll Country, Sturen Ridge, the High Pass and the Goromadny in full."
+ je_wh_kislev_reclaim_north_reason:0 "Beyond the Lynsk the Tzardom's writ runs thin. Trolls haunt the hills, Kurgan war-bands ride down from the Northern Wastes, and the passes to the Worlds Edge Mountains belong to whoever holds them this season. The Tzars have sworn to purge the wild north, oblast by oblast, and make it Kislev's again. Hold Troll Country, Sturen Ridge, the High Pass and the Goromadny in full."
  # invented
  je_wh_kislev_chamon_dharek:0 "The Mound of Chamon Dharek"
  # Source: wiki "Chamon Dharek" (RotIQ p.60: a Kurgan sacred mound the Ungols avoid); invented wording
- je_wh_kislev_chamon_dharek_reason:0 "The north is ours again, all but one hill. Chamon Dharek is a Kurgan holy place, a barrow raised to their gods, and the Ungols will not go near it. To plant settlers on the mound is to tell the tribes, and our own people, that no ground is sacred to the Dark Gods within the Tzardom."
- je_wh_kislev_chamon_dharek_goal:0 "Hold Chamon Dharek in full."
+ je_wh_kislev_chamon_dharek_reason:0 "The north is ours again, all but one hill. Chamon Dharek is a Kurgan holy place, a barrow raised to their gods, and the Ungols will not go near it. To plant settlers on the mound is to tell the tribes, and our own people, that no ground is sacred to the Dark Gods within the Tzardom. Hold Chamon Dharek in full."
 
  wh_kis_north_lost_region_tt:0 "Kislev has lost a northern region it had reclaimed"
  wh_kis_north_reclaimed_tt:0 "Kislev has reclaimed the north"
