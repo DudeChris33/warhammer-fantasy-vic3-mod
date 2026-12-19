@@ -6,8 +6,7 @@
 
  # Source: RotIQ pp.28, 61, 67 (guilds rich "over the last century"; Boris "never did" recognise them, having "little time for merchants")
  je_wh_kislev_erengrad:0 "The Erengrad Guilds"
- je_wh_kislev_erengrad_reason:0 "Erengrad's guilds have grown rich over the last century: the Carriers, the Goldsmiths, the Shipwrights and the Cannoneers. They cast the Tzardom's cannon, build its ships and keep its mint, and they want the crown to recognise them in law. The boyars would rather they did not."
- je_wh_kislev_erengrad_goal:0 "Answer the guilds' petition."
+ je_wh_kislev_erengrad_reason:0 "Erengrad's guilds have grown rich over the last century: the Carriers, the Goldsmiths, the Shipwrights and the Cannoneers. They cast the Tzardom's cannon, build its ships and keep its mint, and they want the crown to recognise them in law. The boyars would rather they did not. Answer the guilds' petition."
  wh_kis_erengrad_chartered_tt:0 "The Tzar has chartered the Erengrad guilds"
  wh_kis_erengrad_refused_tt:0 "The Tzar has refused the guilds three times"
  wh_kislev_erengrad_war:0 "The Return of Erengrad"

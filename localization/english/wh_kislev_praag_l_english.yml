@@ -4,8 +4,7 @@
 
  # Source: RotIQ pp.69-76 (Ungol z'ras; three secessions, the first under Z'ra Karl XII; "in many ways a separate power to itself"); the Great War of 2302 left Praag scarred
  je_wh_kislev_praag:0 "The Praag Question"
- je_wh_kislev_praag_reason:0 "Praag was raised by Ungol z'ras, and three times it has tried to stand apart from the Tzardom, the first under Z'ra Karl XII. The city still bears the scars of the Great War, and it is in many ways a separate power to itself. Its Z'ra bows to the Tzar, but every year he asks a little more."
- je_wh_kislev_praag_goal:0 "Keep Praag's defiance from reaching its limit, until a Duke can be set over the city."
+ je_wh_kislev_praag_reason:0 "Praag was raised by Ungol z'ras, and three times it has tried to stand apart from the Tzardom, the first under Z'ra Karl XII. The city still bears the scars of the Great War, and it is in many ways a separate power to itself. Its Z'ra bows to the Tzar, but every year he asks a little more. Keep Praag's defiance from reaching its limit, until a Duke can be set over the city."
  wh_kis_praag_duke_tt:0 "The Tzar has appointed a Duke of Praag"
  wh_kis_praag_secedes_tt:0 "Praag's defiance has reached its limit"
  wh_kislev_praag_war:0 "The Return of Praag"
