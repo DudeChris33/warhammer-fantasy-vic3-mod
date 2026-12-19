@@ -7,6 +7,10 @@
 #
 # Ported: power_bloc_colors, verbatim (every name is defined in
 # common/named_colors/00_coa_colors.txt).
+# Ported: country_color_list, verbatim (#12329): NGraphics.COUNTRY_COLOR_LIST_NAME
+# (vanilla common/defines/00_graphics.txt, not overridden here) names it for the map colour
+# of a country created in play, a revolution among them. Its special_selection blocks test
+# interest groups and ideologies this mod defines, no real-world culture trigger.
 # Dropped: every other vanilla list (normal_colors, metal_colors, ...) and their
 # special_selection blocks, which key on real-world culture triggers
 # (coa_def_african_trigger, coa_def_oceanic_trigger, ...). Nothing in this mod uses them
@@ -18,6 +22,59 @@ color_lists = {
 		100 = "blue"
 		20 = "black"
 		20 = "yellow"
+		1 = "green"
+		1 = "blue_light"
+		1 = "orange"
+		1 = "purple"
+	}
+
+	country_color_list = {
+		special_selection = {
+			trigger = {
+				exists = scope:target
+				scope:target ?= {
+					OR = {
+						ig:ig_trade_unions ?= {
+							is_in_government = yes
+						}
+						any_interest_group = {
+							is_in_government = yes
+							has_ideology = ideology:ideology_proletarian
+						}
+					}
+				}
+			}
+
+			1000 = "red"
+		}
+
+		special_selection = {
+			trigger = {
+				exists = scope:target
+				scope:target ?= {
+					OR = {
+						ig:ig_armed_forces ?= {
+							is_in_government = yes
+						}
+						ig:ig_landowners ?= {
+							is_in_government = yes
+						}
+						any_interest_group = {
+							is_in_government = yes
+							OR = {
+								has_ideology = ideology:ideology_paternalistic
+								has_ideology = ideology:ideology_jingoist
+								has_ideology = ideology:ideology_reactionary
+							}
+						}
+					}
+				}
+			}
+
+			1000 = "black"
+			300 = "blue"
+		}
+
 		1 = "green"
 		1 = "blue_light"
 		1 = "orange"

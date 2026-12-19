@@ -3,6 +3,13 @@
  # but ships no English entry for it; supplied here so the tooltip does not show the raw key.
  TRANSFER_SUBJECT_OTHER_THAN_RECIPIENT:0 "Must have a [concept_subject] that can be transferred."
 
+ # [#12329] The engine's fallback name for a revolutionary country. Vanilla names revolts first from its
+ # dynamic_country_names DEFAULT block (generic_revolt_1 etc.); this mod blanks that folder and has no
+ # is_revolutionary name, so every revolt reaches these keys, and vanilla's $PREFIX|q$ printed the word
+ # "PREFIX" ("Revolutionary PREFIX Clan Moulder"). Text is vanilla's generic_revolt_1 / _adj, no prefix.
+ REVOLUTION_COUNTRY_NAME:0 "Revolutionary $NAME$"
+ REVOLUTION_COUNTRY_ADJECTIVE:0 "Revolutionary $ADJECTIVE$"
+
  # #12088: the Stanitsa (building_cossack_host). Vanilla's text with "Cossack" changed to Stanitsa wording; sentence shape,
  # data functions and $KEY$ references are vanilla's. A stanitsa is a settlement that raises at least one rota a year and its
  # riders owe the Tzar (RotIQ pp.9, 23, 25, cited via the wiki, not read first-hand).

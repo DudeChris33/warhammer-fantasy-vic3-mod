@@ -204,7 +204,10 @@ bloc template, which this mod ports in part across three blanked folders:
   `colored_emblem_lists.txt` (`power_bloc_shield`, `power_bloc_center`) and
   `textured_emblem_lists.txt` (`power_bloc_top`, `power_bloc_side`, `power_bloc_frame`).
   Only the power-bloc lists are ported; vanilla's other random lists (`all`, `anarchy`,
-  `chartered_company`, `normal_colors`, …) are a separate gap.
+  `chartered_company`, `normal_colors`, …) are a separate gap. One more list sits in
+  `color_lists.txt`, verbatim: `country_color_list`, which the define
+  `COUNTRY_COLOR_LIST_NAME` names for the map colour of a country created in play, such as
+  a revolution (#12329).
 - `common/coat_of_arms/coat_of_arms/03_random_power_bloc.txt` — `template_power_bloc_1`,
   verbatim.
 - `common/power_bloc_coa_pieces/` — the catalogue the bloc customization screen offers.
