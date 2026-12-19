@@ -39,8 +39,8 @@ starting tech and laws allow it, and every failure goes *closed*:
   list), every method in ``unlocking_production_methods`` among those already chosen for
   the building, and none of ``unlocking_principles`` / ``unlocking_identity`` /
   ``unlocking_company_categories`` / ``unlocking_geographic_regions``. The ``is_default``
-  method is preferred, else the first permitted one; a group with no permitted method drops
-  the building (reported).
+  method is preferred, else the first permitted one (the method mix below then re-picks among the
+  permitted methods); a group with no permitted method drops the building (reported).
 * A hand-authored override asking for a building or method the owner has not unlocked is a
   :class:`BuildingHistoryError` naming tag, state, building / method and the missing tech.
 * ``validate_building_history.py`` re-checks the *emitted* files with separate code.
@@ -83,6 +83,17 @@ measures each holding's demand per type and class (``fixed`` override, ``struct`
 level per holding when the room covers one each; then the holdings the top-up closes, whole, fewest levels first; then
 the rest in proportion, ties by pops); the second pass places within the quotas. ``Unit.cap_cut`` and ``Plan.parity``
 carry the trim report.
+
+PRODUCTION-METHOD MIX (#14384)
+-----------------------------
+After both passes, ``mix_pms`` re-picks the methods of the placed buildings so each group carries vanilla's start mix
+(the generated ``vanilla_pm_mix.json``, ``measure_vanilla_buildings.py``) among the methods each owner may use, through
+the same gate: per bucket (group and vanilla stratum) exact quotas by largest remainder, largest holdings first, no
+pick that cuts a building's jobs or passes the holding's job cap, ``pm_mix_exempt`` archetypes kept on today's pick but
+counted, ``best_permitted_groups`` on their last permitted method, and a supply guard that steps picks back while a good
+they input is under ``GUARD_RATIO`` of its demand. Law, ownership, automation, home-workshop, training and military
+groups keep the default-first pick (``mix_class``). ``Plan.mix``, ``goods``, ``mix_unmatched`` and ``guard`` carry the
+report; rule and order in ``mix_pms`` and the README.
 
 Pure and deterministic: no clock, no filesystem beyond the paths handed in.
 """
@@ -213,6 +224,7 @@ class Pm:
     forbidden: tuple[str, ...]
     is_default: bool
     jobs: int
+    goods: tuple[tuple[str, float], ...] = ()   # net goods per level at full staffing, (good, output - input) (#14384)
 
 
 def load_buildings(d: Path) -> dict[str, Building]:
@@ -254,6 +266,25 @@ def _jobs(v) -> int:
     return total
 
 
+def _goods(v) -> tuple[tuple[str, float], ...]:
+    """Net goods per level at full staffing: ``workforce_scaled`` ``goods_output_<good>_add`` less
+    ``goods_input_<good>_add`` (#14384's supply guard), sorted by good."""
+    bm = _get(v, "building_modifiers")
+    ws = _get(bm, "workforce_scaled") if isinstance(bm, list) else None
+    net: dict[str, float] = {}
+    if isinstance(ws, list):
+        for k, _, x in ws:
+            if not (k and isinstance(x, str) and k.endswith("_add")):
+                continue
+            for prefix, sign in (("goods_input_", -1.0), ("goods_output_", 1.0)):
+                if k.startswith(prefix):
+                    try:
+                        net[k[len(prefix):-4]] = net.get(k[len(prefix):-4], 0.0) + sign * float(x)
+                    except ValueError:
+                        pass
+    return tuple(sorted(net.items()))
+
+
 def load_pms(d: Path) -> dict[str, Pm]:
     out: dict[str, Pm] = {}
     for p in sorted(Path(d).glob("*.txt")):
@@ -263,7 +294,7 @@ def load_pms(d: Path) -> dict[str, Pm]:
             forb = tuple(f for f in FORBIDDEN_PM_FIELDS if _get(v, f) is not None)
             out[k] = Pm(k, tuple(_list_field(v, "unlocking_technologies")), tuple(_list_field(v, "unlocking_laws")),
                         tuple(_list_field(v, "disallowing_laws")), tuple(_list_field(v, "unlocking_production_methods")),
-                        forb, _get(v, "is_default") == "yes", _jobs(v))
+                        forb, _get(v, "is_default") == "yes", _jobs(v), _goods(v))
     return out
 
 
@@ -660,6 +691,13 @@ class Config:
     # vanilla parity (#12166): {building: (world total, largest holding)} from vanilla_buildings.json; absent = (0, 0)
     parity: dict[str, tuple[int, int]] = field(default_factory=dict)
     parity_version: str = ""
+    # method mix (#14384): {group: [{"permitted": (pm, ...), "picks": {pm: blocks}}]} from vanilla_pm_mix.json; the
+    # groups that take the best permitted method instead (profiles.json best_permitted_groups, #14188); and the
+    # archetypes kept on today's pick per group (profiles.json pm_mix_exempt)
+    mix: dict[str, list[dict]] = field(default_factory=dict)
+    mix_version: str = ""
+    best_groups: tuple[str, ...] = ()
+    mix_exempt: dict[str, dict] = field(default_factory=dict)
 
     def cap(self, bid: str) -> tuple[int, int]:
         """(world cap, holding cap) of a building type; a type vanilla never starts with is capped at 0 (fail closed)."""
@@ -763,10 +801,63 @@ def load_config(d: Path) -> Config:
                                    f"mines included, are {PARITY_FILE} (mapgen/measure_vanilla_buildings.py)")
     for n, o in enumerate(ov["states"]):
         _check_cap_exceptions(o, f"state_overrides.json state {n} ({o['key']})")
+    best = prof.get("best_permitted_groups", [])
+    if not isinstance(best, list) or not all(isinstance(g, str) and g for g in best) or len(set(best)) != len(best):
+        raise BuildingHistoryError("profiles.json best_permitted_groups must be a list of distinct production method "
+                                   "group ids (#14188)")
+    exempt = prof.get("pm_mix_exempt", {})
+    if not isinstance(exempt, dict):
+        raise BuildingHistoryError("profiles.json pm_mix_exempt must be an object {group: {archetypes, except_tags, "
+                                   "source, why}} (#14384)")
+    for g, e in exempt.items():
+        where = f"profiles.json pm_mix_exempt {g}"
+        if not isinstance(e, dict):
+            raise BuildingHistoryError(f"{where}: must be an object {{archetypes, except_tags, source, why}}")
+        _need(e, ("archetypes", "source", "why"), where)
+        arch, et = e["archetypes"], e.get("except_tags", [])
+        if not isinstance(arch, list) or not all(isinstance(a, str) for a in arch):
+            raise BuildingHistoryError(f"{where}: archetypes must be a list of archetype names")
+        for a in arch:
+            if a not in prof["archetypes"]:
+                raise BuildingHistoryError(f"{where}: unknown archetype {a!r}")
+        if not isinstance(et, list) or not all(isinstance(t, str) and t for t in et):
+            raise BuildingHistoryError(f"{where}: except_tags must be a list of tags")
+        if g in best:
+            raise BuildingHistoryError(f"{where}: the group is also in best_permitted_groups, which the mix never "
+                                       f"touches")
     parity, version = load_parity(d / PARITY_FILE)
+    mix, mix_version = load_mix(d / MIX_FILE)
     return Config(cap, prof["archetypes"], prof["tags"], ov["states"], bl["blocked_by_resources"],
                   bl["blocked_by_tech"], bl.get("gaps", []), float(target), list(prof["topup_default"]), accepted,
-                  parity, version)
+                  parity, version, mix, mix_version, tuple(best), exempt)
+
+
+MIX_FILE = "vanilla_pm_mix.json"
+
+
+def load_mix(path: Path) -> tuple[dict[str, list[dict]], str]:
+    """``({group: [{"permitted": (pm, ...), "picks": {pm: blocks}}]}, game version)`` from the generated
+    ``vanilla_pm_mix.json`` (#14384, ``measure_vanilla_buildings.py``). Missing or malformed is an error (fail closed)."""
+    if not path.exists():
+        raise BuildingHistoryError(f"{MIX_FILE} is missing in {path.parent} -- run mapgen/measure_vanilla_buildings.py "
+                                   f"(#14384)")
+    doc = json.loads(path.read_text(encoding="utf-8-sig"))
+    groups = doc.get("groups")
+    if not isinstance(groups, dict):
+        raise BuildingHistoryError(f"{MIX_FILE}: no 'groups' object -- regenerate it")
+    out: dict[str, list[dict]] = {}
+    for g, row in sorted(groups.items()):
+        strata = []
+        for s in row.get("strata", []) if isinstance(row, dict) else []:
+            perm, picks = s.get("permitted"), s.get("picks")
+            if (not isinstance(perm, list) or len(perm) < 2 or not all(isinstance(m, str) for m in perm)
+                    or not isinstance(picks, dict)
+                    or not all(m in perm and isinstance(v, list) and len(v) == 2 and all(isinstance(i, int) for i in v)
+                               for m, v in picks.items())):
+                raise BuildingHistoryError(f"{MIX_FILE}: {g}: a stratum is malformed -- regenerate it")
+            strata.append({"permitted": tuple(perm), "picks": {m: v[0] for m, v in picks.items()}})
+        out[g] = strata
+    return out, str(doc.get("game_version", ""))
 
 
 PARITY_FILE = "vanilla_buildings.json"
@@ -868,6 +959,22 @@ class ParityRow:
 
 
 @dataclass
+class MixRow:
+    """One bucket of the method mix (#14384): a group and the vanilla stratum its entries copy (``()`` for a
+    ``best_permitted_groups`` group), with vanilla's blocks per method, the quotas, what was placed, and why entries
+    kept today's pick (exempt archetype, a refused check) or were stepped back by the supply guard."""
+    group: str
+    stratum: tuple[str, ...]
+    vanilla: dict[str, int] = field(default_factory=dict)
+    entries: int = 0
+    expected: dict[str, int] = field(default_factory=dict)
+    placed: dict[str, int] = field(default_factory=dict)
+    exempt: int = 0
+    refused: dict[str, int] = field(default_factory=dict)
+    stepped_back: dict[str, int] = field(default_factory=dict)
+
+
+@dataclass
 class Plan:
     files: dict[str, list[Unit]]
     units: list[Unit]
@@ -875,6 +982,14 @@ class Plan:
     coverage: list["PortPiece"] = field(default_factory=list)
     idle_target: float = 0.5
     parity: list[ParityRow] = field(default_factory=list)
+    # method mix (#14384): the buckets, (good, supply, demand before, supply, demand after) for every good whose
+    # history demand moved, the (group, permitted) choices no vanilla stratum covers, and the supply guard's
+    # step-backs per good
+    mix: list[MixRow] = field(default_factory=list)
+    goods: list[tuple[str, float, float, float, float]] = field(default_factory=list)
+    mix_unmatched: dict[tuple[str, tuple[str, ...]], int] = field(default_factory=dict)
+    guard: dict[str, int] = field(default_factory=dict)
+    mix_changed: int = 0                                 # choice slots whose method the mix changed
 
 
 def _ownership_mode(b: Building, laws: frozenset[str], resolved: bool) -> str | None:
@@ -1034,10 +1149,208 @@ def port_pieces(tag: str, units: list[Unit], world: World) -> list[PortPiece]:
     return out
 
 
+def _check_mix_ids(cfg: Config, world: World) -> None:
+    for g in cfg.best_groups:
+        if g not in world.groups:
+            raise BuildingHistoryError(f"profiles.json best_permitted_groups: unknown production method group {g!r}")
+    for g in cfg.mix_exempt:
+        if g not in world.groups:
+            raise BuildingHistoryError(f"profiles.json pm_mix_exempt: unknown production method group {g!r}")
+
+
+#: The supply guard (#14384): a good whose history-building demand the mix raised must keep history-building supply
+#: at least this share of demand. Vanilla's own start history is at 0.81 at worst (iron), on the same count.
+GUARD_RATIO = 0.8
+MIX_KEPT = ("ownership", "automation", "home_workshops")
+
+
+def mix_class(g: str, b: Building, cfg: Config, world: World) -> str:
+    """How the mix treats group ``g`` of building ``b`` (#14384): ``best`` (``best_permitted_groups``), ``mixed``, or
+    the reason it keeps today's default-first pick: ``military`` (a ``05_military.txt`` building or a
+    ``pmg_training*`` group), ``ownership`` / ``automation`` / ``home_workshops`` (by group id), ``law`` (a method with
+    ``unlocking_laws`` or ``disallowing_laws``)."""
+    if g in cfg.best_groups:
+        return "best"
+    if b.file == "05_military.txt" or g.startswith("pmg_training"):
+        return "military"
+    for word in MIX_KEPT:
+        if word in g:
+            return word
+    if any(world.pms[m].laws_in or world.pms[m].laws_out for m in world.groups.get(g, []) if m in world.pms):
+        return "law"
+    return "mixed"
+
+
+def mix_pms(cfg: Config, world: World, units: list[Unit]):
+    """The method mix (#14384), a post-pass over the placed plan: ``(rows, goods, unmatched, guard, changed)``.
+
+    Entries are taken largest first, ``(-levels, state, tag, building)``, and their groups in building order, so a
+    method's ``unlocking_production_methods`` sees the picks before it. A ``mixed`` group with two or more permitted
+    methods joins the bucket of the vanilla stratum with the same list, else the largest vanilla list inside it (ties:
+    more vanilla blocks, then the ids); with none it keeps today's pick (``unmatched``). Each bucket's quotas are
+    vanilla's block shares of its entries, by largest remainder (ties to the later method in group order). Each entry
+    takes the highest-ranked method with quota left that passes the checks, else keeps today's pick and its slot passes
+    on: an exempt archetype (``pm_mix_exempt``) keeps today's pick and still counts in the bucket. A ``best`` group takes
+    its last permitted method. The checks: no later group of the building loses its method, no building's jobs fall,
+    the holding stays within ``JOB_SHARE_CAP``. Then the supply guard: while a good whose history demand rose has
+    supply under ``GUARD_RATIO`` x demand (first by id), the last entry in the order whose picks input more of it than
+    its default-first methods steps those methods back (the whole entry back, when that leaves a gate broken or fewer
+    jobs). ``Placed.pms``, ``Unit.jobs`` and ``Unit.idle_after`` are updated in place."""
+    pms = world.pms
+    entries = sorted(((u, x) for u in units for x in u.placed),
+                     key=lambda t: (-t[1].levels, t[0].key, t[0].tag, t[1].building))
+    orig = {id(x): list(x.pms) for _, x in entries}
+    unresolved = TagState(frozenset(), frozenset(), False, "no country history block")
+    rows: dict[tuple, MixRow] = {}
+    slot: dict[tuple[int, int], tuple] = {}
+    unmatched: dict[tuple[str, tuple[str, ...]], int] = {}
+
+    def jobs(ms) -> int:
+        return sum(pms[m].jobs for m in ms)
+
+    def gated(tag: str, ms: list[str], start: int) -> bool:
+        ts = world.tags.get(tag) or unresolved
+        return all(pm_gate(pms[ms[i]], ts, set(ms[:i])) is None for i in range(start, len(ms)))
+
+    def swap(u: Unit, x: Placed, pos: int, pick: str) -> str:
+        """Take ``pick`` for group ``pos`` of ``x``: "" when taken, else why not."""
+        if x.pms[pos] == pick:
+            return ""
+        trial = x.pms[:pos] + [pick] + x.pms[pos + 1:]
+        if not gated(u.tag, trial, pos + 1):
+            return "a later group needs today's pick"
+        if jobs(trial) < jobs(x.pms):
+            return "cuts jobs"
+        dj = x.levels * (jobs(trial) - jobs(x.pms))
+        if u.pop and u.jobs + dj > JOB_SHARE_CAP * u.pop:
+            return "job cap"
+        u.jobs += dj
+        x.pms = trial
+        return ""
+
+    def bump(d: dict, k: str, n: int = 1) -> None:
+        d[k] = d.get(k, 0) + n
+
+    maxpos = max((len(world.buildings[x.building].groups) for _, x in entries), default=0)
+    for pos in range(maxpos):
+        buckets: dict[tuple, list[tuple[Unit, Placed]]] = {}
+        for u, x in entries:
+            b = world.buildings[x.building]
+            if pos >= len(b.groups):
+                continue
+            g = b.groups[pos]
+            cls = mix_class(g, b, cfg, world)
+            if cls not in ("mixed", "best"):
+                continue
+            ts = world.tags.get(u.tag) or unresolved
+            permitted = tuple(m for m in world.groups[g] if pm_gate(pms[m], ts, set(x.pms[:pos])) is None)
+            if len(permitted) < 2:
+                continue
+            if cls == "best":
+                row = rows.setdefault((g, ()), MixRow(g, ()))
+                row.entries += 1
+                bump(row.expected, permitted[-1])
+                slot[(id(x), pos)] = (g, ())
+                why = swap(u, x, pos, permitted[-1])
+                if why:
+                    bump(row.refused, why)
+                continue
+            vs = [s for s in cfg.mix.get(g, []) if set(s["permitted"]) <= set(permitted)]
+            if not vs:
+                unmatched[(g, permitted)] = unmatched.get((g, permitted), 0) + 1
+                continue
+            st = max(vs, key=lambda s: (len(s["permitted"]), sum(s["picks"].values()), sorted(s["permitted"])))
+            buckets.setdefault((g, st["permitted"]), []).append((u, x))
+        for key in sorted(buckets):
+            g, vperm = key
+            items = buckets[key]
+            order = world.groups[g]
+            st = next(s for s in cfg.mix[g] if s["permitted"] == vperm)
+            counts = {m: st["picks"].get(m, 0) for m in vperm}
+            tot, n = sum(counts.values()), len(items)
+            q = {m: n * c // tot for m, c in counts.items()} if tot else {m: 0 for m in vperm}
+            rem = sorted(vperm, key=lambda m: (-(n * counts[m] % tot if tot else 0), -order.index(m)))
+            for m in rem[:n - sum(q.values())]:
+                q[m] += 1
+            row = rows.setdefault(key, MixRow(g, vperm, dict(counts)))
+            row.entries += n
+            for m, v in q.items():
+                bump(row.expected, m, v)
+            rank = sorted(vperm, key=lambda m: -order.index(m))
+            ex = cfg.mix_exempt.get(g)
+            for u, x in items:
+                slot[(id(x), pos)] = key
+                if ex and cfg.tags[u.tag]["archetype"] in ex["archetypes"] and u.tag not in ex.get("except_tags", []):
+                    row.exempt += 1
+                    continue
+                first = ""
+                for m in rank:
+                    if q[m] <= 0:
+                        continue
+                    why = swap(u, x, pos, m)
+                    if not why:
+                        q[m] -= 1
+                        break
+                    first = first or why
+                else:
+                    bump(row.refused, first or "no quota left")
+    # the supply guard
+    def tally(which) -> tuple[dict[str, float], dict[str, float]]:
+        sup: dict[str, float] = {}
+        dem: dict[str, float] = {}
+        for _, x in entries:
+            for m in which(x):
+                for good, v in pms[m].goods:
+                    d = sup if v > 0 else dem
+                    d[good] = d.get(good, 0.0) + abs(v) * x.levels
+        return sup, dem
+
+    def need(ms, good: str) -> float:
+        return -sum(min(dict(pms[m].goods).get(good, 0.0), 0.0) for m in ms)
+
+    sup0, dem0 = tally(lambda x: orig[id(x)])
+    guard: dict[str, int] = {}
+    for _ in range(sum(1 for _, x in entries for a, o in zip(x.pms, orig[id(x)]) if a != o) + 1):
+        sup, dem = tally(lambda x: x.pms)
+        short = sorted(good for good in dem if dem[good] > dem0.get(good, 0.0) + 1e-9
+                       and sup.get(good, 0.0) < GUARD_RATIO * dem[good])
+        if not short:
+            break
+        good = short[0]
+        cands = [(u, x) for u, x in entries if need(x.pms, good) > need(orig[id(x)], good) + 1e-9]
+        if not cands:
+            break
+        u, x = cands[-1]
+        back = [o if m != o and dict(pms[m].goods).get(good, 0.0) < 0 else m for m, o in zip(x.pms, orig[id(x)])]
+        if not gated(u.tag, back, 0) or jobs(back) < jobs(orig[id(x)]):
+            back = list(orig[id(x)])
+        for i, (m, o) in enumerate(zip(x.pms, back)):
+            if m != o and (id(x), i) in slot:
+                bump(rows[slot[(id(x), i)]].stepped_back, m)
+        u.jobs += x.levels * (jobs(back) - jobs(x.pms))
+        x.pms = back
+        bump(guard, good)
+    else:
+        raise BuildingHistoryError("method mix: the supply guard did not settle")
+    by_id = {id(x): x for _, x in entries}
+    for (xid, pos), key in sorted(slot.items(), key=lambda t: (t[1], t[0][1], t[0][0])):
+        bump(rows[key].placed, by_id[xid].pms[pos])
+    for u in units:
+        u.idle_after = idle_estimate(world, u, u.jobs)
+    sup, dem = tally(lambda x: x.pms)
+    goods = [(good, sup0.get(good, 0.0), dem0.get(good, 0.0), sup.get(good, 0.0), dem.get(good, 0.0))
+             for good in sorted(set(dem) | set(dem0) | set(guard))
+             if abs(dem.get(good, 0.0) - dem0.get(good, 0.0)) > 1e-9 or good in guard]
+    changed = sum(1 for (xid, pos) in slot if by_id[xid].pms[pos] != orig[xid][pos])
+    return ([rows[k] for k in sorted(rows)], goods, dict(sorted(unmatched.items())), dict(sorted(guard.items())),
+            changed)
+
+
 def plan(cfg: Config, world: World) -> Plan:
     _check_override_keys(cfg, world)
     _check_industry_ids(cfg, world)
     _check_topup_ids(cfg, world)
+    _check_mix_ids(cfg, world)
     warnings: list[str] = []
     by_tag: dict[str, list[Unit]] = {}
     for key, tags in world.owners.items():
@@ -1113,6 +1426,8 @@ def plan(cfg: Config, world: World) -> Plan:
             if x.levels > cfg.cap(x.building)[1] and not _excepted(cfg, u, x.building, x.levels):
                 raise BuildingHistoryError(f"{u.key} / c:{u.tag}: {x.building} {x.levels} levels, over vanilla's largest "
                                            f"holding {cfg.cap(x.building)[1]}")
+    # method mix (#14384): placement, quotas and job fit above stay default-first; the mix re-picks methods after them
+    mix, goods, unmatched, guard, changed = mix_pms(cfg, world, sorted(final, key=lambda u: (u.key, u.tag)))
     for u in sorted((u for us in by_tag.values() for u in us), key=lambda u: (u.key, u.tag)):
         over = u.idle_after > cfg.idle_target * u.workforce
         if u.accepted and not over:
@@ -1126,7 +1441,8 @@ def plan(cfg: Config, world: World) -> Plan:
     allu = [u for us in by_tag.values() for u in us]
     for u in sorted(allu, key=lambda u: (u.key, u.tag)):
         files[file_of[u.key]].append(u)
-    return Plan(files, sorted(allu, key=lambda u: (u.key, u.tag)), warnings, coverage, cfg.idle_target, rows)
+    return Plan(files, sorted(allu, key=lambda u: (u.key, u.tag)), warnings, coverage, cfg.idle_target, rows, mix, goods,
+                unmatched, guard, changed)
 
 
 def share_budget(demand: dict[tuple[str, str], int], room: int,
@@ -1958,7 +2274,38 @@ def markdown_report(cfg: Config, world: World, p: Plan) -> str:
         L.append(f"| {u.key} | {u.tag} | {b} | {placed} | {u.cap_cut.get((b, 'holding'), 0)} | {u.cap_cut.get((b, 'world'), 0)} |")
     if not trims:
         L.append("| - | - | none | - | - | - |")
-    L += ["", idle_summary(p)]
+    L += ["", "## Production-method mix (#14384)\n",
+          f"Starting methods copy vanilla's mix per group among the methods each owner may use (`{MIX_FILE}`, measured "
+          f"by `mapgen/measure_vanilla_buildings.py`). *Stratum*: the vanilla list of permitted methods the bucket copies "
+          f"(*best* for a `best_permitted_groups` group, which takes the last permitted method). *Vanilla*: vanilla's "
+          f"blocks per method in that stratum. *Expected*: the quotas over the bucket's entries. *Exempt*: entries a "
+          f"`pm_mix_exempt` archetype keeps on today's pick. *Refused*: entries that kept today's pick because a check "
+          f"failed. *Stepped back*: picks the supply guard returned (supply under {GUARD_RATIO:.0%} of demand). Rules in "
+          f"`mapgen/config/building_history/README.md`.\n",
+          "| Group | Stratum | Vanilla | Entries | Expected | Placed | Exempt | Refused | Stepped back |",
+          "|---|---|---|---|---|---|---|---|---|"]
+
+    def fmt(d: dict) -> str:
+        return ", ".join(f"{k.removeprefix('pm_')} {v}" for k, v in sorted(d.items()) if v) or "-"
+    for r in p.mix:
+        st = ", ".join(m.removeprefix("pm_") for m in r.stratum) or "best"
+        L.append(f"| {r.group} | {st} | {fmt(r.vanilla)} | {r.entries} | {fmt(r.expected)} | {fmt(r.placed)} | "
+                 f"{r.exempt or '-'} | {fmt(r.refused)} | {fmt(r.stepped_back)} |")
+    if not p.mix:
+        L.append("| none | - | - | - | - | - | - | - | - |")
+    L += ["", "### Goods from history buildings, before and after the mix\n",
+          "Every good whose demand the mix moved, at full staffing (`workforce_scaled` goods of the methods x levels; pops, "
+          "construction and trade are not counted, so this is a proxy, not a market). *Guard*: the step-backs it caused.\n",
+          "| Good | Supply before | Demand before | Supply after | Demand after | Guard |", "|---|---|---|---|---|---|"]
+    for good, s0, d0, s1, d1 in p.goods:
+        L.append(f"| {good} | {s0:,.0f} | {d0:,.0f} | {s1:,.0f} | {d1:,.0f} | {p.guard.get(good, 0) or '-'} |")
+    if not p.goods:
+        L.append("| none | - | - | - | - | - |")
+    L += ["", "### Choices no vanilla stratum covers (kept on today's pick)\n", "| Group | Permitted | Entries |",
+          "|---|---|---|"]
+    L += [f"| {g} | {', '.join(m.removeprefix('pm_') for m in perm)} | {n} |" for (g, perm), n in p.mix_unmatched.items()] \
+        or ["| none | - | - |"]
+    L += ["", idle_summary(p), mix_summary(p)]
     L += ["", "**Warnings:**", ""] + ([f"- {w}" for w in p.warnings] or ["- none"])
     return "\n".join(L) + "\n"
 
@@ -1970,7 +2317,19 @@ def summary(p: Plan, world: World) -> str:
     s = f"{n} buildings in {sum(1 for u in p.units if u.placed)} region_states, {dropped} drops"
     if unresolved:
         s += f"; UNRESOLVED tech sets (tech-free only): {', '.join(unresolved)}"
-    return s + "\n" + idle_summary(p)
+    return s + "\n" + idle_summary(p) + "\n" + mix_summary(p)
+
+
+def mix_summary(p: Plan) -> str:
+    """The method mix line (#14384): slots off today's pick, exempt and refused entries, guard step-backs."""
+    slots = sum(r.entries for r in p.mix)
+    exempt = sum(r.exempt for r in p.mix)
+    refused = sum(sum(r.refused.values()) for r in p.mix)
+    guard = ", ".join(f"{g} {n}" for g, n in p.guard.items()) or "none"
+    return (f"method mix (#14384): {slots} choice slots in {len(p.mix)} buckets, {p.mix_changed} changed from "
+            f"default-first; "
+            f"exempt {exempt}, refused {refused}; supply-guard step-backs: {guard}; "
+            f"{sum(p.mix_unmatched.values())} slots with no vanilla stratum")
 
 
 def idle_summary(p: Plan) -> str:

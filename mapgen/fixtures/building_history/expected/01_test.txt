@@ -37,7 +37,7 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
-				activate_production_methods = { "pm_logging_simple" }
+				activate_production_methods = { "pm_saw_mill" }
 			}
 		}
 	}
@@ -63,7 +63,7 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
-				activate_production_methods = { "pm_logging_simple" }
+				activate_production_methods = { "pm_saw_mill" }
 			}
 		}
 	}
@@ -127,7 +127,7 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
-				activate_production_methods = { "pm_logging_simple" }
+				activate_production_methods = { "pm_saw_mill" }
 			}
 		}
 	}
@@ -243,7 +243,7 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
-				activate_production_methods = { "pm_logging_simple" }
+				activate_production_methods = { "pm_saw_mill" }
 			}
 		}
 	}
@@ -273,7 +273,7 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
-				activate_production_methods = { "pm_logging_simple" }
+				activate_production_methods = { "pm_saw_mill" }
 			}
 		}
 	}
@@ -473,7 +473,7 @@ BUILDINGS = {
 					}
 				}
 				reserves = 1
-				activate_production_methods = { "pm_logging_simple" }
+				activate_production_methods = { "pm_saw_mill" }
 			}
 		}
 	}

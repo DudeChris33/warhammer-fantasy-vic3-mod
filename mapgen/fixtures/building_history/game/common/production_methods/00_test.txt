@@ -16,10 +16,43 @@ pm_basic_farming = {
 	}
 }
 pm_logging_simple = {
-	
+
 	building_modifiers = {
 		level_scaled = {
 			building_employment_laborers_add = 500
+		}
+	}
+}
+pm_saw_mill = {
+	building_modifiers = {
+		level_scaled = {
+			building_employment_laborers_add = 600
+		}
+	}
+}
+pm_tool_farming = {
+	building_modifiers = {
+		level_scaled = {
+			building_employment_laborers_add = 800
+		}
+	}
+}
+pm_mining_tools = {
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 5
+			goods_output_iron_add = 30
+		}
+		level_scaled = {
+			building_employment_laborers_add = 1000
+		}
+	}
+}
+pm_admin_serf = {
+	unlocking_laws = { law_serfdom }
+	building_modifiers = {
+		level_scaled = {
+			building_employment_laborers_add = 100
 		}
 	}
 }

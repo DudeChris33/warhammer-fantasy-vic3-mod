@@ -1,5 +1,5 @@
 {
- "_comment": "Hand-authored per-tag development profile at 2502 IC. See README.md. Techs are never read from here: the tech gate uses only the files in common/history/countries/. idle_target / topup_default / an archetype's topup: the idle top-up (#11821, README.md): a holding whose estimated idle workers exceed idle_target of its workforce gets levels of its topup buildings, in order, from its own unused capped resources. Every level placed from here is held to the vanilla parity caps in vanilla_buildings.json (#12166, README.md).",
+ "_comment": "Hand-authored per-tag development profile at 2502 IC. See README.md. Techs are never read from here: the tech gate uses only the files in common/history/countries/. idle_target / topup_default / an archetype's topup: the idle top-up (#11821, README.md): a holding whose estimated idle workers exceed idle_target of its workforce gets levels of its topup buildings, in order, from its own unused capped resources. Every level placed from here is held to the vanilla parity caps in vanilla_buildings.json (#12166, README.md). pm_mix_exempt: archetypes the production-method mix (#14384, README.md) keeps on the default-first method of a group; their entries still count toward the group's vanilla share.",
  "job_share_cap": 0.4,
  "idle_target": 0.5,
  "topup_default": [
@@ -11,6 +11,19 @@
   "building_sulfur_mine",
   "building_gold_mine"
  ],
+ "pm_mix_exempt": {
+  "pmg_base_building_port": {
+   "archetypes": ["border_prince", "imperial_frontier", "lizardmen_temple_city", "chaos_dwarf", "nehekharan_city"],
+   "except_tags": ["NLD"],
+   "source": "#14211 scoping draft (Meghana, 2026-12-17), adopted by #14384's Approach; Zandri.wiki infobox 'Industry = None (Currently) ... Trade (Formerly)' (wiki_references/whfb_fandom) for the Tomb King cities; Dietershafen.wiki 'current seat of the Second Fleet of the Imperial Navy' for NLD's exception",
+   "why": "Holdings with no merchant shipping keep Anchorage; the slot passes to a trading port, so the world keeps vanilla's Basic Port share"
+  },
+  "pmg_hardwood": {
+   "archetypes": ["greenskin_horde", "skaven_clan", "warband_host", "ogre_tribe", "halfling_shire", "lizardmen_temple_city", "nehekharan_city", "wood_elf_realm", "bretonnian_cursed", "bretonnian_duchy", "bretonnian_port_duchy"],
+   "source": "#14211 scoping draft (Meghana, 2026-12-17), adopted by #14384's Approach; Bretonnia: Chris, DM 1568 msg 222301, 2026-12-16 23:43 PST, 'a' (hardwood from three Bretonnian forests, #14175); wood_elf_realm: Wood Elves.wiki 'shape the trees without harming branch or bough' (wiki_references/whfb_fandom)",
+   "why": "Peoples with no timber trade keep no-hardwood, and Bretonnia's hardwood comes from #14175's three forests; the slots pass to other camps, so the world keeps vanilla's hardwood share"
+  }
+ },
  "archetypes": {
   "imperial_rich": {
    "admin": 1,

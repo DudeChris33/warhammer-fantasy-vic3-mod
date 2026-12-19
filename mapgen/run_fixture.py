@@ -9401,9 +9401,10 @@ def _selfcheck_pop_history() -> None:
 def _selfcheck_building_history() -> None:
     """Starting buildings: golden output, determinism, the tech gate (a railway for a tag without
     ``railways`` is a hard error, a tech-locked method is never chosen, an unresolvable tech set gets
-    tech-free buildings only), the other hard errors, the vanilla parity caps (#12166) and the independent verifier
-    catching hand-broken output, on ``mapgen/fixtures/building_history/``; and the vanilla measurement's counting rule
-    on a synthetic text (``measure_vanilla_buildings.selftest``, no install needed)."""
+    tech-free buildings only), the other hard errors, the vanilla parity caps (#12166), the production-method mix
+    (#14384) and the independent verifier catching hand-broken output, on ``mapgen/fixtures/building_history/``; and
+    the vanilla measurement's counting and method-mix rules on synthetic input (``measure_vanilla_buildings.selftest``,
+    no install needed)."""
     import generate_building_history
     import measure_vanilla_buildings
 
@@ -9481,7 +9482,11 @@ def run_check() -> int:
           "idle top-up to target / accepted / short of resources and its config errors, vanilla parity caps (#12166: "
           "holding cap clamps incl. a top-up merge, world cap structural-first / floor / whole-first / proportional "
           "with the leftover pool, a type missing from the table capped at 0, the canon exception path, overrides over "
-          "the world total refused, the verifier on over-cap and duplicate blocks; the measurement's counting rule)) "
+          "the world total refused, the verifier on over-cap and duplicate blocks; the measurement's counting rule), "
+          "production-method mix (#14384: vanilla's share largest first, an exempt archetype passing its slot on, a "
+          "job-cutting method refused, the supply guard stepping back, a law group left alone, best_permitted_groups, "
+          "its config errors, the verifier on a law group off default-first and on fewer jobs; the measurement's "
+          "method-mix rule)) "
           "self-check passed.")
     _selfcheck_military_history()
     print("military_history: starting armies and fleets (exact world totals by pops x weight, tech-gated unit "
