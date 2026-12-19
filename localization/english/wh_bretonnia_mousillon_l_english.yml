@@ -80,3 +80,6 @@
  wh_bretonnia_mousillon.10.d_crown:0 "Mousillon has a duke again, but the old lands of the dukedom beyond the castle are not his. The crown holds them. The new duke asks for them, and the realm's honour asks it too: a redeemed land should be whole."
  wh_bretonnia_mousillon.10.f:0 "\"What the Lady has redeemed, let no lord keep from her knight.\""
  wh_bretonnia_mousillon.10.a:0 "Give the old lands back to Mousillon"
+ # Source: BotD pp.6-9, 24 (smuggling the biggest industry; the docks in good repair, the dock gangs' toll cheaper than a lawful port's); invented wording (#13396)
+ wh_mousillon_smugglers_port:0 "Smugglers' Docks"
+ wh_mousillon_smugglers_port_desc:0 "Unflagged ships unload at Mousillon's docks, and the dock gangs' toll is still cheaper than a lawful port's."
